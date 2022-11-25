@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "255e6210_26b74d8f",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234607a5_53070e1b",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 88
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b546ba8_e5eba65f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-25T15:45:33Z",
       "side": 1,
       "message": "Grub. Vbmeta shouldn\u0027t be needed otherwise.",
+      "range": {
+        "startLine": 739,
+        "startChar": 84,
+        "endLine": 739,
+        "endChar": 88
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70277386_dec18ac1",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b546ba8_e5eba65f",
       "range": {
         "startLine": 739,
         "startChar": 84,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c0ce2d_2ebffff4",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f012a52d_7aee4adc",
+      "range": {
+        "startLine": 1004,
+        "startChar": 8,
+        "endLine": 1004,
+        "endChar": 88
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5769faa8_3a2c0efa",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-25T15:45:33Z",
       "side": 1,
       "message": "can you check that the EFI binary corresponding to the target_arch() is present? OR just make this `\u0026\u0026` to simplify the logic for the failover?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 10,
+        "endLine": 1259,
+        "endChar": 69
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f4fd4c_61f455d8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "`\u0026\u0026` cannot be used here because we\u0027re having either arm or x86 grub binaries (not both), but checking target_arch first is a good idea",
+      "parentUuid": "5769faa8_3a2c0efa",
       "range": {
         "startLine": 1259,
         "startChar": 10,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdedcfd_81dfe4fd",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025ef625_a22456cc",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65b3940e_37afa557",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc253a0c_c9a49ca8",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b3940e_37afa557",
+      "range": {
+        "startLine": 988,
+        "startChar": 4,
+        "endLine": 988,
+        "endChar": 50
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80fdfe16_8d719db2",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-11-25T15:45:33Z",
       "side": 1,
       "message": "Nit: you can just evaluate the function in the if statement.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1c9068_37c558ac",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80fdfe16_8d719db2",
       "range": {
         "startLine": 339,
         "startChar": 0,
