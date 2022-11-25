@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4552ae39_7634c9fd",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-25T17:43:02Z",
+      "side": 1,
+      "message": "What is the purpose of moving it from Enabled()",
+      "revId": "ecfb00ece338d33b362026eb837eb91ef4f39388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
