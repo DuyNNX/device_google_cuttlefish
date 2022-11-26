@@ -137,6 +137,10 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
 
   const uid_t uid = request.Credentials()->uid;
   Envs envs = ConvertProtoMap(request.Message().command_request().env());
+  if (Contains(envs, "HOME")) {
+    auto new_home = CF_EXPECT(AbsoluteHome(envs["HOME"], uid, envs));
+    envs["HOME"] = new_home;
+  }
 
   // update DB if not help
   // collect group creation infos
