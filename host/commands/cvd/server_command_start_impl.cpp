@@ -115,6 +115,12 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
 
   const uid_t uid = request.Credentials()->uid;
   Envs envs = ConvertProtoMap(request.Message().command_request().env());
+  if (Contains(envs, "HOME")) {
+    // As the end-user may override HOME, this could be a relative path
+    // to envs["PWD"], or may include "~" which is the client's actual
+    // home directory.
+    envs["HOME"] = CF_EXPECT(ClientAbsolutePath(envs["HOME"], uid, envs));
+  }
 
   // update DB if not help
   // collect group creation infos
