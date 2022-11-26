@@ -72,5 +72,15 @@ std::vector<std::string> ConvertProtoArguments(
 // e.g. cvd start --help, cvd stop --help
 bool IsHelpSubcmd(const std::vector<std::string>& args);
 
+/**
+ * Calculates absolute path of the HOME based on the client's environment
+ *
+ * if this is relative path, tries to figure out using $PWD.
+ * if this starts with ~, we replace ~ with the client user's home.
+ */
+Result<std::string> AbsoluteHome(
+    const std::string& home, const uid_t uid,
+    std::unordered_map<std::string, std::string> client_env);
+
 }  // namespace cvd_cmd_impl
 }  // namespace cuttlefish
