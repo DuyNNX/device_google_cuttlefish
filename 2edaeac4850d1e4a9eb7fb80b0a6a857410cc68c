@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7414e6_a96bc0ab",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-28T13:10:41Z",
+      "side": 1,
+      "message": "`trm` is passed to `tpm::Keys::new()`, so that the `tpm::Keys` instance can hold onto the pointer and pass a copy to each `tpm::TpmHmac` instance.",
+      "parentUuid": "b14c9bc1_72faf115",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "2edaeac4850d1e4a9eb7fb80b0a6a857410cc68c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72fdf011_185ac32d",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4f29e5_74b48061",
+        "filename": "host/commands/secure_env/rust/tpm.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-28T13:10:41Z",
+      "side": 1,
+      "message": "Good point, it\u0027s not -- this behaves the same as the existing C++ code but we could do better by using TPM-HMAC.",
+      "parentUuid": "72fdf011_185ac32d",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "2edaeac4850d1e4a9eb7fb80b0a6a857410cc68c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f3a8fd1_10157f8c",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-28T01:58:16Z",
       "side": 1,
       "message": "Clarification question (related to line 33 as well): are shared secret negotiation and the hmac calculation using the `DeviceHmac` implementation independent in cuttlefish?\nJust thought of clarifying because as per the documentation for `hmac_key_agreed` in the device traits and its implementation in `SoftDeviceHmac`, we install the HMAC agreed by shared secret negotiation into hardware and then use it for HMAC calculation. Maybe the behavior is different for cuttlefish?  (I thought that the `DeviceHmac` trait was introduced mainly as a requirement for cuttlefish?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "2edaeac4850d1e4a9eb7fb80b0a6a857410cc68c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a172cca_33449654",
+        "filename": "host/commands/secure_env/rust/tpm.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-28T13:10:41Z",
+      "side": 1,
+      "message": "I\u0027ve tried to clarify here and above, and added a TODO to cover a possibility for the future (where the negotiated HMAC key could potentially be installed into the TPM).",
+      "parentUuid": "0f3a8fd1_10157f8c",
       "range": {
         "startLine": 38,
         "startChar": 8,
