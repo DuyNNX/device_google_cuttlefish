@@ -16,6 +16,23 @@
       "message": "Please double check the kernel_log_server.cc file",
       "revId": "eaf8f9c58f0ef22a16f9849b511e46a3d7393721",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1658ccd8_fb11dcfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-28T22:02:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "eaf8f9c58f0ef22a16f9849b511e46a3d7393721",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
