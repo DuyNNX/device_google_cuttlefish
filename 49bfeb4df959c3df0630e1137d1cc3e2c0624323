@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ba4737_a4db4c34",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-28T23:29:13Z",
+      "side": 1,
+      "message": "Thank you for the review! It was semi-automatically generated with Emacs macro. It was initially like this:\n```\nFoo(x, y, z) {\n // use x\n // use y\n // use z\n}\n```\n\nThen, it was semi-automatically converted to take the a struct that packs `{x, y, z}` so the caller won\u0027t be confused by the order of arguments. However, the macro wasn\u0027t smart enough so tried not to chance the function body of `Foo()`. \n\nAnother thing is that the following would make a short alias, which helps indentation:\n```\nconst auto\u0026 envs \u003d param.envs;\n```\n\nBut I do not have a strong opinion on this, and followed your suggestion.",
+      "parentUuid": "a8ee4c71_5119ef0c",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 46
+      },
+      "revId": "49bfeb4df959c3df0630e1137d1cc3e2c0624323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab07f85f_e870708a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-28T20:23:08Z",
       "side": 1,
       "message": "In a similar vein as the above comment, I do not see the point of these local variables.  Lines 123-125 `move` the data for the IO redirects, can we do that from the struct members?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "49bfeb4df959c3df0630e1137d1cc3e2c0624323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41e50e3_52dca207",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-28T23:29:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab07f85f_e870708a",
       "range": {
         "startLine": 100,
         "startChar": 2,
