@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5caf36b_0b4b1c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2022-11-28T01:59:08Z",
+      "side": 1,
+      "message": "+2, since the open comments are clarification questions only.",
+      "revId": "2edaeac4850d1e4a9eb7fb80b0a6a857410cc68c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b14c9bc1_72faf115",
