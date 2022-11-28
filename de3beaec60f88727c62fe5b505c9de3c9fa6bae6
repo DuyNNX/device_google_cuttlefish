@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d94d63e_02322c7c",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-28T23:46:34Z",
+      "side": 1,
+      "message": "nit: can this use [`android::base::StartsWith`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d118;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?",
+      "range": {
+        "startLine": 213,
+        "startChar": 6,
+        "endLine": 213,
+        "endChar": 47
+      },
+      "revId": "de3beaec60f88727c62fe5b505c9de3c9fa6bae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fea97f_419b68e2",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-28T23:46:34Z",
+      "side": 1,
+      "message": "nit: please log at `DEBUG` to record this in log files but not on `stderr`.",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 13
+      },
+      "revId": "de3beaec60f88727c62fe5b505c9de3c9fa6bae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e25666c_3e4cf427",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-28T23:46:34Z",
+      "side": 1,
+      "message": "nit: please log at `DEBUG` to record this in log files but not on `stderr`.",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 12
+      },
+      "revId": "de3beaec60f88727c62fe5b505c9de3c9fa6bae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
