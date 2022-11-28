@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a9f083_73cac32f",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-28T20:08:09Z",
+      "side": 1,
+      "message": "optional: the `\"/bin/\"` constant is used in quite a few places, maybe worth separating out into a constant variable? `\"/bin/` seems like a pretty stable nested directory though so maybe okay to just have it everywhere.",
+      "range": {
+        "startLine": 129,
+        "startChar": 46,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "8f0d0d2c1b1e12b8bc85aed8971b3cfd7dd8850e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
