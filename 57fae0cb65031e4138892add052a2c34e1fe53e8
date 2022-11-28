@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6cd262_c51628a9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-28T09:20:59Z",
+      "side": 0,
+      "message": "do we need to remove this grub image for arm64?",
+      "range": {
+        "startLine": 1263,
+        "startChar": 10,
+        "endLine": 1263,
+        "endChar": 53
+      },
+      "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
