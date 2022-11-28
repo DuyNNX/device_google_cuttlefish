@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2e8e75_cfd7bb2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T21:11:00Z",
+      "side": 1,
+      "message": "I got a little bit confused that we have sig_server_headers_file flag handled in two CLs ( this CL , aosp\\2301022) , but after checking the code it seems that \"sig_server_headers_file\" is typo.\n\nkindly remove the sig_server_headers_file from CL description { if that was your intention}",
+      "range": {
+        "startLine": 7,
+        "startChar": 85,
+        "endLine": 7,
+        "endChar": 108
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
