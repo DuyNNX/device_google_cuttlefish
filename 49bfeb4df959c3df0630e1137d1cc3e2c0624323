@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ee4c71_5119ef0c",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-11-28T20:23:08Z",
+      "side": 1,
+      "message": "I do not understand the purpose of these two statements?  `envs` and `working_dir` are already constant references within the `ConstructCommandParam`, is there a reason to not use the struct members like we do `param.args` on line 106?",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 46
+      },
+      "revId": "49bfeb4df959c3df0630e1137d1cc3e2c0624323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab07f85f_e870708a",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-11-28T20:23:08Z",
+      "side": 1,
+      "message": "In a similar vein as the above comment, I do not see the point of these local variables.  Lines 123-125 `move` the data for the IO redirects, can we do that from the struct members?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "49bfeb4df959c3df0630e1137d1cc3e2c0624323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
