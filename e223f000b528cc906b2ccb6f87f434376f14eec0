@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d3f320_963e18bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-28T21:20:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b129c84_c7902b15",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee8d875_e2b6c229",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "823da627_11035bb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-28T21:20:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92d80ec5_82191b80",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "602d6fdc_12cb954f",
@@ -108,6 +156,24 @@
       "writtenOn": "2022-08-13T00:46:04Z",
       "side": 1,
       "message": "It would be great if potential use cases of this target is shared.",
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f837e033_ebacbd0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-28T21:20:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "602d6fdc_12cb954f",
       "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
