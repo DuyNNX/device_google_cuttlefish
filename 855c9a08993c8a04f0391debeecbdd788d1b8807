@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de850787_653342f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T19:17:36Z",
+      "side": 1,
+      "message": "Adding Jorge to confirm the need of sig_server_headers_file flag vectorization { per instance flag}",
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
