@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1aca7b_f0d26d7d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T19:50:23Z",
+      "side": 1,
+      "message": "I was curious about boot_completed flag , It seems deprecated since long time and I guess it might be better to just clean it up instead of more maintenance.\n\nNote: a discussion thread is added to in cuttlefish core and b/260606892 is created",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 36
+      },
+      "revId": "8634b1492788419cba501849907d12e7b409cb17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
