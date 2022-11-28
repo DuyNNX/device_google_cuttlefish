@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb49702_10122ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T20:48:02Z",
+      "side": 1,
+      "message": "Please double check the kernel_log_server.cc file",
+      "revId": "eaf8f9c58f0ef22a16f9849b511e46a3d7393721",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
