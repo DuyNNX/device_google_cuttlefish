@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbfdb95_891f7bd4",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit:sub_cmd",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd9bbb2_158ef80c",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit:sub_cmd",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d28183_ff98d574",
+        "filename": "host/commands/cvd/instance_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit:sub_cmd",
+      "range": {
+        "startLine": 57,
+        "startChar": 55,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83d5de9_36e7c93b",
+        "filename": "host/commands/cvd/unittests/selector/creation_analyzer_test_helper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit:sub_cmd_",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4143b82_022f3b3f",
+        "filename": "host/commands/cvd/unittests/selector/creation_analyzer_test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit: sub_cmd_",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d77579e_b16176a9",
+        "filename": "host/commands/cvd/unittests/selector/test_creation_analyzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit: sub_cmd_",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70b7592_562a9f79",
+        "filename": "host/commands/cvd/unittests/selector/test_creation_analyzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit: sub_cmd_",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 13
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec81ed0_0ac0bc59",
+        "filename": "host/commands/cvd/unittests/selector/test_creation_analyzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit:sub_cmd_",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd1c15d_f9ae6afe",
+        "filename": "host/commands/cvd/unittests/selector/test_creation_analyzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-28T18:55:12Z",
+      "side": 1,
+      "message": "nit:sub_cmd_",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "4c7d86651921b088e66e027018582104a13d69c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
