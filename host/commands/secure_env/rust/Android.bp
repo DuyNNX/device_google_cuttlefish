@@ -17,13 +17,11 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-rust_library_host {
-    name: "libkmr_cf",
-    // The cc_library_host_static target for libsecure_env only generates x86_64 arch
-    // libraries, not x86.
-    compile_multilib: "64",
-    srcs: [ "lib.rs" ],
-    crate_name: "kmr_cf",
+
+rust_defaults {
+    name: "libkmr_cf_defaults",
+    edition: "2021",
+    lints: "vendor",
     rustlibs: [
         "libenv_logger",
         "libhex",
@@ -34,6 +32,18 @@ rust_library_host {
         "liblibc",
         "liblog_rust",
         "libsecure_env_tpm",
+    ],
+}
+
+rust_library_host {
+    name: "libkmr_cf",
+    // The cc_library_host_static target for libsecure_env only generates x86_64 arch
+    // libraries, not x86.
+    compile_multilib: "64",
+    srcs: [ "lib.rs" ],
+    crate_name: "kmr_cf",
+    defaults: [
+        "libkmr_cf_defaults",
     ],
 }
 
@@ -48,4 +58,17 @@ rust_ffi_host {
         "liblibc",
         "liblog_rust",
     ],
+}
+
+// TODO(b/204562227): Rust host unit tests work locally but fail in CI.
+rust_test_host {
+    name: "libkmr_cf_test",
+    srcs: ["lib.rs"],
+    defaults: [
+        "libkmr_cf_defaults",
+    ],
+    rustlibs: [
+        "libkmr_tests",
+    ],
+    test_suites: ["general-tests"],
 }
