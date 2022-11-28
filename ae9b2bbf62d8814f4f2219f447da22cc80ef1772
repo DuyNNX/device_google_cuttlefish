@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce3ba9f_f3a451c8",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-28T23:40:46Z",
+      "side": 1,
+      "message": "Should this be conditional on `security_level` similar to the `RetrieveKeyMaterial` implementation below?",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "ae9b2bbf62d8814f4f2219f447da22cc80ef1772",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
