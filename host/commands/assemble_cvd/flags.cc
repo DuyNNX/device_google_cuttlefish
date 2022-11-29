@@ -970,7 +970,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     if (!boot_slot_vec[instance_index].empty()) {
       instance.set_boot_slot(boot_slot_vec[instance_index]);
     }
-
     if (use_random_serial_vec[instance_index]) {
       instance.set_serial_number(
           RandomSerialNumber("CFCVD" + std::to_string(num)));
