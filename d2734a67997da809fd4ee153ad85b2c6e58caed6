@@ -33,6 +33,24 @@
       "message": "In an earlier change (https://r.android.com/2300048, see the merge conflict), I added the vector option `--rootcanal-args` to pass parameters to the root-canal instance being started.\nI am not sure how you would vectorize this option, but it might be good enough to use the same parameters for all instances.",
       "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f624fc1f_b1ef43ce",
+        "filename": "host/commands/run_cvd/launch/root_canal.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T23:47:33Z",
+      "side": 1,
+      "message": "I saw your code and it uses space \" \" to split input rootcanal-args. Have you ever tested it? I am not sure if it would work or not by using space \" \" to split input args. \n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d547",
+      "parentUuid": "cb7c6309_8659fc07",
+      "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
