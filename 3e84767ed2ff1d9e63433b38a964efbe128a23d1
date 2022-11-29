@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0610d64_857247ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-29T03:00:46Z",
+      "side": 1,
+      "message": "Temporary `cvd device-list` that is used for development and will be replaced soon.",
+      "revId": "3e84767ed2ff1d9e63433b38a964efbe128a23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
