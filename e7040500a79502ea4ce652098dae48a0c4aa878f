@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39013f3d_aaf74526",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-29T06:26:30Z",
+      "side": 1,
+      "message": "I think we can extract, but I don\u0027t recommend extracting it.\n\nFirst, it may decrease the readability of the code.\nSecond, the exit codes may vary.\nThird, I\u0027m not sure adding function at here is appropriate because these are process_restarter related parameters.\nhttps://source.corp.google.com/aosp-master/device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d119",
+      "parentUuid": "3452c271_2e8bb517",
+      "range": {
+        "startLine": 42,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "e7040500a79502ea4ce652098dae48a0c4aa878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d62a1f1a_b4d6ced6",
         "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
         "patchSetId": 1
