@@ -51,6 +51,24 @@
       "parentUuid": "cb7c6309_8659fc07",
       "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626d2bfe_72a8be86",
+        "filename": "host/commands/run_cvd/launch/root_canal.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T23:58:46Z",
+      "side": 1,
+      "message": "My misunderstand, the correct input is:\n--rootcanal_args\u003d\"arg1 arg2 arg3\" --next_flag\n\nsince we still want at most one rootcanal instance, we won\u0027t vector  --rootcanal-args flag.",
+      "parentUuid": "f624fc1f_b1ef43ce",
+      "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
