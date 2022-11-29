@@ -22,6 +22,30 @@
       },
       "revId": "aa9ed6e73b64cde7796de017109cd380b5faf3d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae6ccfb_412e6d09",
+        "filename": "host/commands/modem_simulator/call_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1881539
+      },
+      "writtenOn": "2022-11-29T01:17:09Z",
+      "side": 1,
+      "message": "It depends, from the point of view of modem_simulator we need to if we have more than 20 active calls at the same time.\n\nBut if we reach that, android will ignore all the new calls.",
+      "parentUuid": "69bf9b2a_45cc228f",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "aa9ed6e73b64cde7796de017109cd380b5faf3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
