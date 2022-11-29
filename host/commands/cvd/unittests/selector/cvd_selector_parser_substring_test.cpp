@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/commands/cvd/unittests/selector/selector_parser_substring_test_helper.h"
+#include "host/commands/cvd/unittests/selector/selector_parser_substring_helper.h"
 
 namespace cuttlefish {
 namespace selector {

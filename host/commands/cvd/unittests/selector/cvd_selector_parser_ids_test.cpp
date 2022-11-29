@@ -17,7 +17,7 @@
 #include <gtest/gtest.h>
 
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
-#include "host/commands/cvd/unittests/selector/selector_parser_ids_test_helper.h"
+#include "host/commands/cvd/unittests/selector/selector_parser_ids_helper.h"
 
 namespace cuttlefish {
 namespace selector {

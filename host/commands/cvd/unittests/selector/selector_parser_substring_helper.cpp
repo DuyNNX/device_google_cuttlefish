@@ -13,35 +13,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#pragma once
+#include "host/commands/cvd/unittests/selector/selector_parser_substring_helper.h"
 
-#include <optional>
-#include <string>
-#include <unordered_map>
-#include <vector>
+#include <sys/types.h>
+#include <unistd.h>
 
-#include <gtest/gtest.h>
-
-#include "host/commands/cvd/selector/selector_cmdline_parser.h"
+#include <android-base/strings.h>
 
 namespace cuttlefish {
 namespace selector {
 
-using Envs = std::unordered_map<std::string, std::string>;
-using Args = std::vector<std::string>;
-
-struct SubstringTestInput {
-  std::string input_args;
-  bool expected;
-};
-
-class SubstringTest : public testing::TestWithParam<SubstringTestInput> {
- protected:
-  SubstringTest();
-
-  bool expected_result_;
-  std::optional<SelectorFlagsParser> parser_;
-};
+SubstringTest::SubstringTest() {
+  const uid_t uid = getuid();
+  auto [input, expected] = GetParam();
+  auto selector_args = android::base::Tokenize(input, " ");
+  auto parse_result = SelectorStartFlagsParser::ConductSelectFlagsParser(
+      uid, selector_args, Args{}, Envs{});
+  if (parse_result.ok()) {
+    parser_ = std::move(*parse_result);
+  }
+  expected_result_ = expected;
+}
 
 }  // namespace selector
 }  // namespace cuttlefish
