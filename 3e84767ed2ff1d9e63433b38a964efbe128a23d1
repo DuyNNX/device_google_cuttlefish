@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "384f84a1_e160af63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T23:39:22Z",
+      "side": 1,
+      "message": "nit: is it `device-list` or `device_list`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "3e84767ed2ff1d9e63433b38a964efbe128a23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4d4301_06247074",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T23:39:22Z",
+      "side": 1,
+      "message": "Is there a way we can combine these two commands? `cvd_status` reports some information about the device, and it would be nice to present a single command rather than making users wonder \"do I want to run `cvd fleet` or `cvd device_list`?\"\n\nI believe `acloud` [uses `cvd fleet` internally](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/list/instance.py;l\u003d591;drc\u003d6398a6cb5cebd661eda00e3a28f8dbffee9a8653) so it may not be so easy to do get rid of `cvd fleet`, unfortunately.\n\nAt a minimum can we only list one of the two in `cvd help`?\n\nSee this post on [uninteresting user choices](https://www.joelonsoftware.com/2000/04/12/choices/)",
+      "range": {
+        "startLine": 10,
+        "startChar": 45,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "3e84767ed2ff1d9e63433b38a964efbe128a23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d0610d64_857247ab",
@@ -14,6 +60,52 @@
       "writtenOn": "2022-11-29T03:00:46Z",
       "side": 1,
       "message": "Temporary `cvd device-list` that is used for development and will be replaced soon.",
+      "revId": "3e84767ed2ff1d9e63433b38a964efbe128a23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "829d2aa3_da1fc8d4",
+        "filename": "host/commands/cvd/help_command.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T23:39:22Z",
+      "side": 1,
+      "message": "Copy-paste error?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "3e84767ed2ff1d9e63433b38a964efbe128a23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7f91fa_32c68a16",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T23:39:22Z",
+      "side": 1,
+      "message": "Having json output is nice, but I\u0027m not sure it\u0027s user-friendly as a default. Can this be hidden behind a `--json` flag?",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 52
+      },
       "revId": "3e84767ed2ff1d9e63433b38a964efbe128a23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
