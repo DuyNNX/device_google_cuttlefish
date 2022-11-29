@@ -16,6 +16,70 @@
       "message": "Adding Jorge to confirm the need of sig_server_headers_file flag vectorization { per instance flag}",
       "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e802dac5_9e773de5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T02:02:17Z",
+      "side": 1,
+      "message": "Based on the [type definition](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc/libdevice/server_connection.h;l\u003d51;drc\u003dba17c7243d0e297efbc6fb5385d6d5aa81db9152) it looks like this should be instance-specific. `webrtc` is a device-specific process, and this flag controls configuration for connecting to the operator, which is not device-specific.",
+      "parentUuid": "de850787_653342f7",
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80478076_10904439",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T02:02:17Z",
+      "side": 1,
+      "message": "To stay consistent with the other behavior in this executable, this should use the instance with number `FLAGS_instance_num`.\n\nWhile you\u0027re here, please add a `TODO(b/260649774)` comment to make this more consistent.",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1450347_b451ee65",
+        "filename": "host/commands/health/health.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T02:02:17Z",
+      "side": 1,
+      "message": "While you\u0027re here, please add a `TODO(b/260649774)` comment to make this more consistent.",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
