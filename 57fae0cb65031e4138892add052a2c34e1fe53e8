@@ -70,6 +70,30 @@
       },
       "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7382635c_65874d5c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-29T12:27:18Z",
+      "side": 0,
+      "message": "Do we have any particular reasons to use the legacy flow? I can help to use u-boot flow here if needed.\n\nIt will not be possible to remove this grub image because this is the part of host deb package. It\u0027s already exists on our CI and all ARM clients (who is using relatively new debian).",
+      "parentUuid": "3a3c4b7f_ec7b1442",
+      "range": {
+        "startLine": 1263,
+        "startChar": 10,
+        "endLine": 1263,
+        "endChar": 53
+      },
+      "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
