@@ -70,6 +70,30 @@
       },
       "revId": "e3b0dc301a848db46c2d54b1051f73b5eac96366",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f5a744_d7e527ac",
+        "filename": "guest/commands/dlkm_loader/dlkm_loader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-29T16:40:18Z",
+      "side": 1,
+      "message": "hmm, actually it doesn\u0027t have the behavior regarding loading vendor kernel modules by `ro.boot.ramdisk_hotswapped` because there was `return` in the condition about `ro.boot.ramdisk_hotswapped`, I just changed return to else to set the sysprop anyways.\n\nso does it mean the original behavior also has problem? if so, i can fix it in another CL and bug.",
+      "parentUuid": "49062fc4_0a5b71d6",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "e3b0dc301a848db46c2d54b1051f73b5eac96366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
