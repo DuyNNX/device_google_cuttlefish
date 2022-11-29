@@ -29,8 +29,8 @@ cc_library_host_static {
         "instance_record.cpp",
         "selector_cmdline_parser.cpp",
         "selector_constants.cpp",
-        "selector_flags_parser.cpp",
         "selector_option_parser_utils.cpp",
+        "selector_start_flags_parser.cpp",
     ],
     defaults: ["cvd_lib_defaults"],
 }
