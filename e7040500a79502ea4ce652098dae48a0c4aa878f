@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62a1f1a_b4d6ced6",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-29T05:54:49Z",
+      "side": 1,
+      "message": "Followed code in device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp, but not sure about the exact value yet.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "e7040500a79502ea4ce652098dae48a0c4aa878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
