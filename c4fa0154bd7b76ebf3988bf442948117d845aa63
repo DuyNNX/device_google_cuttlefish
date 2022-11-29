@@ -39,6 +39,52 @@
       "message": "Looks good to me. I guess, however, seeing the scope of the change, it might be better to be \"Resolved\" manually after all that are involved double-check.",
       "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4d089b_1156d50f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T00:09:35Z",
+      "side": 1,
+      "message": "This loads `FLAGS_start_webrtc` here, but `SetDefaultFlagsForQemu`/`SetDefaultFlagsForCrosvm` are set lower down in the fucntion, which can potentially modify `FLAGS_start_webrtc`.\n\n`start_webrtc_vec[0]` is referenced below, but any changes to `FLAGS_start_webrtc` from `SetDefaultFlagsFor...` can\u0027t affect `start_webrtc_vec`.",
+      "range": {
+        "startLine": 1428,
+        "startChar": 6,
+        "endLine": 1428,
+        "endChar": 24
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97f2054_4d1f01d8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-29T00:09:35Z",
+      "side": 1,
+      "message": "@jemoreira@google.com should this be \"if any member of `start_webrtc_vec` is true\" rather than specifically the first instance?",
+      "range": {
+        "startLine": 1478,
+        "startChar": 8,
+        "endLine": 1478,
+        "endChar": 27
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
