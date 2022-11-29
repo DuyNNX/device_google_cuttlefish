@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea0beb5_cf03d8ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T20:46:11Z",
+      "side": 1,
+      "message": "Sorry for the typo. It should be in another CL, not this one. Thanks!",
+      "parentUuid": "0b2e8e75_cfd7bb2f",
+      "range": {
+        "startLine": 7,
+        "startChar": 85,
+        "endLine": 7,
+        "endChar": 108
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95cbfcf0_f18d46c8",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56533a03_0939cf9e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T20:46:11Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t noticed SetDefaultFlagsForQemu/SetDefaultFlagsForCrosvm are lower down.\n\nI moved this line lower after SetDefaultFlagsForQemu/SetDefaultFlagsForCrosvm.",
+      "parentUuid": "4e4d089b_1156d50f",
+      "range": {
+        "startLine": 1428,
+        "startChar": 6,
+        "endLine": 1428,
+        "endChar": 24
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d97f2054_4d1f01d8",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-29T00:09:35Z",
       "side": 1,
       "message": "@jemoreira@google.com should this be \"if any member of `start_webrtc_vec` is true\" rather than specifically the first instance?",
+      "range": {
+        "startLine": 1478,
+        "startChar": 8,
+        "endLine": 1478,
+        "endChar": 27
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d8c7c7_bbf8c135",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T20:46:11Z",
+      "side": 1,
+      "message": "I changed the code to \"if any member of start_webrtc_vec is true\". But still need Jorge to confirm this part: if we have multi-devices, how to decide start_webrtc_sig_server based on multiple start_webtrc values?",
+      "parentUuid": "d97f2054_4d1f01d8",
       "range": {
         "startLine": 1478,
         "startChar": 8,
