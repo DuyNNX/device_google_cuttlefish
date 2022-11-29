@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bf9b2a_45cc228f",
+        "filename": "host/commands/modem_simulator/call_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-29T01:03:29Z",
+      "side": 1,
+      "message": "even in this case, we don\u0027t need to search index which is more than 20?",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "aa9ed6e73b64cde7796de017109cd380b5faf3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
