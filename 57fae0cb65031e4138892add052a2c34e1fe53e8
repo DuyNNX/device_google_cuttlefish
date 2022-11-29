@@ -46,6 +46,30 @@
       },
       "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3c4b7f_ec7b1442",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-29T01:27:35Z",
+      "side": 0,
+      "message": "Here uses grub image for arm64.\nhttps://source.corp.google.com/aosp-master/device/google/cuttlefish/host/libs/config/data_image.cpp;l\u003d428\n\nnit : I couldn\u0027t use grub boot flow for openwrt arm64 images, so want to use legacy flow instead currently.",
+      "parentUuid": "234fe86c_ed3a2d86",
+      "range": {
+        "startLine": 1263,
+        "startChar": 10,
+        "endLine": 1263,
+        "endChar": 53
+      },
+      "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
