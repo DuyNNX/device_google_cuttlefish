@@ -22,6 +22,30 @@
       },
       "revId": "e7040500a79502ea4ce652098dae48a0c4aa878f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7bb099_54525f7b",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-29T06:09:59Z",
+      "side": 1,
+      "message": "Check it\u0027s the right exit code.",
+      "parentUuid": "d62a1f1a_b4d6ced6",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "e7040500a79502ea4ce652098dae48a0c4aa878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
