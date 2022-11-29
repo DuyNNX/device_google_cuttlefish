@@ -283,7 +283,7 @@ class InitializeDataImageImpl : public InitializeDataImage {
       return DataImageAction::kCreateImage;
     }
     if (GetFsType(data_path_.Path()) != config_.userdata_format()) {
-      CF_EXPECT(config_.data_policy() == kDataPolicyResizeUpTo,
+      CF_EXPECT(config_.data_policy() != kDataPolicyResizeUpTo,
                 "Changing the fs format is incompatible with -data_policy="
                     << kDataPolicyResizeUpTo);
       return DataImageAction::kCreateImage;
