@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7620615_286368ac",
+        "filename": "guest/commands/dlkm_loader/dlkm_loader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-29T12:20:11Z",
+      "side": 1,
+      "message": "What\u0027s the reasoning for guarding the load + check on hotswap being true?\n\nThe verification should be run regardless of the hotswap. Either way - the vendor_dlkm partition has kernel modules so they should be verified to have loaded.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "e3b0dc301a848db46c2d54b1051f73b5eac96366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
