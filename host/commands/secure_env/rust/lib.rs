@@ -2,18 +2,21 @@
 
 extern crate alloc;
 
-use kmr_common::{crypto, Error};
+use kmr_common::crypto::{ec, ec::CoseKeyPurpose, Ec, Hkdf, KeyMaterial, Rng};
+use kmr_common::{crypto, explicit, rpc_err, vec_try, Error};
 use kmr_crypto_boring::{
     aes::BoringAes, aes_cmac::BoringAesCmac, des::BoringDes, ec::BoringEc, eq::BoringEq,
     hmac::BoringHmac, rng::BoringRng, rsa::BoringRsa,
 };
 use kmr_ta::device::{
-    BootloaderDone, Implementation, NoOpRetrieveRpcArtifacts, RetrieveKeyMaterial,
-    TrustedPresenceUnsupported,
+    BootloaderDone, CsrSigningAlgorithm, DiceInfo, Implementation, PubDiceArtifacts,
+    RetrieveKeyMaterial, RetrieveRpcArtifacts, RpcV2Req, TrustedPresenceUnsupported,
 };
 use kmr_ta::{HardwareInfo, KeyMintTa, RpcInfo, RpcInfoV3};
-use kmr_wire::keymint::SecurityLevel;
+use kmr_wire::coset::{iana, CoseSign1Builder, HeaderBuilder};
+use kmr_wire::keymint::{Digest, SecurityLevel};
 use kmr_wire::rpc::MINIMUM_SUPPORTED_KEYS_IN_CSR;
+use kmr_wire::{cbor::cbor, cbor::value::Value, coset::AsCborValue, CborError};
 use libc::c_int;
 use log::{debug, error, info};
 use std::io::{Read, Write};
@@ -93,7 +96,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         // No support for converting previous implementation's keyblobs.
         legacy_key: None,
         // TODO (b/260601375): add TPM-backed implementation
-        rpc: &NoOpRetrieveRpcArtifacts,
+        rpc: &mut SoftRetrieveRpcArtifacts::new(),
     };
     let mut ta = KeyMintTa::new(hw_info, RpcInfo::V3(rpc_info_v3), imp, dev);
 
@@ -164,5 +167,137 @@ impl RetrieveKeyMaterial for SoftwareKeys {
     fn unique_id_hbk(&self, _ckdf: &dyn crypto::Ckdf) -> Result<crypto::hmac::Key, Error> {
         // Matches value used in system/keymaster/contexts/pure_soft_keymaster_context.cpp.
         crypto::hmac::Key::new_from(b"MustBeRandomBits")
+    }
+}
+
+/// Software implementation of `RetrieveRpcArtifacts` trait (only for IRPC V3 for now).
+struct SoftRetrieveRpcArtifacts {
+    dice_artifacts: Option<(DiceInfo, crypto::ec::Key)>,
+}
+
+impl RetrieveRpcArtifacts for SoftRetrieveRpcArtifacts {
+    fn derive_bytes_from_hbk(&self, context: &[u8]) -> Result<Vec<u8>, Error> {
+        let mut rng = BoringRng::default();
+        let mut soft_key = vec_try![0; 32]?;
+        rng.fill_bytes(&mut soft_key);
+
+        let hkdf = BoringHmac;
+        hkdf.hkdf(&[], &soft_key, context, 32)
+    }
+
+    fn get_dice_info<'a>(&mut self, _test_mode: bool) -> Result<DiceInfo, Error> {
+        if self.dice_artifacts.is_none() {
+            self.generate_dice_artifacts(false /*test mode*/)?;
+        }
+        // Safe to unwrap because we generated the dice artifacts if it was none.
+        let (dice_info, _) = self.dice_artifacts.as_ref().unwrap();
+        Ok(dice_info.clone())
+    }
+
+    fn sign_data<'a>(
+        &self,
+        ec: &dyn crypto::Ec,
+        data: &[u8],
+        _rpc_v2: Option<RpcV2Req<'a>>,
+    ) -> Result<Vec<u8>, Error> {
+        // DICE artifacts should have been initialized via `get_dice_info` by the time this
+        // method is called.
+        let (dice_info, private_key) = if let Some(dice_artifacts) = &self.dice_artifacts {
+            (dice_artifacts.0.clone(), dice_artifacts.1.clone())
+        } else {
+            return Err(rpc_err!(Failed, "BCC is not initialized."));
+        };
+        let mut op = match dice_info.signing_algorithm {
+            CsrSigningAlgorithm::ES256 => ec.begin_sign(private_key.into(), Digest::Sha256)?,
+            CsrSigningAlgorithm::EdDSA => ec.begin_sign(private_key.into(), Digest::None)?,
+        };
+        op.update(data)?;
+        op.finish()
+    }
+}
+
+impl SoftRetrieveRpcArtifacts {
+    fn new() -> Self {
+        SoftRetrieveRpcArtifacts { dice_artifacts: None }
+    }
+
+    fn generate_dice_artifacts(&mut self, _test_mode: bool) -> Result<(), Error> {
+        let secret = self.derive_bytes_from_hbk(b"Device Key Seed")?;
+        let cdi_leaf_key = ec::import_raw_ed25519_key(&secret)?;
+        let ec = BoringEc::default();
+        let (pub_cose_key, private_key) =
+            if let KeyMaterial::Ec(curve, curve_type, key) = cdi_leaf_key {
+                (
+                    key.public_cose_key(
+                        &ec,
+                        curve,
+                        curve_type,
+                        CoseKeyPurpose::Sign,
+                        None,
+                        false, /*test mode*/
+                    )?,
+                    key,
+                )
+            } else {
+                return Err(rpc_err!(
+                    Failed,
+                    "expected the Ec variant of KeyMaterial for the cdi leaf key."
+                ));
+            };
+
+        let cose_key_cbor = pub_cose_key.to_cbor_value().map_err(CborError::from)?;
+        let cose_key_cbor_data = kmr_ta::rkp::serialize_cbor(&cose_key_cbor)?;
+
+        // Key Usage = `keyCertSign` as per RFC 5280 Section 4.2.1.3
+        let key_usage = Value::Bytes(vec_try![0x20]?);
+
+        // Construct `DiceChainEntryPayload`
+        let dice_chain_entry_payload = cbor!({
+            // Issuer
+            1 => Value::Text(String::from("Issuer")),
+            // Subject
+            2 => Value::Text(String::from("Subject")),
+            // Subject public key
+            -4670552 => Value::Bytes(cose_key_cbor_data),
+            // Key Usage field contains a CBOR byte string of the bits which correspond
+            // to `keyCertSign` as per RFC 5280 Section 4.2.1.3 (in little-endian byte order)
+            -4670553 => key_usage,
+        })?;
+
+        let dice_chain_entry_payload_data = kmr_ta::rkp::serialize_cbor(&dice_chain_entry_payload)?;
+
+        // Construct `DiceChainEntry`
+        let protected = HeaderBuilder::new().algorithm(iana::Algorithm::EdDSA).build();
+        let dice_chain_entry = CoseSign1Builder::new()
+            .protected(protected)
+            .payload(dice_chain_entry_payload_data)
+            .try_create_signature(&[], |input| -> Result<Vec<u8>, Error> {
+                let mut op = ec.begin_sign(private_key.clone(), Digest::None)?;
+                op.update(input)?;
+                op.finish()
+            })?
+            .build();
+        let dice_chain_entry_cbor = dice_chain_entry.to_cbor_value().map_err(CborError::from)?;
+
+        // Construct `DiceCertChain`
+        let dice_cert_chain = cbor!([cose_key_cbor, dice_chain_entry_cbor,])?;
+
+        let dice_cert_chain_data = kmr_ta::rkp::serialize_cbor(&dice_cert_chain)?;
+
+        // Construct `UdsCerts` as an empty cbor map
+        let uds_certs_data = kmr_ta::rkp::serialize_cbor(&cbor!({})?)?;
+
+        let pub_dice_artifacts =
+            PubDiceArtifacts { dice_cert_chain: dice_cert_chain_data, uds_certs: uds_certs_data };
+
+        let dice_info = DiceInfo {
+            pub_dice_artifacts,
+            signing_algorithm: CsrSigningAlgorithm::EdDSA,
+            rpc_v2_test_cdi_priv: None,
+        };
+
+        self.dice_artifacts = Some((dice_info, explicit!(private_key)?));
+
+        Ok(())
     }
 }
