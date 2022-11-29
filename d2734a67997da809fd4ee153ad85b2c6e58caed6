@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f062f8_e9dfc7f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-29T01:17:13Z",
+      "side": 1,
+      "message": "I think bt and wifi configuration is per group, not per instance. Can you share more detail about vectorizing these flags?",
+      "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
