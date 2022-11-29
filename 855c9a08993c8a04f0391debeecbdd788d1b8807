@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ed27794_ecd14d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T22:02:42Z",
+      "side": 1,
+      "message": "Waiting for Jorge\u0027s answer. I will rollback sig_server_headers_file change once I get confirm from Jorge.",
+      "parentUuid": "e802dac5_9e773de5",
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80478076_10904439",
         "filename": "host/commands/display/main.cpp",
         "patchSetId": 13
@@ -49,6 +67,30 @@
       "writtenOn": "2022-11-29T02:02:17Z",
       "side": 1,
       "message": "To stay consistent with the other behavior in this executable, this should use the instance with number `FLAGS_instance_num`.\n\nWhile you\u0027re here, please add a `TODO(b/260649774)` comment to make this more consistent.",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a74c75_89bef1c5",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80478076_10904439",
       "range": {
         "startLine": 92,
         "startChar": 18,
@@ -72,6 +114,30 @@
       "writtenOn": "2022-11-29T02:02:17Z",
       "side": 1,
       "message": "While you\u0027re here, please add a `TODO(b/260649774)` comment to make this more consistent.",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522486a2_b36bd9da",
+        "filename": "host/commands/health/health.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-29T22:02:42Z",
+      "side": 1,
+      "message": "Done. Since there is no FLAGS_instance_number, I use env variable which is from cuttlefish::GetInstance().",
+      "parentUuid": "d1450347_b451ee65",
       "range": {
         "startLine": 90,
         "startChar": 18,
