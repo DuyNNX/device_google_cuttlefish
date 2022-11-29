@@ -2,17 +2,18 @@
 
 extern crate alloc;
 
-use kmr_common::{crypto, Error};
+use kmr_common::crypto::{ec::CoseKeyPurpose, Ec, Hkdf, KeyMaterial, Rng};
+use kmr_common::{crypto, rpc_err, vec_try, Error};
 use kmr_crypto_boring::{
     aes::BoringAes, aes_cmac::BoringAesCmac, des::BoringDes, ec::BoringEc, eq::BoringEq,
     hmac::BoringHmac, rng::BoringRng, rsa::BoringRsa,
 };
 use kmr_ta::device::{
-    BootloaderDone, Implementation, NoOpRetrieveRpcArtifacts, RetrieveKeyMaterial,
-    TrustedPresenceUnsupported,
+    BootloaderDone, CsrSigningAlgorithm, DiceInfo, Implementation, NoOpRetrieveRpcArtifacts,
+    RetrieveKeyMaterial, RetrieveRpcArtifacts, RpcV2Req, TrustedPresenceUnsupported,
 };
 use kmr_ta::{HardwareInfo, KeyMintTa, RpcInfo, RpcInfoV3};
-use kmr_wire::keymint::SecurityLevel;
+use kmr_wire::keymint::{Digest, SecurityLevel};
 use kmr_wire::rpc::MINIMUM_SUPPORTED_KEYS_IN_CSR;
 use libc::c_int;
 use log::{debug, error, info};
@@ -164,5 +165,76 @@ impl RetrieveKeyMaterial for SoftwareKeys {
     fn unique_id_hbk(&self, _ckdf: &dyn crypto::Ckdf) -> Result<crypto::hmac::Key, Error> {
         // Matches value used in system/keymaster/contexts/pure_soft_keymaster_context.cpp.
         crypto::hmac::Key::new_from(b"MustBeRandomBits")
+    }
+}
+
+/// Software implementation of `RetrieveRpcArtifacts` trait (only for IRPC V3 for now).
+struct SoftRetrieveRpcArtifacts {
+    dice_artifacts: Option<(DiceInfo, crypto::ec::Key)>,
+}
+
+impl RetrieveRpcArtifacts for SoftRetrieveRpcArtifacts {
+    fn derive_hbk_for_hmac(&self, context: &[u8]) -> Result<crypto::hmac::Key, Error> {
+        let mut rng = BoringRng::default();
+        let mut key = vec_try![0; 32]?;
+        rng.fill_bytes(&mut key);
+
+        let hkdf = BoringHmac;
+        let hmac_key = hkdf.hkdf(&[], &key, context, 32)?;
+        Ok(crypto::hmac::Key(hmac_key))
+    }
+
+    fn get_dice_info<'a>(&self, test_mode: bool) -> Result<DiceInfo, Error> {
+        if self.dice_artifacts.is_none() {
+            self.generate_dice_artifacts(test_mode)?;
+        }
+        // Safe to unwrap because we generated the dice artifacts if none.
+        let (dice_info, _) = self.dice_artifacts.as_ref().unwrap();
+        Ok(dice_info.clone())
+    }
+
+    fn sign_data<'a>(
+        &self,
+        ec: &dyn crypto::Ec,
+        data: &[u8],
+        _rpc_v2: Option<RpcV2Req<'a>>,
+    ) -> Result<Vec<u8>, Error> {
+        // DICE artifacts should have been initialized via `get_dice_info` by the time this
+        // method is called.
+        let (dice_info, private_key) = if let Some(dice_artifacts) = &self.dice_artifacts {
+            (dice_artifacts.0.clone(), dice_artifacts.1.clone())
+        } else {
+            return Err(rpc_err!(Failed, "BCC is not initialized."));
+        };
+        let mut op = match dice_info.signing_algorithm {
+            CsrSigningAlgorithm::ES256 => ec.begin_sign(private_key.into(), Digest::Sha256)?,
+            CsrSigningAlgorithm::EdDSA => ec.begin_sign(private_key.into(), Digest::None)?,
+        };
+        op.update(data)?;
+        op.finish()
+    }
+}
+
+impl SoftRetrieveRpcArtifacts {
+    fn generate_dice_artifacts(&self, test_mode: bool) -> Result<(), Error> {
+        // TODO: use the equivalent of `ED25519_keypair_from_seed` in order to get the same key
+        // material during every boot
+        let ec = BoringEc::default();
+        let mut rng = BoringRng::default();
+        let cdi_leaf_key = ec.generate_ed25519_key(&mut rng, &[])?;
+        let (_pub_cose_key, _private_key) = if let KeyMaterial::Ec(curve, curve_type, key) =
+            cdi_leaf_key
+        {
+            (
+                key.public_cose_key(&ec, curve, curve_type, CoseKeyPurpose::Sign, None, test_mode)?,
+                key,
+            )
+        } else {
+            return Err(rpc_err!(
+                Failed,
+                "expected the Ec variant of KeyMaterial for the cdi leaf key."
+            ));
+        };
+        Ok(())
     }
 }
