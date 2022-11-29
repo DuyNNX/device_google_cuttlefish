@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/commands/cvd/unittests/selector/selector_parser_names_test_helper.h"
+#include "host/commands/cvd/unittests/selector/parser_names_helper.h"
 
 #include <sys/types.h>
 #include <unistd.h>
@@ -34,7 +34,7 @@ void ValidNamesTest::Init() {
   auto [input, expected_output] = GetParam();
   selector_args_ = android::base::Tokenize(input, " ");
   expected_output_ = std::move(expected_output);
-  auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+  auto parse_result = SelectorStartFlagsParser::ConductSelectFlagsParser(
       uid, selector_args_, Args{}, Envs{});
   if (parse_result.ok()) {
     parser_ = std::move(*parse_result);
@@ -45,7 +45,7 @@ InvalidNamesTest::InvalidNamesTest() {
   const uid_t uid = getuid();
   auto input = GetParam();
   auto selector_args = android::base::Tokenize(input, " ");
-  auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+  auto parse_result = SelectorStartFlagsParser::ConductSelectFlagsParser(
       uid, selector_args, Args{}, Envs{});
   if (parse_result.ok()) {
     parser_ = std::move(*parse_result);

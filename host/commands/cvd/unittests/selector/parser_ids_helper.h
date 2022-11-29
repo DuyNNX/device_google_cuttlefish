@@ -18,7 +18,6 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 #include <gtest/gtest.h>
@@ -31,32 +30,24 @@ namespace selector {
 using Envs = std::unordered_map<std::string, std::string>;
 using Args = std::vector<std::string>;
 
-struct ExpectedOutput {
-  std::optional<std::vector<std::string>> names;
-  std::optional<std::string> group_name;
-  std::optional<std::vector<std::string>> per_instance_names;
+struct InstanceIdTestInput {
+  std::string input_args;
+  std::optional<std::string> cuttlefish_instance;
+  std::optional<std::vector<unsigned>> expected_ids;
+  unsigned requested_num_instances;
+  bool expected_result;
 };
 
-struct InputOutput {
-  std::string input;
-  ExpectedOutput expected;
-};
-
-class ValidNamesTest : public testing::TestWithParam<InputOutput> {
+class InstanceIdTest : public testing::TestWithParam<InstanceIdTestInput> {
  protected:
-  ValidNamesTest();
-  void Init();
+  InstanceIdTest();
 
-  std::vector<std::string> selector_args_;
-  ExpectedOutput expected_output_;
-  std::optional<SelectorFlagsParser> parser_;
-};
-
-class InvalidNamesTest : public testing::TestWithParam<std::string> {
- protected:
-  InvalidNamesTest();
-
-  std::optional<SelectorFlagsParser> parser_;
+  bool expected_result_;
+  unsigned requested_num_instances_;
+  std::optional<std::vector<unsigned>> expected_ids_;
+  std::unordered_map<std::string, std::string> envs_;
+  std::optional<SelectorStartFlagsParser> parser_;
+  Result<CommandAndSelectorArguments> flag_separation_result_;
 };
 
 }  // namespace selector
