@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5777d56_5769f9f3",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-29T06:51:19Z",
+      "side": 1,
+      "message": "Your way looks good to me. I\u0027ll extract them.",
+      "parentUuid": "35e1592c_7ae0e89a",
+      "range": {
+        "startLine": 42,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "e7040500a79502ea4ce652098dae48a0c4aa878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d62a1f1a_b4d6ced6",
         "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
         "patchSetId": 1
