@@ -101,7 +101,7 @@ class CreationAnalyzer {
   };
 
   static Result<GroupCreationInfo> Analyze(
-      const std::string& cmd, const CreationAnalyzerParam& param,
+      const CreationAnalyzerParam& param,
       const std::optional<ucred>& credential,
       const InstanceDatabase& instance_database,
       InstanceLockFileManager& instance_lock_file_manager);
