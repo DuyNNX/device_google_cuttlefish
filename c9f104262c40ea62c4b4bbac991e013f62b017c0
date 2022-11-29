@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d41bc7c_b2e4a6d6",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-29T03:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a177a545_947bc721",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "c9f104262c40ea62c4b4bbac991e013f62b017c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a021151_739b81a3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-29T01:25:36Z",
       "side": 1,
       "message": "What do you think of making these return `std::unique_ptr\u003cUniqueResourceAllocator\u003e` instances, and making `UniqueResourceAllocator` unmovable? There\u0027s a danger of dangling references from `Reservation` (with either pointers or `reference_wrapper`) if the `Reservation` outlives the pool.\n\nMaking it unmovable and returned in a `std::unique_ptr` doesn\u0027t cover all of the dangling references, but it safe to put a `std::unique_ptr\u003cUniqueResourceAllocator\u003e` as a member of another type while it\u0027s easy to accidentally get a move by putting a `UniqueResourceAllocator` as a member of another movable type.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "c9f104262c40ea62c4b4bbac991e013f62b017c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58479fba_bf77083a",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-29T03:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a021151_739b81a3",
       "range": {
         "startLine": 100,
         "startChar": 0,
