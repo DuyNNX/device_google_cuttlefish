@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4914e7_f3fcfabb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-11-29T09:09:29Z",
+      "side": 1,
+      "message": "Fixed in aosp/2319180",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "2b04f5db8653d2cdbfab5c0658090cee89b10d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
