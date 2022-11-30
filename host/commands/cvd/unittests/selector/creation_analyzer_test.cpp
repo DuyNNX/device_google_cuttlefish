@@ -188,8 +188,6 @@ INSTANTIATE_TEST_SUITE_P(CvdCreationInfo, ValidSubCmdTest,
  * Database.
  */
 TEST(AutoHomeTest, DefaultFailAtSecondTrialTest) {
-  using Args = std::vector<std::string>;
-  using Envs = std::unordered_map<std::string, std::string>;
   auto android_host_out = StringFromEnv("ANDROID_HOST_OUT", ".");
   if (android_host_out.empty()) {
     GTEST_SKIP() << "This test requires ANDROID_HOST_OUT to be set";
@@ -223,8 +221,6 @@ TEST(AutoHomeTest, DefaultFailAtSecondTrialTest) {
 }
 
 TEST(AutoHomeTest, DefaultFollowedByNonDefaultTest) {
-  using Args = std::vector<std::string>;
-  using Envs = std::unordered_map<std::string, std::string>;
   auto android_host_out = StringFromEnv("ANDROID_HOST_OUT", ".");
   if (android_host_out.empty()) {
     GTEST_SKIP() << "This test requires ANDROID_HOST_OUT to be set";
