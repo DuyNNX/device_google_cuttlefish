@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9419bbea_aa9b1b96",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-30T01:08:54Z",
+      "side": 1,
+      "message": "nit : Even this looks good here and not exceeding the line,when I ran \n```\nrepo upload --cbr .\n```\nIt reported faile and suggested correction for this file and flags.cc.\nI\u0027d highly recommend running the previous command , such a time saver.",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "450dd1e8f61d6e7fd90f4aa038137288da890c75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
