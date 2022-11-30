@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d22a79_7a5b43c1",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-30T04:14:10Z",
+      "side": 1,
+      "message": "Since the dependency problem of ProcessRestarter, I extract a method to CrosvmBuilder instead.",
+      "parentUuid": "b20a74a6_5c4dbeb0",
+      "range": {
+        "startLine": 42,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "e7040500a79502ea4ce652098dae48a0c4aa878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62a1f1a_b4d6ced6",
