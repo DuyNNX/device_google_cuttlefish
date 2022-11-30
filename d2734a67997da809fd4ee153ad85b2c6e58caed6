@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67673279_3e5e8293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-30T23:22:12Z",
+      "side": 1,
+      "message": "Agree with this. Wifi and bluetooth are shared between instances.",
+      "parentUuid": "b5f062f8_e9dfc7f2",
+      "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7c6309_8659fc07",
         "filename": "host/commands/run_cvd/launch/root_canal.cpp",
         "patchSetId": 3
