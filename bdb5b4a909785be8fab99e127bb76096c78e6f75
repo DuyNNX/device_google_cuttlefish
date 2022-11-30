@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc674be_178e77e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-30T17:38:52Z",
+      "side": 1,
+      "message": "This is the wrong fix. system_dlkm is just one such affected module, and this module is only needed for dma-buf allocations, which early boot and recovery doesn\u0027t need. Please figure out why this module is not being loaded during second-stage init.",
+      "revId": "bdb5b4a909785be8fab99e127bb76096c78e6f75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd81f06_e9052b02",
