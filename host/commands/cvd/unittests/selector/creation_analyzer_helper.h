@@ -26,12 +26,10 @@
 #include <gtest/gtest.h>
 
 #include "host/commands/cvd/selector/creation_analyzer.h"
+#include "host/commands/cvd/selector/selector_types.h"
 
 namespace cuttlefish {
 namespace selector {
-
-using Envs = std::unordered_map<std::string, std::string>;
-using Args = std::vector<std::string>;
 
 struct OutputInfo {
   std::string home;
