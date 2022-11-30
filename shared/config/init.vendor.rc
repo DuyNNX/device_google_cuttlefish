@@ -15,6 +15,14 @@ on early-init
     setprop hypervisor.memory_reclaim.supported ${ro.boot.hypervisor.vm.supported}
 
     start metrics_helper
+
+    # FIXME: Remove this hack. It is fragile.
+    insmod /system/lib/modules/5.15.80-android14-5-00807-gf5ea8b2710cc-ab9342608/kernel/net/rfkill/rfkill.ko
+    insmod /system/lib/modules/5.15.80-android14-5-00807-gf5ea8b2710cc-ab9342608/kernel/net/bluetooth/bluetooth.ko
+    insmod /system/lib/modules/5.15.80-android14-5-00807-gf5ea8b2710cc-ab9342608/kernel/drivers/bluetooth/btbcm.ko
+    insmod /system/lib/modules/5.15.80-android14-5-00807-gf5ea8b2710cc-ab9342608/kernel/drivers/net/can/dev/can-dev.ko
+    insmod /system/lib/modules/5.15.80-android14-5-00807-gf5ea8b2710cc-ab9342608/kernel/lib/crypto/libarc4.ko
+
     # start module load in the background
     start vendor.dlkm_loader
 
