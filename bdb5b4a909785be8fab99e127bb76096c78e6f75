@@ -16,6 +16,29 @@
       "message": "To be verified.",
       "revId": "bdb5b4a909785be8fab99e127bb76096c78e6f75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd81f06_e9052b02",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-30T13:14:18Z",
+      "side": 1,
+      "message": "Howard, how did this get past presubmit? I imagine the kernel update should have triggered a boot failure without this change.",
+      "range": {
+        "startLine": 347,
+        "startChar": 32,
+        "endLine": 347,
+        "endChar": 48
+      },
+      "revId": "bdb5b4a909785be8fab99e127bb76096c78e6f75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
