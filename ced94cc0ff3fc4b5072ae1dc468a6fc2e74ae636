@@ -22,6 +22,30 @@
       },
       "revId": "ced94cc0ff3fc4b5072ae1dc468a6fc2e74ae636",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d6b146_4d241317",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-30T20:43:16Z",
+      "side": 0,
+      "message": "Sorry, I think I missed this line of change. Fixed.",
+      "parentUuid": "a55fa9d9_0a556d47",
+      "range": {
+        "startLine": 738,
+        "startChar": 9,
+        "endLine": 738,
+        "endChar": 16
+      },
+      "revId": "ced94cc0ff3fc4b5072ae1dc468a6fc2e74ae636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
