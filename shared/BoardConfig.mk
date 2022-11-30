@@ -344,6 +344,7 @@ endif
 RAMDISK_KERNEL_MODULES :=       failover.ko \
                                 net_failover.ko \
                                 nd_virtio.ko \
+                                system_heap.ko \
                                 virtio-rng.ko \
                                 virtio_net.ko \
                                 virtio_dma_buf.ko \
