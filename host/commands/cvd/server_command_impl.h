@@ -26,23 +26,15 @@
 #include "cvd_server.pb.h"
 
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/selector/selector_types.h"
 #include "host/commands/cvd/server_client.h"
 
 namespace cuttlefish {
 namespace cvd_cmd_impl {
 
-// methods shared by CvdCommandHandler and CvdStartCommandHandler
+using Envs = selector::Envs;
 
-using Envs = std::unordered_map<std::string, std::string>;
-struct CommandInvocationInfo {
-  std::string command;
-  std::string bin;
-  std::string home;
-  std::string host_artifacts_path;
-  uid_t uid;
-  std::vector<std::string> args;
-  Envs envs;
-};
+// methods shared by CvdCommandHandler and CvdStartCommandHandler
 
 cuttlefish::cvd::Response ResponseFromSiginfo(siginfo_t infop);
 
@@ -52,6 +44,15 @@ struct PreconditionVerification {
 };
 PreconditionVerification VerifyPrecondition(const RequestWithStdio& request);
 
+struct CommandInvocationInfo {
+  std::string command;
+  std::string bin;
+  std::string home;
+  std::string host_artifacts_path;
+  uid_t uid;
+  std::vector<std::string> args;
+  Envs envs;
+};
 std::optional<CommandInvocationInfo> ExtractInfo(
     const std::map<std::string, std::string>& command_to_binary_map,
     const RequestWithStdio& request);
