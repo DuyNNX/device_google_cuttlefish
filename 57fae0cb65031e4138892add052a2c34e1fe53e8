@@ -118,6 +118,30 @@
       },
       "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e891648_accfeb14",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-30T09:56:43Z",
+      "side": 0,
+      "message": "\u003e I don\u0027t have any reasons for using legacy flow, if u-boot flow works. But it didn\u0027t work when I tested it with arm64 images locally.\n\u003e How about deleting this line, and filing a bug with writing a TODO comment instead\n\nI\u0027m agree with that, you can fill it on me, so I will take a look",
+      "parentUuid": "d1014ef7_e1c75281",
+      "range": {
+        "startLine": 1263,
+        "startChar": 10,
+        "endLine": 1263,
+        "endChar": 53
+      },
+      "revId": "57fae0cb65031e4138892add052a2c34e1fe53e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
