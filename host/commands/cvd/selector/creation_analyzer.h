@@ -29,35 +29,11 @@
 #include "host/commands/cvd/instance_lock.h"
 #include "host/commands/cvd/selector/instance_database.h"
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
+#include "host/commands/cvd/selector/selector_start_flags_parser.h"
+#include "host/commands/cvd/selector/selector_types.h"
 
 namespace cuttlefish {
 namespace selector {
-
-struct PerInstanceInfo {
-  // for the sake of std::vector::emplace_back
-  PerInstanceInfo(const unsigned id, const std::string& per_instance_name,
-                  InstanceLockFile&& instance_file_lock)
-      : instance_id_(id),
-        per_instance_name_(per_instance_name),
-        instance_file_lock_(std::move(instance_file_lock)) {}
-  const unsigned instance_id_;
-  const std::string per_instance_name_;
-  InstanceLockFile instance_file_lock_;
-};
-
-/**
- * Creation is currently group by group
- *
- * If you want one instance, you should create a group with one instance.
- */
-struct GroupCreationInfo {
-  std::string home;
-  std::string host_artifacts_path;  ///< e.g. out/host/linux-x86
-  std::string group_name;
-  std::vector<PerInstanceInfo> instances;
-  std::vector<std::string> args;
-  std::unordered_map<std::string, std::string> envs;
-};
 
 /**
  * Instance IDs:

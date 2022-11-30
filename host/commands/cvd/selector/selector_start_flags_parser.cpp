@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "host/commands/cvd/selector/selector_cmdline_parser.h"
+#include "host/commands/cvd/selector/selector_start_flags_parser.h"
 
 #include <unistd.h>
 
@@ -29,6 +29,7 @@
 #include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/selector/selector_option_parser_utils.h"
+#include "host/commands/cvd/selector/selector_types.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/instance_nums.h"
 
@@ -210,8 +211,6 @@ SelectorStartFlagsParser::HandleNameOpts(
 }
 
 namespace {
-
-using Envs = std::unordered_map<std::string, std::string>;
 
 std::optional<unsigned> TryFromCuttlefishInstance(const Envs& envs) {
   if (!Contains(envs, kCuttlefishInstanceEnvVarName)) {

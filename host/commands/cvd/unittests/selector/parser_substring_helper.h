@@ -22,13 +22,11 @@
 
 #include <gtest/gtest.h>
 
-#include "host/commands/cvd/selector/selector_cmdline_parser.h"
+#include "host/commands/cvd/selector/selector_start_flags_parser.h"
+#include "host/commands/cvd/selector/selector_types.h"
 
 namespace cuttlefish {
 namespace selector {
-
-using Envs = std::unordered_map<std::string, std::string>;
-using Args = std::vector<std::string>;
 
 struct SubstringTestInput {
   std::string input_args;

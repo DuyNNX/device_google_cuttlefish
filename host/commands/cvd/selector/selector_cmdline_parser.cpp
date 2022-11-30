@@ -20,7 +20,6 @@
 #include <cctype>
 #include <deque>
 #include <iterator>
-#include <stack>
 
 namespace cuttlefish {
 namespace selector {
