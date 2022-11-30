@@ -22,6 +22,30 @@
       },
       "revId": "450dd1e8f61d6e7fd90f4aa038137288da890c75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af2ebfb_d5dc2606",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-30T02:22:26Z",
+      "side": 1,
+      "message": "Fixed flags.cc by running git clang-format --style\u003dfile HEAD^",
+      "parentUuid": "9419bbea_aa9b1b96",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "450dd1e8f61d6e7fd90f4aa038137288da890c75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
