@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55fa9d9_0a556d47",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-30T02:27:55Z",
+      "side": 0,
+      "message": "DO we need to change this into instance_.protected_vm",
+      "range": {
+        "startLine": 738,
+        "startChar": 9,
+        "endLine": 738,
+        "endChar": 16
+      },
+      "revId": "ced94cc0ff3fc4b5072ae1dc468a6fc2e74ae636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
