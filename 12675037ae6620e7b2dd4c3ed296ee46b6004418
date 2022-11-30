@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de40566_76b68032",
+        "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-30T22:27:44Z",
+      "side": 1,
+      "message": "nit: since `emplace_back` is calling the `std::unique_ptr` constructor anyway, this could be\n```\nlocal_instance_groups_.emplace_back(new_group);\n```\nAlternatively, `new_group` could be constructed with `std::make_unique` to combine the `LocalInstanceGroup` constructor and the `std::unique_ptr` constructor.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 54
+      },
+      "revId": "12675037ae6620e7b2dd4c3ed296ee46b6004418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

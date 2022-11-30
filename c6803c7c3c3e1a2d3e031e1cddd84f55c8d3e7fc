@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31b4a6b_f99993f0",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-30T22:27:44Z",
+      "side": 1,
+      "message": "Question: what\u0027s the distinction between the `PWD` environment variable and the working directory from `cvd::CommandRequest` in `RequestWithStdio`?",
+      "range": {
+        "startLine": 162,
+        "startChar": 58,
+        "endLine": 162,
+        "endChar": 61
+      },
+      "revId": "c6803c7c3c3e1a2d3e031e1cddd84f55c8d3e7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0c6e49_c2b65ca3",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-30T22:27:44Z",
+      "side": 1,
+      "message": "`StringFromEnv` returns the second argument if there is no environment variable defined matching the first argument. This means that we get the behavior of\n\n```\nclient-side \"HOME\" defined -\u003e return HOME value, even if empty string\nclient-side \"PWD\" defined -\u003e return PWD value, even if empty string\n\nserver-side \"HOME\" defined with a value -\u003e return HOME value\nserver-side \"HOME\" missing -\u003e return \".\"\nserver-side \"HOME\" defined but empty -\u003e continue\n\n\"PWD\" defined with a value -\u003e return PWD value\n\"PWD\" missing -\u003e return \".\"\n\"PWD\" defined but empty -\u003e return AbsolutePath(\".\")\n```\n\nThese defaults seem kind of weird, especially:\n\n- The client-side HOME is very likely to be provided\n- This function can technically return both \".\" and AbsolutePath(\".\") as defaults in different circumstances\n\nWhat happened to `SystemWideUserHome()` from aosp/2185776?",
+      "range": {
+        "startLine": 170,
+        "startChar": 49,
+        "endLine": 170,
+        "endChar": 52
+      },
+      "revId": "c6803c7c3c3e1a2d3e031e1cddd84f55c8d3e7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45910829_4e41a64a",
+        "filename": "host/commands/cvd/server_command_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-30T22:27:44Z",
+      "side": 1,
+      "message": "nit: can these functions be named after their outputs rather than their inputs?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 71
+      },
+      "revId": "c6803c7c3c3e1a2d3e031e1cddd84f55c8d3e7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bbd1fb_646b6bc0",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-30T22:27:44Z",
+      "side": 1,
+      "message": "Even if this is already verified, does it hurt to CF_EXPECT here? It means an implementation bug will cause a failure Result here, rather than the undefined behavior of accessing an empty optional.\n\n`CF_EXPECT` can [extract the contents](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/result.h;l\u003d175;drc\u003d6b59c40024e0845fd7f339424d13c7783f8e30a3) of `std::optional` instances.",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "c6803c7c3c3e1a2d3e031e1cddd84f55c8d3e7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
