@@ -61,6 +61,9 @@ impl kmr_ta::device::DeviceHmac for TpmHmac {
     fn hmac(&self, _imp: &dyn crypto::Hmac, data: &[u8]) -> Result<Vec<u8>, Error> {
         tpm_hmac(self.trm, data)
     }
+    fn get_hmac_key(&self) -> Option<crypto::hmac::Key> {
+        None
+    }
 }
 
 fn tpm_hmac(trm: *mut libc::c_void, data: &[u8]) -> Result<Vec<u8>, Error> {
