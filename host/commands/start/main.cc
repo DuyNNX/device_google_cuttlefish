@@ -24,6 +24,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/start/filesystem_explorer.h"
@@ -109,68 +110,102 @@ void WriteFiles(cuttlefish::FetcherConfig fetcher_config, cuttlefish::SharedFD o
   }
 }
 
-std::string ValidateMetricsConfirmation(std::string use_metrics) {
-  if (use_metrics == "") {
-    if (cuttlefish::CuttlefishConfig::ConfigExists()) {
-      auto config = cuttlefish::CuttlefishConfig::Get();
-      if (config) {
-        if (config->enable_metrics() == cuttlefish::CuttlefishConfig::kYes) {
-          use_metrics = "y";
-        } else if (config->enable_metrics() == cuttlefish::CuttlefishConfig::kNo) {
-          use_metrics = "n";
+std::string ValidateMetricsConfirmation(const std::string& input_use_metrics) {
+  std::string use_metrics = "";
+  auto instance_nums =
+      cuttlefish::InstanceNumsCalculator().FromGlobalGflags().Calculate();
+  CHECK(instance_nums.ok());
+  std::vector<std::string> use_metrics_vec = android::base::Split(input_use_metrics, ",");
+  std::string result_value = "";
+
+  int instance_index = 0;
+  for (const auto& num : *instance_nums) {
+    if (instance_index >= use_metrics_vec.size()) {
+      use_metrics = use_metrics_vec[0];
+    } else {
+      use_metrics = use_metrics_vec[instance_index];
+    }
+
+    if (use_metrics == "") {
+      if (cuttlefish::CuttlefishConfig::ConfigExists()) {
+        auto config = cuttlefish::CuttlefishConfig::Get();
+        if (config) {
+          auto instance = config->ForInstance(num);
+          if (instance.enable_metrics() == cuttlefish::CuttlefishConfig::kYes) {
+            use_metrics = "y";
+          } else if (instance.enable_metrics() == cuttlefish::CuttlefishConfig::kNo) {
+            use_metrics = "n";
+          }
         }
       }
     }
-  }
 
-  std::cout << "===================================================================\n";
-  std::cout << "NOTICE:\n\n";
-  std::cout << "By using this Android Virtual Device, you agree to\n";
-  std::cout << "Google Terms of Service (https://policies.google.com/terms).\n";
-  std::cout << "The Google Privacy Policy (https://policies.google.com/privacy)\n";
-  std::cout << "describes how Google handles information generated as you use\n";
-  std::cout << "Google Services.";
-  char ch = !use_metrics.empty() ? tolower(use_metrics.at(0)) : -1;
-  if (ch != 'n') {
-    if (use_metrics.empty()) {
-      std::cout << "\n===================================================================\n";
-      std::cout << "Automatically send diagnostic information to Google, such as crash\n";
-      std::cout << "reports and usage data from this Android Virtual Device. You can\n";
-      std::cout << "adjust this permission at any time by running\n";
-      std::cout << "\"launch_cvd -report_anonymous_usage_stats=n\". (Y/n)?:";
+    std::cout << "===================================================================\n";
+    std::cout << "NOTICE:\n\n";
+    std::cout << "By using this Android Virtual Device, you agree to\n";
+    std::cout << "Google Terms of Service (https://policies.google.com/terms).\n";
+    std::cout << "The Google Privacy Policy (https://policies.google.com/privacy)\n";
+    std::cout << "describes how Google handles information generated as you use\n";
+    std::cout << "Google Services.";
+    char ch = !use_metrics.empty() ? tolower(use_metrics.at(0)) : -1;
+
+    if (ch != 'n') {
+      if (use_metrics.empty()) {
+        std::cout << "\n===================================================================\n";
+        std::cout << "Automatically send diagnostic information to Google, such as crash\n";
+        std::cout << "reports and usage data from this Android Virtual Device. You can\n";
+        std::cout << "adjust this permission at any time by running\n";
+        std::cout << "\"launch_cvd -report_anonymous_usage_stats=n\". (Y/n)?:";
+      } else {
+        std::cout << " You can adjust the permission for sending\n";
+        std::cout << "diagnostic information to Google, such as crash reports and usage\n";
+        std::cout << "data from this Android Virtual Device, at any time by running\n";
+        std::cout << "\"launch_cvd -report_anonymous_usage_stats=n\"\n";
+        std::cout << "===================================================================\n\n";
+      }
     } else {
-      std::cout << " You can adjust the permission for sending\n";
-      std::cout << "diagnostic information to Google, such as crash reports and usage\n";
-      std::cout << "data from this Android Virtual Device, at any time by running\n";
-      std::cout << "\"launch_cvd -report_anonymous_usage_stats=n\"\n";
-      std::cout << "===================================================================\n\n";
+      std::cout << "\n===================================================================\n\n";
     }
-  } else {
-    std::cout << "\n===================================================================\n\n";
-  }
-  for (;;) {
-    switch (ch) {
-      case 0:
-      case '\r':
-      case '\n':
-      case 'y':
-        return "y";
-      case 'n':
-        return "n";
-      default:
-        std::cout << "Must accept/reject anonymous usage statistics reporting (Y/n): ";
-        FALLTHROUGH_INTENDED;
-      case -1:
-        std::cin.get(ch);
-        // if there's no tty the EOF flag is set, in which case default to 'n'
-        if (std::cin.eof()) {
-          ch = 'n';
-          std::cout << "n\n";  // for consistency with user input
-        }
-        ch = tolower(ch);
+
+    bool exit_loop = false;
+    if(instance_index > 0) {
+      result_value += ",";
     }
+    for (;;) {
+      switch (ch) {
+        case 0:
+        case '\r':
+        case '\n':
+        case 'y':
+          result_value += "y";
+          exit_loop = true;
+          break;
+        case 'n':
+          result_value += "n";
+          exit_loop = true;
+          break;
+        default:
+          std::cout << "Must accept/reject anonymous usage statistics reporting (Y/n): ";
+          FALLTHROUGH_INTENDED;
+        case -1:
+          std::cin.get(ch);
+          // if there's no tty the EOF flag is set, in which case default to 'n'
+          if (std::cin.eof()) {
+            ch = 'n';
+            std::cout << "n\n";  // for consistency with user input
+          }
+          ch = tolower(ch);
+      }
+      if (exit_loop) {
+        break;
+      }
+    }
+    if (!exit_loop) {
+      result_value += "";
+    }
+    instance_index++;
   }
-  return "";
+  return result_value;
 }
 
 bool HostToolsUpdated() {

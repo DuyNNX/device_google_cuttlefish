@@ -153,9 +153,6 @@ class CuttlefishConfig {
     kNo,
   };
 
-  void set_enable_metrics(std::string enable_metrics);
-  CuttlefishConfig::Answer enable_metrics() const;
-
   void set_metrics_binary(const std::string& metrics_binary);
   std::string metrics_binary() const;
 
@@ -508,6 +505,8 @@ class CuttlefishConfig {
     // Kernel and bootloader logging
     bool enable_kernel_log() const;
 
+    CuttlefishConfig::Answer enable_metrics() const;
+
     // Configuration flags for a minimal device
     bool enable_minimal_mode() const;
     bool enable_modem_simulator() const;
@@ -639,6 +638,8 @@ class CuttlefishConfig {
 
     // Kernel and bootloader logging
     void set_enable_kernel_log(bool enable_kernel_log);
+
+    void set_enable_metrics(std::string enable_metrics);
 
     // Configuration flags for a minimal device
     void set_enable_minimal_mode(bool enable_minimal_mode);

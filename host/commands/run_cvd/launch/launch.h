@@ -59,7 +59,7 @@ ConsoleForwarderComponent();
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 GnssGrpcProxyServerComponent();
 
-fruit::Component<fruit::Required<const CuttlefishConfig>>
+fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 MetricsServiceComponent();
 
 fruit::Component<

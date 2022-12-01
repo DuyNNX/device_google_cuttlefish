@@ -617,6 +617,7 @@ bool CuttlefishConfig::InstanceSpecific::record_screen() const {
   return (*Dictionary())[kRecordScreen].asBool();
 }
 
+
 static constexpr char kGem5DebugFile[] = "gem5_debug_file";
 std::string CuttlefishConfig::InstanceSpecific::gem5_debug_file() const {
   return (*Dictionary())[kGem5DebugFile].asString();
@@ -647,6 +648,26 @@ void CuttlefishConfig::MutableInstanceSpecific::set_boot_slot(const std::string&
 }
 std::string CuttlefishConfig::InstanceSpecific::boot_slot() const {
   return (*Dictionary())[kBootSlot].asString();
+}
+
+static constexpr char kEnableMetrics[] = "enable_metrics";
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_metrics(std::string enable_metrics) {
+  (*Dictionary())[kEnableMetrics] = kUnknown;
+  if (!enable_metrics.empty()) {
+    switch (enable_metrics.at(0)) {
+      case 'y':
+      case 'Y':
+        (*Dictionary())[kEnableMetrics] = kYes;
+        break;
+      case 'n':
+      case 'N':
+        (*Dictionary())[kEnableMetrics] = kNo;
+        break;
+    }
+  }
+}
+CuttlefishConfig::Answer CuttlefishConfig::InstanceSpecific::enable_metrics() const {
+  return (CuttlefishConfig::Answer)(*Dictionary())[kEnableMetrics].asInt();
 }
 
 static constexpr char kDisplayConfigs[] = "display_configs";
