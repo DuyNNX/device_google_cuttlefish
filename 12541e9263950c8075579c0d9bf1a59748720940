@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3b163c_fdd578c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-01T22:08:01Z",
+      "side": 1,
+      "message": "Thanks Chih, I created aosp/2324613 after catching similar issue",
+      "revId": "12541e9263950c8075579c0d9bf1a59748720940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
