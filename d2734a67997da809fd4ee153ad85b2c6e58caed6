@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4282c327_3114fab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-01T20:28:32Z",
+      "side": 1,
+      "message": "Hi jeongik@,\n\nSince we want to support multi-instances feature, we need vectorize the flags. Original flag value only has one input value, and it will become a list of value when we run multi-instances. For example, \"--netsim\u003dtrue\" will become \"--netsim\u003dtrue,false,true\" on multi-instances.\n\nI assume everything is per-instance, of course some blocks/objects/functions are per group not per-instance. That\u0027s the main reason I ask for code review and we may need a quick sync meeting to go through what is per-group and what is per-instance. For example, bluetooth (set_enable_host_bluetooth), netsim (netsim_radio_enable) and so on.\n\nThis is our spreadsheet go/cf-canonical-plan to check flags vectorization (Column K).",
+      "parentUuid": "67673279_3e5e8293",
+      "revId": "d2734a67997da809fd4ee153ad85b2c6e58caed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7c6309_8659fc07",
         "filename": "host/commands/run_cvd/launch/root_canal.cpp",
         "patchSetId": 3
