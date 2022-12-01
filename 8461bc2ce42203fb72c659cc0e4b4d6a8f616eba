@@ -22,6 +22,30 @@
       },
       "revId": "8461bc2ce42203fb72c659cc0e4b4d6a8f616eba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4ceb6b_9f4ad8d9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-12-01T08:12:52Z",
+      "side": 1,
+      "message": "Thanks for re-mentioning :) I forgot for a while.",
+      "parentUuid": "a6ff4176_2d40ddea",
+      "range": {
+        "startLine": 1256,
+        "startChar": 8,
+        "endLine": 1257,
+        "endChar": 16
+      },
+      "revId": "8461bc2ce42203fb72c659cc0e4b4d6a8f616eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
