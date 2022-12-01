@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8044f2_91dbafc0",
+        "filename": "vsoc_x86_64/phone/aosp_cf_hsum.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2022-12-01T00:17:33Z",
+      "side": 1,
+      "message": "I suspect that it is better to use `\u003d`.\n\nIf it was already declared before, we wouldn\u0027t want it to just silently skip this assignment anyway, so there\u0027s no reason to use the `?`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "278dedd73db59f37faafe3117016c8c336e4fa4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
