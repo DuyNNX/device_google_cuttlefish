@@ -44,8 +44,8 @@ using cuttlefish::MetricsExitCodes;
 namespace cuttlefish {
 
 MetricsHostReceiver::MetricsHostReceiver(
-    const cuttlefish::CuttlefishConfig& config)
-    : config_(config) {}
+    const cuttlefish::CuttlefishConfig::InstanceSpecific& instance)
+    : instance_(instance) {}
 
 MetricsHostReceiver::~MetricsHostReceiver() {}
 
@@ -83,7 +83,7 @@ void MetricsHostReceiver::ServerLoop() {
 void MetricsHostReceiver::Join() { thread_.join(); }
 
 bool MetricsHostReceiver::Initialize() {
-  if (!config_.enable_metrics()) {
+  if (!instance_.enable_metrics()) {
     LOG(ERROR) << "init: metrics not enabled";
     return false;
   }

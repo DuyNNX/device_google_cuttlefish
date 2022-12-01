@@ -283,7 +283,7 @@ DEFINE_int32(num_instances, CF_DEFAULTS_NUM_INSTANCES,
 DEFINE_string(instance_nums, CF_DEFAULTS_INSTANCE_NUMS,
               "A comma-separated list of instance numbers "
               "to use. Mutually exclusive with base_instance_num.");
-DEFINE_string(report_anonymous_usage_stats,
+DEFINE_vec(report_anonymous_usage_stats,
               CF_DEFAULTS_REPORT_ANONYMOUS_USAGE_STATS,
               "Report anonymous usage "
               "statistics for metrics collection and analysis.");
@@ -761,8 +761,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   auto udp_range  = ParsePortRange(FLAGS_udp_port_range);
   tmp_config_obj.set_webrtc_udp_port_range(udp_range);
 
-  tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
-
   tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
 
   tmp_config_obj.set_ril_dns(FLAGS_ril_dns);
@@ -888,6 +886,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       FLAGS_kgdb, instances_size, "kgdb"));
   std::vector<std::string> boot_slot_vec =
       CF_EXPECT(GetFlagStrValueForInstances(FLAGS_boot_slot, instances_size));
+  std::vector<std::string> report_anonymous_usage_stats_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_report_anonymous_usage_stats, instances_size));
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
   std::vector<bool> enable_sandbox_vec = CF_EXPECT(GetFlagBoolValueForInstances(
@@ -965,6 +965,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     if (!boot_slot_vec[instance_index].empty()) {
       instance.set_boot_slot(boot_slot_vec[instance_index]);
     }
+    instance.set_enable_metrics(report_anonymous_usage_stats_vec[instance_index]);
 
     if (use_random_serial_vec[instance_index]) {
       instance.set_serial_number(

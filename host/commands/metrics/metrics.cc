@@ -60,12 +60,12 @@ int main(int argc, char** argv) {
         cuttlefish::LogToStderrAndFiles(
             {metrics_log_path, instance.launcher_log_path()}));
   }
-  if (config->enable_metrics() != cuttlefish::CuttlefishConfig::kYes) {
+  if (instance.enable_metrics() != cuttlefish::CuttlefishConfig::kYes) {
     LOG(ERROR) << "metrics not enabled, but metrics were launched.";
     return cuttlefish::MetricsExitCodes::kInvalidHostConfiguration;
   }
 
-  cuttlefish::MetricsHostReceiver host_receiver(*config);
+  cuttlefish::MetricsHostReceiver host_receiver(instance);
   if (!host_receiver.Initialize()) {
     LOG(ERROR) << "metrics host_receiver failed to init";
     return cuttlefish::MetricsExitCodes::kMetricsError;

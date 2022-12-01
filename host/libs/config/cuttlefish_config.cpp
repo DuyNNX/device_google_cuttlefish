@@ -374,26 +374,6 @@ bool CuttlefishConfig::netsim_radio_enabled(NetsimRadio flag) const {
   return (*dictionary_)[kNetsimRadios].asInt() & flag;
 }
 
-static constexpr char kEnableMetrics[] = "enable_metrics";
-void CuttlefishConfig::set_enable_metrics(std::string enable_metrics) {
-  (*dictionary_)[kEnableMetrics] = kUnknown;
-  if (!enable_metrics.empty()) {
-    switch (enable_metrics.at(0)) {
-      case 'y':
-      case 'Y':
-        (*dictionary_)[kEnableMetrics] = kYes;
-        break;
-      case 'n':
-      case 'N':
-        (*dictionary_)[kEnableMetrics] = kNo;
-        break;
-    }
-  }
-}
-CuttlefishConfig::Answer CuttlefishConfig::enable_metrics() const {
-  return (CuttlefishConfig::Answer)(*dictionary_)[kEnableMetrics].asInt();
-}
-
 static constexpr char kMetricsBinary[] = "metrics_binary";
 void CuttlefishConfig::set_metrics_binary(const std::string& metrics_binary) {
   (*dictionary_)[kMetricsBinary] = metrics_binary;
