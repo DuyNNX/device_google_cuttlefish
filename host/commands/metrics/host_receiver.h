@@ -22,12 +22,12 @@ namespace cuttlefish {
 
 class MetricsHostReceiver {
  private:
-  const CuttlefishConfig& config_;
+  const CuttlefishConfig::InstanceSpecific& instance_;
   std::thread thread_;
   void ServerLoop();
 
  public:
-  MetricsHostReceiver(const cuttlefish::CuttlefishConfig& config);
+  MetricsHostReceiver(const cuttlefish::CuttlefishConfig::InstanceSpecific& instance);
   ~MetricsHostReceiver();
   bool Initialize();
   void Join();
