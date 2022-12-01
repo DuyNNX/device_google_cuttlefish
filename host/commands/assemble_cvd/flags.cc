@@ -288,7 +288,7 @@ DEFINE_int32(num_instances, CF_DEFAULTS_NUM_INSTANCES,
 DEFINE_string(instance_nums, CF_DEFAULTS_INSTANCE_NUMS,
               "A comma-separated list of instance numbers "
               "to use. Mutually exclusive with base_instance_num.");
-DEFINE_string(report_anonymous_usage_stats,
+DEFINE_vec(report_anonymous_usage_stats,
               CF_DEFAULTS_REPORT_ANONYMOUS_USAGE_STATS,
               "Report anonymous usage "
               "statistics for metrics collection and analysis.");
@@ -773,8 +773,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_webrtc_enable_adb_websocket(
           FLAGS_webrtc_enable_adb_websocket);
 
-  tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
-
   if (!FLAGS_boot_slot.empty()) {
       tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
   }
@@ -893,6 +891,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       FLAGS_enable_vehicle_hal_grpc_server, instances_size, "enable_vehicle_hal_grpc_server"));
   std::vector<bool> start_gnss_proxy_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_start_gnss_proxy, instances_size, "start_gnss_proxy"));
+  std::vector<std::string> report_anonymous_usage_stats_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_report_anonymous_usage_stats, instances_size));
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
   std::vector<bool> enable_sandbox_vec = CF_EXPECT(GetFlagBoolValueForInstances(
@@ -962,6 +962,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_enable_vehicle_hal_grpc_server(
       enable_vehicle_hal_grpc_server_vec[instance_index]);
     instance.set_enable_gnss_grpc_proxy(start_gnss_proxy_vec[instance_index]);
+    instance.set_enable_metrics(report_anonymous_usage_stats_vec[instance_index]);
 
     if (use_random_serial_vec[instance_index]) {
       instance.set_serial_number(

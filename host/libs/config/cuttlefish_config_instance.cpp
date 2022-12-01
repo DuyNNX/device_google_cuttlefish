@@ -599,6 +599,26 @@ bool CuttlefishConfig::InstanceSpecific::enable_gnss_grpc_proxy() const {
   return (*Dictionary())[kEnableGnssGrpcProxy].asBool();
 }
 
+static constexpr char kEnableMetrics[] = "enable_metrics";
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_metrics(std::string enable_metrics) {
+  (*Dictionary())[kEnableMetrics] = kUnknown;
+  if (!enable_metrics.empty()) {
+    switch (enable_metrics.at(0)) {
+      case 'y':
+      case 'Y':
+        (*Dictionary())[kEnableMetrics] = kYes;
+        break;
+      case 'n':
+      case 'N':
+        (*Dictionary())[kEnableMetrics] = kNo;
+        break;
+    }
+  }
+}
+CuttlefishConfig::Answer CuttlefishConfig::InstanceSpecific::enable_metrics() const {
+  return (CuttlefishConfig::Answer)(*Dictionary())[kEnableMetrics].asInt();
+}
+
 static constexpr char kDisplayConfigs[] = "display_configs";
 static constexpr char kXRes[] = "x_res";
 static constexpr char kYRes[] = "y_res";

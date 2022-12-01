@@ -165,9 +165,6 @@ class CuttlefishConfig {
     kNo,
   };
 
-  void set_enable_metrics(std::string enable_metrics);
-  CuttlefishConfig::Answer enable_metrics() const;
-
   void set_metrics_binary(const std::string& metrics_binary);
   std::string metrics_binary() const;
 
@@ -521,6 +518,7 @@ class CuttlefishConfig {
     bool enable_audio() const;
     bool enable_vehicle_hal_grpc_server() const;
     bool enable_gnss_grpc_proxy() const;
+    CuttlefishConfig::Answer enable_metrics() const;
 
     // Configuration flags for a minimal device
     bool enable_minimal_mode() const;
@@ -645,6 +643,7 @@ class CuttlefishConfig {
     void set_enable_audio(bool enable);
     void set_enable_vehicle_hal_grpc_server(bool enable_vhal_server);
     void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
+    void set_enable_metrics(std::string enable_metrics);
 
     // Configuration flags for a minimal device
     void set_enable_minimal_mode(bool enable_minimal_mode);
