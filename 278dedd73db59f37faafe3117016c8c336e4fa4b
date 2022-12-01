@@ -22,6 +22,30 @@
       },
       "revId": "278dedd73db59f37faafe3117016c8c336e4fa4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ddafc5_56c7afb0",
+        "filename": "vsoc_x86_64/phone/aosp_cf_hsum.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2022-12-01T00:21:45Z",
+      "side": 1,
+      "message": "sorry, bad cherry pick",
+      "parentUuid": "9b8044f2_91dbafc0",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "278dedd73db59f37faafe3117016c8c336e4fa4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
