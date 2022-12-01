@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ff4176_2d40ddea",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-12-01T07:31:13Z",
+      "side": 1,
+      "message": "please file a bug and add todo here",
+      "range": {
+        "startLine": 1256,
+        "startChar": 8,
+        "endLine": 1257,
+        "endChar": 16
+      },
+      "revId": "8461bc2ce42203fb72c659cc0e4b4d6a8f616eba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
