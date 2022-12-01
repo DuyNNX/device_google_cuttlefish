@@ -22,7 +22,8 @@ namespace {
 
 class MetricsService : public CommandSource {
  public:
-  INJECT(MetricsService(const CuttlefishConfig& config)) : config_(config) {}
+  INJECT(MetricsService(const CuttlefishConfig::InstanceSpecific& instance))
+      : instance_(instance) {}
 
   // CommandSource
   Result<std::vector<Command>> Commands() override {
@@ -32,7 +33,7 @@ class MetricsService : public CommandSource {
   // SetupFeature
   std::string Name() const override { return "MetricsService"; }
   bool Enabled() const override {
-    return config_.enable_metrics() == CuttlefishConfig::kYes;
+    return instance_.enable_metrics() == CuttlefishConfig::kYes;
   }
 
  private:
@@ -40,12 +41,12 @@ class MetricsService : public CommandSource {
   bool Setup() override { return true; }
 
  private:
-  const CuttlefishConfig& config_;
+  const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
 }  // namespace
 
-fruit::Component<fruit::Required<const CuttlefishConfig>>
+fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 MetricsServiceComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, MetricsService>()
