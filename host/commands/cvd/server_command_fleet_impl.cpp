@@ -16,8 +16,12 @@
 
 #include "host/commands/cvd/server_command_fleet_impl.h"
 
+#include <android-base/file.h>
+
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
+#include "host/commands/cvd/server_command_impl.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -44,33 +48,55 @@ Result<cvd::Response> CvdFleetCommandHandler::Handle(
   }
   CF_EXPECT(CanHandle(request));
   CF_EXPECT(request.Credentials() != std::nullopt);
+  const uid_t uid = request.Credentials()->uid;
 
   cvd::Response response;
   response.mutable_command_response();
 
   auto [sub_cmd, args] = ParseInvocation(request.Message());
   auto envs = ConvertProtoMap(request.Message().command_request().env());
-  CF_EXPECT(Contains(envs, "ANDROID_HOST_OUT") &&
-            DirectoryExists(envs.at("ANDROID_HOST_OUT")));
+  if (!IsHelp(args)) {
+    CF_EXPECT(Contains(envs, "ANDROID_HOST_OUT") &&
+              DirectoryExists(envs.at("ANDROID_HOST_OUT")));
+  }
 
   *response.mutable_status() =
-      CF_EXPECT(HandleCvdFleet(request, args, envs.at("ANDROID_HOST_OUT")));
+      CF_EXPECT(HandleCvdFleet(uid, request.Out(), request.Err(), envs, args));
 
   return response;
 }
 
 Result<cvd::Status> CvdFleetCommandHandler::HandleCvdFleet(
-    const RequestWithStdio& request, const std::vector<std::string>& args,
-    const std::string& host_artifacts_path) {
-  const auto& envs = request.Message().command_request().env();
-  std::optional<std::string> config_path = std::nullopt;
-  if (Contains(envs, kCuttlefishConfigEnvVarName)) {
-    config_path = envs.at(kCuttlefishConfigEnvVarName);
+    const uid_t uid, const SharedFD& out, const SharedFD& err, const Envs& envs,
+    const Args& cmd_args) {
+  if (IsHelp(cmd_args)) {
+    const std::string fleet_bin_dir =
+        (Contains(envs, "ANDROID_HOST_OUT")
+             ? envs.at("ANDROID_HOST_OUT")
+             : android::base::Dirname(android::base::GetExecutableDirectory()));
+    auto status = CF_EXPECT(CvdFleetHelp(out, err, fleet_bin_dir));
+    return status;
   }
-  CF_EXPECT(request.Credentials() != std::nullopt);
-  const uid_t uid = request.Credentials()->uid;
-  return instance_manager_.CvdFleet(uid, request.Out(), request.Err(),
-                                    config_path, host_artifacts_path, args);
+  auto status = CF_EXPECT(instance_manager_.CvdFleet(uid, out, err, cmd_args));
+  return status;
+}
+
+bool CvdFleetCommandHandler::IsHelp(const Args& args) const {
+  for (const auto& arg : args) {
+    if (arg == "--help" || arg == "-help") {
+      return true;
+    }
+  }
+  return false;
+}
+
+Result<cvd::Status> CvdFleetCommandHandler::CvdFleetHelp(
+    const SharedFD& out, const SharedFD& err,
+    const std::string& fleet_bin_dir) {
+  WriteAll(out, "\"cvd fleet\" will list all available cuttlefish devices.\n");
+  cvd::Status status;
+  status.set_code(cvd::Status::OK);
+  return status;
 }
 
 }  // namespace cvd_cmd_impl
