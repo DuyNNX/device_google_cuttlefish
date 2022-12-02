@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04953aa5_65c1b07e",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-02T23:07:37Z",
+      "side": 1,
+      "message": "This looks it\u0027s reimplementing [`RunWithManagedStdio`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d310;drc\u003d04d182dfa43f71d7be8b17ec12f3791b1a6e2a18) from `utils/subprocess.h`.\n\nEven though I like the interface of `PipedExecution` better than `RunWithManagedStdio`, it\u0027s not ideal to have two of these.",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "064d8e03f508ff52810ec2a49a14da7909c42c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b0b16d_0154d164",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-02T23:07:37Z",
+      "side": 1,
+      "message": "Reading all of `stdout` then reading all of `stderr` can cause problems. Pipes only have a limited size, so if the process fills its stderr pipe and then gets stuck waiting for someone to read the `stderr`, this code can wait forever for `stdout` to close. This procedure should to be done with threads or `select`/`poll`/`epoll` to be safe.\n\nFrom [pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html):\n\n\u003e **Pipe capacity**\n\u003e \n\u003e A pipe has a limited capacity.  If the pipe is full, then a [write(2)](https://man7.org/linux/man-pages/man2/write.2.html) will block or fail, depending on whether the `O_NONBLOCK` flag is set (see below).  Different implementations have different limits for the pipe capacity.  Applications should not rely on a particular capacity: an application should be designed so that a reading process consumes data as soon as it is available, so that a writing process does not remain blocked.",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "064d8e03f508ff52810ec2a49a14da7909c42c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f522f1e0_168b23cd",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-02T23:07:37Z",
+      "side": 1,
+      "message": "This is reimplementing [`ParseJson`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/json.h;l\u003d26;drc\u003d6d1847f9bfd3069b8e49b280c3f3a499c9b01840) from `utils/json.h`.",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "064d8e03f508ff52810ec2a49a14da7909c42c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
