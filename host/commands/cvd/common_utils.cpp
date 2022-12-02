@@ -23,6 +23,8 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 
 namespace cuttlefish {
@@ -64,6 +66,79 @@ cvd::Request MakeRequest(const MakeRequestParam& args_and_envs,
   command_request->set_wait_behavior(wait_behavior);
 
   return request;
+}
+
+Result<PipedExecutionOutput> PipedExecution(
+    const PipedExecutionRedirection& redirection, Command& command) {
+  SharedFD stdout_sink;
+  SharedFD stderr_sink;
+  std::unique_ptr<SharedFD> stdout_read_end =
+      redirection.stdout ? std::make_unique<SharedFD>() : nullptr;
+  std::unique_ptr<SharedFD> stderr_read_end =
+      redirection.stderr ? std::make_unique<SharedFD>() : nullptr;
+
+  if (stdout_read_end) {
+    SharedFD::Pipe(stdout_read_end.get(), &stdout_sink);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, stdout_sink);
+  }
+
+  if (stderr_read_end) {
+    SharedFD::Pipe(stderr_read_end.get(), &stderr_sink);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, stderr_sink);
+  }
+
+  stdout_sink->Close();
+  stderr_sink->Close();
+
+  auto sub_process = command.Start();
+
+  auto buffered_read = [](std::stringstream& out_stream,
+                          SharedFD& read_end) -> Result<std::string> {
+    constexpr const int kBufSize = 512;
+    char buf[kBufSize + 1] = {0};
+    while (true) {
+      CF_EXPECT(read_end->IsOpen());
+      const auto n_read = read_end->Read(buf, kBufSize);
+      CF_EXPECT(n_read >= 0);
+      if (n_read > 0) {
+        buf[n_read] = 0;
+        out_stream << buf;
+      }
+      if (n_read < kBufSize) {
+        break;
+      }
+    }
+    return out_stream.str();
+  };
+
+  PipedExecutionOutput output;
+  if (stdout_read_end) {
+    std::stringstream result_stdout;
+    output.stdout = CF_EXPECT(buffered_read(result_stdout, *stdout_read_end));
+  }
+  if (stderr_read_end) {
+    std::stringstream result_stderr;
+    output.stderr = CF_EXPECT(buffered_read(result_stderr, *stderr_read_end));
+  }
+
+  output.successful_termination = (sub_process.Wait() == 0);
+  return output;
+}
+
+Result<Json::Value> JsonFromString(const std::string& json_in_string) {
+  if (json_in_string.empty()) {
+    Json::Value empty_value;
+    Json::Reader().parse("{}", empty_value);
+    return empty_value;
+  }
+  Json::CharReaderBuilder builder;
+  Json::Value json_value;
+  std::string error_message;
+  std::stringstream json_input_stream{json_in_string};
+  CF_EXPECT(Json::parseFromStream(builder, json_input_stream, &json_value,
+                                  &error_message),
+            "Json Parsing failed : " << error_message);
+  return json_value;
 }
 
 }  // namespace cuttlefish

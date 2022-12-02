@@ -32,6 +32,7 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_constants.h"
@@ -118,19 +119,22 @@ InstanceManager::GetInstanceGroupInfo(
   return {info};
 }
 
-void InstanceManager::IssueStatusCommand(
+Result<void> InstanceManager::IssueStatusCommand(
     const SharedFD& out, const SharedFD& err,
     const std::string& config_file_path,
     const selector::LocalInstanceGroup& group) {
   Command command(group.HostArtifactsPath() + "/bin/" + kStatusBin);
   command.AddParameter("--print");
   command.AddParameter("--all_instances");
-  command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
-  command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
   command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName, config_file_path);
-  if (int wait_result = command.Start().Wait(); wait_result != 0) {
-    WriteAll(err, "      (unknown instance status error)");
-  }
+  auto output =
+      CF_EXPECT(PipedExecution({.stdout = true, .stderr = true}, command));
+  CF_EXPECT(output.successful_termination == true);
+  CF_EXPECT(output.stderr != std::nullopt);
+  WriteAll(err, *(output.stderr));
+  CF_EXPECT(output.stdout != std::nullopt);
+  WriteAll(out, *(output.stdout));
+  return {};
 }
 
 Result<cvd::Status> InstanceManager::CvdFleetImpl(const uid_t uid,
@@ -148,7 +152,11 @@ Result<cvd::Status> InstanceManager::CvdFleetImpl(const uid_t uid,
     CF_EXPECT(group != nullptr);
     auto config_path = group->GetCuttlefishConfigPath();
     if (config_path.ok()) {
-      IssueStatusCommand(out, err, *config_path, *group);
+      auto result = IssueStatusCommand(out, err, *config_path, *group);
+      if (!result.ok()) {
+        WriteAll(err, "      (unknown instance status error)");
+      }
+      // move on
     } else {
       std::stringstream error_msg_stream;
       error_msg_stream << "The config file for \"group\" " << group->GroupName()

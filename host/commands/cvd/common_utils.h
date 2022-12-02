@@ -19,7 +19,10 @@
 #include <string>
 #include <vector>
 
+#include <json/json.h>
 #include "cvd_server.pb.h"
+
+#include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
 
@@ -32,5 +35,26 @@ struct MakeRequestParam {
 cvd::Request MakeRequest(
     const MakeRequestParam& args_and_envs,
     const cvd::WaitBehavior wait_behavior = cvd::WAIT_BEHAVIOR_COMPLETE);
+
+struct PipedExecutionOutput {
+  std::optional<std::string> stdout;
+  std::optional<std::string> stderr;
+  bool successful_termination;
+};
+
+struct PipedExecutionRedirection {
+  bool stdout;
+  bool stderr;
+};
+
+/**
+ * runs command, and returns stdout and/or stderr.
+ *
+ * Unfortunately, stdout and stderr can't be redirected to the same file
+ */
+Result<PipedExecutionOutput> PipedExecution(
+    const PipedExecutionRedirection& redirection, Command& command);
+
+Result<Json::Value> JsonFromString(const std::string& json_in_string);
 
 }  // namespace cuttlefish
