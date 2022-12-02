@@ -1,0 +1,109 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "host/commands/cvd/selector/argument_lexer.h"
+
+#include <android-base/strings.h>
+
+#include <regex>
+#include <vector>
+
+#include "host/commands/cvd/selector/instance_database_utils.h"
+
+namespace cuttlefish {
+namespace selector {
+namespace {
+
+template <typename... Sets>
+bool Included(const std::string& item, Sets&&... containers) {
+  return ((Contains(std::forward<Sets>(containers), item)) || ... || false);
+}
+
+}  // namespace
+
+/*
+ * Eventually, we get two sets, each include strings start with "-" or "--".
+ *
+ * Say, the two sets are BaseSet and NoPrependedSet.
+ *
+ * Given a boolean flag --foo, these will happen:
+ *   BaseSet = BaseSet U {"--foo", "-foo"}
+ *   NoPrependedSet = NoPrependedSet U  {"--nofoo", "-nofoo"}
+ * Given a non boolean flag --bar, these will happen:
+ *   BaseSet = BaseSet U {"--bar", "-bar"}
+ *
+ * Later on, when the parser reads a token, the parser will look up the
+ * two sets to see if the token that is supposedly a flag is a known
+ * flag.
+ */
+Result<ArgumentLexerBuilder::FlagPatterns>
+ArgumentLexerBuilder::GenerateFlagPatterns(
+    const LexerFlagsSpecification& known_flags) {
+  FlagPatterns flag_patterns;
+  auto duplicated = [&flag_patterns](const std::string& pattern) {
+    return Included(pattern, flag_patterns.base_patterns,
+                    flag_patterns.no_prepended_patterns);
+  };
+  for (const auto& non_bool_flag : known_flags.known_value_flags) {
+    const auto one_dash = "-" + non_bool_flag;
+    const auto two_dashes = "--" + non_bool_flag;
+    CF_EXPECT(!duplicated(one_dash));
+    CF_EXPECT(!duplicated(two_dashes));
+    flag_patterns.base_patterns.insert(one_dash);
+    flag_patterns.base_patterns.insert(two_dashes);
+  }
+  for (const auto& bool_flag : known_flags.known_boolean_flags) {
+    const auto one_dash = "-" + bool_flag;
+    const auto two_dashes = "--" + bool_flag;
+    const auto one_dash_with_no = "-no" + bool_flag;
+    const auto two_dashes_with_no = "--no" + bool_flag;
+    CF_EXPECT(!duplicated(one_dash));
+    CF_EXPECT(!duplicated(two_dashes));
+    CF_EXPECT(!duplicated(one_dash_with_no));
+    CF_EXPECT(!duplicated(two_dashes_with_no));
+    flag_patterns.base_patterns.insert(one_dash);
+    flag_patterns.base_patterns.insert(two_dashes);
+    flag_patterns.no_prepended_patterns.insert(one_dash_with_no);
+    flag_patterns.no_prepended_patterns.insert(two_dashes_with_no);
+  }
+  return flag_patterns;
+}
+
+Result<std::unique_ptr<ArgumentLexer>> ArgumentLexerBuilder::operator()(
+    const LexerFlagsSpecification& known_flags) {
+  auto flag_patterns = CF_EXPECT(GenerateFlagPatterns(known_flags));
+  ArgumentLexer* new_lexer = new ArgumentLexer(std::move(flag_patterns));
+  CF_EXPECT(new_lexer != nullptr,
+            "Memory allocation for ArgumentLexer failed.");
+  return std::unique_ptr<ArgumentLexer>{new_lexer};
+}
+
+Result<std::vector<ArgToken>> ArgumentLexer::Tokenize(const std::string& args,
+                                                      const std::string delim) {
+  auto args_vec = android::base::Tokenize(args, delim);
+  auto arg_tokens = CF_EXPECT(Tokenize(args_vec));
+  return arg_tokens;
+}
+
+Result<std::vector<ArgToken>> ArgumentLexer::Tokenize(
+    const std::vector<std::string>&) {
+  // TODO(kwstephenkim) : implement the body
+  std::vector<ArgToken> tokenized;
+  return tokenized;
+}
+
+}  // namespace selector
+}  // namespace cuttlefish
