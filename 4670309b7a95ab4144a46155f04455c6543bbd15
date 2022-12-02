@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e407c7e0_0f1d77c1",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-02T23:16:47Z",
+      "side": 1,
+      "message": "This logic is somewhat tricky because `CuttlefishConfig::Get()` actually returns the config instance from the _previous_ `launch_cvd` run with the current `HOME` directory. This code runs before the new `cuttlefish_config.json` is generated for this invocation, and even before the `cuttlefish_config.json` from the last invocation is deleted. There\u0027s no guarantee that `InstanceNumsCalculator().FromGlobalGflags().Calculate()` for this invocation lines up at all with the instance numbers used in the previous `launch_cvd` invocation. This code could try to access data from invalid instances.",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "4670309b7a95ab4144a46155f04455c6543bbd15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e4411c_0f36f574",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-02T23:16:47Z",
+      "side": 1,
+      "message": "nit: accidental change?",
+      "revId": "4670309b7a95ab4144a46155f04455c6543bbd15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
