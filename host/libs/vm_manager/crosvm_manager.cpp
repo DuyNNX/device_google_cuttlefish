@@ -130,6 +130,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   // Flag allows exit codes other than 0 or 1, must be before command argument
   crosvm_cmd.Cmd().AddParameter("--extended-status");
   crosvm_cmd.Cmd().AddParameter("run");
+  crosvm_cmd.Cmd().AddEnvironmentVariable("HEAPPROFILE", "/tmp/crosvm.hprof");
   crosvm_cmd.AddControlSocket(GetControlSocketPath(instance, crosvm_socket),
                               config.crosvm_binary());
 
