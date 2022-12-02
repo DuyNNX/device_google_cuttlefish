@@ -91,6 +91,27 @@ Result<std::unique_ptr<ArgumentLexer>> ArgumentLexerBuilder::operator()(
   return std::unique_ptr<ArgumentLexer>{new_lexer};
 }
 
+ArgToken ArgumentLexer::Process(const std::string& token) const {
+  if (token == "--") {
+    return ArgToken{ArgType::kDoubleDash, token};
+  }
+  std::regex flag_pattern("[\\-][\\-]?[^\\-]+.*");
+  std::regex base_pattern("[^\\-]+.*");
+  if (std::regex_match(token, base_pattern)) {
+    return ArgToken{ArgType::kPositional, token};
+  }
+  if (!std::regex_match(token, flag_pattern)) {
+    return ArgToken{ArgType::kError, token};
+  }
+  if (Contains(flag_patterns_.base_patterns, token)) {
+    return ArgToken{ArgType::kKnownBaseFlag, token};
+  }
+  if (Contains(flag_patterns_.no_prepended_patterns, token)) {
+    return ArgToken{ArgType::kKnownNoPrependedFlag, token};
+  }
+  return ArgToken{ArgType::kUnknownFlag, token};
+}
+
 Result<std::vector<ArgToken>> ArgumentLexer::Tokenize(const std::string& args,
                                                       const std::string delim) {
   auto args_vec = android::base::Tokenize(args, delim);
@@ -99,10 +120,46 @@ Result<std::vector<ArgToken>> ArgumentLexer::Tokenize(const std::string& args,
 }
 
 Result<std::vector<ArgToken>> ArgumentLexer::Tokenize(
-    const std::vector<std::string>&) {
-  // TODO(kwstephenkim) : implement the body
+    const std::vector<std::string>& args) {
   std::vector<ArgToken> tokenized;
+  auto intersection = Intersection(flag_patterns_.base_patterns,
+                                   flag_patterns_.no_prepended_patterns);
+  CF_EXPECT(intersection.empty());
+  auto preprocessed_args = CF_EXPECT(Preprocess(args));
+  bool double_dash_present = false;
+  for (const auto& arg : preprocessed_args) {
+    if (double_dash_present) {
+      tokenized.emplace_back(ArgType::kPositional, arg);
+      continue;
+    }
+    auto arg_token = Process(arg);
+    if (arg_token.Type() == ArgType::kDoubleDash) {
+      double_dash_present = true;
+    }
+    tokenized.emplace_back(arg_token);
+  }
   return tokenized;
+}
+
+Result<std::vector<std::string>> ArgumentLexer::Preprocess(
+    const std::vector<std::string>& args) {
+  std::vector<std::string> new_args;
+  std::regex pattern("[\\-][\\-]?[^\\-]+.*=.*");
+  for (const auto& arg : args) {
+    if (!std::regex_match(arg, pattern)) {
+      new_args.emplace_back(arg);
+      continue;
+    }
+    // needs to split based on the first '='
+    // --something=another_thing or
+    //  -something=another_thing
+    auto equal_sign_pos = arg.find_first_of("=");
+    auto first_token = arg.substr(0, equal_sign_pos);
+    auto second_token = arg.substr(equal_sign_pos + 1);
+    new_args.emplace_back(first_token);
+    new_args.emplace_back(second_token);
+  }
+  return new_args;
 }
 
 }  // namespace selector
