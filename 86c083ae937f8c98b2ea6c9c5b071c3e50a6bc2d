@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9135025a_7b6d2077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-02T00:17:01Z",
+      "side": 1,
+      "message": "Just removing the unique resource allocator in the selector, and replacing it with the approved one in common/libs/utils.",
+      "revId": "86c083ae937f8c98b2ea6c9c5b071c3e50a6bc2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
