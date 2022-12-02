@@ -129,6 +129,12 @@ class ArgumentLexer {
   ArgumentLexer(FlagPatterns&& flag_patterns)
       : flag_patterns_{std::move(flag_patterns)} {}
 
+  // cut --device_name=x,y,z into --device_name x,y,z, and so on
+  // --device_name=x,y,z, consists of two tokens
+  // leading = follwed by other letters is regarded as a positional argument
+  Result<std::vector<std::string>> Preprocess(
+      const std::vector<std::string>& args);
+  ArgToken Process(const std::string& token) const;
   FlagPatterns flag_patterns_;
 };
 
