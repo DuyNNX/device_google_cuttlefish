@@ -157,6 +157,30 @@
       },
       "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8b99ae_32f00a8e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-12-02T23:03:36Z",
+      "side": 1,
+      "message": "You need exactly one webrtc sig server if at least one device has `start_webrtc` set to `true`, so \"if any member is true\" sounds correct to me.",
+      "parentUuid": "44d8c7c7_bbf8c135",
+      "range": {
+        "startLine": 1478,
+        "startChar": 8,
+        "endLine": 1478,
+        "endChar": 27
+      },
+      "revId": "c4fa0154bd7b76ebf3988bf442948117d845aa63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
