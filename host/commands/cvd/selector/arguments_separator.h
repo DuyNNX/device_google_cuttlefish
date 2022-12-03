@@ -58,11 +58,10 @@ namespace selector {
  *       However, this is not okay:
  *        cvd --daemon start --clean
  *
- *  2. Any argument after the first "--" is regarded as a positional argument.
- *
- *    cvd --clean start    : --clean is a flag for cvd itself
- *    cvd -- --clean start : --clean is a positional argument, and is the first.
- *                           parser will try it as the subcmd.
+ *  2. --
+ *  E.g. cvd --clean start --have --some --args -- a b c d e
+ *  -- is basically for subcommands. cvd itself does not use it.
+ *  Therefore, -- must be within subcmd arguments, or just ahead of subcmd.
  *
  */
 class ArgumentsSeparator {

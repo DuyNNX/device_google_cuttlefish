@@ -16,6 +16,8 @@
 
 #include "host/commands/cvd/selector/arguments_separator.h"
 
+#include <deque>
+
 #include <android-base/strings.h>
 
 namespace cuttlefish {
@@ -72,6 +74,57 @@ Result<void> ArgumentsSeparator::Parse() {
   sub_cmd_ = std::move(output.sub_cmd);
   sub_cmd_args_ = std::move(output.sub_cmd_args);
   return {};
+}
+
+/*
+ * prog_name, <optional cvd flags>, sub_cmd, <optional sub_cmd flags>
+ *
+ * -- could be included, which makes things complicated. However, if -- is
+ * part of cvd flags, it's ill-formatted. If -- is among sub_cmd flags,
+ * we will just forward it.
+ *
+ * The lexer will set everything after "--" as a positional token, a.k.a.
+ * ArgType::kPositional.
+ */
+Result<ArgumentsSeparator::Output> ArgumentsSeparator::ParseInternal() {
+  CF_EXPECT(lexer_ != nullptr);
+  CF_EXPECT(!input_args_.empty());
+  Output output;
+
+  auto tokenized = CF_EXPECT(lexer_->Tokenize(input_args_));
+  std::deque<ArgToken> tokens_queue{tokenized.begin(), tokenized.end()};
+
+  // take program path/name
+  CF_EXPECT(!tokens_queue.empty() &&
+            tokens_queue.front().Type() == ArgType::kPositional);
+  output.prog_path = std::move(tokens_queue.front().Token());
+  tokens_queue.pop_front();
+
+  // break loop either if there is no token or
+  // the subcommand token is consumed
+  while (!tokens_queue.empty()) {
+    const auto current = std::move(tokens_queue.front());
+    tokens_queue.pop_front();
+
+    const auto current_type = current.Type();
+    if (current_type == ArgType::kDoubleDash) {
+      // the lexer is expected to make the next token as positional
+      CF_EXPECT(!tokens_queue.empty() &&
+                tokens_queue.front().Type() == ArgType::kPositional);
+      continue;
+    }
+
+    if (current_type == ArgType::kPositional) {
+      output.sub_cmd = std::move(current.Token());
+      break;
+    }
+
+    CF_EXPECT(current_type != ArgType::kError &&
+                  current_type != ArgType::kUnknownFlag,
+              current.Token() << " in cvd-specific flags is not allowed.");
+  }
+
+  return output;
 }
 
 }  // namespace selector
