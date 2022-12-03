@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e70e72_aeda5659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2022-12-03T02:07:56Z",
+      "side": 1,
+      "message": "You\u0027d have to revert more than just this, but also I can\u0027t reproduce the issue in the bug. I think you might have a bad sync.",
+      "revId": "56bb54add36df8b61a870ef117609a9cfeda4764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
