@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "524d8873_e52f2a49",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-05T17:43:38Z",
+      "side": 1,
+      "message": "Yes, that\u0027s why I feel strange when I re-run launch_cvd couple of times. It seems repeating to ask Agreement in 2nd run, and then everything works fine. 1st run asked Agreement which is correct behavior. 3rd...Nth runs don\u0027t ask Agreement which is correct too.\nLet me think about the solution, although asking one more time in 2nd run seems not a big issue 😊.",
+      "parentUuid": "e407c7e0_0f1d77c1",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "4670309b7a95ab4144a46155f04455c6543bbd15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18e4411c_0f36f574",
         "filename": "host/libs/config/cuttlefish_config_instance.cpp",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-02T23:16:47Z",
       "side": 1,
       "message": "nit: accidental change?",
+      "revId": "4670309b7a95ab4144a46155f04455c6543bbd15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4607b73a_4fa34bd7",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-05T17:43:38Z",
+      "side": 1,
+      "message": "Yes, it\u0027s probably because of the code conflict and merge.",
+      "parentUuid": "18e4411c_0f36f574",
       "revId": "4670309b7a95ab4144a46155f04455c6543bbd15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
