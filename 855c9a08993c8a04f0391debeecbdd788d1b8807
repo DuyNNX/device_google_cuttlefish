@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a8f4d48_085b352b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-05T18:19:30Z",
+      "side": 1,
+      "message": "Jorge suggested to revert aosp/1441267 because sig_server_headers_file is not used anymore. I will wait the revert first and then update this CL to avoid sig_server_headers_file flag.",
+      "parentUuid": "7ed27794_ecd14d8e",
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80478076_10904439",
         "filename": "host/commands/display/main.cpp",
         "patchSetId": 13
