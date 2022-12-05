@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d4b511_ded76784",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-12-05T22:40:13Z",
+      "side": 1,
+      "message": "Can you make it so that it\u0027s actually the revert?\n\nOne way to do this is to run:\n```\ngit revert \u003cold commit\u003e\n# get some conflicts\ngit checkout \u003cthis commit\u003e .\ngit add .\ngit revert --continue\ngit commit --amend # to edit the change id and force it to have this one\n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 55
+      },
+      "revId": "29d5bc2b41a175e0e8d928e38b53869df7df379d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
