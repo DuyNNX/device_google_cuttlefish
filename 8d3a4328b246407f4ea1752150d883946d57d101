@@ -22,6 +22,30 @@
       },
       "revId": "8d3a4328b246407f4ea1752150d883946d57d101",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d137b56_e4ca20f0",
+        "filename": "host/commands/cvd/selector/selector_constants.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-05T19:17:21Z",
+      "side": 1,
+      "message": "Thank you for the code review! As we discussed in person, this problem might be more complicated than I thought. `cvd server` and `cvd client` may be launched under different `uids`. We do not yet have a clear definition which user does what, across the code base. I will file a separate bug. \n\nAlternatively, it could have been that we check both `cvd server` and `cvd client` users permissions. We will do it in another CL.",
+      "parentUuid": "11b22d68_12431a94",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "8d3a4328b246407f4ea1752150d883946d57d101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
