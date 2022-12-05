@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f601bd94_e5bcdc86",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "This will give a different key on each invocation of `derive_hbk_for_hmac`, which means that the calling code will break if it ever changes to not cache the result.\n\nCould we move this into a constructor and store the result?",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a588125a_b3edd6a5",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "Hmm, this makes me think we should have an `enum` for `TestMode` so this is visible in the type system rather than needing comments. (Maybe a follow-up CL later?)",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf726874_f36ee947",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "Could we avoid the `unwrap` (even if that means a second test of the same thing)?",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b822e75_2b5116e6",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "Does `dice_artifacts.clone()` not work?  (I think tuples implement `Clone` if all their components do.)",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b7b383_f394fa8f",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "nit: the rest of the code talks about \"DICE artifacts\" rather than \"BCC\"",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc90fa39_53a570fd",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "It seems a bit odd to mix bit values from an ASN.1 schema into a CBOR schema; is there a DICE spec reference for this?\n\n(Also, I\u0027m not sure that \"little-endian\" is quite right for describing the byte order: bits are numbered from right to left but the resulting bit string is encoded big-endian.)",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60efc490_64ec14af",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-05T08:00:43Z",
+      "side": 1,
+      "message": "(Personal preference): I\u0027ve generally avoided the use of the `cbor!` macro in favour of explicit `Value` construction (e.g. `cbor::Value::Array(vec![cose_key_cbor, dice_chain_entry_cbor])`)",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
