@@ -91,46 +91,6 @@ class CfOperatorObserver
   }
 };
 
-static std::vector<std::pair<std::string, std::string>> ParseHttpHeaders(
-    const std::string& path) {
-  auto fd = cuttlefish::SharedFD::Open(path, O_RDONLY);
-  if (!fd->IsOpen()) {
-    LOG(WARNING) << "Unable to open operator (signaling server) headers file, "
-                    "connecting to the operator will probably fail: "
-                 << fd->StrError();
-    return {};
-  }
-  std::string raw_headers;
-  auto res = cuttlefish::ReadAll(fd, &raw_headers);
-  if (res < 0) {
-    LOG(WARNING) << "Unable to open operator (signaling server) headers file, "
-                    "connecting to the operator will probably fail: "
-                 << fd->StrError();
-    return {};
-  }
-  std::vector<std::pair<std::string, std::string>> headers;
-  std::size_t raw_index = 0;
-  while (raw_index < raw_headers.size()) {
-    auto colon_pos = raw_headers.find(':', raw_index);
-    if (colon_pos == std::string::npos) {
-      LOG(ERROR)
-          << "Expected to find ':' in each line of the operator headers file";
-      break;
-    }
-    auto eol_pos = raw_headers.find('\n', colon_pos);
-    if (eol_pos == std::string::npos) {
-      eol_pos = raw_headers.size();
-    }
-    // If the file uses \r\n as line delimiters exclude the \r too.
-    auto eov_pos = raw_headers[eol_pos - 1] == '\r'? eol_pos - 1: eol_pos;
-    headers.emplace_back(
-        raw_headers.substr(raw_index, colon_pos + 1 - raw_index),
-        raw_headers.substr(colon_pos + 1, eov_pos - colon_pos - 1));
-    raw_index = eol_pos + 1;
-  }
-  return headers;
-}
-
 std::unique_ptr<cuttlefish::AudioServer> CreateAudioServer() {
   cuttlefish::SharedFD audio_server_fd =
       cuttlefish::SharedFD::Dup(FLAGS_audio_server_fd);
@@ -242,11 +202,6 @@ int main(int argc, char** argv) {
   } else {
     streamer_config.operator_server.security =
         ServerConfig::Security::kInsecure;
-  }
-
-  if (!cvd_config->sig_server_headers_path().empty()) {
-    streamer_config.operator_server.http_headers =
-        ParseHttpHeaders(cvd_config->sig_server_headers_path());
   }
 
   KernelLogEventsHandler kernel_logs_event_handler(kernel_log_events_client);
