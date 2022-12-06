@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01efb0fa_3c932244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-06T23:26:21Z",
+      "side": 1,
+      "message": "Thanks Wei ,aosp/2329233 is created to cover the revert ..will be merged soon",
+      "parentUuid": "6a8f4d48_085b352b",
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80478076_10904439",
