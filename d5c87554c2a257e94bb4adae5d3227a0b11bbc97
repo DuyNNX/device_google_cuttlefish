@@ -22,6 +22,30 @@
       },
       "revId": "d5c87554c2a257e94bb4adae5d3227a0b11bbc97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c01c637_75a679f8",
+        "filename": "host/commands/run_cvd/launch/grpc_socket_creator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-12-06T02:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e319b33f_399ab648",
+      "range": {
+        "startLine": 27,
+        "startChar": 70,
+        "endLine": 27,
+        "endChar": 78
+      },
+      "revId": "d5c87554c2a257e94bb4adae5d3227a0b11bbc97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
