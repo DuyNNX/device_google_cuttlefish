@@ -22,6 +22,8 @@
 
 #include <fruit/fruit.h>
 
+#include "launch_cvd_.pb.h"
+
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
