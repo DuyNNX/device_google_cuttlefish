@@ -223,6 +223,10 @@ DEFINE_bool(
     webrtc_sig_server_secure, CF_DEFAULTS_WEBRTC_SIG_SERVER_SECURE,
     "Whether the WebRTC signaling server uses secure protocols (WSS vs WS).");
 
+<<<<<<< PATCH SET (7e706a Revert "WebRTC: Add option to include arbitrary http headers)
+DEFINE_string(
+    webrtc_device_id, "cvd-{num}",
+=======
 DEFINE_bool(verify_sig_server_certificate,
             CF_DEFAULTS_VERIFY_SIG_SERVER_CERTIFICATE,
             "Whether to verify the signaling server's certificate with a "
@@ -236,6 +240,7 @@ DEFINE_string(sig_server_headers_file, CF_DEFAULTS_SIG_SERVER_HEADERS_FILE,
 
 DEFINE_vec(
     webrtc_device_id, CF_DEFAULTS_WEBRTC_DEVICE_ID,
+>>>>>>> BASE      (850303 Merge "Add new 'minidroid' lunch targets for Cuttlefish")
     "The for the device to register with the signaling server. Every "
     "appearance of the substring '{num}' in the device id will be substituted "
     "with the instance number to support multiple instances");
@@ -753,7 +758,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_sig_server_address(FLAGS_webrtc_sig_server_addr);
   tmp_config_obj.set_sig_server_path(FLAGS_webrtc_sig_server_path);
   tmp_config_obj.set_sig_server_strict(FLAGS_verify_sig_server_certificate);
-  tmp_config_obj.set_sig_server_headers_path(FLAGS_sig_server_headers_file);
 
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
 

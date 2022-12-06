@@ -81,6 +81,96 @@ int InstanceFromEnvironment() {
 
 const char* kInstances = "instances";
 
+<<<<<<< PATCH SET (7e706a Revert "WebRTC: Add option to include arbitrary http headers)
+const char* kCpus = "cpus";
+const char* kMemoryMb = "memory_mb";
+const char* kDpi = "dpi";
+const char* kXRes = "x_res";
+const char* kYRes = "y_res";
+const char* kRefreshRateHz = "refresh_rate_hz";
+
+const char* kKernelImagePath = "kernel_image_path";
+const char* kUseUnpackedKernel = "use_unpacked_kernel";
+const char* kDecompressedKernelImagePath = "decompressed_kernel_image_path";
+const char* kDecompressKernel = "decompress_kernel";
+const char* kGdbFlag = "gdb_flag";
+const char* kRamdiskImagePath = "ramdisk_image_path";
+const char* kInitramfsPath = "initramfs_path";
+const char* kFinalRamdiskPath = "final_ramdisk_path";
+const char* kVendorRamdiskImagePath = "vendor_ramdisk_image_path";
+
+const char* kDeprecatedBootCompleted = "deprecated_boot_completed";
+
+const char* kCuttlefishEnvPath = "cuttlefish_env_path";
+
+const char* kAdbMode = "adb_mode";
+const char* kSetupWizardMode = "setupwizard_mode";
+const char* kTpmDevice = "tpm_device";
+
+const char* kQemuBinary = "qemu_binary";
+const char* kCrosvmBinary = "crosvm_binary";
+const char* kTpmBinary = "tpm_binary";
+
+const char* kEnableVncServer = "enable_vnc_server";
+
+const char* kEnableSandbox = "enable_sandbox";
+const char* kSeccompPolicyDir = "seccomp_policy_dir";
+
+const char* kEnableGnssGrpcProxy = "enable_gnss_grpc_proxy";
+
+const char* kEnableWebRTC = "enable_webrtc";
+const char* kWebRTCAssetsDir = "webrtc_assets_dir";
+const char* kWebRTCEnableADBWebSocket = "webrtc_enable_adb_websocket";
+
+const char* kEnableVehicleHalServer = "enable_vehicle_hal_server";
+const char* kVehicleHalServerBinary = "vehicle_hal_server_binary";
+
+const char* kRestartSubprocesses = "restart_subprocesses";
+const char* kRunAdbConnector = "run_adb_connector";
+
+const char* kRunAsDaemon = "run_as_daemon";
+
+const char* kDataPolicy = "data_policy";
+const char* kBlankDataImageMb = "blank_data_image_mb";
+const char* kBlankDataImageFmt = "blank_data_image_fmt";
+
+const char* kWebRTCCertsDir = "webrtc_certs_dir";
+const char* kSigServerPort = "webrtc_sig_server_port";
+const char* kSigServerAddress = "webrtc_sig_server_addr";
+const char* kSigServerPath = "webrtc_sig_server_path";
+const char* kSigServerStrict = "webrtc_sig_server_strict";
+const char* kWebrtcUdpPortRange = "webrtc_udp_port_range";
+const char* kWebrtcTcpPortRange = "webrtc_tcp_port_range";
+
+const char* kBootloader = "bootloader";
+const char* kUseBootloader = "use_bootloader";
+
+const char* kBootSlot = "boot_slot";
+
+const char* kEnableMetrics = "enable_metrics";
+const char* kMetricsBinary = "metrics_binary";
+
+const char* kGuestEnforceSecurity = "guest_enforce_security";
+const char* kGuestAuditSecurity = "guest_audit_security";
+const char* kGuestForceNormalBoot = "guest_force_normal_boot";
+const char* kBootImageKernelCmdline = "boot_image_kernel_cmdline";
+const char* kExtraKernelCmdline = "extra_kernel_cmdline";
+const char* kVmManagerKernelCmdline = "vm_manager_kernel_cmdline";
+
+// modem simulator related
+const char* kRunModemSimulator = "enable_modem_simulator";
+const char* kModemSimulatorInstanceNumber = "modem_simulator_instance_number";
+const char* kModemSimulatorSimType = "modem_simulator_sim_type";
+
+const char* kRilDns = "ril_dns";
+
+const char* kKgdb = "kgdb";
+
+const char* kEnableMinimalMode = "enable_minimal_mode";
+
+const char* kConsole = "console";
+=======
+>>>>>>> BASE      (850303 Merge "Add new 'minidroid' lunch targets for Cuttlefish")
 
 }  // namespace
 
@@ -269,6 +359,10 @@ bool CuttlefishConfig::sig_server_strict() const {
   return (*dictionary_)[kSigServerStrict].asBool();
 }
 
+<<<<<<< PATCH SET (7e706a Revert "WebRTC: Add option to include arbitrary http headers)
+bool CuttlefishConfig::enable_modem_simulator() const {
+  return (*dictionary_)[kRunModemSimulator].asBool();
+=======
 static constexpr char kSigServerHeadersPath[] =
     "webrtc_sig_server_headers_path";
 void CuttlefishConfig::set_sig_server_headers_path(const std::string& path) {
@@ -297,6 +391,7 @@ std::map<std::string, uint32_t> CuttlefishConfig::host_tools_version() const {
     versions[it.key().asString()] = it->asUInt();
   }
   return versions;
+>>>>>>> BASE      (850303 Merge "Add new 'minidroid' lunch targets for Cuttlefish")
 }
 
 static constexpr char kenableHostBluetooth[] = "enable_host_bluetooth";

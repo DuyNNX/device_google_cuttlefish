@@ -17,16 +17,12 @@
 #include <linux/input.h>
 
 #include <memory>
-#include <string>
-#include <utility>
-#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <libyuv.h>
 
-#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "host/frontend/webrtc/audio_handler.h"
@@ -91,6 +87,9 @@ class CfOperatorObserver
   }
 };
 
+<<<<<<< PATCH SET (7e706a Revert "WebRTC: Add option to include arbitrary http headers)
+int main(int argc, char **argv) {
+=======
 static std::vector<std::pair<std::string, std::string>> ParseHttpHeaders(
     const std::string& path) {
   auto fd = cuttlefish::SharedFD::Open(path, O_RDONLY);
@@ -145,6 +144,7 @@ fruit::Component<cuttlefish::CustomActionConfigProvider> WebRtcComponent() {
 };
 
 int main(int argc, char** argv) {
+>>>>>>> BASE      (850303 Merge "Add new 'minidroid' lunch targets for Cuttlefish")
   cuttlefish::DefaultSubprocessLogging(argv);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
@@ -244,12 +244,15 @@ int main(int argc, char** argv) {
         ServerConfig::Security::kInsecure;
   }
 
+<<<<<<< PATCH SET (7e706a Revert "WebRTC: Add option to include arbitrary http headers)
+=======
   if (!cvd_config->sig_server_headers_path().empty()) {
     streamer_config.operator_server.http_headers =
         ParseHttpHeaders(cvd_config->sig_server_headers_path());
   }
 
   KernelLogEventsHandler kernel_logs_event_handler(kernel_log_events_client);
+>>>>>>> BASE      (850303 Merge "Add new 'minidroid' lunch targets for Cuttlefish")
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
       input_sockets, &kernel_logs_event_handler, host_confui_server);
 
