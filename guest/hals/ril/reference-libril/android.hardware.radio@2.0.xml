@@ -22,6 +22,7 @@
     <hal format="aidl">
         <name>android.hardware.radio.sim</name>
         <fqname>IRadioSim/slot1</fqname>
+        <version>2</version>
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.voice</name>
