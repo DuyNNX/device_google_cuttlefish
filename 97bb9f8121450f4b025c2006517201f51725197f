@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1066eb6c_11f6c980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-12-06T20:57:48Z",
+      "side": 1,
+      "message": "This change is fine with me, but shouldn\u0027t we fix this in build/core ?",
+      "revId": "97bb9f8121450f4b025c2006517201f51725197f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
