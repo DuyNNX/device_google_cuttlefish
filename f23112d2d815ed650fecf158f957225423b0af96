@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13856630_b8ca3eac",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-12-06T18:16:17Z",
+      "side": 1,
+      "message": "Aha, I see now: android_keymaster/android_keymaster.cpp passes 2.",
+      "parentUuid": "e639be83_bca57d70",
+      "range": {
+        "startLine": 68,
+        "startChar": 59,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f23112d2d815ed650fecf158f957225423b0af96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "406ffd6c_0070370f",
