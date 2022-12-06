@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e639be83_bca57d70",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-12-06T17:16:27Z",
+      "side": 1,
+      "message": "How do we ever pass `2` here? AFAICT, cuttlefish will only ever use 3.",
+      "range": {
+        "startLine": 68,
+        "startChar": 59,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f23112d2d815ed650fecf158f957225423b0af96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406ffd6c_0070370f",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-12-06T17:16:27Z",
+      "side": 1,
+      "message": "Should be `\u003e\u003d` ?",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 18
+      },
+      "revId": "f23112d2d815ed650fecf158f957225423b0af96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
