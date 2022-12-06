@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed591433_fc92af72",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-06T00:16:39Z",
+      "side": 1,
+      "message": "nit: would be a bit easier to follow as\n\n```c++\nif (result.ok()) {\n  // ...\n} else {\n  // ...\n}\n```\n\nRelated: go/tott/530",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 24
+      },
+      "revId": "9a168c7435572b873a74adc36ed9de40241b092a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
