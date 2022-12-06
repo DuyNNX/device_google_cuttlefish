@@ -97,7 +97,7 @@ cc_test_host {
         "client_option_parser_test.cpp",
     ],
     test_options: {
-        unit_test: false,
+        unit_test: true,
     },
     defaults: ["cvd_and_fetch_cvd_defaults"],
 }
