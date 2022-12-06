@@ -46,6 +46,30 @@
       },
       "revId": "29d5bc2b41a175e0e8d928e38b53869df7df379d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce353207_04e31d80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-06T19:44:21Z",
+      "side": 1,
+      "message": "Changes are updated and moved from aosp/2330357",
+      "parentUuid": "65bfa06f_10a253d9",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 55
+      },
+      "revId": "29d5bc2b41a175e0e8d928e38b53869df7df379d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
