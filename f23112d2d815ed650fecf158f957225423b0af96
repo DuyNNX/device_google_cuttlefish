@@ -45,6 +45,30 @@
       },
       "revId": "f23112d2d815ed650fecf158f957225423b0af96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5951fceb_6e9aabbf",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-12-06T17:17:52Z",
+      "side": 1,
+      "message": "Actually, I think that\u0027s supposed to be `csrVersion \u003c 3`",
+      "parentUuid": "406ffd6c_0070370f",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 18
+      },
+      "revId": "f23112d2d815ed650fecf158f957225423b0af96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
