@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6758273_5c50dc02",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-06T00:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04953aa5_65c1b07e",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "064d8e03f508ff52810ec2a49a14da7909c42c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b0b16d_0154d164",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f51b02_c1735809",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-06T00:02:09Z",
+      "side": 1,
+      "message": "Thank you for the reviews!",
+      "parentUuid": "94b0b16d_0154d164",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "064d8e03f508ff52810ec2a49a14da7909c42c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f522f1e0_168b23cd",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-02T23:07:37Z",
       "side": 1,
       "message": "This is reimplementing [`ParseJson`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/json.h;l\u003d26;drc\u003d6d1847f9bfd3069b8e49b280c3f3a499c9b01840) from `utils/json.h`.",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "064d8e03f508ff52810ec2a49a14da7909c42c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add8276a_a26b1b8f",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-06T00:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f522f1e0_168b23cd",
       "range": {
         "startLine": 128,
         "startChar": 20,
