@@ -93,6 +93,30 @@
       },
       "revId": "f23112d2d815ed650fecf158f957225423b0af96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cedcc17_618e3efd",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-12-06T18:21:02Z",
+      "side": 1,
+      "message": "Oh wow, nice catch! This was completely wrong.\nI wonder how the tests managed to pass. I even tested on a pixel device.\nI\u0027ll look into this separately.",
+      "parentUuid": "5951fceb_6e9aabbf",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 18
+      },
+      "revId": "f23112d2d815ed650fecf158f957225423b0af96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
