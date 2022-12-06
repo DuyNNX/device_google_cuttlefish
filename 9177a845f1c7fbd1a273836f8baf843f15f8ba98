@@ -22,6 +22,30 @@
       },
       "revId": "9177a845f1c7fbd1a273836f8baf843f15f8ba98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba2c5e3_6cf803e2",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-06T20:51:15Z",
+      "side": 1,
+      "message": "This CL will be abandoned upon the decision to remove the sig_server_headers_file flag since it is no longer needed",
+      "parentUuid": "722f7389_c69aa484",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "9177a845f1c7fbd1a273836f8baf843f15f8ba98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
