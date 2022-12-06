@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5394f42_ccbe940a",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-06T00:31:26Z",
+      "side": 1,
+      "message": "I can\u0027t explain the behavior you\u0027re seeing, but my concern is more about stuff like this:\n\n```\n$ launch_cvd --daemon\n$ stop_cvd\n$ launch_cvd --daemon --base_instance_num\u003d3\n$ stop_cvd\n$ launch_cvd --daemon\n$ stop_cvd\n```\n\nIn that case, `config-\u003eForInstance(...)` as used here will refer to an instance number that is not relevant.",
+      "parentUuid": "524d8873_e52f2a49",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "4670309b7a95ab4144a46155f04455c6543bbd15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18e4411c_0f36f574",
         "filename": "host/libs/config/cuttlefish_config_instance.cpp",
         "patchSetId": 4
