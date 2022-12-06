@@ -22,6 +22,30 @@
       },
       "revId": "29d5bc2b41a175e0e8d928e38b53869df7df379d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bfa06f_10a253d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-06T18:20:19Z",
+      "side": 1,
+      "message": "There was code refactor happened to files ( new macros are added) and\nstreamer.h,.cpp, ws_connections.cpp files got removed/merged with other files.\nalso \nthat\u0027s why I choose to do it this way , please let me know your thoughts",
+      "parentUuid": "78d4b511_ded76784",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 55
+      },
+      "revId": "29d5bc2b41a175e0e8d928e38b53869df7df379d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
