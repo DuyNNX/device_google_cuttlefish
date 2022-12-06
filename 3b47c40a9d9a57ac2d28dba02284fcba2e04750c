@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be2e3dd_9a2e7bb9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-06T23:42:48Z",
+      "side": 1,
+      "message": "I\u0027m sorry if this is kinda late , but I was curious to check weather we need to vectorize this flag or not.\nCurrently I use this flag directly inside the load_cvd component and I apply all the metrics collection policy { true/false} same way for all instances.\n\nSo, If we plan to vectorize this flag, please let me know to consider that, also we agreed on not exposing this flag to the UI { json settings} ,please let me know your thoughts if you\u0027ve different thoughts.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 10
+      },
+      "revId": "3b47c40a9d9a57ac2d28dba02284fcba2e04750c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
