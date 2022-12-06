@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9297205_198d9c09",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-06T12:05:09Z",
+      "side": 1,
+      "message": "would `.as_ref()` work here?",
+      "range": {
+        "startLine": 206,
+        "startChar": 38,
+        "endLine": 206,
+        "endChar": 68
+      },
+      "revId": "e062f9543c6d6fe3dc90ec2a013bf5ac6216031a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487a07c0_70b20307",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-06T12:05:09Z",
+      "side": 1,
+      "message": "BTW, this pattern is sometimes neater as something like `let thing \u003d some_option.borrow().as_ref().ok_or_else(|| ErrorType(\"missing a thing!\"))?;` (cf. https://tinyurl.com/rust-transform).\n\nSo this could be:\n```\n    let (dice_info, private_key) \u003d self\n        .dice_artifacts\n        .borrow()\n        .as_ref()\n        .ok_or_else(|| rpc_err!(Failed, \"DICE artifacts is not initialized.\"))?\n        .clone();\n```",
+      "revId": "e062f9543c6d6fe3dc90ec2a013bf5ac6216031a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ae4fe3_f3fd86f8",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-06T12:05:09Z",
+      "side": 1,
+      "message": "Could these two lines just be replaced with `dice_artifacts.clone()` ?",
+      "revId": "e062f9543c6d6fe3dc90ec2a013bf5ac6216031a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

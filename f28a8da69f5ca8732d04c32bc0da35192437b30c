@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f22de51_a6440c30",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-06T12:05:09Z",
+      "side": 1,
+      "message": "I meant something slightly different.  The random 32 bytes are acting like the HBK would, so why not generate them in the constructor and then rely on the derivation being deterministic?\n\n```\nstruct SoftRetrieveRpcArtifacts {\n    hbk: Vec\u003cu8\u003e,\n    dice_artifacts: RefCell\u003cOption\u003c(DiceInfo, crypto::ec::Key)\u003e\u003e,\n}\nimpl SoftRetrieveRpcArtifacts {\n    fn new() -\u003e Self {\n        // Use random data as an emulation of a hardware-backed key.\n        let mut hbk \u003d vec![0; 32];\n        let mut rng \u003d BoringRng::default();\n        rng.fill_bytes(\u0026mut hbk);\n        SoftRetrieveRpcArtifacts { hbk, dice_artifacts: RefCell::new(None) }\n    }\n}\n\nimpl RetrieveRpcArtifacts for SoftRetrieveRpcArtifacts {\n    fn derive_bytes_from_hbk(\u0026self, context: \u0026[u8]) -\u003e Result\u003cVec\u003cu8\u003e, Error\u003e {\n        BoringHmac.hkdf(\u0026[], \u0026self.hbk, context, 32)\n    }\n    // ...\n}\n```\n\nWould that work?",
+      "parentUuid": "77ee4992_41bd6134",
+      "revId": "f28a8da69f5ca8732d04c32bc0da35192437b30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a588125a_b3edd6a5",
