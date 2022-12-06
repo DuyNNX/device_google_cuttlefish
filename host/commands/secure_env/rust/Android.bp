@@ -30,7 +30,6 @@ rust_library_host {
         "libkmr_wire",
         "liblibc",
         "liblog_rust",
-        "libsecure_env_tpm",
     ],
     defaults: ["cuttlefish_buildhost_only"],
 }

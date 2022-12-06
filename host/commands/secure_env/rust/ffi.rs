@@ -3,7 +3,7 @@
 extern crate alloc;
 
 use kmr_wire::keymint::SecurityLevel;
-use libc::c_int;
+use libc::{c_int, c_void};
 use log::error;
 
 /// FFI wrapper around [`kmr_cf::ta_main`].
@@ -12,7 +12,8 @@ pub extern "C" fn kmr_ta_main(
     fd_in: c_int,
     fd_out: c_int,
     security_level: c_int,
-    trm: *mut libc::c_void,
+    hmac_fn: kmr_cf::HmacFn,
+    trm: *mut c_void,
 ) {
     let security_level = match security_level as i32 {
         x if x == SecurityLevel::TrustedEnvironment as i32 => SecurityLevel::TrustedEnvironment,
@@ -23,5 +24,5 @@ pub extern "C" fn kmr_ta_main(
             SecurityLevel::Software
         }
     };
-    kmr_cf::ta_main(fd_in, fd_out, security_level, trm)
+    kmr_cf::ta_main(fd_in, fd_out, security_level, hmac_fn, trm)
 }

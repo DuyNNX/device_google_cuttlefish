@@ -9,15 +9,45 @@ use kmr_ta::device::DeviceHmac;
 
 pub const ROOT_KEK_MARKER: &[u8] = b"CF Root KEK";
 
-// TPM-backed implementation of key retrieval/management functionality.
-pub struct Keys {
+/// Function pointer for performing device HMAC operations via a provided FFI pointer.
+pub type HmacFn = extern "C" fn(*mut libc::c_void, *const u8, u32, *mut u8, u32) -> u32;
+
+/// Wrapper around a function pointer for device HMAC calculation.
+#[derive(Clone)]
+pub struct TpmHmac {
+    /// Function pointer for device HMAC.
+    hmac_fn: HmacFn,
     /// Opaque pointer to a `TpmResourceManager`.
     trm: *mut libc::c_void,
 }
 
+impl kmr_ta::device::DeviceHmac for TpmHmac {
+    fn hmac(&self, _imp: &dyn crypto::Hmac, data: &[u8]) -> Result<Vec<u8>, Error> {
+        let mut tag = vec_try![0; 32]?;
+
+        let rc = (self.hmac_fn)(
+            self.trm,
+            data.as_ptr(),
+            data.len() as u32,
+            tag.as_mut_ptr(),
+            tag.len() as u32,
+        );
+        if rc == 0 {
+            Ok(tag)
+        } else {
+            Err(km_err!(UnknownError, "HMAC calculation failed"))
+        }
+    }
+}
+
+// TPM-backed implementation of key retrieval/management functionality.
+pub struct Keys {
+    tpm_hmac: TpmHmac,
+}
+
 impl Keys {
-    pub fn new(trm: *mut libc::c_void) -> Self {
-        Self { trm }
+    pub fn new(hmac_fn: HmacFn, trm: *mut libc::c_void) -> Self {
+        Self { tpm_hmac: TpmHmac { hmac_fn, trm } }
     }
 }
 
@@ -28,7 +58,7 @@ impl kmr_ta::device::RetrieveKeyMaterial for Keys {
 
     fn kak(&self) -> Result<crypto::aes::Key, Error> {
         // Generate a TPM-bound shared secret to use as the base of HMAC key negotiation.
-        let k = tpm_hmac(self.trm, b"TPM ISharedSecret")?;
+        let k = self.tpm_hmac.hmac(&NoOpHmac, b"TPM ISharedSecret")?;
         let k: [u8; 32] =
             k.try_into().map_err(|_e| km_err!(UnknownError, "unexpected HMAC size"))?;
         Ok(crypto::aes::Key::Aes256(k))
@@ -41,45 +71,14 @@ impl kmr_ta::device::RetrieveKeyMaterial for Keys {
         // Gatekeeper / ConfirmationUI.
         // TODO(b/242838132): consider installing the calculated key into the TPM and using it
         // thereafter.
-        Some(Box::new(TpmHmac { trm: self.trm }))
+        Some(Box::new(self.tpm_hmac.clone()))
     }
 
     fn unique_id_hbk(&self, _ckdf: &dyn crypto::Ckdf) -> Result<crypto::hmac::Key, Error> {
         // Generate a TPM-bound HBK to use for unique ID generation.
-        let mut k = tpm_hmac(self.trm, b"TPM unique ID HBK")?;
+        let mut k = self.tpm_hmac.hmac(&NoOpHmac, b"TPM unique ID HBK")?;
         k.truncate(16);
         Ok(crypto::hmac::Key(k))
-    }
-}
-
-pub struct TpmHmac {
-    /// Opaque pointer to a `TpmResourceManager`.
-    trm: *mut libc::c_void,
-}
-
-impl kmr_ta::device::DeviceHmac for TpmHmac {
-    fn hmac(&self, _imp: &dyn crypto::Hmac, data: &[u8]) -> Result<Vec<u8>, Error> {
-        tpm_hmac(self.trm, data)
-    }
-}
-
-fn tpm_hmac(trm: *mut libc::c_void, data: &[u8]) -> Result<Vec<u8>, Error> {
-    let mut tag = vec_try![0; 32]?;
-
-    // Safety: all slices are valid with correct lengths.
-    let rc = unsafe {
-        secure_env_tpm::tpm_hmac(
-            trm,
-            data.as_ptr(),
-            data.len() as u32,
-            tag.as_mut_ptr(),
-            tag.len() as u32,
-        )
-    };
-    if rc == 0 {
-        Ok(tag)
-    } else {
-        Err(km_err!(UnknownError, "HMAC calculation failed"))
     }
 }
 
@@ -88,8 +87,8 @@ pub struct KeyDerivation {
 }
 
 impl KeyDerivation {
-    pub fn new(trm: *mut libc::c_void) -> Self {
-        Self { tpm_hmac: TpmHmac { trm } }
+    pub fn new(hmac_fn: HmacFn, trm: *mut libc::c_void) -> Self {
+        Self { tpm_hmac: TpmHmac { hmac_fn, trm } }
     }
 }
 

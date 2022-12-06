@@ -41,6 +41,7 @@
 #include "host/commands/secure_env/proxy_keymaster_context.h"
 #include "host/commands/secure_env/rust/kmr_ta.h"
 #include "host/commands/secure_env/soft_gatekeeper.h"
+#include "host/commands/secure_env/tpm_ffi.h"
 #include "host/commands/secure_env/tpm_gatekeeper.h"
 #include "host/commands/secure_env/tpm_keymaster_context.h"
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
@@ -228,7 +229,7 @@ int SecureEnvMain(int argc, char** argv) {
     int keymaster_out = FLAGS_keymaster_fd_out;
     TpmResourceManager* rm = resource_manager;
     threads.emplace_back([rm, keymaster_in, keymaster_out, security_level]() {
-      kmr_ta_main(keymaster_in, keymaster_out, security_level, rm);
+      kmr_ta_main(keymaster_in, keymaster_out, security_level, tpm_hmac, rm);
     });
 
   } else {

@@ -23,8 +23,16 @@ pub mod attest;
 mod clock;
 mod tpm;
 
+pub use tpm::HmacFn;
+
 /// Main routine for the KeyMint TA. Only returns if there is a fatal error.
-pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: *mut libc::c_void) {
+pub fn ta_main(
+    fd_in: c_int,
+    fd_out: c_int,
+    security_level: SecurityLevel,
+    hmac_fn: HmacFn,
+    trm: *mut libc::c_void,
+) {
     let _ = env_logger::try_init();
     info!(
         "KeyMint TA running with fd_id={}, fd_out={}, security_level={:?}",
@@ -54,7 +62,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     let clock = clock::StdClock::default();
     let rsa = BoringRsa::default();
     let ec = BoringEc::default();
-    let tpm_hkdf = tpm::KeyDerivation::new(trm);
+    let tpm_hkdf = tpm::KeyDerivation::new(hmac_fn, trm);
     let soft_hkdf = BoringHmac;
     let hkdf: &dyn kmr_common::crypto::Hkdf =
         if security_level == SecurityLevel::TrustedEnvironment { &tpm_hkdf } else { &soft_hkdf };
@@ -72,7 +80,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     };
     let sign_info = attest::CertSignInfo::new();
 
-    let tpm_keys = tpm::Keys::new(trm);
+    let tpm_keys = tpm::Keys::new(hmac_fn, trm);
     let soft_keys = SoftwareKeys;
     let keys: &dyn kmr_ta::device::RetrieveKeyMaterial =
         if security_level == SecurityLevel::TrustedEnvironment { &tpm_keys } else { &soft_keys };
