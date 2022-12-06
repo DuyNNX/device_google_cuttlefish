@@ -18,27 +18,9 @@
 
 TARGET_KERNEL_USE ?= 5.15
 TARGET_KERNEL_ARCH ?= $(TARGET_ARCH)
-TARGET_KERNEL_PATH ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)/kernel-$(TARGET_KERNEL_USE)
-KERNEL_MODULES_PATH ?= \
-    kernel/prebuilts/common-modules/virtual-device/$(TARGET_KERNEL_USE)/$(subst _,-,$(TARGET_KERNEL_ARCH))
+TARGET_KERNEL_PATH ?= \
+    packages/modules/Virtualization/microdroid/kernel/$(TARGET_KERNEL_ARCH)/kernel-$(TARGET_KERNEL_USE)
 PRODUCT_COPY_FILES += $(TARGET_KERNEL_PATH):kernel
-
-# The list of modules strictly/only required either to reach second stage
-# init, OR for recovery. Do not use this list to workaround second stage
-# issues.
-RAMDISK_KERNEL_MODULES := \
-    failover.ko \
-    net_failover.ko \
-    virtio_blk.ko \
-    virtio_console.ko \
-    virtio_net.ko \
-    virtio_pci.ko \
-    virtio_pci_modern_dev.ko \
-    virtio-rng.ko \
-    vmw_vsock_virtio_transport.ko \
-
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
-    $(patsubst %,$(KERNEL_MODULES_PATH)/%,$(RAMDISK_KERNEL_MODULES))
 
 TARGET_NO_RECOVERY := true
 
