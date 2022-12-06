@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e319b33f_399ab648",
+        "filename": "host/commands/run_cvd/launch/grpc_socket_creator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-06T00:01:23Z",
+      "side": 1,
+      "message": "nit: `PerInstanceGrpcSocketPath` takes a `const std::string\u0026` already, so this doesn\u0027t have to go through a `char*`",
+      "range": {
+        "startLine": 27,
+        "startChar": 70,
+        "endLine": 27,
+        "endChar": 78
+      },
+      "revId": "d5c87554c2a257e94bb4adae5d3227a0b11bbc97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
