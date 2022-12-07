@@ -29,6 +29,7 @@
 
 // Instance specific parameters
 //  VM default parameters
+#define CF_DEFAULTS_DISPLAYS_TEXTPROTO ""
 #define CF_DEFAULTS_CPUS 2
 #define CF_DEFAULTS_RESUME true
 #define CF_DEFAULTS_DAEMON false
