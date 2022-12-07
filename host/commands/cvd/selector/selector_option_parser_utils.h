@@ -58,10 +58,10 @@ struct VerifyNameOptionsParam {
 
 /*
  * There are valid combinations of --name, --device_name, --group_name, and
- * --instance_name, let alone the syntax of each.
+ * --per_instance_name, let alone the syntax of each.
  *
  * --name and --device_name respectively should be given without any of the
- * other three. --group_name and --instance_name could be given together.
+ * other three. --group_name and --per_instance_name could be given together.
  *
  * It is allowed that none of those four options is given.
  */

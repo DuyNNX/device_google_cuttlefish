@@ -70,8 +70,8 @@ std::string GenInternalGroupName() {
 std::string GenDefaultGroupName() { return GenInternalGroupName(); }
 
 std::string LocalDeviceNameRule(const std::string& group_name,
-                                const std::string& instance_name) {
-  return group_name + "-" + instance_name;
+                                const std::string& per_instance_name) {
+  return group_name + "-" + per_instance_name;
 }
 
 bool IsValidGroupName(const std::string& token) {

@@ -61,15 +61,16 @@ INSTANTIATE_TEST_SUITE_P(
                                                    std::vector<std::string>{
                                                        "phone", "tv"}}},
         InputOutput{
-            .input = "--group_name=my_cool --instance_name=phone",
+            .input = "--group_name=my_cool --per_instance_name=phone",
             .expected = ExpectedOutput{.group_name = "my_cool",
                                        .per_instance_names =
                                            std::vector<std::string>{"phone"}}},
-        InputOutput{.input = "--group_name=my_cool --instance_name=phone,tv",
-                    .expected = ExpectedOutput{.group_name = "my_cool",
-                                               .per_instance_names =
-                                                   std::vector<std::string>{
-                                                       "phone", "tv"}}},
+        InputOutput{
+            .input = "--group_name=my_cool --per_instance_name=phone,tv",
+            .expected = ExpectedOutput{.group_name = "my_cool",
+                                       .per_instance_names =
+                                           std::vector<std::string>{"phone",
+                                                                    "tv"}}},
         InputOutput{
             .input = "--group_name=my_cool",
             .expected =
@@ -77,7 +78,7 @@ INSTANTIATE_TEST_SUITE_P(
                     .group_name = "my_cool",
                 }},
         InputOutput{
-            .input = "--instance_name=my_cool",
+            .input = "--per_instance_name=my_cool",
             .expected = ExpectedOutput{
                 .per_instance_names = std::vector<std::string>{"my_cool"}}}));
 
@@ -88,8 +89,9 @@ INSTANTIATE_TEST_SUITE_P(
     testing::Values("--name", "--name=?34", "--device_name=abcd",
                     "--group_name=3ab", "--name=x --device_name=y",
                     "--name=x --group_name=cf",
-                    "--device_name=z --instance_name=p", "--instance_name=*79a",
-                    "--device_name=abcd-e,xyz-f", "--device_name=xyz-e,xyz-e"));
+                    "--device_name=z --per_instance_name=p",
+                    "--per_instance_name=*79a", "--device_name=abcd-e,xyz-f",
+                    "--device_name=xyz-e,xyz-e"));
 
 }  // namespace selector
 }  // namespace cuttlefish

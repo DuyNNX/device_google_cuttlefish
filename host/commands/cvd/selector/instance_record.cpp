@@ -24,11 +24,11 @@ namespace selector {
 
 LocalInstance::LocalInstance(const LocalInstanceGroup& parent_group,
                              const unsigned instance_id,
-                             const std::string& instance_name)
+                             const std::string& per_instance_name)
     : parent_group_(parent_group),
       instance_id_(instance_id),
       internal_name_(std::to_string(instance_id_)),
-      per_instance_name_(instance_name) {}
+      per_instance_name_(per_instance_name) {}
 
 unsigned LocalInstance::InstanceId() const { return instance_id_; }
 

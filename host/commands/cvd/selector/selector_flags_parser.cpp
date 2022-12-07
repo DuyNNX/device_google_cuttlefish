@@ -76,7 +76,7 @@ std::optional<std::string> SelectorFlagsParser::GroupName() const {
 
 std::optional<std::vector<std::string>> SelectorFlagsParser::PerInstanceNames()
     const {
-  return instance_names_;
+  return per_instance_names_;
 }
 
 Result<SelectorFlagsParser::ParsedNameFlags> SelectorFlagsParser::HandleNames(
@@ -90,24 +90,24 @@ Result<SelectorFlagsParser::ParsedNameFlags> SelectorFlagsParser::HandleNames(
     auto device_names_pair = CF_EXPECT(HandleDeviceNames(names));
     return {ParsedNameFlags{
         .group_name = std::move(device_names_pair.group_name),
-        .instance_names = std::move(device_names_pair.instance_names)}};
+        .per_instance_names = std::move(device_names_pair.per_instance_names)}};
   }
 
   // they must be either group names or per-instance names
   for (const auto& name : name_list) {
     if (!IsValidGroupName(name)) {
-      return {ParsedNameFlags{
-          .group_name = std::nullopt,
-          .instance_names = std::move(CF_EXPECT(HandleInstanceNames(names)))}};
+      return {ParsedNameFlags{.group_name = std::nullopt,
+                              .per_instance_names = std::move(
+                                  CF_EXPECT(HandleInstanceNames(names)))}};
     }
   }
 
   // all of the names are either group name or instance name
   // However, the number of group names must be 1.
   if (name_list.size() > 1) {
-    return {ParsedNameFlags{
-        .group_name = std::nullopt,
-        .instance_names = std::move(CF_EXPECT(HandleInstanceNames(names)))}};
+    return {ParsedNameFlags{.group_name = std::nullopt,
+                            .per_instance_names = std::move(
+                                CF_EXPECT(HandleInstanceNames(names)))}};
   }
 
   // Now, we have one token that we don't know if this is name or group
@@ -115,22 +115,23 @@ Result<SelectorFlagsParser::ParsedNameFlags> SelectorFlagsParser::HandleNames(
   auto sole_element = *(name_list.cbegin());
   return {
       ParsedNameFlags{.group_name = CF_EXPECT(HandleGroupName(sole_element)),
-                      .instance_names = std::nullopt}};
+                      .per_instance_names = std::nullopt}};
 }
 
 Result<std::vector<std::string>> SelectorFlagsParser::HandleInstanceNames(
-    const std::optional<std::string>& per_instance_names) const {
-  CF_EXPECT(per_instance_names && !per_instance_names.value().empty());
+    const std::optional<std::string>& per_instance_names_flag) const {
+  CF_EXPECT(per_instance_names_flag &&
+            !per_instance_names_flag.value().empty());
 
-  auto instance_names =
-      CF_EXPECT(SeparateButWithNoEmptyToken(per_instance_names.value(), ","));
-  for (const auto& instance_name : instance_names) {
-    CF_EXPECT(IsValidInstanceName(instance_name));
+  auto per_instance_names = CF_EXPECT(
+      SeparateButWithNoEmptyToken(per_instance_names_flag.value(), ","));
+  for (const auto& per_instance_name : per_instance_names) {
+    CF_EXPECT(IsValidInstanceName(per_instance_name));
   }
-  std::unordered_set<std::string> duplication_check{instance_names.cbegin(),
-                                                    instance_names.cend()};
-  CF_EXPECT(duplication_check.size() == instance_names.size());
-  return instance_names;
+  std::unordered_set<std::string> duplication_check{per_instance_names.cbegin(),
+                                                    per_instance_names.cend()};
+  CF_EXPECT(duplication_check.size() == per_instance_names.size());
+  return per_instance_names;
 }
 
 Result<std::string> SelectorFlagsParser::HandleGroupName(
@@ -148,21 +149,21 @@ SelectorFlagsParser::HandleDeviceNames(
   auto device_name_list =
       CF_EXPECT(SeparateButWithNoEmptyToken(device_names.value(), ","));
   std::unordered_set<std::string> group_names;
-  std::vector<std::string> instance_names;
+  std::vector<std::string> per_instance_names;
   for (const auto& device_name : device_name_list) {
     CF_EXPECT(IsValidDeviceName(device_name));
     auto [group, instance] = CF_EXPECT(SplitDeviceName(device_name));
     CF_EXPECT(IsValidGroupName(group) && IsValidInstanceName(instance));
     group_names.insert(group);
-    instance_names.emplace_back(instance);
+    per_instance_names.emplace_back(instance);
   }
   CF_EXPECT(group_names.size() <= 1, "Group names in --device_name options"
                                          << " must be same across devices.");
   const auto group_name = *(group_names.cbegin());
   std::optional<std::string> joined_instance_names =
-      android::base::Join(instance_names, ",");
+      android::base::Join(per_instance_names, ",");
   return {DeviceNamesPair{.group_name = group_name,
-                          .instance_names = std::move(CF_EXPECT(
+                          .per_instance_names = std::move(CF_EXPECT(
                               HandleInstanceNames(joined_instance_names)))}};
 }
 
@@ -171,19 +172,20 @@ SelectorFlagsParser::HandleNameOpts(const NameFlagsParam& name_flags) const {
   const std::optional<std::string>& names = name_flags.names;
   const std::optional<std::string>& device_names = name_flags.device_names;
   const std::optional<std::string>& group_name = name_flags.group_name;
-  const std::optional<std::string>& instance_names = name_flags.instance_names;
+  const std::optional<std::string>& per_instance_names =
+      name_flags.per_instance_names;
 
   CF_EXPECT(VerifyNameOptions(
       VerifyNameOptionsParam{.name = names,
                              .device_name = device_names,
                              .group_name = group_name,
-                             .per_instance_name = instance_names}));
+                             .per_instance_name = per_instance_names}));
 
   if (device_names) {
     auto device_names_pair = CF_EXPECT(HandleDeviceNames(device_names));
     return {ParsedNameFlags{
         .group_name = std::move(device_names_pair.group_name),
-        .instance_names = std::move(device_names_pair.instance_names)}};
+        .per_instance_names = std::move(device_names_pair.per_instance_names)}};
   }
 
   if (names) {
@@ -192,17 +194,18 @@ SelectorFlagsParser::HandleNameOpts(const NameFlagsParam& name_flags) const {
   }
 
   std::optional<std::string> group_name_output;
-  std::optional<std::vector<std::string>> instance_names_output;
+  std::optional<std::vector<std::string>> per_instance_names_output;
   if (group_name) {
     group_name_output = CF_EXPECT(HandleGroupName(group_name));
   }
 
-  if (instance_names) {
-    instance_names_output =
-        std::move(CF_EXPECT(HandleInstanceNames(instance_names)));
+  if (per_instance_names) {
+    per_instance_names_output =
+        std::move(CF_EXPECT(HandleInstanceNames(per_instance_names)));
   }
-  return {ParsedNameFlags{.group_name = std::move(group_name_output),
-                          .instance_names = std::move(instance_names_output)}};
+  return {ParsedNameFlags{
+      .group_name = std::move(group_name_output),
+      .per_instance_names = std::move(per_instance_names_output)}};
 }
 
 namespace {
@@ -268,20 +271,20 @@ Result<unsigned> SelectorFlagsParser::VerifyNumOfInstances(
     const VerifyNumOfInstancesParam& params,
     const unsigned default_n_instances) const {
   const auto& num_instances_flag = params.num_instances_flag;
-  const auto& instance_names = params.instance_names;
+  const auto& per_instance_names = params.per_instance_names;
   const auto& instance_nums_flag = params.instance_nums_flag;
 
   std::optional<unsigned> num_instances;
   if (num_instances_flag) {
     num_instances = CF_EXPECT(ParseNaturalNumber(*num_instances_flag));
   }
-  if (instance_names && !instance_names->empty()) {
-    auto implied_n_instances = instance_names->size();
+  if (per_instance_names && !per_instance_names->empty()) {
+    auto implied_n_instances = per_instance_names->size();
     if (num_instances) {
       CF_EXPECT_EQ(*num_instances, static_cast<unsigned>(implied_n_instances),
                    "The number of instances requested by --num_instances "
                        << " are not the same as what is implied by "
-                       << " --name/device_name/instance_name.");
+                       << " --name/device_name/per_instance_name.");
     }
     num_instances = implied_n_instances;
   }
@@ -327,7 +330,7 @@ SelectorFlagsParser::HandleInstanceIds(
   unsigned num_instances =
       CF_EXPECT(VerifyNumOfInstances(VerifyNumOfInstancesParam{
           .num_instances_flag = instance_id_params.num_instances,
-          .instance_names = instance_names_,
+          .per_instance_names = per_instance_names_,
           .instance_nums_flag = instance_nums}));
 
   if (!instance_nums && !base_instance_num) {
@@ -375,7 +378,7 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   std::optional<std::string> names;
   std::optional<std::string> device_name;
   std::optional<std::string> group_name;
-  std::optional<std::string> instance_name;
+  std::optional<std::string> per_instance_name;
 
   std::unordered_map<std::string, std::optional<std::string>> key_optional_map =
       {
@@ -395,10 +398,10 @@ Result<void> SelectorFlagsParser::ParseOptions() {
       .names = key_optional_map[kNameOpt],
       .device_names = key_optional_map[kDeviceNameOpt],
       .group_name = key_optional_map[kGroupNameOpt],
-      .instance_names = key_optional_map[kInstanceNameOpt]};
+      .per_instance_names = key_optional_map[kInstanceNameOpt]};
   auto parsed_name_flags = CF_EXPECT(HandleNameOpts(name_flags_param));
   group_name_ = parsed_name_flags.group_name;
-  instance_names_ = parsed_name_flags.instance_names;
+  per_instance_names_ = parsed_name_flags.per_instance_names;
 
   std::optional<std::string> num_instances;
   std::optional<std::string> instance_nums;

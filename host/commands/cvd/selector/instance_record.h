@@ -53,7 +53,8 @@ class LocalInstance {
 
  private:
   LocalInstance(const LocalInstanceGroup& parent_group,
-                const unsigned instance_id, const std::string& instance_name);
+                const unsigned instance_id,
+                const std::string& per_instance_name);
 
   const LocalInstanceGroup& parent_group_;
   unsigned instance_id_;

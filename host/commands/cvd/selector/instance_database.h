@@ -53,11 +53,11 @@ class InstanceDatabase {
   /**
    * Adds instance to the group.
    *
-   * If id is duplicated in the scope of the InstanceDatabase or instance_name
-   * is not unique within the group, CF_ERR is returned.
+   * If id is duplicated in the scope of the InstanceDatabase or
+   * per_instance_name is not unique within the group, CF_ERR is returned.
    */
   Result<void> AddInstance(const LocalInstanceGroup& group, const unsigned id,
-                           const std::string& instance_name);
+                           const std::string& per_instance_name);
 
   /*
    *  auto group = CF_EXPEC(FindGroups(...));

@@ -84,13 +84,13 @@ class SelectorFlagsParser {
   Result<std::unordered_set<std::string>> FindSubstringsToMatch();
   struct ParsedNameFlags {
     std::optional<std::string> group_name;
-    std::optional<std::vector<std::string>> instance_names;
+    std::optional<std::vector<std::string>> per_instance_names;
   };
   struct NameFlagsParam {
     std::optional<std::string> names;
     std::optional<std::string> device_names;
     std::optional<std::string> group_name;
-    std::optional<std::string> instance_names;
+    std::optional<std::string> per_instance_names;
   };
   Result<ParsedNameFlags> HandleNameOpts(
       const NameFlagsParam& name_flags) const;
@@ -103,7 +103,7 @@ class SelectorFlagsParser {
       const std::optional<std::string>& names) const;
   struct DeviceNamesPair {
     std::string group_name;
-    std::vector<std::string> instance_names;
+    std::vector<std::string> per_instance_names;
   };
   Result<DeviceNamesPair> HandleDeviceNames(
       const std::optional<std::string>& device_names) const;
@@ -162,23 +162,23 @@ class SelectorFlagsParser {
 
   struct VerifyNumOfInstancesParam {
     std::optional<std::string> num_instances_flag;
-    std::optional<std::vector<std::string>> instance_names;
+    std::optional<std::vector<std::string>> per_instance_names;
     std::optional<std::string> instance_nums_flag;
   };
   Result<unsigned> VerifyNumOfInstances(
       const VerifyNumOfInstancesParam& params,
       const unsigned default_n_instances = 1) const;
   std::optional<std::string> group_name_;
-  std::optional<std::vector<std::string>> instance_names_;
+  std::optional<std::vector<std::string>> per_instance_names_;
   std::unordered_set<std::string> substring_queries_;
   /**
    * The following are considered, and left empty if can't be figured out.
    *
    * --base_instance_num, --instance_nums, --num_instances,
-   * instance_names_.size(), CUTTLEFISH_INSTANCE, and vsoc-suffix if
+   * per_instance_names_.size(), CUTTLEFISH_INSTANCE, and vsoc-suffix if
    * it is the user name.
    *
-   * instance_names_.size() is effectively another --num_instances.
+   * per_instance_names_.size() is effectively another --num_instances.
    * CUTTLEFISH_INSTANCE and the suffix in order are considered as
    * --base_instance_num if --base_instance_num is not given and
    * --instance_nums is not given.

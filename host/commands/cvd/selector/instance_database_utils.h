@@ -38,7 +38,7 @@ Result<std::string> GetCuttlefishConfigPath(const std::string& home);
 std::string GenInternalGroupName();
 std::string GenDefaultGroupName();
 std::string LocalDeviceNameRule(const std::string& group_name,
-                                const std::string& instance_name);
+                                const std::string& per_instance_name);
 
 // [A-Za-z0-9_]+, e.g. 0, tv, my_phone07, etc
 bool IsValidInstanceName(const std::string& token);

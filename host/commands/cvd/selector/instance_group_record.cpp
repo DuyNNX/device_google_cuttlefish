@@ -34,13 +34,13 @@ Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
   return ::cuttlefish::selector::GetCuttlefishConfigPath(HomeDir());
 }
 
-Result<void> LocalInstanceGroup::AddInstance(const unsigned instance_id,
-                                             const std::string& instance_name) {
+Result<void> LocalInstanceGroup::AddInstance(
+    const unsigned instance_id, const std::string& per_instance_name) {
   if (HasInstance(instance_id)) {
     return CF_ERR("Instance Id " << instance_id << " is taken");
   }
   LocalInstance* instance =
-      new LocalInstance(*this, instance_id, instance_name);
+      new LocalInstance(*this, instance_id, per_instance_name);
   instances_.emplace(std::unique_ptr<LocalInstance>(instance));
   return {};
 }
@@ -56,11 +56,11 @@ Result<Set<ConstRef<LocalInstance>>> LocalInstanceGroup::FindById(
 }
 
 Result<Set<ConstRef<LocalInstance>>> LocalInstanceGroup::FindByInstanceName(
-    const std::string& instance_name) const {
+    const std::string& per_instance_name) const {
   auto subset = CollectToSet<LocalInstance>(
       instances_,
-      [&instance_name](const std::unique_ptr<LocalInstance>& instance) {
-        return instance && (instance->PerInstanceName() == instance_name);
+      [&per_instance_name](const std::unique_ptr<LocalInstance>& instance) {
+        return instance && (instance->PerInstanceName() == per_instance_name);
       });
 
   // note that inside a group, the instance name is unique. However,

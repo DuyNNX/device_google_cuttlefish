@@ -200,9 +200,9 @@ static Result<std::vector<PerInstanceInfo>> GenerateInstanceInfo(
   std::vector<PerInstanceInfo> instance_info;
   for (int i = 0; i < per_instance_names.size(); i++) {
     InstanceLockFile i_th_file_lock = std::move(instance_file_locks[i]);
-    const auto& instance_name = per_instance_names[i];
+    const auto& per_instance_name = per_instance_names[i];
     instance_info.emplace_back(static_cast<unsigned>(i_th_file_lock.Instance()),
-                               instance_name, std::move(i_th_file_lock));
+                               per_instance_name, std::move(i_th_file_lock));
   }
   instance_file_locks.clear();
   return instance_info;

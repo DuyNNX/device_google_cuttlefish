@@ -53,7 +53,7 @@ class LocalInstanceGroup {
    * belongs to this group
    */
   Result<void> AddInstance(const unsigned instance_id,
-                           const std::string& instance_name);
+                           const std::string& per_instance_name);
   bool HasInstance(const unsigned instance_id) const;
 
   Result<Set<ConstRef<LocalInstance>>> FindById(const unsigned id) const;
@@ -65,7 +65,7 @@ class LocalInstanceGroup {
    * the device name.
    */
   Result<Set<ConstRef<LocalInstance>>> FindByInstanceName(
-      const std::string& instance_name) const;
+      const std::string& per_instance_name) const;
 
  private:
   LocalInstanceGroup(const std::string& group_name, const std::string& home_dir,

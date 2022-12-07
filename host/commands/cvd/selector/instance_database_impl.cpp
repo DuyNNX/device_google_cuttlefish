@@ -73,11 +73,11 @@ Result<ConstRef<LocalInstanceGroup>> InstanceDatabase::AddInstanceGroup(
   return {const_ref};
 }
 
-Result<void> InstanceDatabase::AddInstance(const LocalInstanceGroup& group,
-                                           const unsigned id,
-                                           const std::string& instance_name) {
-  CF_EXPECT(IsValidInstanceName(instance_name),
-            "instance_name " << instance_name << " is invalid.");
+Result<void> InstanceDatabase::AddInstance(
+    const LocalInstanceGroup& group, const unsigned id,
+    const std::string& per_instance_name) {
+  CF_EXPECT(IsValidInstanceName(per_instance_name),
+            "per_instance_name " << per_instance_name << " is invalid.");
   auto itr = FindIterator(group);
   CF_EXPECT(
       itr != local_instance_groups_.end() && *itr != nullptr,
@@ -89,11 +89,12 @@ Result<void> InstanceDatabase::AddInstance(const LocalInstanceGroup& group,
     return CF_ERR("instance id " << id << " is taken");
   }
 
-  auto instances_by_name = CF_EXPECT((*itr)->FindByInstanceName(instance_name));
+  auto instances_by_name =
+      CF_EXPECT((*itr)->FindByInstanceName(per_instance_name));
   if (!instances_by_name.empty()) {
-    return CF_ERR("instance name " << instance_name << " is taken");
+    return CF_ERR("instance name " << per_instance_name << " is taken");
   }
-  return (*itr)->AddInstance(id, instance_name);
+  return (*itr)->AddInstance(id, per_instance_name);
 }
 
 bool InstanceDatabase::RemoveInstanceGroup(const LocalInstanceGroup& group) {
