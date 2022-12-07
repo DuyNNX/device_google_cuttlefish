@@ -17,6 +17,12 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
+cc_defaults {
+    name: "cvd_selector_test_defaults",
+    cflags: ["-DCUTTLEFISH_HOST_GTEST"],
+    defaults: ["cvd_and_fetch_cvd_defaults"],
+}
+
 cc_test_host {
     name: "cvd_db_instance_test",
     srcs: [
@@ -25,7 +31,7 @@ cc_test_host {
     test_options: {
         unit_test: true,
     },
-    defaults: ["cvd_and_fetch_cvd_defaults"],
+    defaults: ["cvd_selector_test_defaults"],
 }
 
 cc_test_host {
@@ -36,7 +42,7 @@ cc_test_host {
     test_options: {
         unit_test: true,
     },
-    defaults: ["cvd_and_fetch_cvd_defaults"],
+    defaults: ["cvd_selector_test_defaults"],
 }
 
 cc_test_host {
@@ -48,7 +54,7 @@ cc_test_host {
     test_options: {
         unit_test: true,
     },
-    defaults: ["cvd_and_fetch_cvd_defaults"],
+    defaults: ["cvd_selector_test_defaults"],
 }
 
 cc_test_host {
@@ -64,7 +70,7 @@ cc_test_host {
     test_options: {
         unit_test: true,
     },
-    defaults: ["cvd_and_fetch_cvd_defaults"],
+    defaults: ["cvd_selector_test_defaults"],
 }
 
 cc_test_host {
@@ -76,7 +82,7 @@ cc_test_host {
     test_options: {
         unit_test: false,
     },
-    defaults: ["cvd_and_fetch_cvd_defaults"],
+    defaults: ["cvd_selector_test_defaults"],
 }
 
 cc_test_host {
@@ -89,4 +95,16 @@ cc_test_host {
         unit_test: false,
     },
     defaults: ["cvd_and_fetch_cvd_defaults"],
+}
+
+cc_test_host {
+    name: "cvd_client_separator_test",
+    srcs: [
+        "client_separator_helper.cpp",
+        "client_separator_test.cpp",
+    ],
+    test_options: {
+        unit_test: true,
+    },
+    defaults: ["cvd_selector_test_defaults"],
 }
