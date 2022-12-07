@@ -23,9 +23,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
 $(call soong_config_append,cvd,launch_configs,cvd_config_minidroid.json)
 
-SYSTEM_PRODUCT_PROPERTIES += \
+PRODUCT_PRODUCT_PROPERTIES += \
     service.adb.listen_addrs=vsock:5555 \
-    apexd.payload_metadata.path=/dev/block/by-name/payload-metadata
+#    apexd.payload_metadata.path=/dev/block/by-name/payload-metadata
 
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
