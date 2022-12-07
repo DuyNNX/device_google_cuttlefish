@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4a8f7b_0daa3d64",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-12-07T18:17:27Z",
+      "side": 1,
+      "message": "See Cody\u0027s comment in the email thread: it would be best if we could use protobuf\u0027s binary format for future proofing changes to the protos. For example, if we ever rename a field, text format parsing will fail.",
+      "range": {
+        "startLine": 591,
+        "startChar": 20,
+        "endLine": 591,
+        "endChar": 30
+      },
+      "revId": "c17c7692206e1f22bee3f95895f740f97a11b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28144e1_2d395eb7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-12-07T18:17:27Z",
+      "side": 1,
+      "message": "Depending on your answer to the other comment, you might want to pull this out into a helper\n\n```\ntemplate \u003ctypename ProtoType\u003e\nResult\u003cProtoType\u003e ParseProtoFlagHelper(const std::string\u0026 flag_value,\n                                       const std::string\u0026 flag_name) {\n  \u003cparsing code which returns an error saying \"Failed to parse \u003cflag_name\u003e\"\n}\n\n#define PARSE_PROTO_FLAG(flag_name) \\\n  ParseProtoFlagHelper(FLAGS_ ## flag_name, #flag_name)\n```",
+      "range": {
+        "startLine": 591,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 81
+      },
+      "revId": "c17c7692206e1f22bee3f95895f740f97a11b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29742b1_1f13984d",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-12-07T18:17:27Z",
+      "side": 1,
+      "message": "For posterity, is there a reason for why you choose to not use a single proto for the entire invocation?\n\n```\nmessage LaunchCvdInstance {\n  repeated InstanceDisplay displays \u003d 1;\n}\nmessage LaunchCvd {\n  repeated LaunchCvdInstance instances \u003d 1;\n}\n```\n\nOtherwise, you will have to introduce a \"Instances\u003c\u003e\" proto like\n\n```\nmessage Instances\u003cFeature\u003e {\n  repeated Instance\u003cFeature\u003e instances \u003d 1;\n}\n```\n\nfor every sub-flag that you convert and each flag will need the parsing boilerplate.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "c17c7692206e1f22bee3f95895f740f97a11b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
