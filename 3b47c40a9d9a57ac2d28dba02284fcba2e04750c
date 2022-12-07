@@ -22,6 +22,30 @@
       },
       "revId": "3b47c40a9d9a57ac2d28dba02284fcba2e04750c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1186228b_5bf5264f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-07T01:08:48Z",
+      "side": 1,
+      "message": "@Schufflen: \n1- we will check with Ram about the decision \n2- we will expose this parameter to the user",
+      "parentUuid": "5be2e3dd_9a2e7bb9",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 10
+      },
+      "revId": "3b47c40a9d9a57ac2d28dba02284fcba2e04750c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
