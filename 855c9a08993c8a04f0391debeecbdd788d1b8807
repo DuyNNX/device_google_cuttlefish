@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c4340d_17d6e9e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-07T18:23:12Z",
+      "side": 1,
+      "message": "Waiting for your CL merged, and then I will merge this CL.",
+      "parentUuid": "01efb0fa_3c932244",
+      "revId": "855c9a08993c8a04f0391debeecbdd788d1b8807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80478076_10904439",
