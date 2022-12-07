@@ -21,6 +21,9 @@
 #include <unordered_map>
 
 #include <fruit/fruit.h>
+#include <google/protobuf/text_format.h>
+
+#include "launch_cvd.pb.h"
 
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
@@ -48,6 +51,10 @@ using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 using google::FlagSettingMode::SET_FLAGS_VALUE;
 
 #define DEFINE_vec DEFINE_string
+#define DEFINE_proto DEFINE_string
+
+DEFINE_proto(displays_textproto, CF_DEFAULTS_DISPLAYS_TEXTPROTO,
+              "Proto input for multi-dv multi-displays");
 
 DEFINE_vec(cpus, std::to_string(CF_DEFAULTS_CPUS),
               "Virtual CPU count.");
@@ -578,6 +585,48 @@ Result<std::vector<KernelConfig>> ReadKernelConfig() {
 
 #endif  // #ifdef __ANDROID__
 
+Result<std::vector<std::vector<CuttlefishConfig::DisplayConfig>>>
+    ParseDisplaysProto(const std::string& proto_str) {
+  cuttlefish::LaunchCvd proto_result;
+  google::protobuf::TextFormat::Parser p;
+  CF_EXPECT(p.ParseFromString(proto_str, &proto_result),
+                "Display configuration proto input wrong format: " << proto_str);
+  std::vector<std::vector<CuttlefishConfig::DisplayConfig>> result;
+
+  for (int i=0; i<proto_result.instances_size(); i++) {
+    std::vector<CuttlefishConfig::DisplayConfig> display_configs;
+    const cuttlefish::LaunchCvdInstance& launch_cvd_instance = proto_result.instances(i);
+    for (int display_num=0; display_num<launch_cvd_instance.displays_size(); display_num++) {
+      const cuttlefish::InstanceDisplay& display = launch_cvd_instance.displays(display_num);
+
+      // use same code logic from ParseDisplayConfig
+      CF_EXPECT(display.has_width(),
+                "Display configuration missing 'width' in proto input: " << proto_str);
+      CF_EXPECT(display.has_height(),
+                "Display configuration missing 'height' in proto input: " << proto_str);
+
+      int display_dpi = 320;
+      if (display.has_dpi()) {
+        display_dpi = display.dpi();
+      }
+
+      int display_refresh_rate_hz = 60;
+      if (display.has_refresh_rate_hz()) {
+        display_refresh_rate_hz = display.refresh_rate_hz();
+      }
+
+      display_configs.push_back(CuttlefishConfig::DisplayConfig{
+        .width = display.width(),
+        .height = display.height(),
+        .dpi = display_dpi,
+        .refresh_rate_hz = display_refresh_rate_hz,
+        });
+    }
+    result.push_back(display_configs);
+  }
+  return result;
+}
+
 Result<bool> ParseBool(const std::string& flag_str,
                         const std::string& flag_name) {
   auto result = android::base::ParseBool(flag_str);
@@ -914,6 +963,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<std::string> data_policy_vec =
       CF_EXPECT(GetFlagStrValueForInstances(FLAGS_data_policy, instances_size));
 
+  // multi-dv multi-display proto input
+  std::vector<std::vector<CuttlefishConfig::DisplayConfig>> instances_display_configs;
+  if (!FLAGS_displays_textproto.empty()) {
+    instances_display_configs = CF_EXPECT(ParseDisplaysProto(FLAGS_displays_textproto));
+  }
+
   std::string default_enable_sandbox = "";
   std::string comma_str = "";
 
@@ -1000,21 +1055,28 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_gdb_port(gdb_port_vec[instance_index]);
 
     std::vector<CuttlefishConfig::DisplayConfig> display_configs;
-    auto display0 = ParseDisplayConfig(FLAGS_display0);
-    if (display0) {
-      display_configs.push_back(*display0);
-    }
-    auto display1 = ParseDisplayConfig(FLAGS_display1);
-    if (display1) {
-      display_configs.push_back(*display1);
-    }
-    auto display2 = ParseDisplayConfig(FLAGS_display2);
-    if (display2) {
-      display_configs.push_back(*display2);
-    }
-    auto display3 = ParseDisplayConfig(FLAGS_display3);
-    if (display3) {
-      display_configs.push_back(*display3);
+    // assume displays proto input has higher priority than original display inputs
+    if (!FLAGS_displays_textproto.empty()) {
+      if (instance_index < instances_display_configs.size()) {
+        display_configs = instances_display_configs[instance_index];
+      } // else display_configs is an empty vector
+    } else {
+      auto display0 = ParseDisplayConfig(FLAGS_display0);
+      if (display0) {
+        display_configs.push_back(*display0);
+      }
+      auto display1 = ParseDisplayConfig(FLAGS_display1);
+      if (display1) {
+        display_configs.push_back(*display1);
+      }
+      auto display2 = ParseDisplayConfig(FLAGS_display2);
+      if (display2) {
+        display_configs.push_back(*display2);
+      }
+      auto display3 = ParseDisplayConfig(FLAGS_display3);
+      if (display3) {
+        display_configs.push_back(*display3);
+      }
     }
 
     if (x_res_vec[instance_index] > 0 && y_res_vec[instance_index] > 0) {
