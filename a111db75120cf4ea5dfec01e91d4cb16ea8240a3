@@ -22,6 +22,30 @@
       },
       "revId": "a111db75120cf4ea5dfec01e91d4cb16ea8240a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2159f03_f74f3dd6",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-08T22:51:34Z",
+      "side": 1,
+      "message": "\"cuttlefish_env_path\" is not a input flag, instead, set_cuttlefish_env_path uses GetCuttlefishEnvPath() to get and set environment path.\n\nI need this function moved to per-instance specific, because run_cvd \"instance environment\"  will need it per-instance.",
+      "parentUuid": "419ab3ba_e0144919",
+      "range": {
+        "startLine": 746,
+        "startChar": 48,
+        "endLine": 746,
+        "endChar": 71
+      },
+      "revId": "a111db75120cf4ea5dfec01e91d4cb16ea8240a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
