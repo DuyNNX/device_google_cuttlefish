@@ -15,6 +15,14 @@
 #
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+<<<<<<< PATCH SET (636504 PRODUCT_COMPRESSED_APEX := false for minidroid)
+PRODUCT_COMPRESSED_APEX := false
+$(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
+
+# FIXME: This isn't working yet. Seems to produce a slightly smaller
+#        init_boot image that U-Boot doesn't handle. U-Boot bug?
+=======
+>>>>>>> BASE      (63ca0a Merge "Fix some typos in minidroid")
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
