@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94fd3a4_a6655095",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-08T02:00:02Z",
+      "side": 1,
+      "message": "The protobuf\u0027s binary format needs Mahmoud\u0027s canonical config input. He has to support this binary format too.\n\nMy plan is to support both textformat and binary format. I will create another function to handle binary format and update this CL.\n\nAdded and changed to two functions: TextProto and BinProto.",
+      "parentUuid": "ef4a8f7b_0daa3d64",
+      "range": {
+        "startLine": 591,
+        "startChar": 20,
+        "endLine": 591,
+        "endChar": 30
+      },
+      "revId": "c17c7692206e1f22bee3f95895f740f97a11b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28144e1_2d395eb7",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3f3926_37adffce",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-08T02:00:02Z",
+      "side": 1,
+      "message": "Done. Added 2 functions for both TextProto and BinProto input case.",
+      "parentUuid": "e28144e1_2d395eb7",
+      "range": {
+        "startLine": 591,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 81
+      },
+      "revId": "c17c7692206e1f22bee3f95895f740f97a11b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b29742b1_1f13984d",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-07T18:17:27Z",
       "side": 1,
       "message": "For posterity, is there a reason for why you choose to not use a single proto for the entire invocation?\n\n```\nmessage LaunchCvdInstance {\n  repeated InstanceDisplay displays \u003d 1;\n}\nmessage LaunchCvd {\n  repeated LaunchCvdInstance instances \u003d 1;\n}\n```\n\nOtherwise, you will have to introduce a \"Instances\u003c\u003e\" proto like\n\n```\nmessage Instances\u003cFeature\u003e {\n  repeated Instance\u003cFeature\u003e instances \u003d 1;\n}\n```\n\nfor every sub-flag that you convert and each flag will need the parsing boilerplate.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "c17c7692206e1f22bee3f95895f740f97a11b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f2c768_f919c012",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-08T02:00:02Z",
+      "side": 1,
+      "message": "I just use your sample code directly 😊\nYes, it needs polish and I am changing it now. Then in the future, you could extend this proto to include more input values/flags/features, not just display.",
+      "parentUuid": "b29742b1_1f13984d",
       "range": {
         "startLine": 30,
         "startChar": 0,
