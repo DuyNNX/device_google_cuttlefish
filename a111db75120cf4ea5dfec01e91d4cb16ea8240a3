@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419ab3ba_e0144919",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-08T22:43:41Z",
+      "side": 1,
+      "message": "I was curious if there is correlation/relationship between cuttlefish_env_path and smt , since there is no mention in the commit message about cuttlefish_env_path changes",
+      "range": {
+        "startLine": 746,
+        "startChar": 48,
+        "endLine": 746,
+        "endChar": 71
+      },
+      "revId": "a111db75120cf4ea5dfec01e91d4cb16ea8240a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
