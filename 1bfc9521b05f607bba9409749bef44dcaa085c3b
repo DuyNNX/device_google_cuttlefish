@@ -33,6 +33,24 @@
       "message": "File was moved, so you need to also change the path here:\n\n-\u003e ./doc/linkage.png",
       "revId": "1bfc9521b05f607bba9409749bef44dcaa085c3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d06a56b_df3aa6eb",
+        "filename": "host/commands/secure_env/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-08T22:05:45Z",
+      "side": 1,
+      "message": "Thanks, fixed in aosp/2336822.",
+      "parentUuid": "ba0e80ae_18cf523b",
+      "revId": "1bfc9521b05f607bba9409749bef44dcaa085c3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
