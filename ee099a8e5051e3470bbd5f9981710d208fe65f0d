@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b210b7d9_e243ab84",
+        "filename": "host/commands/cvd/selector/selector_constants.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T22:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053c6d4c_4a720569",
+      "range": {
+        "startLine": 79,
+        "startChar": 72,
+        "endLine": 80,
+        "endChar": 52
+      },
+      "revId": "ee099a8e5051e3470bbd5f9981710d208fe65f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42364e7_4e91cd21",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-09T02:20:35Z",
       "side": 1,
       "message": "nit: can these be `client_uid` and `client_gid` to distinguish them from the server\u0027s `getuid()` and `getgid()`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 59,
+        "endLine": 99,
+        "endChar": 62
+      },
+      "revId": "ee099a8e5051e3470bbd5f9981710d208fe65f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2aaf461_80de2b17",
+        "filename": "host/commands/cvd/selector/selector_constants.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T22:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a42364e7_4e91cd21",
       "range": {
         "startLine": 98,
         "startChar": 59,
