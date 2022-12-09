@@ -74,6 +74,12 @@ PRODUCT_PACKAGES += \
     toolbox \
     toybox \
 
+# Test Binder RPC services
+PRODUCT_PACKAGES += \
+    minidroid_sd \
+    server_minidroid \
+    client_minidroid \
+
 # Additional packages
 PRODUCT_PACKAGES += \
     com.android.runtime \
