@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "388c71f9_cb07da1f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-09T23:25:26Z",
+      "side": 1,
+      "message": "I don\u0027t know why it keeps created a new CL aosp/2336511, instead of continue patching this CL.",
+      "parentUuid": "fa780585_06823bea",
+      "range": {
+        "startLine": 656,
+        "startChar": 8,
+        "endLine": 656,
+        "endChar": 11
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "986b2eab_69f124e9",
