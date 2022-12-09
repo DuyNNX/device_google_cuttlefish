@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aa338e_b1932329",
+        "filename": "host/commands/cvd/unittests/selector/client_separator_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T02:29:05Z",
+      "side": 1,
+      "message": "I guess, as it is shown below (lines 22 and 23), unfortunately the namespace should be `std`, and it seems like limitation in `gtest` implementation. The functions are, however, file static. The problem was as we discussed in the chat, `std::` prefix to `ostream`, `vector`, etc, within the `std` namespace. I\u0027ve removed `std::`.",
+      "parentUuid": "97906121_ccede831",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "1ddc3f64f2a93ebf2d4ac95e9c6824f098670527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15fde9b2_3b84034f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-09T02:04:14Z",
       "side": 1,
       "message": "Does this start reflect the value of group_name variable ?",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 63
+      },
+      "revId": "1ddc3f64f2a93ebf2d4ac95e9c6824f098670527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed00b6b_5ac20bba",
+        "filename": "host/commands/cvd/unittests/selector/client_separator_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T02:29:05Z",
+      "side": 1,
+      "message": "Thank you for the review! It is indeed intended to confuse the parser. The group name is `start` and then the next `start` token is the subcommand.",
+      "parentUuid": "15fde9b2_3b84034f",
       "range": {
         "startLine": 121,
         "startChar": 58,
