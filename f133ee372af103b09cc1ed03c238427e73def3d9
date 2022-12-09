@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe52c69_4d9195fb",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-09T01:21:52Z",
+      "side": 1,
+      "message": "Do we need a macro here? Between\n\n```\nPARSE_BINPROTO_FLAG(displays_binproto, LaunchCvd)\n```\nand\n```\nParseTextProtoFlagHelper\u003cLaunchCvd\u003e(FLAGS_displays_binproto)\n```\nit doesn\u0027t look like it saves a lot of characters or repetition.",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 63
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb440302_3ab5f416",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-09T01:21:52Z",
+      "side": 1,
+      "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 656,
+        "startChar": 8,
+        "endLine": 656,
+        "endChar": 11
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986b2eab_69f124e9",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-09T01:21:52Z",
+      "side": 1,
+      "message": "Considering this structure is accepted into flags named `displays_textproto` and `displays_binproto` can this have a more targeted name than `LaunchCvdInstance` and `LaunchCvd`?\n\nIf we want to extend this concept to more flags in the future, we can create more generally named types then and reuse these types in the new ones.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
