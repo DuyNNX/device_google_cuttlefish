@@ -22,6 +22,29 @@
       },
       "revId": "1ddc3f64f2a93ebf2d4ac95e9c6824f098670527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fde9b2_3b84034f",
+        "filename": "host/commands/cvd/unittests/selector/client_separator_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-09T02:04:14Z",
+      "side": 1,
+      "message": "Does this start reflect the value of group_name variable ?",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 63
+      },
+      "revId": "1ddc3f64f2a93ebf2d4ac95e9c6824f098670527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
