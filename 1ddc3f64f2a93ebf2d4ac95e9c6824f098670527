@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97906121_ccede831",
+        "filename": "host/commands/cvd/unittests/selector/client_separator_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-09T01:52:47Z",
+      "side": 1,
+      "message": "change the namespace name to a different name than std",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "1ddc3f64f2a93ebf2d4ac95e9c6824f098670527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
