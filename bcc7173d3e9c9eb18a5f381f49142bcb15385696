@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9095af7_1fb5b175",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-09T22:24:42Z",
+      "side": 1,
+      "message": "Can we default to `crosvm` in this situation?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 60
+      },
+      "revId": "bcc7173d3e9c9eb18a5f381f49142bcb15385696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
