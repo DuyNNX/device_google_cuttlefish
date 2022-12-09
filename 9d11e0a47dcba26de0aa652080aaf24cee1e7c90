@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e094717_8143d6bb",
+        "filename": "host/commands/cvd/selector/arguments_lexer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T07:06:55Z",
+      "side": 1,
+      "message": "The thing is that they will be an unknown flag, and an unknown flag followed by a positional argument. They shouldn\u0027t be among cvd flags. The could be among subcmd arguments, and if they are, they will be forwarded to the subtool as is.",
+      "parentUuid": "af7d88dd_30335456",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 7
+      },
+      "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d876d5_b73e4aa2",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53930c49_be773269",
+        "filename": "host/commands/cvd/selector/arguments_separator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T07:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d876d5_b73e4aa2",
+      "range": {
+        "startLine": 144,
+        "startChar": 25,
+        "endLine": 144,
+        "endChar": 52
+      },
+      "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38f199d_dfd7a735",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-09T03:20:43Z",
       "side": 1,
       "message": "Kind of confused by these two. Is this supporting invocations like\n\n`cvd` `--f1\u003dv1` `--f2\u003dv2` `--`\nand\n`cvd` `--f1\u003dv1` `--f2\u003dv2` `--` `subcommand` ...\n?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e585b3_4c5fad02",
+        "filename": "host/commands/cvd/selector/arguments_separator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-09T07:06:55Z",
+      "side": 1,
+      "message": "The second one is intended to pass. The first one is regarded as valid at the `ArgumentSeparator` level. However, it is missing a `subcommand`. In that case, above the `separator` level, we only allow:\n\nI guess the first one might be better banned. When I uploaded this CL for the review, I thought about banning that at one level above -- not the arguments separator but the consumer of the separator.",
+      "parentUuid": "c38f199d_dfd7a735",
       "range": {
         "startLine": 151,
         "startChar": 0,
