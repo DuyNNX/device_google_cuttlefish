@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "853b0c05_6ee54497",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-09T22:31:16Z",
+      "side": 1,
+      "message": "You are right. I removed these 2 marcos.",
+      "parentUuid": "5fe52c69_4d9195fb",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 63
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb440302_3ab5f416",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa780585_06823bea",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-09T22:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb440302_3ab5f416",
+      "range": {
+        "startLine": 656,
+        "startChar": 8,
+        "endLine": 656,
+        "endChar": 11
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "986b2eab_69f124e9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-09T01:21:52Z",
       "side": 1,
       "message": "Considering this structure is accepted into flags named `displays_textproto` and `displays_binproto` can this have a more targeted name than `LaunchCvdInstance` and `LaunchCvd`?\n\nIf we want to extend this concept to more flags in the future, we can create more generally named types then and reuse these types in the new ones.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "f133ee372af103b09cc1ed03c238427e73def3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53eac06_de4390c9",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-09T22:31:16Z",
+      "side": 1,
+      "message": "OK! Changed to InstanceDisplays and InstancesDisplays. In the future if we want to extend to other flags, then we coudl add back these general names.",
+      "parentUuid": "986b2eab_69f124e9",
       "range": {
         "startLine": 27,
         "startChar": 0,
