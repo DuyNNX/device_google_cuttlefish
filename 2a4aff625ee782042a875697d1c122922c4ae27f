@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62909dcd_c7aa29a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-12-09T04:52:46Z",
+      "side": 1,
+      "message": "Currently I\u0027m working on removing app_debug related things in microdroid, and I found minidroid in cuttlefish using that as well.",
+      "revId": "2a4aff625ee782042a875697d1c122922c4ae27f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
