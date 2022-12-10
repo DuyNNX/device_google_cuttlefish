@@ -24,9 +24,11 @@
 #include <android-base/logging.h>
 #include <android-base/result.h>
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/shared_fd_flag.h"
 #include "host/commands/cvd/client.h"
@@ -74,6 +76,42 @@ Result<ParseResult> Parse(std::vector<std::string>& args) {
   CF_EXPECT(ParseFlags(flags, args));
   ParseResult result = {clean, internal_server_fd, carryover_client_fd};
   return {result};
+}
+
+/*
+ * Returns the list of subcommands that cvd ever supports.
+ *
+ * The tool is for now intended to be internal to the parser that uses
+ * command line arguments separator.
+ *
+ */
+Result<Json::Value> ListSubcommands(CvdClient& client,
+                                    const std::vector<std::string>& env) {
+  std::vector<std::string> args{"cvd", "cmd-list"};
+  SharedFD read_pipe, write_pipe;
+  CF_EXPECT(cuttlefish::SharedFD::Pipe(&read_pipe, &write_pipe),
+            "Unable to create shutdown pipe: " << strerror(errno));
+  OverrideFd new_control_fd{.stdout_override_fd = write_pipe};
+  CF_EXPECT(client.HandleCommand(args, env, std::vector<std::string>{},
+                                 new_control_fd));
+
+  write_pipe->Close();
+  char buf[513] = {0};
+  std::stringstream ss;
+  do {
+    auto n_read = ReadExact(read_pipe, buf, sizeof(buf) - 1);
+    CF_EXPECT(n_read >= 0 && (n_read < sizeof(buf)));
+    if (n_read == 0) {
+      break;
+    }
+    buf[n_read] = 0;
+    ss << buf;
+    if (n_read < sizeof(buf) - 1) {
+      break;
+    }
+  } while (true);
+  auto json_output = CF_EXPECT(ParseJson(ss.str()));
+  return json_output;
 }
 
 Result<void> CvdMain(int argc, char** argv, char** envp) {
@@ -135,11 +173,6 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
       args[1] == "version") {
     auto version_msg = CF_EXPECT(client.HandleVersion(host_tool_dir));
     std::cout << version_msg;
-    return {};
-  }
-
-  if (args.size() > 1 && android::base::Basename(args[0]) == "cvd" &&
-      args[1] == "cmd-list") {
     return {};
   }
 
