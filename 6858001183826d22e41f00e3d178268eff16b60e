@@ -45,6 +45,30 @@
       },
       "revId": "6858001183826d22e41f00e3d178268eff16b60e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4101c4b_a7c0a8f3",
+        "filename": "shared/device.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T00:07:23Z",
+      "side": 0,
+      "message": "My understanding is that `bt_vhci_forwarder` is still an important part of go/cuttlefish-bluetooth-hal-plan , is this HAL guest-only or can it also communicate with a `rootcanal` process on the host?",
+      "parentUuid": "0d8c92b3_7782691c",
+      "range": {
+        "startLine": 382,
+        "startChar": 20,
+        "endLine": 382,
+        "endChar": 62
+      },
+      "revId": "6858001183826d22e41f00e3d178268eff16b60e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
