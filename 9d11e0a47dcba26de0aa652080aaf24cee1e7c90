@@ -140,6 +140,30 @@
       },
       "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b6daf1_043232cf",
+        "filename": "host/commands/cvd/selector/arguments_separator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T01:30:00Z",
+      "side": 1,
+      "message": "Having redundant checks can still help readability, that when the reader is looking at one function they don\u0027t have to wonder if there is a relevant check elsewhere in the system when they can already see one in front of them.",
+      "parentUuid": "43e585b3_4c5fad02",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
