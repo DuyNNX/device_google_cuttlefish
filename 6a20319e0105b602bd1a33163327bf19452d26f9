@@ -22,6 +22,30 @@
       },
       "revId": "6a20319e0105b602bd1a33163327bf19452d26f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe67dffb_172d734e",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-10T05:51:36Z",
+      "side": 0,
+      "message": "Removed config_.cuttlefish_env_path() because we don\u0027t have this anymore. Also removed SetupFeature related codes.",
+      "parentUuid": "3a794a3d_6ea8afab",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 65
+      },
+      "revId": "6a20319e0105b602bd1a33163327bf19452d26f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
