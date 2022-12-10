@@ -636,16 +636,40 @@ Result<std::unordered_map<int, std::string>> CreateNumToWebrtcDeviceIdMap(
   return output_map;
 }
 
+/**
+ * Returns a mapping between flag name and "gflags default_value" as strings for flags
+ * defined in the binary.
+ */
+std::map<std::string, std::string> CurrentFlagsToDefaultValue() {
+  std::map<std::string, std::string> name_to_default_value;
+  std::vector<gflags::CommandLineFlagInfo> self_flags;
+  gflags::GetAllFlags(&self_flags);
+  for (auto& flag : self_flags) {
+    name_to_default_value[flag.name] = flag.default_value;
+  }
+  return name_to_default_value;
+}
+
+// get flag default values and store into map
+static std::map<std::string, std::string> kNameToDefaultValue;
+
 Result<std::vector<bool>> GetFlagBoolValueForInstances(
     const std::string& flag_values, int32_t instances_size, const std::string& flag_name) {
   std::vector<std::string> flag_vec = android::base::Split(flag_values, ",");
   std::vector<bool> value_vec(instances_size);
 
+  CF_EXPECT(kNameToDefaultValue.find(flag_name) != kNameToDefaultValue.end());
+  std::string default_value = kNameToDefaultValue[flag_name];
+
   for (int instance_index=0; instance_index<instances_size; instance_index++) {
     if (instance_index >= flag_vec.size()) {
-      value_vec[instance_index] = CF_EXPECT(ParseBool(flag_vec[0], flag_name));
+      value_vec[instance_index] = CF_EXPECT(ParseBool(default_value, flag_name));
     } else {
-      value_vec[instance_index] = CF_EXPECT(ParseBool(flag_vec[instance_index], flag_name));
+      if (flag_vec[instance_index] == "unset") {
+        value_vec[instance_index] = CF_EXPECT(ParseBool(default_value, flag_name));
+      } else {
+        value_vec[instance_index] = CF_EXPECT(ParseBool(flag_vec[instance_index], flag_name));
+      }
     }
   }
   return value_vec;
@@ -656,29 +680,46 @@ Result<std::vector<int>> GetFlagIntValueForInstances(
   std::vector<std::string> flag_vec = android::base::Split(flag_values, ",");
   std::vector<int> value_vec(instances_size);
 
+  CF_EXPECT(kNameToDefaultValue.find(flag_name) != kNameToDefaultValue.end());
+  std::string default_value = kNameToDefaultValue[flag_name];
+
   for (int instance_index=0; instance_index<instances_size; instance_index++) {
     if (instance_index >= flag_vec.size()) {
-      CF_EXPECT(android::base::ParseInt(flag_vec[0].c_str(), &value_vec[instance_index]),
+      CF_EXPECT(android::base::ParseInt(default_value.c_str(), &value_vec[instance_index]),
       "Failed to parse value \"" << flag_vec[0] << "\" for " << flag_name);
     } else {
-      CF_EXPECT(android::base::ParseInt(flag_vec[instance_index].c_str(),
-      &value_vec[instance_index]),
-      "Failed to parse value \"" << flag_vec[instance_index] << "\" for " << flag_name);
+      if (flag_vec[instance_index] == "unset") {
+        CF_EXPECT(android::base::ParseInt(default_value.c_str(),
+        &value_vec[instance_index]),
+        "Failed to parse value \"" << default_value << "\" for " << flag_name);
+      } else {
+        CF_EXPECT(android::base::ParseInt(flag_vec[instance_index].c_str(),
+        &value_vec[instance_index]),
+        "Failed to parse value \"" << flag_vec[instance_index] << "\" for " << flag_name);
+      }
     }
   }
   return value_vec;
 }
 
 Result<std::vector<std::string>> GetFlagStrValueForInstances(
-    const std::string& flag_values, int32_t instances_size) {
+    const std::string& flag_values, int32_t instances_size,
+    const std::string& flag_name) {
   std::vector<std::string> flag_vec = android::base::Split(flag_values, ",");
   std::vector<std::string> value_vec(instances_size);
 
+  CF_EXPECT(kNameToDefaultValue.find(flag_name) != kNameToDefaultValue.end());
+  std::string default_value = kNameToDefaultValue[flag_name];
+
   for (int instance_index=0; instance_index<instances_size; instance_index++) {
     if (instance_index >= flag_vec.size()) {
-      value_vec[instance_index] = flag_vec[0];
+      value_vec[instance_index] = default_value;
     } else {
-      value_vec[instance_index] = flag_vec[instance_index];
+      if (flag_vec[instance_index] == "unset") {
+        value_vec[instance_index] = default_value;
+      } else {
+        value_vec[instance_index] = flag_vec[instance_index];
+      }
     }
   }
   return value_vec;
@@ -797,10 +838,13 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   // old flags but vectorized for multi-device instances
   int32_t instances_size = instance_nums.size();
+
   std::vector<std::string> gnss_file_paths =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gnss_file_path, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gnss_file_path,instances_size,
+                                            "gnss_file_path"));
   std::vector<std::string> fixed_location_file_paths =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_fixed_location_file_path, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_fixed_location_file_path, instances_size,
+                                            "fixed_location_file_path"));
   std::vector<int> x_res_vec = CF_EXPECT(GetFlagIntValueForInstances(
       FLAGS_x_res, instances_size, "x_res"));
   std::vector<int> y_res_vec = CF_EXPECT(GetFlagIntValueForInstances(
@@ -822,9 +866,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<int> gdb_port_vec = CF_EXPECT(GetFlagIntValueForInstances(
       FLAGS_gdb_port, instances_size, "gdb_port"));
   std::vector<std::string> setupwizard_mode_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_setupwizard_mode, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_setupwizard_mode, instances_size, "setupwizard_mode"));
   std::vector<std::string> userdata_format_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_userdata_format, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_userdata_format, instances_size, "userdata_format"));
   std::vector<bool> guest_enforce_security_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_guest_enforce_security, instances_size, "guest_enforce_security"));
   std::vector<bool> use_random_serial_vec = CF_EXPECT(GetFlagBoolValueForInstances(
@@ -859,7 +903,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<bool> record_screen_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_record_screen, instances_size, "record_screen"));
   std::vector<std::string> gem5_debug_file_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_debug_file, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_debug_file, instances_size, "gem5_debug_file"));
   std::vector<bool> protected_vm_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_protected_vm, instances_size, "protected_vm"));
   std::vector<bool> enable_kernel_log_vec = CF_EXPECT(GetFlagBoolValueForInstances(
@@ -867,15 +911,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<bool> kgdb_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_kgdb, instances_size, "kgdb"));
   std::vector<std::string> boot_slot_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_boot_slot, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_boot_slot, instances_size, "boot_slot"));
   std::vector<bool> start_webrtc_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_start_webrtc, instances_size, "start_webrtc"));
   std::vector<std::string> webrtc_assets_dir_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_webrtc_assets_dir, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_webrtc_assets_dir, instances_size, "webrtc_assets_dir"));
   std::vector<std::string> tcp_port_range_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_tcp_port_range, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_tcp_port_range, instances_size, "tcp_port_range"));
   std::vector<std::string> udp_port_range_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_udp_port_range, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_udp_port_range, instances_size, "udp_port_range"));
   std::vector<bool> vhost_net_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_vhost_net, instances_size, "vhost_net"));
   std::vector<std::string> ril_dns_vec =
@@ -886,13 +930,13 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       FLAGS_enable_sandbox, instances_size, "enable_sandbox"));
 
   std::vector<std::string> gpu_mode_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gpu_mode, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gpu_mode, instances_size, "gpu_mode"));
   std::vector<std::string> gpu_capture_binary_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gpu_capture_binary, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gpu_capture_binary, instances_size, "gpu_capture_binary"));
   std::vector<bool> restart_subprocesses_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_restart_subprocesses, instances_size, "restart_subprocesses"));
   std::vector<std::string> hwcomposer_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_hwcomposer, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_hwcomposer, instances_size, "hwcomposer"));
   std::vector<bool> enable_gpu_udmabuf_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_enable_gpu_udmabuf, instances_size, "enable_gpu_udmabuf"));
   std::vector<bool> enable_gpu_angle_vec = CF_EXPECT(GetFlagBoolValueForInstances(
@@ -900,19 +944,19 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<bool> smt_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_smt, instances_size, "smt"));
   std::vector<std::string> crosvm_binary_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_crosvm_binary, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_crosvm_binary, instances_size, "crosvm_binary"));
   std::vector<std::string> seccomp_policy_dir_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_seccomp_policy_dir, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_seccomp_policy_dir, instances_size, "seccomp_policy_dir"));
   std::vector<std::string> qemu_binary_dir_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_qemu_binary_dir, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_qemu_binary_dir, instances_size, "qemu_binary_dir"));
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dir_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_binary_dir, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_binary_dir, instances_size, "gem5_binary_dir"));
   std::vector<std::string> gem5_checkpoint_dir_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_checkpoint_dir, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_checkpoint_dir, instances_size, "gem5_checkpoint_dir"));
   std::vector<std::string> data_policy_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_data_policy, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_data_policy, instances_size, "data_policy"));
 
   std::string default_enable_sandbox = "";
   std::string comma_str = "";
@@ -1368,7 +1412,7 @@ Result<void> SetDefaultFlagsForQemu(Arch target_arch) {
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
   int32_t instances_size = instance_nums.size();
   std::vector<std::string> gpu_mode_vec =
-      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gpu_mode, instances_size));
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gpu_mode, instances_size, "gpu_mode"));
   std::vector<bool> start_webrtc_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_start_webrtc, instances_size, "start_webrtc"));
   std::string default_start_webrtc = "";
@@ -1527,6 +1571,9 @@ Result<std::vector<KernelConfig>> GetKernelConfigAndSetDefaults() {
   // Currently, all instances should use same vmm
   std::vector<std::string> vm_manager_vec =
       android::base::Split(FLAGS_vm_manager, ",");
+
+  // get flag default values and store into map
+  kNameToDefaultValue = CurrentFlagsToDefaultValue();
 
   if (vm_manager_vec[0] == QemuManager::name()) {
     CF_EXPECT(SetDefaultFlagsForQemu(kernel_configs[0].target_arch));
