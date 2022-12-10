@@ -85,6 +85,9 @@ class CvdShutdownHandler : public CvdServerHandler {
 
   Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
 
+  // For now, shutdown isn't done by cvd shutdown.
+  std::vector<std::string> CmdList() const override { return {}; }
+
  private:
   CvdServer& server_;
   InstanceManager& instance_manager_;

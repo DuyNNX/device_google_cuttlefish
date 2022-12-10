@@ -91,6 +91,8 @@ class CvdHelpHandler : public CvdServerHandler {
     return {};
   }
 
+  std::vector<std::string> CmdList() const override { return {"help"}; }
+
  private:
   std::mutex interruptible_;
   bool interrupted_ = false;

@@ -48,6 +48,8 @@ class CvdServerHandler {
   virtual Result<bool> CanHandle(const RequestWithStdio&) const = 0;
   virtual Result<cvd::Response> Handle(const RequestWithStdio&) = 0;
   virtual Result<void> Interrupt() = 0;
+  // returns the list of subcommand it can handle
+  virtual std::vector<std::string> CmdList() const = 0;
 };
 
 class CvdServer {
