@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a49407_ab61df58",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T01:02:48Z",
+      "side": 1,
+      "message": "2x typo of `multi-vd`",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "6af757ca6cc00e2d8992822320289fc930f0b2e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98794819_e7c418af",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T01:02:48Z",
+      "side": 1,
+      "message": "nit: few instances here using the `cuttlefish::` namespace but it is redundant since this is already within a `namespace cuttlefish { ... }` block",
+      "range": {
+        "startLine": 601,
+        "startChar": 12,
+        "endLine": 601,
+        "endChar": 22
+      },
+      "revId": "6af757ca6cc00e2d8992822320289fc930f0b2e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
