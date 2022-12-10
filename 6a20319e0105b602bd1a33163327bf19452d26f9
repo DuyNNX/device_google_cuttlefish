@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a794a3d_6ea8afab",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T00:45:20Z",
+      "side": 0,
+      "message": "This output is still valuable to keep. Can you please make this class extend only `DiagnosticInformation` and not `SetupFeature` so it keeps producing this output?",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 65
+      },
+      "revId": "6a20319e0105b602bd1a33163327bf19452d26f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
