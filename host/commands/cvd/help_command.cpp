@@ -52,8 +52,7 @@ class CvdHelpHandler : public CvdServerHandler {
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
     auto invocation = ParseInvocation(request.Message());
-    return (invocation.command == "help" || invocation.command == "--help" ||
-            invocation.command == "-h");
+    return (invocation.command == "help");
   }
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     std::unique_lock interrupt_lock(interruptible_);
@@ -91,6 +90,8 @@ class CvdHelpHandler : public CvdServerHandler {
     CF_EXPECT(executor_.Interrupt());
     return {};
   }
+
+  std::vector<std::string> CmdList() const override { return {"help"}; }
 
  private:
   std::mutex interruptible_;

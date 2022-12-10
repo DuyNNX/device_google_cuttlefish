@@ -67,7 +67,7 @@ class CvdRestartHandler : public CvdServerHandler {
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
     auto invocation = ParseInvocation(request.Message());
-    return android::base::Basename(invocation.command) == "restart-server";
+    return android::base::Basename(invocation.command) == kRestartServer;
   }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
@@ -108,6 +108,8 @@ class CvdRestartHandler : public CvdServerHandler {
   }
 
   Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
+  std::vector<std::string> CmdList() const override { return {kRestartServer}; }
+  constexpr static char kRestartServer[] = "restart-server";
 
  private:
   BuildApi& build_api_;

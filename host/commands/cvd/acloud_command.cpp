@@ -384,6 +384,7 @@ class TryAcloudCreateCommand : public CvdServerHandler {
            invocation.arguments.size() >= 1 &&
            invocation.arguments[0] == "create";
   }
+  std::vector<std::string> CmdList() const override { return {}; }
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     CF_EXPECT(converter_.Convert(request));
     return CF_ERR("Unreleased");
@@ -406,6 +407,9 @@ class AcloudCreateCommand : public CvdServerHandler {
     return invocation.command == "acloud" && invocation.arguments.size() >= 1 &&
            invocation.arguments[0] == "create";
   }
+
+  std::vector<std::string> CmdList() const override { return {}; }
+
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     std::unique_lock interrupt_lock(interrupt_mutex_);
     if (interrupted_) {

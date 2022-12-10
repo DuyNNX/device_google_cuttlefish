@@ -50,6 +50,7 @@ class CvdFleetCommandHandler : public CvdServerHandler {
   Result<bool> CanHandle(const RequestWithStdio& request) const;
   Result<cvd::Response> Handle(const RequestWithStdio& request) override;
   Result<void> Interrupt() override;
+  std::vector<std::string> CmdList() const override { return {kFleetSubcmd}; }
 
  private:
   InstanceManager& instance_manager_;

@@ -42,6 +42,7 @@ class CvdCommandHandler : public CvdServerHandler {
   Result<bool> CanHandle(const RequestWithStdio& request) const;
   Result<cvd::Response> Handle(const RequestWithStdio& request) override;
   Result<void> Interrupt() override;
+  std::vector<std::string> CmdList() const override;
 
  private:
   InstanceManager& instance_manager_;
