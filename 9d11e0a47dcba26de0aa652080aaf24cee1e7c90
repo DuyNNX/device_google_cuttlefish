@@ -164,6 +164,30 @@
       },
       "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374daf77_01ae2909",
+        "filename": "host/commands/cvd/selector/arguments_separator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-10T21:20:50Z",
+      "side": 1,
+      "message": "I have thought more on this, especially if we ever need `--` in the middle of cvd-specific flags, and I don\u0027t think so. Thus, I guess it\u0027d be better to simply refuse to parse if `--` is found in the cvd specific flags.",
+      "parentUuid": "00b6daf1_043232cf",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "9d11e0a47dcba26de0aa652080aaf24cee1e7c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
