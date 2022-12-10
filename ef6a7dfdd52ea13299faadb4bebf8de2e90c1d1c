@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61aa213c_26662e88",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T00:41:57Z",
+      "side": 1,
+      "message": "These should be shared rather than vectorized. There is at most one AP (access point), and at most one `wmediumd`, so there will only be one `wmediumd_config`.",
+      "range": {
+        "startLine": 760,
+        "startChar": 19,
+        "endLine": 760,
+        "endChar": 92
+      },
+      "revId": "ef6a7dfdd52ea13299faadb4bebf8de2e90c1d1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b646ddc1_6998a308",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-10T00:41:57Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 975,
+        "startChar": 4,
+        "endLine": 976,
+        "endChar": 25
+      },
+      "revId": "ef6a7dfdd52ea13299faadb4bebf8de2e90c1d1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
