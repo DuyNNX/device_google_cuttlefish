@@ -17,12 +17,163 @@
 #include "host/commands/cvd/frontline_parser.h"
 
 #include <sstream>
+#include <type_traits>
 #include <vector>
+
+#include <android-base/strings.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/shared_fd_flag.h"
 
 namespace cuttlefish {
+
+struct BoolFlags {
+  std::unordered_set<std::string> selector_flags;
+  std::unordered_set<std::string> cvd_driver_flags;
+};
+
+struct ValueFlags {
+  std::unordered_set<std::string> selector_flags;
+  std::unordered_set<std::string> cvd_driver_flags;
+};
+
+static const BoolFlags bool_flags{
+    .selector_flags = std::unordered_set<std::string>{},
+    .cvd_driver_flags = {"clean", "help"}};
+
+static const ValueFlags value_flags{
+    .selector_flags = {"device_name", "group_name", "name", "instance_name"},
+    .cvd_driver_flags = {"INTERNAL_server_fd", "INTERNAL_carryover_client_fd"}};
+
+static std::unordered_set<std::string> Merge(
+    const std::unordered_set<std::string>& s1,
+    const std::unordered_set<std::string>& s2) {
+  std::unordered_set<std::string> out{s1};
+  out.insert(s2.begin(), s2.end());
+  return out;
+}
+
+Result<std::unique_ptr<FrontlineParser>> FrontlineParser::Parse(
+    CvdClient& client, const cvd_common::Args& all_args,
+    const cvd_common::Envs& envs) {
+  FrontlineParser* frontline_parser =
+      new FrontlineParser(client, all_args, envs);
+  CF_EXPECT(frontline_parser != nullptr,
+            "Memory allocation for FrontlineParser failed.");
+  CF_EXPECT(frontline_parser->Separate());
+  return std::unique_ptr<FrontlineParser>(frontline_parser);
+}
+
+FrontlineParser::FrontlineParser(
+    CvdClient& client, const cvd_common::Args& all_args,
+    const std::unordered_map<std::string, std::string>& envs)
+    : client_(client), all_args_(all_args), envs_{envs} {
+  known_bool_flags_ =
+      Merge(bool_flags.selector_flags, bool_flags.cvd_driver_flags);
+  known_value_flags_ =
+      Merge(value_flags.selector_flags, value_flags.cvd_driver_flags);
+  selector_flags_ =
+      Merge(bool_flags.selector_flags, value_flags.cvd_driver_flags);
+}
+
+Result<void> FrontlineParser::Separate() {
+  valid_subcmds_ = CF_EXPECT(ValidSubcmdsList());
+  arguments_separator_ = CF_EXPECT(CallSeparator());
+  auto filtered_output = CF_EXPECT(FilterNonSelectorArgs());
+  clean_ = filtered_output.clean;
+  help_ = filtered_output.help;
+  internal_server_fd_ = filtered_output.internal_server_fd;
+  internal_carryover_client_fd_ = filtered_output.internal_carryover_client_fd;
+  selector_args_ = std::move(filtered_output.selector_args);
+  return {};
+}
+
+Result<cvd_common::Args> FrontlineParser::ValidSubcmdsList() {
+  auto valid_subcmd_json = CF_EXPECT(ListSubcommands());
+  CF_EXPECT(valid_subcmd_json.isMember("subcmd"),
+            "Server returned the list of subcommands in Json but it is missing "
+                << " \"subcmd\" field");
+  std::string valid_subcmd_string = valid_subcmd_json["subcmd"].asString();
+  return android::base::Tokenize(valid_subcmd_string, ",");
+}
+
+Result<std::unique_ptr<selector::ArgumentsSeparator>>
+FrontlineParser::CallSeparator() {
+  std::unordered_set<std::string> valid_subcmds{valid_subcmds_.begin(),
+                                                valid_subcmds_.end()};
+  ArgumentsSeparator::FlagsRegistration flag_registration{
+      .known_boolean_flags = known_bool_flags_,
+      .known_value_flags = known_value_flags_,
+      .valid_subcommands = valid_subcmds};
+  auto arguments_separator =
+      CF_EXPECT(ArgumentsSeparator::Parse(flag_registration, all_args_));
+  CF_EXPECT(arguments_separator_ != nullptr);
+  return arguments_separator;
+}
+
+const std::string& FrontlineParser::ProgPath() const {
+  return arguments_separator_->ProgPath();
+}
+
+std::optional<std::string> FrontlineParser::SubCmd() const {
+  return arguments_separator_->SubCmd();
+}
+
+const cvd_common::Args& FrontlineParser::SubCmdArgs() const {
+  return arguments_separator_->SubCmdArgs();
+}
+
+/*
+ * @return any parsing successfully and actually happened
+ */
+static Result<std::optional<SharedFD>> FilterSharedFdFlag(
+    std::vector<std::string>& args, const std::string& flag_name) {
+  std::optional<SharedFD> shared_fd_opt;
+  const int args_initial_size = args.size();
+  if (args_initial_size == 0) {
+    return {};
+  }
+
+  SharedFD shared_fd;
+  CF_EXPECT(ParseFlags({SharedFDFlag(flag_name, shared_fd)}, args),
+            "Failed to parse --" << flag_name);
+  if (args.size() != args_initial_size) {
+    // consumed
+    shared_fd_opt = shared_fd;
+  }
+  return {shared_fd_opt};
+}
+
+Result<FrontlineParser::FilterOutput> FrontlineParser::FilterNonSelectorArgs() {
+  auto cvd_args = arguments_separator_->CvdArgs();
+  bool clean = false;
+  bool help = false;
+  std::vector<Flag> gflags;
+  gflags.emplace_back(GflagsCompatFlag("clean", clean_));
+  gflags.emplace_back(GflagsCompatFlag("help", help_));
+  CF_EXPECT(ParseFlags(gflags, cvd_args));
+
+  // as the semantics of SharedFD flags are slightly different, we handle
+  // them separately.
+  std::optional<SharedFD> internal_server_fd =
+      CF_EXPECT(FilterSharedFdFlag(cvd_args, "INTERNAL_server_fd"));
+  std::optional<SharedFD> internal_carryover_client_fd =
+      CF_EXPECT(FilterSharedFdFlag(cvd_args, "INTERNAL_carryover_client_fd"));
+
+  FilterOutput output{
+      .clean = clean,
+      .help = help,
+      .internal_server_fd = std::move(internal_server_fd),
+      .internal_carryover_client_fd = std::move(internal_carryover_client_fd),
+      .selector_args = std::move(cvd_args)};
+  return output;
+}
+
+const cvd_common::Args& FrontlineParser::SelectorArgs() const {
+  return selector_args_;
+}
 
 Result<Json::Value> FrontlineParser::ListSubcommands() {
   std::vector<std::string> args{"cvd", "cmd-list"};
