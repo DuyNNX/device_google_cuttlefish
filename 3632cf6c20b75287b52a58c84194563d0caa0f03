@@ -141,6 +141,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "814d77b6_beebf16c",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T09:05:28Z",
+      "side": 1,
+      "message": "should width be optional or required ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdce7c48_8aefac17",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T09:05:28Z",
+      "side": 1,
+      "message": "should height be optional or required ?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8923a20b_84331e31",
         "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
         "patchSetId": 11
