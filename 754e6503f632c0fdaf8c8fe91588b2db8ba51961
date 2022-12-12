@@ -22,6 +22,30 @@
       },
       "revId": "754e6503f632c0fdaf8c8fe91588b2db8ba51961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d0bb08_f6caf64b",
+        "filename": "common/libs/utils/contains.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-12T20:31:52Z",
+      "side": 1,
+      "message": "Thank you for the review! There wasn\u0027t yet a volatile I have seen in the code base. It was just that I noticed this wouldn\u0027t remove volatile, and the intention and naming (i.e. `RemoveCvref` would not be aligned with the implementation.) So, I will add a hypothetical example. Would it be okay?",
+      "parentUuid": "12e6e6e9_bc6e66c5",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "754e6503f632c0fdaf8c8fe91588b2db8ba51961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
