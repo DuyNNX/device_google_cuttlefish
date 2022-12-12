@@ -504,16 +504,20 @@ PRODUCT_PACKAGES += \
     android.hardware.security.dice-service.non-secure-software
 
 #
-# Power and PowerStats HALs
+# Power HAL
 #
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
 PRODUCT_PACKAGES += com.android.hardware.power
 else
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.example \
-    android.hardware.power.stats-service.example \
-
+    android.hardware.power-service.example
 endif
+
+#
+# PowerStats HAL
+#
+PRODUCT_PACKAGES += \
+    android.hardware.power.stats-service.example
 
 #
 # Thermal HAL
