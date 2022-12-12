@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba7213a_5a971404",
+        "filename": "host/commands/modem_simulator/unittest/service_test.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T18:11:14Z",
+      "side": 1,
+      "message": "please use CF_DEFAULTS_RIL_DNS instead of hardcoded values",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "ece5b19849296c6f51c408d1dd08979a0807edd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
