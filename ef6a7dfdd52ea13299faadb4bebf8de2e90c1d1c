@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b140df_c708c633",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T18:04:04Z",
+      "side": 1,
+      "message": "Thanks for answering it. Yes, there are some flags (not in spreadsheet) I am not sure those support multi-vd or not. I just wrote a TODO here to follow-up it.",
+      "parentUuid": "61aa213c_26662e88",
+      "range": {
+        "startLine": 760,
+        "startChar": 19,
+        "endLine": 760,
+        "endChar": 92
+      },
+      "revId": "ef6a7dfdd52ea13299faadb4bebf8de2e90c1d1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b646ddc1_6998a308",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-10T00:41:57Z",
       "side": 1,
       "message": "Same comment as above.",
+      "range": {
+        "startLine": 975,
+        "startChar": 4,
+        "endLine": 976,
+        "endChar": 25
+      },
+      "revId": "ef6a7dfdd52ea13299faadb4bebf8de2e90c1d1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78de54d2_0728acc9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T18:04:04Z",
+      "side": 1,
+      "message": "Thanks for answering it. Yes, there are some flags (not in spreadsheet) I am not sure those support multi-vd or not. I just wrote a TODO here to follow-up it.",
+      "parentUuid": "b646ddc1_6998a308",
       "range": {
         "startLine": 975,
         "startChar": 4,
