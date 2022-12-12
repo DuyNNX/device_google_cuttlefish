@@ -46,6 +46,30 @@
       },
       "revId": "754e6503f632c0fdaf8c8fe91588b2db8ba51961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b42f76_3f540752",
+        "filename": "common/libs/utils/contains.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-12-12T20:34:18Z",
+      "side": 1,
+      "message": "Gotcha, just mentioning anywhere in the description that it previously wouldn\u0027t handle the `volatile` is enough. The commit message right now just doesn\u0027t mention what exactly the bug is so want to make it easy for any potential future readers 😊",
+      "parentUuid": "d1d0bb08_f6caf64b",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "754e6503f632c0fdaf8c8fe91588b2db8ba51961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
