@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a85e5ea_31b67922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "Yes, your understanding is correct. I intentionally to miss refresh_rate_hertz because I want to test if the optional parameter works or not.",
+      "parentUuid": "dfe69e93_6b01513a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 161
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aedea7f_7ba7515a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-12T08:58:38Z",
       "side": 1,
       "message": "nit : avoid using magic numbers , please add this to flags_defaults.h\n\n```\n#define CF_DEFAULTS_DISPLAY_DPI 320\n```",
+      "range": {
+        "startLine": 465,
+        "startChar": 20,
+        "endLine": 465,
+        "endChar": 23
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e2fdd6_63dd3e95",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aedea7f_7ba7515a",
       "range": {
         "startLine": 465,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a453e023_db234318",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e67a30_bf199567",
+      "range": {
+        "startLine": 472,
+        "startChar": 34,
+        "endLine": 472,
+        "endChar": 35
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bab49d1_1248395c",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-12T08:58:38Z",
       "side": 1,
       "message": "nit : avoid using magic numbers , please add this to flags_defaults.h\n\n```\n#define CF_DEFAULTS_DISPLAY_DPI 320\n```",
+      "range": {
+        "startLine": 630,
+        "startChar": 24,
+        "endLine": 630,
+        "endChar": 27
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b7d0a8_423afcc8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bab49d1_1248395c",
       "range": {
         "startLine": 630,
         "startChar": 24,
@@ -139,6 +235,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98ea3f3_8de105b1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "Yes, the display guideline and requirement should be the same in single-instance and multi-instance.",
+      "parentUuid": "b43294f5_124044a4",
+      "range": {
+        "startLine": 635,
+        "startChar": 10,
+        "endLine": 635,
+        "endChar": 33
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa928a3_62837801",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2859438_d882c9e4",
+      "range": {
+        "startLine": 635,
+        "startChar": 36,
+        "endLine": 635,
+        "endChar": 38
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814d77b6_beebf16c",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-12-12T09:05:28Z",
       "side": 1,
       "message": "should width be optional or required ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfede71_fc9ec98d",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "According to Jason\u0027s original source code, both width and height are required. dpi and refresh rate could be optional to be default value.",
+      "parentUuid": "814d77b6_beebf16c",
       "range": {
         "startLine": 22,
         "startChar": 2,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b29d12_0305e20b",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "required.",
+      "parentUuid": "bdce7c48_8aefac17",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8923a20b_84331e31",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-12-12T08:58:38Z",
       "side": 1,
       "message": "nit: @schuffelen@google.com since we are finalizing the naming of proto and for consistency , should we keep this parameter refresh_rate_hz or change it to be refresh_rate_hertz similar to UI naming\n\nReference : go/cf_canonical_configs",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12db201_e6a5f7c4",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:04:32Z",
+      "side": 1,
+      "message": "The original/legacy flag input is \"refresh_rate_hz\". I think it is better to be backward compatible.\n\nI will keep this CL waiting for your decision.",
+      "parentUuid": "8923a20b_84331e31",
       "range": {
         "startLine": 25,
         "startChar": 17,
