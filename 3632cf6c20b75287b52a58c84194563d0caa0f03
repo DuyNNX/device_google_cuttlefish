@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe69e93_6b01513a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "To confirm my understanding : \n- width , height, dpi and refresh_rate_hertz are instance specific\n- width , height are mandatory parameters\n- dpi and refresh_rate_hertz are optional parameters\n- These test case represent subset of the parameters ( not the full parameters list \u003cmissing refresh_rate_hertz\u003e )",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 161
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aedea7f_7ba7515a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "nit : avoid using magic numbers , please add this to flags_defaults.h\n\n```\n#define CF_DEFAULTS_DISPLAY_DPI 320\n```",
+      "range": {
+        "startLine": 465,
+        "startChar": 20,
+        "endLine": 465,
+        "endChar": 23
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e67a30_bf199567",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "nit : avoid using magic numbers , please add this to flags_defaults.h\n\n```\n#define CF_DEFAULTS_DISPLAY_REFRESH_RATE 60\n```",
+      "range": {
+        "startLine": 472,
+        "startChar": 34,
+        "endLine": 472,
+        "endChar": 35
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bab49d1_1248395c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "nit : avoid using magic numbers , please add this to flags_defaults.h\n\n```\n#define CF_DEFAULTS_DISPLAY_DPI 320\n```",
+      "range": {
+        "startLine": 630,
+        "startChar": 24,
+        "endLine": 630,
+        "endChar": 27
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43294f5_124044a4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "Are we going to use same guidelines in the UI \n- width ,height --\u003e mandatory\n- display_dpi, has_refresh_rate_hz --\u003e optional",
+      "range": {
+        "startLine": 635,
+        "startChar": 10,
+        "endLine": 635,
+        "endChar": 33
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2859438_d882c9e4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "nit : avoid using magic numbers , please add this to flags_defaults.h\n\n```\n#define CF_DEFAULTS_DISPLAY_REFRESH_RATE 60\n```",
+      "range": {
+        "startLine": 635,
+        "startChar": 36,
+        "endLine": 635,
+        "endChar": 38
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8923a20b_84331e31",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-12T08:58:38Z",
+      "side": 1,
+      "message": "nit: @schuffelen@google.com since we are finalizing the naming of proto and for consistency , should we keep this parameter refresh_rate_hz or change it to be refresh_rate_hertz similar to UI naming\n\nReference : go/cf_canonical_configs",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
