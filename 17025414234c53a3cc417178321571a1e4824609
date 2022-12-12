@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08866468_d07200a2",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2022-12-12T05:09:38Z",
+      "side": 1,
+      "message": "Just for my clarification: why is it changed from a 32-bytes of all zeroes to an empty vector?",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "17025414234c53a3cc417178321571a1e4824609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
