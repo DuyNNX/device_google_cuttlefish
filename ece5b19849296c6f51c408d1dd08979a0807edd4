@@ -22,6 +22,30 @@
       },
       "revId": "ece5b19849296c6f51c408d1dd08979a0807edd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6d45fc_9a3c1a1c",
+        "filename": "host/commands/modem_simulator/unittest/service_test.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T18:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba7213a_5a971404",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "ece5b19849296c6f51c408d1dd08979a0807edd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
