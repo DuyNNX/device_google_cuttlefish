@@ -422,6 +422,30 @@
       },
       "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b55918_3148141a",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-12T22:24:51Z",
+      "side": 1,
+      "message": "Changed to new name refresh_rate_hertz",
+      "parentUuid": "c12db201_e6a5f7c4",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "3632cf6c20b75287b52a58c84194563d0caa0f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
