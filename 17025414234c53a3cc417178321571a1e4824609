@@ -22,6 +22,30 @@
       },
       "revId": "17025414234c53a3cc417178321571a1e4824609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596c6ff6_7c48100c",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-12T06:34:22Z",
+      "side": 1,
+      "message": "Actually, that should probably stay as `vec![0; 32]` to match the C++ code.",
+      "parentUuid": "08866468_d07200a2",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "17025414234c53a3cc417178321571a1e4824609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
