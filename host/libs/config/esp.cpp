@@ -58,6 +58,7 @@ bool CanGenerateEsp(Arch arch) {
   switch (arch) {
     case Arch::Arm:
     case Arch::Arm64:
+    case Arch::RiscV64:
       // TODO(b/260960328) : Migrate openwrt image for arm64 into
       // APBootFlow::Grub.
       return false;
