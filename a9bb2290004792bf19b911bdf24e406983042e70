@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00de589_c6273973",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-13T21:52:03Z",
+      "side": 1,
+      "message": "if group is not in instances member, how could you access instances[i][group].",
+      "revId": "a9bb2290004792bf19b911bdf24e406983042e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
