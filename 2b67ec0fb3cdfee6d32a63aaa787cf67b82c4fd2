@@ -46,6 +46,30 @@
       },
       "revId": "2b67ec0fb3cdfee6d32a63aaa787cf67b82c4fd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10836c66_d23f7670",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-13T20:38:48Z",
+      "side": 1,
+      "message": "Done in aosp/2350702",
+      "parentUuid": "79c3c582_5b9c9f8f",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "2b67ec0fb3cdfee6d32a63aaa787cf67b82c4fd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
