@@ -22,6 +22,30 @@
       },
       "revId": "4b020044f942b0e9e08fbcf22eab900e5c0d9c61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99174dd1_05d707e9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-13T05:50:36Z",
+      "side": 1,
+      "message": "That\u0027s my original code, but I found it will increase lots of code. Anyway, let me change it.",
+      "parentUuid": "fb599b02_fc2a70af",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 62
+      },
+      "revId": "4b020044f942b0e9e08fbcf22eab900e5c0d9c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
