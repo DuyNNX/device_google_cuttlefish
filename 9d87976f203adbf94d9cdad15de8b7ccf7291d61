@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86d33e0_6c75f508",
+        "filename": "host/commands/cvd/parser/instance/cf_graphics_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-13T22:47:32Z",
+      "side": 1,
+      "message": "json is not an exact match for the textproto format. Notably, the [go documentation](https://pkg.go.dev/google.golang.org/protobuf/internal/encoding/text) writes\n\n\u003e The text format is almost a superset of JSON except:\n\u003e \n\u003e - message keys are not quoted strings, but identifiers\n\u003e - the top-level value must be a message without the delimiters\n\nIn this case the issue will be with the difference between\n```\ndpi: 320\n```\nversus\n```\n\"dpi\": 320\n```\nIt\u0027s possible to generate the textproto format directly using a snippet like\n```\ncuttlefish::InstanceDisplays displays;\nauto* instance \u003d displays.add_instances();\nauto* display \u003d instance-\u003eadd_displays();\ndisplay-\u003eset_width(100);\ndisplay-\u003eset_height(200);\n\nstd::string output;\nCF_EXPECT(google::protobuf::TextFormat::PrintToString(displays, \u0026output));\n```\nFrom there, it\u0027s not a huge lift to get it to binary-proto-in-base64:\n```\nstd::string bin_output;\nCF_EXPECT(displays.SerializeToString(\u0026bin_output));\n\nstd::string base64_output;\nCF_EXPECT(cuttlefish::EncodeBase64((void*) bin_output.c_str(), bin_output.size(), \u0026base64_output));\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "9d87976f203adbf94d9cdad15de8b7ccf7291d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
