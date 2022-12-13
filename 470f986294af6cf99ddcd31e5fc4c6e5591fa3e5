@@ -33,6 +33,23 @@
       "message": ".patch",
       "revId": "470f986294af6cf99ddcd31e5fc4c6e5591fa3e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef1cdf4_13e1649a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968590
+      },
+      "writtenOn": "2022-12-13T12:38:03Z",
+      "side": 1,
+      "message": "BOARD_BUILD_SYSTEM_ROOT_IMAGE",
+      "revId": "470f986294af6cf99ddcd31e5fc4c6e5591fa3e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
