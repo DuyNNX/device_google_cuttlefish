@@ -42,19 +42,50 @@ Result<void> ValidateDisplaysConfigs(const Json::Value& root) {
 Result<void> ValidateGraphicsConfigs(const Json::Value& root) {
   CF_EXPECT(ValidateTypo(root, kGraphicsKeyMap),
             "ValidateGraphicsConfigs ValidateTypo fail");
-  if (root.isMember("displays")) {
-    CF_EXPECT(ValidateDisplaysConfigs(root["displays"]),
-              "ValidateDisplaysConfigs fail");
+
+  if (root.isMember("displays") && root["displays"].size() != 0) {
+    int num_displays = root["displays"].size();
+    for (int i = 0; i < num_displays; i++) {
+      CF_EXPECT(ValidateDisplaysConfigs(root["displays"][i]),
+                "ValidateDisplaysConfigs fail");
+    }
   }
 
   return {};
 }
 
-void InitGraphicsConfigs(Json::Value&) {}
+void InitGraphicsConfigs(Json::Value& instances) {
+  InitIntConfigSubGroupVector(instances, "graphics", "displays", "width",
+                              CF_DEFAULTS_DISPLAY_WIDTH);
+  InitIntConfigSubGroupVector(instances, "graphics", "displays", "height",
+                              CF_DEFAULTS_DISPLAY_HEIGHT);
+  InitIntConfigSubGroupVector(instances, "graphics", "displays", "dpi",
+                              CF_DEFAULTS_DISPLAY_DPI);
+  InitIntConfigSubGroupVector(instances, "graphics", "displays",
+                              "refresh_rate_hertz",
+                              CF_DEFAULTS_DISPLAY_REFRESH_RATE);
+}
 
-std::vector<std::string> GenerateGraphicsFlags(const Json::Value&) {
+std::string GenerateDisplayFlag(const Json::Value& instances) {
+  Json::Value mapped_json;
+  int num_instances = instances.size();
+  for (int i = 0; i < num_instances; i++) {
+    mapped_json["instances"][i]["displays"] =
+        instances[0]["graphics"]["displays"];
+  }
+
+  Json::StreamWriterBuilder factory;
+  std::string mapped_text = Json::writeString(factory, mapped_json);
+  std::stringstream buff;
+
+  buff << "--displays_textproto=" << mapped_text;
+
+  return buff.str();
+}
+
+std::vector<std::string> GenerateGraphicsFlags(const Json::Value& instances) {
   std::vector<std::string> result;
-
+  result.emplace_back(GenerateDisplayFlag(instances));
   return result;
 }
 
