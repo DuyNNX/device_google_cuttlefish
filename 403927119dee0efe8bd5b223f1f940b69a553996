@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "869e4c7c_e99578ba",
+        "filename": "host/commands/cvd/parser/instance/cf_graphics_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-13T19:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19a5b08_4d2d6b30",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "403927119dee0efe8bd5b223f1f940b69a553996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76949f73_c5db9b15",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-13T02:33:27Z",
       "side": 1,
       "message": "It\u0027s also possible to write\n```c++\nstd::vector\u003cstd::string\u003e GenerateGraphicsFlags(const Json::Value\u0026 instances) {\n  return {};\n}\n```\nto avoid the warning, leaving out the argument name.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "403927119dee0efe8bd5b223f1f940b69a553996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60db4c9_42dbf7f8",
+        "filename": "host/commands/cvd/parser/instance/cf_graphics_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-13T19:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76949f73_c5db9b15",
       "range": {
         "startLine": 60,
         "startChar": 0,
