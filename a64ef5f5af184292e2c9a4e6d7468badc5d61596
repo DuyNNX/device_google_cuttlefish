@@ -22,6 +22,29 @@
       },
       "revId": "a64ef5f5af184292e2c9a4e6d7468badc5d61596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358417ab_29531c78",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-13T01:17:26Z",
+      "side": 1,
+      "message": "Please use `snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), \"%s\", interface.c_str())` or with `IFNAMSIZ` as the size to guarantee null termination without overruns. If `interface` is too long, `strcpy` will overrun `ifr.ifr_name`.\n\nI\u0027m not sure about `ifreq` in general, but `SO_BINDTODEVICE` [requires its argument is null-terminated](https://man7.org/linux/man-pages/man7/socket.7.html) which makes `strncpy` inconvenient as it sometimes requires manual null-termination.\n\n\u003e The passed option is a variable-length null-terminated interface name string with the maximum size of `IFNAMSIZ`.",
+      "range": {
+        "startLine": 520,
+        "startChar": 25,
+        "endLine": 520,
+        "endChar": 42
+      },
+      "revId": "a64ef5f5af184292e2c9a4e6d7468badc5d61596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
