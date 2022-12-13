@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aeedf24_aa8e4805",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-13T02:42:55Z",
+      "side": 1,
+      "message": "nit: `exist`",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "2b67ec0fb3cdfee6d32a63aaa787cf67b82c4fd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
