@@ -109,13 +109,34 @@ static const std::set<std::string> kKnownMissingAidl = {
     "android.hardware.keymaster.",
 
     // These types are only used in Automotive.
-    "android.automotive.computepipe.registry.",
-    "android.automotive.computepipe.runner.",
-    "android.automotive.watchdog.",
-    "android.frameworks.automotive.powerpolicy.",
-    "android.frameworks.automotive.telemetry.",
-    "android.hardware.automotive.audiocontrol.",
-    "android.hardware.automotive.occupant_awareness.",
+    {"android.automotive.computepipe.registry.", 1},
+    {"android.automotive.computepipe.runner.", 1},
+    {"android.automotive.watchdog.", 2},
+    {"android.automotive.watchdog.", 3},
+    {"android.frameworks.automotive.display.", 1},
+    {"android.frameworks.automotive.powerpolicy.", 1},
+    {"android.frameworks.automotive.powerpolicy.internal.", 1},
+    {"android.frameworks.automotive.telemetry.", 1},
+    {"android.hardware.automotive.audiocontrol.", 1},
+    {"android.hardware.automotive.audiocontrol.", 2},
+    {"android.hardware.automotive.evs.", 1},
+    {"android.hardware.automotive.occupant_awareness.", 1},
+    {"android.hardware.automotive.vehicle.", 1},
+
+    // These types are only used in TV.
+    {"android.hardware.tv.tuner.", 1},
+
+    // types-only packages, which never expect a default implementation
+    {"android.hardware.radio.", 1},
+
+    // types-only packages, which never expect a default implementation
+    {"android.hardware.uwb.fira_android.", 1},
+
+    // Weaver needs a real implementation (b/262418065)
+    {"android.hardware.weaver.", 2},
+};
+
+static const std::set<VersionedAidlPackage> kComingSoonAidl = {
 };
 
 // AOSP packages which are never considered
