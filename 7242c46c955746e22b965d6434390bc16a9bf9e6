@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4780f1a_bcb1fae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1639124
+      },
+      "writtenOn": "2022-12-13T05:48:22Z",
+      "side": 1,
+      "message": "Hi folks, may I ask if there is still some barrier to do this?",
+      "revId": "7242c46c955746e22b965d6434390bc16a9bf9e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
