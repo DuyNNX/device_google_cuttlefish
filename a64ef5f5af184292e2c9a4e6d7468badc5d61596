@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "decd7569_d35c84ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-13T17:07:09Z",
+      "side": 1,
+      "message": "Uploaded the code which is using it on top of this change. Please take a look and resolve this comment if it\u0027s what you asked for",
+      "parentUuid": "f65c0381_1e959a13",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "a64ef5f5af184292e2c9a4e6d7468badc5d61596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "358417ab_29531c78",
         "filename": "common/libs/fs/shared_fd.cpp",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-13T01:17:26Z",
       "side": 1,
       "message": "Please use `snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), \"%s\", interface.c_str())` or with `IFNAMSIZ` as the size to guarantee null termination without overruns. If `interface` is too long, `strcpy` will overrun `ifr.ifr_name`.\n\nI\u0027m not sure about `ifreq` in general, but `SO_BINDTODEVICE` [requires its argument is null-terminated](https://man7.org/linux/man-pages/man7/socket.7.html) which makes `strncpy` inconvenient as it sometimes requires manual null-termination.\n\n\u003e The passed option is a variable-length null-terminated interface name string with the maximum size of `IFNAMSIZ`.",
+      "range": {
+        "startLine": 520,
+        "startChar": 25,
+        "endLine": 520,
+        "endChar": 42
+      },
+      "revId": "a64ef5f5af184292e2c9a4e6d7468badc5d61596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b653a8_8853e4f2",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-13T17:07:09Z",
+      "side": 1,
+      "message": "Thanks for detailed explanation. Fixed",
+      "parentUuid": "358417ab_29531c78",
       "range": {
         "startLine": 520,
         "startChar": 25,
