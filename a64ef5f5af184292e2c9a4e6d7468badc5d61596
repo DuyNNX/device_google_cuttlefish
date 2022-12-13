@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb9435c_2fe59202",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-12-13T17:11:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "decd7569_d35c84ca",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "a64ef5f5af184292e2c9a4e6d7468badc5d61596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "358417ab_29531c78",
