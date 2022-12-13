@@ -22,6 +22,30 @@
       },
       "revId": "9d87976f203adbf94d9cdad15de8b7ccf7291d61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857e34b5_40f4c490",
+        "filename": "host/commands/cvd/parser/instance/cf_graphics_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-13T23:38:35Z",
+      "side": 1,
+      "message": "Thanks Cody, \nThis is the current output after string adjustment ( added in patch 3)\n\n```\n--displays_textproto\u003d\"instances: [\n{\n        displays : \n        [\n                {\n                        dpi : 320,\n                        height : 1280,\n                        refresh_rate_hertz : 60,\n                        width : 720\n                }\n        ]\n},\n{\n        displays : \n        [\n                {\n                        dpi : 320,\n                        height : 1280,\n                        refresh_rate_hertz : 60,\n                        width : 720\n                }\n        ]\n}\n]\"\n```\n\nI\u0027ll try the alternative approach you mentioned \n```\ncuttlefish::InstanceDisplays displays;\nauto* instance \u003d displays.add_instances();\nauto* display \u003d instance-\u003eadd_displays();\ndisplay-\u003eset_width(100);\ndisplay-\u003eset_height(200);\n\nstd::string output;\nCF_EXPECT(google::protobuf::TextFormat::PrintToString(displays, \u0026output));\n\n```\nseems more reliable way instead of string manipulation",
+      "parentUuid": "d86d33e0_6c75f508",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "9d87976f203adbf94d9cdad15de8b7ccf7291d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
