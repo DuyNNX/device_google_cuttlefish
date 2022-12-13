@@ -16,6 +16,24 @@
       "message": "if group is not in instances member, how could you access instances[i][group].",
       "revId": "a9bb2290004792bf19b911bdf24e406983042e70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d864fd16_95f9e948",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-13T23:44:33Z",
+      "side": 1,
+      "message": "This is called short-circuiting, Ideally if the first condition achieved the compiler will not need to execute the second part { so the code order really matters here }\n\nfor more details please check \nhttps://stackoverflow.com/questions/2456086/order-of-execution-for-an-if-with-multiple-conditionals\n\nEven this might be tricky coding but it is much cleaner than creating nested ifs for each condition,",
+      "parentUuid": "a00de589_c6273973",
+      "revId": "a9bb2290004792bf19b911bdf24e406983042e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
