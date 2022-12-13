@@ -22,6 +22,30 @@
       },
       "revId": "2b67ec0fb3cdfee6d32a63aaa787cf67b82c4fd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c3c582_5b9c9f8f",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-13T17:37:59Z",
+      "side": 1,
+      "message": "Will fix it in the next CL, to avoid rerunning unstable presubmit",
+      "parentUuid": "3aeedf24_aa8e4805",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "2b67ec0fb3cdfee6d32a63aaa787cf67b82c4fd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
