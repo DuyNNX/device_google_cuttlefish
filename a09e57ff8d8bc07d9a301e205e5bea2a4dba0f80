@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a2882a_1a69a5a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-12-14T14:41:27Z",
+      "side": 1,
+      "message": "Hi Cody, you previously mentioned that there would be some upgrade tests that would temporarily fail at the point of shifting from the C++ to the Rust KeyMint implementation (because there\u0027s no support included for upgrading C++ keyblobs into the new Rust keyblob format).  \n\nAre the failing tests here the ones you\u0027d expect to see?\n\nThanks.",
+      "revId": "a09e57ff8d8bc07d9a301e205e5bea2a4dba0f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
