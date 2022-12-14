@@ -1,10 +1,9 @@
 #include <aidl/com/android/minidroid/testservice/ITestService.h>
 #include <android/binder_auto_utils.h>
-#include <binder_rpc_unstable.hpp>
+#include <bi_sd.h>
 
 #include <stdio.h>
 #include <unistd.h>
-#include <string>
 
 int main(int argc, char** argv) {
   if (argc != 2) {
@@ -21,7 +20,7 @@ int main(int argc, char** argv) {
   printf("Hello Minidroid client! Connecting to CID %d and port %d\n",
          service_host_cid, service_port);
 
-  AIBinder* service = VsockRpcClient(service_host_cid, service_port);
+  AIBinder* service = bi::sd::getService(service_host_cid, service_port);
   ndk::SpAIBinder binder(service);
 
   auto test_service =
