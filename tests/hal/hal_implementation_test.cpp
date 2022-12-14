@@ -144,7 +144,6 @@ static const std::set<std::string> kAlwaysMissingAidl = {
     "android.media.audio.common.",
     "android.hardware.radio.",
     "android.hardware.uwb.fira_android.",
-    "android.hardware.power.stats.",
 
     // android.hardware.camera.device is an interface returned by
     // android.hardware.camera.provider.
@@ -216,6 +215,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
 
     // These types are only used in TV.
     {"android.hardware.tv.tuner.", 1},
+
+    // No implementation on cuttlefish for power stats hal
+    {"android.hardware.power.stats.", 2},
 };
 
 static const std::set<VersionedAidlPackage> kComingSoonAidl = {
