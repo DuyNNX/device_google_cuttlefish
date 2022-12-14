@@ -8,6 +8,7 @@
 
 import /init.environ.rc
 import /system/etc/init/mdnsd.rc
+import /system/etc/init/servicemanager.rc
 
 # Cgroups are mounted right before early-init using list from /etc/cgroups.json
 on early-init
@@ -51,6 +52,7 @@ on init
     setprop apex_config.done true
 
     setprop ro.debuggable ${ro.boot.microdroid.debuggable:-0}
+    start servicemanager
 
 on property:dev.bootcomplete=1
     # Stop ueventd to save memory
