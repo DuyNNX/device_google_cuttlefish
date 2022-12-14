@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad1a812_b90a5f6f",
+        "filename": "host/commands/cvd/parser/doc/disk.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-14T23:28:58Z",
+      "side": 1,
+      "message": "It\u0027s possible to separate the node identifiers from the node labels in graphviz. The format to do this is by adding a node declaration with some attributes, e.g.\n```\nboot_build [label \u003d \"build\"]\nbootloader_build [label \u003d \"build\"]\n...\nboot -- boot_build\nbootloader -- bootloader_build\n```\nThis creates two distinct nodes that both show the text \"build\" but are in different places on the tree.",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "71bd605d07c6b102776f92747521f74248d14713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
