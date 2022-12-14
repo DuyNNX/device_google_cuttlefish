@@ -1,8 +1,7 @@
-#include <android/binder_process.h>
-#include <stdio.h>
-#include <binder_rpc_unstable.hpp>
-
 #include <aidl/com/android/minidroid/testservice/BnTestService.h>
+#include <bi_sd.h>
+
+#include <stdio.h>
 #include <string>
 
 namespace {
@@ -27,13 +26,8 @@ void start_test_service() {
   };
   auto testService = ndk::SharedRefBase::make<TestService>();
 
-  ABinderProcess_startThreadPool();
-
-  ARpcServer* server = ARpcServer_newVsock(testService->asBinder().get(), 2,
-                                           testService->SERVICE_PORT);
-
-  printf("Calling join on server!\n");
-  ARpcServer_join(server);
+  bi::sd::setupRpcServer(testService->asBinder().get(), "MyTestService",
+                         testService->SERVICE_PORT);
 }
 }  // namespace
 
