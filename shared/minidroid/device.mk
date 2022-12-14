@@ -78,6 +78,7 @@ PRODUCT_PACKAGES += \
 
 # Test Binder RPC services
 PRODUCT_PACKAGES += \
+    minidroid_sd \
     server_minidroid \
     client_minidroid \
 
