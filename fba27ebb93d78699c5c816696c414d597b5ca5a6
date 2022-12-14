@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc16e84d_12159482",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-14T02:29:20Z",
+      "side": 1,
+      "message": "Is there something special about this request that prevents it from being one subcommand among all the other subcommands?\n\nTo get the list of other command handlers within one command handler, it\u0027s possible to use the `LateInjected` functionality, i.e.\n\n```\nclass CmdListSubcommand : public CvdServerHandler, public LateInjected {\n public:\n  Result\u003cvoid\u003e LateInject(fruit::Injector\u003c\u003e\u0026 injector) override {\n    server_handlers_ \u003d injector.getMultibindings\u003cCvdServerHandler\u003e();\n    return {};\n  }\n  /*\n   * ... CvdServerHandler function implementations\n   */\n  \nprivate:\n  std::vector\u003cCvdServerHandler*\u003e server_handlers_;\n};\n```\n\nThis is the same principle used by [`CommandSequenceExecutor`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/command_sequence.h;l\u003d29;drc\u003d1c93b3155b69493c4f8f1a99ad272f8043d86be9), which also uses the full list of command handlers.",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 371,
+        "endChar": 3
+      },
+      "revId": "fba27ebb93d78699c5c816696c414d597b5ca5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
