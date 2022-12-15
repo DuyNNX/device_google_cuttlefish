@@ -221,6 +221,21 @@ Result<std::vector<std::string>> DownloadOtaTools(
   return files;
 }
 
+Result<std::string> DownloadMiscInfo(BuildApi& build_api, Build& build,
+                                     const std::string& specified_artifact,
+                                     const std::string& target_dir) {
+  std::string target_boot = target_dir + "/misc_info.txt";
+  const std::string& boot_artifact =
+      specified_artifact != "" ? specified_artifact : "misc_info.txt";
+  auto artifacts = CF_EXPECT(build_api.Artifacts(build));
+  CF_EXPECT(ArtifactsContains(artifacts, boot_artifact),
+            "Failed to find misc_info.txt from build artifacts");
+  CF_EXPECT(build_api.ArtifactToFile(build, boot_artifact, target_boot),
+            "Could not download " << build << ":" << boot_artifact << " to "
+                                  << target_boot);
+  return {target_boot};
+}
+
 Result<std::vector<std::string>> DownloadBoot(
     BuildApi& build_api, Build& build, const std::string& specified_artifact,
     const std::string& target_dir) {
@@ -571,6 +586,10 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       CF_EXPECT(AddFilesToConfig(FileSource::BOOT_BUILD, boot_build, boot_files,
                                  &config, target_dir, true));
     }
+    auto misc_info =
+        CF_EXPECT(DownloadMiscInfo(build_api, default_build, "", target_dir));
+    CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
+                               {misc_info}, &config, target_dir, true));
 
     if (FLAGS_bootloader_build != "") {
       auto bootloader_build =
