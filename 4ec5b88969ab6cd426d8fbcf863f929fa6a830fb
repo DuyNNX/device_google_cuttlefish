@@ -16,6 +16,24 @@
       "message": "it looks like init.rc is modified in microdroid, doesn\u0027t init.rc for minidroid need to be fixed as well?",
       "revId": "4ec5b88969ab6cd426d8fbcf863f929fa6a830fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40aef2d_21ebf316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-12-15T01:55:01Z",
+      "side": 1,
+      "message": "it\u0027s to suppress warnings. We can do the same for minidroid.",
+      "parentUuid": "b056f34c_993da145",
+      "revId": "4ec5b88969ab6cd426d8fbcf863f929fa6a830fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
