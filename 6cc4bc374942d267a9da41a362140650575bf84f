@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c4d0c9_6031d1a1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-15T00:24:06Z",
+      "side": 1,
+      "message": "Instead of affecting all the lines , I was thinking if there is a way to just edit it on one place ( like a macros or function default parameters).\n\nI\u0027ll checkout the code tonight , and I\u0027ll think more about it .\nThanks Wei",
+      "range": {
+        "startLine": 844,
+        "startChar": 62,
+        "endLine": 844,
+        "endChar": 80
+      },
+      "revId": "6cc4bc374942d267a9da41a362140650575bf84f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
