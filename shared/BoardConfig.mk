@@ -84,6 +84,22 @@ BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_BOOT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 2
 
+<<<<<<< HEAD   (639d65 Consolidate erofs/ext4 fstabs)
+=======
+# Enable chained vbmeta for init_boot images
+BOARD_AVB_INIT_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_INIT_BOOT_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX_LOCATION := 3
+
+# Enable chained vbmeta for vendor image mixing
+BOARD_AVB_VBMETA_VENDOR := vendor_dlkm
+BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
+
+>>>>>>> CHANGE (618f44 Create vbmeta_vendor to make vendor_dlkm updates simpler)
 # Using sha256 for dm-verity partitions. b/178983355
 # system, system_other, product.
 TARGET_AVB_SYSTEM_HASHTREE_ALGORITHM ?= sha256
@@ -268,3 +284,57 @@ endif
 BOARD_GENERIC_RAMDISK_KERNEL_MODULES_LOAD := dm-user.ko
 
 BOARD_HAVE_BLUETOOTH := true
+<<<<<<< HEAD   (639d65 Consolidate erofs/ext4 fstabs)
+=======
+
+# Enable the new fingerprint format on cuttlefish
+BOARD_USE_VBMETA_DIGTEST_IN_FINGERPRINT := true
+
+# Set AB OTA partitions based on the build configuration
+AB_OTA_UPDATER := true
+
+ifneq ($(PRODUCT_BUILD_VENDOR_IMAGE), false)
+AB_OTA_PARTITIONS += vendor
+AB_OTA_PARTITIONS += vendor_dlkm
+ifneq ($(PRODUCT_BUILD_VBMETA_IMAGE), false)
+AB_OTA_PARTITIONS += vbmeta_vendor
+endif
+endif
+
+ifneq ($(PRODUCT_BUILD_BOOT_IMAGE), false)
+AB_OTA_PARTITIONS += boot
+endif
+
+ifneq ($(PRODUCT_BUILD_INIT_BOOT_IMAGE), false)
+AB_OTA_PARTITIONS += init_boot
+endif
+
+ifneq ($(PRODUCT_BUILD_VENDOR_BOOT_IMAGE), false)
+AB_OTA_PARTITIONS += vendor_boot
+endif
+
+ifneq ($(PRODUCT_BUILD_ODM_IMAGE), false)
+AB_OTA_PARTITIONS += odm
+AB_OTA_PARTITIONS += odm_dlkm
+endif
+
+ifneq ($(PRODUCT_BUILD_PRODUCT_IMAGE), false)
+AB_OTA_PARTITIONS += product
+endif
+
+ifneq ($(PRODUCT_BUILD_SYSTEM_IMAGE), false)
+AB_OTA_PARTITIONS += system
+AB_OTA_PARTITIONS += system_dlkm
+ifneq ($(PRODUCT_BUILD_VBMETA_IMAGE), false)
+AB_OTA_PARTITIONS += vbmeta_system
+endif
+endif
+
+ifneq ($(PRODUCT_BUILD_SYSTEM_EXT_IMAGE), false)
+AB_OTA_PARTITIONS += system_ext
+endif
+
+ifneq ($(PRODUCT_BUILD_VBMETA_IMAGE), false)
+AB_OTA_PARTITIONS += vbmeta
+endif
+>>>>>>> CHANGE (618f44 Create vbmeta_vendor to make vendor_dlkm updates simpler)

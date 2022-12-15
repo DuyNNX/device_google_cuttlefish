@@ -49,6 +49,244 @@ std::string CuttlefishConfig::InstanceSpecific::instance_internal_dir() const {
   return PerInstancePath(kInternalDirName);
 }
 
+<<<<<<< HEAD   (639d65 Consolidate erofs/ext4 fstabs)
+=======
+// TODO (b/163575714) add virtio console support to the bootloader so the
+// virtio console path for the console device can be taken again. When that
+// happens, this function can be deleted along with all the code paths it
+// forces.
+bool CuttlefishConfig::InstanceSpecific::use_bootloader() const {
+  return true;
+};
+
+// vectorized and moved system image files into instance specific
+static constexpr char kBootImage[] = "boot_image";
+std::string CuttlefishConfig::InstanceSpecific::boot_image() const {
+  return (*Dictionary())[kBootImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_boot_image(
+    const std::string& boot_image) {
+  (*Dictionary())[kBootImage] = boot_image;
+}
+static constexpr char kNewBootImage[] = "new_boot_image";
+std::string CuttlefishConfig::InstanceSpecific::new_boot_image() const {
+  return (*Dictionary())[kNewBootImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_new_boot_image(
+    const std::string& new_boot_image) {
+  (*Dictionary())[kNewBootImage] = new_boot_image;
+}
+static constexpr char kInitBootImage[] = "init_boot_image";
+std::string CuttlefishConfig::InstanceSpecific::init_boot_image() const {
+  return (*Dictionary())[kInitBootImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_init_boot_image(
+    const std::string& init_boot_image) {
+  (*Dictionary())[kInitBootImage] = init_boot_image;
+}
+static constexpr char kDataImage[] = "data_image";
+std::string CuttlefishConfig::InstanceSpecific::data_image() const {
+  return (*Dictionary())[kDataImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_data_image(
+    const std::string& data_image) {
+  (*Dictionary())[kDataImage] = data_image;
+}
+static constexpr char kSuperImage[] = "super_image";
+std::string CuttlefishConfig::InstanceSpecific::super_image() const {
+  return (*Dictionary())[kSuperImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_super_image(
+    const std::string& super_image) {
+  (*Dictionary())[kSuperImage] = super_image;
+}
+static constexpr char kMiscImage[] = "misc_image";
+std::string CuttlefishConfig::InstanceSpecific::misc_image() const {
+  return (*Dictionary())[kMiscImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_misc_image(
+    const std::string& misc_image) {
+  (*Dictionary())[kMiscImage] = misc_image;
+}
+static constexpr char kNewMiscImage[] = "new_misc_image";
+std::string CuttlefishConfig::InstanceSpecific::new_misc_image() const {
+  return (*Dictionary())[kNewMiscImage].asString();
+}
+static constexpr char kMiscInfoTxt[] = "misc_info_txt";
+std::string CuttlefishConfig::InstanceSpecific::misc_info_txt() const {
+  return (*Dictionary())[kMiscInfoTxt].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_misc_info_txt(
+    const std::string& misc_info) {
+  (*Dictionary())[kMiscInfoTxt] = misc_info;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_new_misc_image(
+    const std::string& new_misc_image) {
+  (*Dictionary())[kNewMiscImage] = new_misc_image;
+}
+static constexpr char kMetadataImage[] = "metadata_image";
+std::string CuttlefishConfig::InstanceSpecific::metadata_image() const {
+  return (*Dictionary())[kMetadataImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_metadata_image(
+    const std::string& metadata_image) {
+  (*Dictionary())[kMetadataImage] = metadata_image;
+}
+static constexpr char kNewMetadataImage[] = "new_metadata_image";
+std::string CuttlefishConfig::InstanceSpecific::new_metadata_image() const {
+  return (*Dictionary())[kNewMetadataImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_new_metadata_image(
+    const std::string& new_metadata_image) {
+  (*Dictionary())[kNewMetadataImage] = new_metadata_image;
+}
+static constexpr char kVendorBootImage[] = "vendor_boot_image";
+std::string CuttlefishConfig::InstanceSpecific::vendor_boot_image() const {
+  return (*Dictionary())[kVendorBootImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_vendor_boot_image(
+    const std::string& vendor_boot_image) {
+  (*Dictionary())[kVendorBootImage] = vendor_boot_image;
+}
+static constexpr char kNewVendorBootImage[] = "new_vendor_boot_image";
+std::string CuttlefishConfig::InstanceSpecific::new_vendor_boot_image() const {
+  return (*Dictionary())[kNewVendorBootImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_new_vendor_boot_image(
+    const std::string& new_vendor_boot_image) {
+  (*Dictionary())[kNewVendorBootImage] = new_vendor_boot_image;
+}
+static constexpr char kVbmetaImage[] = "vbmeta_image";
+std::string CuttlefishConfig::InstanceSpecific::vbmeta_image() const {
+  return (*Dictionary())[kVbmetaImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_vbmeta_image(
+    const std::string& vbmeta_image) {
+  (*Dictionary())[kVbmetaImage] = vbmeta_image;
+}
+static constexpr char kVbmetaSystemImage[] = "vbmeta_system_image";
+std::string CuttlefishConfig::InstanceSpecific::vbmeta_system_image() const {
+  return (*Dictionary())[kVbmetaSystemImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_vbmeta_system_image(
+    const std::string& vbmeta_system_image) {
+  (*Dictionary())[kVbmetaSystemImage] = vbmeta_system_image;
+}
+static constexpr char kVbmetaVendorImage[] = "vbmeta_vendor_image";
+std::string CuttlefishConfig::InstanceSpecific::vbmeta_vendor_image() const {
+  return (*Dictionary())[kVbmetaVendorImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_vbmeta_vendor_image(
+    const std::string& vbmeta_vendor_image) {
+  (*Dictionary())[kVbmetaVendorImage] = vbmeta_vendor_image;
+}
+static constexpr char kOtherosEspImage[] = "otheros_esp_image";
+std::string CuttlefishConfig::InstanceSpecific::otheros_esp_image() const {
+  return (*Dictionary())[kOtherosEspImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_otheros_esp_image(
+    const std::string& otheros_esp_image) {
+  (*Dictionary())[kOtherosEspImage] = otheros_esp_image;
+}
+static constexpr char kLinuxKernelPath[] = "linux_kernel_path";
+std::string CuttlefishConfig::InstanceSpecific::linux_kernel_path() const {
+  return (*Dictionary())[kLinuxKernelPath].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_linux_kernel_path(
+    const std::string& linux_kernel_path) {
+  (*Dictionary())[kLinuxKernelPath] = linux_kernel_path;
+}
+static constexpr char kLinuxInitramfsPath[] = "linux_initramfs_path";
+std::string CuttlefishConfig::InstanceSpecific::linux_initramfs_path() const {
+  return (*Dictionary())[kLinuxInitramfsPath].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_linux_initramfs_path(
+    const std::string& linux_initramfs_path) {
+  (*Dictionary())[kLinuxInitramfsPath] = linux_initramfs_path;
+}
+static constexpr char kLinuxRootImage[] = "linux_root_image";
+std::string CuttlefishConfig::InstanceSpecific::linux_root_image() const {
+  return (*Dictionary())[kLinuxRootImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_linux_root_image(
+    const std::string& linux_root_image) {
+  (*Dictionary())[kLinuxRootImage] = linux_root_image;
+}
+static constexpr char kFuchsiaZedbootPath[] = "fuchsia_zedboot_path";
+void CuttlefishConfig::MutableInstanceSpecific::set_fuchsia_zedboot_path(
+    const std::string& fuchsia_zedboot_path) {
+  (*Dictionary())[kFuchsiaZedbootPath] = fuchsia_zedboot_path;
+}
+std::string CuttlefishConfig::InstanceSpecific::fuchsia_zedboot_path() const {
+  return (*Dictionary())[kFuchsiaZedbootPath].asString();
+}
+static constexpr char kFuchsiaMultibootBinPath[] = "multiboot_bin_path";
+void CuttlefishConfig::MutableInstanceSpecific::set_fuchsia_multiboot_bin_path(
+    const std::string& fuchsia_multiboot_bin_path) {
+  (*Dictionary())[kFuchsiaMultibootBinPath] = fuchsia_multiboot_bin_path;
+}
+std::string CuttlefishConfig::InstanceSpecific::fuchsia_multiboot_bin_path() const {
+  return (*Dictionary())[kFuchsiaMultibootBinPath].asString();
+}
+static constexpr char kFuchsiaRootImage[] = "fuchsia_root_image";
+void CuttlefishConfig::MutableInstanceSpecific::set_fuchsia_root_image(
+    const std::string& fuchsia_root_image) {
+  (*Dictionary())[kFuchsiaRootImage] = fuchsia_root_image;
+}
+std::string CuttlefishConfig::InstanceSpecific::fuchsia_root_image() const {
+  return (*Dictionary())[kFuchsiaRootImage].asString();
+}
+static constexpr char kCustomPartitionPath[] = "custom_partition_path";
+void CuttlefishConfig::MutableInstanceSpecific::set_custom_partition_path(
+    const std::string& custom_partition_path) {
+  (*Dictionary())[kCustomPartitionPath] = custom_partition_path;
+}
+std::string CuttlefishConfig::InstanceSpecific::custom_partition_path() const {
+  return (*Dictionary())[kCustomPartitionPath].asString();
+}
+static constexpr char kBlankMetadataImageMb[] = "blank_metadata_image_mb";
+int CuttlefishConfig::InstanceSpecific::blank_metadata_image_mb() const {
+  return (*Dictionary())[kBlankMetadataImageMb].asInt();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_blank_metadata_image_mb(
+    int blank_metadata_image_mb) {
+  (*Dictionary())[kBlankMetadataImageMb] = blank_metadata_image_mb;
+}
+static constexpr char kBlankSdcardImageMb[] = "blank_sdcard_image_mb";
+int CuttlefishConfig::InstanceSpecific::blank_sdcard_image_mb() const {
+  return (*Dictionary())[kBlankSdcardImageMb].asInt();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_blank_sdcard_image_mb(
+    int blank_sdcard_image_mb) {
+  (*Dictionary())[kBlankSdcardImageMb] = blank_sdcard_image_mb;
+}
+static constexpr char kBootloader[] = "bootloader";
+std::string CuttlefishConfig::InstanceSpecific::bootloader() const {
+  return (*Dictionary())[kBootloader].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_bootloader(
+    const std::string& bootloader) {
+  (*Dictionary())[kBootloader] = bootloader;
+}
+static constexpr char kInitramfsPath[] = "initramfs_path";
+std::string CuttlefishConfig::InstanceSpecific::initramfs_path() const {
+  return (*Dictionary())[kInitramfsPath].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_initramfs_path(
+    const std::string& initramfs_path) {
+  (*Dictionary())[kInitramfsPath] = initramfs_path;
+}
+static constexpr char kKernelPath[] = "kernel_path";
+std::string CuttlefishConfig::InstanceSpecific::kernel_path() const {
+  return (*Dictionary())[kKernelPath].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_kernel_path(
+    const std::string& kernel_path) {
+  (*Dictionary())[kKernelPath] = kernel_path;
+}
+// end of system image files
+
+>>>>>>> CHANGE (618f44 Create vbmeta_vendor to make vendor_dlkm updates simpler)
 static constexpr char kSerialNumber[] = "serial_number";
 std::string CuttlefishConfig::InstanceSpecific::serial_number() const {
   return (*Dictionary())[kSerialNumber].asString();

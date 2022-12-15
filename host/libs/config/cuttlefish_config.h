@@ -459,6 +459,134 @@ class CuttlefishConfig {
     std::string factory_reset_protected_path() const;
 
     std::string persistent_bootconfig_path() const;
+<<<<<<< HEAD   (639d65 Consolidate erofs/ext4 fstabs)
+=======
+
+    std::string vbmeta_path() const;
+
+    std::string ap_vbmeta_path() const;
+
+    std::string id() const;
+
+    std::string gem5_binary_dir() const;
+
+    std::string gem5_checkpoint_dir() const;
+
+    // Serial console
+    bool console() const;
+    std::string console_dev() const;
+    bool enable_sandbox() const;
+
+    // KGDB configuration for kernel debugging
+    bool kgdb() const;
+
+    // TODO (b/163575714) add virtio console support to the bootloader so the
+    // virtio console path for the console device can be taken again. When that
+    // happens, this function can be deleted along with all the code paths it
+    // forces.
+    bool use_bootloader() const;
+
+    Arch target_arch() const;
+
+    int cpus() const;
+
+    std::string data_policy() const;
+
+    int blank_data_image_mb() const;
+
+    int gdb_port() const;
+
+    std::vector<DisplayConfig> display_configs() const;
+
+    std::string grpc_socket_path() const;
+    int memory_mb() const;
+    int ddr_mem_mb() const;
+    std::string setupwizard_mode() const;
+    std::string userdata_format() const;
+    bool guest_enforce_security() const;
+    bool use_sdcard() const;
+    bool pause_in_bootloader() const;
+    bool run_as_daemon() const;
+    bool enable_audio() const;
+    bool enable_vehicle_hal_grpc_server() const;
+    bool enable_gnss_grpc_proxy() const;
+    bool enable_bootanimation() const;
+    bool record_screen() const;
+    std::string gem5_debug_file() const;
+    bool protected_vm() const;
+    std::string boot_slot() const;
+
+    // Kernel and bootloader logging
+    bool enable_kernel_log() const;
+    bool vhost_net() const;
+
+    // The dns address of mobile network (RIL)
+    std::string ril_dns() const;
+
+    bool enable_webrtc() const;
+    std::string webrtc_assets_dir() const;
+
+    // The range of TCP ports available for webrtc sessions.
+    std::pair<uint16_t, uint16_t> webrtc_tcp_port_range() const;
+
+    // The range of UDP ports available for webrtc sessions.
+    std::pair<uint16_t, uint16_t> webrtc_udp_port_range() const;
+
+    bool smt() const;
+    std::string crosvm_binary() const;
+    std::string seccomp_policy_dir() const;
+    std::string qemu_binary_dir() const;
+
+    // Configuration flags for a minimal device
+    bool enable_minimal_mode() const;
+    bool enable_modem_simulator() const;
+    int modem_simulator_instance_number() const;
+    int modem_simulator_sim_type() const;
+
+    std::string gpu_mode() const;
+    std::string gpu_capture_binary() const;
+    bool restart_subprocesses() const;
+    std::string hwcomposer() const;
+    bool enable_gpu_udmabuf() const;
+    bool enable_gpu_angle() const;
+
+    // android artifacts
+    std::string boot_image() const;
+    std::string new_boot_image() const;
+    std::string init_boot_image() const;
+    std::string data_image() const;
+    std::string super_image() const;
+    std::string misc_image() const;
+    std::string new_misc_image() const;
+    std::string misc_info_txt() const;
+    std::string metadata_image() const;
+    std::string new_metadata_image() const;
+    std::string vendor_boot_image() const;
+    std::string new_vendor_boot_image() const;
+    std::string vbmeta_image() const;
+    std::string vbmeta_system_image() const;
+    std::string vbmeta_vendor_image() const;
+
+    // otheros artifacts
+    std::string otheros_esp_image() const;
+
+    // linux artifacts for otheros flow
+    std::string linux_kernel_path() const;
+    std::string linux_initramfs_path() const;
+    std::string linux_root_image() const;
+
+    std::string fuchsia_zedboot_path() const;
+    std::string fuchsia_multiboot_bin_path() const;
+    std::string fuchsia_root_image() const;
+
+    std::string custom_partition_path() const;
+
+    int blank_metadata_image_mb() const;
+    int blank_sdcard_image_mb() const;
+    std::string bootloader() const;
+    std::string initramfs_path() const;
+    std::string kernel_path() const;
+>>>>>>> CHANGE (618f44 Create vbmeta_vendor to make vendor_dlkm updates simpler)
   };
 
   // A view into an existing CuttlefishConfig object for a particular instance.
@@ -512,6 +640,108 @@ class CuttlefishConfig {
     void set_gnss_grpc_proxy_server_port(int gnss_grpc_proxy_server_port);
     // Gnss grpc proxy local file path
     void set_gnss_file_path(const std::string &gnss_file_path);
+<<<<<<< HEAD   (639d65 Consolidate erofs/ext4 fstabs)
+=======
+    void set_fixed_location_file_path(
+        const std::string& fixed_location_file_path);
+    void set_gem5_binary_dir(const std::string& gem5_binary_dir);
+    void set_gem5_checkpoint_dir(const std::string& gem5_checkpoint_dir);
+    // Serial console
+    void set_console(bool console);
+    void set_enable_sandbox(const bool enable_sandbox);
+    void set_kgdb(bool kgdb);
+    void set_target_arch(Arch target_arch);
+    void set_cpus(int cpus);
+    void set_data_policy(const std::string& data_policy);
+    void set_blank_data_image_mb(int blank_data_image_mb);
+    void set_gdb_port(int gdb_port);
+    void set_display_configs(const std::vector<DisplayConfig>& display_configs);
+    void set_memory_mb(int memory_mb);
+    void set_ddr_mem_mb(int ddr_mem_mb);
+    Result<void> set_setupwizard_mode(const std::string& title);
+    void set_userdata_format(const std::string& userdata_format);
+    void set_guest_enforce_security(bool guest_enforce_security);
+    void set_use_sdcard(bool use_sdcard);
+    void set_pause_in_bootloader(bool pause_in_bootloader);
+    void set_run_as_daemon(bool run_as_daemon);
+    void set_enable_audio(bool enable);
+    void set_enable_vehicle_hal_grpc_server(bool enable_vhal_server);
+    void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
+    void set_enable_bootanimation(const bool enable_bootanimation);
+    void set_record_screen(bool record_screen);
+    void set_gem5_debug_file(const std::string& gem5_debug_file);
+    void set_protected_vm(bool protected_vm);
+    void set_boot_slot(const std::string& boot_slot);
+    void set_grpc_socket_path(const std::string& sockets);
+
+    // Kernel and bootloader logging
+    void set_enable_kernel_log(bool enable_kernel_log);
+
+    void set_enable_webrtc(bool enable_webrtc);
+    void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
+
+    // The range of TCP ports available for webrtc sessions.
+    void set_webrtc_tcp_port_range(std::pair<uint16_t, uint16_t> range);
+
+    // The range of UDP ports available for webrtc sessions.
+    void set_webrtc_udp_port_range(std::pair<uint16_t, uint16_t> range);
+
+    void set_smt(bool smt);
+    void set_crosvm_binary(const std::string& crosvm_binary);
+    void set_seccomp_policy_dir(const std::string& seccomp_policy_dir);
+    void set_qemu_binary_dir(const std::string& qemu_binary_dir);
+
+    void set_vhost_net(bool vhost_net);
+
+    // The dns address of mobile network (RIL)
+    void set_ril_dns(const std::string& ril_dns);
+
+    // Configuration flags for a minimal device
+    void set_enable_minimal_mode(bool enable_minimal_mode);
+    void set_enable_modem_simulator(bool enable_modem_simulator);
+    void set_modem_simulator_instance_number(int instance_numbers);
+    void set_modem_simulator_sim_type(int sim_type);
+
+    void set_gpu_mode(const std::string& name);
+    void set_gpu_capture_binary(const std::string&);
+    void set_restart_subprocesses(bool restart_subprocesses);
+    void set_hwcomposer(const std::string&);
+    void set_enable_gpu_udmabuf(const bool enable_gpu_udmabuf);
+    void set_enable_gpu_angle(const bool enable_gpu_angle);
+
+    // system image files
+    void set_boot_image(const std::string& boot_image);
+    void set_new_boot_image(const std::string& new_boot_image);
+    void set_init_boot_image(const std::string& init_boot_image);
+    void set_data_image(const std::string& data_image);
+    void set_super_image(const std::string& super_image);
+    void set_misc_image(const std::string& misc_image);
+    void set_new_misc_image(const std::string& new_misc_image);
+    void set_misc_info_txt(const std::string& misc_image);
+    void set_metadata_image(const std::string& metadata_image);
+    void set_new_metadata_image(const std::string& new_metadata_image);
+    void set_vendor_boot_image(const std::string& vendor_boot_image);
+    void set_new_vendor_boot_image(const std::string& new_vendor_boot_image);
+    void set_vbmeta_image(const std::string& vbmeta_image);
+    void set_vbmeta_system_image(const std::string& vbmeta_system_image);
+    void set_vbmeta_vendor_image(const std::string& vbmeta_vendor_image);
+    void set_otheros_esp_image(const std::string& otheros_esp_image);
+    void set_linux_kernel_path(const std::string& linux_kernel_path);
+    void set_linux_initramfs_path(const std::string& linux_initramfs_path);
+    void set_linux_root_image(const std::string& linux_root_image);
+    void set_fuchsia_zedboot_path(const std::string& fuchsia_zedboot_path);
+    void set_fuchsia_multiboot_bin_path(const std::string& fuchsia_multiboot_bin_path);
+    void set_fuchsia_root_image(const std::string& fuchsia_root_image);
+    void set_custom_partition_path(const std::string& custom_partition_path);
+    void set_blank_metadata_image_mb(int blank_metadata_image_mb);
+    void set_blank_sdcard_image_mb(int blank_sdcard_image_mb);
+    void set_bootloader(const std::string& bootloader);
+    void set_initramfs_path(const std::string& initramfs_path);
+    void set_kernel_path(const std::string& kernel_path);
+
+   private:
+    void SetPath(const std::string& key, const std::string& path);
+>>>>>>> CHANGE (618f44 Create vbmeta_vendor to make vendor_dlkm updates simpler)
   };
 
  private:
