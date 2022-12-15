@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3604d9c_4a82220d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-15T23:03:57Z",
+      "side": 1,
+      "message": "Sorry that I didn\u0027t think of this the first time, but this leaves out some of the behavior a user would get by leaving the flag blank where flag dependencies are relevant.\n\nFor example, consider a flag like `start_webrtc`. It\u0027s [defined](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d191;drc\u003d81fa031a03f7ade264eee6d075d7f3d7847a1e00) with a [preprocessor default](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags_defaults.h;l\u003d171;drc\u003da8dd961f83402c271739288b490b99377d9fa387) to be\n```c++\n#define CF_DEFAULTS_START_WEBRTC false\n...\nDEFINE_vec(start_webrtc, cuttlefish::BoolToString(CF_DEFAULTS_START_WEBRTC),\n            \"Whether to start the webrtc process.\");\n```\n\nHowever, this flag is modified within `SetDefaultFlagsForCrosvm`. If the user doesn\u0027t provide `start_webrtc` at all...\n```c++\n    if (!start_webrtc_vec[instance_index]) {\n      // This makes WebRTC the default streamer unless the user requests\n      // another via a --star_\u003cstreamer\u003e flag, while at the same time it\u0027s\n      // possible to run without any streamer by setting --start_webrtc\u003dfalse.\n      default_start_webrtc +\u003d \"true\";\n    }\n```\nthen it will default to `true` when the `vm_manager` is `crosvm`.\n\nHowever, if they provide the value `unset`...\n```c++\n      if (flag_vec[instance_index] \u003d\u003d \"unset\") {\n        value_vec[instance_index] \u003d CF_EXPECT(ParseBool(default_value, flag_name));\n      }\n...\n    else { /* start_webrtc_vec[instance_index] is true */\n      default_start_webrtc +\u003d BoolToString(start_webrtc_vec[instance_index]);\n    }\n```\n`CurrentFlagsToDefaultValue` takes a snapshot a moment in time of the flag state. In the snapshot inside `SetDefaultFlagsForCrosvm`, the default value of `start_webrtc` is still `\"false\"`. If I follow the logic correctly, it means we go from these inputs to these per-instance values of `start_webrtc`:\n\n`--num_instances\u003d2` `--vm_manager\u003dcrosvm` -\u003e `true`, `true`\n`--num_instances\u003d2` `--vm_manager\u003dcrosvm` `--start_webrtc\u003dtrue` -\u003e `true`, `true`\n`--num_instances\u003d2` `--vm_manager\u003dcrosvm` `--start_webrtc\u003dunset,unset` -\u003e **`false`**, **`false`**\n`--num_instances\u003d2` `--vm_manager\u003dcrosvm` `--start_webrtc\u003dtrue,unset` -\u003e `true`, **`false`**\n`--num_instances\u003d3` `--vm_manager\u003dcrosvm` `--start_webrtc\u003dtrue,true` -\u003e `true`, `true`, `true`\n`--num_instances\u003d3` `--vm_manager\u003dcrosvm` `--start_webrtc\u003dtrue,true,unset` -\u003e `true`, `true`, **`false`**",
+      "range": {
+        "startLine": 643,
+        "startChar": 35,
+        "endLine": 643,
+        "endChar": 61
+      },
+      "revId": "6cc4bc374942d267a9da41a362140650575bf84f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11c4d0c9_6031d1a1",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 9
