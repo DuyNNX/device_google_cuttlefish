@@ -35,15 +35,39 @@
 namespace cuttlefish {
 
 struct DemoCommandSequence {
-  std::vector<InstanceLockFile> instance_locks;
+  DemoCommandSequence() {
+    LOG(ERROR) << "DemoCommandSequence no arg constructor";
+  }
+  DemoCommandSequence(const DemoCommandSequence& other) {
+    LOG(ERROR) << "DemoCommandSequence copy constructor";
+    requests = other.requests;
+    LOG(ERROR) << "DemoCommandSequence copy constructor done";
+  }
+  DemoCommandSequence(DemoCommandSequence&& other) {
+    LOG(ERROR) << "DemoCommandSequence move constructor";
+    requests = std::move(other.requests);
+    LOG(ERROR) << "DemoCommandSequence move constructor done";
+  }
+  DemoCommandSequence operator=(const DemoCommandSequence& other) {
+    LOG(ERROR) << "DemoCommandSequence copy assignment operator";
+    requests = other.requests;
+    LOG(ERROR) << "DemoCommandSequence copy assignment operator done";
+    return *this;
+  }
+  DemoCommandSequence operator=(DemoCommandSequence&& other) {
+    LOG(ERROR) << "DemoCommandSequence move assignment operator";
+    requests = std::move(other.requests);
+    LOG(ERROR) << "DemoCommandSequence move assignment operator done";
+    return *this;
+  }
+
   std::vector<RequestWithStdio> requests;
 };
 
 class LoadConfigsCommand : public CvdServerHandler {
  public:
-  INJECT(LoadConfigsCommand(CommandSequenceExecutor& executor,
-                            InstanceLockFileManager& lock_file_manager))
-      : executor_(executor), lock_file_manager_(lock_file_manager) {}
+  INJECT(LoadConfigsCommand(CommandSequenceExecutor& executor))
+      : executor_(executor) {}
   ~LoadConfigsCommand() = default;
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
@@ -56,13 +80,14 @@ class LoadConfigsCommand : public CvdServerHandler {
     CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CF_EXPECT(CanHandle(request)));
 
+    LOG(ERROR) << "acs 0";
     auto commands = CF_EXPECT(CreateCommandSequence(request));
+    LOG(ERROR) << "acs 0e";
     interrupt_lock.unlock();
+    LOG(ERROR) << "acs e";
     CF_EXPECT(executor_.Execute(commands.requests, request.Err()));
 
-    for (auto& lock : commands.instance_locks) {
-      CF_EXPECT(lock.Status(InUseState::kInUse));
-    }
+    LOG(ERROR) << "acs f";
 
     cvd::Response response;
     response.mutable_command_response();
@@ -86,6 +111,8 @@ class LoadConfigsCommand : public CvdServerHandler {
     std::string config_path;
     flags.emplace_back(GflagsCompatFlag("config_path", config_path));
 
+    LOG(ERROR) << "acs a";
+
     auto args = ParseInvocation(request.Message()).arguments;
     CF_EXPECT(ParseFlags(flags, args));
 
@@ -104,11 +131,9 @@ class LoadConfigsCommand : public CvdServerHandler {
     serialized_data =
         CF_EXPECT(ParseCvdConfigs(json_configs), "parsing json configs failed");
 
-    DemoCommandSequence ret;
+    LOG(ERROR) << "acs b";
 
-    auto lock = CF_EXPECT(lock_file_manager_.TryAcquireUnusedLock());
-    CF_EXPECT(lock.has_value(), "Failed to acquire instance number (Load)");
-    ret.instance_locks.emplace_back(std::move(*lock));
+    DemoCommandSequence ret;
 
     std::vector<cvd::Request> req_protos;
 
@@ -129,8 +154,7 @@ class LoadConfigsCommand : public CvdServerHandler {
       launch_phone.add_args(parsed_flag);
     }
 
-    auto phone_instance = std::to_string(ret.instance_locks[0].Instance());
-    launch_phone.add_args("--base_instance_num=" + phone_instance);
+    LOG(ERROR) << "acs c";
 
     /*Verbose is disabled by default*/
     auto dev_null = SharedFD::Open("/dev/null", O_RDWR);
@@ -142,6 +166,9 @@ class LoadConfigsCommand : public CvdServerHandler {
                                 request.Credentials());
     }
 
+    LOG(ERROR) << "acs d";
+    LOG(ERROR) << "command sequence requests: " << ret.requests.size();
+
     return ret;
   }
 
@@ -149,7 +176,6 @@ class LoadConfigsCommand : public CvdServerHandler {
   static constexpr char kLoadSubCmd[] = "load";
 
   CommandSequenceExecutor& executor_;
-  InstanceLockFileManager& lock_file_manager_;
 
   std::mutex interrupt_mutex_;
   bool interrupted_ = false;
