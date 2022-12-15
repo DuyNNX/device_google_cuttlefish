@@ -65,13 +65,11 @@ std::vector<std::string> CrosvmManager::ConfigureGraphics(
   // HALs.
   if (instance.gpu_mode() == kGpuModeGuestSwiftshader) {
     return {
-        "androidboot.cpuvulkan.version=" + std::to_string(VK_API_VERSION_1_2),
+        "androidboot.cpuvulkan.version=4198400",
         "androidboot.hardware.gralloc=minigbm",
-        "androidboot.hardware.hwcomposer=" + instance.hwcomposer(),
-        "androidboot.hardware.hwcomposer.display_finder_mode=drm",
+        "androidboot.hardware.hwcomposer=cutf",
         "androidboot.hardware.egl=angle",
         "androidboot.hardware.vulkan=pastel",
-        "androidboot.opengles.version=196609",  // OpenGL ES 3.1
     };
   }
 
