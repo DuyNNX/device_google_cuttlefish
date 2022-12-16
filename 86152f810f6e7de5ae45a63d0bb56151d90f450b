@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0219219_214ba027",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T13:27:15Z",
+      "side": 1,
+      "message": "Can you please rename them so it will be obvious which one is for backward compatibility?",
+      "revId": "86152f810f6e7de5ae45a63d0bb56151d90f450b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556ac8d3_4b8e3a74",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T13:27:15Z",
+      "side": 1,
+      "message": "Cannot see this variable is used. I may assume it should be used in the second stat call",
+      "revId": "86152f810f6e7de5ae45a63d0bb56151d90f450b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
