@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a2dd58_4c6bc50b",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-16T18:00:47Z",
+      "side": 1,
+      "message": "I think simply removing this option would result in creating the default instance group for now. Thus, the end user should make sure that the first running instance group is terminate before the second instance group starts to run, etc. Is that expected behavior?\n\nThis CL has not landed but is being reviewed:\n https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2356563\n\nI think, an alternative would be waiting for the CL, and then add the flag here.",
+      "revId": "f5b489f27167818ec84f509ded33ef207e0f770d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
