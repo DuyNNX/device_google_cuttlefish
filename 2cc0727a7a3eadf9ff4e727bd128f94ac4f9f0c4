@@ -22,6 +22,30 @@
       },
       "revId": "2cc0727a7a3eadf9ff4e727bd128f94ac4f9f0c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c29330d_65130f75",
+        "filename": "host/commands/cvd/parser/instance/cf_metrics_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-16T23:33:20Z",
+      "side": 1,
+      "message": "so we have these options (please let me know your preferences):\n\n1- do nothing for the current code. {don\u0027t move the flag from cvd load}\n\n2- move the flag from cvd load to cf_metrics_configs.cpp and generate the flag always\u003d n\n\n3- move the flag from cvd load to cf_metrics_configs.cpp , enable it in the UI and override it to be always\u003d n",
+      "parentUuid": "455c517e_44b6fa4f",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "2cc0727a7a3eadf9ff4e727bd128f94ac4f9f0c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
