@@ -63,6 +63,10 @@ Result<void> ValidateInstancesConfigs(const Json::Value& root) {
       CF_EXPECT(ValidateGraphicsConfigs(root[i]["graphics"]),
                 "ValidateGraphicsConfigs fail");
     }
+    if (root[i].isMember("metrics")) {
+      CF_EXPECT(ValidateMetricsConfigs(root[i]["metrics"]),
+                "ValidateMetricsConfigs fail");
+    }
   }
   CF_EXPECT(ValidateStringConfig(root, "vm", "setupwizard_mode",
                                  ValidateStupWizardMode),
@@ -76,6 +80,7 @@ void InitInstancesConfigs(Json::Value& root) {
   InitBootConfigs(root);
   InitSecurityConfigs(root);
   InitGraphicsConfigs(root);
+  InitMetricsConfigs(root);
 }
 
 std::vector<std::string> GenerateInstancesFlags(const Json::Value& root) {
@@ -83,6 +88,7 @@ std::vector<std::string> GenerateInstancesFlags(const Json::Value& root) {
   result = MergeResults(result, GenerateBootFlags(root));
   result = MergeResults(result, GenerateSecurityFlags(root));
   result = MergeResults(result, GenerateGraphicsFlags(root));
+  result = MergeResults(result, GenerateMetricsFlags(root));
 
   return result;
 }
