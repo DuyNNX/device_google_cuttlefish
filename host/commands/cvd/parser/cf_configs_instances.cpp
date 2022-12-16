@@ -23,6 +23,7 @@
 #include "host/commands/cvd/parser/cf_configs_common.h"
 #include "host/commands/cvd/parser/instance/cf_boot_configs.h"
 #include "host/commands/cvd/parser/instance/cf_graphics_configs.h"
+#include "host/commands/cvd/parser/instance/cf_metrics_configs.h"
 #include "host/commands/cvd/parser/instance/cf_security_configs.h"
 #include "host/commands/cvd/parser/instance/cf_vm_configs.h"
 
@@ -63,6 +64,10 @@ Result<void> ValidateInstancesConfigs(const Json::Value& root) {
       CF_EXPECT(ValidateGraphicsConfigs(root[i]["graphics"]),
                 "ValidateGraphicsConfigs fail");
     }
+    if (root[i].isMember("metrics")) {
+      CF_EXPECT(ValidateMetricsConfigs(root[i]["metrics"]),
+                "ValidateMetricsConfigs fail");
+    }
   }
   CF_EXPECT(ValidateStringConfig(root, "vm", "setupwizard_mode",
                                  ValidateStupWizardMode),
@@ -76,6 +81,7 @@ void InitInstancesConfigs(Json::Value& root) {
   InitBootConfigs(root);
   InitSecurityConfigs(root);
   InitGraphicsConfigs(root);
+  InitMetricsConfigs(root);
 }
 
 std::vector<std::string> GenerateInstancesFlags(const Json::Value& root) {
@@ -83,6 +89,7 @@ std::vector<std::string> GenerateInstancesFlags(const Json::Value& root) {
   result = MergeResults(result, GenerateBootFlags(root));
   result = MergeResults(result, GenerateSecurityFlags(root));
   result = MergeResults(result, GenerateGraphicsFlags(root));
+  result = MergeResults(result, GenerateMetricsFlags(root));
 
   return result;
 }
