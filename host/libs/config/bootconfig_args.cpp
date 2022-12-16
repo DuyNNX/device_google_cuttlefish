@@ -175,8 +175,21 @@ std::vector<std::string> BootconfigArgsFromConfig(
   std::string fstab_suffix = fmt::format("cf.{}.{}", instance.userdata_format(),
                                          config.filename_encryption_mode());
 
-  bootconfig_args.push_back(concat("androidboot.fstab_suffix=", fstab_suffix));
-
+  // backward compatible case that old launch_cvd/Cuttlefish uses different fstab file
+  const std::string boot_img = "boot.img";
+  size_t pos = instance.boot_image().find(boot_img);
+  std::string system_image_dir = instance.boot_image().erase(pos, boot_img.length());
+  std::string file_path0 = system_image_dir + "vendor_ramdisk/first_stage_ramdisk/system/etc/fstab.";
+  std::string file_path1 = system_image_dir + "vendor/etc/fstab.";
+  file_path0 += fstab_suffix;
+  file_path1 += fstab_suffix;
+  struct stat st;
+  if(stat(file_path0.c_str(), &st) == 0 || stat(file_path0.c_str(), &st) == 0) {
+    bootconfig_args.push_back(concat("androidboot.fstab_suffix=", fstab_suffix));
+  } else {
+    bootconfig_args.push_back(concat("androidboot.fstab_suffix=",
+                                     instance.userdata_format()));
+  }
   bootconfig_args.push_back(
       concat("androidboot.wifi_mac_prefix=", instance.wifi_mac_prefix()));
 
