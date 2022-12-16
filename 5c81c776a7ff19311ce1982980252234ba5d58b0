@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58836613_49bea2c3",
+        "filename": "host/commands/cvd/parser/instance/cf_graphics_configs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T01:18:44Z",
+      "side": 1,
+      "message": "Since this function [returns a boolean for whether printing succeeded](https://cs.android.com/android/platform/superproject/+/master:external/protobuf/src/google/protobuf/text_format.h;l\u003d92;drc\u003dec91c0e929a917922b401374825ee67ce9f13b67), can this log or fail in some way if there is an issue?",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "5c81c776a7ff19311ce1982980252234ba5d58b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
