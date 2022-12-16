@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0b47e5_038f0c77",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c82a13a_3e7ef2c5",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf8c593_6d78f7b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-16T02:21:00Z",
       "side": 1,
       "message": "Can this code use [`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) to split apart the string?\n\nIt should probably produce an error anyway if there is more than one `%` delimiter.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2064a85e_c59d2358",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf8c593_6d78f7b5",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9209031b_f168a9ac",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226e6af6_13ca53d7",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a8c33e_cccb393e",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Good idea, thank you",
+      "parentUuid": "22b4a819_5c38bbf2",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df4f7239_dfb7e05f",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-12-16T02:21:00Z",
       "side": 1,
       "message": "Can this be a `std::string` argument?\n\nWriting the constructor like `TcpClient(std::string host, int port) : host_(std::move(host)), port_(port)` will let the compiler optimize out an allocation if necessary, and the caller won\u0027t have to use `c_str()` if they already have a `std::string`.",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98a45da_ba18b21d",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4f7239_dfb7e05f",
       "range": {
         "startLine": 30,
         "startChar": 12,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8abe1b1_f3149fc2",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Don\u0027t have any plans on that now, we will maybe need to do this, but only after checking fastboot implementation details in the u-boot.",
+      "parentUuid": "6865e69f_08a0896b",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4826479_926743e3",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-12-16T02:21:00Z",
       "side": 1,
       "message": "nit: unless these need to support `nullptr` arguments, can they be references instead of pointers?",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84422c8d_75bd99e4",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4826479_926743e3",
       "range": {
         "startLine": 75,
         "startChar": 17,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55113619_4dd7e31d",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a63627_79b9c86b",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892a7f2d_0330a99f",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-12-16T02:21:00Z",
       "side": 1,
       "message": "Similar to the above comment, what do you think of inlining this into `BuildClient`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30afd55_b395ced8",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892a7f2d_0330a99f",
       "range": {
         "startLine": 98,
         "startChar": 5,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad76c606_32bcbb1f",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0a519d_c82c29ae",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 3
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b9012c0_edb87a26",
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0eb28a0_3efb7e0a",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9012c0_edb87a26",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 87
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb1713c_5a19ba3b",
@@ -267,6 +531,30 @@
       "writtenOn": "2022-12-16T02:21:00Z",
       "side": 1,
       "message": "Rather than accepting an integer argument, can this accept a `SharedFD` argument, or alternatively hold the `SharedFD` it creates in its own state?\n\nEven though `Server::Start()` is called only once, it stands out that `DupServer` is the only `Server` subclass where `Start` is not repeatable. The `close(this-\u003efd_)` means that `this-\u003efd_` in the future at best does not reference an open file resource, and at worst refers to a different resource entirely.\n\nIn general this is a reason to convert any integer file descriptors to `SharedFD` as early as possible to avoid the use-after-free equivalent of a file resource.",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442e47bf_826bf051",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-16T23:30:12Z",
+      "side": 1,
+      "message": "I see your point and agree with that, but storing SharedFD inside DupServer is not an option because we will not able to pass it to outside world because SharedFD copying doesn\u0027t make a lot of sense.\n\nSo I decided to throw the exception when we\u0027re trying to execute Start() on DupServer the second time.\n\nDoes it make sense?",
+      "parentUuid": "ebb1713c_5a19ba3b",
       "range": {
         "startLine": 69,
         "startChar": 25,
