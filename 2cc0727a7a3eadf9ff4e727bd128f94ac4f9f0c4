@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455c517e_44b6fa4f",
+        "filename": "host/commands/cvd/parser/instance/cf_metrics_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T23:17:47Z",
+      "side": 1,
+      "message": "What I\u0027m afraid of is whether putting this into a config qualifies as \"consent\": go/notice-and-consent-policy#consent-requirements\n\nIf a user discovers a config file somewhere containing `\"report_anonymous_usage_stats\": \"Y\"`, downloads it, doesn\u0027t read the contents, and runs `cvd load --config_path\u003dconfig.json`, did they really consent to reporting anonymous usage statistics?\n\nThis is why I was pushing for \"always pass `--report_anonymous_usage_statistics\u003dn`\" for the moment while we figure this out.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "2cc0727a7a3eadf9ff4e727bd128f94ac4f9f0c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
