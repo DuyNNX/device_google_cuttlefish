@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c82a13a_3e7ef2c5",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "nit: it is also possible to put the `namespace { ... }` block inside the `namespace cuttlefish { ... }` block if you want to use symbols without `cuttlefish::`",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf8c593_6d78f7b5",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "Can this code use [`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) to split apart the string?\n\nIt should probably produce an error anyway if there is more than one `%` delimiter.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226e6af6_13ca53d7",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "nit: here and in other files, the `cuttlefish::` prefix is redundant since this is already inside the `namespace cuttlefish { ... }` block.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b4a819_5c38bbf2",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "It looks like `int\u0026 last_failure_reason` is only used to provide some state between successive invocations of `Client::Start` in `ProxyServer`. Can it instead be a member variable of the `Client` superclass or both of the `Client` concrete subclasses?",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4f7239_dfb7e05f",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "Can this be a `std::string` argument?\n\nWriting the constructor like `TcpClient(std::string host, int port) : host_(std::move(host)), port_(port)` will let the compiler optimize out an allocation if necessary, and the caller won\u0027t have to use `c_str()` if they already have a `std::string`.",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6865e69f_08a0896b",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "Question: is this intended to support UDP to UDP proxying in the future?",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4826479_926743e3",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "nit: unless these need to support `nullptr` arguments, can they be references instead of pointers?",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a63627_79b9c86b",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "What do you think of inlining this into `BuildServer`?\n\nThen the validation conditions on the flags are on the same screen as usage of flags, so it\u0027s easy to reference what the validation conditions are.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892a7f2d_0330a99f",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "Similar to the above comment, what do you think of inlining this into `BuildClient`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0a519d_c82c29ae",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "If `VerifyServerFlags` is merged into this function, this could run before any of the validation conditions. At this point it doesn\u0027t matter what the host transport type is if we already have a file descriptor for it.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 3
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9012c0_edb87a26",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "Rather than using [output parameters](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) to pass this data back out of `BuildServer` and `BuildClient`, would it be ok to log the client and server information on separate lines?",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 87
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb1713c_5a19ba3b",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T02:21:00Z",
+      "side": 1,
+      "message": "Rather than accepting an integer argument, can this accept a `SharedFD` argument, or alternatively hold the `SharedFD` it creates in its own state?\n\nEven though `Server::Start()` is called only once, it stands out that `DupServer` is the only `Server` subclass where `Start` is not repeatable. The `close(this-\u003efd_)` means that `this-\u003efd_` in the future at best does not reference an open file resource, and at worst refers to a different resource entirely.\n\nIn general this is a reason to convert any integer file descriptors to `SharedFD` as early as possible to avoid the use-after-free equivalent of a file resource.",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
