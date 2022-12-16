@@ -17,6 +17,7 @@
 
 #include <chrono>
 #include <mutex>
+#include <sstream>
 #include <string>
 
 #include <fruit/fruit.h>
@@ -39,8 +40,6 @@ struct DemoCommandSequence {
   std::vector<InstanceLockFile> instance_locks;
   std::vector<RequestWithStdio> requests;
 };
-
-static constexpr char kParentDir[] = "/tmp/cvd/";
 
 /** Returns a `Flag` object that accepts comma-separated unsigned integers. */
 template <typename T>
@@ -73,6 +72,13 @@ static Flag DeviceSpecificStringFlag(const std::string& name,
     }
     return true;
   });
+}
+
+static std::string ParentDir(const uid_t uid) {
+  constexpr char kParentDirPrefix[] = "/tmp/cvd/";
+  std::stringstream ss;
+  ss << kParentDirPrefix << uid << "/";
+  return ss.str();
 }
 
 class SerialLaunchCommand : public CvdServerHandler {
@@ -120,6 +126,8 @@ class SerialLaunchCommand : public CvdServerHandler {
   Result<DemoCommandSequence> CreateCommandSequence(
       const RequestWithStdio& request) {
     const auto& client_env = request.Message().command_request().env();
+    CF_EXPECT(request.Credentials());
+    const auto client_uid = request.Credentials()->uid;
 
     std::vector<Flag> flags;
 
@@ -173,7 +181,8 @@ class SerialLaunchCommand : public CvdServerHandler {
     auto& device_flag = flags.emplace_back();
     device_flag.Alias({FlagAliasMode::kFlagPrefix, "--device="});
     device_flag.Alias({FlagAliasMode::kFlagConsumesFollowing, "--device"});
-    device_flag.Setter([this, time, &devices, &request](const FlagMatch& mat) {
+    device_flag.Setter([this, time, client_uid, &devices,
+                        &request](const FlagMatch& mat) {
       auto lock = lock_file_manager_.TryAcquireUnusedLock();
       if (!lock.ok()) {
         WriteAll(request.Err(), lock.error().Message());
@@ -184,8 +193,8 @@ class SerialLaunchCommand : public CvdServerHandler {
         return false;
       }
       int num = (*lock)->Instance();
-      std::string home_dir =
-          kParentDir + std::to_string(time) + "_" + std::to_string(num) + "/";
+      std::string home_dir = ParentDir(client_uid) + std::to_string(time) +
+                             "_" + std::to_string(num) + "/";
       devices.emplace_back(Device{
           .build = mat.value,
           .home_dir = std::move(home_dir),
@@ -236,12 +245,12 @@ class SerialLaunchCommand : public CvdServerHandler {
 
     std::vector<cvd::Request> req_protos;
 
-    if (!DirectoryExists(kParentDir)) {
+    if (!DirectoryExists(ParentDir(client_uid))) {
       auto& mkdir_parent = *req_protos.emplace_back().mutable_command_request();
       *mkdir_parent.mutable_env() = client_env;
       mkdir_parent.add_args("cvd");
       mkdir_parent.add_args("mkdir");
-      mkdir_parent.add_args(kParentDir);
+      mkdir_parent.add_args(ParentDir(client_uid));
     }
 
     bool is_first = true;
