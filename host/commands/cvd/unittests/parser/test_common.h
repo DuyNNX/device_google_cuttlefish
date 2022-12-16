@@ -21,6 +21,7 @@
 
 #include <json/json.h>
 
+#define BUILD_MVP_FLAGS_ONLY
 namespace cuttlefish {
 
 bool ParseJsonString(std::string& json_text, Json::Value& root);

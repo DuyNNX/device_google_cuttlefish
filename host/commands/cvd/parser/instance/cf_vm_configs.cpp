@@ -86,7 +86,9 @@ std::vector<std::string> GenerateVmFlags(const Json::Value& instances) {
       GenerateGflag(instances, "vm_manager", "vm", "vm_manager"));
   result.emplace_back(
       GenerateGflag(instances, "setupwizard_mode", "vm", "setupwizard_mode"));
+#ifndef BUILD_MVP_FLAGS_ONLY
   result.emplace_back(GenerateGflag(instances, "uuid", "vm", "uuid"));
+#endif
   result.emplace_back(GenerateGflagSubGroup(instances, "enable_sandbox", "vm",
                                             "crosvm", "enable_sandbox"));
 
