@@ -68,6 +68,30 @@
       },
       "revId": "b5ef46be53e8ddac7b71fe08ec193f11b02d443f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f765526_61ba1399",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-12-16T08:27:46Z",
+      "side": 1,
+      "message": "Automatically line was split with clang_format.",
+      "parentUuid": "e18fec8a_fe3b2341",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 65
+      },
+      "revId": "b5ef46be53e8ddac7b71fe08ec193f11b02d443f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
