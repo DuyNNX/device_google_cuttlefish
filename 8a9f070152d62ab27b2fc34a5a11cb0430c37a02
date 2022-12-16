@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fbcdaa_1748f0cc",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-16T23:00:54Z",
+      "side": 1,
+      "message": "If the definition is changed to\n\n```c++\n#define GENERATE_MVP_FLAGS_ONLY true\n```\n\nthen this can be\n```c++\nif (!GENERATE_MVP_FLAGS_ONLY) {\n  result \u003d MergeResults(result, GenerateBootFlags(root));\n}\n```\nand it will validate that the code inside the `if` still compiles.\n\nSame for the other uses.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 6
+      },
+      "revId": "8a9f070152d62ab27b2fc34a5a11cb0430c37a02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
