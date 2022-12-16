@@ -473,8 +473,9 @@ TEST(VmFlagsParserTest, ParseTwoInstancesSetupWizardFlagFullJson) {
       << "setupwizard_mode flag is missing or wrongly formatted";
 }
 
-TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagEmptyJson) {
-  const char* test_string = R""""(
+if (!GENERATE_MVP_FLAGS_ONLY) {
+  TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagEmptyJson) {
+    const char* test_string = R""""(
 {
     "instances" :
     [
@@ -494,21 +495,21 @@ TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagEmptyJson) {
 }
   )"""";
 
-  Json::Value json_configs;
-  std::string json_text(test_string);
+    Json::Value json_configs;
+    std::string json_text(test_string);
 
-  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
-      << "Invalid Json string";
-  auto serialized_data = ParseCvdConfigs(json_configs);
-  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
-  EXPECT_TRUE(FindConfig(
-      *serialized_data,
-      R"(--uuid=699acfc4-c8c4-11e7-882b-5065f31dc101,699acfc4-c8c4-11e7-882b-5065f31dc101)"))
-      << "uuid flag is missing or wrongly formatted";
-}
+    EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+        << "Invalid Json string";
+    auto serialized_data = ParseCvdConfigs(json_configs);
+    EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+    EXPECT_TRUE(FindConfig(
+        *serialized_data,
+        R"(--uuid=699acfc4-c8c4-11e7-882b-5065f31dc101,699acfc4-c8c4-11e7-882b-5065f31dc101)"))
+        << "uuid flag is missing or wrongly formatted";
+  }
 
-TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagPartialJson) {
-  const char* test_string = R""""(
+  TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagPartialJson) {
+    const char* test_string = R""""(
 {
     "instances" :
     [
@@ -529,21 +530,21 @@ TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagPartialJson) {
 }
   )"""";
 
-  Json::Value json_configs;
-  std::string json_text(test_string);
+    Json::Value json_configs;
+    std::string json_text(test_string);
 
-  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
-      << "Invalid Json string";
-  auto serialized_data = ParseCvdConfigs(json_configs);
-  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
-  EXPECT_TRUE(FindConfig(
-      *serialized_data,
-      R"(--uuid=699acfc4-c8c4-11e7-882b-5065f31dc101,870acfc4-c8c4-11e7-99ac-5065f31dc250)"))
-      << "uuid flag is missing or wrongly formatted";
-}
+    EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+        << "Invalid Json string";
+    auto serialized_data = ParseCvdConfigs(json_configs);
+    EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+    EXPECT_TRUE(FindConfig(
+        *serialized_data,
+        R"(--uuid=699acfc4-c8c4-11e7-882b-5065f31dc101,870acfc4-c8c4-11e7-99ac-5065f31dc250)"))
+        << "uuid flag is missing or wrongly formatted";
+  }
 
-TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagFullJson) {
-  const char* test_string = R""""(
+  TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagFullJson) {
+    const char* test_string = R""""(
 {
     "instances" :
     [
@@ -565,17 +566,18 @@ TEST(VmFlagsParserTest, ParseTwoInstancesUuidFlagFullJson) {
 }
   )"""";
 
-  Json::Value json_configs;
-  std::string json_text(test_string);
+    Json::Value json_configs;
+    std::string json_text(test_string);
 
-  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
-      << "Invalid Json string";
-  auto serialized_data = ParseCvdConfigs(json_configs);
-  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
-  EXPECT_TRUE(FindConfig(
-      *serialized_data,
-      R"(--uuid=870acfc4-c8c4-11e7-99ac-5065f31dc250,870acfc4-c8c4-11e7-99ac-5065f31dc251)"))
-      << "uuid flag is missing or wrongly formatted";
+    EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+        << "Invalid Json string";
+    auto serialized_data = ParseCvdConfigs(json_configs);
+    EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+    EXPECT_TRUE(FindConfig(
+        *serialized_data,
+        R"(--uuid=870acfc4-c8c4-11e7-99ac-5065f31dc250,870acfc4-c8c4-11e7-99ac-5065f31dc251)"))
+        << "uuid flag is missing or wrongly formatted";
+  }
 }
 
 TEST(VmFlagsParserTest, ParseTwoInstancesSandboxFlagEmptyJson) {
