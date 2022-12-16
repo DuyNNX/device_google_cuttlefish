@@ -46,6 +46,30 @@
       },
       "revId": "2cc0727a7a3eadf9ff4e727bd128f94ac4f9f0c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2627f7_ad5a3d45",
+        "filename": "host/commands/cvd/parser/instance/cf_metrics_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-16T23:57:06Z",
+      "side": 1,
+      "message": "After discussion with cody we have these two decisions:\n1- we will implement proposal number 2 (flag moving + no UI exposure)\n2- No flag vectorization is currently required ( at least for the MVP phase )",
+      "parentUuid": "3c29330d_65130f75",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "2cc0727a7a3eadf9ff4e727bd128f94ac4f9f0c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
