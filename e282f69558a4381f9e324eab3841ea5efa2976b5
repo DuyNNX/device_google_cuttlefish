@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28007897_c4f9a2a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-17T00:20:34Z",
+      "side": 1,
+      "message": "Tested locally , still some work needed {probably in another CL} for cvd load to complete .",
+      "revId": "e282f69558a4381f9e324eab3841ea5efa2976b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
