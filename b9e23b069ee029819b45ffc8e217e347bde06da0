@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7786ca4_c563d11e",
+        "filename": "host/commands/cvd/unittests/parser/instance/boot_configs_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-17T01:35:35Z",
+      "side": 1,
+      "message": "If you\u0027re trying to ignore these tests it will need an #ifdef unfortunately, i don\u0027t think you can put a `if()` outside of a function. i.e.\n```\n#define GENERATE_MVP_FLAGS_ONLY 1\n\n#if GENERATE_MVP_FLAGS_ONLY !\u003d 1\n...\n#endif\n```\n(`GENERATE_MVP_FLAGS_ONLY` needs to be `1` rather than `true` now to support preprocessor inequality checks, i\u0027m not sure the preprocessor is aware of `true`)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "b9e23b069ee029819b45ffc8e217e347bde06da0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
