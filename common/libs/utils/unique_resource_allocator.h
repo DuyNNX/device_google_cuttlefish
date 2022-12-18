@@ -114,6 +114,27 @@ class UniqueResourceAllocator {
     return std::unique_ptr<UniqueResourceAllocator>(new_allocator);
   }
 
+  // Adds the elements from new pool that did not belong to and have not
+  // belonged to the current pool of the allocator. returns the leftover
+  std::vector<T> ExpandPool(const std::vector<T>& another_pool) {
+    std::scoped_lock lock(resource_mutex_, current_owners_mutex_);
+    std::vector<T> not_selected;
+    for (auto const& new_item : another_pool) {
+      if (Contains(available_resources_, new_item) || HadResource(new_item)) {
+        not_selected.emplace_back(new_item);
+        continue;
+      }
+      available_resources_.insert(new_item);
+    }
+    return not_selected;
+  }
+
+  std::vector<T> ExpandPool(const T& t) {
+    std::vector<T> pool_to_add;
+    pool_to_add.emplace_back(t);
+    return ExpandPool(pool_to_add);
+  }
+
   std::optional<Reservation> UniqueItem() {
     std::lock_guard<std::mutex> lock(resource_mutex_);
     if (available_resources_.empty()) {
@@ -264,6 +285,15 @@ class UniqueResourceAllocator {
     T copied = std::move(*itr);
     available_resources_.erase(itr);
     return copied;
+  }
+
+  bool HadResource(const T& t) const {
+    for (const auto owner : current_owners_) {
+      if (owner->Get() == t) {
+        return true;
+      }
+    }
+    return false;
   }
 
   std::unordered_set<T> available_resources_;

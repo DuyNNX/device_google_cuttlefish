@@ -56,6 +56,7 @@ TEST_F(CvdIdAllocatorTest, ClaimAll) {
 
   // request inputs.size() items
   auto allocated_items_opt = allocator->UniqueItems(inputs.size());
+
   ASSERT_TRUE(allocated_items_opt);
   ASSERT_EQ(allocated_items_opt->size(), inputs.size());
   // did it claim all?
@@ -222,6 +223,27 @@ TEST(CvdIdAllocatorMoveTest, MultiThread) {
   t0.join();
   t1.join();
   t2.join();
+}
+
+TEST(CvdIdAllocatorExpandTest, Expand) {
+  std::vector<unsigned> inputs{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+  auto allocator = UniqueResourceAllocator<unsigned>::New(inputs);
+  if (!allocator) {
+    GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
+  }
+  std::vector<unsigned> expected_return_from_expand{2, 4, 6, 8};
+  auto hold_6_to_10 = allocator->TakeRange(6, 11);
+  if (!hold_6_to_10) {
+    GTEST_SKIP() << "TakeRange(6, 11) failed but it's not what is tested here";
+  }
+
+  auto expand =
+      allocator->ExpandPool(std::vector<unsigned>{2, 4, 6, 8, 12, 14});
+
+  ASSERT_EQ(expand, expected_return_from_expand);
+  ASSERT_TRUE(allocator->Take(12));
+  ASSERT_TRUE(allocator->Take(14));
+  ASSERT_FALSE(allocator->Take(6));
 }
 
 }  // namespace cuttlefish
