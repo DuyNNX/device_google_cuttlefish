@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <thread>
 #include <unordered_set>
 
 #include "common/libs/utils/contains.h"
@@ -165,6 +166,62 @@ TEST_F(CvdIdAllocatorTest, Reclaim) {
   }
   // take_range_5_12 went out of scope, so resources were reclaimed
   ASSERT_TRUE(allocator->TakeRange(5, 12));
+}
+
+TEST(CvdIdAllocatorMoveTest, SingleThread) {
+  std::vector<unsigned> inputs{1, 2, 4, 5, 6, 7, 8, 9, 10, 11};
+  auto allocator = UniqueResourceAllocator<unsigned>::New(inputs);
+  if (!allocator) {
+    GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
+  }
+
+  {
+    using ReservationType = UniqueResourceAllocator<unsigned>::Reservation;
+    std::vector<ReservationType> reservations;
+    for (int i = 0; i < inputs.size(); i++) {
+      auto reservation = allocator->UniqueItem();
+      ASSERT_TRUE(reservation) << i << " th allocation failed";
+      reservations.emplace_back(std::move(*reservation));
+    }
+  }
+  ASSERT_TRUE(allocator->TakeRange(5, 12));
+  ASSERT_TRUE(allocator->TakeAll(std::vector<unsigned>{1, 2, 4}));
+}
+
+static void AllocateFourTwice(UniqueResourceAllocator<unsigned>* allocator,
+                              const std::vector<unsigned>& nums_to_claim) {
+  using ReservationType = UniqueResourceAllocator<unsigned>::Reservation;
+  for (int i = 0; i < 2; i++) {
+    std::vector<ReservationType> keeper;
+    for (const auto num : nums_to_claim) {
+      auto r_opt = allocator->Take(num);
+      ASSERT_TRUE(r_opt);
+      keeper.emplace_back(std::move(*r_opt));
+      ReservationType another_r = std::move(keeper.back());
+      keeper.pop_back();
+      keeper.emplace_back(std::move(another_r));
+    }
+    // keeper is cleared, so resources shall be returned.
+  }
+}
+
+TEST(CvdIdAllocatorMoveTest, MultiThread) {
+  std::vector<unsigned> inputs{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+  std::vector<std::vector<unsigned>> subsets{
+      std::vector<unsigned>{1, 4, 7, 10}, std::vector<unsigned>{2, 5, 8, 11},
+      std::vector<unsigned>{3, 6, 9, 12}};
+  auto allocator = UniqueResourceAllocator<unsigned>::New(inputs);
+  if (!allocator) {
+    GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
+  }
+
+  std::thread t0(AllocateFourTwice, allocator.get(), subsets[0]);
+  std::thread t1(AllocateFourTwice, allocator.get(), subsets[1]);
+  std::thread t2(AllocateFourTwice, allocator.get(), subsets[2]);
+
+  t0.join();
+  t1.join();
+  t2.join();
 }
 
 }  // namespace cuttlefish

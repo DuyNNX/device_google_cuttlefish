@@ -52,9 +52,20 @@ class UniqueResourceAllocator {
     Reservation(Reservation&& src)
         : resource_pool_(src.resource_pool_), resource_(src.resource_) {
       src.resource_pool_ = nullptr;
+      if (resource_pool_) {
+        resource_pool_->ChangeOwner(src, *this);
+      }
     }
     Reservation& operator=(const Reservation&) = delete;
-    Reservation& operator=(Reservation&& src) = delete;
+    Reservation& operator=(Reservation&& src) {
+      resource_pool_ = src.resource_pool_;
+      resource_ = std::move(src.resource_);
+      src.resource_pool_ = nullptr;
+      if (resource_pool_) {
+        resource_pool_->ChangeOwner(src, *this);
+      }
+      return *this;
+    }
 
     bool operator==(const Reservation& src) const {
       return (resource_ == src.resource_ &&
@@ -63,7 +74,7 @@ class UniqueResourceAllocator {
 
     ~Reservation() {
       if (resource_pool_) {
-        resource_pool_->Reclaim(std::move(resource_));
+        resource_pool_->Reclaim(std::move(resource_), *this);
       }
     }
     const T& Get() const { return resource_; }
@@ -104,25 +115,28 @@ class UniqueResourceAllocator {
   }
 
   std::optional<Reservation> UniqueItem() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::mutex> lock(resource_mutex_);
     if (available_resources_.empty()) {
       return std::nullopt;
     }
     auto itr = available_resources_.begin();
     Reservation r(*this, RemoveFromPool(itr));
+    RegisterNewOwner(r);
     return {std::move(r)};
   }
 
   // gives n unique integers from the pool, and then remove them from the pool
   std::optional<ReservationSet> UniqueItems(const int n) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::mutex> lock(resource_mutex_);
     if (n <= 0 || available_resources_.size() < n) {
       return std::nullopt;
     }
     ReservationSet result;
     for (int i = 0; i < n; i++) {
       auto itr = available_resources_.begin();
-      result.insert(Reservation{*this, RemoveFromPool(itr)});
+      Reservation r{*this, RemoveFromPool(itr)};
+      RegisterNewOwner(r);
+      result.insert(std::move(r));
     }
     return {std::move(result)};
   }
@@ -131,7 +145,7 @@ class UniqueResourceAllocator {
   std::enable_if_t<std::is_integral<V>::value, std::optional<ReservationSet>>
   UniqueConsecutiveItems(const int n) {
     static_assert(std::is_same<T, V>::value);
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::mutex> lock(resource_mutex_);
     if (n <= 0 || available_resources_.size() < n) {
       return std::nullopt;
     }
@@ -151,18 +165,19 @@ class UniqueResourceAllocator {
   // takes t if available
   // returns false if not available or not in the pool at all
   std::optional<Reservation> Take(const T& t) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::mutex> lock(resource_mutex_);
     if (!Contains(available_resources_, t)) {
       return std::nullopt;
     }
     auto itr = available_resources_.find(t);
     Reservation resource{*this, RemoveFromPool(itr)};
+    RegisterNewOwner(resource);
     return resource;
   }
 
   template <typename Container>
   std::optional<ReservationSet> TakeAll(const Container& ts) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::mutex> lock(resource_mutex_);
     for (const auto& t : ts) {
       if (!Contains(available_resources_, t)) {
         return std::nullopt;
@@ -171,7 +186,9 @@ class UniqueResourceAllocator {
     ReservationSet resources;
     for (const auto& t : ts) {
       auto itr = available_resources_.find(t);
-      resources.insert(Reservation{*this, RemoveFromPool(itr)});
+      Reservation r{*this, RemoveFromPool(itr)};
+      RegisterNewOwner(r);
+      resources.insert(std::move(r));
     }
     return resources;
   }
@@ -186,7 +203,7 @@ class UniqueResourceAllocator {
   std::enable_if_t<std::is_integral<V>::value, std::optional<ReservationSet>>
   TakeRange(const T& start_inclusive, const T& end_exclusive) {
     static_assert(std::is_same<T, V>::value);
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::mutex> lock(resource_mutex_);
     return TakeRangeInternal(start_inclusive, end_exclusive);
   }
 
@@ -200,9 +217,21 @@ class UniqueResourceAllocator {
   }
 
   // only called by the destructor of Reservation
-  void Reclaim(T&& t) {
-    std::lock_guard<std::mutex> lock(mutex_);
+  void Reclaim(T&& t, Reservation& owner) {
+    std::scoped_lock lock(resource_mutex_, current_owners_mutex_);
     available_resources_.insert(std::move(t));
+    current_owners_.erase(std::addressof(owner));
+  }
+
+  void ChangeOwner(Reservation& old_owner, Reservation& new_owner) {
+    std::lock_guard<std::mutex> lock(current_owners_mutex_);
+    current_owners_.erase(std::addressof(old_owner));
+    current_owners_.insert(std::addressof(new_owner));
+  }
+
+  void RegisterNewOwner(Reservation& new_owner) {
+    std::lock_guard<std::mutex> lock(current_owners_mutex_);
+    current_owners_.insert(std::addressof(new_owner));
   }
 
   /*
@@ -223,7 +252,9 @@ class UniqueResourceAllocator {
     ReservationSet resources;
     for (auto cursor = start_inclusive; cursor < end_exclusive; cursor++) {
       auto itr = available_resources_.find(cursor);
-      resources.insert(Reservation{*this, RemoveFromPool(itr)});
+      Reservation r{*this, RemoveFromPool(itr)};
+      RegisterNewOwner(r);
+      resources.emplace(std::move(r));
     }
     return resources;
   }
@@ -234,8 +265,11 @@ class UniqueResourceAllocator {
     available_resources_.erase(itr);
     return copied;
   }
+
   std::unordered_set<T> available_resources_;
-  std::mutex mutex_;
+  std::mutex resource_mutex_;
+  std::unordered_set<Reservation*> current_owners_;
+  std::mutex current_owners_mutex_;
 };
 
 }  // namespace cuttlefish
