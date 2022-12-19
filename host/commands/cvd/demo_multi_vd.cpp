@@ -35,9 +35,10 @@
 #include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
+namespace {
 
 template <typename... Args>
-static cvd::Request CreateCommandRequest(
+cvd::Request CreateCommandRequest(
     const google::protobuf::Map<std::string, std::string>& envs,
     Args&&... args) {
   cvd::Request request;
@@ -48,9 +49,9 @@ static cvd::Request CreateCommandRequest(
 }
 
 std::vector<cvd::Request> AppendRequestVectors(
-    std::vector<cvd::Request>&& dest, std::vector<cvd::Request>&& src) {
-  auto merged = std::move(dest);
-  for (auto& request : src) {
+    std::vector<cvd::Request>&& first, std::vector<cvd::Request>&& second) {
+  auto merged = std::move(first);
+  for (auto& request : second) {
     merged.emplace_back(std::move(request));
   }
   return merged;
@@ -60,6 +61,8 @@ struct DemoCommandSequence {
   std::vector<InstanceLockFile> instance_locks;
   std::vector<RequestWithStdio> requests;
 };
+
+}  // namespace
 
 /** Returns a `Flag` object that accepts comma-separated unsigned integers. */
 template <typename T>
