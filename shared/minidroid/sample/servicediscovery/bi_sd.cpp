@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <binder_rpc_unstable.hpp>
 
-void bi::sd::setupRpcServer(AIBinder* service, std::string service_name,
+void bi::sd::setupRpcServer(ndk::SpAIBinder service, std::string service_name,
                             int port) {
   ARpcServer* server = ARpcServer_newVsock(service, VMADDR_CID_HOST, port);
 
@@ -15,6 +15,17 @@ void bi::sd::setupRpcServer(AIBinder* service, std::string service_name,
   ARpcServer_join(server);
 }
 
-AIBinder* bi::sd::getService(int cid, int port) {
-  return ARpcSession_setupVsockClient(ARpcSession_new(), cid, port);
+ndk::SpAIBinder bi::sd::getService(int cid, int port) {
+  return ndk::SpAIBinder(
+      ARpcSession_setupVsockClient(ARpcSession_new(), cid, port));
+}
+
+ndk::SpAIBinder bi::sd::getService(std::string service_name) {
+  AIBinder* binder = AServiceManager_checkService(service_name.c_str());
+
+  if (binder != nullptr) {
+    return ndk::SpAIBinder(binder);
+  }
+
+  return ndk::SpAIBinder();
 }
