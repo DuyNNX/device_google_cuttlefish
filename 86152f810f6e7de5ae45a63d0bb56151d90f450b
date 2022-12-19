@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d7d49c_4b7fe002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-12-19T07:19:30Z",
+      "side": 1,
+      "message": "Per offline comments about backporting to older branches.",
+      "revId": "86152f810f6e7de5ae45a63d0bb56151d90f450b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0219219_214ba027",
