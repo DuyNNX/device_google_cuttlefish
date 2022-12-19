@@ -22,6 +22,29 @@
       },
       "revId": "bd31cb95d819a8d0ecd7305023df3b607c2bc511",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f00f236_02168f46",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-19T23:38:46Z",
+      "side": 1,
+      "message": "Does it work here to use\n```\nconst auto client_uid \u003d CF_EXPECT(request.Credentials()).uid;\n```\n?",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 55
+      },
+      "revId": "bd31cb95d819a8d0ecd7305023df3b607c2bc511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
