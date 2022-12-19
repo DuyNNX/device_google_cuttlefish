@@ -29,12 +29,15 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/command_sequence.h"
-#include "host/commands/cvd/instance_lock.h"
+#include "host/commands/cvd/home_allocator.h"
 #include "host/commands/cvd/server.h"
 #include "host/commands/cvd/server_client.h"
 #include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
+
+using ReservationType = HomeAllocator::Reservation<std::string>;
+
 namespace {
 
 template <typename... Args>
@@ -58,7 +61,7 @@ std::vector<cvd::Request> AppendRequestVectors(
 }
 
 struct DemoCommandSequence {
-  std::vector<InstanceLockFile> instance_locks;
+  std::vector<ReservationType> home_dir_reservations;
   std::vector<RequestWithStdio> requests;
 };
 
@@ -106,10 +109,15 @@ std::string ParentDir(const uid_t uid) {
 }  // namespace
 
 class SerialLaunchCommand : public CvdServerHandler {
+  struct Device {
+    std::string build;
+    ReservationType home_dir_resource;
+  };
+
  public:
   INJECT(SerialLaunchCommand(CommandSequenceExecutor& executor,
-                             InstanceLockFileManager& lock_file_manager))
-      : executor_(executor), lock_file_manager_(lock_file_manager) {}
+                             HomeAllocator& home_dir_allocator))
+      : executor_(executor), home_dir_allocator_(home_dir_allocator) {}
   ~SerialLaunchCommand() = default;
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
@@ -128,10 +136,6 @@ class SerialLaunchCommand : public CvdServerHandler {
     auto commands = CF_EXPECT(CreateCommandSequence(request));
     interrupt_lock.unlock();
     CF_EXPECT(executor_.Execute(commands.requests, request.Err()));
-
-    for (auto& lock : commands.instance_locks) {
-      CF_EXPECT(lock.Status(InUseState::kInUse));
-    }
 
     cvd::Response response;
     response.mutable_command_response();
@@ -193,36 +197,18 @@ class SerialLaunchCommand : public CvdServerHandler {
     bool daemon = true;
     flags.emplace_back(GflagsCompatFlag("daemon", daemon));
 
-    struct Device {
-      std::string build;
-      std::string home_dir;
-      InstanceLockFile ins_lock;
-    };
-
-    auto time = std::chrono::system_clock::now().time_since_epoch().count();
-    std::vector<Device> devices;
+    /*
+     * Unfortunately, the home directory of the device cannot be set
+     * inside the setter of a flag as the home allocator logic may return
+     * CF_ERR. Thus, device list will be constructed using the build list
+     * and the home_dir_allocator_ after flag parsing.
+     */
+    std::vector<std::string> builds_list;
     auto& device_flag = flags.emplace_back();
     device_flag.Alias({FlagAliasMode::kFlagPrefix, "--device="});
     device_flag.Alias({FlagAliasMode::kFlagConsumesFollowing, "--device"});
-    device_flag.Setter([this, time, client_uid, &devices,
-                        &request](const FlagMatch& mat) {
-      auto lock = lock_file_manager_.TryAcquireUnusedLock();
-      if (!lock.ok()) {
-        WriteAll(request.Err(), lock.error().Message());
-        return false;
-      } else if (!lock->has_value()) {
-        constexpr char kError[] = "could not acquire instance lock";
-        WriteAll(request.Err(), kError, sizeof(kError));
-        return false;
-      }
-      int num = (*lock)->Instance();
-      std::string home_dir = ParentDir(client_uid) + std::to_string(time) +
-                             "_" + std::to_string(num) + "/";
-      devices.emplace_back(Device{
-          .build = mat.value,
-          .home_dir = std::move(home_dir),
-          .ins_lock = std::move(**lock),
-      });
+    device_flag.Setter([&builds_list](const FlagMatch& mat) {
+      builds_list.emplace_back(mat.value);
       return true;
     });
 
@@ -233,11 +219,13 @@ class SerialLaunchCommand : public CvdServerHandler {
     }
 
     CF_EXPECT(ParseFlags(flags, args));
+    std::vector<Device> devices =
+        CF_EXPECT(ConstructDevices(builds_list, client_uid));
 
     if (help) {
       static constexpr char kHelp[] =
           "Usage: cvd experimental serial_launch [--verbose] --credentials=XYZ "
-          "--device=build/target --device=build/target";
+          "--device=build/target --device=build/target\n";
       CF_EXPECT(WriteAll(request.Out(), kHelp, sizeof(kHelp)) == sizeof(kHelp));
       return {};
     }
@@ -275,38 +263,40 @@ class SerialLaunchCommand : public CvdServerHandler {
                                       std::move(mkdir_ancestors_requests));
 
     bool is_first = true;
-
     int index = 0;
     for (const auto& device : devices) {
+      auto device_home = device.home_dir_resource.Get();
+      if (!device_home.empty() && device_home.back() != '/') {
+        device_home.append("/");
+      }
+
       auto& mkdir_cmd = *req_protos.emplace_back().mutable_command_request();
       *mkdir_cmd.mutable_env() = client_env;
       mkdir_cmd.add_args("cvd");
       mkdir_cmd.add_args("mkdir");
-      mkdir_cmd.add_args(device.home_dir);
+      mkdir_cmd.add_args(device_home);
 
       auto& fetch_cmd = *req_protos.emplace_back().mutable_command_request();
       *fetch_cmd.mutable_env() = client_env;
-      fetch_cmd.set_working_directory(device.home_dir);
+      fetch_cmd.set_working_directory(device_home);
       fetch_cmd.add_args("cvd");
       fetch_cmd.add_args("fetch");
-      fetch_cmd.add_args("--directory=" + device.home_dir);
+      fetch_cmd.add_args("--directory=" + device_home);
       fetch_cmd.add_args("-default_build=" + device.build);
       fetch_cmd.add_args("-credential_source=" + credentials);
 
       auto& launch_cmd = *req_protos.emplace_back().mutable_command_request();
       *launch_cmd.mutable_env() = client_env;
-      launch_cmd.set_working_directory(device.home_dir);
-      (*launch_cmd.mutable_env())["HOME"] = device.home_dir;
-      (*launch_cmd.mutable_env())["ANDROID_HOST_OUT"] = device.home_dir;
-      (*launch_cmd.mutable_env())["ANDROID_PRODUCT_OUT"] = device.home_dir;
+      launch_cmd.set_working_directory(device_home);
+      (*launch_cmd.mutable_env())["HOME"] = device_home;
+      (*launch_cmd.mutable_env())["ANDROID_HOST_OUT"] = device_home;
+      (*launch_cmd.mutable_env())["ANDROID_PRODUCT_OUT"] = device_home;
       launch_cmd.add_args("cvd");
       launch_cmd.add_args("start");
       launch_cmd.add_args(
           "--undefok=daemon,base_instance_num,x_res,y_res,dpi,cpus,memory_mb,"
           "setupwizard_mode,report_anonymous_usage_stats,webrtc_device_id");
       launch_cmd.add_args("--daemon");
-      launch_cmd.add_args("--base_instance_num=" +
-                          std::to_string(device.ins_lock.Instance()));
       if (index < x_res.size()) {
         launch_cmd.add_args("--x_res=" + std::to_string(x_res[index]));
       }
@@ -339,10 +329,9 @@ class SerialLaunchCommand : public CvdServerHandler {
         continue;
       }
       const auto& first = devices[0];
-      const auto& first_instance_num =
-          std::to_string(first.ins_lock.Instance());
-      auto hwsim_path = first.home_dir + "cuttlefish_runtime." +
-                        first_instance_num + "/internal/vhost_user_mac80211";
+      auto hwsim_path = first.home_dir_resource.Get() + "/cuttlefish_runtime." +
+                        std::to_string(first_instance_num) +
+                        "/internal/vhost_user_mac80211";
       launch_cmd.add_args("--vhost_user_mac80211_hwsim=" + hwsim_path);
       launch_cmd.add_args("--rootcanal_instance_num=" + first_instance_num);
     }
@@ -358,7 +347,7 @@ class SerialLaunchCommand : public CvdServerHandler {
 
     DemoCommandSequence ret;
     for (auto& device : devices) {
-      ret.instance_locks.emplace_back(std::move(device.ins_lock));
+      ret.home_dir_reservations.emplace_back(std::move(device_home_resource));
     }
     for (auto& request_proto : req_protos) {
       ret.requests.emplace_back(request.Client(), request_proto, fds,
@@ -369,6 +358,18 @@ class SerialLaunchCommand : public CvdServerHandler {
   }
 
  private:
+  Result<std::vector<Device>> ConstructDevices(
+      const std::vector<std::string>& builds, const uid_t client_uid) {
+    std::vector<Device> devices;
+    for (const auto& build : builds) {
+      auto home_dir_reservation =
+          CF_EXPECT(home_dir_allocator_.AllocateDir(client_uid));
+      devices.emplace_back(
+          Device{.build = build,
+                 .home_dir_resource = std::move(home_dir_reservation)});
+    }
+    return devices;
+  }
   Result<std::vector<cvd::Request>> CreateMkdirCommandRequestRecursively(
       const google::protobuf::Map<std::string, std::string>& client_env,
       const std::string& path) {
@@ -394,7 +395,7 @@ class SerialLaunchCommand : public CvdServerHandler {
   }
 
   CommandSequenceExecutor& executor_;
-  InstanceLockFileManager& lock_file_manager_;
+  HomeAllocator& home_dir_allocator_;
 
   std::mutex interrupt_mutex_;
   bool interrupted_ = false;
