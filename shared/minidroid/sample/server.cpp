@@ -26,7 +26,7 @@ void start_test_service() {
   };
   auto testService = ndk::SharedRefBase::make<TestService>();
 
-  bi::sd::setupRpcServer(testService->asBinder().get(), "MyTestService",
+  bi::sd::setupRpcServer(testService->asBinder(), "MyTestService",
                          testService->SERVICE_PORT);
 }
 }  // namespace
