@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91e0cc3_ac7f0aa9",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-19T23:16:57Z",
+      "side": 1,
+      "message": "nit: `target_misc_info` and `misc_info_artifact` as variable names would make this a bit clearer.",
+      "range": {
+        "startLine": 227,
+        "startChar": 14,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "81fd905736035e5906c545c9ac0beba527083726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
