@@ -22,6 +22,30 @@
       },
       "revId": "919c4f49bf12551c34cb9736c66357b29e85c38b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce90b6b_e1ef4ac0",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-20T18:27:51Z",
+      "side": 1,
+      "message": "Yes , this is intentional ..raw strings maintain the written string as it { with all spaces , special characters and new lines}\n\nthat\u0027s why I removed the indentation spaces before quotes because it will appear as additional spaces in the raw string .",
+      "parentUuid": "3eed6983_37dcd73c",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "919c4f49bf12551c34cb9736c66357b29e85c38b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
