@@ -16,6 +16,24 @@
       "message": "Right, it seems that since ISoundDose is in the same package as the core HAL, we have to exclude it.",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83772b3_87d22457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-20T21:40:29Z",
+      "side": 1,
+      "message": "I didn\u0027t look at the package structure. Can you fix this up as needed?",
+      "parentUuid": "60940f29_e0ccae9b",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
