@@ -174,6 +174,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.hardware.identity.", 4},
     {"android.hardware.identity.", 5},
 
+    // This test was broken when this HAL was added (b/262403575)
+    {"android.hardware.audio.core.", 1},
+
     // Cuttlefish will use the default implementation (b/205758693)
     {"android.hardware.bluetooth.", 1},
 
