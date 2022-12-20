@@ -52,6 +52,24 @@
       "parentUuid": "d83772b3_87d22457",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53148ac0_713d8b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-20T21:52:15Z",
+      "side": 1,
+      "message": "The infrastructure doesn\u0027t know what is a top-level interface. It throws the error for all types.\n\nWill we add a sound dose implementation for CF? It\u0027s fine if it\u0027s in the same package, I just want to make sure you\u0027re on top of this, if core audio interfaces are in the same package, we don\u0027t want to forget to add it to CF.",
+      "parentUuid": "55f6b14a_456c80a3",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
