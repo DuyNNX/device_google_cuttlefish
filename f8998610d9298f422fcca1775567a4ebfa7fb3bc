@@ -34,6 +34,24 @@
       "parentUuid": "60940f29_e0ccae9b",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f6b14a_456c80a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2022-12-20T21:50:20Z",
+      "side": 1,
+      "message": "What was the actual interface that has caused the test error? b/262403575 does not mention any audio interfaces.\n\nTo my understanding, it might be due to ISoundDoseFactory (https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/audio/aidl/sounddose/android/hardware/audio/sounddose/ISoundDoseFactory.aidl) which is a top-level (appearing in matrices and registered with the SM) interface intended to be used on devices where the core audio HAL is HIDL. If it\u0027s true, then we can move ISoundDoseFactory into its own package and add an exclusion rule specifically for it.\n\nI don\u0027t think that `ISoundDose` could cause hal_implementation_test failure because it\u0027s a non top-level interface.",
+      "parentUuid": "d83772b3_87d22457",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
