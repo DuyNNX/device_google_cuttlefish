@@ -46,6 +46,30 @@
       },
       "revId": "919c4f49bf12551c34cb9736c66357b29e85c38b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d74d0f_0c9608a6",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-20T18:39:38Z",
+      "side": 1,
+      "message": "new line adjustment is updated, Thanks",
+      "parentUuid": "bce90b6b_e1ef4ac0",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "919c4f49bf12551c34cb9736c66357b29e85c38b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
