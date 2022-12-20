@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba08922b_88ffa3d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1611900
+      },
+      "writtenOn": "2022-12-20T02:15:41Z",
+      "side": 1,
+      "message": "Couldn\u0027t get IMEI value from Telephony service shell commands during cuttlefish startup. Currently modem_simulator always returns one fixed value as IMEI so as a workaround using this hard coded value IMEI (https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/modem_simulator/misc_service.cpp;drc\u003dabe534d9371870585984a6c22038578da166f932;l\u003d108).\n\n(This needs to be updated once b/263188546 is fixed.)",
+      "revId": "e56aa1335f9c0887266cac880c5721908de41743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
