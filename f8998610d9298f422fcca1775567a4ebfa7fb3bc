@@ -70,6 +70,23 @@
       "parentUuid": "55f6b14a_456c80a3",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7729abd_dc22b6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-20T23:20:47Z",
+      "side": 1,
+      "message": "This test fix can\u0027t be verified until b/262818352 is solved.",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
