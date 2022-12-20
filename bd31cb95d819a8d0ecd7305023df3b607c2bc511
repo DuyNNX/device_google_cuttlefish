@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab630902_b3473a03",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-20T21:44:44Z",
+      "side": 1,
+      "message": "Thank you for the code reviews!",
+      "parentUuid": "cf3d499f_28ab7a44",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "bd31cb95d819a8d0ecd7305023df3b607c2bc511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f00f236_02168f46",
