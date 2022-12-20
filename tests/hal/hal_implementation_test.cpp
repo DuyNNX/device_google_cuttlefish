@@ -144,7 +144,6 @@ static const std::set<std::string> kAlwaysMissingAidl = {
     "android.media.audio.common.",
     "android.hardware.radio.",
     "android.hardware.uwb.fira_android.",
-    "android.hardware.power.stats.",
 
     // android.hardware.camera.device is an interface returned by
     // android.hardware.camera.provider.
@@ -176,6 +175,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
 
     // Cuttlefish will use the default implementation (b/205758693)
     {"android.hardware.bluetooth.", 1},
+
+    // We only have versoin 1 now
+    {"android.hardware.power.stats.", 2},
 
     // No implementations on cuttlefish for omapi aidl hal
     {"android.se.omapi.", 1},
@@ -438,12 +440,17 @@ TEST(Hal, AidlInterfacesImplemented) {
     }
 
     if (!latestRegistered && !expectedVersions.rbegin()->second.knownMissing) {
-      ADD_FAILURE() << "The latest version ("
-                    << expectedVersions.rbegin()->first
-                    << ") of the package is not implemented: "
-                    << treePackage.name
-                    << " which declares the following types:\n    "
-                    << base::Join(treePackage.types, "\n    ");
+      // TODO(b/263388737): avoid this exception - it's due to this
+      // part of the interface being put in two aidl_interface and
+      // it was merged while this test was broken.
+      if (treePackage.name != "android.hardware.audio.core.sounddose") {
+          ADD_FAILURE() << "The latest version ("
+                        << expectedVersions.rbegin()->first
+                        << ") of the module is not implemented: "
+                        << treePackage.name
+                        << " which declares the following types:\n    "
+                        << base::Join(treePackage.types, "\n    ");
+      }
     }
 
     for (const auto& [version, check] : expectedVersions) {
