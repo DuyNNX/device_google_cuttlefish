@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3d499f_28ab7a44",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-20T21:44:27Z",
+      "side": 1,
+      "message": "All the static functions near this are now wrapped in an unnamed namespace.",
+      "parentUuid": "0bca9606_8f32692c",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "bd31cb95d819a8d0ecd7305023df3b607c2bc511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f00f236_02168f46",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-19T23:38:46Z",
       "side": 1,
       "message": "Does it work here to use\n```\nconst auto client_uid \u003d CF_EXPECT(request.Credentials()).uid;\n```\n?",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 55
+      },
+      "revId": "bd31cb95d819a8d0ecd7305023df3b607c2bc511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d959d618_6328d3cd",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-12-20T21:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f00f236_02168f46",
       "range": {
         "startLine": 149,
         "startChar": 4,
