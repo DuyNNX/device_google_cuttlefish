@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eed6983_37dcd73c",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-12-20T18:23:01Z",
+      "side": 1,
+      "message": "this string starts with a line change, while the original didn\u0027t. Is that intentional?",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "919c4f49bf12551c34cb9736c66357b29e85c38b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
