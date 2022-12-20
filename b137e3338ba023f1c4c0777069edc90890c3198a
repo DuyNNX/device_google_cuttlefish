@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aeb4ad6_27025b83",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-20T17:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee13ba48_dc0b2829",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b4ae3a_ac2a194b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-20T00:46:38Z",
       "side": 1,
       "message": "nit: `this-\u003e` is redundant",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e802d3bf_47a643ea",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-20T17:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b4ae3a_ac2a194b",
       "range": {
         "startLine": 61,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac5bfd8_85299adf",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-20T17:48:27Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "2c568c90_56c6efef",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92cb927_fe9e4688",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-20T00:46:38Z",
       "side": 1,
       "message": "Same issue as `Client`",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ab5c7c_8763c9da",
+        "filename": "common/frontend/socket_vsock_proxy/server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-20T17:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92cb927_fe9e4688",
       "range": {
         "startLine": 22,
         "startChar": 6,

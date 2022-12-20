@@ -587,6 +587,30 @@
       },
       "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2853743_37c37ba2",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-12-20T17:48:27Z",
+      "side": 1,
+      "message": "Ah, now I see it. Thank you! Fixed now.",
+      "parentUuid": "2c9c2a66_89de0462",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "f849c3f2c9470d22ea3ed0effc1271d272b13f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
