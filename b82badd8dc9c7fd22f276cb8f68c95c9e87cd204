@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9eafc4_6922d7d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-12-20T21:32:51Z",
+      "side": 1,
+      "message": "This isn\u0027t the right fix here. We need to bump the default implementation for power stats to use V2-ndk instead.\n\nhttps://source.corp.google.com/android/hardware/interfaces/power/stats/aidl/default/Android.bp;rcl\u003d28416046f9dd4e1df5c6a87229707697b063cef1;l\u003d33\n\nhttps://source.corp.google.com/android/device/google/cuttlefish/shared/device.mk;rcl\u003d28416046f9dd4e1df5c6a87229707697b063cef1;l\u003d535",
+      "revId": "b82badd8dc9c7fd22f276cb8f68c95c9e87cd204",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
