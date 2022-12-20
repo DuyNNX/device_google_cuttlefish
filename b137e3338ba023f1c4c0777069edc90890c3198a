@@ -16,6 +16,98 @@
       "message": "The biggest Think of the world",
       "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee13ba48_dc0b2829",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-20T00:46:38Z",
+      "side": 1,
+      "message": "Can this produce some kind of error when `host_parsed.size()` is an unexpected value? As implemented here, `fd12:3456:789a:1::1%my_cool_interface%something_else` will silently drop `my_cool_interface`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b4ae3a_ac2a194b",
+        "filename": "common/frontend/socket_vsock_proxy/client.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-20T00:46:38Z",
+      "side": 1,
+      "message": "nit: `this-\u003e` is redundant",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c568c90_56c6efef",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-20T00:46:38Z",
+      "side": 1,
+      "message": "I [recently discovered](http://aosp/2360829) that there can be symbol resolution issues based on duplicate symbols being linked into the same executable. `cuttlefish::Client` is pretty generic, what do you think of putting this inside another namespace so it becomes\n```\nnamespace cuttlefish {\nnamespace socket_vsock_proxy {\n...\n}\n}\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92cb927_fe9e4688",
+        "filename": "common/frontend/socket_vsock_proxy/server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-20T00:46:38Z",
+      "side": 1,
+      "message": "Same issue as `Client`",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "b137e3338ba023f1c4c0777069edc90890c3198a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
