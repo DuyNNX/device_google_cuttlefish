@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c55d45_24dbefa4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-20T00:14:43Z",
+      "side": 1,
+      "message": "Fixed. Tow issue fixed.\n1. The snapshot issue was fixed because CurrentFlagsToDefaultValue() was called twice. First time is inside SetDefaultFlagsForCrosvm()/SetDefaultFlagsForQemu() which is has start_webrtc default value as false. And it updated the default values by executing \"SetCommandLineOptionWithMode(\"start_webrtc\", default_start_webrtc.c_str(), SET_FLAGS_DEFAULT);\" inside SetDefaultFlagsForCrosvm()/SetDefaultFlagsForQemu().\n\nThen CurrentFlagsToDefaultValue() was called 2nd times inside InitializeCuttlefishConfiguration(). At this time, the default value was changed with vectorized values. \nTherefore, it fixed the snapshot default value issue by calling CurrentFlagsToDefaultValue() multiple times.\n\n2. However, I found another issue that the default value may be changed and vectorized, for exmaple the start_webrtc flag default values after SetDefaultFlagsForCrosvm(). Therefore, I have to handle vectorized default value cases.\n\n\nThe following output is my fixed output with same command flags:\nlaunch_cvd -num_instances\u003d2 -\u003e true,true\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\n\nlaunch_cvd -num_instances\u003d2 --start_webrtc\u003dtrue -\u003e true,true\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\n\nlaunch_cvd -num_instances\u003d2 --start_webrtc\u003dunset,unset -\u003e true,true\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\n\nlaunch_cvd -num_instances\u003d2 --start_webrtc\u003dtrue,unset -\u003e true,true\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\ntest567, set_enable_webrtc start_webrtc_vec[instance_index]: 1\n\n\nlaunch_cvd -num_instances\u003d2 -\u003e false,false\ntest567, set_mt smt_vec[instance_index]: 0\ntest567, set_mt smt_vec[instance_index]: 0\n\nlaunch_cvd -num_instances\u003d2 --smt\u003dtrue -\u003e true,true\ntest567, set_mt smt_vec[instance_index]: 1\ntest567, set_mt smt_vec[instance_index]: 1\n\nlaunch_cvd -num_instances\u003d2 --smt\u003dtrue,unset -\u003e true,false\ntest567, set_mt smt_vec[instance_index]: 1\ntest567, set_mt smt_vec[instance_index]: 0\n\nlaunch_cvd -num_instances\u003d2 --smt\u003dfalse,unset -\u003e false,false\ntest567, set_mt smt_vec[instance_index]: 0\ntest567, set_mt smt_vec[instance_index]: 0",
+      "parentUuid": "e3604d9c_4a82220d",
+      "range": {
+        "startLine": 643,
+        "startChar": 35,
+        "endLine": 643,
+        "endChar": 61
+      },
+      "revId": "6cc4bc374942d267a9da41a362140650575bf84f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c4d0c9_6031d1a1",
