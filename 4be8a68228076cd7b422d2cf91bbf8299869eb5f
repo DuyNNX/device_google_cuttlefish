@@ -22,6 +22,30 @@
       },
       "revId": "4be8a68228076cd7b422d2cf91bbf8299869eb5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c691a13_dca687ac",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-20T20:49:13Z",
+      "side": 1,
+      "message": "nice catch , Thanks Cody",
+      "parentUuid": "59635cf0_4138d78e",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "4be8a68228076cd7b422d2cf91bbf8299869eb5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
