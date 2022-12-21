@@ -181,14 +181,6 @@ void CuttlefishConfig::MutableInstanceSpecific::set_vbmeta_system_image(
     const std::string& vbmeta_system_image) {
   (*Dictionary())[kVbmetaSystemImage] = vbmeta_system_image;
 }
-static constexpr char kOtherosEspImage[] = "otheros_esp_image";
-std::string CuttlefishConfig::InstanceSpecific::otheros_esp_image() const {
-  return (*Dictionary())[kOtherosEspImage].asString();
-}
-void CuttlefishConfig::MutableInstanceSpecific::set_otheros_esp_image(
-    const std::string& otheros_esp_image) {
-  (*Dictionary())[kOtherosEspImage] = otheros_esp_image;
-}
 static constexpr char kLinuxKernelPath[] = "linux_kernel_path";
 std::string CuttlefishConfig::InstanceSpecific::linux_kernel_path() const {
   return (*Dictionary())[kLinuxKernelPath].asString();
@@ -936,6 +928,14 @@ std::string CuttlefishConfig::InstanceSpecific::uboot_env_image_path() const {
 
 std::string CuttlefishConfig::InstanceSpecific::ap_uboot_env_image_path() const {
   return AbsolutePath(PerInstancePath("ap_uboot_env.img"));
+}
+
+std::string CuttlefishConfig::InstanceSpecific::otheros_esp_image_path() const {
+  return AbsolutePath(PerInstancePath("esp.img"));
+}
+
+std::string CuttlefishConfig::InstanceSpecific::ap_esp_image_path() const {
+  return AbsolutePath(PerInstancePath("ap_esp.img"));
 }
 
 static constexpr char kMobileBridgeName[] = "mobile_bridge_name";
