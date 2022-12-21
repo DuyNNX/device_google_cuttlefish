@@ -141,6 +141,24 @@
       "parentUuid": "8c02889d_951078f8",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadf75a0_b9cd8916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2022-12-21T23:38:26Z",
+      "side": 1,
+      "message": "I discussed this with Vlad, we decided to go with the second approach and he filed b/263388737 to execute it. However, he will be OOO until Dec 28. Is there anything we should do in the short term?",
+      "parentUuid": "1a9b8a50_ac688719",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
