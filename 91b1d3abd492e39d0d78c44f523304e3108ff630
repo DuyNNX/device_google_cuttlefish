@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e021de_08988bd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-21T01:09:00Z",
+      "side": 1,
+      "message": "There are more flags in `disk_flags.cc` that might be relevant, can you please look at those in a follow-up CL?",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "91b1d3abd492e39d0d78c44f523304e3108ff630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b910a59_9e1d5350",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-21T01:09:00Z",
+      "side": 1,
+      "message": "This is another case where the default has changed between the initialization of `NameToDefaultValue` and its use (though a bit harder to see now that the macro obscures using `NameToDefaultValue`).\n\nI don\u0027t see any other conflicts yet, but it might be safer to calculate `CurrentFlagsToDefaultValue` inside every use of `GetFlag*ValueForInstances`. It\u0027s inefficient, but the approach used here requires recognizing every flag dependency explicitly.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 2,
+        "endLine": 1480,
+        "endChar": 23
+      },
+      "revId": "91b1d3abd492e39d0d78c44f523304e3108ff630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
