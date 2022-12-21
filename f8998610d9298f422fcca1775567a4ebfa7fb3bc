@@ -87,6 +87,24 @@
       "message": "This test fix can\u0027t be verified until b/262818352 is solved.",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c02889d_951078f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2022-12-21T00:28:36Z",
+      "side": 1,
+      "message": "I suspect that hal_implementation_test can be failing because ISoundDose appears twice in the \"interface metadata.\" Probably because it is listed in two `aidl_interface` packages: https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/audio/aidl/Android.bp?q\u003dISoundDose.aidl. Trying to confirm my hypothesis by tweaking the test...",
+      "parentUuid": "53148ac0_713d8b2e",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
