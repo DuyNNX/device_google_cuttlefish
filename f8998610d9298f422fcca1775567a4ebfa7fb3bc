@@ -123,6 +123,24 @@
       "parentUuid": "8c02889d_951078f8",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9b8a50_ac688719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2022-12-21T01:29:24Z",
+      "side": 1,
+      "message": "As I understand, when the test is checking the auxiliary package `android.hardware.audio.core.sounddose`, none of its participating interfaces (which consists of `android.hardware.audio.core.ISoundDose`) has a registered instance—that\u0027s because ISoundDose is not intended to be registered directly. Essentially, we should mark `android.hardware.audio.core.sounddose` as a \"types only\" (AlwaysMissing) package, but that does not fix the test either because it checks *types* in the package against AlwaysMissing, and there are no types in android.hardware.audio.core.sounddose (as ISoundDose is from `a.h.a.core`).\n\nSo one solution is to copy ISoundDose to `android.hardware.audio.sounddose` package, and remove `android.hardware.audio.core.sounddose`. Another is to move ISoundDose out from `android.hardware.audio.core` and put it into `android.hardware.audio.core.sounddose`, mark it as AlwaysMissing, and make both `a.h.a.core` and `a.h.a.sounddose` to depend on it.",
+      "parentUuid": "8c02889d_951078f8",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
