@@ -105,6 +105,24 @@
       "parentUuid": "53148ac0_713d8b2e",
       "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d101c86_9eeeb6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-21T00:45:16Z",
+      "side": 1,
+      "message": "That setup will cause ODR issues if different versions of core audio and sounddose are mixed. We should avoid it, but I don\u0027t think it will make a difference on this test.",
+      "parentUuid": "8c02889d_951078f8",
+      "revId": "f8998610d9298f422fcca1775567a4ebfa7fb3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
