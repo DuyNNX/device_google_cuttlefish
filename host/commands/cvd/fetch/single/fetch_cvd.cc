@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/commands/cvd/fetch/fetch_cvd.h"
+#include "host/commands/cvd/fetch/single/fetch_cvd.h"
 
 #include <sys/stat.h>
 #include <unistd.h>
