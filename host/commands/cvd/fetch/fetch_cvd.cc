@@ -1,3 +1,5 @@
+<<<<<<< PATCH SET (b8469c create a separate path for the legacy fetch_cvd flow (single)
+=======
 //
 // Copyright (C) 2019 The Android Open Source Project
 //
@@ -692,3 +694,4 @@ Result<void> FetchCvdMain(int argc, char** argv) {
 }
 
 }  // namespace cuttlefish
+>>>>>>> BASE      (231cfe Merge "Partially revert "Move CF to use erofs for read-only )
