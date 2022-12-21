@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d6bdf3_e17ca5d7",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-21T01:18:35Z",
+      "side": 1,
+      "message": "nit: can this be `std::move`d out?",
+      "range": {
+        "startLine": 233,
+        "startChar": 15,
+        "endLine": 233,
+        "endChar": 20
+      },
+      "revId": "03cadb594e4bfe156d74a26c2ba910c8ed5616dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
