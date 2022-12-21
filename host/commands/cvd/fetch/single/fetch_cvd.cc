@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/commands/cvd/fetch/fetch_cvd.h"
+#include "host/commands/cvd/fetch/single/fetch_cvd.h"
 
 #include <sys/stat.h>
 #include <unistd.h>
@@ -543,9 +543,11 @@ Result<void> FetchCvdMain(int argc, char** argv) {
                                 << "\"" << target_vbmeta_system
                                 << "\") failed: \"" << strerror(errno) << "\"");
         }
-        if (ExtractImages(target_files[0], target_dir, {"IMAGES/vbmeta_vendor.img"})
-            != std::vector<std::string>{}) {
-          std::string extracted_vbmeta_vendor = target_dir + "/IMAGES/vbmeta_vendor.img";
+        if (ExtractImages(target_files[0], target_dir,
+                          {"IMAGES/vbmeta_vendor.img"}) !=
+            std::vector<std::string>{}) {
+          std::string extracted_vbmeta_vendor =
+              target_dir + "/IMAGES/vbmeta_vendor.img";
           std::string target_vbmeta_vendor = target_dir + "/vbmeta_vendor.img";
           CF_EXPECT(rename(extracted_vbmeta_vendor.c_str(),
                            target_vbmeta_vendor.c_str()) == 0,
