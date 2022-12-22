@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517f92f7_a6ad2e21",
+        "filename": "host/commands/cvd/parser/doc/adb.dot",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-22T01:22:34Z",
+      "side": 1,
+      "message": "Between all the diagrams, this is the only one that doesn\u0027t use\n```\nnode [shape\u003drecord,width\u003d.1,height\u003d.1];\n```\nand ends up being the only ones with members that are circles. Is there something special about `adb`?",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "599f1cfcb4a2bb0d1671e9899bf21fe160d8d2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
