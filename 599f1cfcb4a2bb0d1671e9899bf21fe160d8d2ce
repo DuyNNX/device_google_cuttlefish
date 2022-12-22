@@ -22,6 +22,30 @@
       },
       "revId": "599f1cfcb4a2bb0d1671e9899bf21fe160d8d2ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f89be9a_784b5415",
+        "filename": "host/commands/cvd/parser/doc/adb.dot",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-22T01:33:12Z",
+      "side": 1,
+      "message": "I don\u0027t think there is actual need for that , I was learning Graphviz and trying new things , it will be updated",
+      "parentUuid": "517f92f7_a6ad2e21",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "599f1cfcb4a2bb0d1671e9899bf21fe160d8d2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

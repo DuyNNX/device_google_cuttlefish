@@ -22,6 +22,30 @@
       },
       "revId": "0728df98a51212e71bcf74eaf71b0b91be4f4668",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd39253_0a6cfc76",
+        "filename": "host/commands/cvd/parser/doc/adb.dot",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-12-22T01:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717ffe41_0e742d47",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 91
+      },
+      "revId": "0728df98a51212e71bcf74eaf71b0b91be4f4668",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
