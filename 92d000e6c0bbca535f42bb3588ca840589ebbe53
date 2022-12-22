@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558d8887_8569e056",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-12-22T19:47:37Z",
+      "side": 1,
+      "message": "Why does this need to be backported? I also believe you\u0027re missing the build directions in the BoardConfig.mk in this branch.",
+      "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
