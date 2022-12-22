@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53596cf3_79834922",
+        "filename": "host/commands/cvd/parser/doc/graphics.dot",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-22T01:45:39Z",
+      "side": 1,
+      "message": "This is now `displays` right? That was the syntax introduced in aosp/2350705.",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "a87059efe57478eace4b2768b6b381af084bee15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
