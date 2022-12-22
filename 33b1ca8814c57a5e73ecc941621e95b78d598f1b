@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4eb4f4_63313db1",
+        "filename": "guest/hals/ril/reference-libril/sap_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-22T01:44:11Z",
+      "side": 1,
+      "message": "Can this be a `TODO` comment with a bug link, following the [style guide](https://google.github.io/styleguide/cppguide.html#TODO_Comments)?",
+      "range": {
+        "startLine": 968,
+        "startChar": 11,
+        "endLine": 968,
+        "endChar": 51
+      },
+      "revId": "33b1ca8814c57a5e73ecc941621e95b78d598f1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
