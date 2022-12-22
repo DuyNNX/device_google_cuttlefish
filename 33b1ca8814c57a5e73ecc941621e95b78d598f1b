@@ -22,6 +22,30 @@
       },
       "revId": "33b1ca8814c57a5e73ecc941621e95b78d598f1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5bda9f_e1b79e95",
+        "filename": "guest/hals/ril/reference-libril/sap_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1969299
+      },
+      "writtenOn": "2022-12-22T02:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4eb4f4_63313db1",
+      "range": {
+        "startLine": 968,
+        "startChar": 11,
+        "endLine": 968,
+        "endChar": 51
+      },
+      "revId": "33b1ca8814c57a5e73ecc941621e95b78d598f1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
