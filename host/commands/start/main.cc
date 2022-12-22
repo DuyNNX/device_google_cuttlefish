@@ -361,7 +361,7 @@ int main(int argc, char** argv) {
   // Removing the std::move will probably make run_cvd hang as its stdin never closes.
   auto assemble_proc = StartAssembler(std::move(assembler_stdin),
                                       std::move(assembler_stdout),
-                                      forwarder.ArgvForSubprocess(kAssemblerBin));
+                                      forwarder.ArgvForSubprocess(kAssemblerBin, args));
 
   if (should_generate_report) {
     WriteFiles(AvailableFilesReport(), std::move(launcher_report));
