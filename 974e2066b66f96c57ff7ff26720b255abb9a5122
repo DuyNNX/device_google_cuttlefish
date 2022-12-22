@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bc15b6_4af0d9bd",
+        "filename": "host/commands/cvd/parser/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-22T01:11:49Z",
+      "side": 1,
+      "message": "This `gnss_grpcvd` part should not be in the url, it\u0027s not part of the path here.",
+      "range": {
+        "startLine": 4,
+        "startChar": 146,
+        "endLine": 4,
+        "endChar": 157
+      },
+      "revId": "974e2066b66f96c57ff7ff26720b255abb9a5122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cae4ced_c897ae4c",
+        "filename": "host/commands/cvd/parser/doc/linkage.dot",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-22T01:11:49Z",
+      "side": 1,
+      "message": "This is a google-internal link, not relevant for AOSP.",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 91
+      },
+      "revId": "974e2066b66f96c57ff7ff26720b255abb9a5122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
