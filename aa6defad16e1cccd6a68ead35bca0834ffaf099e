@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c46dc1f_e325def7",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2022-12-22T04:12:15Z",
+      "side": 0,
+      "message": "nit: It seems that this variable is not used anymore. Can you please remove this?",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 20
+      },
+      "revId": "aa6defad16e1cccd6a68ead35bca0834ffaf099e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
