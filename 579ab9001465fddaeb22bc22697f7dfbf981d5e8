@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b848113_b4bef797",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-23T00:36:45Z",
+      "side": 1,
+      "message": "This supports only the `-flag\u003dvalue` and `--flag\u003dvalue` cases but it looks like it\u0027s missing the `-flag` `value` and `-flag` `value` cases.\n\nI could see an argument for dropping support of the `-flag` `value` and `--flag` `value` cases for this flag in particular, but in that case it should exit with an error instead while here it will drop the value silently.",
+      "range": {
+        "startLine": 330,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 7
+      },
+      "revId": "579ab9001465fddaeb22bc22697f7dfbf981d5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8319d098_84197c72",
+        "filename": "host/commands/start/flag_forwarder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-23T00:36:45Z",
+      "side": 1,
+      "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 38,
+        "startChar": 76,
+        "endLine": 38,
+        "endChar": 147
+      },
+      "revId": "579ab9001465fddaeb22bc22697f7dfbf981d5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
