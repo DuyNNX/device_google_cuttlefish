@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94366524_817f1043",
+        "filename": "host/frontend/webrtc/libcommon/peer_connection_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-23T00:20:30Z",
+      "side": 1,
+      "message": "nit: bug number or username?",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "7e597a44b9defea4b2a148a209654778d2c8c196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fac1db_9f6a8b49",
+        "filename": "host/frontend/webrtc/libcommon/peer_connection_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-23T00:20:30Z",
+      "side": 1,
+      "message": "Is the issue here a mismatch between `Result` types? Might have to figure out a nicer way to handle this generally...",
+      "range": {
+        "startLine": 91,
+        "startChar": 58,
+        "endLine": 91,
+        "endChar": 76
+      },
+      "revId": "7e597a44b9defea4b2a148a209654778d2c8c196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b357adb0_1e4ca72e",
+        "filename": "host/frontend/webrtc/libcommon/peer_connection_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-12-23T00:20:30Z",
+      "side": 1,
+      "message": "nit: bug number?",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "7e597a44b9defea4b2a148a209654778d2c8c196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
