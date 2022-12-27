@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b41f22_34aa12e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-27T18:58:54Z",
+      "side": 1,
+      "message": "Opened b/263800664 to track flags in disk_flags.cc. Many flags in disk_flags.cc is based on \"system_image_dir\" flag value, such as boot_image and init_boot_image. These flags may not work with unset value.\n\nI will list the flags in disk_flags.cc which require unset value support.",
+      "parentUuid": "a5e021de_08988bd3",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "91b1d3abd492e39d0d78c44f523304e3108ff630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b910a59_9e1d5350",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-21T01:09:00Z",
       "side": 1,
       "message": "This is another case where the default has changed between the initialization of `NameToDefaultValue` and its use (though a bit harder to see now that the macro obscures using `NameToDefaultValue`).\n\nI don\u0027t see any other conflicts yet, but it might be safer to calculate `CurrentFlagsToDefaultValue` inside every use of `GetFlag*ValueForInstances`. It\u0027s inefficient, but the approach used here requires recognizing every flag dependency explicitly.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 2,
+        "endLine": 1480,
+        "endChar": 23
+      },
+      "revId": "91b1d3abd492e39d0d78c44f523304e3108ff630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc2fbae_453a43cd",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-27T18:58:54Z",
+      "side": 1,
+      "message": "I think it is enough to calculate CurrentFlagsToDefaultValue after every SetCommandLineOptionWithMode function.\n\nI will have another CL to add this re-calculate approach after I merge this CL.",
+      "parentUuid": "5b910a59_9e1d5350",
       "range": {
         "startLine": 1476,
         "startChar": 2,
