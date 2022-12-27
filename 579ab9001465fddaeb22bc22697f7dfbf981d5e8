@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa030f0_c00e7f77",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-27T23:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b848113_b4bef797",
+      "range": {
+        "startLine": 330,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 7
+      },
+      "revId": "579ab9001465fddaeb22bc22697f7dfbf981d5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8319d098_84197c72",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-23T00:36:45Z",
       "side": 1,
       "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 38,
+        "startChar": 76,
+        "endLine": 38,
+        "endChar": 147
+      },
+      "revId": "579ab9001465fddaeb22bc22697f7dfbf981d5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c080ac23_1ec05a34",
+        "filename": "host/commands/start/flag_forwarder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-12-27T23:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8319d098_84197c72",
       "range": {
         "startLine": 38,
         "startChar": 76,
