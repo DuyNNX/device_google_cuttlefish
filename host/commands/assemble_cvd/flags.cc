@@ -1463,6 +1463,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   // Keep the original code here to set enable_sandbox commandline flag value
   SetCommandLineOptionWithMode("enable_sandbox", default_enable_sandbox.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+  // After SetCommandLineOptionWithMode,
+  // default flag values changed, need recalculate NameToDefaultValue
+  NameToDefaultValue = CurrentFlagsToDefaultValue();
   // After last SetCommandLineOptionWithMode, we could set these special flags
   enable_sandbox_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
       enable_sandbox));
@@ -1660,6 +1664,9 @@ Result<std::vector<KernelConfig>> GetKernelConfigAndSetDefaults() {
     return CF_ERR("Unknown Virtual Machine Manager: " << FLAGS_vm_manager);
   }
   if (vm_manager_vec[0] != Gem5Manager::name()) {
+    // After SetCommandLineOptionWithMode in SetDefaultFlagsForCrosvm/Qemu,
+    // default flag values changed, need recalculate NameToDefaultValue
+    NameToDefaultValue = CurrentFlagsToDefaultValue();
     std::vector<bool> start_webrtc_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
         start_webrtc));
     bool start_webrtc = false;
