@@ -405,4 +405,21 @@ void RepackGem5BootImage(const std::string& initrd_path,
   final_rd << "#BOOTCONFIG\n";
   final_rd.close();
 }
+
+Result<float> ReadAndroidVersionFromBootImage(const std::string& boot_image_path) {
+  const std::string unpack_dir = StringFromEnv("TEMP", "/tmp");
+  bool unpack_status = UnpackBootImage(boot_image_path, unpack_dir);
+  if(!unpack_status) {
+    return CF_ERR(boot_image_path + " boot image unpack failed");
+  }
+  unlink((unpack_dir + "/kernel").c_str());
+  unlink((unpack_dir + "/ramdisk").c_str());
+  std::string boot_params = ReadFile(unpack_dir + "/boot_params");
+  unlink((unpack_dir + "/boot_params").c_str());
+  std::string os_version = ExtractValue(boot_params, "os version: ");
+  if(os_version == "") {
+    return CF_ERR("Could not extract os version from " + boot_image_path);
+  }
+  return stof(os_version);
+}
 } // namespace cuttlefish
