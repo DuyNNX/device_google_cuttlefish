@@ -1189,7 +1189,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
         gpu_mode_vec[instance_index] != kGpuModeNone) {
       LOG(FATAL) << "Invalid gpu_mode: " << gpu_mode_vec[instance_index];
     }
-    if (gpu_mode_vec[instance_index] == kGpuModeAuto) {
+
+    // TODO (263209317) Android R Cuttlefish is currently not compatible
+    // with accelerated graphics. Ram to debug and resolve.
+    if (guest_configs[instance_index].android_version_number == 11.0) {
+      instance.set_gpu_mode(kGpuModeGuestSwiftshader);
+    } else if (gpu_mode_vec[instance_index] == kGpuModeAuto) {
       if (ShouldEnableAcceleratedRendering(graphics_availability)) {
         LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
             "rendering support.";
