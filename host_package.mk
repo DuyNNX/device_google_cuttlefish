@@ -163,5 +163,5 @@ cvd_host_package_files := \
 
 $(cvd_host_package_tar): PRIVATE_FILES := $(cvd_host_package_files)
 $(cvd_host_package_tar): $(addprefix $(HOST_OUT)/,$(cvd_host_package_files))
-	$(hide) rm -rf $@ && tar Scfz $@.tmp -C $(HOST_OUT) $(PRIVATE_FILES)
-	$(hide) mv $@.tmp $@
+$(cvd_host_package_tar): device/google/cuttlefish_prebuilts/host_package_$(TARGET_CROSS_ARCH)/cvd-host_package.tar.gz
+	$(hide) cp device/google/cuttlefish_prebuilts/host_package_$(TARGET_CROSS_ARCH)/cvd-host_package.tar.gz $@
