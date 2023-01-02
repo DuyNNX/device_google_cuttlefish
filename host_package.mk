@@ -161,7 +161,10 @@ cvd_host_package_files := \
      $(addprefix $(modem_simulator_path)/files/,$(modem_simulator_files)) \
      $(cvd_custom_action_config) \
 
-$(cvd_host_package_tar): PRIVATE_FILES := $(cvd_host_package_files)
-$(cvd_host_package_tar): $(addprefix $(HOST_OUT)/,$(cvd_host_package_files))
-	$(hide) rm -rf $@ && tar Scfz $@.tmp -C $(HOST_OUT) $(PRIVATE_FILES)
-	$(hide) mv $@.tmp $@
+$(cvd_host_package_tar): device/google/cuttlefish_prebuilts/host_package/cvd-host_package.tar.gz
+	$(hide) rm -rf $(addprefix $(HOST_OUT)/,$(cvd_host_package_files))
+	$(hide) rm -rf $(HOST_OUT)/cvd-host_package.tar.gz
+	$(hide) rm -rf $(HOST_OUT)/cvd-host_package.tar
+	$(hide) cp device/google/cuttlefish_prebuilts/host_package/cvd-host_package.tar.gz $(HOST_OUT)
+	$(hide) gzip -dk $(HOST_OUT)/cvd-host_package.tar.gz
+	$(hide) tar xf $(HOST_OUT)/cvd-host_package.tar -C $(HOST_OUT)
