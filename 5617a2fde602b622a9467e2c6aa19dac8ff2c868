@@ -22,6 +22,30 @@
       },
       "revId": "5617a2fde602b622a9467e2c6aa19dac8ff2c868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc94502_299d15ca",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-03T21:22:43Z",
+      "side": 1,
+      "message": "Thanks Cody , This will be applied to all files .\ntill then the CLs will be marked in progress",
+      "parentUuid": "feb55f0e_8bf5eeed",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5617a2fde602b622a9467e2c6aa19dac8ff2c868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
