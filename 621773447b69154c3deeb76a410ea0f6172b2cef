@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2efd834_094f41a7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T22:07:51Z",
+      "side": 1,
+      "message": "This silently disables accelerated rendering even if a user explicitly requests it, so they may have the mistaken idea that accelerated rendering works when their device boots. Can this either [change the default](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1464;drc\u003d07aa77d0996639a80dd6e969579e74c45174ad16) or be worked inside the auto-mode detection?",
+      "range": {
+        "startLine": 1230,
+        "startChar": 4,
+        "endLine": 1231,
+        "endChar": 54
+      },
+      "revId": "621773447b69154c3deeb76a410ea0f6172b2cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
