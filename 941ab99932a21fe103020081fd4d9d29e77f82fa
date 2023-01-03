@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525c3583_bc9a8b4a",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T22:00:07Z",
+      "side": 1,
+      "message": "nit: space before this one\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes) writes\n\n\u003e In dir/foo.cc or dir/foo_test.cc, whose main purpose is to implement or test the stuff in dir2/foo2.h, order your includes as follows:\n\u003e\n\u003e 1. dir2/foo2.h.\n\u003e 2. A blank line\n\u003e 3. C system headers (more precisely: headers in angle brackets with the .h \u003e extension), e.g., \u003cunistd.h\u003e, \u003cstdlib.h\u003e.\n\u003e 4. A blank line\n\u003e 5. C++ standard library headers (without file extension), e.g., \u003calgorithm\u003e, \u003ccstddef\u003e.\n\u003e 6. A blank line\n\u003e 7. Other libraries\u0027 .h files.\n\u003e 8. **A blank line**\n\u003e 9. Your project\u0027s .h files.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9f8e85_168019ba",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T22:00:07Z",
+      "side": 1,
+      "message": "[Floats are scary](http://go/totw/8). Can we have the version number as a `std::string` or if it has to be parsed, a `struct` with major / minor version numbers as integers?",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db13c98_9c65b169",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T22:00:07Z",
+      "side": 1,
+      "message": "nit: `if (` ([style guide](https://google.github.io/styleguide/cppguide.html#Conditionals))\n\nThis can be automatically fixed by running `git-clang-format`.",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 8
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c05b3a5_25523a07",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T22:00:07Z",
+      "side": 1,
+      "message": "This can be\n```\nguest_config.android_version_number \u003d CF_EXPECT(ReadAndroidVersionFromBootImage(cur_boot_image));\n```\n\n`CF_EXPECT` can unpack results.",
+      "range": {
+        "startLine": 586,
+        "startChar": 4,
+        "endLine": 586,
+        "endChar": 65
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
