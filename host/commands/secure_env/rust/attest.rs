@@ -1,3 +1,18 @@
+//
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 //! Attestation keys and certificates.
 //!
 //! Hard-coded keys and certs copied from system/keymaster/context/soft_attestation_cert.cpp
@@ -324,7 +339,7 @@ const EC_ATTEST_CERT: &str = concat!(
 ///          63:a5:85:65:3c:ad:4f:24:a7:e7:4d:af:41:7d:f1:bf:
 /// ```
 const EC_ATTEST_ROOT_CERT: &str = concat!(
-    "3082028b30820232a003020102020900a2059ed10e435b57300a06082a8648ce",
+    "3082028b30820222a003020102020900a2059ed10e435b57300a06082a8648ce",
     "3d040302308198310b30090603550406130255533113301106035504080c0a43",
     "616c69666f726e69613116301406035504070c0d4d6f756e7461696e20566965",
     "7731153013060355040a0c0c476f6f676c652c20496e632e3110300e06035504",
