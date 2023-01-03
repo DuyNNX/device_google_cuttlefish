@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1f98b53_8ee8aeda",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T22:04:25Z",
+      "side": 1,
+      "message": "Based on aosp/2372452 it looks like this needs to be parsed.\n\nWhat do you think of a parser built on [`android::base::Split`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d36;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) to separate the version numbers and then [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d80;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) each member to return a `Result\u003cstd::vector\u003csize_t\u003e\u003e` for the version number?",
+      "parentUuid": "6c9f8e85_168019ba",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5db13c98_9c65b169",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 3
