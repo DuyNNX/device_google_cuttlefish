@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0864b1_90751f9d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T21:39:09Z",
+      "side": 1,
+      "message": "nit: should be named `name_to_default_value` following the [style guide](https://google.github.io/styleguide/cppguide.html#Variable_Names)\n\n\u003e The names of variables (including function parameters) and data members are all lowercase, with underscores between words.\n\nSorry about not noticing this before.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 2,
+        "endLine": 1469,
+        "endChar": 20
+      },
+      "revId": "bad0f34e49d7f9bf4efb12f1baf4180c59970e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
