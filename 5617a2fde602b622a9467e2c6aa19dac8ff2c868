@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb55f0e_8bf5eeed",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T21:16:02Z",
+      "side": 1,
+      "message": "The [Google Copyright Notice Usage](https://opensource.google/documentation/reference/copyright) writes\n\u003e If you want to place a notice, the notice must have the following form:\n\u003e 1. the word Copyright\n\u003e 2. the year the file **was created** in full numeric form (e.g., 2010); don\u0027t change this if you edit, move, or copy the file.\n\nThis file was created earlier than 2023.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5617a2fde602b622a9467e2c6aa19dac8ff2c868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
