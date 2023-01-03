@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb8e2b9_4503b0a7",
+        "filename": "host/commands/cvd_env/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "right, I had just followed another commands\u0027 convention. but cvd_internal_env(cvd_env) isn\u0027t supposed to use as an isolated command, it will run as subcommand of cvd, so I removed symlinks.",
+      "parentUuid": "03bc4bc5_ddd46c81",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef3241e_781de05d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-03T05:55:03Z",
       "side": 1,
       "message": "please fix these warnings",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da030675_804c8d8d",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef3241e_781de05d",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8952c829_552cb422",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbc9f8a_c91dc382",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "920d0710_7bdf7ea2",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-03T05:55:03Z",
       "side": 1,
       "message": "fix these warnings",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454c3a93_6c582e12",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920d0710_7bdf7ea2",
       "range": {
         "startLine": 121,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f690b7_7469cbcc",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711b5b44_de3892e4",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 12
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc912b02_001d3358",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-01-03T05:55:03Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 14
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d6be10_1c17326b",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc912b02_001d3358",
       "range": {
         "startLine": 137,
         "startChar": 9,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b856b5_84ffc603",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "added a map to cache the result.",
+      "parentUuid": "3b121436_390f697d",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 63
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d876d731_c1831668",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "747370e1_3770f41b",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d876d731_c1831668",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c22eea1f_b10cf239",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-01-03T05:55:03Z",
       "side": 1,
       "message": "what if there\u0027s no instance for `receiver`?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 5
+      },
+      "revId": "42008e37af246bbbedaefdc3a077232f4e926451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86987de8_e7768549",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-03T14:08:17Z",
+      "side": 1,
+      "message": "make it print proper error message.",
+      "parentUuid": "c22eea1f_b10cf239",
       "range": {
         "startLine": 182,
         "startChar": 0,
