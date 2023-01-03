@@ -88,7 +88,9 @@ class OpenWrt : public CommandSource {
         ap_cmd.Cmd().AddParameter("--bios=", instance_.bootloader());
         break;
       case APBootFlow::LegacyDirect:
-        ap_cmd.Cmd().AddParameter("--params=\"root=/dev/vda1\"");
+        ap_cmd.Cmd().AddParameter("--params=\"root=/dev/vda1 instancenum=" +
+                                  std::to_string(cuttlefish::GetInstance()) +
+                                  "\"");
         ap_cmd.Cmd().AddParameter(config_.ap_kernel_image());
         break;
       default:
