@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d49cf2a_962be3bd",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T21:29:45Z",
+      "side": 1,
+      "message": "nit: please make this `static` or put it in an anonymous namespace.",
+      "range": {
+        "startLine": 315,
+        "startChar": 32,
+        "endLine": 315,
+        "endChar": 48
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27abbcdf_6bd75956",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T21:29:45Z",
+      "side": 1,
+      "message": "Would it be simpler to `LOG(FATAL)` here instead of using the `no_assigned_value` boolean? Not sure I understand the purpose of this variable. Is it to make it easy to access `args` at a neighboring value without additional bound checking?",
+      "range": {
+        "startLine": 340,
+        "startChar": 8,
+        "endLine": 340,
+        "endChar": 33
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2c4717_102e6023",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T21:29:45Z",
+      "side": 1,
+      "message": "nit: can you please test this with empty string values? not confident how this behaves on the boundaries.",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 75
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b845d3da_d410ae97",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-03T21:29:45Z",
+      "side": 1,
+      "message": "Can this use [`cuttlefish::Contains`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/contains.h;l\u003d26;drc\u003d15f4a39075d633472b5ec843e3c11ed5f3224895)?",
+      "range": {
+        "startLine": 361,
+        "startChar": 10,
+        "endLine": 362,
+        "endChar": 66
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
