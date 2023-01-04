@@ -52,6 +52,24 @@
       "parentUuid": "d7640343_693480df",
       "revId": "a09e57ff8d8bc07d9a301e205e5bea2a4dba0f80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35757e7_be98efcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-01-04T17:32:34Z",
+      "side": 1,
+      "message": "Coming back to this...\n\nThanks for the info on the expected test failures -- they were different from the ones that had been failing for the presubmits here, and I\u0027ve finally figured out and fixed what was wrong (key derivation was incorrectly including a non-fixed value in its inputs, so after reboot the virtual device couldn\u0027t use its disk encryption keys).\n\nSo the presubmits now pass, and I aim to submit this in the next day or two, assuming that\u0027s still OK with you.  \n\nWe\u0027ll expect the `v2/android-ota/cf_incremental_from_but` test to fail (and then recover), but if anything else starts going wrong please let me know and I\u0027ll revert.",
+      "parentUuid": "4363b056_1a1a7c0c",
+      "revId": "a09e57ff8d8bc07d9a301e205e5bea2a4dba0f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
