@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fef5ff8_6127e882",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T20:19:39Z",
+      "side": 1,
+      "message": "Optional: Might be helpful to quote these arguments so it\u0027s easier to see if an unusual string was given, such as an empty string. Another way to write this would also be\n\n```c++\nCF_EXPECT(os_version !\u003d \"\", \"Could not extract os version from \\\"\" \u003c\u003c boot_image_path \u003c\u003c \"\\\"\");\nCF_EXPECT(std::regex_match(os_version, re), \"Version string \\\"\" \u003c\u003c os_version \u003c\u003c \"\\\" is not a valid version\");\n```",
+      "range": {
+        "startLine": 426,
+        "startChar": 61,
+        "endLine": 426,
+        "endChar": 71
+      },
+      "revId": "3ddcab6622d9363e6eab2cb3de95de44dce9bd88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
