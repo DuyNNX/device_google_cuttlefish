@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e8c601_5c3173da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T08:59:17Z",
+      "side": 1,
+      "message": "The files in this CL all changed from executable (`chmod +x`) to non-executable (`chmod -x`), please fix them to be executable again.",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "e15645e35dd2b3027f5de716fda8211a7bc1f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
