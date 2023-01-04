@@ -39,6 +39,30 @@
       },
       "revId": "4be5e347ad60490c2f457a065f399c3440013349",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e80d70_964a576b",
+        "filename": "host/commands/secure_env/rust/attest.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-04T06:52:00Z",
+      "side": 1,
+      "message": "Nice catch , Thanks Cody",
+      "parentUuid": "194333c4_6a7592b1",
+      "range": {
+        "startLine": 342,
+        "startChar": 5,
+        "endLine": 342,
+        "endChar": 69
+      },
+      "revId": "4be5e347ad60490c2f457a065f399c3440013349",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
