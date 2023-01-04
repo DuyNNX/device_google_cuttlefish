@@ -16,6 +16,23 @@
       "message": "LGTM, but OWNERS should take a look.",
       "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0f704f_8bd1c675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-04T01:50:55Z",
+      "side": 1,
+      "message": "oops, this CL is unintentionally merged due to auto-submit tag in the other CL in the same topic.\n\n@schuffelen@google.com, can you review this? if there is something to fix, I\u0027ll upload a follow-up CL(or revert it if necessary)",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
