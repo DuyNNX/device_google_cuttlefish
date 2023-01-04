@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b1f41031_9c23de0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-01-04T23:11:12Z",
+      "side": 1,
+      "message": "Yes. I did.\nI verified it together with aosp/2338915\n\n- v2/android-virtual-infra/avd/powerwash: https://android-build.googleplex.com/builds/abtd/run/L60900000957718636\n- v2/android-virtual-infra/arm_cf/powerwash: https://android-build.googleplex.com/builds/abtd/run/L22600000957706221",
+      "parentUuid": "a8ec7d6e_60a38aa8",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "db270769101fe8d5905f52cdb831934c865c7e42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "beefdc3f_43d37477",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 20
