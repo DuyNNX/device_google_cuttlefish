@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae401338_6af73df4",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-04T20:06:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "525c3583_bc9a8b4a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9f8e85_168019ba",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9d9791_cf557c11",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-04T20:06:50Z",
+      "side": 1,
+      "message": "I\u0027ve made it a string in interest of simplicity. Given that the version compares in aosp/2372452 + aosp/2372415 are hacks that are to be rolled back ASAP, it seems easier to do string compares.",
+      "parentUuid": "f1f98b53_8ee8aeda",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5db13c98_9c65b169",
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d952cd31_95bef1ee",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-04T20:06:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5db13c98_9c65b169",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 8
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c05b3a5_25523a07",
@@ -107,6 +179,30 @@
       "writtenOn": "2023-01-03T22:00:07Z",
       "side": 1,
       "message": "This can be\n```\nguest_config.android_version_number \u003d CF_EXPECT(ReadAndroidVersionFromBootImage(cur_boot_image));\n```\n\n`CF_EXPECT` can unpack results.",
+      "range": {
+        "startLine": 586,
+        "startChar": 4,
+        "endLine": 586,
+        "endChar": 65
+      },
+      "revId": "941ab99932a21fe103020081fd4d9d29e77f82fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ba9b4a_8cdf2b79",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-04T20:06:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c05b3a5_25523a07",
       "range": {
         "startLine": 586,
         "startChar": 4,
