@@ -60,7 +60,11 @@ const std::string kKernelDestPath = "/vmlinuz";
 const std::string kInitrdDestPath = "/initrd";
 const std::string kZedbootDestPath = "/zedboot.zbi";
 const std::string kMultibootBinDestPath = "/multiboot.bin";
-const std::string kGrubConfigDestPath = "/EFI/debian/grub.cfg";
+
+// TODO(260338443) remove different variations after migrating to grub-mkimage
+const std::string kGrubDebianConfigDestPath = "/EFI/debian/grub.cfg";
+const std::string kGrubUbuntuConfigDestPath = "/EFI/ubuntu/grub.cfg";
+const std::string kGrubConfigDestPath = "/boot/grub/grub.cfg";
 
 class LinuxEspBuilder final {
  public:
