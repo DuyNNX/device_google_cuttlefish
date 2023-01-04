@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a401d7_91be17db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:49:09Z",
+      "side": 1,
+      "message": "Per the recent discussion with Roger, we will have the user specify the device name by using `--group_name` and `--instance_name` combined. We will remove the `--device_name` option.",
+      "parentUuid": "40a90489_146b2ca1",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64a39302_3aa2f027",
