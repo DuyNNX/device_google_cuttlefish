@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc78d605_0a5265b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T03:14:00Z",
+      "side": 1,
+      "message": "nit: can this be `cvd \u003cinstance\u003e env ...`?\n\n@kwstephenkim@google.com has been working an implementation documented in go/cvd-selector-name-flags\n\nIn the short term, maybe the `cvd` server can rearrange the arguments when handling `cvd ... env` to make this work.",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64a39302_3aa2f027",
@@ -31,6 +54,121 @@
       "writtenOn": "2023-01-04T01:50:55Z",
       "side": 1,
       "message": "oops, this CL is unintentionally merged due to auto-submit tag in the other CL in the same topic.\n\n@schuffelen@google.com, can you review this? if there is something to fix, I\u0027ll upload a follow-up CL(or revert it if necessary)",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d9ae6c_e7b88d76",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T03:14:00Z",
+      "side": 1,
+      "message": "Rather than hardcoding this usage, can we rely on the more comprehensive set of input parameters in `grpc_cli`, i.e. `--infile`, `--binary_input`, and the capability to read from `stdin`?\n\nWe would get this for free by passing through the rest of `argv` after the first arguments into `gflags::ParseCommandLineFlags` to make it visible to `grpc_tool.cc`.\n\nAlternatively, this could [`fork`/`exec`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d119;drc\u003d04d182dfa43f71d7be8b17ec12f3791b1a6e2a18) into `grpc_cli` to pass through all the command line arguments without getting involved in `grpc_tool.cc`\u0027s global flag state.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc19f1c2_0dbdf928",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T03:14:00Z",
+      "side": 1,
+      "message": "If there are multiple exact matches, this arbitrarily returns the first one. Same issue as the next comment.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a1b915_babf5597",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T03:14:00Z",
+      "side": 1,
+      "message": "Rather than grabbing the first matching service, can it be an error if there are multiple matching services? The error message ideally should list what all the matching services are.\n\nWould be a bit easier to follow if the code was structured like\n\n```\nstd::vector\u003cstd::string\u003e CandidateServices(const std::vector\u003cstd::string\u003e\u0026 server_address_list, const std::string\u0026 service_name) {\n...\n}\n```\n\nThen rather than use the `found` and `candidate` local variables, `HandleCallCmd` could deal with the cases of `CandidateServices` returning a vector with 0, 1, or more values.\n\nIt would also be possible to disambiguate based on the method names as a second step, but I\u0027m not sure if that is confusing from a user perspective.",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 23
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19ddec2_54138cbf",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T03:14:00Z",
+      "side": 1,
+      "message": "Because `grpc_cli` will produce structured output, maybe this should be on `stdout` rather than `stderr` to make it easier to script around.",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38d3644_472e46d4",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T03:14:00Z",
+      "side": 1,
+      "message": "Since this is a pointer, can it be `const auto*` for the sake of readability? See go/totw/44#rules-of-thumb\n\n\u003e Prefer `auto*` or `const auto*` to make pointers explicit in the code\n\nSame concern applies to `receiver` and `cmd` above, which are `char*`s.",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 13
+      },
       "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
