@@ -22,6 +22,30 @@
       },
       "revId": "621773447b69154c3deeb76a410ea0f6172b2cef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c29a089_ca1ea1cd",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-04T20:08:28Z",
+      "side": 1,
+      "message": "I\u0027ve set it so that the hack only triggers IF the gpu mode is set to auto with an explanation printed.",
+      "parentUuid": "a2efd834_094f41a7",
+      "range": {
+        "startLine": 1230,
+        "startChar": 4,
+        "endLine": 1231,
+        "endChar": 54
+      },
+      "revId": "621773447b69154c3deeb76a410ea0f6172b2cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
