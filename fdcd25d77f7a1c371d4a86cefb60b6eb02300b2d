@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ce2d92_25fefca0",
+        "filename": "host/commands/cvd/server_command_generic_impl.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:46:27Z",
+      "side": 1,
+      "message": "I think this might be better in a separate file, separate class. Unlike, say, `cvd stop`, `cvd env` has a command line option to directly identify the instance. (i.e. `cvd_internal_env \u003cinternal name\u003e call ...`.\n\nFrom the perspective of `cvd`, it should firstly read \u0026 parse the selector option that is enough to identify the instance. Then, it will check if the end-user passes the `\u003cinternal name\u003e` is passed in like `cvd --group_name\u003dfoo --instance_name\u003dbar env \u003cinternal_name\u003e call ...`.\n\nIf the user happened to pass the internal name, the driver should take a proper action. If the internal name the user passes matches the internal name `cvd` figured out, we could invoke `cvd_interna_env` with the internal name. If not match, I guess we stop doing anything but return an error. This handling is not yet common across generic command handlers. I guess we might need discussion before coding.",
+      "revId": "fdcd25d77f7a1c371d4a86cefb60b6eb02300b2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
