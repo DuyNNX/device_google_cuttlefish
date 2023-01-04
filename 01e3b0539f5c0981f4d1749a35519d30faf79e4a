@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c247496_80132758",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:24:52Z",
+      "side": 1,
+      "message": "I think.. there are two different \"names\" to identify an instance here: a (user-defined) device name and an internal name. The \"\u003ccf instance\u003e\" in Jeongik\u0027s commit message is an internal name, according to the code. The internal name is intended to be used between tools, internally. The user won\u0027t necessarily recognize the internal name. The device name is what the end-user may define or is given for the user-friendly name to identify the device: e.g. `my_cool_group-tv_instance`.\n\nThus, I think what `cvd_internal_env` should take is the internal name. Personally, this format seems to be okay:\n`cvd_internal_env \u003cinternal name for the instance\u003e call ...`\n\nHowever, the commit message and the `cvd` help message may need improvement. When the end user specifies the instance, it\u0027d be like this:\n```\ncvd --group_name\u003dmy_cool_group --instance_name\u003dtv_instance \\\n   env call \u003cother options\u003e\n```\n\nThe `cvd` driver/server/client will figure out the internal name, say, `cvd-5`, and pass it to the `cvd_internal_env`.\n\nFor now, we are forwarding the subtool\u0027s help message to the end-user of `cvd` client. I think this should be fixed. \n\nGoing back to initial discussion, I\u0027d suggest that the help message, commit message, comments, etc, of `cvd_internal_env` should use \"internal name\" instead of \"cf instance\" or \"instance name.\" Also, perhaps, the commit message about `cvd env` should be modified, I guess.",
+      "parentUuid": "fc78d605_0a5265b1",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64a39302_3aa2f027",
