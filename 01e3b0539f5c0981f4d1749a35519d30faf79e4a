@@ -108,6 +108,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "294dca41_ecdc5547",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:38:02Z",
+      "side": 1,
+      "message": "I think, generally, the order of header files does not comply with the C++ coding guideline.\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e80e2a_07afaa85",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:38:02Z",
+      "side": 1,
+      "message": "Could we use `CF_EXPECT(args.size() \u003c 3)` instead?",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24d9ae6c_e7b88d76",
         "filename": "host/commands/cvd_env/main.cc",
         "patchSetId": 5
@@ -148,6 +182,23 @@
         "endLine": 125,
         "endChar": 18
       },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063ee2ce_f2349e8e",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:38:02Z",
+      "side": 1,
+      "message": "This could be simply:\n `if (!Contains(service_list, service_name))`\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/contains.h;drc\u003ddb878c5284815e0c7a5737c76a98e3dde6403792;l\u003d107",
       "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -217,6 +268,23 @@
         "endLine": 175,
         "endChar": 13
       },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44d8229_512cf84d",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-04T19:38:02Z",
+      "side": 1,
+      "message": "Also, this could be:\n`if (!Contains(commandMap, cmd))`\n\nAlso, I guess the name might be better if it is `command_map` as it\u0027s a local variable.",
       "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
