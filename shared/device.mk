@@ -403,6 +403,10 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@latest-service.clearkey \
     android.hardware.drm@latest-service.widevine
 
+# Direct access HAL
+PRODUCT_PACKAGES +=\
+    android.hardware.identity-service.directaccess
+
 #
 # Confirmation UI HAL
 #

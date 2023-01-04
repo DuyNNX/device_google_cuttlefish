@@ -1,0 +1,7 @@
+type hal_identity_directaccess, domain;
+hal_server_domain(hal_identity_directaccess, hal_identity)
+
+type hal_identity_directaccess_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_identity_directaccess)
+
+
