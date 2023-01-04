@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75177cee_e51d7bf7",
+        "filename": "host/libs/config/esp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T19:39:21Z",
+      "side": 1,
+      "message": "Can these additional directories go in `PassGrubConfig` as well so it\u0027s clearer that they\u0027re associated with the temporary code and will be removed as part of b/260338443?",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "86c2bb9e20ee227a632af5eeb64af38dc87d6eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4608480_2125d8a4",
+        "filename": "host/libs/config/esp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T19:39:21Z",
+      "side": 1,
+      "message": "Rather than defining something with an [output parameter](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs)\n\n\u003e The output of a C++ function is naturally provided via a return value and sometimes via output parameters (or in/out parameters).\n\u003e \n\u003e Prefer using return values over output parameters: they improve readability, and often provide the same or better performance.\n\nwhat do you think of making it possible to merge `EspBuilder` types and changing this function to return a complete `EspBuilder`?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 69
+      },
+      "revId": "86c2bb9e20ee227a632af5eeb64af38dc87d6eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3014fd1_5146b03b",
+        "filename": "host/libs/config/esp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-04T19:39:21Z",
+      "side": 1,
+      "message": "Can these be `static constexpr char[]`?\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) writes\n\n\u003e Objects with static storage duration are forbidden unless they are trivially destructible. Informally this means that the destructor does not do anything, even taking member and base destructors into account. More formally it means that the type has no user-defined or virtual destructor and that all bases and non-static members are trivially destructible.\n\nWhich can be onerous sometimes, but it\u0027s not too bad to replace `std::string` with `constexpr char[]`.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "86c2bb9e20ee227a632af5eeb64af38dc87d6eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
