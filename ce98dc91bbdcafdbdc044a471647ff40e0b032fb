@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3711aa_0a661691",
+        "filename": "tools/copyright_bot/copyright_bot.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-05T22:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1766598_746c8ae1",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25eec072_a1aa06a2",
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdec2f04_97bc66a8",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-05T22:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da205bd1_6c467771",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbf5845_cdd87074",
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b771c33b_95a519ad",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-05T22:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbf5845_cdd87074",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 118
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3fceb59_6ec9f5b1",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-01-05T20:39:13Z",
       "side": 1,
       "message": "Would it be possible to use a more distinct pattern here? [Android Code Search](https://cs.android.com/search?q\u003dYYYY%20case:yes) shows some uses of the sequence `YYYY`, including a few cases as part of an [identifier](https://cs.android.com/android/platform/superproject/+/master:external/igt-gpu-tools/assembler/brw_reg.h;l\u003d76;drc\u003d4ca1a04b859ed039a41d46891a3019d953ab1dc2).\n\nSomething longer like `COPYRIGHT_BOT_INSERT_COPYRIGHT_YEAR_HERE` would be less likely to produce conflicts.",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49fad24_de740efb",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-05T22:06:31Z",
+      "side": 1,
+      "message": "actually YYYY is a local tag that I created in the template text files , so I don\u0027t see conflict for it since it is not a search in the android code search.",
+      "parentUuid": "f3fceb59_6ec9f5b1",
       "range": {
         "startLine": 20,
         "startChar": 22,
