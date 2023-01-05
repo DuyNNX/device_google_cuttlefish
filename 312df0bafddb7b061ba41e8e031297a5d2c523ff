@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2df99a_b8920a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109308
+      },
+      "writtenOn": "2023-01-05T18:47:06Z",
+      "side": 1,
+      "message": "PTAL. Feel free to suggest more (or fewer) owners.",
+      "revId": "312df0bafddb7b061ba41e8e031297a5d2c523ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
