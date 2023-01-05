@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1766598_746c8ae1",
+        "filename": "tools/copyright_bot/copyright_bot.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T20:39:13Z",
+      "side": 1,
+      "message": "nit: This script was written in 2023 right?",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25eec072_a1aa06a2",
+        "filename": "tools/copyright_bot/copyright_bot.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T20:39:13Z",
+      "side": 1,
+      "message": "This requires the script is always run with the working directory being directory containing `copyright_fixer.sh`. Would it be possible to instead dynamically get the [runtime directory of the script](https://stackoverflow.com/a/1638397)?",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da205bd1_6c467771",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T20:39:13Z",
+      "side": 1,
+      "message": "nit: 2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbf5845_cdd87074",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T20:39:13Z",
+      "side": 1,
+      "message": "Comment from a previous version of the script?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 118
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fceb59_6ec9f5b1",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T20:39:13Z",
+      "side": 1,
+      "message": "Would it be possible to use a more distinct pattern here? [Android Code Search](https://cs.android.com/search?q\u003dYYYY%20case:yes) shows some uses of the sequence `YYYY`, including a few cases as part of an [identifier](https://cs.android.com/android/platform/superproject/+/master:external/igt-gpu-tools/assembler/brw_reg.h;l\u003d76;drc\u003d4ca1a04b859ed039a41d46891a3019d953ab1dc2).\n\nSomething longer like `COPYRIGHT_BOT_INSERT_COPYRIGHT_YEAR_HERE` would be less likely to produce conflicts.",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390ee1fa_addeb9eb",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T20:39:13Z",
+      "side": 1,
+      "message": "This is likely what caused the replaced shell scripts to be [non-executable](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2374411/5..9//COMMIT_MSG#b7).\n\nBased on [this answer](https://unix.stackexchange.com/questions/43605/how-do-i-copy-a-folder-keeping-owners-and-permissions-intact), it looks like [`chmod --reference\u003d$file_name tempfile`](https://man7.org/linux/man-pages/man1/chmod.1.html) should work to copy over file access settings. There is also [`chown --reference`](https://man7.org/linux/man-pages/man1/chown.1.html) and [`chgrp --reference`](https://man7.org/linux/man-pages/man1/chgrp.1.html).",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
