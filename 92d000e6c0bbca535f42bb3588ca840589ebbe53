@@ -52,6 +52,24 @@
       "parentUuid": "15458af7_4008780e",
       "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b4b909_8a950e8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-01-05T04:52:10Z",
+      "side": 1,
+      "message": "We need this CL on both aosp-master and android12 gsi branch in order for OTA tests to pass. It is OK to submit this CL first, but if we submit the aosp-master CL before android12-gsi one, OTA test will fail.",
+      "parentUuid": "70964483_08509e28",
+      "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
