@@ -22,6 +22,30 @@
       },
       "revId": "3ddcab6622d9363e6eab2cb3de95de44dce9bd88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5f685a_4ef5b294",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-05T00:29:46Z",
+      "side": 1,
+      "message": "Will do this in a follow up change in the interest of landing this stack.",
+      "parentUuid": "0fef5ff8_6127e882",
+      "range": {
+        "startLine": 426,
+        "startChar": 61,
+        "endLine": 426,
+        "endChar": 71
+      },
+      "revId": "3ddcab6622d9363e6eab2cb3de95de44dce9bd88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
