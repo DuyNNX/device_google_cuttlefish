@@ -203,4 +203,33 @@ TEST_F(CvdIdAllocatorTest, Reclaim) {
               *take_after_reclaim_5_12_result);
 }
 
+TEST(CvdIdAllocatorExpandTest, Expand) {
+  std::vector<unsigned> inputs{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+  auto allocator = UniqueResourceAllocator<unsigned>::New(inputs);
+  if (!allocator) {
+    GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
+  }
+  std::vector<unsigned> expected_return_from_expand{2, 4, 6, 8};
+  auto hold_6_to_10_result = allocator->TakeRange(6, 11);
+  if (!hold_6_to_10_result.ok() || !(*hold_6_to_10_result)) {
+    GTEST_SKIP() << "TakeRange(6, 11) failed but it's not what is tested here";
+  }
+
+  auto expand =
+      allocator->ExpandPool(std::vector<unsigned>{2, 4, 6, 8, 12, 14});
+  auto take_12_result = allocator->Take(12);
+  auto take_14_result = allocator->Take(14);
+  auto take_6_result = allocator->Take(6);
+
+  // no weird error
+  ASSERT_TRUE(take_12_result.ok());
+  ASSERT_TRUE(take_14_result.ok());
+  ASSERT_TRUE(take_6_result.ok());
+  // test if expansion and allocation works
+  ASSERT_EQ(expand, expected_return_from_expand);
+  ASSERT_TRUE(*take_12_result);
+  ASSERT_TRUE(*take_14_result);
+  ASSERT_FALSE(*take_6_result);
+}
+
 }  // namespace cuttlefish
