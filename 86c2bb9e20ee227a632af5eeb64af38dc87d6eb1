@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26ebee87_98f26ff0",
+        "filename": "host/libs/config/esp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T23:16:58Z",
+      "side": 1,
+      "message": "Sample code: https://godbolt.org/z/xEPfM1M8n",
+      "parentUuid": "08a504f4_17f0afcb",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 69
+      },
+      "revId": "86c2bb9e20ee227a632af5eeb64af38dc87d6eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3014fd1_5146b03b",
         "filename": "host/libs/config/esp.h",
         "patchSetId": 2
