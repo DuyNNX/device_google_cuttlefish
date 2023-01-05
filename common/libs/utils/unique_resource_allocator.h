@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "common/libs/utils/contains.h"
+#include "common/libs/utils/result.h"
 
 namespace cuttlefish {
 
@@ -63,27 +64,27 @@ class UniqueResourceAllocator {
 
     ~Reservation() {
       if (resource_pool_) {
-        resource_pool_->Reclaim(std::move(resource_));
+        resource_pool_->Reclaim(*resource_);
       }
     }
-    const T& Get() const { return resource_; }
+    const T& Get() const { return *resource_; }
 
    private:
-    Reservation(UniqueResourceAllocator& resource_pool, T&& resource)
+    Reservation(UniqueResourceAllocator& resource_pool, const T& resource)
         : resource_pool_(std::addressof(resource_pool)),
-          resource_(std::move(resource)) {}
+          resource_(std::addressof(resource)) {}
     /*
      * Once this Reservation is std::move-ed out to other object,
      * resource_pool_ should be invalidated, and resource_ shouldn't
      * be tried to be returned to the invalid resource_pool_
      */
     UniqueResourceAllocator* resource_pool_;
-    T resource_;
+    const T* resource_;
   };
 
   struct ReservationHash {
     std::size_t operator()(const Reservation& resource_wrapper) const {
-      return std::hash<T>()(resource_wrapper.Get());
+      return std::hash<const T*>()(std::addressof(resource_wrapper.Get()));
     }
   };
   using ReservationSet = std::unordered_set<Reservation, ReservationHash>;
@@ -103,18 +104,18 @@ class UniqueResourceAllocator {
     return std::unique_ptr<UniqueResourceAllocator>(new_allocator);
   }
 
-  std::optional<Reservation> UniqueItem() {
+  Result<std::optional<Reservation>> UniqueItem() {
     std::lock_guard<std::mutex> lock(mutex_);
     if (available_resources_.empty()) {
       return std::nullopt;
     }
     auto itr = available_resources_.begin();
-    Reservation r(*this, RemoveFromPool(itr));
+    Reservation r(*this, *(CF_EXPECT(RemoveFromPool(itr))));
     return {std::move(r)};
   }
 
   // gives n unique integers from the pool, and then remove them from the pool
-  std::optional<ReservationSet> UniqueItems(const int n) {
+  Result<std::optional<ReservationSet>> UniqueItems(const int n) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (n <= 0 || available_resources_.size() < n) {
       return std::nullopt;
@@ -122,13 +123,14 @@ class UniqueResourceAllocator {
     ReservationSet result;
     for (int i = 0; i < n; i++) {
       auto itr = available_resources_.begin();
-      result.insert(Reservation{*this, RemoveFromPool(itr)});
+      result.insert(Reservation{*this, *(CF_EXPECT(RemoveFromPool(itr)))});
     }
     return {std::move(result)};
   }
 
   template <typename V = T>
-  std::enable_if_t<std::is_integral<V>::value, std::optional<ReservationSet>>
+  std::enable_if_t<std::is_integral<V>::value,
+                   Result<std::optional<ReservationSet>>>
   UniqueConsecutiveItems(const int n) {
     static_assert(std::is_same<T, V>::value);
     std::lock_guard<std::mutex> lock(mutex_);
@@ -139,7 +141,7 @@ class UniqueResourceAllocator {
     for (const auto& available_resource : available_resources_) {
       auto start_inclusive = available_resource;
       auto resources_opt =
-          TakeRangeInternal(start_inclusive, start_inclusive + n);
+          CF_EXPECT(TakeRangeInternal(start_inclusive, start_inclusive + n));
       if (!resources_opt) {
         continue;
       }
@@ -150,18 +152,18 @@ class UniqueResourceAllocator {
 
   // takes t if available
   // returns false if not available or not in the pool at all
-  std::optional<Reservation> Take(const T& t) {
+  Result<std::optional<Reservation>> Take(const T& t) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!Contains(available_resources_, t)) {
       return std::nullopt;
     }
     auto itr = available_resources_.find(t);
-    Reservation resource{*this, RemoveFromPool(itr)};
+    Reservation resource{*this, *(CF_EXPECT(RemoveFromPool(itr)))};
     return resource;
   }
 
   template <typename Container>
-  std::optional<ReservationSet> TakeAll(const Container& ts) {
+  Result<std::optional<ReservationSet>> TakeAll(const Container& ts) {
     std::lock_guard<std::mutex> lock(mutex_);
     for (const auto& t : ts) {
       if (!Contains(available_resources_, t)) {
@@ -171,7 +173,7 @@ class UniqueResourceAllocator {
     ReservationSet resources;
     for (const auto& t : ts) {
       auto itr = available_resources_.find(t);
-      resources.insert(Reservation{*this, RemoveFromPool(itr)});
+      resources.insert(Reservation{*this, *(CF_EXPECT(RemoveFromPool(itr)))});
     }
     return resources;
   }
@@ -183,11 +185,13 @@ class UniqueResourceAllocator {
    * returns false.
    */
   template <typename V = T>
-  std::enable_if_t<std::is_integral<V>::value, std::optional<ReservationSet>>
+  std::enable_if_t<std::is_integral<V>::value,
+                   Result<std::optional<ReservationSet>>>
   TakeRange(const T& start_inclusive, const T& end_exclusive) {
     static_assert(std::is_same<T, V>::value);
     std::lock_guard<std::mutex> lock(mutex_);
-    return TakeRangeInternal(start_inclusive, end_exclusive);
+    auto ret_opt = CF_EXPECT(TakeRangeInternal(start_inclusive, end_exclusive));
+    return ret_opt;
   }
 
  private:
@@ -200,9 +204,21 @@ class UniqueResourceAllocator {
   }
 
   // only called by the destructor of Reservation
-  void Reclaim(T&& t) {
+  // harder to use Result as this is called by destructors only
+  void Reclaim(const T& t) {
     std::lock_guard<std::mutex> lock(mutex_);
-    available_resources_.insert(std::move(t));
+    if (!Contains(allocated_resources_, t)) {
+      if (!Contains(available_resources_, t)) {
+        LOG(ERROR) << "The resource " << t << " does not belong to this pool";
+        return;
+      }
+      // already reclaimed.
+      return;
+    }
+    auto itr = allocated_resources_.find(t);
+    T tmp = std::move(*itr);
+    allocated_resources_.erase(itr);
+    available_resources_.insert(std::move(tmp));
   }
 
   /*
@@ -212,7 +228,8 @@ class UniqueResourceAllocator {
    * returns false.
    */
   template <typename V = T>
-  std::enable_if_t<std::is_integral<V>::value, std::optional<ReservationSet>>
+  std::enable_if_t<std::is_integral<V>::value,
+                   Result<std::optional<ReservationSet>>>
   TakeRangeInternal(const T& start_inclusive, const T& end_exclusive) {
     static_assert(std::is_same<T, V>::value);
     for (auto cursor = start_inclusive; cursor < end_exclusive; cursor++) {
@@ -223,18 +240,32 @@ class UniqueResourceAllocator {
     ReservationSet resources;
     for (auto cursor = start_inclusive; cursor < end_exclusive; cursor++) {
       auto itr = available_resources_.find(cursor);
-      resources.insert(Reservation{*this, RemoveFromPool(itr)});
+      resources.insert(Reservation{*this, *(CF_EXPECT(RemoveFromPool(itr)))});
     }
     return resources;
   }
 
-  // make sure that itr belongs to the available_resources_
-  T RemoveFromPool(const typename std::unordered_set<T>::iterator itr) {
-    T copied = std::move(*itr);
+  /*
+   * Moves *itr from available_resources_ to allocated_resources_, and returns
+   * the pointer of the object in the allocated_resources_. The pointer is never
+   * nullptr as it is std::addressof(an object in the unordered_set buffer).
+   *
+   */
+  Result<const T*> RemoveFromPool(
+      const typename std::unordered_set<T>::iterator itr) {
+    CF_EXPECT(
+        Contains(available_resources_, *itr),
+        "The item in the given iterator \"itr\" does not exist in the pool.");
+    T tmp = std::move(*itr);
     available_resources_.erase(itr);
-    return copied;
+    auto [new_itr, success] = allocated_resources_.insert(std::move(tmp));
+    CF_EXPECT((success == true),
+              "The item in the given iterator \"itr\" was duplicated"
+                  << " in the available set and the allocated set.");
+    return std::addressof(*new_itr);
   }
   std::unordered_set<T> available_resources_;
+  std::unordered_set<T> allocated_resources_;
   std::mutex mutex_;
 };
 

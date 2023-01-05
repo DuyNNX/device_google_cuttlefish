@@ -157,10 +157,11 @@ CreationAnalyzer::AnalyzeInstanceIdsWithLockInternal() {
   // In this case, the user may expect the instance id to be 1+
   using ReservationSet = UniqueResourceAllocator<unsigned>::ReservationSet;
   std::optional<ReservationSet> allocated_ids =
-      unique_id_allocator->TakeRange(1, 1 + n_instances);
+      CF_EXPECT(unique_id_allocator->TakeRange(1, 1 + n_instances));
   if (!allocated_ids) {
     // We could not allocate [1, 1 + n -1]. Try, [k, k + n - 1]
-    allocated_ids = unique_id_allocator->UniqueConsecutiveItems(n_instances);
+    allocated_ids =
+        CF_EXPECT(unique_id_allocator->UniqueConsecutiveItems(n_instances));
   }
   CF_EXPECT(allocated_ids != std::nullopt, "Unique ID allocation failed.");
 

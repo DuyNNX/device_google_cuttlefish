@@ -33,12 +33,17 @@ TEST_P(OneEachTest, GetAnyAvailableOne) {
 
   std::vector<Reservation> allocated;
   for (int i = 0; i < resources.size(); i++) {
-    auto id_opt = allocator->UniqueItem();
+    auto id_opt_result = allocator->UniqueItem();
+    // no weird errors
+    ASSERT_TRUE(id_opt_result.ok());
+    auto id_opt = std::move(*id_opt_result);
+    // test if resources are allocated
     ASSERT_TRUE(id_opt);
     ASSERT_TRUE(Contains(expected_ids, id_opt->Get()));
     allocated.emplace_back(std::move(*id_opt));
   }
-  ASSERT_FALSE(allocator->UniqueItem());
+  auto id_opt_result = allocator->UniqueItem();
+  ASSERT_TRUE(id_opt_result.ok() && (*id_opt_result == std::nullopt));
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -54,11 +59,16 @@ TEST_F(CvdIdAllocatorTest, ClaimAll) {
   }
 
   // request inputs.size() items
-  auto allocated_items_opt = allocator->UniqueItems(inputs.size());
+  auto allocated_items_opt_result = allocator->UniqueItems(inputs.size());
+  // no weird errors
+  ASSERT_TRUE(allocated_items_opt_result.ok());
+  // test if resources are allocated
+  auto allocated_items_opt = std::move(*allocated_items_opt_result);
   ASSERT_TRUE(allocated_items_opt);
   ASSERT_EQ(allocated_items_opt->size(), inputs.size());
   // did it claim all?
-  ASSERT_FALSE(allocator->UniqueItem());
+  auto extra_item_result = allocator->UniqueItem();
+  ASSERT_TRUE(extra_item_result.ok() && (*extra_item_result == std::nullopt));
 }
 
 TEST_F(CvdIdAllocatorTest, StrideBeyond) {
@@ -68,17 +78,24 @@ TEST_F(CvdIdAllocatorTest, StrideBeyond) {
     GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
   }
 
-  auto three_opt = allocator->UniqueItems(3);
-  auto four_opt = allocator->UniqueItems(4);
-  auto five_opt = allocator->UniqueItems(5);
-  auto two_opt = allocator->UniqueItems(2);
-  auto another_two_opt = allocator->UniqueItems(2);
+  auto three_opt_result = allocator->UniqueItems(3);
+  auto four_opt_result = allocator->UniqueItems(4);
+  auto five_opt_result = allocator->UniqueItems(5);
+  auto two_opt_result = allocator->UniqueItems(2);
+  auto another_two_opt_result = allocator->UniqueItems(2);
 
-  ASSERT_TRUE(three_opt);
-  ASSERT_TRUE(four_opt);
-  ASSERT_FALSE(five_opt);
-  ASSERT_TRUE(two_opt);
-  ASSERT_FALSE(another_two_opt);
+  // no weird errors
+  ASSERT_TRUE(three_opt_result.ok());
+  ASSERT_TRUE(four_opt_result.ok());
+  ASSERT_TRUE(five_opt_result.ok());
+  ASSERT_TRUE(two_opt_result.ok());
+  ASSERT_TRUE(another_two_opt_result.ok());
+  // test if resources are allocated
+  ASSERT_TRUE(*three_opt_result);
+  ASSERT_TRUE(*four_opt_result);
+  ASSERT_FALSE(*five_opt_result);
+  ASSERT_TRUE(*two_opt_result);
+  ASSERT_FALSE(*another_two_opt_result);
 }
 
 TEST_F(CvdIdAllocatorTest, Consecutive) {
@@ -88,17 +105,20 @@ TEST_F(CvdIdAllocatorTest, Consecutive) {
     GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
   }
 
-  auto four_consecutive = allocator->UniqueConsecutiveItems(4);
-  auto three_consecutive = allocator->UniqueConsecutiveItems(3);
-  auto another_three_consecutive = allocator->UniqueConsecutiveItems(3);
-  auto two_consecutive = allocator->UniqueConsecutiveItems(2);
+  auto four_consecutive_result = allocator->UniqueConsecutiveItems(4);
+  auto three_consecutive_result = allocator->UniqueConsecutiveItems(3);
+  auto another_three_consecutive_result = allocator->UniqueConsecutiveItems(3);
+  auto two_consecutive_result = allocator->UniqueConsecutiveItems(2);
 
-  ASSERT_TRUE(four_consecutive);
-  ASSERT_TRUE(three_consecutive);
-  ASSERT_FALSE(another_three_consecutive);
-  ASSERT_TRUE(two_consecutive);
+  ASSERT_TRUE(four_consecutive_result.ok() && *four_consecutive_result);
+  ASSERT_TRUE(three_consecutive_result.ok() && *three_consecutive_result);
+  ASSERT_TRUE(another_three_consecutive_result.ok());
+  ASSERT_FALSE(*another_three_consecutive_result);
+  ASSERT_TRUE(two_consecutive_result.ok() && *two_consecutive_result);
   // it's empty
-  ASSERT_FALSE(allocator->UniqueItem()) << "one or more left";
+  auto expected_empty_result = allocator->UniqueItem();
+  ASSERT_TRUE(expected_empty_result.ok());
+  ASSERT_FALSE(*expected_empty_result) << "one or more left";
 }
 
 TEST_F(CvdIdAllocatorTest, Take) {
@@ -108,14 +128,15 @@ TEST_F(CvdIdAllocatorTest, Take) {
     GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
   }
 
-  auto four = allocator->Take(4);
-  auto nine = allocator->Take(9);
+  auto four_result = allocator->Take(4);
+  auto nine_result = allocator->Take(9);
   // wrong
-  auto twenty = allocator->Take(20);
+  auto twenty_result = allocator->Take(20);
 
-  ASSERT_TRUE(four);
-  ASSERT_TRUE(nine);
-  ASSERT_FALSE(twenty);
+  ASSERT_TRUE(four_result.ok() && *four_result);
+  ASSERT_TRUE(nine_result.ok() && *nine_result);
+  ASSERT_TRUE(twenty_result.ok());
+  ASSERT_FALSE(*twenty_result);
 }
 
 TEST_F(CvdIdAllocatorTest, TakeAll) {
@@ -125,15 +146,23 @@ TEST_F(CvdIdAllocatorTest, TakeAll) {
     GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
   }
 
-  auto take_4_5_11 = allocator->TakeAll<std::vector<unsigned>>({4, 5, 11});
-  auto take_4_5_10 = allocator->TakeAll<std::vector<unsigned>>({4, 5, 10});
-  auto take_9_10 = allocator->TakeAll<std::vector<unsigned>>({9, 10});
-  auto take_9 = allocator->TakeAll<std::vector<unsigned>>({9});
+  auto take_4_5_11_result =
+      allocator->TakeAll<std::vector<unsigned>>({4, 5, 11});
+  auto take_4_5_10_result =
+      allocator->TakeAll<std::vector<unsigned>>({4, 5, 10});
+  auto take_9_10_result = allocator->TakeAll<std::vector<unsigned>>({9, 10});
+  auto take_9_result = allocator->TakeAll<std::vector<unsigned>>({9});
 
-  ASSERT_FALSE(take_4_5_11);
-  ASSERT_TRUE(take_4_5_10);
-  ASSERT_FALSE(take_9_10);
-  ASSERT_TRUE(take_9);
+  // no weird errors
+  ASSERT_TRUE(take_4_5_11_result.ok());
+  ASSERT_TRUE(take_4_5_10_result.ok());
+  ASSERT_TRUE(take_9_10_result.ok());
+  ASSERT_TRUE(take_9_result.ok());
+  // test if resources are allocated
+  ASSERT_FALSE(*take_4_5_11_result);
+  ASSERT_TRUE(*take_4_5_10_result);
+  ASSERT_FALSE(*take_9_10_result);
+  ASSERT_TRUE(*take_9_result);
 }
 
 TEST_F(CvdIdAllocatorTest, TakeRange) {
@@ -143,12 +172,16 @@ TEST_F(CvdIdAllocatorTest, TakeRange) {
     GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
   }
 
-  auto take_range_5_12 = allocator->TakeRange(5, 12);
+  auto take_range_5_12_result = allocator->TakeRange(5, 12);
   // shall fail as 3 is missing
-  auto take_range_2_4 = allocator->TakeRange(2, 4);
+  auto take_range_2_4_result = allocator->TakeRange(2, 4);
 
-  ASSERT_TRUE(take_range_5_12);
-  ASSERT_FALSE(take_range_2_4);
+  // no weird errors
+  ASSERT_TRUE(take_range_5_12_result.ok());
+  ASSERT_TRUE(take_range_2_4_result.ok());
+  // test if resources are allocated
+  ASSERT_TRUE(*take_range_5_12_result);
+  ASSERT_FALSE(*take_range_2_4_result);
 }
 
 TEST_F(CvdIdAllocatorTest, Reclaim) {
@@ -158,13 +191,16 @@ TEST_F(CvdIdAllocatorTest, Reclaim) {
     GTEST_SKIP() << "Memory allocation failed but we aren't testing it.";
   }
   {
-    auto take_range_5_12 = allocator->TakeRange(5, 12);
-
-    ASSERT_TRUE(take_range_5_12);
-    ASSERT_FALSE(allocator->TakeRange(5, 12));
+    auto take_range_5_12_result = allocator->TakeRange(5, 12);
+    ASSERT_TRUE(take_range_5_12_result.ok() && *take_range_5_12_result);
+    auto take_again_range_5_12_result = allocator->TakeRange(5, 12);
+    ASSERT_TRUE(take_again_range_5_12_result.ok());
+    ASSERT_FALSE(*take_again_range_5_12_result);
   }
   // take_range_5_12 went out of scope, so resources were reclaimed
-  ASSERT_TRUE(allocator->TakeRange(5, 12));
+  auto take_after_reclaim_5_12_result = allocator->TakeRange(5, 12);
+  ASSERT_TRUE(take_after_reclaim_5_12_result.ok() &&
+              *take_after_reclaim_5_12_result);
 }
 
 }  // namespace cuttlefish
