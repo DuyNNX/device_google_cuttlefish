@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6323a5_0bdd64e9",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-05T18:31:48Z",
+      "side": 1,
+      "message": "Added static.",
+      "parentUuid": "4d49cf2a_962be3bd",
+      "range": {
+        "startLine": 315,
+        "startChar": 32,
+        "endLine": 315,
+        "endChar": 48
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27abbcdf_6bd75956",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-03T21:29:45Z",
       "side": 1,
       "message": "Would it be simpler to `LOG(FATAL)` here instead of using the `no_assigned_value` boolean? Not sure I understand the purpose of this variable. Is it to make it easy to access `args` at a neighboring value without additional bound checking?",
+      "range": {
+        "startLine": 340,
+        "startChar": 8,
+        "endLine": 340,
+        "endChar": 33
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9ebf14_6b89fd2a",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-05T18:31:48Z",
+      "side": 1,
+      "message": "Right. Originally, I thought there are gFlag bool cases which don\u0027t have assign value. But I think we don\u0027t have this kind of input in custom_action flag.",
+      "parentUuid": "27abbcdf_6bd75956",
       "range": {
         "startLine": 340,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4963fe92_cb602e12",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-05T18:31:48Z",
+      "side": 1,
+      "message": "Tested and it will be sent empty string \"\" into parser. It will behave same result and \"unseet\" if I combined with another CL aosp/2374890.\n\nIf I don\u0027t combine with another CL, then this empty string input \"\" will be just ignore, treated as default, done in this part of code: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/custom_actions.cpp;l\u003d256-272.\n\nTested command:\n 6189  [2023-01-05 10:13:15 -0800] launch_cvd -num_instances\u003d2 --custom_action_config\u003d\"unset\" --custom_action_config\u003d\"/scratch/test_action_config.json\"\n 6190  [2023-01-05 10:14:11 -0800] launch_cvd -num_instances\u003d2 --custom_action_config\u003d\"/scratch/test_action_config.json\" --custom_action_config\u003d\"unset\"\n 6191  [2023-01-05 10:15:38 -0800] launch_cvd -num_instances\u003d2 --custom_action_config\u003d\"\" --custom_action_config\u003d\"/scratch/test_action_config.json\"\n 6192  [2023-01-05 10:16:30 -0800] launch_cvd -num_instances\u003d2 --custom_action_config\u003d\"/scratch/test_action_config.json\" --custom_action_config\u003d\"\"\n\n\nI also added one more line debug message to print the push_back flags, it just push back empty string.\nlaunch_cvd I 01-05 10:30:15 3182310 3182310 flag_forwarder.cc:364] test567, subprocess_argv.push_back: --custom_action_config\u003d\nlaunch_cvd I 01-05 10:30:15 3182310 3182310 flag_forwarder.cc:364] test567, subprocess_argv.push_back: --custom_action_config\u003d/scratch/test_action_config.json\n\nlaunch_cvd I 01-05 10:27:56 3179714 3179714 flag_forwarder.cc:364] test567, subprocess_argv.push_back: --custom_action_config\u003dunset\nlaunch_cvd I 01-05 10:27:56 3179714 3179714 flag_forwarder.cc:364] test567, subprocess_argv.push_back: --custom_action_config\u003d/scratch/test_action_config.json",
+      "parentUuid": "3d2c4717_102e6023",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 75
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b845d3da_d410ae97",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-03T21:29:45Z",
       "side": 1,
       "message": "Can this use [`cuttlefish::Contains`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/contains.h;l\u003d26;drc\u003d15f4a39075d633472b5ec843e3c11ed5f3224895)?",
+      "range": {
+        "startLine": 361,
+        "startChar": 10,
+        "endLine": 362,
+        "endChar": 66
+      },
+      "revId": "39fc752207551d7767952327fddf29d6b3fde417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fd5a68_c90df635",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-05T18:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b845d3da_d410ae97",
       "range": {
         "startLine": 361,
         "startChar": 10,
