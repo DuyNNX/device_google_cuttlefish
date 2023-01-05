@@ -36,6 +36,7 @@ struct AttestationIds {
   std::vector<uint8_t> meid;
   std::vector<uint8_t> manufacturer;
   std::vector<uint8_t> model;
+  std::vector<uint8_t> second_imei;
 };
 
 class TpmAttestationRecordContext : public keymaster::AttestationContext {
