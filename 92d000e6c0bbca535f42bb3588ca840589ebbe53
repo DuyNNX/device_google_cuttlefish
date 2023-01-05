@@ -34,6 +34,24 @@
       "parentUuid": "558d8887_8569e056",
       "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70964483_08509e28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2023-01-05T04:48:30Z",
+      "side": 1,
+      "message": "I have the same question. Why is this needed? And I noticed that the CL on aosp-master (aosp/2357642) has been reverted. Is it a concern here?",
+      "parentUuid": "15458af7_4008780e",
+      "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
