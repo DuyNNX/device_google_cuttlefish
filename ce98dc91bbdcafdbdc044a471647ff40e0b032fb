@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fd5b55_4a3a9305",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T22:11:57Z",
+      "side": 1,
+      "message": "Ah that\u0027s a good point, I thought it was being applied to the input files but you\u0027re right that `sed` only applied to the template contents.",
+      "parentUuid": "f49fad24_de740efb",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390ee1fa_addeb9eb",
