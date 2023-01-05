@@ -112,6 +112,11 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
         attestation->push_back(entry);
         break;
 
+      case KM_TAG_ATTESTATION_ID_SECOND_IMEI:
+        found_mismatch |= !matchAttestationId(entry.blob, ids.second_imei);
+        attestation->push_back(entry);
+        break;
+
       default:
         // Ignore non-ID tags.
         break;
@@ -184,6 +189,8 @@ keymaster_error_t TpmAttestationRecordContext::SetAttestationIds(
   attestation_ids_.manufacturer.assign(request.manufacturer.begin(),
                                        request.manufacturer.end());
   attestation_ids_.model.assign(request.model.begin(), request.model.end());
+  attestation_ids_.second_imei.assign(request.second_imei.begin(),
+                                      request.second_imei.end());
 
   return KM_ERROR_OK;
 }
