@@ -16,6 +16,24 @@
       "message": "Why does this need to be backported? I also believe you\u0027re missing the build directions in the BoardConfig.mk in this branch.",
       "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15458af7_4008780e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-05T00:54:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "558d8887_8569e056",
+      "revId": "92d000e6c0bbca535f42bb3588ca840589ebbe53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
