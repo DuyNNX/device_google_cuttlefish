@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844457a2_01f014c7",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-05T23:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5e3bdb_b4092650",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 66
+      },
+      "revId": "c48d5305ee3024f6ed05b3fa4faab36e4d45156f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192de9b0_349b8ee0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3246744b_f04c47d6",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-05T23:58:18Z",
+      "side": 1,
+      "message": "Thank you for the code review. As the parent CL has been implemented totally differently per our conversation in the chat, I\u0027d mark all the other comments here as \"resolved.\"",
+      "parentUuid": "192de9b0_349b8ee0",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 38
+      },
+      "revId": "c48d5305ee3024f6ed05b3fa4faab36e4d45156f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46c1f2f_f3662170",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-21T03:21:54Z",
       "side": 1,
       "message": "This could race with the move assignment operator of `Reservation`, which (at patchset #4 of aosp/2363282) reassigns `resource_` without locking.",
+      "range": {
+        "startLine": 292,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 30
+      },
+      "revId": "c48d5305ee3024f6ed05b3fa4faab36e4d45156f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8410355d_164e876d",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-05T23:58:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c46c1f2f_f3662170",
       "range": {
         "startLine": 292,
         "startChar": 6,
