@@ -144,6 +144,9 @@ bool RemoteKeymaster::Initialize() {
   // value.
   std::string imei_value = "867400022047199";
   request.imei.Reinitialize(imei_value.data(), imei_value.size());
+  std::string second_imei_value = "867400022047199";
+  request.second_imei.Reinitialize(second_imei_value.data(),
+                                   second_imei_value.size());
 
   request.brand.Reinitialize(brand_prop_value.data(), brand_prop_value.size());
   request.device.Reinitialize(device_prop_value.data(),
