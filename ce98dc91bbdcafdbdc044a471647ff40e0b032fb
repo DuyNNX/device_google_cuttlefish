@@ -305,6 +305,30 @@
       },
       "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965b7d05_e8104a95",
+        "filename": "tools/copyright_bot/copyright_fixer.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-05T23:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcf7581_96cf6f44",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
