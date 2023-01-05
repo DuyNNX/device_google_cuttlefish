@@ -70,6 +70,8 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
     AuthorizationSet* attestation) const {
   const AttestationIds& ids = attestation_ids_;
   bool found_mismatch = false;
+  bool first_imei_exists = false;
+  bool second_imei_exists = false;
   for (auto& entry : attestation_params) {
     switch (entry.tag) {
       case KM_TAG_ATTESTATION_ID_BRAND:
@@ -95,6 +97,7 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
       case KM_TAG_ATTESTATION_ID_IMEI:
         found_mismatch |= !matchAttestationId(entry.blob, ids.imei);
         attestation->push_back(entry);
+        first_imei_exists = true;
         break;
 
       case KM_TAG_ATTESTATION_ID_MEID:
@@ -112,6 +115,12 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
         attestation->push_back(entry);
         break;
 
+      case KM_TAG_ATTESTATION_ID_SECOND_IMEI:
+        found_mismatch |= !matchAttestationId(entry.blob, ids.second_imei);
+        attestation->push_back(entry);
+        second_imei_exists = true;
+        break;
+
       default:
         // Ignore non-ID tags.
         break;
@@ -119,6 +128,11 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
   }
 
   if (found_mismatch) {
+    attestation->Clear();
+    return KM_ERROR_CANNOT_ATTEST_IDS;
+  }
+
+  if (second_imei_exists && !first_imei_exists) {
     attestation->Clear();
     return KM_ERROR_CANNOT_ATTEST_IDS;
   }
@@ -184,6 +198,8 @@ keymaster_error_t TpmAttestationRecordContext::SetAttestationIds(
   attestation_ids_.manufacturer.assign(request.manufacturer.begin(),
                                        request.manufacturer.end());
   attestation_ids_.model.assign(request.model.begin(), request.model.end());
+  attestation_ids_.second_imei.assign(request.second_imei.begin(),
+                                      request.second_imei.end());
 
   return KM_ERROR_OK;
 }
