@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09307a8a_d813f724",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-05T23:57:18Z",
+      "side": 1,
+      "message": "Thank you for the review. I have changed the direction per our discussion in the chat. Basically, we keep the objects in `std::unordered_set`s: one for allocated items and another for available items. `Reservation` will get the pointer to an item within the `allocated` set. When a `Reservation` is destroyed, the pointed item is moved to the `allocated` set.",
+      "parentUuid": "b1e32d77_82db1899",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "19cdbd2c27a305c060742d564999f988ea3a6c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8615c7b9_c2bd2441",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e996789d_75d51c0d",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-05T23:57:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8615c7b9_c2bd2441",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "19cdbd2c27a305c060742d564999f988ea3a6c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bd698eb_27bc8bf2",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-21T03:16:53Z",
       "side": 1,
       "message": "There is some slight livelock potential here. Looking at this [debate on `std::lock`](https://stackoverflow.com/a/18521108), the promised \"deadlock avoidance algorithm\" of [`std::scoped_lock`](https://en.cppreference.com/w/cpp/thread/scoped_lock) / [`std::lock`](https://en.cppreference.com/w/cpp/thread/lock) in practice amounts to \"retry and backoff\".\n\nI imagine this could have a bad interaction with something like `UniqueItems` or `TakeAll`, which instead relies on lock ordering: `resource_mutex_` is always acquired first, then `current_owners_mutex_` is acquired and released in a tight loop, then `resource_mutex_` is released.\n\nSince the other code is already relying on lock ordering, what do you think of using the same lock ordering here?",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 25
+      },
+      "revId": "19cdbd2c27a305c060742d564999f988ea3a6c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f00920d_9a1f4b20",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-05T23:57:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9bd698eb_27bc8bf2",
       "range": {
         "startLine": 221,
         "startChar": 4,
