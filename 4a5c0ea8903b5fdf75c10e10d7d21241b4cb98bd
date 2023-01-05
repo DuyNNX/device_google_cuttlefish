@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930b9340_e1fa7248",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T22:57:34Z",
+      "side": 1,
+      "message": "Does this need to be virtual? I think this is a mistake in the existing implementation.",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 9
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8966eb4c_5d1ed05a",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T22:57:34Z",
+      "side": 1,
+      "message": "Rather than a comment saying \"this is an empty vector\", something like `return {};` would be more self-explanatory.",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 35
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d8a487_347cbc70",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T22:57:34Z",
+      "side": 1,
+      "message": "This is not always true. `launch_cvd --base_instance_num\u003dN` starts from `N` rather than `1`.\n\nIn fact, it\u0027s even possible to have command lines like `launch_cvd --instance_nums\u003dX,Y,Z` where `X`, `Y`, `Z` are not necessarily ordered or contiguous.\n\n[`InstanceNumsCalculator::FromGlobalGflags`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/instance_nums.h;l\u003d32;drc\u003dab589246d5d3780e73a26a839a70dbffe2c1f560) might help here, but unfortunately [`InstanceNumsCalculator::Calculate`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/instance_nums.h;l\u003d62;drc\u003dab589246d5d3780e73a26a839a70dbffe2c1f560) returns a `std::set` which might be reordered compared to `--instance_nums`. \n\nThe two ways I see to deal with the ordering issue are to either fix `InstanceNumsCalculator` or to mandate that `--instance_nums` should be ordered and validate that in `flags.cc`.",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 36
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99461f28_94c955f3",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T22:57:34Z",
+      "side": 1,
+      "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 430,
+        "startChar": 101,
+        "endLine": 430,
+        "endChar": 104
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faf0637_e2d6b403",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-05T22:57:34Z",
+      "side": 1,
+      "message": "Can these instance variables be deleted if they\u0027re always empty?",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 76
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
