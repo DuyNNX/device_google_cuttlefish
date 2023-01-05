@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d91d35_bcf26fa0",
+        "filename": "tools/copyright_bot/copyright_bot.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-05T22:59:18Z",
+      "side": 1,
+      "message": "Thanks , a new flag is added (bot_dir) and it is used for both templates and child script paths",
+      "parentUuid": "25eec072_a1aa06a2",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "ce98dc91bbdcafdbdc044a471647ff40e0b032fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da205bd1_6c467771",
