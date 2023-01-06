@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b29e5_e37d6172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-06T17:20:57Z",
+      "side": 1,
+      "message": "The CL is about the automatically-generated group name. It should be unique -- if not, `cvd start` will fail. The group name is implemented using an injective function of instance IDs of the group. So far, given instance ID set, {1, 2, 3}, the group name was `cvd_1_2_3`. Now, it\u0027s simply `cvd_1`, where 1 is the minimum instance ID, which is still unique.\n\nChances are, the user might have more chance that they used `cvd_1` than they used `cvd_1_2_3`. But if that\u0027s the case, autogeneration will simply fails, and we encourage the user not to use the `cvd_%d` formatted group name.",
+      "revId": "35b6543dfbe7ab9502fe95eb296d7af9bd6a8962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
