@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658a7e49_4ef94b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-06T17:22:26Z",
+      "side": 1,
+      "message": "Removed unused implementation. This should be re-designed. For the parser\u0027s sake, the substring could not be a normal positional argument.",
+      "revId": "3ac850319dcc1a593fe5990e8bad57f4307aee30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
