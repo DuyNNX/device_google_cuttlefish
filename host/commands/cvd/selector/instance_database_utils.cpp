@@ -80,16 +80,34 @@ bool IsValidGroupName(const std::string& token) {
 }
 
 bool IsValidInstanceName(const std::string& token) {
-  std::regex regular_expr("[A-Za-z_0-9]+");
-  return std::regex_match(token, regular_expr);
+  if (token.empty()) {
+    return false;
+  }
+  std::regex base_regular_expr("[A-Za-z_0-9]+");
+  auto pieces = android::base::Split(token, "-");
+  for (const auto& piece : pieces) {
+    if (!std::regex_match(piece, base_regular_expr)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 bool IsValidDeviceName(const std::string& token) {
-  auto pieces = android::base::Split(token, "-");
-  if (pieces.size() != 2) {
+  if (token.empty()) {
     return false;
   }
-  return IsValidGroupName(pieces[0]) && IsValidInstanceName(pieces[1]);
+  if (!Contains(token, '-')) {
+    return false;
+  }
+  auto dash_pos = token.find_first_of('-');
+  // "a-b"
+  if (dash_pos == 0 || dash_pos == (token.size() - 1)) {
+    return false;
+  }
+  const auto group_name = token.substr(0, dash_pos);
+  const auto instance_name = token.substr(dash_pos + 1);
+  return IsValidGroupName(group_name) && IsValidInstanceName(instance_name);
 }
 
 bool PotentiallyHostArtifactsPath(const std::string& host_artifacts_path) {
