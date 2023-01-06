@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424cc5bb_71d6b67d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-06T00:52:55Z",
+      "side": 1,
+      "message": "This would be the HOME/workspace directory allocator for `cvd load` when `cvd load` includes `fetch_cvd`. Could you review this in that sense?",
+      "revId": "20fdc6993b9675d8cb3e87375a51b90dbf48230b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
