@@ -23,16 +23,6 @@
 namespace cuttlefish {
 namespace selector {
 
-Result<void> VerifyNameOptions(const VerifyNameOptionsParam& param) {
-  const std::optional<std::string>& device_name = param.device_name;
-  const std::optional<std::string>& group_name = param.group_name;
-  const std::optional<std::string>& per_instance_name = param.per_instance_name;
-  if (device_name) {
-    CF_EXPECT(!group_name && !per_instance_name);
-  }
-  return {};
-}
-
 Result<DeviceName> SplitDeviceName(const std::string& device_name) {
   auto group_and_instance_names = CF_EXPECT(BreakDeviceName(device_name));
   CF_EXPECT(IsValidGroupName(group_and_instance_names.group_name));
