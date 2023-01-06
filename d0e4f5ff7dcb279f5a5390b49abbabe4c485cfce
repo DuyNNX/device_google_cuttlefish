@@ -33,6 +33,29 @@
       "message": "sorama@, please use `--group_name` and `--instance_name` instead of `--device_name`.",
       "revId": "d0e4f5ff7dcb279f5a5390b49abbabe4c485cfce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1f5c59_c5f0d200",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-06T19:27:38Z",
+      "side": 1,
+      "message": "This function is not currently used , it can be cleaned from both header and cpp file if no longer needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "d0e4f5ff7dcb279f5a5390b49abbabe4c485cfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
