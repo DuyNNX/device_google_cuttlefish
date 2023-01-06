@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef46222d_14f6e4df",
+        "filename": "host/libs/config/esp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-01-06T15:12:28Z",
+      "side": 1,
+      "message": "Now I see. I\u0027m agree it\u0027s better. Thanks for sharing this",
+      "parentUuid": "26ebee87_98f26ff0",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 69
+      },
+      "revId": "86c2bb9e20ee227a632af5eeb64af38dc87d6eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3014fd1_5146b03b",
