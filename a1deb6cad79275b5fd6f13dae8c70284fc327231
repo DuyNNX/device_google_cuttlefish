@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34080c18_6114f88a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-06T17:23:48Z",
+      "side": 1,
+      "message": "Roger wanted to remove `--name` (as it\u0027s too ambiguous for the users), and `--device-name` (as it does not guarantee that the group names across given device names are the same, and the user could make more mistakes, according to my understanding). \n\nThis CL removes `--name`",
+      "revId": "a1deb6cad79275b5fd6f13dae8c70284fc327231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
