@@ -16,6 +16,23 @@
       "message": "PTAL. Feel free to suggest more (or fewer) owners.",
       "revId": "312df0bafddb7b061ba41e8e031297a5d2c523ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bce02c7_8b96af5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109308
+      },
+      "writtenOn": "2023-01-06T00:48:07Z",
+      "side": 1,
+      "message": "There is no need to wait for Presubmit for a pure OWNERS file change.",
+      "revId": "312df0bafddb7b061ba41e8e031297a5d2c523ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
