@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d58c6cd_5791a267",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-06T03:15:40Z",
+      "side": 1,
+      "message": "There are multiple types of duplication here. The more immediate problem is the user-facing signature.\n\n - `Result` has a \"not there\" value which is an error value\n - `std::optional` has a \"not there\" value which is the absent value\n\nDoes a failed `Result` imply there was a programming error while an absent `std::optional` imply a value that can\u0027t be reserved? I don\u0027t see how this distinction is that interesting to users of the class.\n\nThe other type of redundancy is the presence checking.\n\n - `Contains(available_resources_, t)` internally calls `available_resources_.find(t)`\n - `available_resources_.find(t)` is called next\n - `RemoveFromPool` also calls `Contains(available_resources_, t)`, which again internally calls `available_resources_.find(t)`\n\nSince all of these are in the same critical section while `mutex_` is locked, can this code be simplified by reducing this redundancy? Either this code can call only `find` and `RemoveFromPool` can assume it\u0027s getting a valid iterator, or this code can get `std::addressof(t)` and rely on `RemoveFromPool` to do all the validation.\n\nThe second option still results in a duplicate check between the size check in `UniqueItem()` before `begin()` and the `Contains` in `RemoveFromPool`, but at least 2 checks of the same property seems better than 3 checks of the same property.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "f7913187f3f1b07e17887ffc731215a584a045c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96024d02_a40c4ba8",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-06T03:15:40Z",
+      "side": 1,
+      "message": "Every caller to this function gets one of these iterators out of `available_resources_.find()` or `available_resources_.begin()`. This `Contains` check is actually too late, because if this iterator is `available_resources_.end()`, then doing the dereference `*itr` is undefined behavior.\n\nThis is only useful for validating if `itr` is an iterator into the wrong set, that `RemoveFromPool` somehow was passed an iterator to a valid entry in `allocated_resources_`.\n\nRelated to the previous discussion on redundancy, it would be simpler to state that callers must ensure `itr` points to a valid member of `available_resources_`, or to accept a `const T*` here rather than a `std::unordered_set\u003cT\u003e::iterator`.",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "f7913187f3f1b07e17887ffc731215a584a045c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
