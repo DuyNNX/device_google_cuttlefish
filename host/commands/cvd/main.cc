@@ -24,6 +24,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/result.h>
+#include <cvd_server.pb.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -180,7 +181,7 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   cvd_common::Args selector_args = frontline_parser->SelectorArgs();
 
   // TODO(schuffelen): Deduplicate when calls to setenv are removed.
-  CF_EXPECT(client.HandleCommand(cmd_args, env, selector_args));
+  auto response = CF_EXPECT(client.HandleCommand(cmd_args, env, selector_args));
   return {};
 }
 
