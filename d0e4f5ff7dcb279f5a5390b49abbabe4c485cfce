@@ -56,6 +56,30 @@
       },
       "revId": "d0e4f5ff7dcb279f5a5390b49abbabe4c485cfce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cddcf6_7fef39fe",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-06T20:23:15Z",
+      "side": 1,
+      "message": "Thank you for the review, and for catching this one!",
+      "parentUuid": "ee1f5c59_c5f0d200",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "d0e4f5ff7dcb279f5a5390b49abbabe4c485cfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
