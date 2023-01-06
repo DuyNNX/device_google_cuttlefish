@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "687fd420_bbbb0f02",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-06T23:17:50Z",
+      "side": 1,
+      "message": "Sorry what I meant with \"programming error\" was that it looked to me like there were two checks in the same critical section on the same property, where the first produced an absent `std::optional` and the second produced a failed `Result`. If the first check passed but the second check failed that would imply a programming error. I didn\u0027t see any actual programming error either.",
+      "parentUuid": "1755871d_c2fff56d",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "f7913187f3f1b07e17887ffc731215a584a045c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96024d02_a40c4ba8",
