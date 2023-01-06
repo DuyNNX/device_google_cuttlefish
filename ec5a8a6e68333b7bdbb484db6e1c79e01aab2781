@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d767f37c_d608af0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969299
+      },
+      "writtenOn": "2023-01-06T18:38:00Z",
+      "side": 1,
+      "message": "I didn\u0027t notice the whitespace was wrong in the original CL- figured I\u0027d fix it right away rather than leave it.",
+      "revId": "ec5a8a6e68333b7bdbb484db6e1c79e01aab2781",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
