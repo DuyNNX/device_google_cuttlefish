@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a20742_9818c175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-01-07T01:45:14Z",
+      "side": 1,
+      "message": "https://rapid.corp.google.com/#/candidate/tradefed_image/tradefed_image_20230102_1800/tradefed_image_20230102_1800_RC00 release is done. \n\nso it\u0027s time to submit if all presubmit pass.",
+      "revId": "dd01842fd1fa288619aa2858291c66e0afe6dbf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
