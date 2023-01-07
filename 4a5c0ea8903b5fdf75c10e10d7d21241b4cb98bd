@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d2afb15_9cc55495",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-07T02:53:14Z",
+      "side": 1,
+      "message": "Ah, this is because the functions return a `const std::vector\u003c\u003e\u0026` rather than a `std::vector\u003c\u003e`. Changing them to return a `std::vector\u003c\u003e` would fix that.\n\nHowever, go/totw/208 has some more discussion on this. I do get the impression the `const\u0026` version is preferred in this recommendation.",
+      "parentUuid": "c6d9d647_17ec5cfe",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 35
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15d8a487_347cbc70",
         "filename": "host/libs/config/custom_actions.cpp",
         "patchSetId": 3
