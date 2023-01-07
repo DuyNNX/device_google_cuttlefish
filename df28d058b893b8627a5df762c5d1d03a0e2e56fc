@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1439d4_363ed108",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-07T00:56:04Z",
+      "side": 1,
+      "message": "The [comment in question](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2372451/4/host/commands/assemble_cvd/boot_image_utils.cc#426) mentions using both `CF_EXPECT` and quoting the output so the messages look like `Could not extract os version from \"path\"`, which would be somewhat more readable if `path` was an unusual value like an empty string.",
+      "range": {
+        "startLine": 422,
+        "startChar": 66,
+        "endLine": 422,
+        "endChar": 84
+      },
+      "revId": "df28d058b893b8627a5df762c5d1d03a0e2e56fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
