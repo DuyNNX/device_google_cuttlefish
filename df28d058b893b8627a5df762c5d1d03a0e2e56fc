@@ -39,6 +39,30 @@
       },
       "revId": "df28d058b893b8627a5df762c5d1d03a0e2e56fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2b3874_bee040c9",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1984292
+      },
+      "writtenOn": "2023-01-08T23:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c1439d4_363ed108",
+      "range": {
+        "startLine": 422,
+        "startChar": 66,
+        "endLine": 422,
+        "endChar": 84
+      },
+      "revId": "df28d058b893b8627a5df762c5d1d03a0e2e56fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
