@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6753ab5b_2c07d903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-09T21:55:32Z",
+      "side": 1,
+      "message": "Thank you! I guess that\u0027s messy as `instance_database_utils.*` was written way earlier. I agree with your points. My suggestion is:\n 1. Make `BreakDeviceName` a static function\n 2. Move `SplitDeviceName` to `instance_database_utils.h/cpp`\n 3. Implement `IsValidDeviceName`, using `SplitDeviceName(x).ok()`",
+      "parentUuid": "2927f94b_1d643d86",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ff1e68a_d70b7115",
         "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "writtenOn": "2023-01-09T21:25:29Z",
       "side": 1,
       "message": "Could we change this to include that it is the group/instance delimiting \u0027-\u0027 character which must be neither the first nor the last character in the string?\n\nStrings with multiple dashes do not get fully validated by this method (which is fine).  For example `foo-bar-` will return from this method, and then `bar-` will fail to validate in `IsValidInstanceName` instead.  There is a bit of ambiguity in the comment as is and I was initially confused by the claim.",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1934785_85d55ba8",
+        "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-09T21:55:32Z",
+      "side": 1,
+      "message": "Thank you for the review!\n\nThe `BreakDeviceName` is simply cut the given token into two, using the first `-`. I think, however, this check is redundant. I was worried about the index boundary issues with `substr()` method. Line 102 looks fine anyway. Line 103 would be what I worried, and looks okay, either. Will remove this check.",
+      "parentUuid": "3ff1e68a_d70b7115",
       "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
