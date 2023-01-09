@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2927f94b_1d643d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-01-09T21:27:05Z",
+      "side": 1,
+      "message": "Hmm, it looks like my suggestion is going to affect how `HandleDeviceNames` is called and the other callsites for `IsValidDeviceName`.  I will take a deeper look, but I do think we are duplicating some of the validation and splitting logic a bit oo much.",
+      "parentUuid": "d7a58cb3_0b39e8ed",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ff1e68a_d70b7115",
         "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
         "patchSetId": 3
