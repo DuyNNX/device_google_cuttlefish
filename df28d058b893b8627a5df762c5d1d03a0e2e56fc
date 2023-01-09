@@ -63,6 +63,30 @@
       },
       "revId": "df28d058b893b8627a5df762c5d1d03a0e2e56fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58c399f_a304ff23",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-01-09T17:29:16Z",
+      "side": 1,
+      "message": "Whoops. Thanks for explaining that Cody. Corrected this time.",
+      "parentUuid": "ac2b3874_bee040c9",
+      "range": {
+        "startLine": 422,
+        "startChar": 66,
+        "endLine": 422,
+        "endChar": 84
+      },
+      "revId": "df28d058b893b8627a5df762c5d1d03a0e2e56fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
