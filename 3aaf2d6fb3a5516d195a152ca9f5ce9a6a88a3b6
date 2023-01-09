@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f7c8ed4_9ec7a4df",
+        "filename": "host/commands/cvd/home_allocator.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-09T18:54:52Z",
+      "side": 1,
+      "message": "This is the code from `docker`:\n https://github.com/moby/moby/blob/master/pkg/namesgenerator/names-generator.go",
+      "parentUuid": "1ba98193_27674d08",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "3aaf2d6fb3a5516d195a152ca9f5ce9a6a88a3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b45a6858_f47baef7",
         "filename": "host/commands/cvd/home_allocator.cpp",
         "patchSetId": 9
