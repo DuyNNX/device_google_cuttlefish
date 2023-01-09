@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c4d85cd_611535d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-01-09T22:03:48Z",
+      "side": 1,
+      "message": "Sure, things evolve a bit over time!\n\nI like reducing the duplication in logic with your suggestion, but we do still end up calling `SplitDeviceName` twice back-to-back  in `HandleDevicesNames` in `start_selector_parser.cpp`.  Once internally in `IsValidDeviceName` (line 151) and another time on its own (line 152).",
+      "parentUuid": "6753ab5b_2c07d903",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ff1e68a_d70b7115",
         "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
         "patchSetId": 3
