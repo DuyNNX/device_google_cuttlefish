@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a58cb3_0b39e8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-01-09T21:25:29Z",
+      "side": 1,
+      "message": "I think we should take a look at the implementation of `SplitDeviceName`, `IsValidDeviceName`, and their usages in `host/commands/cvd/selector/start_selector_parser.cpp`.\n\nSpecifically on line 151-153, we call `IsValidDeviceName` and `SplitDeviceName` which both call `BreakDeviceName`.  Both also call `IsValidGroupName` and `IsValidInstanceName` which are called again on line 153.\n\nMy suggestion would be to separate responsibilities of `IsValidDeviceName` and `SplitDeviceName`.  Specifically, delete the current `SplitDeviceName` and rename `BreakDeviceName` to `GetDeviceName`.  Then, `IsValidDeviceName` takes a `DeviceName` struct as its parameter from `GetDeviceName`.",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff1e68a_d70b7115",
+        "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-01-09T21:25:29Z",
+      "side": 1,
+      "message": "Could we change this to include that it is the group/instance delimiting \u0027-\u0027 character which must be neither the first nor the last character in the string?\n\nStrings with multiple dashes do not get fully validated by this method (which is fine).  For example `foo-bar-` will return from this method, and then `bar-` will fail to validate in `IsValidInstanceName` instead.  There is a bit of ambiguity in the comment as is and I was initially confused by the claim.",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
