@@ -32,7 +32,7 @@
 namespace cuttlefish {
 namespace cvd_cmd_impl {
 
-// methods shared by CvdCommandHandler and CvdStartCommandHandler
+// methods shared by CvdGenericCommandHandler and CvdStartCommandHandler
 
 cuttlefish::cvd::Response ResponseFromSiginfo(siginfo_t infop);
 
