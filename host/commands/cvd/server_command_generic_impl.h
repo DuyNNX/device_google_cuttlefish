@@ -33,10 +33,10 @@
 namespace cuttlefish {
 namespace cvd_cmd_impl {
 
-class CvdCommandHandler : public CvdServerHandler {
+class CvdGenericCommandHandler : public CvdServerHandler {
  public:
-  INJECT(CvdCommandHandler(InstanceManager& instance_manager,
-                           SubprocessWaiter& subprocess_waiter))
+  INJECT(CvdGenericCommandHandler(InstanceManager& instance_manager,
+                                  SubprocessWaiter& subprocess_waiter))
       : instance_manager_(instance_manager),
         subprocess_waiter_(subprocess_waiter) {}
 
