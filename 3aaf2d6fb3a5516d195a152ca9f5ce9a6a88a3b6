@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ba98193_27674d08",
+        "filename": "host/commands/cvd/home_allocator.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-09T18:52:35Z",
+      "side": 1,
+      "message": "Thank you for the review! \n\nI\u0027ll think about the two parts your review pointed out. \n\nThe naming was actually intended to be part of the product. The goal is to provide some home directory base names that wouldn\u0027t be duplicated. Docker container automatically generates unnamed container\u0027s name:\n https://frightanic.com/computers/docker-default-container-names/\n\nI guess the names are based on the names of mathematicians, scientists, engineers, etc. Probably, they have a set of adjectives and a set of names. They randomly choose one element from each, avoiding duplication, I think. In that way, they make `MxN` names that forms a pool.I haven\u0027t tried what\u0027s going to happen if we max out the pool. \n\nI\u0027d want to do something similar, using baby girls name. I thought we likely have up to 20 instance groups on a host for a user. If every single name in the pool is taken, I guessed we could add a numeric suffix. \n\nPerhaps, instead of having 20 names, we could do:\n `\u003cColor\u003e_eyed_\u003cGirl baby name or something else\u003e`\n\nAlternatively, we could do `cvd_home` `cvd_home_1` `cvd_home_2` ... `cvd_home_1_2`. I am not, however, very convinced by that naming.",
+      "parentUuid": "06d68a3e_f226f2ad",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "3aaf2d6fb3a5516d195a152ca9f5ce9a6a88a3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b45a6858_f47baef7",
         "filename": "host/commands/cvd/home_allocator.cpp",
         "patchSetId": 9
