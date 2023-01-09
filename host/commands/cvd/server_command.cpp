@@ -58,7 +58,8 @@ CommandInvocation ParseInvocation(const cvd::Request& request) {
 
 fruit::Component<fruit::Required<InstanceManager>> cvdCommandComponent() {
   return fruit::createComponent()
-      .addMultibinding<CvdServerHandler, cvd_cmd_impl::CvdCommandHandler>()
+      .addMultibinding<CvdServerHandler,
+                       cvd_cmd_impl::CvdGenericCommandHandler>()
       .addMultibinding<CvdServerHandler, cvd_cmd_impl::CvdStartCommandHandler>()
       .addMultibinding<CvdServerHandler, cvd_cmd_impl::CvdFleetCommandHandler>()
       .addMultibinding<CvdServerHandler, cvd_cmd_impl::CvdFetchHandler>();

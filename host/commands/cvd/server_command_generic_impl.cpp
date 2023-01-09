@@ -31,27 +31,25 @@
 namespace cuttlefish {
 namespace cvd_cmd_impl {
 
-Result<bool> CvdCommandHandler::CanHandle(
+Result<bool> CvdGenericCommandHandler::CanHandle(
     const RequestWithStdio& request) const {
   auto invocation = ParseInvocation(request.Message());
   return Contains(command_to_binary_map_, invocation.command);
 }
 
-Result<void> CvdCommandHandler::Interrupt() {
+Result<void> CvdGenericCommandHandler::Interrupt() {
   std::scoped_lock interrupt_lock(interruptible_);
   interrupted_ = true;
   CF_EXPECT(subprocess_waiter_.Interrupt());
   return {};
 }
 
-Result<cvd::Response> CvdCommandHandler::Handle(
+Result<cvd::Response> CvdGenericCommandHandler::Handle(
     const RequestWithStdio& request) {
   std::unique_lock interrupt_lock(interruptible_);
-  if (interrupted_) {
-    return CF_ERR("Interrupted");
-  }
+  CF_EXPECT(interrupted_ == false, "Interrupted");
   CF_EXPECT(CanHandle(request));
-  CF_EXPECT(request.Credentials() != std::nullopt);
+  CF_EXPECT(request.Credentials());
   const uid_t uid = request.Credentials()->uid;
 
   cvd::Response response;
@@ -124,7 +122,7 @@ Result<cvd::Response> CvdCommandHandler::Handle(
   return ResponseFromSiginfo(infop);
 }
 
-std::vector<std::string> CvdCommandHandler::CmdList() const {
+std::vector<std::string> CvdGenericCommandHandler::CmdList() const {
   std::vector<std::string> subcmd_list;
   subcmd_list.reserve(command_to_binary_map_.size());
   for (const auto& [cmd, _] : command_to_binary_map_) {
@@ -133,8 +131,8 @@ std::vector<std::string> CvdCommandHandler::CmdList() const {
   return subcmd_list;
 }
 
-std::optional<CvdCommandHandler::CommandInvocationInfo>
-CvdCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
+std::optional<CvdGenericCommandHandler::CommandInvocationInfo>
+CvdGenericCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
   auto result_opt = request.Credentials();
   if (!result_opt) {
     return std::nullopt;
@@ -170,7 +168,7 @@ CvdCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
 }
 
 const std::map<std::string, std::string>
-    CvdCommandHandler::command_to_binary_map_ = {
+    CvdGenericCommandHandler::command_to_binary_map_ = {
         {"host_bugreport", kHostBugreportBin},
         {"cvd_host_bugreport", kHostBugreportBin},
         {"status", kStatusBin},
