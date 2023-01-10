@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a0d88e_79578599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-10T17:43:08Z",
+      "side": 1,
+      "message": "`HandleDeviceNames` will be entirely removed as of:\n https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2378772/4",
+      "parentUuid": "2c4d85cd_611535d4",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff1e68a_d70b7115",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Thank you for the review!\n\nThe `BreakDeviceName` is simply cut the given token into two, using the first `-`. I think, however, this check is redundant. I was worried about the index boundary issues with `substr()` method. Line 102 looks fine anyway. Line 103 would be what I worried, and looks okay, either. Will remove this check.",
       "parentUuid": "3ff1e68a_d70b7115",
+      "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638668f0_9a995e98",
+        "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-10T17:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1934785_85d55ba8",
       "revId": "d90df6f2d9338d340469d9ba276a18a08888182e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
