@@ -44,7 +44,8 @@ static const BoolFlags bool_flags{
     .cvd_driver_flags = {"clean", "help"}};
 
 static const ValueFlags value_flags{
-    .selector_flags = {selector::kGroupNameOpt, selector::kInstanceNameOpt},
+    .selector_flags = {selector::kGroupNameOpt, selector::kInstanceNameOpt,
+                       selector::kAcquireFileLockOpt},
     .cvd_driver_flags = {}};
 
 static std::unordered_set<std::string> Merge(
