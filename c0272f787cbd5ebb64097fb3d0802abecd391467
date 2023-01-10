@@ -34,6 +34,24 @@
       "parentUuid": "a77eda79_1a5d69f0",
       "revId": "c0272f787cbd5ebb64097fb3d0802abecd391467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73aa3947_5dbba9ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-10T21:42:07Z",
+      "side": 1,
+      "message": "Changed back to proto3 and removed optional label. According to the new proto3 definition, if the implicit optional field doesn\u0027t have input, it will have default value which is 0 in this case. Therefore, if value doesn\u0027t equal to default value 0, then it has_xxx(). Since dpi and refresh_rate doesn\u0027t allow 0 value, it is OK to use this approach here, since default value 0 is invalid for these implicit optional.",
+      "parentUuid": "1b356e2c_5f092f45",
+      "revId": "c0272f787cbd5ebb64097fb3d0802abecd391467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
