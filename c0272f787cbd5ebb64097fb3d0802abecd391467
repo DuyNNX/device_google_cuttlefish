@@ -16,6 +16,24 @@
       "message": "We have [other `proto3` files](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/proto/cvd_server.proto;drc\u003d860bb638afac55fca336f6fe168626b76a54bb1e) that seem to work, I thought the only issue was the explicit `optional`?",
       "revId": "c0272f787cbd5ebb64097fb3d0802abecd391467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b356e2c_5f092f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-10T20:57:02Z",
+      "side": 1,
+      "message": "I don\u0027t know why other proto3 files work in keystone compile, but here when I removed optional label, I got compile/build error locally. the has_xxx() function doesn\u0027t work, if I removed optional. I don\u0027t know if there is a solution or similar function to replace has_xxx() when optional label is removed.\n\ndevice/google/cuttlefish/host/commands/assemble_cvd/flags.cc:646:19: error: no member named \u0027has_dpi\u0027 in \u0027cuttlefish::InstanceDisplay\u0027\n      if (display.has_dpi()) {\n          ~~~~~~~ ^\ndevice/google/cuttlefish/host/commands/assemble_cvd/flags.cc:651:19: error: no member named \u0027has_refresh_rate_hertz\u0027 in \u0027cuttlefish::InstanceDisplay\u0027\n      if (display.has_refresh_rate_hertz()) {\n          ~~~~~~~ ^",
+      "parentUuid": "a77eda79_1a5d69f0",
+      "revId": "c0272f787cbd5ebb64097fb3d0802abecd391467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
