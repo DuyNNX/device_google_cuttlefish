@@ -22,6 +22,30 @@
       },
       "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0f9494_193845e0",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-11T09:08:38Z",
+      "side": 1,
+      "message": "I debug and found that this function doesn\u0027t consider padding case and always return 4*N buffer result.\n\nI think it is compatible with original code. The only concern is if other people over-fix the padding issue in other place/codes.\n\nNeed Cody to review it.",
+      "parentUuid": "a521c2e0_8ff684d5",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
