@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475ed0be_5c004fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-01-11T23:27:05Z",
+      "side": 1,
+      "message": "Alistair/Cody - I\u0027m fine with this - though - it won\u0027t be as secure as gatekeeper since it\u0027s all in-memory. Cody - we discussed this some - but will leave call up to you all what we need for cuttlefish now, thanks!",
+      "revId": "c1774c9cca3d502b0f6d420e72d29f848fec9b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
