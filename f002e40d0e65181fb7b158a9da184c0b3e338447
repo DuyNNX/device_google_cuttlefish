@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a521c2e0_8ff684d5",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-11T08:54:10Z",
+      "side": 1,
+      "message": "Thanks Wei.\n\nfor general review , This function is used by base64_decode function.\nwhich called inside requestSimAuthentication.\n\n[reference](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/ril/reference-ril/reference-ril.c;drc\u003d5154019c1f102d03dbe0ea02dc25a8721107bb58;l\u003d2511)\n\nwe need to make sure this tweak doesn\u0027t have a side effect other parts.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
