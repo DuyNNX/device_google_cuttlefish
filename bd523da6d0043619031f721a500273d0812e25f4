@@ -118,6 +118,30 @@
       },
       "revId": "bd523da6d0043619031f721a500273d0812e25f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285bcd62_9b5ea232",
+        "filename": "shared/config/sed.f2fs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-01-11T21:59:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd2be3fb_0eb88b07",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "bd523da6d0043619031f721a500273d0812e25f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
