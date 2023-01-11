@@ -118,6 +118,30 @@
       },
       "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19492eef_4f59cf12",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-11T18:33:58Z",
+      "side": 1,
+      "message": "I think regardless, this itself indeed appears to be a bug to be fixed. In the most recently updated boringssl, what `ENV_DecodedLength` effectively returns is named as `max_len`. Thus, this `API` is supposed to return the upper boundary, not exact length.\n\nIf this causes any problem in any other module, that module should be fixed altogether.",
+      "parentUuid": "d0f57428_794ad298",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
