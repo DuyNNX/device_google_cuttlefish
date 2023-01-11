@@ -46,6 +46,30 @@
       },
       "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08555bbd_4a240d21",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-11T16:03:27Z",
+      "side": 1,
+      "message": "I guess, reading the materials you provided in the chat, it might make sense to keep the",
+      "parentUuid": "fb0f9494_193845e0",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f002e40d0e65181fb7b158a9da184c0b3e338447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
