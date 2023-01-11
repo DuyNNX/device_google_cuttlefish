@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298c821e_731f37ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-11T20:06:42Z",
+      "side": 1,
+      "message": "The format of this output is not compatible with the command request format result  ( single quote support):- \n\nExample : \n\n ```\n cvd start \u0027--num_instances\u003d2\u0027 \u0027--custom_actions\u003d\"unset\"\u0027 \u0027--custom_actions\u003d\"unset\"\u0027\n ```\n\nThis will cause integration issue with results coming from cvd load and similar components.",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "48c70e8519bc60e57f994c51816f937c82571e29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
