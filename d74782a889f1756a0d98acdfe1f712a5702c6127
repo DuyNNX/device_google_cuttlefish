@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f490dc_31278335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-11T18:08:50Z",
+      "side": 1,
+      "message": "Removed `--name` selector flag per discussion with Roger.",
+      "revId": "d74782a889f1756a0d98acdfe1f712a5702c6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
