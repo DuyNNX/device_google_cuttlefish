@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b39264_a5d0b3ae",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-12T23:07:23Z",
+      "side": 1,
+      "message": "Can this be combined with the previous method by making `another_pool` into a `std::vector\u003cT\u003e` instead of a `const std::vector\u003cT\u003e\u0026` or `std::vector\u003cT\u003e\u0026\u0026`?\n\nIf I understand correctly, a `std::vector\u003cT\u003e` without `\u0026\u0026` or `const \u0026` will move in the argument if given an rvalue and do a copy if given an lvalue, which is what this code is doing manually.\n\nSee https://abseil.io/tips/117 and go/totw/117",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 45
+      },
+      "revId": "cb810f58310af8dc84f01065e51f4c044a0912ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe0d756_d6eb60e4",
+        "filename": "common/libs/utils/unique_resource_allocator_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-12T23:07:23Z",
+      "side": 1,
+      "message": "nit: can this be defined closer to its usage?",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 64
+      },
+      "revId": "cb810f58310af8dc84f01065e51f4c044a0912ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
