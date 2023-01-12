@@ -16,6 +16,23 @@
       "message": "If `cvd load` replaces the `demo_multi_vd` stuff, I guess `cvd load` may need to learn from the `cvd server` regarding the instance IDs automatically assigned. This CL is to allow `cvd server to return the IDs + alpha.",
       "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972ec459_8a0168d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-12T20:41:22Z",
+      "side": 1,
+      "message": "Thanks Steve, neat solution ...I\u0027ll definitely consider it in cvd load code",
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
