@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa9de87_d011eeb0",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-12T18:08:02Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Fixed it accordingly. Actually, these lines will be gone in the following CL in the chain.",
+      "parentUuid": "5790fad7_221edb19",
+      "range": {
+        "startLine": 63,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "d74782a889f1756a0d98acdfe1f712a5702c6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7276c7a0_85b4d71a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-11T20:14:12Z",
       "side": 1,
       "message": "NIT:  Now only three options, but if you word it as \"...none of the options are given.\" the comment is a little more future-proof from changes.",
+      "range": {
+        "startLine": 66,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "d74782a889f1756a0d98acdfe1f712a5702c6127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85680a8d_14bfa00e",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-12T18:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7276c7a0_85b4d71a",
       "range": {
         "startLine": 66,
         "startChar": 36,
