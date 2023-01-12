@@ -46,6 +46,30 @@
       },
       "revId": "0d3c57240f96ad99aada9fe910c2cb0bfba14074",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8935f5d8_28fddedc",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-12T05:54:49Z",
+      "side": 1,
+      "message": "`instance_.wifi_bridge_name()` doesn\u0027t represent the actual interface itself. Instead, the function `NetworkInterfacesExists` checks if the interface with given name exists in the device. As we discussed in offline, let\u0027s keep this statement as current state.",
+      "parentUuid": "7dedd5cd_d6077417",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 5
+      },
+      "revId": "0d3c57240f96ad99aada9fe910c2cb0bfba14074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
