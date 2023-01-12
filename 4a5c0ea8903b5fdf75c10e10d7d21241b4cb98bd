@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a526e598_1381c702",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-12T19:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2afb15_9cc55495",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 35
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15d8a487_347cbc70",
@@ -166,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35bce83e_7fe8d21b",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-12T19:52:34Z",
+      "side": 1,
+      "message": "Implemented get_instance_order function which will go through all instances id through CuttlefishConfig::Get()-\u003eInstances(). Keep increasing index until the id matched.",
+      "parentUuid": "dce5ee35_4bbc0e44",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 36
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99461f28_94c955f3",
@@ -179,6 +227,30 @@
       "writtenOn": "2023-01-05T22:57:34Z",
       "side": 1,
       "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 430,
+        "startChar": 101,
+        "endLine": 430,
+        "endChar": 104
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e848831_d4246340",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-12T19:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99461f28_94c955f3",
       "range": {
         "startLine": 430,
         "startChar": 101,
@@ -226,6 +298,30 @@
       "side": 1,
       "message": "I tried it before, but I keep getting this error \"returning reference to local temporary object\". That\u0027s why I have to keep empty member variable.\n\ndevice/google/cuttlefish/host/libs/config/custom_actions.cpp:286:14: error: returning reference to local temporary object [-Werror,-Wreturn-stack-address]\nreturn {};\n^~\n1 error generated.",
       "parentUuid": "0faf0637_e2d6b403",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 76
+      },
+      "revId": "4a5c0ea8903b5fdf75c10e10d7d21241b4cb98bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048fe214_bc4058e0",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-12T19:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f267c54_ef98579d",
       "range": {
         "startLine": 442,
         "startChar": 0,

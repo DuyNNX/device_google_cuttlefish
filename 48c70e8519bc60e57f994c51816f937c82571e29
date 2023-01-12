@@ -46,6 +46,30 @@
       },
       "revId": "48c70e8519bc60e57f994c51816f937c82571e29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99356227_60c46224",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-12T19:52:34Z",
+      "side": 1,
+      "message": "When you have \u0027--custom_actions\u003d\"unset\"\u0027 the double quote character \" will be sent into parser, and it caused the parser mismatched unset. I added one more matching case match.value \u003d\u003d \"\\\"unset\\\"\"",
+      "parentUuid": "fe484bb9_d4af5cd3",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "48c70e8519bc60e57f994c51816f937c82571e29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
