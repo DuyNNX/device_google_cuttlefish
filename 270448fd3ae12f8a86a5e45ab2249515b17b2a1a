@@ -16,6 +16,24 @@
       "message": "Bug number to eventually implement this",
       "revId": "270448fd3ae12f8a86a5e45ab2249515b17b2a1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45fc2dd_7ae42b56",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1653796
+      },
+      "writtenOn": "2023-01-13T06:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4170b624_f1ed649f",
+      "revId": "270448fd3ae12f8a86a5e45ab2249515b17b2a1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
