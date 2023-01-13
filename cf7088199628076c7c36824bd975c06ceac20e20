@@ -93,6 +93,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4da3b6_c28d4fed",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-13T17:16:36Z",
+      "side": 1,
+      "message": "I think `CvdEnvMain` returns only if everything is okay: i.e. always returns 0, or fails with `CHECK`. Thus, it looks like the return code doesn\u0027t really matter. \n\nCould we consider `Result\u003cvoid\u003e CvdEnvMain` and then, in the `main()`:\n```\nauto result \u003d CF_EXPECT(CvdEnvMain(args, argv));\nCHECK(result.ok()) \u003c\u003c result.error().Trace(); // or Message()\nreturn 0;\n```",
+      "revId": "cf7088199628076c7c36824bd975c06ceac20e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e48d0c4_f0f6c772",
