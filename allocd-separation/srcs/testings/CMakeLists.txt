@@ -25,6 +25,17 @@ add_executable(
   result_test.cc
   )
 
-install(TARGETS result_test
+add_executable(
+  fs_test
+  fs_test.cc
+  )
+
+target_link_libraries(
+  fs_test
+  PRIVATE cuttlefish_fs
+  PRIVATE glog
+  )
+
+install(TARGETS result_test fs_test
   RUNTIME DESTINATION ${PROJECT_BIN_DIR})
 

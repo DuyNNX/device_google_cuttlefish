@@ -22,4 +22,7 @@ set(PROJECT_INCLUDE_DIR ${PROJECT_ROOT}/include)
 set(PROJECT_LIBRARY_DIR ${PROJECT_ROOT}/lib)
 set(PROJECT_BIN_DIR ${PROJECT_ROOT}/bin)
 include_directories(${PROJECT_INCLUDE_DIR})
+find_package(Glog REQUIRED)
+find_library(${PROJECT_LIBRARY_DIR} cuttlefish_fs)
+
 add_subdirectory(srcs)

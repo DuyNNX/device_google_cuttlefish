@@ -6,6 +6,7 @@ For now, AllocD is built as a standalone executable
 
 ### packages
 1. libfmt-dev
+2. libgoogle-glog-dev
 
 ## Configure
    ```bash

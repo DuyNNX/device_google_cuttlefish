@@ -17,8 +17,5 @@
 cmake_minimum_required(VERSION 3.18)
 project(allocd_separation)
 
-set(PROJECT_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
-set(PROJECT_INCLUDE_DIR ${PROJECT_ROOT}/include)
-set(PROJECT_LIBRARY_DIR ${PROJECT_ROOT}/lib)
-include_directories(${PROJECT_INCLUDE_DIR})
+add_subdirectory(cuttlefish)
 add_subdirectory(testings)
