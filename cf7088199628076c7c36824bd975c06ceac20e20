@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebcf8de_762c2809",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:13Z",
+      "side": 1,
+      "message": "reordered",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "cf7088199628076c7c36824bd975c06ceac20e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfaf6be_75edfe60",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:13Z",
+      "side": 1,
+      "message": "used CF_EXPECT instead of if statement",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 11
+      },
+      "revId": "cf7088199628076c7c36824bd975c06ceac20e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494bfc72_3daf77e9",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:13Z",
+      "side": 1,
+      "message": "extracted finding candidates logic into a method.",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "cf7088199628076c7c36824bd975c06ceac20e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb9ac2b_a72c4ff5",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:13Z",
+      "side": 1,
+      "message": "made it stdout",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 11
+      },
+      "revId": "cf7088199628076c7c36824bd975c06ceac20e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e48d0c4_f0f6c772",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:13Z",
+      "side": 1,
+      "message": "used `Contains` and rename the variable.",
+      "range": {
+        "startLine": 187,
+        "startChar": 8,
+        "endLine": 187,
+        "endChar": 16
+      },
+      "revId": "cf7088199628076c7c36824bd975c06ceac20e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
