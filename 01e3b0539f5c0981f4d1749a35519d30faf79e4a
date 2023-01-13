@@ -130,6 +130,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fcb041_6fe638ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "sorry for the late response, I uploaded aosp/2385894 for the comments",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "294dca41_ecdc5547",
@@ -143,6 +160,24 @@
       "writtenOn": "2023-01-04T19:38:02Z",
       "side": 1,
       "message": "I think, generally, the order of header files does not comply with the C++ coding guideline.\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b49b7b_eb2c96d3",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "294dca41_ecdc5547",
       "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -164,6 +199,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed6c92d_190bf47a",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e80e2a_07afaa85",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24d9ae6c_e7b88d76",
@@ -177,6 +230,30 @@
       "writtenOn": "2023-01-04T03:14:00Z",
       "side": 1,
       "message": "Rather than hardcoding this usage, can we rely on the more comprehensive set of input parameters in `grpc_cli`, i.e. `--infile`, `--binary_input`, and the capability to read from `stdin`?\n\nWe would get this for free by passing through the rest of `argv` after the first arguments into `gflags::ParseCommandLineFlags` to make it visible to `grpc_tool.cc`.\n\nAlternatively, this could [`fork`/`exec`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d119;drc\u003d04d182dfa43f71d7be8b17ec12f3791b1a6e2a18) into `grpc_cli` to pass through all the command line arguments without getting involved in `grpc_tool.cc`\u0027s global flag state.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bc99a2_71cf4e1f",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Sound good, I filed a bug for that b/265384449",
+      "parentUuid": "24d9ae6c_e7b88d76",
       "range": {
         "startLine": 115,
         "startChar": 2,
@@ -210,6 +287,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f547fb7b_8f706d24",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "removed exact match.",
+      "parentUuid": "fc19f1c2_0dbdf928",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063ee2ce_f2349e8e",
@@ -227,6 +328,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f81819_be72d764",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "removed these block, but use Contains below.",
+      "parentUuid": "063ee2ce_f2349e8e",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00a1b915_babf5597",
@@ -240,6 +359,30 @@
       "writtenOn": "2023-01-04T03:14:00Z",
       "side": 1,
       "message": "Rather than grabbing the first matching service, can it be an error if there are multiple matching services? The error message ideally should list what all the matching services are.\n\nWould be a bit easier to follow if the code was structured like\n\n```\nstd::vector\u003cstd::string\u003e CandidateServices(const std::vector\u003cstd::string\u003e\u0026 server_address_list, const std::string\u0026 service_name) {\n...\n}\n```\n\nThen rather than use the `found` and `candidate` local variables, `HandleCallCmd` could deal with the cases of `CandidateServices` returning a vector with 0, 1, or more values.\n\nIt would also be possible to disambiguate based on the method names as a second step, but I\u0027m not sure if that is confusing from a user perspective.",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 23
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0870565a_b1357299",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Sounds good :) I created CandidateServices returning a vector of server_address by partial search, and then make it raise an error if the size of the vector isn\u0027t 1.",
+      "parentUuid": "00a1b915_babf5597",
       "range": {
         "startLine": 139,
         "startChar": 10,
@@ -273,6 +416,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd69b4bd_0e2faae8",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e19ddec2_54138cbf",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a38d3644_472e46d4",
@@ -296,6 +463,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a8f7e8_1fb3d650",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38d3644_472e46d4",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 13
+      },
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d44d8229_512cf84d",
@@ -309,6 +500,24 @@
       "writtenOn": "2023-01-04T19:38:02Z",
       "side": 1,
       "message": "Also, this could be:\n`if (!Contains(commandMap, cmd))`\n\nAlso, I guess the name might be better if it is `command_map` as it\u0027s a local variable.",
+      "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dea2ada_505acc27",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-13T07:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44d8229_512cf84d",
       "revId": "01e3b0539f5c0981f4d1749a35519d30faf79e4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
