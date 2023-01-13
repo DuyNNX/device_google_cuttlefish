@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b500c57_a7077f4b",
+        "filename": "shared/config/config_minidroid.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-01-13T16:26:19Z",
+      "side": 1,
+      "message": "GPU is disabled so these shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "5060fa7da8df08c540365fe9de9bab2e2461a137",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
