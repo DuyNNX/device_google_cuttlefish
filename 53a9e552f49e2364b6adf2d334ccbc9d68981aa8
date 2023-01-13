@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5d1ae3_871a3804",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-01-13T16:22:06Z",
+      "side": 1,
+      "message": "There was feedback that we shouldn\u0027t use kernel binder (binderfs) in microdroid. Can we use binder IPC instead?",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "53a9e552f49e2364b6adf2d334ccbc9d68981aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
