@@ -16,6 +16,24 @@
       "message": "This reverts aosp/2346809, but for us \"debug\" is more verbose than \"verbose\". Why isn\u0027t that the case for the emulator?",
       "revId": "f4926b3a28898d8e430a38f0e71af8365bc998ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c2e9ca_46700dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-01-13T23:07:06Z",
+      "side": 1,
+      "message": "Good call. I think another way to fix it is to change the order of the enum defined here https://source.corp.google.com/android/hardware/google/aemu/base/include/aemu/base/logging/LogSeverity.h",
+      "parentUuid": "eaef96ec_cdb37997",
+      "revId": "f4926b3a28898d8e430a38f0e71af8365bc998ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
