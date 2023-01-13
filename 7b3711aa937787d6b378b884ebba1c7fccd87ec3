@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a014d2_438fff37",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-01-13T00:40:21Z",
+      "side": 1,
+      "message": "this is true only if `config.sig_server_address()` points to a unix socket, otherwise the actual url is unknown and should be left blank.",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 85,
+        "endChar": 69
+      },
+      "revId": "7b3711aa937787d6b378b884ebba1c7fccd87ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
