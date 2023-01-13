@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadee8d0_8ed1b4e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-13T00:17:33Z",
+      "side": 1,
+      "message": "Used by `acloud` for local instances, I believe. Also, used by `cvd server` for local instances. Thus, `web_access` could be just `localhost`. Having the socket file path here does not seem to make sense. Also, the device name for webRTC is now set to be `webrtc_device_id` if the local instance launched via `cvd start`. Or, if `webrtc_device_id` was given, the URL should include `webrtc_device_id`. If not given, it should fallback to the default value, `cvd-X`, which is `instance_name()`.",
+      "revId": "09d4321b36abe565f6ed20c12f337a96a1299469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
