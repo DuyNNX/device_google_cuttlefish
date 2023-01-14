@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78f01e9_26a23992",
+        "filename": "host/commands/cvd/parser/doc/disk.dot",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-14T01:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b34152_228b9758",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "1ef7e711c0a18012f27bec32c7ff8929165d6733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf983ab_02af26d8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-22T01:43:21Z",
       "side": 1,
       "message": "This makes it look like there is a structure called `extra_bootconfig` that has two members: `string` and `array`.\n\nWas the intention here to indicate that the type of `extra_bootconfig` is a string array?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "1ef7e711c0a18012f27bec32c7ff8929165d6733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a41130_9285965a",
+        "filename": "host/commands/cvd/parser/doc/disk.dot",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-14T01:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf983ab_02af26d8",
       "range": {
         "startLine": 18,
         "startChar": 0,
