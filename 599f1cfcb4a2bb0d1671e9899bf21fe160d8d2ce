@@ -46,6 +46,30 @@
       },
       "revId": "599f1cfcb4a2bb0d1671e9899bf21fe160d8d2ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dea388a_f4f63e74",
+        "filename": "host/commands/cvd/parser/doc/adb.dot",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-14T01:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f89be9a_784b5415",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "599f1cfcb4a2bb0d1671e9899bf21fe160d8d2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
