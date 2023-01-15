@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf399bce_6489b280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985915
+      },
+      "writtenOn": "2023-01-15T07:39:19Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "85f8536537cbe743650a55cfbc1b9a4a125313ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd5727e_e9c5e166",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1985915
+      },
+      "writtenOn": "2023-01-15T07:39:19Z",
+      "side": 1,
+      "message": "354192236252059\nyes",
+      "revId": "85f8536537cbe743650a55cfbc1b9a4a125313ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
