@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0b913b_8b773eae",
+        "filename": "shared/device.mk",
+        "patchSetId": 15
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-16T05:13:41Z",
+      "side": 0,
+      "message": "com.google.cf.bt is an active bluetooth component now. instead of remove this line, please update https://source.corp.google.com/android-internal/device/google/cuttlefish/apex/com.google.cf.bt/Android.bp;l\u003d1",
+      "range": {
+        "startLine": 340,
+        "startChar": 20,
+        "endLine": 340,
+        "endChar": 36
+      },
+      "revId": "acf8bd3f7397f1fd43472a4b2be51d0a35890d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
