@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5384077b_62d8f3ba",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1963875
+      },
+      "writtenOn": "2023-01-16T11:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf318c8_6f5cbab6",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "fb2a30b32f08878739ebc91913e7f1eccba6f42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9541212b_cf17577d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8966762_4f219737",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1963875
+      },
+      "writtenOn": "2023-01-16T11:08:53Z",
+      "side": 1,
+      "message": "It wasn\u0027t being built along with the target before because it needs to be run on the host side. I just added it as a host-side binary now so it compiles, but it still needs to be run manually.",
+      "parentUuid": "9541212b_cf17577d",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "fb2a30b32f08878739ebc91913e7f1eccba6f42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "930b3353_8052fba2",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-01-13T16:25:25Z",
       "side": 1,
       "message": "I can\u0027t see where this target (proxy",
+      "revId": "fb2a30b32f08878739ebc91913e7f1eccba6f42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7826450_dba168a7",
+        "filename": "shared/minidroid/sample/proxy.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963875
+      },
+      "writtenOn": "2023-01-16T11:08:53Z",
+      "side": 1,
+      "message": "I added it now to the Makefile (PRODUCT_HOST_PACKAGES) to be built, but it still needs to be run manually after starting the device",
+      "parentUuid": "930b3353_8052fba2",
       "revId": "fb2a30b32f08878739ebc91913e7f1eccba6f42b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
