@@ -46,6 +46,30 @@
       },
       "revId": "53a9e552f49e2364b6adf2d334ccbc9d68981aa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fdc611_f9da929a",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1963875
+      },
+      "writtenOn": "2023-01-16T08:13:28Z",
+      "side": 1,
+      "message": "We are using Binder RPC, I added binderfs because it\u0027s required by service manager and I intended to use it for communication between services on the same VM, but I guess that it\u0027s not technically necessary for now. Removed for now.",
+      "parentUuid": "30e88fd5_eb3a0b38",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "53a9e552f49e2364b6adf2d334ccbc9d68981aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
