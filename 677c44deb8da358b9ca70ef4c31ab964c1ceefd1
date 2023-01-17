@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bc9130_73ee8dce",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-17T20:51:20Z",
+      "side": 1,
+      "message": "nit: is 1443 port number is related to operator_port value [defined here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/operator_proxy/main.cpp;drc\u003da5d110a117b654ff6dad5b93c20aa0456f25d5a8;l\u003d27)\n\nshould we make it shared macro for better usability instead of magic numbers",
+      "range": {
+        "startLine": 80,
+        "startChar": 56,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "677c44deb8da358b9ca70ef4c31ab964c1ceefd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc0aebb_bdc0c46a",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-17T20:51:20Z",
+      "side": 1,
+      "message": "nit: I was curious from performance perspective, why do we need to have multiple contactination for constant values \n\nshouldn\u0027t it be something like that :\nstd::string(\"https://localhost:1443//devices/\") + web_access_url_param.device_name + \"/files/client.html\";",
+      "range": {
+        "startLine": 80,
+        "startChar": 21,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "677c44deb8da358b9ca70ef4c31ab964c1ceefd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
