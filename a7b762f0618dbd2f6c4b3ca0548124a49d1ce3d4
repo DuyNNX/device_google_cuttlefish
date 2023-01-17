@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7053d64_89d57977",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-17T23:38:45Z",
+      "side": 1,
+      "message": "Is default_target mutually exclusive with (has_default_build \u0026\u0026 has_system_build) ?\nsince we don\u0027t continue in the function if the condition achieved.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
