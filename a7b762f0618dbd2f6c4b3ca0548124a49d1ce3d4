@@ -22,6 +22,30 @@
       },
       "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d98133e_c4af459b",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-17T23:46:58Z",
+      "side": 1,
+      "message": "I think so.\nIf user gives new flags input, then launch_cvd will take target zip files from the new input flag.\nIf user doesn\u0027t give new flags, then launch_cvd will follow the original flow to search/find target zip files from fetcher_config.\n\nTherefore, I thin these flags are mutually exclusive with original  (has_default_build \u0026\u0026 has_system_build).",
+      "parentUuid": "c7053d64_89d57977",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
