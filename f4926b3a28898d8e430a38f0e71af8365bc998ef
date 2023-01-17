@@ -51,6 +51,24 @@
       "message": "Adding Josh for comment.",
       "revId": "f4926b3a28898d8e430a38f0e71af8365bc998ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36488932_fcc5e0c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-01-17T18:00:01Z",
+      "side": 1,
+      "message": "To make it clear, this is how the log severity is defined in goldfish emulator, LogSeverity {\n    EMULATOR_LOG_DEBUG \u003d -2,\n    EMULATOR_LOG_VERBOSE \u003d -1,\n    EMULATOR_LOG_INFO \u003d 0,\n    EMULATOR_LOG_WARNING \u003d 1,\n    EMULATOR_LOG_ERROR \u003d 2,\n    EMULATOR_LOG_FATAL \u003d 3,\n    EMULATOR_LOG_NUM_SEVERITIES,\n}\n\nI do think DEBUG is more \"verbose\" than VERBOSE because of lower value. I don\u0027t understand why Cuttlefish actually changes the value from DEBUG to VERBOSE should help. Where is the log severity value defined?",
+      "parentUuid": "32c2e9ca_46700dd6",
+      "revId": "f4926b3a28898d8e430a38f0e71af8365bc998ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
