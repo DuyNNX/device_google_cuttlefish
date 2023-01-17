@@ -27,6 +27,8 @@ fruit::Component<fruit::Required<const FetcherConfig, const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>,
                  SuperImageRebuilder>
 SuperImageRebuilderComponent();
-bool SuperImageNeedsRebuilding(const FetcherConfig& fetcher_config);
+bool SuperImageNeedsRebuilding(
+    const FetcherConfig& fetcher_config,
+    const CuttlefishConfig::InstanceSpecific& instance);
 
 } // namespace cuttlefish
