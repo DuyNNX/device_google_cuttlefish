@@ -110,6 +110,15 @@ class ConvertAcloudCreateCommand {
               return true;
             }));
 
+    std::optional<std::string> local_kernel_image;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--local-kernel-image"})
+            .Setter([&local_kernel_image](const FlagMatch& m) {
+              local_kernel_image = m.value;
+              return true;
+            }));
+
     bool verbose = false;
     flags.emplace_back(Flag()
                            .Alias({FlagAliasMode::kFlagExact, "-v"})
@@ -327,6 +336,12 @@ class ConvertAcloudCreateCommand {
     if (flavor) {
       start_command.add_args("-config");
       start_command.add_args(flavor.value());
+    }
+    if (local_kernel_image) {
+      start_command.add_args("-kernel_path");
+      start_command.add_args(local_kernel_image.value() + "/bzImage");
+      start_command.add_args("-initramfs_path");
+      start_command.add_args(local_kernel_image.value() + "/initramfs.img");
     }
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
