@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb17b8a1_f8f30cc2",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2023-01-18T00:44:17Z",
+      "side": 0,
+      "message": "I thought it would be pulled in by \nhttps://source.corp.google.com/android-internal/hardware/interfaces/bluetooth/aidl/default/Android.bp;rcl\u003d6d5e77283dee39803c523e278d366f0f46d0c9b8;l\u003d40",
+      "parentUuid": "e0df0644_dec7f53e",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 78
+      },
+      "revId": "acf8bd3f7397f1fd43472a4b2be51d0a35890d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0b913b_8b773eae",
         "filename": "shared/device.mk",
         "patchSetId": 15

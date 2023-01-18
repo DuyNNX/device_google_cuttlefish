@@ -22,6 +22,30 @@
       },
       "revId": "c16ad4e900ff4541d3ee32a90b4ed0b74bd90e4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca911ea_48284ae4",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2023-01-18T00:44:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eff543e4_0ed8c8e6",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "c16ad4e900ff4541d3ee32a90b4ed0b74bd90e4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
