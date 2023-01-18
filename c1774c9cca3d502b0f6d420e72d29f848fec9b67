@@ -16,6 +16,24 @@
       "message": "Alistair/Cody - I\u0027m fine with this - though - it won\u0027t be as secure as gatekeeper since it\u0027s all in-memory. Cody - we discussed this some - but will leave call up to you all what we need for cuttlefish now, thanks!",
       "revId": "c1774c9cca3d502b0f6d420e72d29f848fec9b67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e3bf55_ab99be52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-18T23:49:04Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t realize while reviewing aosp/2356905 that this was going to replace `gatekeeper`. Aside from the security differences, The main issue I see with it being in-memory is that if it holds password hashes or login attempts, that this information will be lost on reboot. It doesn\u0027t seem like this is an issue though as presubmit passed, so it seems like it isn\u0027t fully replacing `gatekeeper`?",
+      "parentUuid": "475ed0be_5c004fc6",
+      "revId": "c1774c9cca3d502b0f6d420e72d29f848fec9b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
