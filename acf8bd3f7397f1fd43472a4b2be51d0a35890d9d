@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaa8b5e0_265ad799",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-01-18T18:38:01Z",
+      "side": 0,
+      "message": "It needs a few changes.\nInclude the manifest file.\nChange the rc file to launch btlinux HAL.\nChange the file_contexts to allow the new AIDL HAL to start.\nI uploaded a CL internally and verified it on Cuttlefish: https://googleplex-android-review.git.corp.google.com/c/device/google/cuttlefish/+/21025778/1\n\nJust pick up those changes and put them in this CL or something.",
+      "parentUuid": "6e1e0785_1943555c",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 78
+      },
+      "revId": "acf8bd3f7397f1fd43472a4b2be51d0a35890d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0b913b_8b773eae",
         "filename": "shared/device.mk",
         "patchSetId": 15
