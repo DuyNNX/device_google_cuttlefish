@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4aecd6_feca4496",
+        "filename": "host/commands/cvd/fetch/multi/fetch_multi_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-18T23:13:10Z",
+      "side": 1,
+      "message": "nit: probably don\u0027t immediately need all of these includes",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "29b05bffa13ccd948d1720e0bb412124b65b5cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
