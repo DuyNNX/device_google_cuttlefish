@@ -34,6 +34,23 @@
       "parentUuid": "262ec80e_30211dff",
       "revId": "462ac64df8c4bfca12386678788341a3c259d82e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8591c432_45d25d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-18T07:48:34Z",
+      "side": 1,
+      "message": "Before relanding this change, I merged aosp/2390994 to support wifi with OpenWRT works well when running several `launch_cvd` simultaneously.",
+      "revId": "462ac64df8c4bfca12386678788341a3c259d82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
