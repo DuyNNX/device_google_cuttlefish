@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0df0644_dec7f53e",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-18T00:29:56Z",
+      "side": 0,
+      "message": "it needs https://source.corp.google.com/android-internal/hardware/interfaces/bluetooth/aidl/default/bluetooth-service-default.xml",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 78
+      },
+      "revId": "acf8bd3f7397f1fd43472a4b2be51d0a35890d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0b913b_8b773eae",
         "filename": "shared/device.mk",
         "patchSetId": 15
