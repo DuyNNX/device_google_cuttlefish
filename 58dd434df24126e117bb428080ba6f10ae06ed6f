@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02dcb340_38a5561f",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-01-18T20:55:16Z",
+      "side": 1,
+      "message": "fyi, you might run into merge conflicts with internal if you add this line here :(",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 71
+      },
+      "revId": "58dd434df24126e117bb428080ba6f10ae06ed6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
