@@ -71,6 +71,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.fuse.passthrough.enable=true \
     persist.sys.fuse.bpf.enable=false \
     remote_provisioning.tee.rkp_only=1 \
+    ro.remote_provisioning.hostname=remoteprovisioning.googleapis.com \
 
 # Until we support adb keys on user builds, and fix logcat over serial,
 # spawn adbd by default without authorization for "adb logcat"
