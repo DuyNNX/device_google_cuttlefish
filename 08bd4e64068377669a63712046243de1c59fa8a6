@@ -16,6 +16,24 @@
       "message": "Can you add the AOSP banner to these new files?",
       "revId": "08bd4e64068377669a63712046243de1c59fa8a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd945342_3bd9f7b0",
+        "filename": "shared/minidroid/sample/server.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963875
+      },
+      "writtenOn": "2023-01-18T17:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98921ff0_a7a23795",
+      "revId": "08bd4e64068377669a63712046243de1c59fa8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
