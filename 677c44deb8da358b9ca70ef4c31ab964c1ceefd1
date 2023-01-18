@@ -45,6 +45,54 @@
       },
       "revId": "677c44deb8da358b9ca70ef4c31ab964c1ceefd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218e4052_98beb060",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-18T00:02:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ccc0aebb_bdc0c46a",
+      "range": {
+        "startLine": 80,
+        "startChar": 21,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "677c44deb8da358b9ca70ef4c31ab964c1ceefd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ac2e34_1f242cf0",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-18T00:02:02Z",
+      "side": 1,
+      "message": "I guess if we collect all of those default ports somewhere, and exports them, it makes more sense. I suggest that we should/could do it in a separate CL.",
+      "parentUuid": "29bc9130_73ee8dce",
+      "range": {
+        "startLine": 80,
+        "startChar": 56,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "677c44deb8da358b9ca70ef4c31ab964c1ceefd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
