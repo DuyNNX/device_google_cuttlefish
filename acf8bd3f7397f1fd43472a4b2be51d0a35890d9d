@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e1e0785_1943555c",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-01-18T17:06:37Z",
+      "side": 0,
+      "message": "Looks like it doesn\u0027t get pulled in for the `binaries` dependency here. The logs from the boot failures in presubits: `servicemanager: Could not find android.hardware.bluetooth.IBluetoothHci/default in the VINTF manifest.`\n\n(I had to launch my own acloud instance using the build from presubmits - I couldn\u0027t actually find any logs in the test failures.)",
+      "parentUuid": "bb17b8a1_f8f30cc2",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 78
+      },
+      "revId": "acf8bd3f7397f1fd43472a4b2be51d0a35890d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0b913b_8b773eae",
         "filename": "shared/device.mk",
         "patchSetId": 15

@@ -16,6 +16,24 @@
       "message": "What\u0027s happening with this C",
       "revId": "795c1ce115a885976c3c9e19c4e84c42def15e23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc566291_a2bb529c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-01-18T17:06:37Z",
+      "side": 1,
+      "message": "Disregard.",
+      "parentUuid": "22d95eee_34cec3f0",
+      "revId": "795c1ce115a885976c3c9e19c4e84c42def15e23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
