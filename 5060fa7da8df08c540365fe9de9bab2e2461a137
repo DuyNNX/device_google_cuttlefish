@@ -22,6 +22,30 @@
       },
       "revId": "5060fa7da8df08c540365fe9de9bab2e2461a137",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe1410f_8ea6eb25",
+        "filename": "shared/config/config_minidroid.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1963875
+      },
+      "writtenOn": "2023-01-18T16:57:27Z",
+      "side": 1,
+      "message": "When running with acloud, webrtc is enabled and expects a display config to be available. I expect there is another way to disable that check, but this was just an easy idea to pass.",
+      "parentUuid": "7b500c57_a7077f4b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "5060fa7da8df08c540365fe9de9bab2e2461a137",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
