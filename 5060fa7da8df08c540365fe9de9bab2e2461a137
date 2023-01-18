@@ -46,6 +46,30 @@
       },
       "revId": "5060fa7da8df08c540365fe9de9bab2e2461a137",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2674403_ff0d29bf",
+        "filename": "shared/config/config_minidroid.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-01-18T17:23:04Z",
+      "side": 1,
+      "message": "Let\u0027s fix that issue so we don\u0027t need this workaround.",
+      "parentUuid": "5fe1410f_8ea6eb25",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "5060fa7da8df08c540365fe9de9bab2e2461a137",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
