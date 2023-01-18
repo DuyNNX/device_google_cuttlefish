@@ -16,6 +16,24 @@
       "message": "Please re-add the debug log line at the beginning of the function.",
       "revId": "cbfe37bfc3ab80e1e370c468c344123e16b72114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ad16ec_6a9df469",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-01-18T21:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01843de4_0013d59f",
+      "revId": "cbfe37bfc3ab80e1e370c468c344123e16b72114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
