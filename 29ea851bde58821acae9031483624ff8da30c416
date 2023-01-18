@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a279ae_10e58195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-18T15:48:56Z",
+      "side": 1,
+      "message": "@seungjaeyoo@google.com, this change doesn\u0027t affect your instance num based ip addr work, does it?",
+      "revId": "29ea851bde58821acae9031483624ff8da30c416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
