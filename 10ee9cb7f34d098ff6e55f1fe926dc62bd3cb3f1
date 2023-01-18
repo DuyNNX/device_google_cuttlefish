@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca122c7e_a16b2b7d",
+        "filename": "shared/minidroid/sample/vm_sockets.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-01-18T17:21:21Z",
+      "side": 1,
+      "message": "Do you need to copy this file? Or could you just add bionic/libc/kernel/uapi to the include path?",
+      "revId": "10ee9cb7f34d098ff6e55f1fe926dc62bd3cb3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
