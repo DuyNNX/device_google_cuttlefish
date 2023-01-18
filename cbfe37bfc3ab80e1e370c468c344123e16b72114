@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01843de4_0013d59f",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-01-18T18:22:20Z",
+      "side": 1,
+      "message": "Please re-add the debug log line at the beginning of the function.",
+      "revId": "cbfe37bfc3ab80e1e370c468c344123e16b72114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
