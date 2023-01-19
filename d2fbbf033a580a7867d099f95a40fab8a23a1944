@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbdff2c_c6dbfd63",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-19T00:55:37Z",
+      "side": 0,
+      "message": "Maybe something for a followup CL, but if this is deleted then [`ReleaseDhcpLeases`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/network.cpp;l\u003d325;drc\u003d0d3c57240f96ad99aada9fe910c2cb0bfba14074) and [its other use](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch/open_wrt.cpp;l\u003d53;drc\u003d5095a6c4b484f34d5c4f55a855d6174e00fb7f5e) become dead code as well so there is more cleanup potential.",
+      "range": {
+        "startLine": 427,
+        "startChar": 9,
+        "endLine": 427,
+        "endChar": 26
+      },
+      "revId": "d2fbbf033a580a7867d099f95a40fab8a23a1944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05126192_bd8aefd9",
+        "filename": "vsoc_arm64_only/auto/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-19T00:55:37Z",
+      "side": 0,
+      "message": "Should also revert [ag/20334925](http://ag/20334925) if this is being removed. I don\u0027t think it\u0027s a prerequisite to submitting this change though.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "d2fbbf033a580a7867d099f95a40fab8a23a1944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
