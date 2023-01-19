@@ -33,6 +33,24 @@
       "message": "and also, i cannot see ip collision related log in openwrt log. how can we know if the breakage is the one which we want to fix?",
       "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ceba9e_f160e0c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-19T13:45:59Z",
+      "side": 1,
+      "message": "Yes, the build ID with falling test at the first time is exactly same with the build ID of aosp/2385912.",
+      "parentUuid": "ac2e46f5_805fc66c",
+      "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
