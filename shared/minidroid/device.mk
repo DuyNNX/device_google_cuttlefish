@@ -80,6 +80,7 @@ PRODUCT_PACKAGES += \
     minidroid_sd \
     server_minidroid \
     client_minidroid \
+    client_minidroid_rust \
 
 PRODUCT_HOST_PACKAGES += proxy_minidroid
 
