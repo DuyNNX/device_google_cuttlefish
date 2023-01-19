@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2e46f5_805fc66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-19T13:26:55Z",
+      "side": 1,
+      "message": "it looks like it has been broken even before the change was merged, should we revert this?",
+      "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
