@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0f4fc3_46ac44ef",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-19T01:52:11Z",
+      "side": 0,
+      "message": "Filed a bug not to forget. b/266013129\nI\u0027ll do in following changes someday.",
+      "parentUuid": "1dbdff2c_c6dbfd63",
+      "range": {
+        "startLine": 427,
+        "startChar": 9,
+        "endLine": 427,
+        "endChar": 26
+      },
+      "revId": "d2fbbf033a580a7867d099f95a40fab8a23a1944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05126192_bd8aefd9",
