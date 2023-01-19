@@ -16,6 +16,23 @@
       "message": "it looks like it has been broken even before the change was merged, should we revert this?",
       "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acbf982_fff3aaa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-01-19T13:28:05Z",
+      "side": 1,
+      "message": "and also, i cannot see ip collision related log in openwrt log. how can we know if the breakage is the one which we want to fix?",
+      "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
