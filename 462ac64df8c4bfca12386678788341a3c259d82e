@@ -86,6 +86,23 @@
       "parentUuid": "51eb4e5b_42a56fea",
       "revId": "462ac64df8c4bfca12386678788341a3c259d82e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fece179e_bacfb69f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-19T07:39:27Z",
+      "side": 1,
+      "message": "Check ABTD test working fine.\nhttps://android-build.googleplex.com/builds/tests/view?invocationId\u003dI20700010125099563\u0026testResultId\u003dTR65828466502313746",
+      "revId": "462ac64df8c4bfca12386678788341a3c259d82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
