@@ -69,6 +69,30 @@
       },
       "revId": "d2fbbf033a580a7867d099f95a40fab8a23a1944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d53557_34436223",
+        "filename": "vsoc_arm64_only/auto/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-19T06:19:29Z",
+      "side": 0,
+      "message": "Thanks for mentioning, I didn\u0027t know that. I\u0027ll check internal branch as well after merging this change.",
+      "parentUuid": "05126192_bd8aefd9",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "d2fbbf033a580a7867d099f95a40fab8a23a1944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
