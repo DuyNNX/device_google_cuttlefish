@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c04a6e_95be93d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-01-19T23:03:54Z",
+      "side": 1,
+      "message": "This CSS only change is not involved in any testing, so the presubmit failures are definitely unrelated.",
+      "revId": "8d6fe6cceccb9902ed7923bf359dce01125385cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
