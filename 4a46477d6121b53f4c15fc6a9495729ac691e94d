@@ -51,6 +51,24 @@
       "parentUuid": "ac2e46f5_805fc66c",
       "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4d51ad_3f083c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-19T15:03:44Z",
+      "side": 1,
+      "message": "It\u0027s pretty complicated. First, I found the CF instance number from cuttlefish_config.json, and checked logs regarding DhcpClient from logcat file.\n\nCF instance tries to find wifi APs with the log `Broadcasting DHCPDISCOVER` at first. And several wifi APs give some offers to the CF instance. The problem starts from here, if CF instance binds a wifi AP that created by other CF instances.\n\nThat\u0027s the reason why it fails when multiple tests are running in single physical device. Unfortunately, I couldn\u0027t reproduce this error in arm64 environment. It may be possible in x86_64.\n\nFYI: I copied that interesting part of logcat.\nWhen test fails(instance_num:14) : https://paste.googleplex.com/5161109446197248\nWhen test succeeds(instance_num:7) : https://paste.googleplex.com/6515014696435712",
+      "parentUuid": "6acbf982_fff3aaa8",
+      "revId": "4a46477d6121b53f4c15fc6a9495729ac691e94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
