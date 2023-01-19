@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "667849ec_4f06e56d",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-19T00:33:37Z",
+      "side": 1,
+      "message": "This seems somewhat brittle: `instance`/`const_instance` at this moment is only partially initialized, which means `SuperImageNeedsRebuilding` needs to be aware of which fields have actually been finalized. Right now it happens to only use the two fields set immediately above, but a future author could easily make an incorrect assumption.\n\nIs it possible to pass some information related to the flag values directly to `SuperImageNeedsRebuilding` without going through `const_instance`?",
+      "range": {
+        "startLine": 1348,
+        "startChar": 60,
+        "endLine": 1348,
+        "endChar": 74
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7053d64_89d57977",
         "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
         "patchSetId": 4
@@ -43,6 +66,53 @@
         "startChar": 6,
         "endLine": 57,
         "endChar": 28
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e447597_b453b0c5",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-19T00:33:37Z",
+      "side": 1,
+      "message": "\"mutually exclusive\" means to me that it is an error if both are present. I would describe the behavior here as \"`has_default_target_zip` takes precedence\".\n\nI\u0027m personally fine with either behavior, but true \"mutually exclusive\" behavior will probably be a larger burden on `cvd load` as in that case it would have to enforce that there is no `fetcher_config.json` file to avoid the conflict.\n\n\"`has_default_target_zip` takes precedence\" seems fine to me as it is an explicit `launch_cvd` flag overriding the behavior of a state file.",
+      "parentUuid": "3d98133e_c4af459b",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721d848f_66591e67",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-19T00:33:37Z",
+      "side": 1,
+      "message": "nit: The test in `SuperImageNeedsRebuilding` is `has_default_target_zip \u003d\u003d has_system_target_zip` is validated (which is correct), but this comment makes it sound like the test is actually `default_target_zip \u003d\u003d system_target_zip` which isn\u0027t necessarily true. Can this say `has_default_target_zip and has_system_target_zip are the same`?",
+      "range": {
+        "startLine": 261,
+        "startChar": 5,
+        "endLine": 261,
+        "endChar": 58
       },
       "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
