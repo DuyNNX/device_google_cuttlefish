@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43c9a36_23cbe6f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2023-01-20T19:45:22Z",
+      "side": 1,
+      "message": "+2 to keep it ready. But I hope we would not need this 😊",
+      "revId": "e753155c15c52cbb9089062c7a90ee3c71575f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
