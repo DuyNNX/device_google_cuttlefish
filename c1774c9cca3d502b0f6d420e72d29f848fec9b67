@@ -34,6 +34,24 @@
       "parentUuid": "475ed0be_5c004fc6",
       "revId": "c1774c9cca3d502b0f6d420e72d29f848fec9b67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891cd869_b8c4dca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-01-20T20:49:29Z",
+      "side": 1,
+      "message": "Right, it\u0027s not replacing gatekeeper.",
+      "parentUuid": "e6e3bf55_ab99be52",
+      "revId": "c1774c9cca3d502b0f6d420e72d29f848fec9b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
