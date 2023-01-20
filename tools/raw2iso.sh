@@ -61,7 +61,7 @@ if [[ -z "${output}" ]]; then
 fi
 
 grub_cmdline="ro net.ifnames=0 console=ttyAMA0 loglevel=4"
-grub_rootfs="LABEL=rootfs"
+grub_rootfs="LABEL=install"
 
 # Validate format of the input disk
 /sbin/sgdisk -p "${input}" | grep -q "Disk identifier (GUID)" || \
@@ -169,6 +169,7 @@ trap loopdev_remove EXIT
 
 # Mount original rootfs and remove previous patching, then tar
 rootfs_uuid=$(sudo blkid -s UUID -o value "${loopfile}p2")
+sudo e2label "${loopfile}p2" "install"
 sudo mount "${loopfile}p2" "${mount}"
 trap unmount EXIT
 sudo rm -f "${mount}"/root/esp.img "${mount}"/root/gpt.img
