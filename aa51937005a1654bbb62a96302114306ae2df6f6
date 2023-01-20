@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed481b5_f09f8ace",
+        "filename": "host/commands/cvd/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4df62ed_55e3e836",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c7af0f_50d8fe47",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-18T23:41:29Z",
       "side": 1,
       "message": "nit: `!interrupted_`?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176235c5_0d69cca1",
+        "filename": "host/commands/cvd/command_sequence.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c7af0f_50d8fe47",
       "range": {
         "startLine": 84,
         "startChar": 12,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "372d9185_912ccf81",
+        "filename": "host/commands/cvd/command_sequence.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5324fc63_fb86d909",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf8550f6_cfbd2f62",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-01-18T23:41:29Z",
       "side": 1,
       "message": "is there any separator here or is this only concatenation?",
+      "range": {
+        "startLine": 97,
+        "startChar": 44,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcd19e7_d6b942e8",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8550f6_cfbd2f62",
       "range": {
         "startLine": 97,
         "startChar": 44,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49889a99_724a069e",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d963e51_02653442",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27e5195_43fca977",
@@ -163,6 +283,24 @@
       "writtenOn": "2023-01-18T23:41:29Z",
       "side": 1,
       "message": "Can this preemptively be placed inside a [`oneof`](https://developers.google.com/protocol-buffers/docs/proto3#oneof) to support more response types in the future?",
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cf91d0_5d75df0a",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27e5195_43fca977",
       "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -190,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01623043_cf73904e",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bcb378_18359b13",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 45
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8d1e5a3_2728f74f",
@@ -203,6 +365,30 @@
       "writtenOn": "2023-01-18T23:41:29Z",
       "side": 1,
       "message": "nit: should be with the `common` includes, following the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)\n\n\u003e 7. Other libraries\u0027 `.h` files.\n\u003e 8. A blank line\n\u003e 9. Your project\u0027s `.h` files.",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "aa51937005a1654bbb62a96302114306ae2df6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60722aa_a82cab0a",
+        "filename": "host/commands/cvd/server_command_start_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d1e5a3_2728f74f",
       "range": {
         "startLine": 23,
         "startChar": 9,
