@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cda472_91e21331",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-21T11:56:57Z",
+      "side": 1,
+      "message": "Yes, I also consider either pass path or pass instance. I choose to pass instance because it could save one more input parameter. Let me change to pass 2 zip file path instead.",
+      "parentUuid": "667849ec_4f06e56d",
+      "range": {
+        "startLine": 1348,
+        "startChar": 60,
+        "endLine": 1348,
+        "endChar": 74
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7053d64_89d57977",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2c11aa_bd54ae02",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-21T11:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e447597_b453b0c5",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "721d848f_66591e67",
@@ -108,6 +156,30 @@
       "writtenOn": "2023-01-19T00:33:37Z",
       "side": 1,
       "message": "nit: The test in `SuperImageNeedsRebuilding` is `has_default_target_zip \u003d\u003d has_system_target_zip` is validated (which is correct), but this comment makes it sound like the test is actually `default_target_zip \u003d\u003d system_target_zip` which isn\u0027t necessarily true. Can this say `has_default_target_zip and has_system_target_zip are the same`?",
+      "range": {
+        "startLine": 261,
+        "startChar": 5,
+        "endLine": 261,
+        "endChar": 58
+      },
+      "revId": "a7b762f0618dbd2f6c4b3ca0548124a49d1ce3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3cee0e_67bf91f6",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-21T11:56:57Z",
+      "side": 1,
+      "message": "changed. And you are right, path of default_target_zip and system_target_zip may not be the same. But \"has\" boolean should be the same.",
+      "parentUuid": "721d848f_66591e67",
       "range": {
         "startLine": 261,
         "startChar": 5,
