@@ -22,6 +22,30 @@
       },
       "revId": "de07c6c18ff43cf324697d6bd169187762f06be2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6124ea46_fe24c939",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-21T21:01:53Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! Done",
+      "parentUuid": "50955ed2_376fc4bf",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "de07c6c18ff43cf324697d6bd169187762f06be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
