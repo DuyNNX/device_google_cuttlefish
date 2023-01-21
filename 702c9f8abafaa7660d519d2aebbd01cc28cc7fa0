@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09da3bc_cd2f757d",
+        "filename": "host/commands/cvd/server_command/generic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-21T18:35:17Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "702c9f8abafaa7660d519d2aebbd01cc28cc7fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
