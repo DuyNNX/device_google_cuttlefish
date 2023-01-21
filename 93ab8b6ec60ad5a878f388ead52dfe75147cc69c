@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3efe46b_e507fb0d",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-21T18:07:48Z",
+      "side": 1,
+      "message": "nit: According to https://g3doc.corp.google.com/company/teams/opensource/copyright.md?cl\u003dhead#the-year\n\nI think copyright year needs to be maintained to original creation date",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "93ab8b6ec60ad5a878f388ead52dfe75147cc69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
