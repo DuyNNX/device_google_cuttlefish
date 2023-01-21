@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78231d86_3fa6c75b",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-21T18:21:49Z",
+      "side": 1,
+      "message": "please fix build warnings. Thanks",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "e0c3f73a17b166c34db528b855bb2a5d486e191b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
