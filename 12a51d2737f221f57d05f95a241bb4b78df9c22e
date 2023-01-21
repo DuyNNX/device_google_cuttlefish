@@ -22,6 +22,30 @@
       },
       "revId": "12a51d2737f221f57d05f95a241bb4b78df9c22e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b1c1cb_29eb9b94",
+        "filename": "host/commands/cvd/command_sequence.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-21T20:49:04Z",
+      "side": 1,
+      "message": "`cvd_common::Args` are intended to be used for commandline arguments/selector arguments only.",
+      "parentUuid": "366aeec1_1c656185",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "12a51d2737f221f57d05f95a241bb4b78df9c22e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
