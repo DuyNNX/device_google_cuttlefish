@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50955ed2_376fc4bf",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-01-21T16:54:58Z",
+      "side": 1,
+      "message": "nit : according to go/c-readability-advice#handle-near-check\n\nit might be better to be : \n```\nCF_EXPECT(result.ok() \u003d\u003d true, result.error().Trace());\nif (!result.ok()) {\n    instance_db.RemoveInstanceGroup(new_group.Get());\n}\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "de07c6c18ff43cf324697d6bd169187762f06be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
