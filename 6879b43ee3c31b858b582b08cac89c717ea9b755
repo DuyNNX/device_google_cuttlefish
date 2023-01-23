@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf75ef57_e138603b",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2023-01-23T22:01:12Z",
+      "side": 1,
+      "message": "Should we prefer\n\nifndef LOCAL_THERMAL_HAL_PRODUCT_PACKAGE\nLOCAL_THERMAL_HAL_PRODUCT_PACKAGE :\u003d ...\n\nI think ?\u003d rules are a bit tricky with our new Bazel-based build system. wdyt @adelva?",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 33
+      },
+      "revId": "6879b43ee3c31b858b582b08cac89c717ea9b755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
