@@ -152,6 +152,15 @@ class ConvertAcloudCreateCommand {
               return true;
             }));
 
+    std::optional<std::string> local_system_image;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--local-system-image"})
+            .Setter([&local_system_image](const FlagMatch& m) {
+              local_system_image = m.value;
+              return true;
+            }));
+
     bool verbose = false;
     flags.emplace_back(Flag()
                            .Alias({FlagAliasMode::kFlagExact, "-v"})
@@ -370,6 +379,7 @@ class ConvertAcloudCreateCommand {
       start_command.add_args("-config");
       start_command.add_args(flavor.value());
     }
+
     if (local_kernel_image) {
       // kernel image has 1st priority than boot image
       struct stat statbuf;
@@ -416,6 +426,11 @@ class ConvertAcloudCreateCommand {
           start_command.add_args(local_boot_image);
         }
       }
+    }
+
+    if (local_system_image) {
+      start_command.add_args("-system_image_dir");
+      start_command.add_args(local_system_image.value());
     }
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
