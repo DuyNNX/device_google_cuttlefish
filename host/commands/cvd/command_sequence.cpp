@@ -46,6 +46,8 @@ std::string BashEscape(const std::string& input) {
   return safe ? input : "'" + StringReplace(input, "'", "\\'", true) + "'";
 }
 
+}  // namespace
+
 std::string FormattedCommand(const cvd::CommandRequest command) {
   std::stringstream effective_command;
   effective_command << "Executing `";
@@ -71,8 +73,6 @@ std::string FormattedCommand(const cvd::CommandRequest command) {
   effective_command << "`\n";  // Overwrite last space
   return effective_command.str();
 }
-
-}  // namespace
 
 CommandSequenceExecutor::CommandSequenceExecutor() {}
 

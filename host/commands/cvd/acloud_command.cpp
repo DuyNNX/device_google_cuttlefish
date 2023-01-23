@@ -16,9 +16,11 @@
 
 #include "host/commands/cvd/acloud_command.h"
 
+#include <sys/stat.h>
+
+#include <fstream>
 #include <optional>
 #include <vector>
-#include <sys/stat.h>
 
 #include <android-base/strings.h>
 #include <android-base/parseint.h>
@@ -101,7 +103,8 @@ Result<std::vector<std::string>> BashTokenize(const std::string& str) {
 class ConvertAcloudCreateCommand {
  public:
   INJECT(ConvertAcloudCreateCommand(InstanceLockFileManager& lock_file_manager))
-      : lock_file_manager_(lock_file_manager) {}
+      : fetch_cvd_args_file_(""), fetch_command_str_(""),
+      lock_file_manager_(lock_file_manager) {}
 
   Result<ConvertedAcloudCreateCommand> Convert(
       const RequestWithStdio& request) {
@@ -149,6 +152,15 @@ class ConvertAcloudCreateCommand {
             .Alias({FlagAliasMode::kFlagConsumesFollowing, "--local-boot-image"})
             .Setter([&local_kernel_image](const FlagMatch& m) {
               local_kernel_image = m.value;
+              return true;
+            }));
+
+    std::optional<std::string> image_download_dir;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--image-download-dir"})
+            .Setter([&image_download_dir](const FlagMatch& m) {
+              image_download_dir = m.value;
               return true;
             }));
 
@@ -282,6 +294,9 @@ class ConvertAcloudCreateCommand {
 
     auto dir = TempDir() + "/acloud_cvd_temp/local-instance-" +
                std::to_string(lock->Instance());
+    if (image_download_dir) {
+      dir = image_download_dir.value();
+    }
 
     static constexpr char kAndroidHostOut[] = "ANDROID_HOST_OUT";
 
@@ -345,6 +360,27 @@ class ConvertAcloudCreateCommand {
       auto& fetch_env = *fetch_command.mutable_env();
       fetch_env[kAndroidHostOut] = host_artifacts_path->second;
 
+      struct stat statbuf;
+      fetch_command_str_ = FormattedCommand(fetch_command);
+      fetch_cvd_args_file_ = dir + "/fetch-cvd-args.txt";
+      if (stat(fetch_cvd_args_file_.c_str(), &statbuf) == 0) {
+        // file exists
+        using android::base::ReadFileToString;
+        CF_EXPECT(ReadFileToString(fetch_cvd_args_file_.c_str(), 
+                                   &read_str,
+                                   /* follow_symlinks */ true));
+        fetch_command_str_.erase(
+            std::remove(fetch_command_str_.begin(),
+                        fetch_command_str_.end(), '\n'),
+            fetch_command_str_.end());
+        if (read_str == fetch_command_str_) {
+          // same fetch cvd command, reuse original dir
+          fetch_command_str_ = "";
+          request_protos.pop_back();
+        }
+        org_file.close();
+      }
+
       cvd::Request& ln_request = request_protos.emplace_back();
       auto& ln_command = *ln_request.mutable_command_request();
       ln_command.add_args("cvd");
@@ -370,6 +406,7 @@ class ConvertAcloudCreateCommand {
       start_command.add_args("-config");
       start_command.add_args(flavor.value());
     }
+
     if (local_kernel_image) {
       // kernel image has 1st priority than boot image
       struct stat statbuf;
@@ -417,6 +454,7 @@ class ConvertAcloudCreateCommand {
         }
       }
     }
+
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
         start_command.add_args(arg);
@@ -460,6 +498,9 @@ class ConvertAcloudCreateCommand {
     return ret;
   }
 
+ public:
+  std::string fetch_cvd_args_file_;
+  std::string fetch_command_str_;
  private:
   InstanceLockFileManager& lock_file_manager_;
 };
@@ -523,6 +564,13 @@ class AcloudCommand : public CvdServerHandler {
     CF_EXPECT(executor_.Execute(converted.requests, request.Err()));
 
     CF_EXPECT(converted.lock.Status(InUseState::kInUse));
+
+    if (converter_.fetch_command_str_ != "") {
+      // has cvd fetch command, update the fetch cvd command file
+      std::ofstream out(converter_.fetch_cvd_args_file_);
+      out << converter_.fetch_command_str_ ;
+      out.close();
+    }
 
     cvd::Response response;
     response.mutable_command_response();
