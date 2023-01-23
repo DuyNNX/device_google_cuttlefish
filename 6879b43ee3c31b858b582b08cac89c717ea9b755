@@ -22,6 +22,30 @@
       },
       "revId": "6879b43ee3c31b858b582b08cac89c717ea9b755",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9745ce_a2c2c433",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1569496
+      },
+      "writtenOn": "2023-01-23T22:31:02Z",
+      "side": 1,
+      "message": "We used plenty of `?\u003d`\u0027s in CF. If there will be a problem, then we need to fix then all later anyways. I don\u0027t think it needs to be a blocker here.",
+      "parentUuid": "bf75ef57_e138603b",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 33
+      },
+      "revId": "6879b43ee3c31b858b582b08cac89c717ea9b755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
