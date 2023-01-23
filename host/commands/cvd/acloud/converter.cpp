@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <fstream>
 #include <optional>
+#include <random>
 #include <vector>
 
 #include <android-base/file.h>
@@ -54,24 +55,7 @@ const std::vector<std::string> _KERNEL_IMAGE_NAMES = {"kernel", "bzImage",
 const std::vector<std::string> _INITRAMFS_IMAGE_NAME = {"initramfs.img"};
 const std::vector<std::string> _BOOT_IMAGE_NAME = {"boot.img"};
 const std::vector<std::string> _VENDOR_BOOT_IMAGE_NAME = {"vendor_boot.img"};
-
-/**
- * Find a image file through the input path and pattern.
- *
- * If it finds the file, return the path string.
- * If it can't find the file, return empty string.
- */
-std::string FindImage(const std::string& search_path,
-                      const std::vector<std::string>& pattern) {
-  const std::string& search_path_extend = search_path + "/";
-  for (const auto& name : pattern) {
-    const std::string image = search_path_extend + name;
-    if (FileExists(image)) {
-      return image;
-    }
-  }
-  return "";
-}
+const std::string _MIXED_SUPER_IMAGE_NAME = "mixed_super.img";
 
 /**
  * Split a string into arguments based on shell tokenization rules.
@@ -153,6 +137,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
                              return true;
                            }));
 
+
     std::optional<std::string> image_download_dir;
     flags.emplace_back(Flag()
                            .Alias({FlagAliasMode::kFlagConsumesFollowing,
@@ -161,6 +146,15 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
                              image_download_dir = m.value;
                              return true;
                            }));
+
+    std::optional<std::string> local_system_image;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--local-system-image"})
+            .Setter([&local_system_image](const FlagMatch& m) {
+              local_system_image = m.value;
+              return true;
+            }));
 
     verbose_ = false;
     flags.emplace_back(Flag()
@@ -544,6 +538,70 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
       }
     }
 
+    std::string super_image_path = "";
+    if (local_system_image) {
+      // in new cvd server design, at this point,
+      // we don't know which HOME is assigned by cvd start.
+      // create a randome directory inside host_dir to store generated
+      // mix super image and disabled vbmeta image
+      std::string dest_path = "";
+      std::random_device rd;
+      std::default_random_engine mt(rd());
+      std::uniform_int_distribution<int> dist(0, 8192);
+      do {
+        std::string id = std::to_string(dist(mt));
+
+        // from local_image_local_instance.py, to create MixSuperImage
+        dest_path = host_dir + "/" + id;
+      } while(DirectoryExists(dest_path));
+      super_image_path = dest_path + "/";
+      super_image_path += _MIXED_SUPER_IMAGE_NAME;
+
+      // mkdir this temp directory to store generated super.img
+      cvd::Request& mkdir_superimage_request = request_protos.emplace_back();
+      auto& mkdir_superimage_command = *mkdir_superimage_request.mutable_command_request();
+      mkdir_superimage_command.add_args("cvd");
+      mkdir_superimage_command.add_args("mkdir");
+      mkdir_superimage_command.add_args("-p");
+      mkdir_superimage_command.add_args(dest_path);
+      auto& mkdir_superimage_env = *mkdir_superimage_command.mutable_env();
+      mkdir_superimage_env[kAndroidHostOut] = host_artifacts_path->second;
+
+      //combine super_image path and local_system_image path
+      dest_path = super_image_path;
+      dest_path += ("," + local_system_image.value());
+
+      cvd::Request& mixsuperimage_request = request_protos.emplace_back();
+      auto& mixsuperimage_command = *mixsuperimage_request.mutable_command_request();
+      mixsuperimage_command.add_args("cvd");
+      mixsuperimage_command.add_args("acloud");
+      mixsuperimage_command.add_args("mix-super-image");
+      mixsuperimage_command.add_args("--super_image");
+
+      static constexpr char kAndroidProductOut[] = "ANDROID_PRODUCT_OUT";
+      auto& mixsuperimage_env = *mixsuperimage_command.mutable_env();
+      if (local_image) {
+        if (local_image_path) {
+          // added image_dir to dest_path for MixSuperImage use
+          dest_path += ("," + local_image_path.value());
+        } else {
+          dest_path += ",";
+        }
+
+        mixsuperimage_env[kAndroidHostOut] = host_artifacts_path->second;
+
+        auto product_out = request_command.env().find(kAndroidProductOut);
+        CF_EXPECT(product_out != request_command.env().end(),
+                  "Missing " << kAndroidProductOut);
+        mixsuperimage_env[kAndroidProductOut] = product_out->second;
+      } else {
+        mixsuperimage_env[kAndroidHostOut] = host_dir;
+        mixsuperimage_env[kAndroidProductOut] = host_dir;
+      }
+
+      mixsuperimage_command.add_args(dest_path);
+    }
+
     cvd::Request start_request;
     auto& start_command = *start_request.mutable_command_request();
     start_command.add_args("cvd");
@@ -556,6 +614,11 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
     if (flavor) {
       start_command.add_args("-config");
       start_command.add_args(flavor.value());
+    }
+
+    if (local_system_image) {
+      start_command.add_args("-super_image");
+      start_command.add_args(super_image_path);
     }
 
     if (local_kernel_image) {
