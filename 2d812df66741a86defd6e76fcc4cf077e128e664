@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c0d963_41686858",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2023-01-23T22:01:30Z",
+      "side": 1,
+      "message": "Same as other CL, do we prefer ?\u003d or ifndef?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 30
+      },
+      "revId": "2d812df66741a86defd6e76fcc4cf077e128e664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
