@@ -153,6 +153,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
                              return true;
                            }));
 
+
     std::optional<std::string> image_download_dir;
     flags.emplace_back(Flag()
                            .Alias({FlagAliasMode::kFlagConsumesFollowing,
@@ -161,6 +162,15 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
                              image_download_dir = m.value;
                              return true;
                            }));
+
+    std::optional<std::string> local_system_image;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--local-system-image"})
+            .Setter([&local_system_image](const FlagMatch& m) {
+              local_system_image = m.value;
+              return true;
+            }));
 
     verbose_ = false;
     flags.emplace_back(Flag()
@@ -606,6 +616,10 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
       }
     }
 
+    if (local_system_image) {
+      start_command.add_args("-system_image_dir");
+      start_command.add_args(local_system_image.value());
+    }
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
         start_command.add_args(arg);
