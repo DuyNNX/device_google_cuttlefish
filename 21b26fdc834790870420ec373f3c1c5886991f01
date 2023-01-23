@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5b28c8_f7b195a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2023-01-23T11:23:30Z",
+      "side": 1,
+      "message": "@Andrew,@Alistair really sorry for the abandon, my mistake, wrong commit.",
+      "revId": "21b26fdc834790870420ec373f3c1c5886991f01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
