@@ -111,6 +111,15 @@ class ConvertAcloudCreateCommand {
               return true;
             }));
 
+    std::optional<std::string> image_download_dir;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--image-download-dir"})
+            .Setter([&image_download_dir](const FlagMatch& m) {
+              image_download_dir = m.value;
+              return true;
+            }));
+
     bool verbose = false;
     flags.emplace_back(Flag()
                            .Alias({FlagAliasMode::kFlagExact, "-v"})
@@ -328,6 +337,10 @@ class ConvertAcloudCreateCommand {
     if (flavor) {
       start_command.add_args("-config");
       start_command.add_args(flavor.value());
+    }
+    if (image_download_dir) {
+      start_command.add_args("-system_image_dir");
+      start_command.add_args(image_download_dir.value());
     }
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
