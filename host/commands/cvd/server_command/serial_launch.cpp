@@ -302,6 +302,11 @@ class SerialLaunchCommand : public CvdServerHandler {
       (*launch_cmd.mutable_env())["ANDROID_HOST_OUT"] = device.home_dir;
       (*launch_cmd.mutable_env())["ANDROID_PRODUCT_OUT"] = device.home_dir;
       launch_cmd.add_args("cvd");
+      /* TODO(kwstephenkim): remove this selector flag when SerialLaunchCommand
+       * is re-implemented so that it does not have to acquire a file lock.
+       */
+      launch_cmd.mutable_selector_opts()->add_args(
+          std::string("--") + selector::kDisableDefaultGroupOpt);
       launch_cmd.add_args("start");
       launch_cmd.add_args(
           "--undefok=daemon,base_instance_num,x_res,y_res,dpi,cpus,memory_mb,"
