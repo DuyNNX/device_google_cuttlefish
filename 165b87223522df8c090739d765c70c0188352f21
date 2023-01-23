@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4468b75d_a025be34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-23T04:52:43Z",
+      "side": 1,
+      "message": "`demo_multi_vd.cpp` had two classes hiding in the .cpp file, and the implementation of `DemoMultiVdComponent`. \n\nBasically, two classes are separated, and kept in the `server_command` subdirectory like other handlers are. The .h files for the two classes exposes `cvdSerial*Component()` APIs. `demo_multi_vd.cpp` is now instead using `.install()`, using the two `cvdSerial*Component()` APIs.",
+      "revId": "165b87223522df8c090739d765c70c0188352f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
