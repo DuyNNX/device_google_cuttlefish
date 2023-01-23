@@ -18,6 +18,7 @@
 
 #include <optional>
 #include <vector>
+#include <sys/stat.h>
 
 #include <android-base/strings.h>
 #include <android-base/parseint.h>
@@ -108,6 +109,22 @@ class ConvertAcloudCreateCommand {
             .Alias({FlagAliasMode::kFlagConsumesFollowing, "--flavor"})
             .Setter([&flavor](const FlagMatch& m) {
               flavor = m.value;
+              return true;
+            }));
+
+    std::optional<std::string> local_boot_image;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--local-boot-image"})
+            .Setter([&local_boot_image](const FlagMatch& m) {
+              local_boot_image = m.value;
+              struct stat statbuf;
+              if (stat(m.value.c_str(), &statbuf) == 0) {
+                if(statbuf.st_mode & S_IFDIR) {
+                  // it's a directory, adding boot.img to the path
+                  local_boot_image = m.value + "/boot.img";
+                }
+              }
               return true;
             }));
 
@@ -328,6 +345,10 @@ class ConvertAcloudCreateCommand {
     if (flavor) {
       start_command.add_args("-config");
       start_command.add_args(flavor.value());
+    }
+    if (local_boot_image) {
+      start_command.add_args("-boot_image");
+      start_command.add_args(local_boot_image.value());
     }
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
