@@ -48,4 +48,6 @@ class CommandSequenceExecutor : public LateInjected {
 
 fruit::Component<CommandSequenceExecutor> CommandSequenceExecutorComponent();
 
+std::string FormattedCommand(const cvd::CommandRequest command);
+
 }  // namespace cuttlefish
