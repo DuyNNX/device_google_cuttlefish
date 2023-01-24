@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e07a980_1aceb4a2",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-24T21:38:14Z",
+      "side": 1,
+      "message": "Based on the way [`local_kernel_image`](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d513;drc\u003d98caf1e1b2841c75b2bb8dfdd81141830b2a0b63) is used by [`_FindBootOrKernelImages`](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d435;drc\u003d98caf1e1b2841c75b2bb8dfdd81141830b2a0b63) it looks like this is intended to support `boot.img` paths as well, please add an implementation for this or a `TODO` to address it later.",
+      "range": {
+        "startLine": 341,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 76
+      },
+      "revId": "d860adc5051bd89ff1eb4fffc13cacddc0df87c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
