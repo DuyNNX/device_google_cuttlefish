@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65020ab_57be6d30",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-24T20:51:31Z",
+      "side": 1,
+      "message": "This is sort of surprising behavior, can the `$` be included in the callers instead?",
+      "range": {
+        "startLine": 180,
+        "startChar": 65,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "4df35aa93d23b8fb3b1a924eddc754a4f372be1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377c6ef7_514a1e80",
+        "filename": "host/libs/web/build_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-24T20:51:31Z",
+      "side": 1,
+      "message": "It would be nice if this could follow go/tott/494 by having these functions take a [`std::regex`](https://en.cppreference.com/w/cpp/regex/basic_regex) instead. Unfortunately it looks impossible to [retrieve the original pattern](https://stackoverflow.com/questions/30990841/extracting-original-regex-pattern-from-stdregex) from a `std::regex`, so I don\u0027t see a straightforward way to do this.",
+      "range": {
+        "startLine": 114,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 60
+      },
+      "revId": "4df35aa93d23b8fb3b1a924eddc754a4f372be1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
