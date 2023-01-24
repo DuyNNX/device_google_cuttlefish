@@ -92,7 +92,8 @@ class BuildApi {
 
   Result<std::string> ProductName(const DeviceBuild&);
 
-  Result<std::vector<Artifact>> Artifacts(const DeviceBuild&);
+  Result<std::vector<Artifact>> Artifacts(const DeviceBuild& build,
+                                          const std::string& name_regex);
 
   Result<void> ArtifactToCallback(const DeviceBuild& build,
                                   const std::string& artifact,
@@ -102,14 +103,18 @@ class BuildApi {
                               const std::string& artifact,
                               const std::string& path);
 
-  Result<std::vector<Artifact>> Artifacts(const DirectoryBuild&);
+  Result<std::vector<Artifact>> Artifacts(const DirectoryBuild& build,
+                                          const std::string& name_regex);
 
   Result<void> ArtifactToFile(const DirectoryBuild& build,
                               const std::string& artifact,
                               const std::string& path);
 
-  Result<std::vector<Artifact>> Artifacts(const Build& build) {
-    auto res = std::visit([this](auto&& arg) { return Artifacts(arg); }, build);
+  Result<std::vector<Artifact>> Artifacts(const Build& build,
+                                          const std::string& name_regex) {
+    auto res = std::visit(
+        [this, &name_regex](auto&& arg) { return Artifacts(arg, name_regex); },
+        build);
     return CF_EXPECT(std::move(res));
   }
 
