@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0be4344_069f8eba",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-01-24T23:33:50Z",
+      "side": 1,
+      "message": "I agree that the `$` is snuck in here right before the API call.  I can absolutely move it to the `Artifacts` callsites instead, but I do think this is actually the better location for it.  \n\nFrom my manual testing I do think it is valuable to have the `$` character to filter some extra results like `\u003cbuild\u003e.zip.txt` and `\u003cbuild\u003e.zip.shareprojects`.\n\nLooking at the `Artifacts` usages in `fetch_cvd.cc` it appears, to me, that all of the `DownloadX` methods were using the filenames to verify the artifacts list contained the desired file, and then download that file using the filename.  So, the new parameter to `Artifacts` is (in my mental model) a filename used for filtering the artifacts list that has nothing explicitly to do with regular expressions.  By that reasoning this added `$` character should be obscured from callers of `BuildApi` as an implementation detail of the API, since we are using the filename to generate the regex.\n\nI do think that the parameter can be renamed and the addition commented to better indicate the reasoning I was operating under.  As is I named it to match the API parameter without enough consideration.  Something like:\n```\nResult\u003cstd::vector\u003cArtifact\u003e\u003e BuildApi::Artifacts(\n    const DeviceBuild\u0026 build, const std::string\u0026 artifact_filename) {\n  // ...\n  if (!name_regex.empty()) {\n      // $ is used to filter out extra files with multiple file extensions \n      auto name_regex \u003d artifact_filename + \"$\";  \n      url +\u003d \"\u0026nameRegexp\u003d\" + http_client.UrlEscape(name_regex);\n```\nAnd hopefully that is more clear?  \n\nIf you disagree I have no problem swapping the `Artifacts` callsites to append the `$` instead.  I imagine I would do something similar to my above example if we go that route, using a local variable to introduce the idea of converting from filename to regex since `std::regex` does not provide the reversibility we might use for clarity.",
+      "parentUuid": "a65020ab_57be6d30",
+      "range": {
+        "startLine": 180,
+        "startChar": 65,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "4df35aa93d23b8fb3b1a924eddc754a4f372be1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "377c6ef7_514a1e80",
