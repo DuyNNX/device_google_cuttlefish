@@ -28,6 +28,7 @@ cc_library_host_static {
 cc_test_host {
     name: "cvd_server_test",
     srcs: [
+        "autogen_ids_test.cpp",
         "basic_test.cpp",
         "help_test.cpp",
     ],
