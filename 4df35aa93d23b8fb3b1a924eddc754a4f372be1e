@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1793a48b_d75ad126",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-25T03:01:52Z",
+      "side": 1,
+      "message": "Changing to `artifact_filename` works for me, and in that case the regular expression could be `\"^\" + artifact_filename + \"$\"` to be more precise.\n\nHowever, now the surprising behavior is flipped, in that it\u0027s surprising that regex-special characters in `artifact_filename` introduce special behavior, like the `.` characters in `\u003cbuild\u003e.zip`. That was more obvious when the parameter name was `name_regex`, though I still missed it on the first review. Either way it is a problem for the existing callers.\n\nFortunately we can [trace](https://paste.googleplex.com/6367862674423808) the regex implementation used to [re2](https://github.com/google/re2/wiki/Syntax). The most helpful syntax feature looks like\n\u003e - `\\Q...\\E` -- literal text `...` even if `...` has punctuation\n\n(make sure to [correctly escape `\\Q` and `\\E` in source](https://stackoverflow.com/questions/13842038/c-regex-escaping-punctional-characters-like)).\n\nWith this feature, it should hopefully be possible to get the matcher to treat `artifact_filename` literally to not surprise callers.",
+      "parentUuid": "c0be4344_069f8eba",
+      "range": {
+        "startLine": 180,
+        "startChar": 65,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "4df35aa93d23b8fb3b1a924eddc754a4f372be1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "377c6ef7_514a1e80",
