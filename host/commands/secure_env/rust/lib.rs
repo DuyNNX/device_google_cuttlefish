@@ -15,6 +15,8 @@
 
 //! KeyMint TA core for Cuttlefish.
 
+use xxxx; // Deliberate introduction of build error, to confirm that this CL is indeed included in an ABTD run.
+
 extern crate alloc;
 
 use kmr_common::crypto;
@@ -70,8 +72,10 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     let ec = BoringEc::default();
     let tpm_hkdf = tpm::KeyDerivation::new(trm);
     let soft_hkdf = BoringHmac;
-    let hkdf: &dyn kmr_common::crypto::Hkdf =
+    let _hkdf: &dyn kmr_common::crypto::Hkdf =
         if security_level == SecurityLevel::TrustedEnvironment { &tpm_hkdf } else { &soft_hkdf };
+    // Temporary change for testing: use fixed key derivation.
+    let hkdf = &soft_hkdf;
     let imp = crypto::Implementation {
         rng: &mut rng,
         clock: Some(&clock),
