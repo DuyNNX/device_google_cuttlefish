@@ -62,6 +62,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         unique_id: "Cuttlefish KeyMint TA",
         fused: false,
         supported_num_of_keys_in_csr: MINIMUM_SUPPORTED_KEYS_IN_CSR,
+        supported_v2_eek_curve: kmr_wire::rpc::EekCurve::Curve25519,
     };
 
     let mut rng = BoringRng::default();
