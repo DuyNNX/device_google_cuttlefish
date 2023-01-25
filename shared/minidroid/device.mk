@@ -65,6 +65,8 @@ PRODUCT_PACKAGES += \
     cgroups.json \
     task_profiles.json \
     public.libraries.android.txt \
+    logcat \
+    logd \
 
 # Shell and utilities
 PRODUCT_PACKAGES += \
