@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6a5457_bd59c272",
+        "filename": "host/libs/config/fastboot/flags.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-25T23:13:02Z",
+      "side": 1,
+      "message": "As written this will use the same value for all instances in the group. Unfortunately the `ConfigFragment` and `FlagFeature` interfaces aren\u0027t well set up for this flow yet.\n\nMaybe something to fix in a follow-up CL. aosp/2374890 is a sample of how to fix this by having the `ConfigFragment` implementation handle the per-instance behavior, though ideally in the future the `ConfigFragment` interface should be changed to make this easier.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "df675ab813174757329b9bed272a43f29f5c6ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
