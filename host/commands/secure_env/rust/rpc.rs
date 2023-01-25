@@ -16,14 +16,13 @@
 //! Emulated implementation of device traits for `IRemotelyProvisionedComponent`.
 
 use core::cell::RefCell;
-use kmr_common::crypto::{ec, ec::CoseKeyPurpose, Ec, KeyMaterial};
+use kmr_common::crypto::{ec, ec::CoseKeyPurpose, Ec, KeyMaterial, OpaqueOr};
 use kmr_common::{crypto, explicit, rpc_err, vec_try, Error};
-use kmr_crypto_boring::{ec::BoringEc, hmac::BoringHmac};
-use kmr_ta::device::{
-    CsrSigningAlgorithm, DiceInfo, PubDiceArtifacts, RetrieveRpcArtifacts, RpcV2Req,
-};
+use kmr_crypto_boring::{ec::BoringEc, hmac::BoringHmac, rng::BoringRng};
+use kmr_ta::device::{CsrSigningAlgorithm, DiceInfo, PubDiceArtifacts, RetrieveRpcArtifacts};
+use kmr_ta::rkp::SpecifiedEekCurve;
 use kmr_wire::coset::{iana, CoseSign1Builder, HeaderBuilder};
-use kmr_wire::keymint::Digest;
+use kmr_wire::keymint::{Digest, EcCurve};
 use kmr_wire::{cbor::value::Value, coset::AsCborValue, rpc, CborError};
 
 /// Trait to encapsulate deterministic derivation of secret data.
@@ -35,7 +34,9 @@ pub trait DeriveBytes {
 /// Common emulated implementation of RPC artifact retrieval.
 pub struct Artifacts<T: DeriveBytes> {
     derive: T,
-    dice_artifacts: RefCell<Option<(DiceInfo, crypto::ec::Key)>>,
+    dice_info: RefCell<Option<DiceInfo>>,
+    curve: SpecifiedEekCurve,
+    bcc_signing_key: RefCell<Option<OpaqueOr<ec::Key>>>,
 }
 
 impl<T: DeriveBytes> RetrieveRpcArtifacts for Artifacts<T> {
@@ -48,70 +49,159 @@ impl<T: DeriveBytes> RetrieveRpcArtifacts for Artifacts<T> {
         self.derive.derive_bytes(context, output_len)
     }
 
-    fn get_dice_info<'a>(&self, _test_mode: rpc::TestMode) -> Result<DiceInfo, Error> {
-        if self.dice_artifacts.borrow().is_none() {
-            self.generate_dice_artifacts(rpc::TestMode(false))?;
-        }
+    fn get_dice_info<'a>(&self, test_mode: rpc::TestMode) -> Result<DiceInfo, Error> {
+        if test_mode == rpc::TestMode(false) {
+            // In production mode, generate DICE information once and cache it.
+            if self.dice_info.borrow().is_none() {
+                let mut dice_info = self.generate_dice_info(rpc::TestMode(false))?;
+                // Store the signing key separately, as it will not be passed back to us for prod
+                // mode requests.
+                *self.bcc_signing_key.borrow_mut() = dice_info.cdi_priv_key.take();
+                *self.dice_info.borrow_mut() = Some(dice_info);
+            }
 
-        let (dice_info, _) = self
-            .dice_artifacts
-            .borrow()
-            .as_ref()
-            .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
-            .clone();
-        Ok(dice_info)
+            Ok(self
+                .dice_info
+                .borrow()
+                .as_ref()
+                .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
+                .clone())
+        } else {
+            // In test mode, need to generate fresh DICE info per call.
+            self.generate_dice_info(rpc::TestMode(true))
+        }
     }
 
     fn sign_data<'a>(
         &self,
         ec: &dyn crypto::Ec,
         data: &[u8],
-        _rpc_v2: Option<RpcV2Req<'a>>,
+        cdi_priv_key: Option<&OpaqueOr<ec::Key>>,
     ) -> Result<Vec<u8>, Error> {
-        // DICE artifacts should have been initialized via `get_dice_info` by the time this
-        // method is called.
-        let (dice_info, private_key) = self
-            .dice_artifacts
-            .borrow()
-            .as_ref()
-            .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
-            .clone();
-
-        let mut op = match dice_info.signing_algorithm {
-            CsrSigningAlgorithm::ES256 => ec.begin_sign(private_key.into(), Digest::Sha256)?,
-            CsrSigningAlgorithm::EdDSA => ec.begin_sign(private_key.into(), Digest::None)?,
-        };
+        let mut op = ec.begin_sign(self.bcc_signing_key(cdi_priv_key)?, self.signing_digest())?;
         op.update(data)?;
-        op.finish()
+        let sig = op.finish()?;
+        crypto::ec::to_cose_signature(self.signing_curve(), sig)
     }
 }
 
 impl<T: DeriveBytes> Artifacts<T> {
     /// Constructor.
-    pub fn new(derive: T) -> Self {
-        Self { derive, dice_artifacts: RefCell::new(None) }
+    pub fn new(derive: T, curve: SpecifiedEekCurve) -> Self {
+        Self { derive, dice_info: RefCell::new(None), curve, bcc_signing_key: RefCell::new(None) }
     }
 
-    fn generate_dice_artifacts(&self, _test_mode: rpc::TestMode) -> Result<(), Error> {
+    /// Indicate the curve used in signing.
+    fn signing_curve(&self) -> EcCurve {
+        match self.curve {
+            SpecifiedEekCurve::P256 => EcCurve::P256,
+            SpecifiedEekCurve::Curve25519 => EcCurve::Curve25519,
+        }
+    }
+
+    /// Indicate the digest used in signing.
+    fn signing_digest(&self) -> Digest {
+        match self.curve {
+            SpecifiedEekCurve::P256 => Digest::Sha256,
+            SpecifiedEekCurve::Curve25519 => Digest::None,
+        }
+    }
+
+    /// Indicate the COSE algorithm value associated with signing.
+    fn signing_cose_algo(&self) -> iana::Algorithm {
+        match self.curve {
+            SpecifiedEekCurve::P256 => iana::Algorithm::ES256,
+            SpecifiedEekCurve::Curve25519 => iana::Algorithm::EdDSA,
+        }
+    }
+
+    /// Indicate the CSR signing algorithm to use.
+    fn signing_algorithm(&self) -> CsrSigningAlgorithm {
+        match self.curve {
+            SpecifiedEekCurve::P256 => CsrSigningAlgorithm::ES256,
+            SpecifiedEekCurve::Curve25519 => CsrSigningAlgorithm::EdDSA,
+        }
+    }
+
+    /// Retrieve the private key to use for this BCC.
+    fn bcc_signing_key(
+        &self,
+        cdi_priv_key: Option<&OpaqueOr<ec::Key>>,
+    ) -> Result<OpaqueOr<ec::Key>, Error> {
+        match cdi_priv_key {
+            Some(key) => Ok(key.clone()),
+            None => self
+                .bcc_signing_key
+                .borrow()
+                .as_ref()
+                .ok_or_else(|| rpc_err!(Failed, "no prod signing key available!"))
+                .cloned(),
+        }
+    }
+
+    /// Generate DICE information.
+    fn generate_dice_info(&self, test_mode: rpc::TestMode) -> Result<DiceInfo, Error> {
         let ec = BoringEc::default();
-        let secret = self.derive_bytes_from_hbk(&BoringHmac, b"Device Key Seed", 32)?;
-        let (pub_cose_key, private_key) = match ec::import_raw_ed25519_key(&secret)? {
-            KeyMaterial::Ec(curve, curve_type, key) => (
-                key.public_cose_key(
-                    &ec,
-                    curve,
-                    curve_type,
-                    CoseKeyPurpose::Sign,
-                    None, /* no key ID */
-                    rpc::TestMode(false),
-                )?,
-                key,
-            ),
-            _ => {
-                return Err(rpc_err!(
-                    Failed,
-                    "expected the Ec variant of KeyMaterial for the cdi leaf key."
-                ))
+
+        let (pub_cose_key, private_key) = if test_mode == rpc::TestMode(false) {
+            // Generate persistent DICE info in a reproduceable manner.
+            let key_material = match self.curve {
+                SpecifiedEekCurve::Curve25519 => {
+                    let secret = self.derive_bytes_from_hbk(&BoringHmac, b"Device Key Seed", 32)?;
+                    ec::import_raw_ed25519_key(&secret)
+                }
+                SpecifiedEekCurve::P256 => {
+                    // TODO: generate the *same* key after reboot, by use of the TPM.
+                    ec.generate_nist_key(&mut BoringRng::default(), ec::NistCurve::P256, &[])
+                }
+            }?;
+            match key_material {
+                KeyMaterial::Ec(curve, curve_type, key) => (
+                    key.public_cose_key(
+                        &ec,
+                        curve,
+                        curve_type,
+                        CoseKeyPurpose::Sign,
+                        None, /* no key ID */
+                        rpc::TestMode(false),
+                    )?,
+                    key,
+                ),
+                _ => {
+                    return Err(rpc_err!(
+                        Failed,
+                        "expected the Ec variant of KeyMaterial for the cdi leaf key."
+                    ))
+                }
+            }
+        } else {
+            // Generate ephemeral DICE info in test mode.
+            let key_material = match self.curve {
+                SpecifiedEekCurve::Curve25519 => {
+                    ec.generate_ed25519_key(&mut BoringRng::default(), &[])
+                }
+                SpecifiedEekCurve::P256 => {
+                    ec.generate_nist_key(&mut BoringRng::default(), ec::NistCurve::P256, &[])
+                }
+            }?;
+            match key_material {
+                KeyMaterial::Ec(curve, curve_type, key) => (
+                    key.public_cose_key(
+                        &ec,
+                        curve,
+                        curve_type,
+                        CoseKeyPurpose::Sign,
+                        None, /* no key ID */
+                        rpc::TestMode(false),
+                    )?,
+                    key,
+                ),
+                _ => {
+                    return Err(rpc_err!(
+                        Failed,
+                        "expected the Ec variant of KeyMaterial for the cdi leaf key."
+                    ))
+                }
             }
         };
 
@@ -133,14 +223,15 @@ impl<T: DeriveBytes> Artifacts<T> {
         let dice_chain_entry_payload_data = kmr_ta::rkp::serialize_cbor(&dice_chain_entry_payload)?;
 
         // Construct `DiceChainEntry`
-        let protected = HeaderBuilder::new().algorithm(iana::Algorithm::EdDSA).build();
+        let protected = HeaderBuilder::new().algorithm(self.signing_cose_algo()).build();
         let dice_chain_entry = CoseSign1Builder::new()
             .protected(protected)
             .payload(dice_chain_entry_payload_data)
             .try_create_signature(&[], |input| {
-                let mut op = ec.begin_sign(private_key.clone(), Digest::None)?;
+                let mut op = ec.begin_sign(private_key.clone(), self.signing_digest())?;
                 op.update(input)?;
-                op.finish()
+                let sig = op.finish()?;
+                crypto::ec::to_cose_signature(self.signing_curve(), sig)
             })?
             .build();
         let dice_chain_entry_cbor = dice_chain_entry.to_cbor_value().map_err(CborError::from)?;
@@ -155,14 +246,10 @@ impl<T: DeriveBytes> Artifacts<T> {
         let pub_dice_artifacts =
             PubDiceArtifacts { dice_cert_chain: dice_cert_chain_data, uds_certs: uds_certs_data };
 
-        let dice_info = DiceInfo {
+        Ok(DiceInfo {
             pub_dice_artifacts,
-            signing_algorithm: CsrSigningAlgorithm::EdDSA,
-            rpc_v2_test_cdi_priv: None,
-        };
-
-        *self.dice_artifacts.borrow_mut() = Some((dice_info, explicit!(private_key)?));
-
-        Ok(())
+            signing_algorithm: self.signing_algorithm(),
+            cdi_priv_key: Some(private_key),
+        })
     }
 }
