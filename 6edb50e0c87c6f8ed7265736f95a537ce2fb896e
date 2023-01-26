@@ -16,6 +16,24 @@
       "message": "Does `.into()` work here (via `impl From\u003cT\u003e for OpaqueOr\u003cT\u003e`)?",
       "revId": "6edb50e0c87c6f8ed7265736f95a537ce2fb896e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b55a42_4b07cde2",
+        "filename": "host/commands/secure_env/rust/soft.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1942645
+      },
+      "writtenOn": "2023-01-26T19:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd38f212_859627a9",
+      "revId": "6edb50e0c87c6f8ed7265736f95a537ce2fb896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
