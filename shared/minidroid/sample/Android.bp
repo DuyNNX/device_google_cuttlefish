@@ -36,6 +36,8 @@ rust_binary {
     srcs: ["client.rs"],
     rustlibs: [
         "com.android.minidroid.testservice-rust",
+        "liblog_rust",
+        "libandroid_logger",
         "librpcbinder_rs",
     ],
     apex_available: [
