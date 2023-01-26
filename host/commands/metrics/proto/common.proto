@@ -25,6 +25,7 @@ message Timestamp {
   required int32 nanos = 2;
 }
 
+//TODO: Remove or use this enum , it is not used in the proto neither in the code
 enum UserType {
   GOOGLE = 0;
   EXTERNAL = 1;
