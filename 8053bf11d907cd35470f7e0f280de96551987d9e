@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8738fa8_4b2b63f9",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-26T02:52:34Z",
+      "side": 1,
+      "message": "`acloud`\u0027s implementation here is actually closer to the behavior of `--system_target_zip`. They do take a [directory argument](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d499;drc\u003d98caf1e1b2841c75b2bb8dfdd81141830b2a0b63) and [look for the `system.img` file](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/create_common.py;l\u003d174;drc\u003df6ebedb8b53fd4f945b740b95f676e37c08ea189), but this is [used with with OTA tools](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d279;drc\u003d98caf1e1b2841c75b2bb8dfdd81141830b2a0b63) to produce a new `super.img` file. This is still somewhat different from the `--system_target_zip` behavior as they use a different file.",
+      "range": {
+        "startLine": 343,
+        "startChar": 29,
+        "endLine": 343,
+        "endChar": 55
+      },
+      "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
