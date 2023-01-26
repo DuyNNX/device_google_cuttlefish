@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5263953a_3a2cf214",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-26T02:42:51Z",
+      "side": 1,
+      "message": "Related to [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2389981/3/host/commands/cvd/acloud_command.cpp#344), note that `--local-boot-image` is actually an [alias](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/create_args.py;l\u003d550;drc\u003d3f84b143bd950a3672d68f34cdd1118b31d0946e) of `--local-kernel-image`.",
+      "range": {
+        "startLine": 118,
+        "startChar": 59,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "0e8792c15817e3cdd40ee722d350da292e0403ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
