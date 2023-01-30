@@ -70,6 +70,30 @@
       },
       "revId": "0e8792c15817e3cdd40ee722d350da292e0403ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0ac70b_f6a676db",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-30T19:20:09Z",
+      "side": 1,
+      "message": "I will merge this CL change to another CL. After that, I will remove/abandon this CL.",
+      "parentUuid": "11cf4cad_911507dc",
+      "range": {
+        "startLine": 118,
+        "startChar": 59,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "0e8792c15817e3cdd40ee722d350da292e0403ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
