@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b59777e_fa42f75b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-01-30T08:13:01Z",
+      "side": 1,
+      "message": "Thanks for mentioning :)",
+      "parentUuid": "d54e858c_58b26991",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "053b2368a5d0f9747d9e1ed454783007683f001d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "396b287f_504210bf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
