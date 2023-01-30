@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2082eb_a6fe9bb3",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1890476
+      },
+      "writtenOn": "2023-01-30T13:09:57Z",
+      "side": 1,
+      "message": "Shall we use the recommended way with liblogger?\ngo/android-rust-logging",
+      "revId": "eff6f664833e7ffe79315c1d1df1fa71b2656f13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
