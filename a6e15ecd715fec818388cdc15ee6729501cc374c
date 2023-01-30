@@ -46,6 +46,30 @@
       },
       "revId": "a6e15ecd715fec818388cdc15ee6729501cc374c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b69c47_38c2ebbd",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-01-30T21:26:41Z",
+      "side": 1,
+      "message": "This one in particular is the AIDL keymaster v4 (in this set kKnownMissingAidl), not the HIDL one. I added some more comments on the bug.",
+      "parentUuid": "18fd2e2e_d7dd72a7",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "a6e15ecd715fec818388cdc15ee6729501cc374c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
