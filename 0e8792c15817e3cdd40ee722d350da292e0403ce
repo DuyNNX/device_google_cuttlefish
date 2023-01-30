@@ -22,6 +22,30 @@
       },
       "revId": "0e8792c15817e3cdd40ee722d350da292e0403ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd18ab9_66326c33",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-30T03:04:55Z",
+      "side": 1,
+      "message": "I saw similar bug comments which discussed 2 years go. https://b.corp.google.com/issues/221106611#comment18\n\nOriginally, I was thinking they are not named properly and think local-boot-image will use boot.img instead.\n\nI am ok to your another comment to  support boot.img in local-kernel-image, and make these flags equal.",
+      "parentUuid": "5263953a_3a2cf214",
+      "range": {
+        "startLine": 118,
+        "startChar": 59,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "0e8792c15817e3cdd40ee722d350da292e0403ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
