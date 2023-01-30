@@ -22,6 +22,30 @@
       },
       "revId": "a6e15ecd715fec818388cdc15ee6729501cc374c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fd2e2e_d7dd72a7",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2023-01-30T21:15:32Z",
+      "side": 1,
+      "message": "Keystore2 is actually using it, and it\u0027s not just for type definitions:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/security/keystore2/src/km_compat/Android.bp;drc\u003dc4e0d5bed1795d642fbb0b089e8975ba7ba3d75e;l\u003d65\n\ne.g. `KeyMintDevice` (declared in km_compat.h) makes a number of calls to the `Keymaster` HAL.\n\nDoes this mean we should create a non-types-only definition for keymaster 4.1? Or do we maintain the HIDL just for back compat?",
+      "parentUuid": "a9bfade2_1cb98761",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "a6e15ecd715fec818388cdc15ee6729501cc374c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
