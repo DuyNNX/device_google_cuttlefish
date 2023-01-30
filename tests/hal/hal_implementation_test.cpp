@@ -81,7 +81,7 @@ static const std::set<std::string> kKnownMissingHidl = {
     "android.hardware.health@2.1", // converted to AIDL, see b/177269435
     "android.hardware.input.classifier@1.0", // converted to AIDL, see b/205761620
     "android.hardware.ir@1.0", // converted to AIDL, see b/205000342
-    "android.hardware.keymaster@3.0",
+    "android.hardware.keymaster@3.0", // Converted to AIDL, see b/111446262
     "android.hardware.keymaster@4.1", // Replaced by KeyMint
     "android.hardware.light@2.0",
     "android.hardware.media.bufferpool@1.0",
@@ -181,12 +181,7 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     // No implementations on cuttlefish for omapi aidl hal
     {"android.se.omapi.", 1},
 
-    // These KeyMaster types are in an AIDL types-only HAL because they're used
-    // by the Identity Credential AIDL HAL. Remove this when fully porting
-    // KeyMaster to AIDL.
-    {"android.hardware.keymaster.", 1},
-    {"android.hardware.keymaster.", 2},
-    {"android.hardware.keymaster.", 3},
+    // Replaced by KeyMint
     {"android.hardware.keymaster.", 4},
 
     // Merging implementation separately
