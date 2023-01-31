@@ -16,6 +16,24 @@
       "message": "Question: I didn\u0027t see you execute launch_cvd help to get launch_cvd flags. Instead, you load a Doc/Xml file and expect it has all launch_cvd flags listed. I don\u0027t know if we have this kind of Doc/Xml file. \n\nThe launch_cvd flags are very added/implemented in couple of source code files, not just one source code file. In addition, people keep adding the flags. I don\u0027t know how you could get his Doc/Xml containing all launch_cvd flags.",
       "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315b7e2b_c9019051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-01-31T23:36:59Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! It looks like I still have to fix the build errors and warnings. \n\nThe `xml_str` shall be simply the output of `launch_cvd --helpxml`. It prints all supported flags in an XML format. Each `flag` XML node has the file where it was defined, the name of the flag, the type of the flag, etc. For now, I only want to check if a certain set of famous flags is supported or not: e.g. `--base_instance_num`. In the long run, I may need to translate the XML into json.",
+      "parentUuid": "1443d336_527a953e",
+      "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
