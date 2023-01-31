@@ -36,6 +36,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_command/server_handler.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
+#include "host/commands/cvd/server_command/target_analyzer.h"
 #include "host/commands/cvd/server_command/utils.h"
 #include "host/commands/cvd/types.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -255,7 +256,6 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   auto [subcmd, subcmd_args] = ParseInvocation(request.Message());
   CF_EXPECT(subcmd == "start", "subcmd should be start but is " << subcmd);
   const bool is_help = HasHelpOpts(subcmd_args);
-  const auto bin = command_to_binary_map_.at(subcmd);
 
   std::optional<selector::GroupCreationInfo> group_creation_info;
   if (!is_help) {
@@ -265,6 +265,13 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     response = CF_EXPECT(
         FillOutNewInstanceInfo(std::move(response), *group_creation_info));
   }
+
+  const auto android_host_out = is_help
+                                    ? envs.at(selector::kAndroidHostOut)
+                                    : group_creation_info->host_artifacts_path;
+  TargetAnalyzer target_analyzer =
+      CF_EXPECT(TargetAnalyzer::GetTargetAnalyzer(android_host_out));
+  const auto bin = target_analyzer.StartBin();
 
   Command command =
       is_help
