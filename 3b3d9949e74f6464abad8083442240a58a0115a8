@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cd25df_c1491dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:32:04Z",
+      "side": 1,
+      "message": "Can you point me where we use am? Do we understand what is the proper solution will be?",
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a29e98_618998fe",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:32:04Z",
+      "side": 1,
+      "message": "Can you please add a comment here that it is available only in userdebug. We might want to create a bug for a proper solution.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62053295_8d076998",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:32:04Z",
+      "side": 1,
+      "message": "Do we? Can we move it even earlier in the init sequence? Can we make it available in on early-init or post-fs-data?",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db49661e_f134acd2",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:32:04Z",
+      "side": 1,
+      "message": "I am not sure it is supposed to use it directly. See: http://cs/android-internal/system/core/rootdir/init.rc;l\u003d745;rcl\u003d8d6cfba4fe8d36ab2e00154955e4a8149d6cebdd\n\nI would expect it might help avoid errors in the log in case of the release build.",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
