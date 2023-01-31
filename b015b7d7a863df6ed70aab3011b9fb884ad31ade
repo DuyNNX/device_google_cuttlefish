@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb5d81c_02b74678",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-01-31T01:38:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c1e23d3_ac07f160",
+      "range": {
+        "startLine": 10,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "b015b7d7a863df6ed70aab3011b9fb884ad31ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1287cfa_cbd55f19",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-31T01:26:57Z",
       "side": 1,
       "message": "nit: please make this `static` or put it in an anonymous namespace.",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 13
+      },
+      "revId": "b015b7d7a863df6ed70aab3011b9fb884ad31ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e08b44_3755dd90",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-01-31T01:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1287cfa_cbd55f19",
       "range": {
         "startLine": 161,
         "startChar": 5,
