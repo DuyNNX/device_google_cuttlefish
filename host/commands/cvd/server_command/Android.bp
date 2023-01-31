@@ -22,6 +22,7 @@ cc_library_host_static {
     srcs: [
         "components.cpp",
         "fetch.cpp",
+        "flags_collector.cpp",
         "fleet.cpp",
         "generic.cpp",
         "help.cpp",
@@ -35,5 +36,8 @@ cc_library_host_static {
         "utils.cpp",
         "version.cpp",
     ],
-    defaults: ["cvd_lib_defaults"],
+    static_libs: [
+        "libxml2",
+    ],
+    defaults: ["cvd_lib_defaults", "cuttlefish_libicuuc"],
 }
