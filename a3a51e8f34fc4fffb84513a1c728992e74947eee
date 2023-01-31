@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c76b1a_f10045df",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:53:35Z",
+      "side": 1,
+      "message": "Do we need both dependencies?",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "a3a51e8f34fc4fffb84513a1c728992e74947eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684d7aac_87cb2136",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:53:35Z",
+      "side": 1,
+      "message": "nit: can we avoid formatting changes here?",
+      "revId": "a3a51e8f34fc4fffb84513a1c728992e74947eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcfe70c_18945a0c",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:53:35Z",
+      "side": 1,
+      "message": "Do we need this as part of this CL?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "a3a51e8f34fc4fffb84513a1c728992e74947eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
