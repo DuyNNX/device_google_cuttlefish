@@ -20,8 +20,10 @@
 
 #include <cstdint>
 #include <cstdlib>
+#include <iostream>
 #include <map>
 #include <mutex>
+#include <sstream>
 #include <string>
 
 #include <android-base/parseint.h>
@@ -231,6 +233,39 @@ Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
   return group_creation_info;
 }
 
+static std::ostream& operator<<(std::ostream& out, const cvd_common::Args& v) {
+  if (v.empty()) {
+    return out;
+  }
+  for (int i = 0; i < v.size() - 1; i++) {
+    out << v.at(i) << " ";
+  }
+  out << v.back();
+  return out;
+}
+
+static void ShowLaunchCommand(const std::string& bin,
+                              const cvd_common::Args& args,
+                              const cvd_common::Envs& envs) {
+  std::stringstream ss;
+  std::vector<std::string> interesting_env_names{
+      "HOME", selector::kAndroidHostOut, "ANDROID_PRODUCT_OUT",
+      kCuttlefishInstanceEnvVarName, kCuttlefishConfigEnvVarName};
+  for (const auto& interesting_env_name : interesting_env_names) {
+    if (Contains(envs, interesting_env_name)) {
+      ss << interesting_env_name << "=\"" << envs.at(interesting_env_name)
+         << "\" ";
+    }
+  }
+  ss << " " << bin << " " << args;
+  LOG(ERROR) << "launcher command: " << ss.str();
+}
+
+static void ShowLaunchCommand(const std::string& bin,
+                              selector::GroupCreationInfo& group_info) {
+  ShowLaunchCommand(bin, group_info.args, group_info.envs);
+}
+
 Result<cvd::Response> CvdStartCommandHandler::Handle(
     const RequestWithStdio& request) {
   std::unique_lock interrupt_lock(interruptible_);
@@ -286,6 +321,12 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     CF_EXPECT(
         group_creation_info != std::nullopt,
         "group_creation_info should be nullopt only when --help is given.");
+  }
+
+  if (is_help) {
+    ShowLaunchCommand(bin, subcmd_args, envs);
+  } else {
+    ShowLaunchCommand(bin, *group_creation_info);
   }
 
   const bool should_wait =
