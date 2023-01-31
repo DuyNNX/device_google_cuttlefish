@@ -1048,7 +1048,9 @@ class VbmetaEnforceMinimumSize : public SetupFeature {
     for (const auto& vbmeta_image :
          {instance_.vbmeta_image(), instance_.vbmeta_system_image(),
           instance_.vbmeta_vendor_dlkm_image()}) {
-      if (FileSize(vbmeta_image) != VBMETA_MAX_SIZE) {
+      // In some configurations of cuttlefish, the vendor dlkm vbmeta image does
+      // not exist
+      if (FileExists(vbmeta_image) && FileSize(vbmeta_image) != VBMETA_MAX_SIZE) {
         auto fd = SharedFD::Open(vbmeta_image, O_RDWR);
         CF_EXPECT(fd->IsOpen(), "Could not open \"" << vbmeta_image << "\": "
                                                     << fd->StrError());
