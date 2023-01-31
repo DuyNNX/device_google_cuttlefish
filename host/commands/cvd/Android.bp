@@ -61,6 +61,7 @@ cc_defaults {
         "libcuttlefish_host_config",
         "libcuttlefish_web",
         "libgflags",
+        "libxml2",
     ],
     header_libs: [
         "libgtest_prod_headers",
@@ -78,6 +79,7 @@ cc_defaults {
     ],
     defaults: [
         "cuttlefish_host",
+        "cuttlefish_libicuuc",
     ],
     use_version_lib: true,
 }
