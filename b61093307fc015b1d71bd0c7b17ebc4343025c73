@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a28f249_6a3cfc0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:41:49Z",
+      "side": 1,
+      "message": "It depends on enabling `//apex_available:platform` in a couple dependencies (aosp/2395183), and I am not sure if that change is reasonable. I\u0027d love to hear your opinion on this.\n\nWill (some of?) our Rust code eventually be a part of the actual platform (and therefore `//apex_available:platform` makes sense for the dependencies), or will we put our code in some named APEXes instead?",
+      "parentUuid": "9cbc473e_26f39056",
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fae1561b_2a89b236",
         "filename": "shared/minidroid/sample/Android.bp",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-31T17:48:23Z",
       "side": 1,
       "message": "is it necessary?",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad334bf_f84a4b64",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:41:49Z",
+      "side": 1,
+      "message": "Nope, that was a mindless copy-paste. After today\u0027s training I finally know better 😄",
+      "parentUuid": "fae1561b_2a89b236",
       "range": {
         "startLine": 44,
         "startChar": 17,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8670b58a_affb42de",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8257108_0b4773fa",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a8a0f39_6767b297",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-01-31T17:48:23Z",
       "side": 1,
       "message": "Please fix this WARNING reported by RustFormatter: Please reformat the following line(s) to:\n\nAnalyzer Description: Offers Rust formatting Suggestions\nOwner: chiw@google.com\n\nPlease reformat the following line(s) to:\n\n            return Err(format!(\"usage: {} CID port\", std::env::args().next().unwrap()).into());\n        }\n\n        let service_host_cid \u003d\n            std::env::args().nth(1).and_then(|arg| arg.parse::\u003cu32\u003e().ok()).expect(\"invalid CID\");\n        let service_port \u003d\n            std::env::args().nth(2).and_then(|arg| arg.parse::\u003cu32\u003e().ok()).expect(\"invalid port\");\n\n        println!(\n            \"Hello Rust Minidroid client! Connecting to CID {} and port {}\",\n            service_host_cid, service_port\n        );\n\n        let service \u003d get_service(service_host_cid, service_port)?;\n        service.sayHello()?;",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23068ab_c3249fc8",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a8a0f39_6767b297",
       "range": {
         "startLine": 14,
         "startChar": 0,
