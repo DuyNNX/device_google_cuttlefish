@@ -28,7 +28,6 @@
 #include <android-base/strings.h>
 
 #include "common/libs/utils/contains.h"
-#include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/users.h"
 #include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
@@ -100,7 +99,7 @@ static Result<std::vector<unsigned>> CollectUnusedIds(
     CF_EXPECT(subset.size() < 2,
               "Cvd Instance Database has two instances with the id: " << id);
     if (subset.empty()) {
-      collected_ids.push_back(id);
+      collected_ids.push_front(id);
     }
   }
   return std::vector<unsigned>{collected_ids.begin(), collected_ids.end()};
@@ -236,76 +235,6 @@ Result<std::vector<PerInstanceInfo>> CreationAnalyzer::AnalyzeInstanceIds() {
              : CF_EXPECT(AnalyzeInstanceIdsInternal());
 }
 
-/*
- * 1. Remove --num_instances, --instance_nums, --base_instance_num if any.
- * 2. If the ids are consecutive and ordered, add:
- *   --base_instance_num=min --num_instances=ids.size()
- * 3. If not, --instance_nums=<ids>
- *
- */
-static Result<std::vector<std::string>> UpdateInstanceArgs(
-    std::vector<std::string>&& args, const std::vector<unsigned>& ids) {
-  CF_EXPECT(ids.empty() == false);
-
-  std::vector<std::string> new_args{std::move(args)};
-  std::string old_instance_nums;
-  std::string old_num_instances;
-  std::string old_base_instance_num;
-
-  std::vector<Flag> instance_id_flags{
-      GflagsCompatFlag("instance_nums", old_instance_nums),
-      GflagsCompatFlag("num_instances", old_num_instances),
-      GflagsCompatFlag("base_instance_num", old_base_instance_num)};
-  // discard old ones
-  ParseFlags(instance_id_flags, new_args);
-
-  auto max = *(std::max_element(ids.cbegin(), ids.cend()));
-  auto min = *(std::min_element(ids.cbegin(), ids.cend()));
-
-  const bool is_consecutive = ((max - min) == (ids.size() - 1));
-  const bool is_sorted = std::is_sorted(ids.begin(), ids.end());
-
-  if (!is_consecutive || !is_sorted) {
-    std::string flag_value = android::base::Join(ids, ",");
-    new_args.emplace_back("--instance_nums=" + flag_value);
-    return new_args;
-  }
-
-  // sorted and consecutive, so let's use old flags
-  // like --num_instances and --base_instance_num
-  new_args.emplace_back("--num_instances=" + std::to_string(ids.size()));
-  new_args.emplace_back("--base_instance_num=" + std::to_string(min));
-  return new_args;
-}
-
-Result<std::vector<std::string>> CreationAnalyzer::UpdateWebrtcDeviceId(
-    std::vector<std::string>&& args,
-    const std::vector<PerInstanceInfo>& per_instance_info) {
-  std::vector<std::string> new_args{std::move(args)};
-  std::string flag_value;
-  std::vector<Flag> webrtc_device_id_flag{
-      GflagsCompatFlag("webrtc_device_id", flag_value)};
-  std::vector<std::string> copied_args{new_args};
-  CF_EXPECT(ParseFlags(webrtc_device_id_flag, copied_args));
-
-  if (!flag_value.empty()) {
-    return new_args;
-  }
-
-  CF_EXPECT(!group_name_.empty());
-  std::vector<std::string> device_name_list;
-  for (const auto& instance : per_instance_info) {
-    const auto& per_instance_name = instance.per_instance_name_;
-    std::string device_name = group_name_ + "-" + per_instance_name;
-    device_name_list.emplace_back(device_name);
-  }
-  // take --webrtc_device_id flag away
-  new_args = std::move(copied_args);
-  new_args.emplace_back("--webrtc_device_id=" +
-                        android::base::Join(device_name_list, ","));
-  return new_args;
-}
-
 Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
   auto instance_info = CF_EXPECT(AnalyzeInstanceIds());
   std::vector<unsigned> ids;
@@ -313,14 +242,8 @@ Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
   for (const auto& instance : instance_info) {
     ids.emplace_back(instance.instance_id_);
   }
-  cmd_args_ = CF_EXPECT(UpdateInstanceArgs(std::move(cmd_args_), ids));
-
   group_name_ = CF_EXPECT(AnalyzeGroupName(instance_info));
-  cmd_args_ =
-      CF_EXPECT(UpdateWebrtcDeviceId(std::move(cmd_args_), instance_info));
-
   home_ = CF_EXPECT(AnalyzeHome());
-  envs_["HOME"] = home_;
 
   CF_EXPECT(envs_.find(kAndroidHostOut) != envs_.end());
   host_artifacts_path_ = envs_.at(kAndroidHostOut);

@@ -146,13 +146,6 @@ class CreationAnalyzer {
   Result<std::vector<PerInstanceInfo>> AnalyzeInstanceIdsInternal(
       const std::vector<unsigned>& requested_instance_ids);
 
-  /*
-   * Adds --webrtc_device_id when necessary to cmd_args_
-   */
-  Result<std::vector<std::string>> UpdateWebrtcDeviceId(
-      std::vector<std::string>&& args,
-      const std::vector<PerInstanceInfo>& per_instance_info);
-
   // inputs
   std::vector<std::string> cmd_args_;
   std::unordered_map<std::string, std::string> envs_;
