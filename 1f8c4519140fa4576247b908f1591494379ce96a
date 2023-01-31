@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1443d336_527a953e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-01-31T21:57:36Z",
+      "side": 1,
+      "message": "Question: I didn\u0027t see you execute launch_cvd help to get launch_cvd flags. Instead, you load a Doc/Xml file and expect it has all launch_cvd flags listed. I don\u0027t know if we have this kind of Doc/Xml file. \n\nThe launch_cvd flags are very added/implemented in couple of source code files, not just one source code file. In addition, people keep adding the flags. I don\u0027t know how you could get his Doc/Xml containing all launch_cvd flags.",
+      "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
