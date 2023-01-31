@@ -20,7 +20,7 @@ import static org.hamcrest.Matchers.greaterThan;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
-import android.net.NetworkInfo;
+import android.net.NetworkCapabilities;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.telephony.CellInfoLte;
@@ -39,7 +39,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
 
+import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.net.SocketTimeoutException;
 
 /**
  * Tests used to validate E2E RIL functionality.
@@ -98,8 +100,14 @@ public class RilE2eTests {
     @Test(timeout = 20 * 1000)
     public void testRilConnects() throws Exception {
         while (true) {
-            NetworkInfo net = mConnManager.getActiveNetworkInfo();
-            if (net != null && net.getType() == ConnectivityManager.TYPE_MOBILE) break;
+            Network nw = mConnManager.getActiveNetwork();
+            if (nw == null) {
+                continue;
+            }
+            NetworkCapabilities cap = mConnManager.getNetworkCapabilities(nw);
+            if (cap != null && cap.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                break;
+            }
 
             Log.i(TAG, "Waiting for MOBILE to become primary network for DATA.");
 
@@ -114,8 +122,18 @@ public class RilE2eTests {
         Assert.assertTrue(mConnManager.bindProcessToNetwork(net));
 
         // Open connection to google.com servers.
-        try (Socket s = new Socket("google.com", 80)) {
-            Assert.assertTrue(s.isConnected());
+        InetSocketAddress addr = new InetSocketAddress("google.com", 80);
+        while (true) {
+            try (Socket s = new Socket()) {
+                Log.d(TAG, "Testing socket connection to google.com:80...");
+                s.connect(addr, 5000); // use a socket connection timeout of 5s
+                Assert.assertTrue(
+                    "Failed to make socket connection to google.com:80", s.isConnected());
+                return;
+            } catch (SocketTimeoutException e) {
+                Log.d(TAG, "Socket connection to google.com:80 timed out, retry...");
+                continue;
+            }
         }
     }
 
