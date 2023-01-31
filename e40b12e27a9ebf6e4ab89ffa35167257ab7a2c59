@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a9c2f3_4d2929c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-01-31T23:41:04Z",
+      "side": 1,
+      "message": "(Override lint since these are a copy of upstream sources)",
+      "revId": "e40b12e27a9ebf6e4ab89ffa35167257ab7a2c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
