@@ -80,9 +80,14 @@ class CvdStartCommandHandler : public CvdServerHandler {
       cvd::Response&& response,
       const selector::GroupCreationInfo& group_creation_info);
 
-  static Result<cvd_common::Args> UpdateInstanceArgs(
-      std::vector<std::string>&& args,
-      const std::vector<selector::PerInstanceInfo>& instances);
+  struct UpdatedArgsAndEnvs {
+    cvd_common::Args args;
+    cvd_common::Envs envs;
+  };
+  static Result<UpdatedArgsAndEnvs> UpdateInstanceArgsAndEnvs(
+      cvd_common::Args&& args, cvd_common::Envs&& envs,
+      const std::vector<selector::PerInstanceInfo>& instances,
+      const std::vector<FlagInfoPtr>& flags_info);
 
   static Result<std::vector<std::string>> UpdateWebrtcDeviceId(
       std::vector<std::string>&& args, const std::string& group_name,
@@ -108,16 +113,36 @@ Result<bool> CvdStartCommandHandler::CanHandle(
   return Contains(supported_commands_, invocation.command);
 }
 
-/*
- * 1. Remove --num_instances, --instance_nums, --base_instance_num if any.
- * 2. If the ids are consecutive and ordered, add:
- *   --base_instance_num=min --num_instances=ids.size()
- * 3. If not, --instance_nums=<ids>
- *
- */
-Result<cvd_common::Args> CvdStartCommandHandler::UpdateInstanceArgs(
-    std::vector<std::string>&& args,
-    const std::vector<selector::PerInstanceInfo>& instances) {
+static bool FlagExists(const std::vector<FlagInfoPtr>& flags_info,
+                       const std::string& flag_name) {
+  return std::find_if(flags_info.begin(), flags_info.end(),
+                      [&flag_name](const FlagInfoPtr& flag_info_ptr) {
+                        return flag_info_ptr &&
+                               flag_info_ptr->Name() == flag_name;
+                      }) != flags_info.cend();
+}
+
+static Result<std::vector<FlagInfoPtr>> GetFlagsFromHelpxml(
+    const std::string& start_bin, const std::string& android_host_out) {
+  auto path = android_host_out + "/bin/" + start_bin;
+  CF_EXPECT(FileExists(path));
+  Command command(path);
+  command.AddParameter("--helpxml");
+  std::string xml_str;
+  RunWithManagedStdio(std::move(command), /* stdin */ nullptr,
+                      std::addressof(xml_str),
+                      /* stderr */ nullptr);
+  CF_EXPECT(!xml_str.empty());
+  auto flags_info_opt = CollectFlagsFromHelpxml(xml_str);
+  CF_EXPECT(flags_info_opt != std::nullopt, "Helpxml parsing failed.");
+  return std::move(*flags_info_opt);
+}
+
+Result<CvdStartCommandHandler::UpdatedArgsAndEnvs>
+CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
+    cvd_common::Args&& args, cvd_common::Envs&& envs,
+    const std::vector<selector::PerInstanceInfo>& instances,
+    const std::vector<FlagInfoPtr>& flags_info) {
   std::vector<unsigned> ids;
   ids.reserve(instances.size());
   for (const auto& instance : instances) {
@@ -144,15 +169,27 @@ Result<cvd_common::Args> CvdStartCommandHandler::UpdateInstanceArgs(
 
   if (!is_consecutive || !is_sorted) {
     std::string flag_value = android::base::Join(ids, ",");
+    CF_EXPECT(FlagExists(flags_info, "instance_nums"),
+              "Requested IDs are multiple, non-consecutive, so not supported.");
     new_args.emplace_back("--instance_nums=" + flag_value);
-    return new_args;
+    return UpdatedArgsAndEnvs{.args = std::move(new_args),
+                              .envs = std::move(envs)};
   }
 
   // sorted and consecutive, so let's use old flags
   // like --num_instances and --base_instance_num
-  new_args.emplace_back("--num_instances=" + std::to_string(ids.size()));
-  new_args.emplace_back("--base_instance_num=" + std::to_string(min));
-  return new_args;
+  if (ids.size() > 1) {
+    CF_EXPECT(FlagExists(flags_info, "num_instances"),
+              "--num_instances is not supported but multi-tenancy requested.");
+    new_args.emplace_back("--num_instances=" + std::to_string(ids.size()));
+  }
+  cvd_common::Envs new_envs{std::move(envs)};
+  if (FlagExists(flags_info, "base_instance_num")) {
+    new_args.emplace_back("--base_instance_num=" + std::to_string(min));
+  }
+  envs[kCuttlefishInstanceEnvVarName] = std::to_string(min);
+  return UpdatedArgsAndEnvs{.args = std::move(new_args),
+                            .envs = std::move(new_envs)};
 }
 
 /*
@@ -208,22 +245,6 @@ Result<Command> CvdStartCommandHandler::ConstructCvdNonHelpCommand(
   return non_help_command;
 }
 
-static Result<std::vector<FlagInfoPtr>> GetFlagsFromHelpxml(
-    const std::string& start_bin, const std::string& android_host_out) {
-  auto path = android_host_out + "/bin/" + start_bin;
-  CF_EXPECT(FileExists(path));
-  Command command(path);
-  command.AddParameter("--helpxml");
-  std::string xml_str;
-  RunWithManagedStdio(std::move(command), /* stdin */ nullptr,
-                      std::addressof(xml_str),
-                      /* stderr */ nullptr);
-  CF_EXPECT(!xml_str.empty());
-  auto flags_info_opt = CollectFlagsFromHelpxml(xml_str);
-  CF_EXPECT(flags_info_opt != std::nullopt, "Helpxml parsing failed.");
-  return std::move(*flags_info_opt);
-}
-
 // call this only if !is_help
 Result<selector::GroupCreationInfo>
 CvdStartCommandHandler::GetGroupCreationInfo(
@@ -247,26 +268,23 @@ CvdStartCommandHandler::GetGroupCreationInfo(
   return final_group_creation_info;
 }
 
-static bool FlagExists(const std::vector<FlagInfoPtr>& flags_info,
-                       const std::string& flag_name) {
-  return std::find_if(flags_info.begin(), flags_info.end(),
-                      [&flag_name](const FlagInfoPtr& flag_info_ptr) {
-                        return flag_info_ptr &&
-                               flag_info_ptr->Name() == flag_name;
-                      }) != flags_info.cend();
-}
-
 Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
     selector::GroupCreationInfo&& old_group_info,
     const std::vector<FlagInfoPtr>& flags_info) {
   selector::GroupCreationInfo group_creation_info = std::move(old_group_info);
-  group_creation_info.args = CF_EXPECT(UpdateInstanceArgs(
-      std::move(group_creation_info.args), group_creation_info.instances));
+  // update instance related-flags, envs
+  auto [new_args, new_envs] = CF_EXPECT(UpdateInstanceArgsAndEnvs(
+      std::move(group_creation_info.args), std::move(group_creation_info.envs),
+      group_creation_info.instances, flags_info));
+  group_creation_info.args = std::move(new_args);
+  group_creation_info.envs = std::move(new_envs);
+
   if (FlagExists(flags_info, "webrtc_device_id")) {
     group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(
         std::move(group_creation_info.args), group_creation_info.group_name,
         group_creation_info.instances));
   }
+
   group_creation_info.envs["HOME"] = group_creation_info.home;
   group_creation_info.envs[selector::kAndroidHostOut] =
       group_creation_info.host_artifacts_path;
