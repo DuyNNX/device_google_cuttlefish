@@ -36,8 +36,5 @@ cc_library_host_static {
         "utils.cpp",
         "version.cpp",
     ],
-    static_libs: [
-        "libxml2",
-    ],
-    defaults: ["cvd_lib_defaults", "cuttlefish_libicuuc"],
+    defaults: ["cvd_lib_defaults"],
 }

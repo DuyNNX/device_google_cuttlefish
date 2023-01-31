@@ -16,7 +16,10 @@
 
 #include "host/commands/cvd/server_command/target_analyzer.h"
 
+#include <optional>
+
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
 
@@ -30,8 +33,23 @@ Result<TargetAnalyzer> TargetAnalyzer::GetTargetAnalyzer(
 TargetAnalyzer::TargetAnalyzer(const std::string& android_host_out)
     : android_host_out_{android_host_out} {}
 
+static Result<std::vector<FlagInfo>> CollectFlags(
+    const std::string& android_host_out, const std::string& start_bin) {
+  std::string xml_str;
+  Command launch_cvd(android_host_out + "/bin/" + start_bin);
+  launch_cvd.AddParameter("--helpxml");
+  RunWithManagedStdio(std::move(launch_cvd), /* stdin */ nullptr,
+                      std::addressof(xml_str),
+                      /* stderr */ nullptr);
+  auto flags_opt = CollectFlagsFromHelpxml(xml_str);
+  CF_EXPECT(flags_opt != std::nullopt);
+  return *flags_opt;
+}
+
 Result<void> TargetAnalyzer::Init() {
   start_bin_ = CF_EXPECT(CalculateStartBin());
+  CF_EXPECT(!start_bin_.empty());
+  flags_info_ = CF_EXPECT(CollectFlags(android_host_out_, start_bin_));
   return {};
 }
 

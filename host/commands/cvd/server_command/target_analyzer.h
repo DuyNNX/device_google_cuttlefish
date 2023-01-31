@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/server_command/flags_collector.h"
 
 namespace cuttlefish {
 
@@ -37,6 +38,7 @@ class TargetAnalyzer {
 
   std::string android_host_out_;
   std::string start_bin_;
+  std::vector<FlagInfo> flags_info_;
 };
 
 }  // namespace cuttlefish
