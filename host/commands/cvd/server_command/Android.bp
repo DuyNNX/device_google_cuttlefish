@@ -20,7 +20,6 @@ package {
 cc_library_host_static {
     name: "libcvd_sub_commands",
     srcs: [
-        "utils.cpp",
         "components.cpp",
         "fetch.cpp",
         "fleet.cpp",
@@ -32,6 +31,8 @@ cc_library_host_static {
         "shutdown.cpp",
         "start.cpp",
         "subprocess_waiter.cpp",
+        "target_analyzer.cpp",
+        "utils.cpp",
         "version.cpp",
     ],
     defaults: ["cvd_lib_defaults"],
