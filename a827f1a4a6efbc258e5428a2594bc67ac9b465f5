@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433579f6_65a7a134",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-31T01:08:31Z",
+      "side": 1,
+      "message": "nit: this could be `return image;` rather than needing the `found` boolean.",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "a827f1a4a6efbc258e5428a2594bc67ac9b465f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37df1cc_516fb75f",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-01-31T01:08:31Z",
+      "side": 1,
+      "message": "While this does match the behavior of python `acloud`, worth mentioning that there are some very old kernels that are built without an `initramfs.img` file, e.g. [aosp_kernel-common-android-4.14-stable](https://ci.android.com/builds/submitted/9528029/kernel_cf_x86_64/latest)",
+      "range": {
+        "startLine": 410,
+        "startChar": 40,
+        "endLine": 410,
+        "endChar": 62
+      },
+      "revId": "a827f1a4a6efbc258e5428a2594bc67ac9b465f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
