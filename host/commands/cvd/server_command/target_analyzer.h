@@ -37,6 +37,7 @@ class TargetAnalyzer {
 
   std::string android_host_out_;
   std::string start_bin_;
+  std::vector<HelpFlagInfo> help_flags_info_;
 };
 
 }  // namespace cuttlefish
