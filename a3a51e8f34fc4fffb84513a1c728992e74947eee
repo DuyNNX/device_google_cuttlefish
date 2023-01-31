@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d392f45f_2549ec71",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:45:56Z",
+      "side": 1,
+      "message": "Yes. `liblog_rust` enables us to use `log` crate, which provies generic logger interfaces, like `info!` macro. `liblogger` is the Android-specific logger implementation that provides `logger::init`.",
+      "parentUuid": "92c76b1a_f10045df",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "a3a51e8f34fc4fffb84513a1c728992e74947eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "684d7aac_87cb2136",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d33921e_4cd053e1",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:45:56Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t format the parent CL. Fixed.",
+      "parentUuid": "684d7aac_87cb2136",
+      "revId": "a3a51e8f34fc4fffb84513a1c728992e74947eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfcfe70c_18945a0c",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-01-31T17:53:35Z",
       "side": 1,
       "message": "Do we need this as part of this CL?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "a3a51e8f34fc4fffb84513a1c728992e74947eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1f51c9_2c8288e8",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-01-31T18:45:56Z",
+      "side": 1,
+      "message": "Great point, we don\u0027t.",
+      "parentUuid": "cfcfe70c_18945a0c",
       "range": {
         "startLine": 38,
         "startChar": 0,
