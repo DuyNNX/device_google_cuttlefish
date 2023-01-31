@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbc473e_26f39056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:48:23Z",
+      "side": 1,
+      "message": "Looks good overall. Do we still have a reason to have DO_NOT_SUBMIT?",
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae1561b_2a89b236",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:48:23Z",
+      "side": 1,
+      "message": "is it necessary?",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8257108_0b4773fa",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:48:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by RustFormatter: Please reformat the following line(s) to:\n\nAnalyzer Description: Offers Rust formatting Suggestions\nOwner: chiw@google.com\n\nPlease reformat the following line(s) to:\n\n    //! Test comms client, but in Rust\n\n    use binder::{StatusCode, Strong};\n    use com_android_minidroid_testservice::aidl::com::android::minidroid::testservice::ITestService::ITestService;\n    use com_android_minidroid_testservice::binder;\n    use rpcbinder::RpcSession;\n\n    fn get_service(cid: u32, port: u32) -\u003e Result\u003cStrong\u003cdyn ITestService\u003e, StatusCode\u003e {",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8a0f39_6767b297",
+        "filename": "shared/minidroid/sample/client.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-01-31T17:48:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by RustFormatter: Please reformat the following line(s) to:\n\nAnalyzer Description: Offers Rust formatting Suggestions\nOwner: chiw@google.com\n\nPlease reformat the following line(s) to:\n\n            return Err(format!(\"usage: {} CID port\", std::env::args().next().unwrap()).into());\n        }\n\n        let service_host_cid \u003d\n            std::env::args().nth(1).and_then(|arg| arg.parse::\u003cu32\u003e().ok()).expect(\"invalid CID\");\n        let service_port \u003d\n            std::env::args().nth(2).and_then(|arg| arg.parse::\u003cu32\u003e().ok()).expect(\"invalid port\");\n\n        println!(\n            \"Hello Rust Minidroid client! Connecting to CID {} and port {}\",\n            service_host_cid, service_port\n        );\n\n        let service \u003d get_service(service_host_cid, service_port)?;\n        service.sayHello()?;",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "b61093307fc015b1d71bd0c7b17ebc4343025c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
