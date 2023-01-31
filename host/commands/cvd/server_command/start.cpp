@@ -38,6 +38,7 @@
 #include "common/libs/utils/result.h"
 #include "cvd_server.pb.h"
 #include "host/commands/cvd/selector/selector_constants.h"
+#include "host/commands/cvd/server_command/flags_collector.h"
 #include "host/commands/cvd/server_command/server_handler.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
 #include "host/commands/cvd/server_command/utils.h"
@@ -71,8 +72,9 @@ class CvdStartCommandHandler : public CvdServerHandler {
 
   // call this only if !is_help
   Result<selector::GroupCreationInfo> GetGroupCreationInfo(
-      const std::string& subcmd, const cvd_common::Args& subcmd_args,
-      const cvd_common::Envs& envs, const RequestWithStdio& request);
+      const std::string& start_bin, const std::string& subcmd,
+      const cvd_common::Args& subcmd_args, const cvd_common::Envs& envs,
+      const RequestWithStdio& request);
 
   Result<cvd::Response> FillOutNewInstanceInfo(
       cvd::Response&& response,
@@ -87,7 +89,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
       const std::vector<selector::PerInstanceInfo>& per_instance_info);
 
   static Result<selector::GroupCreationInfo> UpdateArgsAndEnvs(
-      selector::GroupCreationInfo&& old_group_info);
+      selector::GroupCreationInfo&& old_group_info,
+      const std::vector<FlagInfoPtr>& flags_info);
 
   static Result<std::string> FindStartBin(const std::string& android_host_out);
 
@@ -202,11 +205,28 @@ Result<Command> CvdStartCommandHandler::ConstructCvdNonHelpCommand(
   return non_help_command;
 }
 
+static Result<std::vector<FlagInfoPtr>> GetFlagsFromHelpxml(
+    const std::string& start_bin, const std::string& android_host_out) {
+  auto path = android_host_out + "/bin/" + start_bin;
+  CF_EXPECT(FileExists(path));
+  Command command(path);
+  command.AddParameter("--helpxml");
+  std::string xml_str;
+  RunWithManagedStdio(std::move(command), /* stdin */ nullptr,
+                      std::addressof(xml_str),
+                      /* stderr */ nullptr);
+  CF_EXPECT(!xml_str.empty());
+  auto flags_info_opt = CollectFlagsFromHelpxml(xml_str);
+  CF_EXPECT(flags_info_opt != std::nullopt, "Helpxml parsing failed.");
+  return std::move(*flags_info_opt);
+}
+
 // call this only if !is_help
 Result<selector::GroupCreationInfo>
 CvdStartCommandHandler::GetGroupCreationInfo(
-    const std::string& subcmd, const std::vector<std::string>& subcmd_args,
-    const cvd_common::Envs& envs, const RequestWithStdio& request) {
+    const std::string& start_bin, const std::string& subcmd,
+    const std::vector<std::string>& subcmd_args, const cvd_common::Envs& envs,
+    const RequestWithStdio& request) {
   using CreationAnalyzerParam =
       selector::CreationAnalyzer::CreationAnalyzerParam;
   const auto& selector_opts =
@@ -217,19 +237,33 @@ CvdStartCommandHandler::GetGroupCreationInfo(
   auto cred = CF_EXPECT(request.Credentials());
   auto group_creation_info =
       CF_EXPECT(instance_manager_.Analyze(subcmd, analyzer_param, cred));
+  auto flags_info = CF_EXPECT(
+      GetFlagsFromHelpxml(start_bin, group_creation_info.host_artifacts_path));
   auto final_group_creation_info =
-      CF_EXPECT(UpdateArgsAndEnvs(std::move(group_creation_info)));
+      CF_EXPECT(UpdateArgsAndEnvs(std::move(group_creation_info), flags_info));
   return final_group_creation_info;
 }
 
+static bool FlagExists(const std::vector<FlagInfoPtr>& flags_info,
+                       const std::string& flag_name) {
+  return std::find_if(flags_info.begin(), flags_info.end(),
+                      [&flag_name](const FlagInfoPtr& flag_info_ptr) {
+                        return flag_info_ptr &&
+                               flag_info_ptr->Name() == flag_name;
+                      }) != flags_info.cend();
+}
+
 Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
-    selector::GroupCreationInfo&& old_group_info) {
+    selector::GroupCreationInfo&& old_group_info,
+    const std::vector<FlagInfoPtr>& flags_info) {
   selector::GroupCreationInfo group_creation_info = std::move(old_group_info);
   group_creation_info.args = CF_EXPECT(UpdateInstanceArgs(
       std::move(group_creation_info.args), group_creation_info.instances));
-  group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(
-      std::move(group_creation_info.args), group_creation_info.group_name,
-      group_creation_info.instances));
+  if (FlagExists(flags_info, "webrtc_device_id")) {
+    group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(
+        std::move(group_creation_info.args), group_creation_info.group_name,
+        group_creation_info.instances));
+  }
   group_creation_info.envs["HOME"] = group_creation_info.home;
   group_creation_info.envs[selector::kAndroidHostOut] =
       group_creation_info.host_artifacts_path;
@@ -325,8 +359,8 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
 
   std::optional<selector::GroupCreationInfo> group_creation_info;
   if (!is_help) {
-    group_creation_info =
-        CF_EXPECT(GetGroupCreationInfo(subcmd, subcmd_args, envs, request));
+    group_creation_info = CF_EXPECT(
+        GetGroupCreationInfo(bin, subcmd, subcmd_args, envs, request));
     CF_EXPECT(UpdateInstanceDatabase(uid, *group_creation_info));
     response = CF_EXPECT(
         FillOutNewInstanceInfo(std::move(response), *group_creation_info));
