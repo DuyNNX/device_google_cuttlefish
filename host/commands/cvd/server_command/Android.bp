@@ -25,6 +25,7 @@ cc_library_host_static {
         "fleet.cpp",
         "generic.cpp",
         "help.cpp",
+        "help_flags_collector.cpp",
         "restart.cpp",
         "serial_launch.cpp",
         "serial_preset.cpp",
@@ -35,5 +36,8 @@ cc_library_host_static {
         "utils.cpp",
         "version.cpp",
     ],
-    defaults: ["cvd_lib_defaults"],
+    static_libs: [
+        "libxml2",
+    ],
+    defaults: ["cvd_lib_defaults", "cuttlefish_libicuuc"],
 }
