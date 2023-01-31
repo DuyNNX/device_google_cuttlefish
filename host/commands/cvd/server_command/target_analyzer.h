@@ -30,6 +30,7 @@ class TargetAnalyzer {
       const std::string& android_host_out);
 
   const auto& StartBin() const { return start_bin_; }
+  bool HasWebrtcDeviceIdFlag() const;
 
  private:
   TargetAnalyzer(const std::string& android_host_out);

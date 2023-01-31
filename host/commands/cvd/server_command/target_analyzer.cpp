@@ -18,6 +18,7 @@
 
 #include <optional>
 
+#include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
 
@@ -65,6 +66,20 @@ Result<std::string> TargetAnalyzer::CalculateStartBin() const {
   }
   CF_EXPECT(!found_bin.empty(), "Invalid directory, no launcher found.");
   return found_bin;
+}
+
+bool TargetAnalyzer::HasWebrtcDeviceIdFlag() const {
+  for (const auto& flag_info : flags_info_) {
+    const auto& flag_properties = flag_info.field_value_map;
+    if (!Contains(flag_properties, "name")) {
+      continue;
+    }
+    if (flag_properties.at("name") != "webrtc_device_id") {
+      continue;
+    }
+    return true;
+  }
+  return false;
 }
 
 }  // namespace cuttlefish

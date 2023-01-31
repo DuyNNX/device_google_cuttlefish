@@ -69,7 +69,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
   // call this only if !is_help
   Result<selector::GroupCreationInfo> GetGroupCreationInfo(
       const std::string& subcmd, const cvd_common::Args& subcmd_args,
-      const cvd_common::Envs& envs, const RequestWithStdio& request);
+      const cvd_common::Envs& envs, const RequestWithStdio& request,
+      const TargetAnalyzer& target_analyzer);
 
   Result<cvd::Response> FillOutNewInstanceInfo(
       cvd::Response&& response,
@@ -199,7 +200,8 @@ Result<Command> CvdStartCommandHandler::ConstructCvdNonHelpCommand(
 Result<selector::GroupCreationInfo>
 CvdStartCommandHandler::GetGroupCreationInfo(
     const std::string& subcmd, const std::vector<std::string>& subcmd_args,
-    const cvd_common::Envs& envs, const RequestWithStdio& request) {
+    const cvd_common::Envs& envs, const RequestWithStdio& request,
+    const TargetAnalyzer& target_analyzer) {
   using CreationAnalyzerParam =
       selector::CreationAnalyzer::CreationAnalyzerParam;
   const auto& selector_opts =
@@ -213,9 +215,11 @@ CvdStartCommandHandler::GetGroupCreationInfo(
 
   group_creation_info.args = CF_EXPECT(UpdateInstanceArgs(
       std::move(group_creation_info.args), group_creation_info.instances));
-  group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(
-      std::move(group_creation_info.args), group_creation_info.group_name,
-      group_creation_info.instances));
+  if (target_analyzer.HasWebrtcDeviceIdFlag()) {
+    group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(
+        std::move(group_creation_info.args), group_creation_info.group_name,
+        group_creation_info.instances));
+  }
   group_creation_info.envs["HOME"] = group_creation_info.home;
   group_creation_info.envs[selector::kAndroidHostOut] =
       group_creation_info.host_artifacts_path;
@@ -257,20 +261,19 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   CF_EXPECT(subcmd == "start", "subcmd should be start but is " << subcmd);
   const bool is_help = HasHelpOpts(subcmd_args);
 
+  const auto android_host_out = envs.at(selector::kAndroidHostOut);
+  TargetAnalyzer target_analyzer =
+      CF_EXPECT(TargetAnalyzer::GetTargetAnalyzer(android_host_out));
+
   std::optional<selector::GroupCreationInfo> group_creation_info;
   if (!is_help) {
-    group_creation_info =
-        CF_EXPECT(GetGroupCreationInfo(subcmd, subcmd_args, envs, request));
+    group_creation_info = CF_EXPECT(GetGroupCreationInfo(
+        subcmd, subcmd_args, envs, request, target_analyzer));
     CF_EXPECT(UpdateInstanceDatabase(uid, *group_creation_info));
     response = CF_EXPECT(
         FillOutNewInstanceInfo(std::move(response), *group_creation_info));
   }
 
-  const auto android_host_out = is_help
-                                    ? envs.at(selector::kAndroidHostOut)
-                                    : group_creation_info->host_artifacts_path;
-  TargetAnalyzer target_analyzer =
-      CF_EXPECT(TargetAnalyzer::GetTargetAnalyzer(android_host_out));
   const auto bin = target_analyzer.StartBin();
 
   Command command =
