@@ -34,6 +34,24 @@
       "parentUuid": "1443d336_527a953e",
       "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9456b9a7_30b70d52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-01T06:32:53Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2411502/3/host/commands/cvd/server_command/start.cpp#125\n\nThe reason that the routine to invoke `launch_cvd --helpxml` is separated from this CL is another unfortunate build issue. It looks like `android-base` and `libxml2` define the same macro differently -- slightly differently. Thus, the compiler front-end did not like it. \n\nI could not include both. If we use, say, `subprocess.h`, with `libxml2`, there will be compilation errors. Not sure how to avoid it. \n\nBy the way, the build error that broke the `cvd` build seems to be resolved. I am trying to confirm this locally, and once it\u0027s confirmed, I\u0027ll mark this comment resolved.",
+      "parentUuid": "315b7e2b_c9019051",
+      "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
