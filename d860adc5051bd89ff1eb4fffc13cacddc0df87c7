@@ -22,6 +22,30 @@
       },
       "revId": "d860adc5051bd89ff1eb4fffc13cacddc0df87c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c1d18e_f8541c54",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-01T23:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e07a980_1aceb4a2",
+      "range": {
+        "startLine": 341,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 76
+      },
+      "revId": "d860adc5051bd89ff1eb4fffc13cacddc0df87c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
