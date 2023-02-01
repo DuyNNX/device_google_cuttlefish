@@ -30,16 +30,6 @@
 
 namespace cuttlefish {
 
-ManagedKeymasterMessage CreateKeymasterMessage(
-    AndroidKeymasterCommand command, bool is_response, size_t payload_size) {
-  auto memory = std::malloc(payload_size + sizeof(keymaster_message));
-  auto message = reinterpret_cast<keymaster_message*>(memory);
-  message->cmd = command;
-  message->is_response = is_response;
-  message->payload_size = payload_size;
-  return ManagedKeymasterMessage(message);
-}
-
 void KeymasterCommandDestroyer::operator()(keymaster_message* ptr) {
   {
     keymaster::Eraser(ptr, sizeof(keymaster_message) + ptr->payload_size);
@@ -102,4 +92,4 @@ ManagedKeymasterMessage KeymasterChannel::ReceiveMessage() {
   return message;
 }
 
-}
+}  // namespace cuttlefish

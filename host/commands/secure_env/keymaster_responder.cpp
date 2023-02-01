@@ -20,8 +20,9 @@
 
 namespace cuttlefish {
 
-KeymasterResponder::KeymasterResponder(cuttlefish::KeymasterChannel& channel,
-                                       keymaster::AndroidKeymaster& keymaster)
+KeymasterResponder::KeymasterResponder(
+    cuttlefish::KeymasterChannelBase& channel,
+    keymaster::AndroidKeymaster& keymaster)
     : channel_(channel), keymaster_(keymaster) {}
 
 bool KeymasterResponder::ProcessMessage() {

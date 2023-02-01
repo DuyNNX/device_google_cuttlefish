@@ -17,19 +17,20 @@
 
 #include <gatekeeper/gatekeeper.h>
 
-#include "common/libs/security/gatekeeper_channel.h"
+#include "common/libs/security/gatekeeper_channel_base.h"
 
 namespace cuttlefish {
 
 class GatekeeperResponder {
 private:
-  cuttlefish::GatekeeperChannel& channel_;
-  gatekeeper::GateKeeper& gatekeeper_;
-public:
-  GatekeeperResponder(cuttlefish::GatekeeperChannel& channel,
-                      gatekeeper::GateKeeper& gatekeeper);
+ cuttlefish::GatekeeperChannelBase& channel_;
+ gatekeeper::GateKeeper& gatekeeper_;
 
-  bool ProcessMessage();
+public:
+ GatekeeperResponder(cuttlefish::GatekeeperChannelBase& channel,
+                     gatekeeper::GateKeeper& gatekeeper);
+
+ bool ProcessMessage();
 };
 
 }  // namespace cuttlefish
