@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2a2b70_7a4345fa",
+        "filename": "tests/wifi/src/com/android/cuttlefish/wifi/tests/WifiE2eTests.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-01T23:56:29Z",
+      "side": 1,
+      "message": "Are these `@SuppressWarnings(\"unused\")` lines necessary? See also go/java-style#s8.4.2-how-to-handle-a-warning",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "23f097bc56ce38e07b5d18bd8e1b0bf97bf64264",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7902e4_ef0804a6",
+        "filename": "tests/wifi/src/com/android/cuttlefish/wifi/tests/WifiE2eTests.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-01T23:56:29Z",
+      "side": 1,
+      "message": "The CL description mentions a test timeout for this, curious what that is and it may be worth mentioning here.",
+      "range": {
+        "startLine": 189,
+        "startChar": 71,
+        "endLine": 189,
+        "endChar": 79
+      },
+      "revId": "23f097bc56ce38e07b5d18bd8e1b0bf97bf64264",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
