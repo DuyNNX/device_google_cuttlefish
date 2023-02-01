@@ -23,13 +23,14 @@ namespace cuttlefish {
 
 class KeymasterResponder {
 private:
-  cuttlefish::KeymasterChannel& channel_;
-  keymaster::AndroidKeymaster& keymaster_;
-public:
-  KeymasterResponder(cuttlefish::KeymasterChannel& channel,
-                     keymaster::AndroidKeymaster& keymaster);
+ cuttlefish::KeymasterChannel& channel_;
+ keymaster::AndroidKeymaster& keymaster_;
 
-  bool ProcessMessage();
+public:
+ KeymasterResponder(cuttlefish::KeymasterChannel& channel,
+                    keymaster::AndroidKeymaster& keymaster);
+
+ bool ProcessMessage();
 };
 
 }  // namespace cuttlefish
