@@ -11,6 +11,7 @@ cc_binary {
 
     apex_available: [
         "//apex_available:platform",
+        "com.minidroid.server",
     ],
 }
 
@@ -29,3 +30,24 @@ cc_binary {
     ],
 }
 
+apex {
+// Only binaries and their static deps need to be made available for apex
+// Only updatable apexes need min sdk version
+    name: "com.minidroid.server",
+    manifest: "apex_manifest.json",
+
+    binaries: ["server_minidroid"],
+    key: "com.minidroid.server.key",
+    certificate: "platform",
+    
+    platform_apis: true,
+    
+    updatable: false,
+    future_updatable: true,
+}
+
+apex_key {
+    name: "com.minidroid.server.key",
+    public_key: "com.minidroid.server.avbpubkey",
+    private_key: "com.minidroid.server.pem",
+}

@@ -9,6 +9,10 @@ aidl_interface {
     backend: {
         ndk: {
             enabled: true,
+            apex_available: [
+                "//apex_available:platform",
+                "com.minidroid.server",
+            ],
         },
         java: {
             enabled: false,
