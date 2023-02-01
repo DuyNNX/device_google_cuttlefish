@@ -22,7 +22,7 @@
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_fd.h"
-#include "common/libs/security/gatekeeper_channel.h"
+#include "common/libs/security/gatekeeper_channel_linux.h"
 #include "guest/hals/gatekeeper/remote/remote_gatekeeper.h"
 #include "remote_gatekeeper.h"
 
@@ -44,7 +44,7 @@ int main(int argc, char** argv) {
         LOG(FATAL) << "Could not make " << device << " a raw terminal: " << fd->StrError();
     }
 
-    cuttlefish::GatekeeperChannel gatekeeperChannel(fd, fd);
+    cuttlefish::GatekeeperLinuxChannel gatekeeperChannel(fd, fd);
 
     std::shared_ptr<RemoteGateKeeperDevice> gatekeeper =
         ndk::SharedRefBase::make<RemoteGateKeeperDevice>(&gatekeeperChannel);

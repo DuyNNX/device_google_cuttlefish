@@ -16,14 +16,10 @@
 
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-#include <memory>
-
 #include <keymaster/android_keymaster_messages.h>
 #include <keymaster/serializable.h>
 
-#include "common/libs/fs/shared_fd.h"
+#include <memory>
 
 namespace keymaster {
 
@@ -72,19 +68,13 @@ ManagedKeymasterMessage CreateKeymasterMessage(AndroidKeymasterCommand command,
  * IPC/RPC calls. Sends messages over a file descriptor.
  */
 class KeymasterChannel {
-public:
-  KeymasterChannel(SharedFD input, SharedFD output);
-
-  bool SendRequest(AndroidKeymasterCommand command,
-                   const keymaster::Serializable& message);
-  bool SendResponse(AndroidKeymasterCommand command,
-                    const keymaster::Serializable& message);
-  ManagedKeymasterMessage ReceiveMessage();
-private:
-  SharedFD input_;
-  SharedFD output_;
-  bool SendMessage(AndroidKeymasterCommand command, bool response,
-                   const keymaster::Serializable& message);
+ public:
+  virtual bool SendRequest(AndroidKeymasterCommand command,
+                           const keymaster::Serializable& message) = 0;
+  virtual bool SendResponse(AndroidKeymasterCommand command,
+                            const keymaster::Serializable& message) = 0;
+  virtual ManagedKeymasterMessage ReceiveMessage() = 0;
+  virtual ~KeymasterChannel() {}
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
