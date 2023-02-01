@@ -77,7 +77,6 @@ PRODUCT_PACKAGES += \
 # Test Binder RPC services
 PRODUCT_PACKAGES += \
     minidroid_sd \
-    server_minidroid \
     client_minidroid \
 
 # Additional packages
@@ -85,6 +84,7 @@ PRODUCT_PACKAGES += \
     com.android.runtime \
     com.android.adbd \
     mdnsd \
+    com.minidroid.server \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/minidroid/fstab.minidroid:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.minidroid \
