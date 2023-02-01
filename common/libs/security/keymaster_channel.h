@@ -13,17 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #pragma once
-
-#include <cstddef>
-#include <cstdint>
-#include <memory>
 
 #include <keymaster/android_keymaster_messages.h>
 #include <keymaster/serializable.h>
 
-#include "common/libs/fs/shared_fd.h"
+#include <memory>
 
 namespace keymaster {
 
@@ -35,8 +30,8 @@ namespace keymaster {
 struct keymaster_message {
     AndroidKeymasterCommand cmd : 31;
     bool is_response : 1;
-    std::uint32_t payload_size;
-    std::uint8_t payload[0];
+    uint32_t payload_size;
+    uint8_t payload[0];
 };
 
 } // namespace keymaster
@@ -65,26 +60,20 @@ using ManagedKeymasterMessage =
  */
 ManagedKeymasterMessage CreateKeymasterMessage(AndroidKeymasterCommand command,
                                                bool is_response,
-                                               std::size_t payload_size);
+                                               size_t payload_size);
 
 /*
  * Interface for communication channels that synchronously communicate Keymaster
  * IPC/RPC calls. Sends messages over a file descriptor.
  */
 class KeymasterChannel {
-public:
-  KeymasterChannel(SharedFD input, SharedFD output);
-
-  bool SendRequest(AndroidKeymasterCommand command,
-                   const keymaster::Serializable& message);
-  bool SendResponse(AndroidKeymasterCommand command,
-                    const keymaster::Serializable& message);
-  ManagedKeymasterMessage ReceiveMessage();
-private:
-  SharedFD input_;
-  SharedFD output_;
-  bool SendMessage(AndroidKeymasterCommand command, bool response,
-                   const keymaster::Serializable& message);
+ public:
+  virtual bool SendRequest(AndroidKeymasterCommand command,
+                           const keymaster::Serializable& message) = 0;
+  virtual bool SendResponse(AndroidKeymasterCommand command,
+                            const keymaster::Serializable& message) = 0;
+  virtual ManagedKeymasterMessage ReceiveMessage() = 0;
+  virtual ~KeymasterChannel() {}
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
