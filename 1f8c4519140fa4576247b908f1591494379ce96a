@@ -52,6 +52,24 @@
       "parentUuid": "315b7e2b_c9019051",
       "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c60d718_172cdcbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-01T06:48:06Z",
+      "side": 1,
+      "message": "The local build for arm64 target works, and `ldd` shows that there\u0027s no suspicious shared library linked. I guess the build issue has been resolved.",
+      "parentUuid": "9456b9a7_30b70d52",
+      "revId": "1f8c4519140fa4576247b908f1591494379ce96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
