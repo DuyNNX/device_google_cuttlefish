@@ -18,8 +18,6 @@
 
 #include "gatekeeper/gatekeeper_messages.h"
 
-#include "common/libs/fs/shared_fd.h"
-
 #include <memory>
 
 namespace gatekeeper {
@@ -65,23 +63,17 @@ ManagedGatekeeperMessage CreateGatekeeperMessage(
     uint32_t command, bool is_response, size_t payload_size);
 
 /*
- * Interface for communication channels that synchronously communicate Gatekeeper
- * IPC/RPC calls. Sends messages over a file descriptor.
+ * Interface for communication channels that synchronously communicate
+ * Gatekeeper IPC/RPC calls.
  */
 class GatekeeperChannel {
-public:
-  GatekeeperChannel(SharedFD input, SharedFD output);
-
-  bool SendRequest(uint32_t command,
-                   const gatekeeper::GateKeeperMessage& message);
-  bool SendResponse(uint32_t command,
-                    const gatekeeper::GateKeeperMessage& message);
-  ManagedGatekeeperMessage ReceiveMessage();
-private:
-  SharedFD input_;
-  SharedFD output_;
-  bool SendMessage(uint32_t command, bool response,
-                   const gatekeeper::GateKeeperMessage& message);
+ public:
+  virtual bool SendRequest(uint32_t command,
+                           const gatekeeper::GateKeeperMessage& message) = 0;
+  virtual bool SendResponse(uint32_t command,
+                            const gatekeeper::GateKeeperMessage& message) = 0;
+  virtual ManagedGatekeeperMessage ReceiveMessage() = 0;
+  virtual ~GatekeeperChannel() {}
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
