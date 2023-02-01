@@ -17,19 +17,20 @@
 
 #include <keymaster/android_keymaster.h>
 
-#include "common/libs/security/keymaster_channel.h"
+#include "common/libs/security/keymaster_channel_base.h"
 
 namespace cuttlefish {
 
 class KeymasterResponder {
 private:
-  cuttlefish::KeymasterChannel& channel_;
-  keymaster::AndroidKeymaster& keymaster_;
-public:
-  KeymasterResponder(cuttlefish::KeymasterChannel& channel,
-                     keymaster::AndroidKeymaster& keymaster);
+ cuttlefish::KeymasterChannelBase& channel_;
+ keymaster::AndroidKeymaster& keymaster_;
 
-  bool ProcessMessage();
+public:
+ KeymasterResponder(cuttlefish::KeymasterChannelBase& channel,
+                    keymaster::AndroidKeymaster& keymaster);
+
+ bool ProcessMessage();
 };
 
 }  // namespace cuttlefish

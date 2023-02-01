@@ -24,16 +24,7 @@
 #include "common/libs/fs/shared_buf.h"
 
 namespace cuttlefish {
-
-ManagedGatekeeperMessage CreateGatekeeperMessage(
-    uint32_t command, bool is_response, size_t payload_size) {
-  auto memory = std::malloc(payload_size + sizeof(GatekeeperRawMessage));
-  auto message = reinterpret_cast<GatekeeperRawMessage*>(memory);
-  message->cmd = command;
-  message->is_response = is_response;
-  message->payload_size = payload_size;
-  return ManagedGatekeeperMessage(message);
-}
+using gatekeeper::GatekeeperRawMessage;
 
 void GatekeeperCommandDestroyer::operator()(GatekeeperRawMessage* ptr) {
   {
@@ -95,4 +86,4 @@ ManagedGatekeeperMessage GatekeeperChannel::ReceiveMessage() {
   return message;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

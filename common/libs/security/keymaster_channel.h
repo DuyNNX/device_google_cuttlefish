@@ -16,63 +16,20 @@
 
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-#include <memory>
-
 #include <keymaster/android_keymaster_messages.h>
 #include <keymaster/serializable.h>
 
 #include "common/libs/fs/shared_fd.h"
-
-namespace keymaster {
-
-/**
- * keymaster_message - Serial header for communicating with KM server
- * @cmd: the command, one of AndroidKeymasterCommand.
- * @payload: start of the serialized command specific payload
- */
-struct keymaster_message {
-    AndroidKeymasterCommand cmd : 31;
-    bool is_response : 1;
-    std::uint32_t payload_size;
-    std::uint8_t payload[0];
-};
-
-} // namespace keymaster
+#include "common/libs/security/keymaster_channel_base.h"
 
 namespace cuttlefish {
-
-using keymaster::AndroidKeymasterCommand;
-using keymaster::keymaster_message;
-
-/**
- * A destroyer for keymaster_message instances created with
- * CreateKeymasterMessage. Wipes memory from the keymaster_message instances.
- */
-class KeymasterCommandDestroyer {
-public:
-  void operator()(keymaster_message* ptr);
-};
-
-/** An owning pointer for a keymaster_message instance. */
-using ManagedKeymasterMessage =
-    std::unique_ptr<keymaster_message, KeymasterCommandDestroyer>;
-
-/**
- * Allocates memory for a keymaster_message carrying a message of size
- * `payload_size`.
- */
-ManagedKeymasterMessage CreateKeymasterMessage(AndroidKeymasterCommand command,
-                                               bool is_response,
-                                               std::size_t payload_size);
 
 /*
  * Interface for communication channels that synchronously communicate Keymaster
  * IPC/RPC calls. Sends messages over a file descriptor.
  */
-class KeymasterChannel {
-public:
+class KeymasterChannel : public KeymasterChannelBase {
+ public:
   KeymasterChannel(SharedFD input, SharedFD output);
 
   bool SendRequest(AndroidKeymasterCommand command,
@@ -83,8 +40,8 @@ public:
 private:
   SharedFD input_;
   SharedFD output_;
-  bool SendMessage(AndroidKeymasterCommand command, bool response,
+  bool SendMessage(keymaster::AndroidKeymasterCommand command, bool response,
                    const keymaster::Serializable& message);
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

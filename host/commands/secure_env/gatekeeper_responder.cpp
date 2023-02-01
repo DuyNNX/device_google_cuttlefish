@@ -21,9 +21,9 @@
 namespace cuttlefish {
 
 GatekeeperResponder::GatekeeperResponder(
-    cuttlefish::GatekeeperChannel& channel, gatekeeper::GateKeeper& gatekeeper)
-    : channel_(channel), gatekeeper_(gatekeeper) {
-}
+    cuttlefish::GatekeeperChannelBase& channel,
+    gatekeeper::GateKeeper& gatekeeper)
+    : channel_(channel), gatekeeper_(gatekeeper) {}
 
 bool GatekeeperResponder::ProcessMessage() {
   auto request = channel_.ReceiveMessage();
