@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2682771f_b389b55b",
+        "filename": "tests/ril/src/com/android/cuttlefish/ril/tests/RilE2eTests.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-02T02:04:51Z",
+      "side": 1,
+      "message": "Can this warning suppression be applied to `setWifiEnabled` in particular?\n\ngo/java-style#s8.4.3-suppress-warnings writes\n\n\u003e Warnings are suppressed at the narrowest reasonable scope, usually that of a single local variable or very small method.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 84
+      },
+      "revId": "2a90f883a76b3fd62712a2cedd62351e876cb913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
