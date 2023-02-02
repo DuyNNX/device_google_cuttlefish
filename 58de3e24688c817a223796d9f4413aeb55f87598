@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d03445_4ef3d8aa",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-02T16:16:30Z",
+      "side": 1,
+      "message": "The copy strategy for the super image needs to account for relaunching in the same environment without a kernel/ramdisk (i.e. the original super image needs to be preserved).",
+      "range": {
+        "startLine": 678,
+        "startChar": 36,
+        "endLine": 678,
+        "endChar": 60
+      },
+      "revId": "58de3e24688c817a223796d9f4413aeb55f87598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
