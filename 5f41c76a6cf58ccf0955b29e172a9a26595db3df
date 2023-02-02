@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed4d983_f2ae2404",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-02T02:22:25Z",
+      "side": 1,
+      "message": "Rather than affecting `--system_image_dir`, it looks to me like this should affect the `dir` used for the `cvd fetch` command line.\n\nPython `acloud` uses this in `remote_image_local_instance.py` to choose [where to download files](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/remote_image_local_instance.py;l\u003d112;drc\u003d765f61c1937ed4cabea35a9188fb2103e5930ecd).",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 344,
+        "endChar": 5
+      },
+      "revId": "5f41c76a6cf58ccf0955b29e172a9a26595db3df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
