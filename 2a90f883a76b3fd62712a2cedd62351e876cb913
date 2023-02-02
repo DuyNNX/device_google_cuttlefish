@@ -22,6 +22,30 @@
       },
       "revId": "2a90f883a76b3fd62712a2cedd62351e876cb913",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833e078b_98e1a2fc",
+        "filename": "tests/ril/src/com/android/cuttlefish/ril/tests/RilE2eTests.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1014491
+      },
+      "writtenOn": "2023-02-02T02:49:01Z",
+      "side": 1,
+      "message": "Yeah I thought about that too. So @SuppressWarnings cannot be applied on a statement, but it can be applied on a variable, so if the code actually put the return value of `setWifiEnabled` into a local variable, we would have been able to apply the annotation directly there, but I felt that it\u0027s a bit forced and the comment alone is clear enough so I didn\u0027t end up doing that.",
+      "parentUuid": "2682771f_b389b55b",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 84
+      },
+      "revId": "2a90f883a76b3fd62712a2cedd62351e876cb913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
