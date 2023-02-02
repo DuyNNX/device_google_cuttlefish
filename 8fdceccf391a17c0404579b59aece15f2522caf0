@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ff1888_786424d5",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-02T02:50:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08598eb9_9300e114",
+      "range": {
+        "startLine": 447,
+        "startChar": 6,
+        "endLine": 447,
+        "endChar": 23
+      },
+      "revId": "8fdceccf391a17c0404579b59aece15f2522caf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd5f77c_6c441724",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-29T15:54:04Z",
       "side": 1,
       "message": "You\u0027ll also want to replace vendor_dlkm_b.",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 41
+      },
+      "revId": "8fdceccf391a17c0404579b59aece15f2522caf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1136127c_d0f63206",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-02T02:50:13Z",
+      "side": 1,
+      "message": "vendor_dlkm_b will always be empty, we don\u0027t need to replace it.",
+      "parentUuid": "cbd5f77c_6c441724",
       "range": {
         "startLine": 528,
         "startChar": 0,
