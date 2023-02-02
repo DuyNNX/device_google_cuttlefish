@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056863de_830e5a60",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-02T02:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d94612e_99020ebf",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a079fc_79406c9f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-02T02:26:44Z",
       "side": 1,
       "message": "Please adjust the indent.",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4634f7_dd2a46f5",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-02T02:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a079fc_79406c9f",
       "range": {
         "startLine": 66,
         "startChar": 11,
