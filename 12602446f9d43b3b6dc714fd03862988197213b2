@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c088203_ff48dbd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2023-02-02T23:02:01Z",
+      "side": 1,
+      "message": "if this code is copy pasted by vendors, multiple halls will need this fix. \nFor exsample: https://source.corp.google.com/android-internal/vendor/mediatek/mokey/proprietary/hardware/ril/fusion/libril/sap_service.cpp;l\u003d1;bpv\u003d1?q\u003dsap_service.cpp\u0026sq\u003dpackage:%5E(android-internal)$",
+      "revId": "12602446f9d43b3b6dc714fd03862988197213b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
