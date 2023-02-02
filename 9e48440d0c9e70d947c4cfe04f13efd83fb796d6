@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d575722_4932396b",
+        "filename": "shared/config/config_tablet.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-02T17:53:09Z",
+      "side": 1,
+      "message": "@schuffelen@google.com \nIf these changes got approved \n\n- should these changes be addressed in the [launch_cvd](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/launch_cvd_templates.cpp;l\u003d1?q\u003dlaunch_cvd_templates.cpp) components too.\n\n- will that be part of the MVP [priority and scope wise]\n- will that be applicable for similar changes in the configs_xx.json file in the future ( till the full anticipated replacement in the future) ?\n\nI\u0027m expecting yas as answer for the previous questions to have a full sync between two sconfigs in this transition phase ,  please let me know if you have different perspective that might affect",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "9e48440d0c9e70d947c4cfe04f13efd83fb796d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
