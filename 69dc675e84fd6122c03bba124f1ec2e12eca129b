@@ -70,6 +70,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5782f3d0_84a753e4",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-02T02:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e0aa9b_7bcaab6d",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 373,
+        "endChar": 36
+      },
+      "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91f26edc_253558dd",
@@ -83,6 +107,30 @@
       "writtenOn": "2023-02-02T02:26:44Z",
       "side": 1,
       "message": "Does this mean that the directory must contain kernel or initramfs?",
+      "range": {
+        "startLine": 399,
+        "startChar": 22,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ab73fe_2adaee9b",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-02T02:47:43Z",
+      "side": 1,
+      "message": "According to this line of code, if it is kernel image case, the directory must contain kernel AND initramfs. not OR. By translate the original logic \u003d\u003e !(kernel_image_path and initramfs_image_path) \u003d\u003e (!kernel_image_path or !initramfs_image_path)\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d463",
+      "parentUuid": "91f26edc_253558dd",
       "range": {
         "startLine": 399,
         "startChar": 22,
