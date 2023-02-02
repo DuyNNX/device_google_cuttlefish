@@ -33,6 +33,7 @@ cc_library_host_static {
         "shutdown.cpp",
         "start.cpp",
         "subprocess_waiter.cpp",
+        "super_kill.cpp",
         "version.cpp",
     ],
     defaults: ["cvd_lib_defaults"],

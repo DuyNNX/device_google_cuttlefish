@@ -37,6 +37,9 @@ CvdRestartComponent();
 fruit::Component<fruit::Required<CvdServer, InstanceManager>>
 cvdShutdownComponent();
 
+fruit::Component<fruit::Required<InstanceManager, CvdServer>>
+CvdSuperKillComponent();
+
 fruit::Component<> cvdVersionComponent();
 
 }  // namespace cuttlefish
