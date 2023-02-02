@@ -337,6 +337,30 @@
       },
       "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f503256c_b2670e8c",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-02-02T15:35:59Z",
+      "side": 1,
+      "message": "We need `logd` to grab logs at all (to RAM), and optionally `logcatd` to be able to store logs on disk. `logcatd` gets started a bit later, in a somewhat roundabout way:\n\n* `init.rc` triggers `load_persist_props_action` in its `on late-init`: http://shortn/_5cHG3lXkjo\n* this causes us to set `logd.logpersistd.enable\u003dtrue` at http://shortn/_LpDGBXC4IJ\n* changing that property causes init to invoke this check: http://shortn/_mF0P7FbhPU - and in -eng and -userdebug builds we set `logd.logpersistd\u003dlogcatd` in `device.mk`, so the condition is true and `logcatd` gets started.",
+      "parentUuid": "a82933d6_eb9d98b9",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
