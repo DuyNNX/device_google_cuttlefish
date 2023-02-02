@@ -211,6 +211,30 @@
       },
       "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6ef5c1_fa224aca",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-02T08:13:41Z",
+      "side": 1,
+      "message": "Removed this extra checking and let the launch_cvd to check if file exists or not. It won\u0027t impact the result, the difference is where we check the file availability (in cvd/acloud_command or in launch_cvd).",
+      "parentUuid": "7c0d5def_fa6e1907",
+      "range": {
+        "startLine": 399,
+        "startChar": 22,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
