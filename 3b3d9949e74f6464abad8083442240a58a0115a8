@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2221eba6_e6920cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-02-02T12:22:34Z",
+      "side": 1,
+      "message": "I added http://b/267597848 Clean up dependency relationship between logd and am",
+      "parentUuid": "70a2ce2e_ae957c16",
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a29e98_618998fe",
@@ -132,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c46ec304_fc23999b",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-02-02T12:22:34Z",
+      "side": 1,
+      "message": "I am concerned about this comment: http://cs/android-internal/system/logging/logcat/logcatd.rc;l\u003d4;rcl\u003d45deecd05a91a02dbb39029a93bacbeaa4eacfa5\nI am trying to map the image you attached to the \n\"Early Init Boot Sequence\" section of http://cs/android/system/core/init/README.md and it doesn\u0027t really match. It sounds that \"on init\" is mapped to a second stage init (but i am not 100% sure about that)",
+      "parentUuid": "6cbd11c3_afcd7433",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db49661e_f134acd2",
         "filename": "shared/minidroid/init.rc",
         "patchSetId": 4
@@ -167,6 +209,30 @@
       "side": 1,
       "message": "Sorry, could you elaborate a bit? I don\u0027t think I understand what you mean.\n\nThe same file starts logd a couple lines above: http://shortn/_By44rLrrbb, *and* also in `on init` (http://shortn/_Gp3nayqiKO) which IIUC happens before `post-fs-data`.\n\nDo you mean we\u0027re supposed to be loading `system/core/rootdir/init.rc` at some point in addition to this file, so we shouldn\u0027t be starting `logd` here?",
       "parentUuid": "db49661e_f134acd2",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d67feb_02fbdb95",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-02-02T12:22:34Z",
+      "side": 1,
+      "message": "I don\u0027t really know what is the right way to do it. \nhttp://cs/android-internal/system/logging/logcat/logcatd.rc;l\u003d29;rcl\u003d45deecd05a91a02dbb39029a93bacbeaa4eacfa5\nload_persist_props_action will set property setprop logd.logpersistd.enable to true\nwhich also will trigger creation of /data/misc/logd and start logd\nIt is possible that it can be expected by some other components involved in logging.",
+      "parentUuid": "f81f901b_fefe3db3",
       "range": {
         "startLine": 50,
         "startChar": 3,
