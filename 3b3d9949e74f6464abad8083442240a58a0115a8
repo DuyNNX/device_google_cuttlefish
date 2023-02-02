@@ -196,6 +196,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf1fd98_8d5c45f4",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-02-02T15:28:17Z",
+      "side": 1,
+      "message": "I think beginning of ```on init``` is OK for us.",
+      "parentUuid": "8aee0016_273d87a9",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db49661e_f134acd2",
@@ -281,6 +305,30 @@
       "side": 1,
       "message": "Doesn\u0027t `logd.logpersistd.enable\u003dtrue` only start `logcatd` and not `logd` though? http://shortn/_5P8dCRNACY\n\nI don\u0027t think the `exec - logd` command there really starts the `logd` init service.",
       "parentUuid": "51d67feb_02fbdb95",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "3b3d9949e74f6464abad8083442240a58a0115a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82933d6_eb9d98b9",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-02-02T15:28:17Z",
+      "side": 1,
+      "message": "Oh, I see. I guess that you are right. Don\u0027t we need logcatd?",
+      "parentUuid": "70d718bc_81bb03af",
       "range": {
         "startLine": 50,
         "startChar": 3,
