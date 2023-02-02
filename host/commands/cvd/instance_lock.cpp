@@ -30,6 +30,7 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/common_utils.h"
 
 namespace cuttlefish {
 
@@ -88,7 +89,7 @@ std::string TempDir() {
 
 static Result<SharedFD> OpenLockFile(int instance_num) {
   std::stringstream path;
-  path << TempDir() << "/acloud_cvd_temp/";
+  path << TempDir() << "/" << AcloudCvdTempDirSuffix() << "/";
   CF_EXPECT(EnsureDirectoryExists(path.str()));
   path << "local-instance-" << instance_num << ".lock";
   auto fd = SharedFD::Open(path.str(), O_CREAT | O_RDWR, 0666);

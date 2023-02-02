@@ -26,6 +26,7 @@ cc_library_host_static {
         "fleet.cpp",
         "generic.cpp",
         "help.cpp",
+        "reset.cpp",
         "restart.cpp",
         "serial_launch.cpp",
         "serial_preset.cpp",

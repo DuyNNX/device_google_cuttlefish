@@ -39,6 +39,8 @@ Commands:
   fleet               View the current fleet status.
   kill-server         Kill the cvd_server background process.
   server-kill         Same as kill-server
+  super-kill          kill-server, and kill all run_cvd processes not initiated by the server,
+                      and then kill the cvd server itself
   restart-server      Restart the cvd_server background process.
   status              Check and print the state of a running instance.
   host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.

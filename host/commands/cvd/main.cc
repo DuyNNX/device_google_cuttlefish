@@ -14,16 +14,21 @@
  * limitations under the License.
  */
 
+#include <signal.h>
+
 #include <algorithm>
 #include <iostream>
 #include <iterator>
 #include <optional>
+#include <regex>
 #include <string>
 #include <vector>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <android-base/result.h>
+#include <android-base/strings.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -32,7 +37,9 @@
 #include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/shared_fd_flag.h"
+#include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/client.h"
+#include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/fetch/fetch_cvd.h"
 #include "host/commands/cvd/frontline_parser.h"
 #include "host/commands/cvd/server.h"
@@ -95,6 +102,44 @@ Result<ParseResult> Parse(std::vector<std::string>& all_args) {
   CF_EXPECT(ParseFlags(flags, all_args));
   ParseResult result = {internal_server_fd, carryover_client_fd};
   return {result};
+}
+
+void KillZomebieCvdServer() {
+  Command netstat("netstat");
+  netstat.AddParameter("-lnp");
+  std::string stdout_buf;
+  std::string stderr_waste;
+  RunWithManagedStdio(std::move(netstat), nullptr, std::addressof(stdout_buf),
+                      std::addressof(stderr_waste));
+  stderr_waste.clear();
+
+  std::vector<std::string> lines = android::base::Tokenize(stdout_buf, "\n");
+  for (const auto& line : lines) {
+    if (!Contains(line, "@cvd_server")) {
+      continue;
+    }
+    std::vector<std::string> tokenized = android::base::Tokenize(line, " ");
+
+    // find a token in pid/"exe" format
+    for (const auto& token : tokenized) {
+      std::regex pattern("[0-9]+/exe");
+      if (!std::regex_match(token, pattern)) {
+        continue;
+      }
+      auto pos = token.find_first_of('/');
+      std::string pid_str = token.substr(0, pos);
+      int pid;
+      if (!android::base::ParseInt(pid_str, &pid)) {
+        LOG(ERROR) << pid << " cannot be parsed to int";
+        continue;
+      }
+      auto ret = kill(pid, SIGKILL);
+      if (ret != 0) {
+        // could be other user's cvd server
+        LOG(ERROR) << "Killing cvd server process #" << pid << " failed.";
+      }
+    }
+  }
 }
 
 Result<void> CvdMain(int argc, char** argv, char** envp) {
@@ -170,8 +215,21 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
     return {};
   }
 
+  if (subcmd == "reset") {
+    auto result = client.HandleCommand(cmd_args, env, selector_args);
+    if (result.ok()) {
+      // kill all servers listing to @cvd_server that belongs to this user
+      KillZomebieCvdServer();
+      return {};
+    }
+    KillZomebieCvdServer();
+    CF_EXPECT(client.ValidateServerVersion(host_tool_dir));
+    // continue to send the "reset" command to the new server
+  }
+
   // TODO(schuffelen): Deduplicate when calls to setenv are removed.
   CF_EXPECT(client.HandleCommand(cmd_args, env, selector_args));
+
   return {};
 }
 

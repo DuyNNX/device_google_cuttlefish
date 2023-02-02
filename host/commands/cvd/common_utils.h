@@ -34,4 +34,6 @@ cvd::Request MakeRequest(
     const MakeRequestParam& args_and_envs,
     const cvd::WaitBehavior wait_behavior = cvd::WAIT_BEHAVIOR_COMPLETE);
 
+inline std::string AcloudCvdTempDirSuffix() { return "acloud_cvd_temp"; }
+
 }  // namespace cuttlefish

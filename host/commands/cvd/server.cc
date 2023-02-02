@@ -99,6 +99,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(CommandSequenceExecutorComponent)
       .install(cvdCommandComponent)
       .install(CvdHelpComponent)
+      .install(CvdResetComponent)
       .install(CvdRestartComponent)
       .install(cvdShutdownComponent)
       .install(cvdVersionComponent)
