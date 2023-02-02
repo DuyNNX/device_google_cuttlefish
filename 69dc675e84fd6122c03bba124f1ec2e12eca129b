@@ -187,6 +187,30 @@
       },
       "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0d5def_fa6e1907",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-02-02T03:12:08Z",
+      "side": 1,
+      "message": "Do you want to assert that neither kernel nor initramfs exists (kernel_image \u003d\u003d \"\" \u0026\u0026 initramfs_image \u003d\u003d \"\") ?",
+      "parentUuid": "04ab73fe_2adaee9b",
+      "range": {
+        "startLine": 399,
+        "startChar": 22,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "69dc675e84fd6122c03bba124f1ec2e12eca129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
