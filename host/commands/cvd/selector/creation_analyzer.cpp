@@ -19,7 +19,6 @@
 #include <sys/types.h>
 
 #include <algorithm>
-#include <deque>
 #include <regex>
 #include <set>
 #include <string>
@@ -85,31 +84,12 @@ static std::unordered_map<unsigned, InstanceLockFile> ConstructIdLockFileMap(
   return mapping;
 }
 
-/*
- * Filters out the ids in id_pool that already exist in instance_database
- */
-static Result<std::vector<unsigned>> CollectUnusedIds(
-    const InstanceDatabase& instance_database,
-    std::vector<unsigned>&& id_pool) {
-  std::deque<unsigned> collected_ids;
-  while (!id_pool.empty()) {
-    /*
-     * As pop_back() is efficient in a vector than pop_front(), we do
-     * pop_back(). To keep the order though, we should push_front() to
-     * collected_ids. If collected_ids is a vector, push_front() is not
-     * efficient, so we keep collected_ids as a deque.
-     */
-    const auto id = id_pool.back();
-    id_pool.pop_back();
-    auto subset =
-        CF_EXPECT(instance_database.FindInstances(Query{kInstanceIdField, id}));
-    CF_EXPECT(subset.size() < 2,
-              "Cvd Instance Database has two instances with the id: " << id);
-    if (subset.empty()) {
-      collected_ids.push_front(id);
-    }
-  }
-  return std::vector<unsigned>{collected_ids.begin(), collected_ids.end()};
+static Result<void> IsIdAvailable(const InstanceDatabase& instance_database,
+                                  const unsigned id) {
+  auto subset =
+      CF_EXPECT(instance_database.FindInstances(Query{kInstanceIdField, id}));
+  CF_EXPECT(subset.empty());
+  return {};
 }
 
 Result<std::vector<PerInstanceInfo>>
@@ -117,17 +97,17 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal(
     const std::vector<unsigned>& requested_instance_ids) {
   CF_EXPECT(!requested_instance_ids.empty(),
             "Instance IDs were specified, so should be one or more.");
-  auto available_instance_ids = requested_instance_ids;
-  available_instance_ids = CF_EXPECT(
-      CollectUnusedIds(instance_database_, std::move(available_instance_ids)));
-  CF_EXPECT(available_instance_ids.size() == requested_instance_ids.size(),
-            "Some of requested instance IDs are already taken.");
+  for (const auto id : requested_instance_ids) {
+    CF_EXPECT(IsIdAvailable(instance_database_, id),
+              "instance ID #" << id << " is requeested but not available.");
+  }
+
   std::vector<std::string> per_instance_names;
   if (selector_options_parser_.PerInstanceNames()) {
     per_instance_names = *selector_options_parser_.PerInstanceNames();
-    CF_EXPECT_EQ(per_instance_names.size(), available_instance_ids.size());
+    CF_EXPECT_EQ(per_instance_names.size(), requested_instance_ids.size());
   } else {
-    for (const auto id : available_instance_ids) {
+    for (const auto id : requested_instance_ids) {
       per_instance_names.emplace_back(std::to_string(id));
     }
   }
@@ -135,7 +115,7 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal(
   bool must_acquire_file_locks = selector_options_parser_.MustAcquireFileLock();
   if (!must_acquire_file_locks) {
     for (int i = 0; i < per_instance_names.size(); i++) {
-      const auto id = available_instance_ids[i];
+      const auto id = requested_instance_ids[i];
       instance_info.emplace_back(id, per_instance_names[i]);
     }
     return instance_info;
@@ -145,15 +125,30 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal(
   auto id_to_lockfile_map =
       ConstructIdLockFileMap(std::move(acquired_all_file_locks));
 
-  for (int i = 0; i < available_instance_ids.size(); i++) {
+  for (int i = 0; i < requested_instance_ids.size(); i++) {
     const auto instance_name = per_instance_names[i];
-    const auto id = available_instance_ids[i];
+    const auto id = requested_instance_ids[i];
     CF_EXPECT(Contains(id_to_lockfile_map, id),
               "Instance ID " << id << " lock file can't be locked.");
     auto& lock_file = id_to_lockfile_map.at(id);
     instance_info.emplace_back(id, instance_name, std::move(lock_file));
   }
   return instance_info;
+}
+
+/*
+ * Filters out the ids in id_pool that already exist in instance_database
+ */
+static Result<std::vector<unsigned>> CollectUnusedIds(
+    const InstanceDatabase& instance_database,
+    std::vector<unsigned>&& id_pool) {
+  std::vector<unsigned> collected_ids;
+  for (const auto id : id_pool) {
+    if (IsIdAvailable(instance_database, id).ok()) {
+      collected_ids.emplace_back(id);
+    }
+  }
+  return collected_ids;
 }
 
 Result<std::vector<PerInstanceInfo>>
