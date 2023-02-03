@@ -16,6 +16,23 @@
       "message": "if this code is copy pasted by vendors, multiple halls will need this fix. \nFor exsample: https://source.corp.google.com/android-internal/vendor/mediatek/mokey/proprietary/hardware/ril/fusion/libril/sap_service.cpp;l\u003d1;bpv\u003d1?q\u003dsap_service.cpp\u0026sq\u003dpackage:%5E(android-internal)$",
       "revId": "12602446f9d43b3b6dc714fd03862988197213b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f5ccc2_270f4285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2023-02-03T00:30:33Z",
+      "side": 1,
+      "message": "This CL fixes crash detected by all_service_fuzzer:\nReading symbols from /usr/local/google/home/waghpawan/aosp/out/target/product/vsoc_x86_64/symbols\nRevision: \u00270\u0027\npid: 555, tid: 555, name: libcuttlefish-r  \u003e\u003e\u003e /apex/com.google.cf.rild/bin/hw/libcuttlefish-rild \u003c\u003c\u003c\nsignal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000\n    rax 000074969372e2fc  rbx 0000000000000007  rcx 0000749693779f9e  rdx 0000000000000014\n    r8  0000000000000018  r9  000074948860e0b0  r10 000000000000c652  r11 0000000000000202\n    r12 00007494a8615f10  r13 000074949861b450  r14 00007494a8615f10  r15 0000000000000001\n    rdi 000074968d5956a4  rsi 0000000000000000\n    rbp 0000000000000000  rsp 00007ffc9988c780  rip 0000749693779fa2\n\nStack Trace:\n  RELADDR           FUNCTION                                                                                    FILE:LINE\n  0000000000076fa2  SapImpl::sendFailedResponse+386                                                             device/google/cuttlefish/guest/hals/ril/reference-libril/sap_service.cpp:174\n  0000000000076df8  SapImpl::addPayloadAndDispatchRequest+248                                                   device/google/cuttlefish/guest/hals/ril/reference-libril/sap_service.cpp:0\n  00000000000780bd  SapImpl::transferCardReaderStatusReq+301                                                    device/google/cuttlefish/guest/hals/ril/reference-libril/sap_service.cpp:489\n  0000000000072dec  android::hardware::radio::compat::Sap::transferCardReaderStatusReq+76                       hardware/interfaces/radio/aidl/compat/libradiocompat/sap/Sap.cpp:90 (discriminator 2)\n  000000000000813e  aidl::android::hardware::radio::sap::_aidl_android_hardware_radio_sap_ISap_onTransact+1182  out/soong/.intermediates/hardware/interfaces/radio/aidl/android.hardware.radio.sap-V1-ndk-source/gen/android/hardware/radio/sap/ISap.cpp:0\n  000000000000de87  ABBinder::onTransact+151                                                                    frameworks/native/libs/binder/ndk/ibinder.cpp:212 (discriminator 2)\n  0000000000074cec  android::BBinder::transact+236                                                              frameworks/native/libs/binder/Binder.cpp:392\n  000000000005f4bc  android::IPCThreadState::executeCommand+1228                                                frameworks/native/libs/binder/IPCThreadState.cpp:1422\n  000000000005ef2d  android::IPCThreadState::getAndExecuteCommand()+157                                         frameworks/native/libs/binder/IPCThreadState.cpp:652\n  000000000005f9ef  android::IPCThreadState::joinThreadPool+111                                                 frameworks/native/libs/binder/IPCThreadState.cpp:740\n  000000000000223e  main+1118                                                                                   device/google/cuttlefish/guest/hals/rild/rild_cuttlefish.c:233\n  0000000000050ab8  __libc_init+88                                                                              bionic/libc/bionic/libc_init_dynamic.cpp:159 (discriminator 2)\n\n-----------------------------------------------------",
+      "revId": "12602446f9d43b3b6dc714fd03862988197213b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
