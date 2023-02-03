@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002d64e9_99c7e410",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-02-03T17:57:58Z",
+      "side": 1,
+      "message": "nit: if sizes here are in the order of 100s, pop_back vs pop_front or deque won\u0027t make a noticeable difference vs using only vectors. code could be easier to follow and there won\u0027t be a need for this comment.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "5e8f4f83fd40ef662d200fbfd08522db9b5af670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
