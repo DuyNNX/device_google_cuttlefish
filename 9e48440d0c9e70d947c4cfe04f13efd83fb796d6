@@ -22,6 +22,30 @@
       },
       "revId": "9e48440d0c9e70d947c4cfe04f13efd83fb796d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dc24ee_c0b42b58",
+        "filename": "shared/config/config_tablet.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-03T02:03:05Z",
+      "side": 1,
+      "message": "Yeah these should probably be synchronized.\n\nI don\u0027t think it\u0027s too onerous to manually synchronize them, these files have historically been pretty stable. From `git log shared/config/config_*.json`, we can see the last few changes:\n\n - aosp/2184867 - 2022-12-06\n - aosp/2201942 - 2022-09-27\n - aosp/1997477 - 2022-02-28\n - aosp/1956665 - 2022-01-31\n - aosp/1958307 - 2022-01-31\n - ag/16024406 - 2021-10-20\n\nSince both these files and [`launch_cvd_templates.cpp`](device/google/cuttlefish/host/commands/cvd/parser/launch_cvd_templates.cpp) as linked above are in the same repository, we could say in code review that CLs updating the `config_*.json` files should also make matching updates to `launch_cvd_templates.cpp`.\n\nAnother option could be to use `genrule` tricks to automatically substitute in these files in source code, similar to aosp/2247334.",
+      "parentUuid": "7d575722_4932396b",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "9e48440d0c9e70d947c4cfe04f13efd83fb796d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
