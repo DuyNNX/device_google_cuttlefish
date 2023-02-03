@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950a111f_56269429",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-03T23:35:16Z",
+      "side": 1,
+      "message": "Not really, seems to me that QCOW can only be used inside a VM",
+      "parentUuid": "b9cd0da4_189d4e07",
+      "range": {
+        "startLine": 683,
+        "startChar": 13,
+        "endLine": 683,
+        "endChar": 57
+      },
+      "revId": "596102079631efd4473bb42dab0d5abf3a65c7d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24419108_0eac073f",
@@ -107,6 +131,54 @@
       "writtenOn": "2023-02-03T18:13:47Z",
       "side": 1,
       "message": "It seems worth checking if the empty vendor dlkm already exists and if so - not doing the generation of the dlkm, new super image, and vbmeta for the vendor_dlkm.",
+      "range": {
+        "startLine": 695,
+        "startChar": 8,
+        "endLine": 712,
+        "endChar": 9
+      },
+      "revId": "596102079631efd4473bb42dab0d5abf3a65c7d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b66ec9_0cd0dad6",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-03T23:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24419108_0eac073f",
+      "range": {
+        "startLine": 703,
+        "startChar": 8,
+        "endLine": 712,
+        "endChar": 9
+      },
+      "revId": "596102079631efd4473bb42dab0d5abf3a65c7d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b4ad99_f696264b",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-03T23:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69c4f950_e48f35ab",
       "range": {
         "startLine": 695,
         "startChar": 8,
