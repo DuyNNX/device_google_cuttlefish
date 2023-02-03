@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378f2219_d7b9cd3e",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-02-03T18:42:47Z",
+      "side": 1,
+      "message": "id_pool was being modified: id_pool.pop_back() in the previous code, is this something still needed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "dd45fc0a6f94cb39855974ed1184f1587ded9ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
