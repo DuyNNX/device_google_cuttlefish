@@ -19,7 +19,6 @@
 #include <sys/types.h>
 
 #include <algorithm>
-#include <deque>
 #include <regex>
 #include <set>
 #include <string>
@@ -91,25 +90,15 @@ static std::unordered_map<unsigned, InstanceLockFile> ConstructIdLockFileMap(
 static Result<std::vector<unsigned>> CollectUnusedIds(
     const InstanceDatabase& instance_database,
     std::vector<unsigned>&& id_pool) {
-  std::deque<unsigned> collected_ids;
-  while (!id_pool.empty()) {
-    /*
-     * As pop_back() is efficient in a vector than pop_front(), we do
-     * pop_back(). To keep the order though, we should push_front() to
-     * collected_ids. If collected_ids is a vector, push_front() is not
-     * efficient, so we keep collected_ids as a deque.
-     */
-    const auto id = id_pool.back();
-    id_pool.pop_back();
+  std::vector<unsigned> collected_ids;
+  for (const auto id : id_pool) {
     auto subset =
         CF_EXPECT(instance_database.FindInstances(Query{kInstanceIdField, id}));
-    CF_EXPECT(subset.size() < 2,
-              "Cvd Instance Database has two instances with the id: " << id);
     if (subset.empty()) {
-      collected_ids.push_front(id);
+      collected_ids.emplace_back(id);
     }
   }
-  return std::vector<unsigned>{collected_ids.begin(), collected_ids.end()};
+  return collected_ids;
 }
 
 Result<std::vector<PerInstanceInfo>>
