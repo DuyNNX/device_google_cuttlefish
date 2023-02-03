@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c955575_6c25f2b5",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-03T20:00:37Z",
+      "side": 1,
+      "message": "I guess essentially in this particular case, the subset being empty is the same as something wrong having happened in the instance database search. I\u0027d want to propagate the error to the callers. \n\nIf we change it to `Result\u003cbool\u003e` the direct caller of this function would look like:\n```\n auto result \u003d IsIdAvailable(db, id);\n CF_EXPECT(result.ok() \u0026\u0026 *result, id \u003c\u003c \" is not available.\");\n```\n\nI think I prefer the current CL as is.",
+      "parentUuid": "09357627_716ef46c",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 18
+      },
+      "revId": "38450ac81e1b851706454e798e7799a74a6e3738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae91b4d_80923d65",
