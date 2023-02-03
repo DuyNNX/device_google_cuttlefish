@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a34a65d_03919cbc",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-03T23:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f36d4162_25e0709f",
+      "range": {
+        "startLine": 478,
+        "startChar": 46,
+        "endLine": 478,
+        "endChar": 63
+      },
+      "revId": "596102079631efd4473bb42dab0d5abf3a65c7d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9cd0da4_189d4e07",
