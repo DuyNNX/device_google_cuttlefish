@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09357627_716ef46c",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-02-03T19:23:45Z",
+      "side": 1,
+      "message": "use Result\u003cbool\u003e and return subset.empty()?",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 18
+      },
+      "revId": "38450ac81e1b851706454e798e7799a74a6e3738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae91b4d_80923d65",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-02-03T19:23:45Z",
+      "side": 1,
+      "message": "nit: use push_back? go/totw/112",
+      "range": {
+        "startLine": 148,
+        "startChar": 20,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "38450ac81e1b851706454e798e7799a74a6e3738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
