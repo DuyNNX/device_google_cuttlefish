@@ -22,6 +22,30 @@
       },
       "revId": "58de3e24688c817a223796d9f4413aeb55f87598",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47343279_55c8704a",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-03T03:04:46Z",
+      "side": 1,
+      "message": "Changed the composite disk builder to fallback to original super image if the instance specific super image doesn\u0027t exist.",
+      "parentUuid": "31d03445_4ef3d8aa",
+      "range": {
+        "startLine": 678,
+        "startChar": 36,
+        "endLine": 678,
+        "endChar": 60
+      },
+      "revId": "58de3e24688c817a223796d9f4413aeb55f87598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
