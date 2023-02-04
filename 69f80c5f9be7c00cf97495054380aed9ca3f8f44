@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0c29cf_4eabdf0d",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-04T02:48:17Z",
+      "side": 1,
+      "message": "Perhaps, `Contains(disks, overlay)`?",
+      "revId": "69f80c5f9be7c00cf97495054380aed9ca3f8f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0bc9ff_4f0d0bbe",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-04T02:48:17Z",
+      "side": 1,
+      "message": "Perhaps, `CHECK(!previous_config-\u003eInstances().empty())`",
+      "revId": "69f80c5f9be7c00cf97495054380aed9ca3f8f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3dd3ea_3f086300",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-04T02:48:17Z",
+      "side": 1,
+      "message": "I think we could reuse the `Contains` API here, too:\n `Contains(disks, overlay)`",
+      "revId": "69f80c5f9be7c00cf97495054380aed9ca3f8f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
