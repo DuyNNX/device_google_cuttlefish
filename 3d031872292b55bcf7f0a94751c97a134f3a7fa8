@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e77004_b8d0a7cb",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-04T02:39:02Z",
+      "side": 1,
+      "message": "Just wondering if this is intended change. If `FLAGS_vm_manager` is false and `FLAGS_vm_manager` is `gem5`, the existing code still add `persistent_composite.img` to `virtual_disk_paths`. The new code does not appear to be doing so.",
+      "revId": "3d031872292b55bcf7f0a94751c97a134f3a7fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
