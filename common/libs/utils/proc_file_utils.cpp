@@ -24,6 +24,8 @@
 
 #include <android-base/parseint.h>
 
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 
 namespace cuttlefish {
@@ -39,6 +41,27 @@ static std::string ConcatToString(Args&&... args) {
 
 static std::string PidDirPath(const pid_t pid) {
   return ConcatToString(kProcDir, "/", pid);
+}
+
+/* ReadFile does not work for /proc/<pid>/<some files>
+ * ReadFile requires the file size to be known in advance,
+ * which is not the case here.
+ */
+static Result<std::string> ReadAll(const std::string& file_path) {
+  SharedFD fd = SharedFD::Open(file_path, O_RDONLY);
+  CF_EXPECT(fd->IsOpen());
+  // should be good size to read all Envs or Args,
+  // whichever bigger
+  const int buf_size = 1024;
+  std::string output;
+  ssize_t nread = 0;
+  do {
+    std::vector<char> buf(buf_size);
+    nread = ReadExact(fd, buf.data(), buf_size);
+    CF_EXPECT(nread >= 0, "ReadExact returns " << nread);
+    output.append(buf.begin(), buf.end());
+  } while (nread > 0);
+  return output;
 }
 
 Result<std::vector<pid_t>> CollectPids(const uid_t uid) {
@@ -63,6 +86,14 @@ Result<std::vector<pid_t>> CollectPids(const uid_t uid) {
     pids.push_back(pid);
   }
   return pids;
+}
+
+Result<std::string> GetCmdline(const pid_t pid) {
+  std::string cmdline_file_path = PidDirPath(pid) + "/cmdline";
+  auto owner = CF_EXPECT(OwnerUid(pid));
+  CF_EXPECT(getuid() == owner);
+  std::string cmdline = CF_EXPECT(ReadAll(cmdline_file_path));
+  return cmdline;
 }
 
 Result<uid_t> OwnerUid(const pid_t pid) {
