@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30b901d_5a56dc9a",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-06T22:11:11Z",
+      "side": 1,
+      "message": "This is a backport of aosp/2175824 to `android13-gsi`. aosp/2175824 already predates aosp/2277867 introducing `cuttlefish::Contains` and `android13-gsi` definitely doesn\u0027t have it.",
+      "parentUuid": "4a0c29cf_4eabdf0d",
+      "revId": "69f80c5f9be7c00cf97495054380aed9ca3f8f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e0bc9ff_4f0d0bbe",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-04T02:48:17Z",
       "side": 1,
       "message": "I think we could reuse the `Contains` API here, too:\n `Contains(disks, overlay)`",
+      "revId": "69f80c5f9be7c00cf97495054380aed9ca3f8f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e04501_bd16ee5f",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-06T22:11:11Z",
+      "side": 1,
+      "message": "`Contains` is not available here.",
+      "parentUuid": "2e3dd3ea_3f086300",
       "revId": "69f80c5f9be7c00cf97495054380aed9ca3f8f44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
