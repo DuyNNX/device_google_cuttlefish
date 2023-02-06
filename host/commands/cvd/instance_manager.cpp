@@ -224,6 +224,7 @@ Result<void> InstanceManager::IssueStopCommand(
     const selector::LocalInstanceGroup& group) {
   const auto stop_bin = CF_EXPECT(StopBin(group.HostArtifactsPath()));
   Command command(group.HostArtifactsPath() + "/bin/" + stop_bin);
+  command.AddParameter("--undefok=clear_instance_dirs");
   command.AddParameter("--clear_instance_dirs");
   command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
   command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
