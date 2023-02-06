@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39ce2fd_0ecba5cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-06T21:59:58Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "3d031872292b55bcf7f0a94751c97a134f3a7fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e77004_b8d0a7cb",
@@ -14,6 +31,42 @@
       "writtenOn": "2023-02-04T02:39:02Z",
       "side": 1,
       "message": "Just wondering if this is intended change. If `FLAGS_vm_manager` is false and `FLAGS_vm_manager` is `gem5`, the existing code still add `persistent_composite.img` to `virtual_disk_paths`. The new code does not appear to be doing so.",
+      "revId": "3d031872292b55bcf7f0a94751c97a134f3a7fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4690e63_0740a372",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-06T21:59:58Z",
+      "side": 1,
+      "message": "This is a good point, but",
+      "parentUuid": "18e77004_b8d0a7cb",
+      "revId": "3d031872292b55bcf7f0a94751c97a134f3a7fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334166fa_0db1edde",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-06T21:59:58Z",
+      "side": 1,
+      "message": "You raise a good point, this does look like a behavioral change. This behavioral change seems to have [survived into the present-day code](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1368;drc\u003d1321da11b9e0cab9ce5f63c327d7bc6e0775ee1b) somehow so maybe it\u0027s not so bad. I\u0027ve filed b/268092289 to look at this later.",
+      "parentUuid": "18e77004_b8d0a7cb",
       "revId": "3d031872292b55bcf7f0a94751c97a134f3a7fa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
