@@ -20,7 +20,6 @@
 
 #include <regex>
 #include <sstream>
-#include <string>
 
 #include <android-base/parseint.h>
 
@@ -134,6 +133,58 @@ Result<uid_t> OwnerUid(const pid_t pid) {
   struct stat buf;
   CF_EXPECT_EQ(::stat(proc_pid_path.data(), &buf), 0);
   return buf.st_uid;
+}
+
+/**
+ * Tokenizes the given string, using '\0' as a delimiter
+ *
+ * android::base::Tokenize works mostly except the delimiter can't be '\0'.
+ * The /proc/<pid>/environ file has the list of environment variables, delimited
+ * by '\0'. Needs a dedicated tokenizer.
+ *
+ */
+static std::vector<std::string> TokenizeByNullChar(const std::string& input) {
+  if (input.empty()) {
+    return {};
+  }
+  std::vector<std::string> tokens;
+  std::string token;
+  for (int i = 0; i < input.size(); i++) {
+    if (input.at(i) != '\0') {
+      token.append(1, input.at(i));
+    } else {
+      if (token.empty()) {
+        break;
+      }
+      tokens.push_back(token);
+      token.clear();
+    }
+  }
+  if (!token.empty()) {
+    tokens.push_back(token);
+  }
+  return tokens;
+}
+
+Result<std::unordered_map<std::string, std::string>> GetEnvs(const pid_t pid) {
+  std::string environ_file_path = PidDirPath(pid) + "/environ";
+  auto owner = CF_EXPECT(OwnerUid(pid));
+  CF_EXPECT(getuid() == owner);
+  std::string environ = CF_EXPECT(ReadAll(environ_file_path));
+  std::vector<std::string> lines = TokenizeByNullChar(environ);
+  // now, each line looks like:  HOME=/home/user
+  std::unordered_map<std::string, std::string> envs;
+  for (const auto& line : lines) {
+    auto pos = line.find_first_of('=');
+    if (pos == std::string::npos) {
+      LOG(ERROR) << "Found an invalid env: " << line << " and ignored.";
+      continue;
+    }
+    std::string key = line.substr(0, pos);
+    std::string value = line.substr(pos + 1);
+    envs[key] = value;
+  }
+  return envs;
 }
 
 }  // namespace cuttlefish
