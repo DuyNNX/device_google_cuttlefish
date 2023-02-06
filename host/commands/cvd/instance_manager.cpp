@@ -218,13 +218,43 @@ Result<cvd::Status> InstanceManager::CvdFleet(
   return status;
 }
 
+/**
+ * stop_cvd doesn't have --helpxml. Thus, we should parse the stop_cvd --help
+ * output.
+ *
+ */
+static bool StopCvdHasFlag(std::string dir_path, const std::string& bin_name,
+                           const std::string& flag_str) {
+  if (!dir_path.empty() && (*dir_path.cbegin() != '/')) {
+    dir_path.append("/");
+  }
+  std::string stop_cvd_help_path = std::move(dir_path.append(bin_name));
+  Command command(stop_cvd_help_path);
+  command.AddParameter("--help");
+  std::string stderr_buf;
+  RunWithManagedStdio(std::move(command), /* stdin */ nullptr,
+                      /* stdout */ nullptr, std::addressof(stderr_buf));
+  if (stderr_buf.empty()) {
+    return false;
+  }
+  return Contains(stderr_buf, flag_str);
+}
+
 Result<void> InstanceManager::IssueStopCommand(
     const SharedFD& out, const SharedFD& err,
     const std::string& config_file_path,
     const selector::LocalInstanceGroup& group) {
   const auto stop_bin = CF_EXPECT(StopBin(group.HostArtifactsPath()));
-  Command command(group.HostArtifactsPath() + "/bin/" + stop_bin);
-  command.AddParameter("--clear_instance_dirs");
+  auto dir_path = group.HostArtifactsPath() + "/bin/";
+  Command command(dir_path + stop_bin);
+  constexpr char kClearInstanceDirFlag[] = "--clear_instance_dirs";
+  const auto has_clear_instance_dir_flag =
+      StopCvdHasFlag(dir_path, stop_bin, kClearInstanceDirFlag);
+  if (has_clear_instance_dir_flag) {
+    command.AddParameter(kClearInstanceDirFlag);
+  }
+  LOG(ERROR) << "Running " << dir_path << stop_bin << " "
+             << (has_clear_instance_dir_flag ? kClearInstanceDirFlag : "");
   command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
   command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
   command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName, config_file_path);
