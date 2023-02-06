@@ -16,6 +16,24 @@
       "message": "This still has a subtle bug.",
       "revId": "3cb6773a5fee10812d1234d373bf2bd78950a141",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93042964_2015946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-06T20:25:38Z",
+      "side": 1,
+      "message": "The subtle bug was fixed long ago. Sorry for not updating it yet.",
+      "parentUuid": "4666e79e_fa495f4c",
+      "revId": "3cb6773a5fee10812d1234d373bf2bd78950a141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
