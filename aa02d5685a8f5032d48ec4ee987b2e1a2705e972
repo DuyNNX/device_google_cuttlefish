@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b548d2c8_93ab1617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-02-07T17:05:21Z",
+      "side": 1,
+      "message": "logd/logcat was intentionally removed from microdroid to make it smaller. why are we readding it?",
+      "revId": "aa02d5685a8f5032d48ec4ee987b2e1a2705e972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
