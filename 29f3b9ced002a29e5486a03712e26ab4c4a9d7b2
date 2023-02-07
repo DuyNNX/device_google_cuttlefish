@@ -22,6 +22,30 @@
       },
       "revId": "29f3b9ced002a29e5486a03712e26ab4c4a9d7b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e75045_dd6cec79",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-07T04:27:25Z",
+      "side": 1,
+      "message": "Thank you for the review! I thought `--undefok` is available everywhere but it isn\u0027t. As some `stop_cvd` does not have `--helpxml`, I guess we could perhaps try the `--help` and see if `--clears_instance_dir` string is found.",
+      "parentUuid": "866b36fe_1eb8d345",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 56
+      },
+      "revId": "29f3b9ced002a29e5486a03712e26ab4c4a9d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
