@@ -94,6 +94,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     minidroid_sd \
     server_minidroid \
+    server_minidroid_rust \
     client_minidroid \
     client_minidroid_rust \
 

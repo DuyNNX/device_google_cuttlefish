@@ -24,6 +24,24 @@ cc_binary {
     ],
 }
 
+// https://google.github.io/comprehensive-rust/android/aidl/server.html
+rust_binary {
+    name: "server_minidroid_rust",
+    srcs: ["server.rs"],
+    rustlibs: [
+        "com.android.minidroid.testservice-rust",
+        "libbinder_rs",
+        "liblog_rust",
+        "liblogger",
+        "librpcbinder_rs",
+        "liblibc",
+        "librand",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+    ],
+}
+
 cc_binary {
     name: "client_minidroid",
     srcs: ["client.cpp"],
