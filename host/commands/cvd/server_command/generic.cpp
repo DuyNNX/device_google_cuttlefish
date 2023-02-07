@@ -112,8 +112,16 @@ CvdGenericCommandHandler::CvdGenericCommandHandler(
       command_to_binary_map_{
           {"host_bugreport", kHostBugreportBin},
           {"cvd_host_bugreport", kHostBugreportBin},
-          {"status", kStatusBin},
-          {"cvd_status", kStatusBin},
+          {"status",
+           [](const std::string& host_artifacts_path) -> Result<std::string> {
+             auto stop_bin = CF_EXPECT(StatusBin(host_artifacts_path));
+             return stop_bin;
+           }},
+          {"cvd_status",
+           [](const std::string& host_artifacts_path) -> Result<std::string> {
+             auto stop_bin = CF_EXPECT(StatusBin(host_artifacts_path));
+             return stop_bin;
+           }},
           {"stop",
            [](const std::string& host_artifacts_path) -> Result<std::string> {
              auto stop_bin = CF_EXPECT(StopBin(host_artifacts_path));

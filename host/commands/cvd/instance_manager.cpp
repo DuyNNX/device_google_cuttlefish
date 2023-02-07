@@ -133,6 +133,28 @@ InstanceManager::GetInstanceGroupInfo(
   return {info};
 }
 
+/**
+ * stop_cvd, cvd_internal_status doesn't have --helpxml. Thus, we should
+ * parse based on --help, and guess.
+ *
+ */
+static bool CvdHasFlag(std::string dir_path, const std::string& bin_name,
+                       const std::string& flag_str) {
+  if (!dir_path.empty() && (*dir_path.cbegin() != '/')) {
+    dir_path.append("/");
+  }
+  std::string stop_cvd_help_path = std::move(dir_path.append(bin_name));
+  Command command(stop_cvd_help_path);
+  command.AddParameter("--help");
+  std::string stderr_buf;
+  RunWithManagedStdio(std::move(command), /* stdin */ nullptr,
+                      /* stdout */ nullptr, std::addressof(stderr_buf));
+  if (stderr_buf.empty()) {
+    return false;
+  }
+  return Contains(stderr_buf, flag_str);
+}
+
 struct StatusCommandOutput {
   std::string stderr_msg;
   Json::Value stdout_json;
@@ -141,9 +163,17 @@ struct StatusCommandOutput {
 static Result<StatusCommandOutput> IssueStatusCommand(
     const std::string& config_file_path,
     const selector::LocalInstanceGroup& group) {
-  Command command(group.HostArtifactsPath() + "/bin/" + kStatusBin);
-  command.AddParameter("--print");
-  command.AddParameter("--all_instances");
+  const std::string status_bin =
+      CF_EXPECT(StatusBin(group.HostArtifactsPath()));
+  auto dir_path = group.HostArtifactsPath() + "/bin/";
+  const auto has_print = CvdHasFlag(dir_path, status_bin, "--print");
+  const auto has_all_instances =
+      CvdHasFlag(dir_path, status_bin, "--all_instances");
+  Command command(dir_path + status_bin);
+  if (has_print && has_all_instances) {
+    command.AddParameter("--print");
+    command.AddParameter("--all_instances");
+  }
   command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName, config_file_path);
   StatusCommandOutput output;
   std::string stdout_buf;
@@ -218,28 +248,6 @@ Result<cvd::Status> InstanceManager::CvdFleet(
   return status;
 }
 
-/**
- * stop_cvd doesn't have --helpxml. Thus, we should parse the stop_cvd --help
- * output.
- *
- */
-static bool StopCvdHasFlag(std::string dir_path, const std::string& bin_name,
-                           const std::string& flag_str) {
-  if (!dir_path.empty() && (*dir_path.cbegin() != '/')) {
-    dir_path.append("/");
-  }
-  std::string stop_cvd_help_path = std::move(dir_path.append(bin_name));
-  Command command(stop_cvd_help_path);
-  command.AddParameter("--help");
-  std::string stderr_buf;
-  RunWithManagedStdio(std::move(command), /* stdin */ nullptr,
-                      /* stdout */ nullptr, std::addressof(stderr_buf));
-  if (stderr_buf.empty()) {
-    return false;
-  }
-  return Contains(stderr_buf, flag_str);
-}
-
 Result<void> InstanceManager::IssueStopCommand(
     const SharedFD& out, const SharedFD& err,
     const std::string& config_file_path,
@@ -249,7 +257,7 @@ Result<void> InstanceManager::IssueStopCommand(
   Command command(dir_path + stop_bin);
   constexpr char kClearInstanceDirFlag[] = "--clear_instance_dirs";
   const auto has_clear_instance_dir_flag =
-      StopCvdHasFlag(dir_path, stop_bin, kClearInstanceDirFlag);
+      CvdHasFlag(dir_path, stop_bin, kClearInstanceDirFlag);
   if (has_clear_instance_dir_flag) {
     command.AddParameter(kClearInstanceDirFlag);
   }

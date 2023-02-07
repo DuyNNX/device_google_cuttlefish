@@ -59,21 +59,54 @@ cvd::Request MakeRequest(const MakeRequestParam& args_and_envs,
   return request;
 }
 
-Result<std::string> StopBin(const std::string& android_host_out) {
-  std::string bin_dir_path = android_host_out + "/bin/";
-  std::vector<std::string> bins_to_try{"cvd_internal_stop", "stop_cvd"};
-  std::string stop_bin;
-  for (const auto& bin : bins_to_try) {
-    std::stringstream bin_path;
-    bin_path << bin_dir_path << bin;
-    if (FileExists(bin_path.str()) && !DirectoryExists(bin_path.str())) {
-      stop_bin = bin;
-      break;
+static std::ostream& operator<<(std::ostream& out,
+                                const std::vector<std::string>& vec) {
+  out << "{";
+  if (vec.empty()) {
+    out << "}";
+    return out;
+  }
+  for (const auto& e : vec) {
+    out << e;
+    if (std::addressof(e) != std::addressof(vec.back())) {
+      out << ", ";
+    } else {
+      out << "}";
     }
   }
-  CF_EXPECT(!stop_bin.empty(),
-            "Executable to stop cvd doesn't exist in " << android_host_out);
+  return out;
+}
+
+static Result<std::string> AvailableBinFileName(
+    const std::vector<std::string>& host_tool_dirs,
+    const std::vector<std::string>& bin_file_candidates) {
+  for (const auto& host_tool_dir : host_tool_dirs) {
+    std::string bin_dir_path = host_tool_dir + "/bin";
+    for (const auto& base_name : bin_file_candidates) {
+      std::stringstream bin_file_path;
+      bin_file_path << bin_dir_path << "/" << base_name;
+      if (FileExists(bin_file_path.str()) &&
+          !DirectoryExists(bin_file_path.str())) {
+        return base_name;
+      }
+    }
+  }
+  std::stringstream error_message;
+  error_message << "Failed to find " << bin_file_candidates << " in "
+                << host_tool_dirs;
+  return CF_ERR(error_message.str());
+}
+
+Result<std::string> StopBin(const std::string& android_host_out) {
+  auto stop_bin = CF_EXPECT(AvailableBinFileName(
+      {android_host_out}, {"cvd_internal_stop", "stop_cvd"}));
   return stop_bin;
+}
+
+Result<std::string> StatusBin(const std::string& android_host_out) {
+  auto status_bin = CF_EXPECT(AvailableBinFileName(
+      {android_host_out}, {"cvd_internal_status", "cvd_status"}));
+  return status_bin;
 }
 
 }  // namespace cuttlefish
