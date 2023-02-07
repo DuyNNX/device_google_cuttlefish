@@ -22,6 +22,30 @@
       },
       "revId": "5f41c76a6cf58ccf0955b29e172a9a26595db3df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb8dce6_42c621b9",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-07T09:45:07Z",
+      "side": 1,
+      "message": "According to this CL/bug,the usage of \"--image-download-dir\" in local instance case is combined with --local-kernel-image, --branch and --build_target. Therefore, it doesn\u0027t need --system_image_dir flag. But still need to confirm with other people.\nhttps://b.corp.google.com/issues/221106611#comment20\n\nIn addition, probably we don\u0027t need --system_image_dir, because we already set env variables ANDROID_HOST_OUT, HOME and ANDROID_SOONG_HOST_OUT to the image_download_dir.",
+      "parentUuid": "3ed4d983_f2ae2404",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 344,
+        "endChar": 5
+      },
+      "revId": "5f41c76a6cf58ccf0955b29e172a9a26595db3df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
