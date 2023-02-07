@@ -59,21 +59,51 @@ cvd::Request MakeRequest(const MakeRequestParam& args_and_envs,
   return request;
 }
 
-Result<std::string> StopBin(const std::string& android_host_out) {
-  std::string bin_dir_path = android_host_out + "/bin/";
-  std::vector<std::string> bins_to_try{"cvd_internal_stop", "stop_cvd"};
-  std::string stop_bin;
-  for (const auto& bin : bins_to_try) {
+static std::ostream& operator<<(std::ostream& out,
+                                const std::vector<std::string>& tokens) {
+  out << "{";
+  if (tokens.empty()) {
+    out << "}";
+    return out;
+  }
+  for (int i = 0; i < tokens.size() - 1; i++) {
+    out << tokens.at(i) << ", ";
+  }
+  out << tokens.back() << "}";
+  return out;
+}
+
+static Result<std::string> SearchBinInOrder(
+    const std::vector<std::string>& search_spaces,
+    const std::vector<std::string>& candidates) {
+  for (const auto& search_space : search_spaces) {
     std::stringstream bin_path;
-    bin_path << bin_dir_path << bin;
-    if (FileExists(bin_path.str()) && !DirectoryExists(bin_path.str())) {
-      stop_bin = bin;
-      break;
+    bin_path << search_space << "/bin/";
+    for (const auto& bin : candidates) {
+      bin_path << bin;
+      if (FileExists(bin_path.str()) && !DirectoryExists(bin_path.str())) {
+        if (!bin.empty()) {
+          return bin;
+        }
+      }
     }
   }
-  CF_EXPECT(!stop_bin.empty(),
-            "Executable to stop cvd doesn't exist in " << android_host_out);
-  return stop_bin;
+  // generate error message
+  std::string error_message = ConcatToString(
+      "In search spaces: ", search_spaces, " failed to find ", candidates);
+  return CF_ERR(error_message);
+}
+
+Result<std::string> StopBin(const std::string& android_host_out) {
+  auto bin = CF_EXPECT(
+      SearchBinInOrder({android_host_out}, {"cvd_internal_stop", "stop_cvd"}));
+  return bin;
+}
+
+Result<std::string> StatusBin(const std::string& android_host_out) {
+  auto bin = CF_EXPECT(SearchBinInOrder({android_host_out},
+                                        {"cvd_internal_status", "cvd_status"}));
+  return bin;
 }
 
 }  // namespace cuttlefish
