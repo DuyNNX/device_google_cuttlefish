@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866b36fe_1eb8d345",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-07T00:06:47Z",
+      "side": 1,
+      "message": "This may actually break on the latest `cvd_internal_stop` which [no longer uses gflags](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/stop/main.cc;l\u003d186;drc\u003de61df5aed0cdcae998e6103e2ae7159397a527da) so it doesn\u0027t have `--undefok`.\n\nRemoving [UnexpectedArgumentGuard](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/stop/main.cc;l\u003d183;drc\u003de61df5aed0cdcae998e6103e2ae7159397a527da) will make it ignore unknown flags (like `--undefok` itself).",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 56
+      },
+      "revId": "29f3b9ced002a29e5486a03712e26ab4c4a9d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
