@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "host/commands/cvd/load_configs.h"
+#include "host/commands/cvd/server_command/load_configs.h"
 
 #include <chrono>
 #include <mutex>
