@@ -22,6 +22,30 @@
       },
       "revId": "eeb39aeb9324169dee45e1b1ddb57d227d16bfb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c08f243_f8cee7f4",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-08T19:05:47Z",
+      "side": 1,
+      "message": "Thank you for the reviews!\n\nThat line was misleading, and clarified. The intention is that even though it has `CF_EXPECT` line, it must not fail unless either `regex` or `android-base` develops a bug inside the library itself.",
+      "parentUuid": "95c2b6e8_d9c342d3",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "eeb39aeb9324169dee45e1b1ddb57d227d16bfb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
