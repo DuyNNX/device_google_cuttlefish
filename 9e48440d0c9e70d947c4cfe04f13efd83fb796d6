@@ -46,6 +46,30 @@
       },
       "revId": "9e48440d0c9e70d947c4cfe04f13efd83fb796d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242a8327_d11ed976",
+        "filename": "shared/config/config_tablet.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-08T00:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14dc24ee_c0b42b58",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "9e48440d0c9e70d947c4cfe04f13efd83fb796d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
