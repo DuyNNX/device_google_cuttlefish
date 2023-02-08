@@ -96,6 +96,7 @@ PRODUCT_PACKAGES += \
     server_minidroid \
     client_minidroid \
     client_minidroid_rust \
+    client_minidroid_rust_tokio \
 
 # Additional packages
 PRODUCT_PACKAGES += \
