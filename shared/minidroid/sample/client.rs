@@ -24,7 +24,6 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     if std::env::args().len() != 3 {
         return Err(format!("usage: {} CID port", std::env::args().next().unwrap()).into());
     }
-
     let service_host_cid =
         std::env::args().nth(1).and_then(|arg| arg.parse::<u32>().ok()).expect("invalid CID");
     let service_port =
