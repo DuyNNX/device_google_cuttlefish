@@ -49,7 +49,24 @@ rust_binary {
         "liblog_rust",
         "liblogger",
         "librpcbinder_rs",
+	],
+    apex_available: [
+        "//apex_available:platform",
     ],
+}
+
+// https://google.github.io/comprehensive-rust/android/aidl/client.html
+rust_binary {
+    name: "client_minidroid_rust_tokio",
+    srcs: ["tokio_client.rs"],
+    rustlibs: [
+        "com.android.minidroid.testservice-rust",
+        "liblog_rust",
+        "liblogger",
+        "librpcbinder_rs",
+        "libtokio",
+        "libbinder_tokio_rs",
+   ],
     apex_available: [
         "//apex_available:platform",
     ],
