@@ -5,6 +5,7 @@ use com_android_minidroid_testservice::aidl::com::android::minidroid::testservic
 use com_android_minidroid_testservice::binder;
 use log::{error, info};
 use rpcbinder::RpcSession;
+use log::{error, info};
 
 fn get_service(cid: u32, port: u32) -> Result<Strong<dyn ITestService>, StatusCode> {
     RpcSession::new().setup_vsock_client(cid, port)
@@ -24,7 +25,6 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     if std::env::args().len() != 3 {
         return Err(format!("usage: {} CID port", std::env::args().next().unwrap()).into());
     }
-
     let service_host_cid =
         std::env::args().nth(1).and_then(|arg| arg.parse::<u32>().ok()).expect("invalid CID");
     let service_port =

@@ -40,6 +40,21 @@ rust_binary {
         "liblog_rust",
         "liblogger",
         "librpcbinder_rs",
+	"liblog_rust",
+        "liblogger",
+	],
+    apex_available: [
+        "//apex_available:platform",
+    ],
+}
+
+rust_binary {
+    name: "parallel_client_minidroid_rust",
+    srcs: ["parallel_client.rs"],
+    rustlibs: [
+        "com.android.minidroid.testservice-rust",
+        "librpcbinder_rs",
+        "libtokio"
     ],
     apex_available: [
         "//apex_available:platform",
