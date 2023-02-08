@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b39fd7_1845fcdb",
+        "filename": "host/commands/echo_server/helloworld.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-02-08T08:04:16Z",
+      "side": 1,
+      "message": "Does it need to use these options? Looks like it is related to java and objc, while our grpc server is using c++ code.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "254004516e09b3c8ccf39ce38b68af9f6fbb4edb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d8bbd6_aea489cc",
+        "filename": "host/commands/echo_server/helloworld.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-02-08T08:04:16Z",
+      "side": 1,
+      "message": "Looks like this is not related with others, but how about changing it to echo_server?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "254004516e09b3c8ccf39ce38b68af9f6fbb4edb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
