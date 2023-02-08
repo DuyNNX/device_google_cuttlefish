@@ -16,6 +16,24 @@
       "message": "logd/logcat was intentionally removed from microdroid to make it smaller. why are we readding it?",
       "revId": "aa02d5685a8f5032d48ec4ee987b2e1a2705e972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3533de8_4ba64c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-02-08T14:47:07Z",
+      "side": 1,
+      "message": "Thanks for taking a look! I assume you mean it\u0027s intentionally disabled in Minidroid as well (the CL does not touch Microdroid files if I get the structure right).\n\nThe reason for it was that it is useful for debugging for our team (BI). As you mention Minidroid is not a good place for this, I\u0027ll move it to our own target instead, once we have one. Sorry for the noise!",
+      "parentUuid": "b548d2c8_93ab1617",
+      "revId": "aa02d5685a8f5032d48ec4ee987b2e1a2705e972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
