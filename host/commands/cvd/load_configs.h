@@ -21,8 +21,8 @@
 
 namespace cuttlefish {
 /*
-cvd load component is responsible of loading, translation and creation of
-cuttlefish instances based on input json configuration file
+cvd load configs component is responsible of loading, translation and creation
+of cuttlefish instances based on input json configuration file
 */
 fruit::Component<fruit::Required<CommandSequenceExecutor>>
 LoadConfigsComponent();
