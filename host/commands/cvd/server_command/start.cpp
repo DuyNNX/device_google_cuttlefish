@@ -122,9 +122,12 @@ CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
     const std::string& artifacts_path, const std::string& start_bin) {
   std::vector<unsigned> ids;
   ids.reserve(instances.size());
+  std::stringstream ids_ss;
   for (const auto& instance : instances) {
     ids.emplace_back(instance.instance_id_);
+    ids_ss << instance.instance_id_ << " ";
   }
+  LOG(ERROR) << "Creating instance with IDs: " << ids_ss.str();
 
   cvd_common::Args new_args{std::move(args)};
   std::string old_instance_nums;
@@ -142,7 +145,7 @@ CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
                      this](const std::string& flag_name) -> Result<void> {
     CF_EXPECT(
         host_tool_target_manager_.ReadFlag({.artifacts_path = artifacts_path,
-                                            .start_bin = start_bin,
+                                            .op = "start",
                                             .flag_name = flag_name}));
     return {};
   };
@@ -171,7 +174,7 @@ CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
   if (check_flag("base_instance_num").ok()) {
     new_args.emplace_back("--base_instance_num=" + std::to_string(min));
   }
-  envs[kCuttlefishInstanceEnvVarName] = std::to_string(min);
+  new_envs[kCuttlefishInstanceEnvVarName] = std::to_string(min);
   return UpdatedArgsAndEnvs{.args = std::move(new_args),
                             .envs = std::move(new_envs)};
 }
@@ -265,7 +268,7 @@ Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
 
   auto webrtc_device_id_flag = host_tool_target_manager_.ReadFlag(
       {.artifacts_path = group_creation_info.host_artifacts_path,
-       .start_bin = start_bin,
+       .op = "start",
        .flag_name = "webrtc_device_id"});
   if (webrtc_device_id_flag.ok()) {
     group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(

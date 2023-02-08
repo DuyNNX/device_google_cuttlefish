@@ -31,7 +31,7 @@ class HostToolTarget {
  public:
   // artifacts_path: ANDROID_HOST_OUT, or so
   static Result<HostToolTarget> Create(const std::string& artifacts_path,
-                                       const std::string& start_bin);
+                                       const std::string& bin);
   bool IsDirty() const;
   Result<FlagInfo> GetFlagInfo(const std::string& flag_name) const;
   bool HasField(const std::string& flag_name) const {
@@ -39,13 +39,13 @@ class HostToolTarget {
   }
 
  private:
-  HostToolTarget(const std::string& artifacts_path,
-                 const std::string& start_bin, const time_t dir_time_stamp_,
+  HostToolTarget(const std::string& artifacts_path, const std::string& bin,
+                 const time_t dir_time_stamp_,
                  std::vector<FlagInfoPtr>&& flags);
 
   // time stamp on creation
   const std::string artifacts_path_;
-  const std::string start_bin_;
+  const std::string bin_;
   const time_t dir_time_stamp_;
   std::unordered_map<std::string, FlagInfoPtr> supported_flags_;
 };

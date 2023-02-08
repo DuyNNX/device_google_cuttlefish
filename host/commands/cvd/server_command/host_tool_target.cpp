@@ -30,37 +30,38 @@
 namespace cuttlefish {
 
 Result<HostToolTarget> HostToolTarget::Create(const std::string& artifacts_path,
-                                              const std::string& start_bin) {
-  std::string start_bin_path =
-      ConcatToString(artifacts_path, "/bin/", start_bin);
-  CF_EXPECT(FileExists(start_bin_path), start_bin_path << " does not exist.");
+                                              const std::string& bin) {
+  std::string bin_dir_path = ConcatToString(artifacts_path, "/bin");
+  std::string bin_path = ConcatToString(bin_dir_path, "/", bin);
+  CF_EXPECT(FileExists(bin_path), bin_path << " does not exist.");
 
-  Command command(start_bin_path);
+  Command command(bin_path);
   command.AddParameter("--helpxml");
   std::string xml_str;
   RunWithManagedStdio(std::move(command), nullptr, std::addressof(xml_str),
                       nullptr);
   auto flags_opt = CollectFlagsFromHelpxml(xml_str);
   CF_EXPECT(flags_opt != std::nullopt,
-            "Parsing flags from " << start_bin_path << " --helpxml failed.");
+            "Parsing flags from " << bin_path << " --helpxml failed.");
 
   struct stat for_dir_time_stamp;
   time_t dir_time_stamp = 0;
-  if (::stat(start_bin_path.data(), &for_dir_time_stamp) == 0) {
+  // we get dir time stamp, as the runtime libraries might be updated
+  if (::stat(bin_dir_path.data(), &for_dir_time_stamp) == 0) {
     // if stat failed, use the smallest possible value, which is 0
     // in that way, the HostTool entry will be always updated on read request.
     dir_time_stamp = for_dir_time_stamp.st_mtime;
   }
-  return HostToolTarget(artifacts_path, start_bin, dir_time_stamp,
+  return HostToolTarget(artifacts_path, bin, dir_time_stamp,
                         std::move(flags_opt.value()));
 }
 
 HostToolTarget::HostToolTarget(const std::string& artifacts_path,
-                               const std::string& start_bin,
+                               const std::string& bin,
                                const time_t dir_time_stamp,
                                std::vector<FlagInfoPtr>&& flags)
     : artifacts_path_(artifacts_path),
-      start_bin_(start_bin),
+      bin_(bin),
       dir_time_stamp_(dir_time_stamp) {
   for (int i = 0; i < flags.size(); i++) {
     supported_flags_[flags[i]->Name()] = std::move(flags[i]);
@@ -68,13 +69,12 @@ HostToolTarget::HostToolTarget(const std::string& artifacts_path,
 }
 
 bool HostToolTarget::IsDirty() const {
-  std::string start_bin_path =
-      ConcatToString(artifacts_path_, "/bin/", start_bin_);
-  if (!FileExists(start_bin_path)) {
+  std::string bin_path = ConcatToString(artifacts_path_, "/bin/", bin_);
+  if (!FileExists(bin_path)) {
     return true;
   }
   struct stat for_dir_time_stamp;
-  if (::stat(start_bin_path.data(), &for_dir_time_stamp) != 0) {
+  if (::stat(bin_path.data(), &for_dir_time_stamp) != 0) {
     return true;
   }
   return dir_time_stamp_ != for_dir_time_stamp.st_mtime;
