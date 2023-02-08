@@ -64,21 +64,17 @@ TEST(HostToolManager, KnownFlags) {
   if (android_host_out.empty()) {
     GTEST_SKIP() << "Set ANDROID_HOST_OUT";
   }
-  auto start_bin_result = StartBin(android_host_out);
-  if (!start_bin_result.ok()) {
-    GTEST_SKIP() << start_bin_result.error().Message();
-  }
   fruit::Injector<HostToolTargetManager> injector(CreateManagerComponent);
   HostToolTargetManager& host_tool_manager =
       injector.get<HostToolTargetManager&>();
 
   auto daemon_flag =
       host_tool_manager.ReadFlag({.artifacts_path = android_host_out,
-                                  .start_bin = *start_bin_result,
+                                  .op = "start",
                                   .flag_name = "daemon"});
   auto bad_flag =
       host_tool_manager.ReadFlag({.artifacts_path = android_host_out,
-                                  .start_bin = *start_bin_result,
+                                  .op = "start",
                                   .flag_name = "@never_exist@"});
 
   ASSERT_TRUE(daemon_flag.ok()) << daemon_flag.error().Trace();
