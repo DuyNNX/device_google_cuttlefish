@@ -19,12 +19,14 @@ import static com.google.common.truth.Truth.assertThat;
 
 import android.platform.test.annotations.LargeTest;
 
+import com.android.compatibility.common.tradefed.build.CompatibilityBuildHelper;
 import com.android.cuttlefish.tests.utils.CuttlefishHostTest;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import com.android.tradefed.testtype.junit4.BaseHostJUnit4Test;
+import com.android.tradefed.util.AbiUtils;
 import com.android.tradefed.util.CommandResult;
 import com.android.tradefed.util.CommandStatus;
 import com.google.auto.value.AutoValue;
@@ -34,6 +36,7 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Range;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -49,6 +52,7 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -71,10 +75,50 @@ public class CuttlefishDisplayHotplugTest extends CuttlefishHostTest {
         return runner.run(DEFAULT_TIMEOUT_MS, fullCommand.toArray(new String[0]));
     }
 
+    private static final String HELPER_PKG = "com.android.cuttlefish.displayhotplughelper";
+
+    private static final String HELPER_APK = "CuttlefishDisplayHotplugHelperApp.apk";
+
+    private File getApk(String fileName) throws FileNotFoundException {
+        CompatibilityBuildHelper buildHelper = new CompatibilityBuildHelper(getBuild());
+        return buildHelper.getTestFile(fileName);
+    }
+
+    @Before
+    public void setUp() throws Exception {
+        getDevice().uninstallPackage(HELPER_APK);
+        String[] options = {AbiUtils.createAbiFlag(getAbi().getName())};
+
+        String installError = getDevice().installPackage(getApk(HELPER_APK), false, options);
+        assertThat(installError).isNull();
+    }
+
+    @After
+    public void tearDown() throws Exception {
+        getDevice().uninstallPackage(HELPER_APK);
+    }
+
+    /**
+     * Display information as seen from the host (i.e. from Crosvm via a `cvd display` command).
+     */
     @AutoValue
-    public static abstract class DisplayInfo {
-        static DisplayInfo create(int id, int width, int height) {
-            return new AutoValue_CuttlefishDisplayHotplugTest_DisplayInfo(id, width, height);
+    public static abstract class HostDisplayInfo {
+        static HostDisplayInfo create(int id, int width, int height) {
+            return new AutoValue_CuttlefishDisplayHotplugTest_HostDisplayInfo(id, width, height);
+        }
+
+        abstract int id();
+        abstract int width();
+        abstract int height();
+    }
+
+    /**
+     * Display information as seen from the guest (i.e. from SurfaceFlinger/DisplayManager).
+     */
+    @AutoValue
+    public static abstract class GuestDisplayInfo {
+        static GuestDisplayInfo create(int id, int width, int height) {
+            return new AutoValue_CuttlefishDisplayHotplugTest_GuestDisplayInfo(id, width, height);
         }
 
         abstract int id();
@@ -101,12 +145,12 @@ public class CuttlefishDisplayHotplugTest extends CuttlefishHostTest {
      *   }
      *
      */
-    private Map<Integer, DisplayInfo> parseDisplayInfos(String inputJson) {
+    private Map<Integer, HostDisplayInfo> parseHostDisplayInfos(String inputJson) {
         if (Strings.isNullOrEmpty(inputJson)) {
             throw new IllegalArgumentException("Null display info json.");
         }
 
-        Map<Integer, DisplayInfo> displayInfos = new HashMap<Integer, DisplayInfo>();
+        Map<Integer, HostDisplayInfo> displayInfos = new HashMap<Integer, HostDisplayInfo>();
 
         try {
             JSONObject json = new JSONObject(inputJson);
@@ -122,7 +166,7 @@ public class CuttlefishDisplayHotplugTest extends CuttlefishHostTest {
                 int w = jsonDisplayModeWindowed.getInt(0);
                 int h = jsonDisplayModeWindowed.getInt(1);
 
-                displayInfos.put(id, DisplayInfo.create(id, w, h));
+                displayInfos.put(id, HostDisplayInfo.create(id, w, h));
             }
         } catch (JSONException e) {
             throw new IllegalArgumentException("Invalid display info json: " + inputJson, e);
@@ -131,7 +175,69 @@ public class CuttlefishDisplayHotplugTest extends CuttlefishHostTest {
         return displayInfos;
     }
 
-    public Map<Integer, DisplayInfo> getDisplays() throws FileNotFoundException {
+
+    /**
+     * Expected input JSON format:
+     *
+     *   {
+     *     "displays" : [
+     *       {
+     *           "id": <id>,
+     *           "name": <name>,
+     *           "width": <width>,
+     *           "height": <height>,
+     *       },
+     *       ...
+     *     ]
+     *   }
+     */
+    private Map<Integer, GuestDisplayInfo> parseGuestDisplayInfos(String inputJson) {
+        if (Strings.isNullOrEmpty(inputJson)) {
+            throw new IllegalArgumentException("Null display info json.");
+        }
+
+        Map<Integer, GuestDisplayInfo> displayInfos = new HashMap<Integer, GuestDisplayInfo>();
+
+        try {
+            JSONObject json = new JSONObject(inputJson);
+            JSONArray jsonDisplays = json.getJSONArray("displays");
+            for (int i = 0; i < jsonDisplays.length(); i++) {
+                JSONObject jsonDisplay = jsonDisplays.getJSONObject(i);
+                int id = jsonDisplay.getInt("id");
+                int w = jsonDisplay.getInt("width");
+                int h = jsonDisplay.getInt("height");
+                displayInfos.put(id, GuestDisplayInfo.create(id, w, h));
+            }
+        } catch (JSONException e) {
+            throw new IllegalArgumentException("Invalid display info json: " + inputJson, e);
+        }
+
+        return displayInfos;
+    }
+
+    private final Pattern pattern = Pattern.compile("^.*DisplayHotplugHelper.*displays: (\\{.*\\})");
+
+    private String getDisplayHotplugHelperApp() throws Exception {
+        String logcat = getDevice().executeAdbCommand("logcat", "-v", "brief", "-d", "DisplayHotplugHelper:E", "*:S");
+        String[] logcatLines = logcat.split("\n");
+        for (int i = logcatLines.length - 1; i >= 0; i--) {
+            String logcatLine = logcatLines[i];
+            Matcher matcher = pattern.matcher(logcatLine);
+            if (matcher.find()) {
+                return matcher.group(1);
+            }
+        }
+        throw new IllegalStateException("Failed to get display info from logcat: |" + logcat + "|");
+    }
+
+    private Map<Integer, GuestDisplayInfo> getGuestDisplays() throws Exception {
+        // Start the helper app and wait for it to complete.
+        getDevice().executeShellCommand("am start -W " + HELPER_PKG);
+
+        return parseGuestDisplayInfos(getDisplayHotplugHelperApp());
+    }
+
+    public Map<Integer, HostDisplayInfo> getHostDisplays() throws FileNotFoundException {
         CommandResult listDisplaysResult =
             runCvdCommand("display",
                           "list");
@@ -141,7 +247,7 @@ public class CuttlefishDisplayHotplugTest extends CuttlefishHostTest {
                                   listDisplaysResult.getStdout(),
                                   listDisplaysResult.getStderr()));
         }
-        return parseDisplayInfos(listDisplaysResult.getStdout());
+        return parseHostDisplayInfos(listDisplaysResult.getStdout());
     }
 
     public void addDisplay(int width, int height) throws FileNotFoundException {
@@ -173,33 +279,63 @@ public class CuttlefishDisplayHotplugTest extends CuttlefishHostTest {
     }
 
     private void doOneConnectAndDisconnectCycle() throws Exception {
-        Map<Integer, DisplayInfo> originalDisplays = getDisplays();
-        assertThat(originalDisplays).isNotNull();
-        assertThat(originalDisplays).isNotEmpty();
+        // Check which displays Crosvm is aware of originally.
+        Map<Integer, HostDisplayInfo> originalHostDisplays = getHostDisplays();
+        assertThat(originalHostDisplays).isNotNull();
+        assertThat(originalHostDisplays).isNotEmpty();
+
+        // Check which displays SurfaceFlinger and DisplayManager are aware of originally.
+        Map<Integer, GuestDisplayInfo> originalGuestDisplays = getGuestDisplays();
+        assertThat(originalGuestDisplays).isNotNull();
+        assertThat(originalGuestDisplays).isNotEmpty();
 
         addDisplay(600, 500);
 
-        Map<Integer, DisplayInfo> addedDisplays = getDisplays();
-        assertThat(addedDisplays).isNotNull();
+        // Check that Crosvm is aware of the new display.
+        Map<Integer, HostDisplayInfo> addedHostDisplays = getHostDisplays();
+        assertThat(addedHostDisplays).isNotNull();
 
-        MapDifference<Integer, DisplayInfo> addedDisplaysDiff =
-            Maps.difference(addedDisplays, originalDisplays);
-        assertThat(addedDisplaysDiff.entriesOnlyOnLeft()).hasSize(1);
-        assertThat(addedDisplaysDiff.entriesOnlyOnRight()).isEmpty();
+        MapDifference<Integer, HostDisplayInfo> addedHostDisplaysDiff =
+            Maps.difference(addedHostDisplays, originalHostDisplays);
+        assertThat(addedHostDisplaysDiff.entriesOnlyOnLeft()).hasSize(1);
+        assertThat(addedHostDisplaysDiff.entriesOnlyOnRight()).isEmpty();
 
-        DisplayInfo addedDisplay = addedDisplaysDiff.entriesOnlyOnLeft().values().iterator().next();
-        assertThat(addedDisplay.width()).isEqualTo(600);
-        assertThat(addedDisplay.height()).isEqualTo(500);
+        HostDisplayInfo addedHostDisplay = addedHostDisplaysDiff.entriesOnlyOnLeft().values().iterator().next();
+        assertThat(addedHostDisplay.width()).isEqualTo(600);
+        assertThat(addedHostDisplay.height()).isEqualTo(500);
 
-        removeDisplay(addedDisplay.id());
+        // Check that SurfaceFlinger and DisplayManager are aware of the new display.
+        Map<Integer, GuestDisplayInfo> addedGuestDisplays = getGuestDisplays();
+        assertThat(addedGuestDisplays).isNotNull();
 
-        Map<Integer, DisplayInfo> removedDisplays = getDisplays();
-        assertThat(removedDisplays).isNotNull();
+        MapDifference<Integer, GuestDisplayInfo> addedGuestDisplaysDiff =
+            Maps.difference(addedGuestDisplays, originalGuestDisplays);
+        assertThat(addedGuestDisplaysDiff.entriesOnlyOnLeft()).hasSize(1);
+        assertThat(addedGuestDisplaysDiff.entriesOnlyOnRight()).isEmpty();
 
-        MapDifference<Integer, DisplayInfo> removedDisplaysDiff =
-            Maps.difference(removedDisplays, originalDisplays);
-        assertThat(removedDisplaysDiff.entriesOnlyOnLeft()).isEmpty();
-        assertThat(removedDisplaysDiff.entriesOnlyOnRight()).isEmpty();
+        GuestDisplayInfo addedGuestDisplay = addedGuestDisplaysDiff.entriesOnlyOnLeft().values().iterator().next();
+        assertThat(addedGuestDisplay.width()).isEqualTo(600);
+        assertThat(addedGuestDisplay.height()).isEqualTo(500);
+
+        removeDisplay(addedHostDisplay.id());
+
+        // Check that Crosvm does not show the removed display.
+        Map<Integer, HostDisplayInfo> removedHostDisplays = getHostDisplays();
+        assertThat(removedHostDisplays).isNotNull();
+
+        MapDifference<Integer, HostDisplayInfo> removedHostDisplaysDiff =
+            Maps.difference(removedHostDisplays, originalHostDisplays);
+        assertThat(removedHostDisplaysDiff.entriesOnlyOnLeft()).isEmpty();
+        assertThat(removedHostDisplaysDiff.entriesOnlyOnRight()).isEmpty();
+
+        // Check that SurfaceFlinger and DisplayManager do not show the removed display.
+        Map<Integer, GuestDisplayInfo> removedGuestDisplays = getGuestDisplays();
+        assertThat(removedGuestDisplays).isNotNull();
+
+        MapDifference<Integer, GuestDisplayInfo> removedGuestDisplaysDiff =
+            Maps.difference(removedGuestDisplays, originalGuestDisplays);
+        assertThat(removedGuestDisplaysDiff.entriesOnlyOnLeft()).isEmpty();
+        assertThat(removedGuestDisplaysDiff.entriesOnlyOnRight()).isEmpty();
     }
 
     @Test
