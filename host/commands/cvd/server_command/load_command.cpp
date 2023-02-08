@@ -38,16 +38,44 @@ namespace cuttlefish {
 
 namespace {
 
+template <typename... Args>
+cvd::Request CreateCommandRequest(
+    const google::protobuf::Map<std::string, std::string>& envs,
+    Args&&... args) {
+  cvd::Request request;
+  auto& cmd_request = *request.mutable_command_request();
+  (cmd_request.add_args(std::forward<Args>(args)), ...);
+  *cmd_request.mutable_env() = envs;
+  return request;
+}
+
+std::vector<cvd::Request> AppendRequestVectors(
+    std::vector<cvd::Request>&& dest, std::vector<cvd::Request>&& src) {
+  auto merged = std::move(dest);
+  for (auto& request : src) {
+    merged.emplace_back(std::move(request));
+  }
+  return merged;
+}
+
 struct DemoCommandSequence {
   std::vector<RequestWithStdio> requests;
 };
+
+std::string ParentDir(const uid_t uid) {
+  constexpr char kParentDirPrefix[] = "/tmp/cvd/";
+  std::stringstream ss;
+  ss << kParentDirPrefix << uid << "/";
+  return ss.str();
+}
 
 }  // namespace
 
 class LoadConfigsCommand : public CvdServerHandler {
  public:
-  INJECT(LoadConfigsCommand(CommandSequenceExecutor& executor))
-      : executor_(executor) {}
+  INJECT(LoadConfigsCommand(CommandSequenceExecutor& executor,
+                            InstanceLockFileManager& lock_file_manager))
+      : executor_(executor), lock_file_manager_(lock_file_manager) {}
   ~LoadConfigsCommand() = default;
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
@@ -79,12 +107,47 @@ class LoadConfigsCommand : public CvdServerHandler {
 
   Result<DemoCommandSequence> CreateCommandSequence(
       const RequestWithStdio& request) {
+    const auto& client_env = request.Message().command_request().env();
+    const auto client_uid = CF_EXPECT(request.Credentials()).uid;
     bool help = false;
 
     std::vector<Flag> flags;
     flags.emplace_back(GflagsCompatFlag("help", help));
     std::string config_path;
     flags.emplace_back(GflagsCompatFlag("config_path", config_path));
+
+    struct Device {
+      std::string build;
+      std::string home_dir;
+      InstanceLockFile ins_lock;
+    };
+
+    auto time = std::chrono::system_clock::now().time_since_epoch().count();
+    std::vector<Device> devices;
+    auto& device_flag = flags.emplace_back();
+    device_flag.Alias({FlagAliasMode::kFlagPrefix, "--device="});
+    device_flag.Alias({FlagAliasMode::kFlagConsumesFollowing, "--device"});
+    device_flag.Setter(
+        [this, time, client_uid, &devices, &request](const FlagMatch& mat) {
+          auto lock = lock_file_manager_.TryAcquireUnusedLock();
+          if (!lock.ok()) {
+            WriteAll(request.Err(), lock.error().Message());
+            return false;
+          } else if (!lock->has_value()) {
+            constexpr char kError[] = "could not acquire instance lock";
+            WriteAll(request.Err(), kError, sizeof(kError));
+            return false;
+          }
+          int num = (*lock)->Instance();
+          std::string home_dir = ParentDir(client_uid) + std::to_string(time) +
+                                 "_" + std::to_string(num) + "/";
+          devices.emplace_back(Device{
+              .build = mat.value,
+              .home_dir = std::move(home_dir),
+              .ins_lock = std::move(**lock),
+          });
+          return true;
+        });
 
     auto args = ParseInvocation(request.Message()).arguments;
     CF_EXPECT(ParseFlags(flags, args));
@@ -103,9 +166,13 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto cvd_flags =
         CF_EXPECT(ParseCvdConfigs(json_configs), "parsing json configs failed");
 
-    DemoCommandSequence ret;
-
     std::vector<cvd::Request> req_protos;
+
+    auto mkdir_ancestors_requests =
+        CF_EXPECT(CreateMkdirCommandRequestRecursively(client_env,
+                                                       ParentDir(client_uid)));
+    req_protos = AppendRequestVectors(std::move(req_protos),
+                                      std::move(mkdir_ancestors_requests));
 
     auto& launch_cmd = *req_protos.emplace_back().mutable_command_request();
     launch_cmd.set_working_directory(
@@ -116,6 +183,38 @@ class LoadConfigsCommand : public CvdServerHandler {
      of terminal) and will enable reporting automatically (to run automatically
      without question during launch)
      */
+#if 0
+    for (const auto& device : devices) {
+      auto& mkdir_cmd = *req_protos.emplace_back().mutable_command_request();
+      *mkdir_cmd.mutable_env() = client_env;
+      mkdir_cmd.add_args("cvd");
+      mkdir_cmd.add_args("mkdir");
+      mkdir_cmd.add_args(device.home_dir);
+
+      auto& fetch_cmd = *req_protos.emplace_back().mutable_command_request();
+      *fetch_cmd.mutable_env() = client_env;
+      fetch_cmd.set_working_directory(device.home_dir);
+      fetch_cmd.add_args("cvd");
+      fetch_cmd.add_args("fetch");
+      fetch_cmd.add_args("--directory=" + device.home_dir);
+      fetch_cmd.add_args("-default_build=" + device.build);
+      //TODO:Single shared parametr in the UI
+      fetch_cmd.add_args("-credential_source=" + credentials);
+
+#if 0
+      auto& launch_cmd = *req_protos.emplace_back().mutable_command_request();
+      *launch_cmd.mutable_env() = client_env;
+      launch_cmd.set_working_directory(device.home_dir);
+      (*launch_cmd.mutable_env())["HOME"] = device.home_dir;
+      (*launch_cmd.mutable_env())["ANDROID_HOST_OUT"] = device.home_dir;
+
+      //TODO:--sysetem_out (find it out), vectorized
+      (*launch_cmd.mutable_env())["ANDROID_PRODUCT_OUT"] = device.home_dir;
+      launch_cmd.add_args("cvd");
+#endif
+    }
+#endif
+
     launch_cmd.add_args("cvd");
     launch_cmd.add_args("start");
     launch_cmd.add_args("--daemon");
@@ -131,6 +230,7 @@ class LoadConfigsCommand : public CvdServerHandler {
     CF_EXPECT(dev_null->IsOpen(), dev_null->StrError());
     std::vector<SharedFD> fds = {dev_null, dev_null, dev_null};
 
+    DemoCommandSequence ret;
     for (auto& request_proto : req_protos) {
       ret.requests.emplace_back(RequestWithStdio(
           request.Client(), request_proto, fds, request.Credentials()));
@@ -142,7 +242,32 @@ class LoadConfigsCommand : public CvdServerHandler {
  private:
   static constexpr char kLoadSubCmd[] = "load";
 
+  Result<std::vector<cvd::Request>> CreateMkdirCommandRequestRecursively(
+      const google::protobuf::Map<std::string, std::string>& client_env,
+      const std::string& path) {
+    std::vector<cvd::Request> output;
+    CF_EXPECT(!path.empty() && path.at(0) == '/',
+              "Only absolute path is supported.");
+    if (path == "/") {
+      return output;
+    }
+    std::string path_exclude_root = path.substr(1);
+    std::vector<std::string> tokens =
+        android::base::Tokenize(path_exclude_root, "/");
+    std::string current_dir = "/";
+    for (int i = 0; i < tokens.size(); i++) {
+      current_dir.append(tokens[i]);
+      if (!DirectoryExists(current_dir)) {
+        output.emplace_back(
+            CreateCommandRequest(client_env, "cvd", "mkdir", current_dir));
+      }
+      current_dir.append("/");
+    }
+    return output;
+  }
+
   CommandSequenceExecutor& executor_;
+  InstanceLockFileManager& lock_file_manager_;
 
   std::mutex interrupt_mutex_;
   bool interrupted_ = false;
