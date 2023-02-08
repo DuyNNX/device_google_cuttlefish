@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ed44fb_332c9fde",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-08T20:44:50Z",
+      "side": 1,
+      "message": "I think this might redundant. Should be installed directly here:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server.cc;l\u003d111",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9d363b_8a898332",
+        "filename": "host/commands/cvd/load_configs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-08T20:44:50Z",
+      "side": 1,
+      "message": "I think this meta component might be redundant. Why would we use `git mv`, and then fix lines there? To me, it might be better to install `LoadCommandComponent` here directly:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server.cc;l\u003d111\n\nWhat\u0027d be reason behind this decision?\n\nAnother issue might be, when another (future) team folks try to see the history of changes in the `load` command handler, it looks like the history would discontinue here. (I might be incorrect, and my understanding is that this file isn\u0027t `git move`\u0027ed to the `server_command/`. That would be confusing.",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea79625_b7dd1495",
+        "filename": "host/commands/cvd/server_command/load_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-08T20:44:50Z",
+      "side": 1,
+      "message": "Thank you for the refactoring! As this is moving files in git, I\u0027d suggest that all potential changes in my comments in the CL should be made in the future CLs if ever there would be any change.\n\nI guess the line #23 isn\u0027t necessary as it is included in the header file.",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bab6c25_12a87947",
+        "filename": "host/commands/cvd/server_command/load_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-08T20:44:50Z",
+      "side": 1,
+      "message": "Now, I think we could simply do:\n```\nusing DemoCommandSequence \u003d std::vector\u003cRequestWithStdio\u003e;\n```\n\nBefore, I guess it had the lock files. Now, the lock files are gone. It\u0027s okay for the changes to be in the future CLs (if there would be such changes).",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e2dc37_e3e7f2f2",
+        "filename": "host/commands/cvd/server_command/load_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-08T20:44:50Z",
+      "side": 1,
+      "message": "I guess, as we eliminated the lock files from `DemoCommandSequence`, this now should be moved to just before line #134. It should be okay for the changes to be in the future CLs to minimally confusing git history.",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
