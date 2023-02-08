@@ -78,7 +78,7 @@ PRODUCT_PACKAGES_DEBUG += \
 # Start logcatd by default and keep up to 30 rotated files around in userdebug/eng builds
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 PRODUCT_PROPERTY_OVERRIDES += \
-  logd.logpersistd=logcatd \
+ logd.logpersistd=logcatd \
   logd.logpersistd.size=30
 endif
 
@@ -96,6 +96,7 @@ PRODUCT_PACKAGES += \
     server_minidroid \
     client_minidroid \
     client_minidroid_rust \
+    client_minidroid_rust_tokio \
 
 # Additional packages
 PRODUCT_PACKAGES += \
