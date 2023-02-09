@@ -22,15 +22,30 @@
 
 namespace cuttlefish {
 
-HostToolTargetManager::HostToolTargetManager() {
-  using Candidates = std::vector<std::string>;
-  op_to_possible_bins_map_["stop"] =
-      Candidates{"cvd_internal_stop", "stop_cvd"};
-  op_to_possible_bins_map_["stop"] =
-      Candidates{"cvd_internal_start", "launch_cvd"};
-}
+class HostToolTargetManagerImpl : public HostToolTargetManager {
+ public:
+  INJECT(
+      HostToolTargetManagerImpl(OperationToBinsMap& op_to_possible_bins_map));
 
-Result<std::string> HostToolTargetManager::FindBin(
+  Result<FlagInfo> ReadFlag(const HostToolFlagRequestForm& request) override;
+  Result<std::string> FindBin(const std::string& artifacts_path,
+                              const std::string& operation) const override;
+
+ private:
+  using HostToolTargetMap =
+      std::unordered_map<HostToolTargetKey, HostToolTarget,
+                         HostToolTargetKeyHash>;
+  // map from artifact dir to host tool target information object
+  HostToolTargetMap host_target_table_;
+  OperationToBinsMap& op_to_possible_bins_map_;
+  std::mutex table_mutex_;
+};
+
+HostToolTargetManagerImpl::HostToolTargetManagerImpl(
+    OperationToBinsMap& op_to_possible_bins_map)
+    : op_to_possible_bins_map_(op_to_possible_bins_map) {}
+
+Result<std::string> HostToolTargetManagerImpl::FindBin(
     const std::string& artifacts_path, const std::string& operation) const {
   CF_EXPECT(Contains(op_to_possible_bins_map_, operation));
   const auto& possible_bins = op_to_possible_bins_map_.at(operation);
@@ -43,7 +58,7 @@ Result<std::string> HostToolTargetManager::FindBin(
   return CF_ERR("Executable file for \"" << operation << "\" does not exist.");
 }
 
-Result<FlagInfo> HostToolTargetManager::ReadFlag(
+Result<FlagInfo> HostToolTargetManagerImpl::ReadFlag(
     const HostToolFlagRequestForm& request) {
   std::lock_guard<std::mutex> lock(table_mutex_);
   HostToolTargetKey path_and_op{.artifacts_path = request.artifacts_path,
@@ -78,6 +93,24 @@ std::size_t HostToolTargetKeyHash::operator()(
 
   auto hash_code = x ^ y;
   return hash_code;
+}
+
+fruit::Component<OperationToBinsMap> OperationToBinsMapComponent() {
+  return fruit::createComponent().registerProvider(
+      [](void) -> OperationToBinsMap {
+        OperationToBinsMap op_to_possible_bins_map;
+        op_to_possible_bins_map["stop"] =
+            std::vector<std::string>{"cvd_internal_stop", "stop_cvd"};
+        op_to_possible_bins_map["start"] =
+            std::vector<std::string>{"cvd_internal_start", "launch_cvd"};
+        return op_to_possible_bins_map;
+      });
+}
+
+fruit::Component<fruit::Required<OperationToBinsMap>, HostToolTargetManager>
+HostToolManagerComponent() {
+  return fruit::createComponent()
+      .bind<HostToolTargetManager, HostToolTargetManagerImpl>();
 }
 
 }  // namespace cuttlefish

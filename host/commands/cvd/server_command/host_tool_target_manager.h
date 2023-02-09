@@ -30,6 +30,9 @@
 
 namespace cuttlefish {
 
+using OperationToBinsMap =
+    std::unordered_map<std::string, std::vector<std::string>>;
+
 struct HostToolFlagRequestForm {
   std::string artifacts_path;
   // operations like stop, start, status, etc
@@ -49,21 +52,15 @@ struct HostToolTargetKeyHash {
 
 class HostToolTargetManager {
  public:
-  INJECT(HostToolTargetManager());
+  virtual ~HostToolTargetManager() = default;
 
-  Result<FlagInfo> ReadFlag(const HostToolFlagRequestForm& request);
-  Result<std::string> FindBin(const std::string& artifacts_path,
-                              const std::string& operation) const;
-
- private:
-  using HostToolTargetMap =
-      std::unordered_map<HostToolTargetKey, HostToolTarget,
-                         HostToolTargetKeyHash>;
-  // map from artifact dir to host tool target information object
-  HostToolTargetMap host_target_table_;
-  std::unordered_map<std::string, std::vector<std::string>>
-      op_to_possible_bins_map_;
-  std::mutex table_mutex_;
+  virtual Result<FlagInfo> ReadFlag(const HostToolFlagRequestForm& request) = 0;
+  virtual Result<std::string> FindBin(const std::string& artifacts_path,
+                                      const std::string& operation) const = 0;
 };
+
+fruit::Component<OperationToBinsMap> OperationToBinsMapComponent();
+fruit::Component<fruit::Required<OperationToBinsMap>, HostToolTargetManager>
+HostToolManagerComponent();
 
 }  // namespace cuttlefish

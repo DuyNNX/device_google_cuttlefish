@@ -398,7 +398,9 @@ static fruit::Component<> ServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServer, CvdServer>()
       .install(BuildApiModule)
-      .install(EpollLoopComponent);
+      .install(EpollLoopComponent)
+      .install(HostToolManagerComponent)
+      .install(OperationToBinsMapComponent);
 }
 
 Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
