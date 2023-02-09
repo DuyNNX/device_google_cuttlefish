@@ -15,7 +15,9 @@
 
 #include "install_zip.h"
 
+#include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #include <string>
 #include <vector>
@@ -24,20 +26,20 @@
 #include <android-base/logging.h>
 
 #include "common/libs/utils/archive.h"
-#include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/result.h"
 
-std::vector<std::string> ExtractImages(const std::string& archive_file,
-                                       const std::string& target_directory,
-                                       const std::vector<std::string>& images) {
-  cuttlefish::Archive archive(archive_file);
+namespace cuttlefish {
+
+Result<std::vector<std::string>> ExtractImages(
+    const std::string& archive_path, const std::string& target_directory,
+    const std::vector<std::string>& images, const bool keep_archive) {
+  cuttlefish::Archive archive(archive_path);
   bool extracted =
       images.size() > 0
           ? archive.ExtractFiles(images, target_directory)
           : archive.ExtractAll(target_directory);
-  if (!extracted) {
-    LOG(ERROR) << "Unable to extract images.";
-    return {};
-  }
+  CF_EXPECT(extracted == true,
+            "Unable to extract images from " << archive_path);
 
   std::vector<std::string> files =
       images.size() > 0 ? std::move(images) : archive.Contents();
@@ -50,5 +52,53 @@ std::vector<std::string> ExtractImages(const std::string& archive_file,
       it++;
     }
   }
+
+  if (!keep_archive && unlink(archive_path.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << archive_path;
+    files.push_back(archive_path);
+  }
+
+  return {files};
+}
+
+Result<std::vector<std::string>> ExtractImages(
+    const std::string& archive_path, const std::string& target_directory,
+    const std::vector<std::string>& images) {
+  return ExtractImages(archive_path, target_directory, images, true);
+}
+
+Result<std::string> ExtractImage(const std::string& archive_path,
+                                 const std::string& target_directory,
+                                 const std::string& image) {
+  std::vector<std::string> result =
+      CF_EXPECT(ExtractImages(archive_path, target_directory, {image}));
+  CF_EXPECT(!result.empty(),
+            "Unable to extract " << image << " from " << archive_path);
+  return result.front();
+}
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory,
+    const bool keep_downloaded_archives) {
+  Archive archive(archive_path);
+  CF_EXPECT(archive.ExtractAll(target_directory),
+            "Could not extract \"" << archive_path << "\" to \""
+                                   << target_directory << "\"");
+  std::vector<std::string> files = archive.Contents();
+  for (auto& file : files) {
+    file = target_directory + "/" + file;
+  }
+
+  if (!keep_downloaded_archives && unlink(archive_path.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << archive_path;
+    files.push_back(archive_path);
+  }
   return files;
 }
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory) {
+  return ExtractArchiveContents(archive_path, target_directory, true);
+}
+
+}  // namespace cuttlefish

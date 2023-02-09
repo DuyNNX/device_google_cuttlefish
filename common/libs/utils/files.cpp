@@ -85,7 +85,8 @@ bool DirectoryExists(const std::string& path, bool follow_symlinks) {
   return true;
 }
 
-Result<void> EnsureDirectoryExists(const std::string& directory_path) {
+Result<void> EnsureDirectoryExists(const std::string& directory_path,
+                                   const mode_t mode) {
   if (DirectoryExists(directory_path)) {
     return {};
   }
@@ -94,12 +95,15 @@ Result<void> EnsureDirectoryExists(const std::string& directory_path) {
     EnsureDirectoryExists(parent_dir);
   }
   LOG(DEBUG) << "Setting up " << directory_path;
-  if (mkdir(directory_path.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
-          0 &&
-      errno != EEXIST) {
+  if (mkdir(directory_path.c_str(), mode) < 0 && errno != EEXIST) {
     return CF_ERRNO("Failed to create dir: \"" << directory_path);
   }
   return {};
+}
+
+Result<void> EnsureDirectoryExists(const std::string& directory_path) {
+  return EnsureDirectoryExists(directory_path,
+                               S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
 }
 
 bool IsDirectoryEmpty(const std::string& path) {
@@ -284,6 +288,24 @@ bool RenameFile(const std::string& old_name, const std::string& new_name) {
   }
 
   return true;
+}
+
+Result<std::string> Rename(const std::string& current,
+                           const std::string& target) {
+  if (current != target) {
+    CF_EXPECT(rename(current.c_str(), target.c_str()) == 0,
+              "rename " << current << " to " << target
+                        << " failed: " << strerror(errno));
+  }
+  return {target};
+}
+
+Result<std::string> Rename(const std::string& current,
+                           const std::string& target,
+                           const std::string& target_directory) {
+  std::string current_path = target_directory + "/" + current;
+  std::string target_path = target_directory + "/" + target;
+  return Rename(current_path, target_path);
 }
 
 bool RemoveFile(const std::string& file) {
