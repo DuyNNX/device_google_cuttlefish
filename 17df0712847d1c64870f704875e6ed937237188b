@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f88bf14_a8e8cc2e",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:47:45Z",
+      "side": 1,
+      "message": "nit: should be\n\n```\n#include \u003csys/stat.h\u003e\n\n#include \u003cfstream\u003e\n#include \u003coptional\u003e\n#include \u003cvector\u003e\n```\n\nfollowing the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes).\n\n\u003e In `dir/foo.cc` or `dir/foo_test.cc`, whose main purpose is to implement or test the stuff in dir2/foo2.h, order your includes as follows:\n\u003e \n\u003e 1. `dir2/foo2.h`.\n\u003e 2. A blank line\n\u003e 3. C system headers (more precisely: headers in angle brackets with the .h extension), e.g., `\u003cunistd.h\u003e`, `\u003cstdlib.h\u003e`.\n\u003e 4. A blank line\n\u003e 5. C++ standard library headers (without file extension), e.g., `\u003calgorithm\u003e`, `\u003ccstddef\u003e`.\n\u003e 6. A blank line\n\u003e 7. Other libraries\u0027 `.h` files.\n\u003e 8. A blank line\n\u003e 9. Your project\u0027s `.h` files.\n\u003e \n\u003e ...\n\u003e Within each section the includes should be ordered alphabetically. Note that older code might not conform to this rule and should be fixed when convenient.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a7e3af_ccba2bfb",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:47:45Z",
+      "side": 1,
+      "message": "The generated output by this will be different from the `acloud` command, but that may not be worth the trouble to update. The worst case is a repeated download when switching between the two. In particular, `FormattedCommand` applies some quoting/escaping to be extra safe in case a user tries to copy the command to a command line.",
+      "range": {
+        "startLine": 363,
+        "startChar": 27,
+        "endLine": 363,
+        "endChar": 59
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cf2e92_e5dcd263",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:47:45Z",
+      "side": 1,
+      "message": "Can this use [`android::base::ReadFileToString`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d82;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)?",
+      "range": {
+        "startLine": 367,
+        "startChar": 8,
+        "endLine": 370,
+        "endChar": 41
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e24c79b_2e7bc9c3",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:47:45Z",
+      "side": 1,
+      "message": "This isn\u0027t quite how `--image-download-dir` works in python `acloud`. The behavior is more like:\n\n - `ANDROID_PRODUCT_OUT` (or `--system_image_dir`) points to the `--image-download-dir` value\n - `ANDROID_HOST_OUT` points to the `--image-download-dir` value\n - `HOME` still points to the directory under `/tmp/acloud_cvd_tmp/`.",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 28
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1176afb2_e4c01afc",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:47:45Z",
+      "side": 1,
+      "message": "Can this use [`android::base::WriteStringToFile`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d90;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)?",
+      "range": {
+        "startLine": 569,
+        "startChar": 6,
+        "endLine": 571,
+        "endChar": 18
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
