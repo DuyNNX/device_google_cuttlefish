@@ -90,5 +90,6 @@ std::vector<std::string> MergeResults(std::vector<std::string> first_list,
                                       std::vector<std::string> scond_list);
 
 void MergeJson(Json::Value& dst, const Json::Value& src);
+void merge_json_objs(Json::Value& super, Json::Value& sub);
 
 }  // namespace cuttlefish

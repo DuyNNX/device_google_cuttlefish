@@ -21,6 +21,7 @@
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
+#include "host/commands/cvd/parser/cli_override.h"
 #include "host/commands/cvd/parser/load_configs_parser.h"
 
 DEFINE_string(config_file_path, "", "config file path for default configs");
@@ -29,6 +30,9 @@ namespace cuttlefish {
 int CvdLoadParserMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
+  // Json::Value my_tree = createJsonTree("instances.0.vm.memory_mb",
+  // "leafValue"); AnalyseArgs(argc, argv);
+  testMerge();
 
   auto json_configs = cuttlefish::ParseJsonFile(FLAGS_config_file_path);
   if (!json_configs.ok()) {

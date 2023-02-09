@@ -255,13 +255,29 @@ std::vector<std::string> MergeResults(std::vector<std::string> first_list,
  * @param src : input json object tree to be merged
  */
 void MergeJson(Json::Value& dst, const Json::Value& src) {
+  std::cout << "merge " << !dst.isObject() << " , " << !src.isObject()
+            << std::endl;
   if (!dst.isObject() || !src.isObject()) return;
 
   for (const auto& key : src.getMemberNames()) {
+    std::cout << "key=  " << key << std::endl;
     if (dst[key].isObject()) {
       MergeJson(dst[key], src[key]);
     } else {
       dst[key] = src[key];
+    }
+  }
+}
+
+void merge_json_objs(Json::Value& super, Json::Value& sub) {
+  // Merge all members of sub into super
+  for (const auto& key : sub.getMemberNames()) {
+    std::cout << "key=  " << key << std::endl;
+    if (super[key].type() == Json::objectValue &&
+        sub[key].type() == Json::objectValue) {
+      merge_json_objs(super[key], sub[key]);
+    } else {
+      super[key] = sub[key];
     }
   }
 }
