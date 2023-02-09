@@ -18,6 +18,9 @@
 #include <map>
 #include <ostream>
 #include <string>
+#include <vector>
+
+#include "common/libs/utils/result.h"
 
 namespace Json {
 class Value;
@@ -26,7 +29,7 @@ class Value;
 namespace cuttlefish {
 
 // Order in enum is not guaranteed to be stable, serialized as a string.
-enum FileSource {
+enum class FileSource {
   UNKNOWN_PURPOSE = 0,
   DEFAULT_BUILD,
   SYSTEM_BUILD,
@@ -35,6 +38,14 @@ enum FileSource {
   GENERATED,
   BOOTLOADER_BUILD,
   BOOT_BUILD,
+};
+
+struct ConfigEntry {
+  FileSource purpose = FileSource::UNKNOWN_PURPOSE;
+  std::string build_id;
+  std::string build_target;
+  std::vector<std::string> paths;
+  bool override_entry = false;
 };
 
 /*
@@ -77,6 +88,9 @@ public:
 
   // For debugging only, not intended for programmatic access.
   void RecordFlags();
+
+  Result<void> AddFilesToConfig(const ConfigEntry& entry,
+                                const std::string& directory_prefix);
 
   bool add_cvd_file(const CvdFile& file, bool override_entry = false);
   std::map<std::string, CvdFile> get_cvd_files() const;

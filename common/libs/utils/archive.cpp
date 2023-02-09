@@ -28,6 +28,31 @@
 
 namespace cuttlefish {
 
+namespace {
+
+std::vector<std::string> ExtractHelper(std::vector<std::string>& files,
+                                       const std::string& archive_path,
+                                       const std::string& target_directory,
+                                       const bool keep_archive) {
+  auto it = files.begin();
+  while (it != files.end()) {
+    if (*it == "" || android::base::EndsWith(*it, "/")) {
+      it = files.erase(it);
+    } else {
+      *it = target_directory + "/" + *it;
+      it++;
+    }
+  }
+
+  if (!keep_archive && unlink(archive_path.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << archive_path;
+    files.push_back(archive_path);
+  }
+
+  return {files};
+}
+}  // namespace
+
 Archive::Archive(const std::string& file) : file(file) {
 }
 
@@ -90,6 +115,58 @@ std::string Archive::ExtractToMemory(const std::string& path) {
     return "";
   }
   return stdout_str;
+}
+
+Result<std::vector<std::string>> ExtractImages(
+    const std::string& archive_path, const std::string& target_directory,
+    const std::vector<std::string>& images, const bool keep_archive) {
+  Archive archive(archive_path);
+  CF_EXPECT(archive.ExtractFiles(images, target_directory),
+            "Could not extract images from \"" << archive_path << "\" to \""
+                                               << target_directory << "\"");
+
+  std::vector<std::string> files = images;
+  return {ExtractHelper(files, archive_path, target_directory, keep_archive)};
+}
+
+Result<std::vector<std::string>> ExtractImages(
+    const std::string& archive_path, const std::string& target_directory,
+    const std::vector<std::string>& images) {
+  return ExtractImages(archive_path, target_directory, images, true);
+}
+
+Result<std::string> ExtractImage(const std::string& archive_path,
+                                 const std::string& target_directory,
+                                 const std::string& image,
+                                 const bool keep_archive) {
+  std::vector<std::string> result = CF_EXPECT(
+      ExtractImages(archive_path, target_directory, {image}, keep_archive));
+  CF_EXPECT(!result.empty(),
+            "Unable to extract " << image << " from " << archive_path);
+  return result.front();
+}
+
+Result<std::string> ExtractImage(const std::string& archive_path,
+                                 const std::string& target_directory,
+                                 const std::string& image) {
+  return ExtractImage(archive_path, target_directory, image, true);
+}
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory,
+    const bool keep_archive) {
+  Archive archive(archive_path);
+  CF_EXPECT(archive.ExtractAll(target_directory),
+            "Could not extract \"" << archive_path << "\" to \""
+                                   << target_directory << "\"");
+
+  std::vector<std::string> files = archive.Contents();
+  return {ExtractHelper(files, archive_path, target_directory, keep_archive)};
+}
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory) {
+  return ExtractArchiveContents(archive_path, target_directory, true);
 }
 
 } // namespace cuttlefish
