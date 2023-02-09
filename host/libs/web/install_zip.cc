@@ -24,7 +24,9 @@
 #include <android-base/logging.h>
 
 #include "common/libs/utils/archive.h"
-#include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/result.h"
+
+namespace cuttlefish {
 
 std::vector<std::string> ExtractImages(const std::string& archive_file,
                                        const std::string& target_directory,
@@ -52,3 +54,25 @@ std::vector<std::string> ExtractImages(const std::string& archive_file,
   }
   return files;
 }
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory,
+    const bool keep_downloaded_archives) {
+  Archive archive(archive_path);
+  CF_EXPECT(archive.ExtractAll(target_directory),
+            "Could not extract \"" << archive_path << "\" to \""
+                                   << target_directory << "\"");
+  std::vector<std::string> files = archive.Contents();
+  for (auto& file : files) {
+    file = target_directory + "/" + file;
+  }
+  // TODO CJR:  is this conditional correct when keep is true?
+  //            wouldn't we want the file on the list?
+  if (!keep_downloaded_archives && unlink(archive_path.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << archive_path;
+    files.push_back(archive_path);
+  }
+  return files;
+}
+
+}  // namespace cuttlefish
