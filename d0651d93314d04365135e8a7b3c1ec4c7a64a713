@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35edccd_fc73a260",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-09T21:29:39Z",
+      "side": 1,
+      "message": "The display ids don\u0027t match up between guest and host so wanted this as an extra protection to make sure I was comparing apples to apples.",
+      "parentUuid": "1cb35c25_dc60b695",
+      "range": {
+        "startLine": 105,
+        "startChar": 33,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7e0d7f_e2bcd08b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-09T03:19:15Z",
       "side": 1,
       "message": "go/java-practices/preconditions#npe and go/ej3e-72 recommend throwing a `NullPointerException` in this case.",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 46
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30803e7_eb6f8c6d",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-09T21:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c7e0d7f_e2bcd08b",
       "range": {
         "startLine": 196,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e5fece_3411a83d",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-09T21:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411ea522_6cc3a304",
+      "range": {
+        "startLine": 218,
+        "startChar": 26,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93409c80_64ea366e",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26811c5b_56f42e7d",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-09T21:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93409c80_64ea366e",
+      "range": {
+        "startLine": 222,
+        "startChar": 38,
+        "endLine": 222,
+        "endChar": 43
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d55fa0_cdd06c02",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-09T03:19:15Z",
       "side": 1,
       "message": "`am -h` shows\n```\n-W: wait for launch to complete\n```\nunder `am start`. Does `launch` mean that Android has started the activity, or is it waiting for the `finishAndRemoveTask();` call?",
+      "range": {
+        "startLine": 236,
+        "startChar": 36,
+        "endLine": 236,
+        "endChar": 60
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a617774_71c046bb",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-09T21:29:39Z",
+      "side": 1,
+      "message": "Thank you for the catch! I believe it was just waiting for `launch` and I was just getting lucky. I updated the test to launch the app with a `UUID` (so it can tell various invocations of the app apart) and to poll logcat for a small number of attempts with a timeout between.",
+      "parentUuid": "98d55fa0_cdd06c02",
       "range": {
         "startLine": 236,
         "startChar": 36,
