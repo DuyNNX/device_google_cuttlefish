@@ -40,6 +40,7 @@ Result<HostToolTarget> HostToolTarget::Create(
       if (!FileExists(bin_path)) {
         continue;
       }
+      LOG(ERROR) << " Recording " << bin_name << " for " << op;
       op_to_impl_map[op] = OperationImplementation{.bin_name_ = bin_name};
     }
   }
@@ -104,6 +105,15 @@ Result<FlagInfo> HostToolTarget::GetFlagInfo(
   const auto& flag_uniq_ptr = supported_flags.at(request.flag_name_);
   FlagInfo copied(*flag_uniq_ptr);
   return copied;
+}
+
+Result<std::string> HostToolTarget::GetBinName(
+    const std::string& operation) const {
+  CF_EXPECT(Contains(op_to_impl_map_, operation),
+            "Operation \"" << operation << "\" is not supported by "
+                           << "the host tool target object at "
+                           << artifacts_path_);
+  return op_to_impl_map_.at(operation).bin_name_;
 }
 
 }  // namespace cuttlefish
