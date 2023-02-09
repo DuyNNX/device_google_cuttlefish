@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09ec3c3_e4f53003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-09T15:04:28Z",
+      "side": 1,
+      "message": "LGTM with one suggestion and one question",
+      "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213755c7_75c259ea",
+        "filename": "shared/minidroid/device.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-09T15:04:28Z",
+      "side": 1,
+      "message": "should we name it \"client_minidroid_rust_tokio\" instead, it would be more consistent with other names (e.g. \"client_minidroid_rust\")\n\nalso, please add a space before \u0027\\\u0027",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21dbd79_b04c94b1",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-09T15:04:28Z",
+      "side": 1,
+      "message": "have you tried to test it without wrapping it with \"async\" fn in the client code?\nWhen I tried to use it directly it seemed like it was executed immediately, even before calling .await on it",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
