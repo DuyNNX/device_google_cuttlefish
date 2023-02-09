@@ -76,13 +76,13 @@ DirectoryBuild::DirectoryBuild(std::vector<std::string> paths,
     : paths(std::move(paths)), target(std::move(target)), id("eng") {
   product = StringFromEnv("TARGET_PRODUCT", "");
 }
-
 BuildApi::BuildApi(HttpClient& http_client, CredentialSource* credential_source)
-    : BuildApi(http_client, credential_source, "") {}
+    : BuildApi(http_client, credential_source, std::chrono::seconds(0), "") {}
 
 BuildApi::BuildApi(HttpClient& http_client, CredentialSource* credential_source,
-                   std::string api_key)
-    : http_client(http_client),
+                   const std::chrono::seconds retry_period, std::string api_key)
+    : retry_period(retry_period),
+      http_client(http_client),
       credential_source(credential_source),
       api_key_(std::move(api_key)) {}
 
@@ -308,8 +308,7 @@ Result<void> BuildApi::ArtifactToFile(const DirectoryBuild& build,
 }
 
 Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
-                              const std::string& default_build_target,
-                              const std::chrono::seconds& retry_period) {
+                              const std::string& default_build_target) {
   if (arg.find(':') != std::string::npos) {
     std::vector<std::string> dirs = android::base::Split(arg, ":");
     std::string id = dirs.back();
@@ -341,11 +340,11 @@ Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
   CF_EXPECT(status != "",
             proposed_build << " is not a valid branch or build id.");
   LOG(INFO) << "Status for build " << proposed_build << " is " << status;
-  while (retry_period != std::chrono::seconds::zero() &&
+  while (build_api.retry_period != std::chrono::seconds::zero() &&
          !StatusIsTerminal(status)) {
     LOG(INFO) << "Status is \"" << status << "\". Waiting for "
-              << retry_period.count() << " seconds.";
-    std::this_thread::sleep_for(retry_period);
+              << build_api.retry_period.count() << " seconds.";
+    std::this_thread::sleep_for(build_api.retry_period);
     status = CF_EXPECT(build_api.BuildStatus(proposed_build));
   }
   LOG(INFO) << "Status for build " << proposed_build << " is " << status;
