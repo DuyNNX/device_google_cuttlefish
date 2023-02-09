@@ -42,6 +42,15 @@ bool StatusIsTerminal(const std::string& status) {
   return terminal_statuses.count(status) > 0;
 }
 
+bool ArtifactsContains(const std::vector<Artifact>& artifacts,
+                       const std::string& name) {
+  for (const auto& artifact : artifacts) {
+    if (artifact.Name() == name) {
+      return true;
+    }
+  }
+  return false;
+}
 }  // namespace
 
 Artifact::Artifact(const Json::Value& json_artifact) {
@@ -76,13 +85,13 @@ DirectoryBuild::DirectoryBuild(std::vector<std::string> paths,
     : paths(std::move(paths)), target(std::move(target)), id("eng") {
   product = StringFromEnv("TARGET_PRODUCT", "");
 }
-
 BuildApi::BuildApi(HttpClient& http_client, CredentialSource* credential_source)
-    : BuildApi(http_client, credential_source, "") {}
+    : BuildApi(http_client, credential_source, std::chrono::seconds(0), "") {}
 
 BuildApi::BuildApi(HttpClient& http_client, CredentialSource* credential_source,
-                   std::string api_key)
-    : http_client(http_client),
+                   const std::chrono::seconds retry_period, std::string api_key)
+    : retry_period(retry_period),
+      http_client(http_client),
       credential_source(credential_source),
       api_key_(std::move(api_key)) {}
 
@@ -307,9 +316,30 @@ Result<void> BuildApi::ArtifactToFile(const DirectoryBuild& build,
                                              << build << "\"");
 }
 
+Result<std::string> BuildApi::DownloadFile(const Build& build,
+                                           const std::string& target_directory,
+                                           const std::string& artifact_name) {
+  auto artifact_result =
+      std::visit([this, &artifact_name](
+                     auto& arg) { return Artifacts(arg, artifact_name); },
+                 build);
+  std::vector<Artifact> artifacts = CF_EXPECT(std::move(artifact_result));
+  CF_EXPECT(ArtifactsContains(artifacts, artifact_name),
+            "Target " << build << " did not have " << artifact_name);
+  std::string target_filepath = target_directory + "/" + artifact_name;
+  auto result = std::visit(
+      [this, &artifact_name, &target_filepath](auto&& arg) {
+        return ArtifactToFile(arg, artifact_name, target_filepath);
+      },
+      build);
+  CF_EXPECT(std::move(result), "Unable to download " << build << ":"
+                                                     << artifact_name << " to "
+                                                     << target_filepath;);
+  return {target_filepath};
+}
+
 Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
-                              const std::string& default_build_target,
-                              const std::chrono::seconds& retry_period) {
+                              const std::string& default_build_target) {
   if (arg.find(':') != std::string::npos) {
     std::vector<std::string> dirs = android::base::Split(arg, ":");
     std::string id = dirs.back();
@@ -341,11 +371,11 @@ Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
   CF_EXPECT(status != "",
             proposed_build << " is not a valid branch or build id.");
   LOG(INFO) << "Status for build " << proposed_build << " is " << status;
-  while (retry_period != std::chrono::seconds::zero() &&
+  while (build_api.retry_period != std::chrono::seconds::zero() &&
          !StatusIsTerminal(status)) {
     LOG(INFO) << "Status is \"" << status << "\". Waiting for "
-              << retry_period.count() << " seconds.";
-    std::this_thread::sleep_for(retry_period);
+              << build_api.retry_period.count() << " seconds.";
+    std::this_thread::sleep_for(build_api.retry_period);
     status = CF_EXPECT(build_api.BuildStatus(proposed_build));
   }
   LOG(INFO) << "Status for build " << proposed_build << " is " << status;
