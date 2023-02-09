@@ -22,6 +22,53 @@
       },
       "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d98b155_1da73bda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:54Z",
+      "side": 1,
+      "message": "go/cf-location-ui is a document by @moelsherif@google.com on how to use the `cvd_update_location` and `cvd_import_locations` tools which are gnss clients.\n\nA good place to start to reverse engineer a test case would be the [`cvd_update_location` source](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd_update_location/main.cc;l\u003d56;drc\u003db307299d81871ff49a182d422eed124b17476b58) which constructs a single proto message to update the location.\n\nCherry-picking the CL onto an internal branch or using a presubmit prebuilt for an internal branch will help validate that the command worked successfully by using Google Maps.",
+      "parentUuid": "7a37d85c_6e833e73",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c715e545_d3d241e4",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:54Z",
+      "side": 1,
+      "message": "nit: indented extra level",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 4
+      },
+      "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
