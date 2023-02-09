@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b1df87_b7351ff2",
+        "filename": "host/libs/web/credential_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T22:05:48Z",
+      "side": 1,
+      "message": "Can this part be removed entirely? It doesn\u0027t look like `token_response` is being used for anything now.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 67
+      },
+      "revId": "37e9cce0f4e4608e0cf22893dc4f7e4f0d78c32c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
