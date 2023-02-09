@@ -18,6 +18,33 @@
 #include <string>
 #include <vector>
 
-std::vector<std::string> ExtractImages(const std::string& archive,
-                                       const std::string& target_directory,
-                                       const std::vector<std::string>& images);
+#include "common/libs/utils/result.h"
+
+// TODO CJR:  consider moving all of this to archive.h/cc and deleting this file
+namespace cuttlefish {
+
+Result<std::vector<std::string>> ExtractImages(
+    const std::string& archive, const std::string& target_directory,
+    const std::vector<std::string>& images, const bool keep_archive);
+
+Result<std::vector<std::string>> ExtractImages(
+    const std::string& archive, const std::string& target_directory,
+    const std::vector<std::string>& images);
+
+Result<std::string> ExtractImage(const std::string& archive,
+                                 const std::string& target_directory,
+                                 const std::string& image,
+                                 const bool keep_archive);
+
+Result<std::string> ExtractImage(const std::string& archive,
+                                 const std::string& target_directory,
+                                 const std::string& image);
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory,
+    const bool keep_archive);
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory);
+
+}  // namespace cuttlefish
