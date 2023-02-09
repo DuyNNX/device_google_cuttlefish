@@ -18,6 +18,26 @@
 #include <string>
 #include <vector>
 
+#include "common/libs/utils/result.h"
+
+namespace cuttlefish {
+
 std::vector<std::string> ExtractImages(const std::string& archive,
                                        const std::string& target_directory,
                                        const std::vector<std::string>& images);
+
+std::vector<std::string> ExtractImages(const std::string& archive,
+                                       const std::string& target_directory,
+                                       const std::vector<std::string>& images,
+                                       const bool keep_archives);
+
+Result<void> ExtractImageAndRename(const std::string& archive_file,
+                                   const std::string& target_directory,
+                                   const std::string& image_name,
+                                   const std::string& target_image_name);
+
+Result<std::vector<std::string>> ExtractArchiveContents(
+    const std::string& archive_path, const std::string& target_directory,
+    const bool keep_downloaded_archives);
+
+}  // namespace cuttlefish

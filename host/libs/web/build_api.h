@@ -82,7 +82,8 @@ std::ostream& operator<<(std::ostream&, const Build&);
 class BuildApi {
  public:
   BuildApi(HttpClient&, CredentialSource*);
-  BuildApi(HttpClient&, CredentialSource*, std::string api_key);
+  BuildApi(HttpClient&, CredentialSource*,
+           const std::chrono::seconds retry_period, std::string api_key);
   ~BuildApi() = default;
 
   Result<std::string> LatestBuildId(const std::string& branch,
@@ -92,33 +93,53 @@ class BuildApi {
 
   Result<std::string> ProductName(const DeviceBuild&);
 
-  Result<std::vector<Artifact>> Artifacts(const DeviceBuild& build,
-                                          const std::string& artifact_filename);
-
   Result<void> ArtifactToCallback(const DeviceBuild& build,
                                   const std::string& artifact,
                                   HttpClient::DataCallback callback);
+
+  Result<std::string> DownloadFile(const Build& build,
+                                   const std::string& target_directory,
+                                   const std::string& artifact_name);
+
+  Result<std::string> DownloadFileWithBackup(
+      const Build& build, const std::string& target_directory,
+      const std::string& target_filename, const std::string& artifact_name,
+      const std::string& backup_artifact_name);
+
+  // TODO CJR:  Unsure if I like this usage since ArtifactToBuild is a static
+  // method
+  //  give it some thought, maybe I move it back when I refactor to do all the
+  //  `ArgumentToBuild` calls at once
+  //  or, maybe I make ArgumentToBuild a BuildApi:: method to privatize this var
+  std::chrono::seconds retry_period;
+
+ private:
+  Result<std::vector<std::string>> Headers();
+
+  Result<std::vector<Artifact>> Artifacts(
+      const DeviceBuild& build,
+      const std::vector<std::string> artifact_filenames);
+
+  Result<std::vector<Artifact>> Artifacts(const DirectoryBuild& build,
+                                          const std::vector<std::string>);
+
+  Result<std::vector<Artifact>> Artifacts(
+      const Build& build, const std::vector<std::string> artifact_filenames) {
+    auto res = std::visit(
+        [this, &artifact_filenames](auto&& arg) {
+          return Artifacts(arg, artifact_filenames);
+        },
+        build);
+    return CF_EXPECT(std::move(res));
+  }
 
   Result<void> ArtifactToFile(const DeviceBuild& build,
                               const std::string& artifact,
                               const std::string& path);
 
-  Result<std::vector<Artifact>> Artifacts(const DirectoryBuild& build,
-                                          const std::string& artifact_filename);
-
   Result<void> ArtifactToFile(const DirectoryBuild& build,
                               const std::string& artifact,
                               const std::string& path);
-
-  Result<std::vector<Artifact>> Artifacts(
-      const Build& build, const std::string& artifact_filename) {
-    auto res = std::visit(
-        [this, &artifact_filename](auto&& arg) {
-          return Artifacts(arg, artifact_filename);
-        },
-        build);
-    return CF_EXPECT(std::move(res));
-  }
 
   Result<void> ArtifactToFile(const Build& build, const std::string& artifact,
                               const std::string& path) {
@@ -131,16 +152,12 @@ class BuildApi {
     return {};
   }
 
- private:
-  Result<std::vector<std::string>> Headers();
-
   HttpClient& http_client;
   CredentialSource* credential_source;
   std::string api_key_;
 };
 
 Result<Build> ArgumentToBuild(BuildApi& api, const std::string& arg,
-                              const std::string& default_build_target,
-                              const std::chrono::seconds& retry_period);
+                              const std::string& default_build_target);
 
 }  // namespace cuttlefish
