@@ -31,6 +31,7 @@ cc_library_host_static {
         "launch_cvd_parser.cpp",
         "fetch_cvd_parser.cpp",
         "load_configs_parser.cpp",
+        "cli_override.cpp",
     ],
     static_libs: [
         "libprotobuf-cpp-full",

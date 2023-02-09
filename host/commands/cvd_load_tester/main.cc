@@ -21,6 +21,8 @@
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
+#include "host/commands/cvd/parser/cf_configs_common.h"
+#include "host/commands/cvd/parser/cli_override.h"
 #include "host/commands/cvd/parser/load_configs_parser.h"
 
 DEFINE_string(config_file_path, "", "config file path for default configs");
