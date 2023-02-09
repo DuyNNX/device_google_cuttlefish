@@ -26,6 +26,8 @@
 #include <iterator>
 #include <string>
 #include <thread>
+#include <tuple>
+#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
@@ -35,6 +37,7 @@
 #include "common/libs/utils/archive.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/fetcher_config.h"
@@ -42,53 +45,126 @@
 #include "host/libs/web/credential_source.h"
 #include "host/libs/web/install_zip.h"
 
-namespace {
-
-const std::string DEFAULT_BRANCH = "aosp-master";
-const std::string DEFAULT_BUILD_TARGET = "aosp_cf_x86_64_phone-userdebug";
-}  // namespace
-
 using cuttlefish::CurrentDirectory;
 
-DEFINE_string(api_key, "", "API key for the Android Build API");
-DEFINE_string(default_build, DEFAULT_BRANCH + "/" + DEFAULT_BUILD_TARGET,
-              "source for the cuttlefish build to use (vendor.img + host)");
-DEFINE_string(system_build, "", "source for system.img and product.img");
-DEFINE_string(kernel_build, "", "source for the kernel or gki target");
-DEFINE_string(boot_build, "", "source for the boot or gki target");
-DEFINE_string(boot_artifact, "", "name of the boot image in boot_build");
-DEFINE_string(bootloader_build, "", "source for the bootloader target");
-DEFINE_string(otatools_build, "", "source for the host ota tools");
+// TODO CJR:  revisit namespace usage, I should probably shuffle around a bit
+namespace {
 
-DEFINE_bool(download_img_zip, true, "Whether to fetch the -img-*.zip file.");
-DEFINE_bool(download_target_files_zip, false,
-            "Whether to fetch the "
-            "-target_files-*.zip file.");
+const mode_t RWX_ALL_MODE = S_IRWXU | S_IRWXG | S_IRWXO;
+const std::string DEFAULT_BRANCH = "aosp-master";
+const std::string DEFAULT_BUILD_TARGET = "aosp_cf_x86_64_phone-userdebug";
 
-DEFINE_string(credential_source, "", "Build API credential source");
-DEFINE_string(directory, CurrentDirectory(),
-              "Target directory to fetch "
-              "files into");
-DEFINE_bool(run_next_stage, false,
-            "Continue running the device through the next stage.");
-DEFINE_string(wait_retry_period, "20",
-              "Retry period for pending builds given "
-              "in seconds. Set to 0 to not wait.");
-DEFINE_bool(keep_downloaded_archives, false, "Keep downloaded zip/tar.");
+struct BuildSourceFlags {
+  std::string default_build = DEFAULT_BRANCH + "/" + DEFAULT_BUILD_TARGET;
+  std::string system_build = "";
+  std::string kernel_build = "";
+  std::string boot_build = "";
+  std::string boot_artifact = "";
+  std::string bootloader_build = "";
+  std::string otatools_build = "";
+};
+
+struct LogicFlags {
+  std::string target_directory = CurrentDirectory();
+  bool download_img_zip = true;
+  bool download_target_files_zip = false;
+  bool keep_downloaded_archives = false;
+  bool run_next_stage = false;
+};
+
+struct BuildApiFlags {
+  std::string api_key = "";
+  std::string credential_source = "";
+  std::string wait_retry_period = "20";
+  bool external_dns_resolver =
 #ifdef __BIONIC__
-DEFINE_bool(external_dns_resolver, true,
-            "Use an out-of-process mechanism to resolve DNS queries");
+      true;
 #else
-DEFINE_bool(external_dns_resolver, false,
-            "Use an out-of-process mechanism to resolve DNS queries");
+      false;
 #endif
+};
+}  // namespace
+
+// TODO CJR:  Result wrap and CF_EXPECT ParseFlags call
+std::tuple<BuildSourceFlags, LogicFlags, BuildApiFlags> GetFlagValues(
+    int argc, char** argv) {
+  BuildSourceFlags build_source_flags;
+  LogicFlags logic_flags;
+  BuildApiFlags build_api_flags;
+  std::vector<cuttlefish::Flag> flags;
+
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("default_build",
+                                   build_source_flags.default_build)
+          .Help("source for the cuttlefish build to use (vendor.img + host)"));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag(
+                         "system_build", build_source_flags.system_build)
+                         .Help("source for system.img and product.img"));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag(
+                         "kernel_build", build_source_flags.kernel_build)
+                         .Help("source for the kernel or gki target"));
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("boot_build", build_source_flags.boot_build)
+          .Help("source for the boot or gki target"));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag(
+                         "boot_artifact", build_source_flags.boot_artifact)
+                         .Help("name of the boot image in boot_build"));
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("bootloader_build",
+                                   build_source_flags.bootloader_build)
+          .Help("source for the bootloader target"));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag(
+                         "otatools_build", build_source_flags.otatools_build)
+                         .Help("source for the host ota tools"));
+
+  flags.emplace_back(cuttlefish::GflagsCompatFlag("target_directory",
+                                                  logic_flags.target_directory)
+                         .Help("Target directory to fetch files into."));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag("download_img_zip",
+                                                  logic_flags.download_img_zip)
+                         .Help("Whether to fetch the -img-*.zip file."));
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("download_target_files_zip",
+                                   logic_flags.download_target_files_zip)
+          .Help("Whether to fetch the -target_files-*.zip file."));
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("keep_downloaded_archives",
+                                   logic_flags.keep_downloaded_archives)
+          .Help("Keep downloaded zip/tar."));
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("run_next_stage", logic_flags.run_next_stage)
+          .Help("Continue running the device through the next stage."));
+
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("api_key", build_api_flags.api_key)
+          .Help("API key ofr the Android Build API"));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag(
+                         "credential_source", build_api_flags.credential_source)
+                         .Help("Build API credential source"));
+  flags.emplace_back(cuttlefish::GflagsCompatFlag(
+                         "wait_retry_period", build_api_flags.wait_retry_period)
+                         .Help("Retry period for pending builds given in "
+                               "seconds. Set to 0 to not wait."));
+  flags.emplace_back(
+      cuttlefish::GflagsCompatFlag("external_dns_resolver",
+                                   build_api_flags.external_dns_resolver)
+          .Help("Use an out-of-process mechanism to resolve DNS queries"));
+  // TODO CJR:  should I add this line?
+  // flags.emplace_back(UnexpectedArgumentGuard());
+
+  std::vector<std::string> args =
+      cuttlefish::ArgsToVec(argc - 2, argv + 1);  // skip argv[0]
+  // TODO CJR:  CF_EXPECT this call
+  cuttlefish::ParseFlags(flags, args);
+  return {build_source_flags, logic_flags, build_api_flags};
+}
 
 namespace cuttlefish {
 namespace {
 
 const std::string HOST_TOOLS = "cvd-host_package.tar.gz";
 const std::string OTA_TOOLS = "otatools.zip";
-const std::string OTA_TOOLS_DIR = "/otatools/";
+const std::string OTA_TOOLS_DIR = "/otatools";
 
 static bool ArtifactsContains(const std::vector<Artifact>& artifacts,
                               const std::string& name) {
@@ -98,6 +174,42 @@ static bool ArtifactsContains(const std::vector<Artifact>& artifacts,
     }
   }
   return false;
+}
+
+// TODO CJR:  maybe move this logic into install_zip.h/cc due to similar aims
+Result<std::vector<std::string>> ExtractArchiveContents(
+    std::string archive_path, std::string target_directory,
+    bool keep_downloaded_archives) {
+  Archive archive(archive_path);
+  CF_EXPECT(archive.ExtractAll(target_directory),
+            "Could not extract \"" << archive_path << "\" to \""
+                                   << target_directory << "\"");
+  std::vector<std::string> files = archive.Contents();
+  for (auto& file : files) {
+    file = target_directory + "/" + file;
+  }
+  // TODO CJR:  is this conditional correct when keep is true?
+  //            wouldn't we want the file on the list?
+  if (!keep_downloaded_archives && unlink(archive_path.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << archive_path;
+    files.push_back(archive_path);
+  }
+  return files;
+}
+
+// TODO CJR:  maybe move this as a helper for the BuildApi?
+Result<std::string> DownloadFromBuildApi(BuildApi& build_api,
+                                         const Build& build,
+                                         const std::string& target_directory,
+                                         const std::string& artifact_name) {
+  auto artifacts = CF_EXPECT(build_api.Artifacts(build, artifact_name));
+  CF_EXPECT(ArtifactsContains(artifacts, artifact_name),
+            "Target " << build << " did not have " << artifact_name);
+  std::string target_filepath = target_directory + "/" + artifact_name;
+  CF_EXPECT(build_api.ArtifactToFile(build, artifact_name, target_filepath),
+            "Unable to download " << build << ":" << artifact_name << " to "
+                                  << target_filepath);
+  return {target_filepath};
 }
 
 /** Returns the name of one of the artifact target zip files.
@@ -112,30 +224,18 @@ std::string GetBuildZipName(const Build& build, const std::string& name) {
   return product + "-" + name + "-" + id + ".zip";
 }
 
-Result<std::string> DownloadImageZip(BuildApi& build_api, const Build& build,
-                                     const std::string& target_directory) {
-  std::string img_zip_name = GetBuildZipName(build, "img");
-  auto artifacts = CF_EXPECT(build_api.Artifacts(build, img_zip_name));
-  CF_EXPECT(ArtifactsContains(artifacts, img_zip_name),
-            "Target " << build << " did not have " << img_zip_name);
-  std::string local_path = target_directory + "/" + img_zip_name;
-  CF_EXPECT(build_api.ArtifactToFile(build, img_zip_name, local_path),
-            "Unable to download " << build << ":" << img_zip_name << " to "
-                                  << local_path);
-  return local_path;
-}
-
 Result<std::vector<std::string>> DownloadImages(
     BuildApi& build_api, const Build& build,
-    const std::string& target_directory,
-    const std::vector<std::string>& images) {
-  std::string local_path =
-      CF_EXPECT(DownloadImageZip(build_api, build, target_directory));
+    const std::string& target_directory, const std::vector<std::string>& images,
+    const bool keep_downloaded_archives) {
+  std::string img_zip_name = GetBuildZipName(build, "img");
+  std::string local_path = CF_EXPECT(
+      DownloadFromBuildApi(build_api, build, target_directory, img_zip_name));
 
   std::vector<std::string> files =
       ExtractImages(local_path, target_directory, images);
   CF_EXPECT(!files.empty(), "Could not extract " << local_path);
-  if (!FLAGS_keep_downloaded_archives && unlink(local_path.c_str()) != 0) {
+  if (!keep_downloaded_archives && unlink(local_path.c_str()) != 0) {
     LOG(ERROR) << "Could not delete " << local_path;
     files.push_back(local_path);
   }
@@ -144,117 +244,58 @@ Result<std::vector<std::string>> DownloadImages(
 
 Result<std::vector<std::string>> DownloadImages(
     BuildApi& build_api, const Build& build,
-    const std::string& target_directory) {
-  return DownloadImages(build_api, build, target_directory, {});
-}
-
-Result<std::vector<std::string>> DownloadTargetFiles(
-    BuildApi& build_api, const Build& build,
-    const std::string& target_directory) {
-  std::string target_files_name = GetBuildZipName(build, "target_files");
-  auto artifacts = CF_EXPECT(build_api.Artifacts(build, target_files_name));
-  CF_EXPECT(ArtifactsContains(artifacts, target_files_name),
-            "Target " << build << " did not have " << target_files_name);
-  std::string local_path = target_directory + "/" + target_files_name;
-  CF_EXPECT(build_api.ArtifactToFile(build, target_files_name, local_path),
-            "Unable to download " << build << ":" << target_files_name << " to "
-                                  << local_path);
-  return {{local_path}};
+    const std::string& target_directory, const bool keep_downloaded_archives) {
+  return DownloadImages(build_api, build, target_directory, {},
+                        keep_downloaded_archives);
 }
 
 Result<std::vector<std::string>> DownloadHostPackage(
     BuildApi& build_api, const Build& build,
-    const std::string& target_directory) {
-  auto artifacts = CF_EXPECT(build_api.Artifacts(build, HOST_TOOLS));
-  CF_EXPECT(ArtifactsContains(artifacts, HOST_TOOLS),
-            "Target " << build << " did not have \"" << HOST_TOOLS << "\"");
-  std::string local_path = target_directory + "/" + HOST_TOOLS;
+    const std::string& target_directory, const bool keep_downloaded_archives) {
+  std::string local_path = CF_EXPECT(
+      DownloadFromBuildApi(build_api, build, target_directory, HOST_TOOLS));
 
-  CF_EXPECT(build_api.ArtifactToFile(build, HOST_TOOLS, local_path),
-            "Unable to download " << build << ":" << HOST_TOOLS << " to "
-                                  << local_path);
+  // TODO CJR:  no EnsureDirectoryExists call because it is done at the
+  // top-level
+  //  perhaps, I could move it here?  Or maybe it applies to multiple downloads
+  //  and then I should do all of my ensuring together at the top-level?
+  //  Then again, maybe the OTAtools portion is conditional
 
-  Archive archive(local_path);
-  CF_EXPECT(archive.ExtractAll(target_directory),
-            "Could not extract \"" << local_path << "\" to \""
-                                   << target_directory << "\"");
-  std::vector<std::string> files = archive.Contents();
-  for (auto& file : files) {
-    file = target_directory + "/" + file;
-  }
-  if (!FLAGS_keep_downloaded_archives && unlink(local_path.c_str()) != 0) {
-    LOG(ERROR) << "Could not delete " << local_path;
-    files.push_back(local_path);
-  }
-  return files;
+  return ExtractArchiveContents(local_path, target_directory,
+                                keep_downloaded_archives);
 }
 
 Result<std::vector<std::string>> DownloadOtaTools(
     BuildApi& build_api, const Build& build,
     const std::string& target_directory) {
-  auto artifacts = CF_EXPECT(build_api.Artifacts(build, OTA_TOOLS));
-  CF_EXPECT(ArtifactsContains(artifacts, OTA_TOOLS),
-            "Target " << build << " did not have " << OTA_TOOLS);
-  std::string local_path = target_directory + "/" + OTA_TOOLS;
-
-  CF_EXPECT(build_api.ArtifactToFile(build, OTA_TOOLS, local_path),
-            "Unable to download " << build << ":" << OTA_TOOLS << " to "
-                                  << local_path);
+  std::string local_path = CF_EXPECT(
+      DownloadFromBuildApi(build_api, build, target_directory, OTA_TOOLS));
 
   std::string otatools_dir = target_directory + OTA_TOOLS_DIR;
-  if (!DirectoryExists(otatools_dir)) {
-    CF_EXPECT(
-        mkdir(otatools_dir.c_str(), 0777) == 0,
-        "Could not create \"" << otatools_dir << "\": " << strerror(errno));
-  }
-  Archive archive(local_path);
-  CF_EXPECT(archive.ExtractAll(otatools_dir), "Failed to extract \""
-                                                  << local_path << "\" to \""
-                                                  << otatools_dir << "\"");
-  std::vector<std::string> files = archive.Contents();
-  for (auto& file : files) {
-    file = target_directory + OTA_TOOLS_DIR + file;
-  }
-  files.push_back(local_path);
-  return files;
-}
-
-Result<std::string> DownloadMiscInfo(BuildApi& build_api, Build& build,
-                                     const std::string& specified_artifact,
-                                     const std::string& target_dir) {
-  std::string target_misc_info = target_dir + "/misc_info.txt";
-  const std::string& misc_info_artifact =
-      specified_artifact != "" ? specified_artifact : "misc_info.txt";
-  auto artifacts = CF_EXPECT(build_api.Artifacts(build, misc_info_artifact));
-  CF_EXPECT(ArtifactsContains(artifacts, misc_info_artifact),
-            "Failed to find misc_info.txt from build artifacts");
-  CF_EXPECT(
-      build_api.ArtifactToFile(build, misc_info_artifact, target_misc_info),
-      "Could not download " << build << ":" << misc_info_artifact << " to "
-                            << target_misc_info);
-  return {target_misc_info};
+  CF_EXPECT(EnsureDirectoryExists(otatools_dir, RWX_ALL_MODE),
+            "Could not create \"" << otatools_dir << "\": " << strerror(errno));
+  // TODO CJR:  no notion of keep or delete archive prior to this change
+  //            I should verify
+  return ExtractArchiveContents(local_path, otatools_dir, false);
 }
 
 Result<std::vector<std::string>> DownloadBoot(
     BuildApi& build_api, Build& build, const std::string& specified_artifact,
-    const std::string& target_dir) {
+    const std::string& target_dir, const bool keep_downloaded_archives) {
   std::string target_boot = target_dir + "/boot.img";
   const std::string& boot_artifact =
       specified_artifact != "" ? specified_artifact : "boot.img";
   if (specified_artifact != "") {
-    auto artifacts = CF_EXPECT(build_api.Artifacts(build, boot_artifact));
-    if (ArtifactsContains(artifacts, boot_artifact)) {
-      CF_EXPECT(build_api.ArtifactToFile(build, boot_artifact, target_boot),
-                "Could not download " << build << ":" << boot_artifact << " to "
-                                      << target_boot);
-      return {{target_boot}};
-    }
+    target_boot = CF_EXPECT(
+        DownloadFromBuildApi(build_api, build, target_dir, boot_artifact));
+    return {{target_boot}};
     LOG(INFO) << "Find " << boot_artifact << " in the img zip";
   }
 
   std::vector<std::string> files{target_boot};
-  std::string img_zip =
-      CF_EXPECT(DownloadImageZip(build_api, build, target_dir));
+  std::string img_zip_name = GetBuildZipName(build, "img");
+  std::string img_zip = CF_EXPECT(
+      DownloadFromBuildApi(build_api, build, target_dir, img_zip_name));
   std::vector<std::string> extracted_boot =
       ExtractImages(img_zip, target_dir, {boot_artifact});
   CF_EXPECT(!extracted_boot.empty(),
@@ -273,7 +314,7 @@ Result<std::vector<std::string>> DownloadBoot(
     LOG(INFO) << "No vendor_boot.img in the img zip.";
   }
 
-  if (!FLAGS_keep_downloaded_archives && unlink(img_zip.c_str()) != 0) {
+  if (!keep_downloaded_archives && unlink(img_zip.c_str()) != 0) {
     LOG(ERROR) << "Could not delete " << img_zip;
   }
   return files;
@@ -344,9 +385,10 @@ std::unique_ptr<CredentialSource> TryOpenServiceAccountFile(
 
 Result<void> ProcessHostPackage(BuildApi& build_api, const Build& default_build,
                                 const std::string& target_dir,
-                                FetcherConfig* config) {
-  std::vector<std::string> host_package_files =
-      CF_EXPECT(DownloadHostPackage(build_api, default_build, target_dir));
+                                FetcherConfig* config,
+                                const bool keep_downloaded_archives) {
+  std::vector<std::string> host_package_files = CF_EXPECT(DownloadHostPackage(
+      build_api, default_build, target_dir, keep_downloaded_archives));
   CF_EXPECT(!host_package_files.empty(),
             "Could not download host package for " << default_build);
   CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
@@ -354,12 +396,53 @@ Result<void> ProcessHostPackage(BuildApi& build_api, const Build& default_build,
   return {};
 }
 
+BuildApi GetBuildApi(const BuildApiFlags& flags) {
+  auto resolver =
+      flags.external_dns_resolver ? GetEntDnsResolve : NameResolver();
+  auto curl = HttpClient::CurlClient(resolver);
+  auto retrying_http_client = HttpClient::ServerErrorRetryClient(
+      *curl, 10, std::chrono::milliseconds(5000));
+  std::unique_ptr<CredentialSource> credential_source;
+  if (auto crds = TryOpenServiceAccountFile(*curl, flags.credential_source)) {
+    credential_source = std::move(crds);
+  } else if (flags.credential_source == "gce") {
+    credential_source =
+        GceMetadataCredentialSource::make(*retrying_http_client);
+  } else if (flags.credential_source == "") {
+    std::string file = StringFromEnv("HOME", ".") + "/.acloud_oauth2.dat";
+    LOG(VERBOSE) << "Probing acloud credentials at " << file;
+    if (FileExists(file)) {
+      std::ifstream stream(file);
+      auto attempt_load =
+          RefreshCredentialSource::FromOauth2ClientFile(*curl, stream);
+      if (attempt_load.ok()) {
+        credential_source.reset(
+            new RefreshCredentialSource(std::move(*attempt_load)));
+      } else {
+        LOG(VERBOSE) << "Failed to load acloud credentials: "
+                     << attempt_load.error().Trace();
+      }
+    } else {
+      LOG(INFO) << "\"" << file << "\" missing, running without credentials";
+    }
+  } else {
+    credential_source = FixedCredentialSource::make(flags.credential_source);
+  }
+  // TODO CJR:  convert stoi to android parsing method with error checking
+  // or maybe make it an int flag and handle that earlier
+  // TODO CJR:  move this type of conversion into the flag parsing
+  auto retry_period = std::chrono::seconds(stoi(flags.wait_retry_period));
+  return BuildApi(*retrying_http_client, credential_source.get(), retry_period,
+                  flags.api_key);
+}
+
 }  // namespace
 
 Result<void> FetchCvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   gflags::SetUsageMessage(USAGE_MESSAGE);
-  gflags::ParseCommandLineFlags(&argc, &argv, true);
+  const auto [build_source_flags, logic_flags, build_api_flags] =
+      GetFlagValues(argc, argv);
 
   FetcherConfig config;
   config.RecordFlags();
@@ -370,67 +453,33 @@ Result<void> FetchCvdMain(int argc, char** argv) {
   setenv("ANDROID_ROOT", "/", /* overwrite */ 0);
 #endif
 
-  std::string target_dir = AbsolutePath(FLAGS_directory);
-  if (!DirectoryExists(target_dir)) {
-    CF_EXPECT(mkdir(target_dir.c_str(), 0777) == 0,
-              "mkdir(" << target_dir << ", 0777) failed: " << strerror(errno));
-  }
-  std::string target_dir_slash = target_dir;
-  std::chrono::seconds retry_period(std::stoi(FLAGS_wait_retry_period));
+  std::string target_dir = AbsolutePath(logic_flags.target_directory);
+  CF_EXPECT(EnsureDirectoryExists(target_dir, RWX_ALL_MODE),
+            "Could not create \"" << target_dir << "\": " << strerror(errno));
 
   curl_global_init(CURL_GLOBAL_DEFAULT);
   {
-    auto resolver =
-        FLAGS_external_dns_resolver ? GetEntDnsResolve : NameResolver();
-    auto curl = HttpClient::CurlClient(resolver);
-    auto retrying_http_client = HttpClient::ServerErrorRetryClient(
-        *curl, 10, std::chrono::milliseconds(5000));
-    std::unique_ptr<CredentialSource> credential_source;
-    if (auto crds = TryOpenServiceAccountFile(*curl, FLAGS_credential_source)) {
-      credential_source = std::move(crds);
-    } else if (FLAGS_credential_source == "gce") {
-      credential_source =
-          GceMetadataCredentialSource::make(*retrying_http_client);
-    } else if (FLAGS_credential_source == "") {
-      std::string file = StringFromEnv("HOME", ".") + "/.acloud_oauth2.dat";
-      LOG(VERBOSE) << "Probing acloud credentials at " << file;
-      if (FileExists(file)) {
-        std::ifstream stream(file);
-        auto attempt_load =
-            RefreshCredentialSource::FromOauth2ClientFile(*curl, stream);
-        if (attempt_load.ok()) {
-          credential_source.reset(
-              new RefreshCredentialSource(std::move(*attempt_load)));
-        } else {
-          LOG(VERBOSE) << "Failed to load acloud credentials: "
-                       << attempt_load.error().Trace();
-        }
-      } else {
-        LOG(INFO) << "\"" << file << "\" missing, running without credentials";
-      }
-    } else {
-      credential_source = FixedCredentialSource::make(FLAGS_credential_source);
-    }
-    BuildApi build_api(*retrying_http_client, credential_source.get(),
-                       FLAGS_api_key);
+    BuildApi build_api = GetBuildApi(build_api_flags);
 
     auto default_build = CF_EXPECT(ArgumentToBuild(
-        build_api, FLAGS_default_build, DEFAULT_BUILD_TARGET, retry_period));
+        build_api, build_source_flags.default_build, DEFAULT_BUILD_TARGET));
 
     auto process_pkg_ret =
         std::async(std::launch::async, ProcessHostPackage, std::ref(build_api),
-                   std::cref(default_build), std::cref(target_dir), &config);
+                   std::cref(default_build), std::cref(target_dir), &config,
+                   std::cref(logic_flags.keep_downloaded_archives));
 
-    if (FLAGS_system_build != "" || FLAGS_kernel_build != "" ||
-        FLAGS_otatools_build != "") {
+    if (build_source_flags.system_build != "" ||
+        build_source_flags.kernel_build != "" ||
+        build_source_flags.otatools_build != "") {
       auto ota_build = default_build;
-      if (FLAGS_otatools_build != "") {
-        ota_build =
-            CF_EXPECT(ArgumentToBuild(build_api, FLAGS_otatools_build,
-                                      DEFAULT_BUILD_TARGET, retry_period));
-      } else if (FLAGS_system_build != "") {
+      if (build_source_flags.otatools_build != "") {
+        ota_build = CF_EXPECT(ArgumentToBuild(build_api,
+                                              build_source_flags.otatools_build,
+                                              DEFAULT_BUILD_TARGET));
+      } else if (build_source_flags.system_build != "") {
         ota_build = CF_EXPECT(ArgumentToBuild(
-            build_api, FLAGS_system_build, DEFAULT_BUILD_TARGET, retry_period));
+            build_api, build_source_flags.system_build, DEFAULT_BUILD_TARGET));
       }
       std::vector<std::string> ota_tools_files =
           CF_EXPECT(DownloadOtaTools(build_api, ota_build, target_dir));
@@ -439,9 +488,10 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
                                  ota_tools_files, &config, target_dir));
     }
-    if (FLAGS_download_img_zip) {
+    if (logic_flags.download_img_zip) {
       std::vector<std::string> image_files =
-          CF_EXPECT(DownloadImages(build_api, default_build, target_dir));
+          CF_EXPECT(DownloadImages(build_api, default_build, target_dir,
+                                   logic_flags.keep_downloaded_archives));
       CF_EXPECT(!image_files.empty(),
                 "Could not download images for " << default_build);
       LOG(INFO) << "Adding img-zip files for default build";
@@ -451,27 +501,29 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
                                  image_files, &config, target_dir));
     }
-    if (FLAGS_system_build != "" || FLAGS_download_target_files_zip) {
+    if (build_source_flags.system_build != "" ||
+        logic_flags.download_target_files_zip) {
       std::string default_target_dir = target_dir + "/default";
       CF_EXPECT(mkdir(default_target_dir.c_str(),
                       S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) == 0,
                 "Could not create " << default_target_dir);
-      std::vector<std::string> target_files = CF_EXPECT(
-          DownloadTargetFiles(build_api, default_build, default_target_dir));
-      CF_EXPECT(!target_files.empty(),
-                "Could not download target files for " << default_build);
+      std::string target_files_name =
+          GetBuildZipName(default_build, "target_files");
+      std::vector<std::string> target_files = {CF_EXPECT(DownloadFromBuildApi(
+          build_api, default_build, default_target_dir, target_files_name))};
       LOG(INFO) << "Adding target files for default build";
       CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
                                  target_files, &config, target_dir));
     }
 
-    if (FLAGS_system_build != "") {
+    if (build_source_flags.system_build != "") {
       auto system_build = CF_EXPECT(ArgumentToBuild(
-          build_api, FLAGS_system_build, DEFAULT_BUILD_TARGET, retry_period));
+          build_api, build_source_flags.system_build, DEFAULT_BUILD_TARGET));
       bool system_in_img_zip = true;
-      if (FLAGS_download_img_zip) {
+      if (logic_flags.download_img_zip) {
         auto image_files = DownloadImages(build_api, system_build, target_dir,
-                                          {"system.img", "product.img"});
+                                          {"system.img", "product.img"},
+                                          logic_flags.keep_downloaded_archives);
         if (!image_files.ok() || image_files->empty()) {
           LOG(INFO)
               << "Could not find system image for " << system_build
@@ -489,10 +541,10 @@ Result<void> FetchCvdMain(int argc, char** argv) {
                       S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) == 0,
                 "Could not create \"" << system_target_dir
                                       << "\": " << strerror(errno));
-      std::vector<std::string> target_files = CF_EXPECT(
-          DownloadTargetFiles(build_api, system_build, system_target_dir));
-      CF_EXPECT(!target_files.empty(),
-                "Could not download target files for " << system_build);
+      std::string target_files_name =
+          GetBuildZipName(system_build, "target_files");
+      std::vector<std::string> target_files = {CF_EXPECT(DownloadFromBuildApi(
+          build_api, system_build, system_target_dir, target_files_name))};
       CF_EXPECT(AddFilesToConfig(FileSource::SYSTEM_BUILD, system_build,
                                  target_files, &config, target_dir));
       if (!system_in_img_zip) {
@@ -561,9 +613,9 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       }
     }
 
-    if (FLAGS_kernel_build != "") {
+    if (build_source_flags.kernel_build != "") {
       auto kernel_build = CF_EXPECT(ArgumentToBuild(
-          build_api, FLAGS_kernel_build, "kernel", retry_period));
+          build_api, build_source_flags.kernel_build, "kernel"));
 
       std::string local_path = target_dir + "/kernel";
       if (!build_api.ArtifactToFile(kernel_build, "bzImage", local_path).ok()) {
@@ -587,23 +639,24 @@ Result<void> FetchCvdMain(int argc, char** argv) {
                                  target_dir));
     }
 
-    if (FLAGS_boot_build != "") {
+    if (build_source_flags.boot_build != "") {
       auto boot_build = CF_EXPECT(ArgumentToBuild(
-          build_api, FLAGS_boot_build, "gki_x86_64-user", retry_period));
+          build_api, build_source_flags.boot_build, "gki_x86_64-user"));
       std::vector<std::string> boot_files = CF_EXPECT(
-          DownloadBoot(build_api, boot_build, FLAGS_boot_artifact, target_dir));
+          DownloadBoot(build_api, boot_build, build_source_flags.boot_artifact,
+                       target_dir, logic_flags.keep_downloaded_archives));
       CF_EXPECT(AddFilesToConfig(FileSource::BOOT_BUILD, boot_build, boot_files,
                                  &config, target_dir, true));
     }
-    auto misc_info =
-        CF_EXPECT(DownloadMiscInfo(build_api, default_build, "", target_dir));
+    auto misc_info = CF_EXPECT(DownloadFromBuildApi(
+        build_api, default_build, target_dir, "misc_info.txt"));
     CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
                                {misc_info}, &config, target_dir, true));
 
-    if (FLAGS_bootloader_build != "") {
-      auto bootloader_build =
-          CF_EXPECT(ArgumentToBuild(build_api, FLAGS_bootloader_build,
-                                    "u-boot_crosvm_x86_64", retry_period));
+    if (build_source_flags.bootloader_build != "") {
+      auto bootloader_build = CF_EXPECT(
+          ArgumentToBuild(build_api, build_source_flags.bootloader_build,
+                          "u-boot_crosvm_x86_64"));
 
       std::string local_path = target_dir + "/bootloader";
       if (!build_api.ArtifactToFile(bootloader_build, "u-boot.rom", local_path)
@@ -639,7 +692,7 @@ Result<void> FetchCvdMain(int argc, char** argv) {
   }
   std::cout << std::flush;
 
-  if (!FLAGS_run_next_stage) {
+  if (!logic_flags.run_next_stage) {
     return {};
   }
 

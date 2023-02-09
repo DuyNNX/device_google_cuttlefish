@@ -82,7 +82,8 @@ std::ostream& operator<<(std::ostream&, const Build&);
 class BuildApi {
  public:
   BuildApi(HttpClient&, CredentialSource*);
-  BuildApi(HttpClient&, CredentialSource*, std::string api_key);
+  BuildApi(HttpClient&, CredentialSource*,
+           const std::chrono::seconds retry_period, std::string api_key);
   ~BuildApi() = default;
 
   Result<std::string> LatestBuildId(const std::string& branch,
@@ -131,6 +132,11 @@ class BuildApi {
     return {};
   }
 
+  // TODO CJR:  Unsure if I like this usage since ArtifactToBuild is a static
+  // method
+  //  give it some thought
+  std::chrono::seconds retry_period;
+
  private:
   Result<std::vector<std::string>> Headers();
 
@@ -140,7 +146,6 @@ class BuildApi {
 };
 
 Result<Build> ArgumentToBuild(BuildApi& api, const std::string& arg,
-                              const std::string& default_build_target,
-                              const std::chrono::seconds& retry_period);
+                              const std::string& default_build_target);
 
 }  // namespace cuttlefish
