@@ -22,6 +22,7 @@
 #include <set>
 #include <string>
 #include <thread>
+#include <tuple>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
@@ -42,6 +43,15 @@ bool StatusIsTerminal(const std::string& status) {
   return terminal_statuses.count(status) > 0;
 }
 
+bool ArtifactsContains(const std::vector<Artifact>& artifacts,
+                       const std::string& name) {
+  for (const auto& artifact : artifacts) {
+    if (artifact.Name() == name) {
+      return true;
+    }
+  }
+  return false;
+}
 }  // namespace
 
 Artifact::Artifact(const Json::Value& json_artifact) {
@@ -76,15 +86,15 @@ DirectoryBuild::DirectoryBuild(std::vector<std::string> paths,
     : paths(std::move(paths)), target(std::move(target)), id("eng") {
   product = StringFromEnv("TARGET_PRODUCT", "");
 }
-
 BuildApi::BuildApi(HttpClient& http_client, CredentialSource* credential_source)
-    : BuildApi(http_client, credential_source, "") {}
+    : BuildApi(http_client, credential_source, std::chrono::seconds(0), "") {}
 
 BuildApi::BuildApi(HttpClient& http_client, CredentialSource* credential_source,
-                   std::string api_key)
+                   const std::chrono::seconds retry_period, std::string api_key)
     : http_client(http_client),
       credential_source(credential_source),
-      api_key_(std::move(api_key)) {}
+      api_key_(std::move(api_key)),
+      retry_period_(retry_period) {}
 
 Result<std::vector<std::string>> BuildApi::Headers() {
   std::vector<std::string> headers;
@@ -169,18 +179,24 @@ Result<std::string> BuildApi::ProductName(const DeviceBuild& build) {
 }
 
 Result<std::vector<Artifact>> BuildApi::Artifacts(
-    const DeviceBuild& build, const std::string& artifact_filename) {
+    const DeviceBuild& build,
+    const std::vector<std::string>& artifact_filenames) {
   std::string page_token = "";
   std::vector<Artifact> artifacts;
   do {
     std::string url = BUILD_API + "/builds/" + http_client.UrlEscape(build.id) +
                       "/" + http_client.UrlEscape(build.target) +
                       "/attempts/latest/artifacts?maxResults=100";
-    if (!artifact_filename.empty()) {
+    if (!artifact_filenames.empty()) {
       // surrounding with \Q and \E treats the text literally to avoid
       // characters being treated as regex
-      std::string name_regex = "^\\Q" + artifact_filename + "\\E$";
+      auto it = artifact_filenames.begin();
+      std::string name_regex = "^\\Q" + *it + "\\E$";
       url += "&nameRegexp=" + http_client.UrlEscape(name_regex);
+      for (const auto end = artifact_filenames.end(); it != end; ++it) {
+        name_regex = "^\\Q" + *it + "\\E$";
+        url += "|" + name_regex;
+      }
     }
     if (page_token != "") {
       url += "&pageToken=" + http_client.UrlEscape(page_token);
@@ -216,8 +232,8 @@ struct CloseDir {
 
 using UniqueDir = std::unique_ptr<DIR, CloseDir>;
 
-Result<std::vector<Artifact>> BuildApi::Artifacts(const DirectoryBuild& build,
-                                                  const std::string&) {
+Result<std::vector<Artifact>> BuildApi::Artifacts(
+    const DirectoryBuild& build, const std::vector<std::string>&) {
   std::vector<Artifact> artifacts;
   for (const auto& path : build.paths) {
     auto dir = UniqueDir(opendir(path.c_str()));
@@ -307,9 +323,40 @@ Result<void> BuildApi::ArtifactToFile(const DirectoryBuild& build,
                                              << build << "\"");
 }
 
-Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
-                              const std::string& default_build_target,
-                              const std::chrono::seconds& retry_period) {
+Result<std::string> BuildApi::DownloadTargetFile(
+    const Build& build, const std::string& target_directory,
+    const std::string& artifact_name) {
+  std::string target_filepath = target_directory + "/" + artifact_name;
+  CF_EXPECT(ArtifactToFile(build, artifact_name, target_filepath),
+            "Unable to download " << build << ":" << artifact_name << " to "
+                                  << target_filepath);
+  return {target_filepath};
+}
+
+Result<std::string> BuildApi::DownloadFile(const Build& build,
+                                           const std::string& target_directory,
+                                           const std::string& artifact_name) {
+  std::vector<Artifact> artifacts =
+      CF_EXPECT(Artifacts(build, {artifact_name}));
+  CF_EXPECT(ArtifactsContains(artifacts, artifact_name),
+            "Target " << build << " did not have " << artifact_name);
+  return DownloadTargetFile(build, target_directory, artifact_name);
+}
+
+Result<std::string> BuildApi::DownloadFileWithBackup(
+    const Build& build, const std::string& target_directory,
+    const std::string& artifact_name, const std::string& backup_artifact_name) {
+  std::vector<Artifact> artifacts =
+      CF_EXPECT(Artifacts(build, {artifact_name, backup_artifact_name}));
+  std::string selected_artifact = artifact_name;
+  if (!ArtifactsContains(artifacts, artifact_name)) {
+    selected_artifact = backup_artifact_name;
+  }
+  return DownloadTargetFile(build, target_directory, selected_artifact);
+}
+
+Result<Build> BuildApi::ArgumentToBuild(
+    const std::string& arg, const std::string& default_build_target) {
   if (arg.find(':') != std::string::npos) {
     std::vector<std::string> dirs = android::base::Split(arg, ":");
     std::string id = dirs.back();
@@ -328,7 +375,7 @@ Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
   std::string branch_or_id =
       slash_pos == std::string::npos ? arg : arg.substr(0, slash_pos);
   std::string branch_latest_build_id =
-      CF_EXPECT(build_api.LatestBuildId(branch_or_id, build_target));
+      CF_EXPECT(LatestBuildId(branch_or_id, build_target));
   std::string build_id = branch_or_id;
   if (branch_latest_build_id != "") {
     LOG(INFO) << "The latest good build on branch \"" << branch_or_id
@@ -337,20 +384,38 @@ Result<Build> ArgumentToBuild(BuildApi& build_api, const std::string& arg,
     build_id = branch_latest_build_id;
   }
   DeviceBuild proposed_build = DeviceBuild(build_id, build_target);
-  std::string status = CF_EXPECT(build_api.BuildStatus(proposed_build));
+  std::string status = CF_EXPECT(BuildStatus(proposed_build));
   CF_EXPECT(status != "",
             proposed_build << " is not a valid branch or build id.");
   LOG(INFO) << "Status for build " << proposed_build << " is " << status;
-  while (retry_period != std::chrono::seconds::zero() &&
+  while (retry_period_ != std::chrono::seconds::zero() &&
          !StatusIsTerminal(status)) {
     LOG(INFO) << "Status is \"" << status << "\". Waiting for "
-              << retry_period.count() << " seconds.";
-    std::this_thread::sleep_for(retry_period);
-    status = CF_EXPECT(build_api.BuildStatus(proposed_build));
+              << retry_period_.count() << " seconds.";
+    std::this_thread::sleep_for(retry_period_);
+    status = CF_EXPECT(BuildStatus(proposed_build));
   }
   LOG(INFO) << "Status for build " << proposed_build << " is " << status;
-  proposed_build.product = CF_EXPECT(build_api.ProductName(proposed_build));
+  proposed_build.product = CF_EXPECT(ProductName(proposed_build));
   return proposed_build;
+}
+
+/** Returns the name of one of the artifact target zip files.
+ *
+ * For example, for a target "aosp_cf_x86_phone-userdebug" at a build "5824130",
+ * the image zip file would be "aosp_cf_x86_phone-img-5824130.zip"
+ */
+std::string GetBuildZipName(const Build& build, const std::string& name) {
+  std::string product =
+      std::visit([](auto&& arg) { return arg.product; }, build);
+  auto id = std::visit([](auto&& arg) { return arg.id; }, build);
+  return product + "-" + name + "-" + id + ".zip";
+}
+
+std::tuple<std::string, std::string> GetBuildIdAndTarget(const Build& build) {
+  auto id = std::visit([](auto&& arg) { return arg.id; }, build);
+  auto target = std::visit([](auto&& arg) { return arg.target; }, build);
+  return {id, target};
 }
 
 }  // namespace cuttlefish
