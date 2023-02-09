@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb35c25_dc60b695",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T03:19:15Z",
+      "side": 1,
+      "message": "Can `HostDisplayInfo` and `GuestDisplayInfo` stay the same at least until they have some different information to report?\n\nIf everything is working correctly are the host and guest intended to report the same values for the three fields in the class?",
+      "range": {
+        "startLine": 105,
+        "startChar": 33,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7e0d7f_e2bcd08b",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T03:19:15Z",
+      "side": 1,
+      "message": "go/java-practices/preconditions#npe and go/ej3e-72 recommend throwing a `NullPointerException` in this case.",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 46
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411ea522_6cc3a304",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T03:19:15Z",
+      "side": 1,
+      "message": "nit: constants should be in [`UPPER_SNAKE_CASE`](https://google.github.io/styleguide/javaguide.html#s5.2.4-constant-names).",
+      "range": {
+        "startLine": 218,
+        "startChar": 26,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93409c80_64ea366e",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T03:19:15Z",
+      "side": 1,
+      "message": "Can this use `com.google.common.Splitter`? `String.split` has some [odd behavior](https://github.com/google/guava/wiki/StringsExplained#splitter).",
+      "range": {
+        "startLine": 222,
+        "startChar": 38,
+        "endLine": 222,
+        "endChar": 43
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d55fa0_cdd06c02",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T03:19:15Z",
+      "side": 1,
+      "message": "`am -h` shows\n```\n-W: wait for launch to complete\n```\nunder `am start`. Does `launch` mean that Android has started the activity, or is it waiting for the `finishAndRemoveTask();` call?",
+      "range": {
+        "startLine": 236,
+        "startChar": 36,
+        "endLine": 236,
+        "endChar": 60
+      },
+      "revId": "d0651d93314d04365135e8a7b3c1ec4c7a64a713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
