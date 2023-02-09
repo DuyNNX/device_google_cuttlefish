@@ -84,7 +84,8 @@ bool DirectoryExists(const std::string& path, bool follow_symlinks) {
   return true;
 }
 
-Result<void> EnsureDirectoryExists(const std::string& directory_path) {
+Result<void> EnsureDirectoryExists(const std::string& directory_path,
+                                   const mode_t mode) {
   if (DirectoryExists(directory_path)) {
     return {};
   }
@@ -93,12 +94,15 @@ Result<void> EnsureDirectoryExists(const std::string& directory_path) {
     EnsureDirectoryExists(parent_dir);
   }
   LOG(DEBUG) << "Setting up " << directory_path;
-  if (mkdir(directory_path.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
-          0 &&
-      errno != EEXIST) {
+  if (mkdir(directory_path.c_str(), mode) < 0 && errno != EEXIST) {
     return CF_ERRNO("Failed to create dir: \"" << directory_path);
   }
   return {};
+}
+
+Result<void> EnsureDirectoryExists(const std::string& directory_path) {
+  return EnsureDirectoryExists(directory_path,
+                               S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
 }
 
 bool IsDirectoryEmpty(const std::string& path) {
