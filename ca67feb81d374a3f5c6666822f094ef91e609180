@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfa1c59_2812376d",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:01Z",
+      "side": 1,
+      "message": "Since only one out of three callers now uses this with varargs, maybe easier to make it accept a `Collection` directly and use `Arrays.asList` in the `getHostDisplays` invocation.",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "ca67feb81d374a3f5c6666822f094ef91e609180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da7cb15_a44848c7",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:01Z",
+      "side": 1,
+      "message": "Does this need the intermediate `ArrayList`? `containsExactlyElementsIn` is provided by `IterableSubject` already which should work just as well on the `Collection` produced by `java.util.Map.values()`.",
+      "range": {
+        "startLine": 399,
+        "startChar": 12,
+        "endLine": 399,
+        "endChar": 44
+      },
+      "revId": "ca67feb81d374a3f5c6666822f094ef91e609180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6df408_6d4eeb7c",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:01Z",
+      "side": 1,
+      "message": "Would this be the same as testing\n```\nassertThat(removedHostDisplaysDiff.areEqual());\n```\nor are `entriesOnlyOn*` being used for more informative text in the assertions? Maybe it would also work to use\n```\nassertThat(removedHostDisplaysDiff.entriesDiffering()).isEmpty();\n```\nto still get the contents in the assertion message.",
+      "range": {
+        "startLine": 418,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 75
+      },
+      "revId": "ca67feb81d374a3f5c6666822f094ef91e609180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

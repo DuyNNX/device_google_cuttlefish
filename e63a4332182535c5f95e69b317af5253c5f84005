@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63faea9a_89aabf35",
+        "filename": "host/commands/assemble_cvd/display_flags.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:01Z",
+      "side": 1,
+      "message": "These can use [`cuttlefish::Contains`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/contains.h;l\u003d26;drc\u003d15f4a39075d633472b5ec843e3c11ed5f3224895).",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 46
+      },
+      "revId": "e63a4332182535c5f95e69b317af5253c5f84005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61aec28_95b9086d",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:01Z",
+      "side": 1,
+      "message": "Can these use [`CF_EXPECT_LT` / `CF_EXPECT_LE`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/result.h;l\u003d319;drc\u003d6b59c40024e0845fd7f339424d13c7783f8e30a3)?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "e63a4332182535c5f95e69b317af5253c5f84005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8243999_4fd096b1",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-09T23:29:01Z",
+      "side": 1,
+      "message": "nit: if you\u0027re interested in the full stack traces from `CF_EXPECT` they do have to be used at every level of the call stack. That would make this\n```\nreturn CF_EXPECT(RunCrosvmDisplayCommand(add_displays_command_args));\n```\n\nSame applies for `DoList` and `DoRemove`.\n\nAlthough using `Message()` instead of `Trace()` leaves out the middle layers anyway.",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 60
+      },
+      "revId": "e63a4332182535c5f95e69b317af5253c5f84005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
