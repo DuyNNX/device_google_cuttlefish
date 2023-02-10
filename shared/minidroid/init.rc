@@ -112,6 +112,12 @@ on post-fs
     # TODO(b/185767624): change the hard-coded size?
     mount tmpfs tmpfs /data noatime nosuid nodev rw size=128M
 
+    # HACK to pass /sdcard write/read/delete check
+    # http://cs/android-internal/tools/tradefederation/core/src/com/android/tradefed/device/NativeDeviceStateMonitor.java;l=400;rcl=2ff215337eb253e90c806456821bcf18053c8a0d
+    mount tmpfs tmpfs /storage noatime nosuid nodev rw size=128M
+    mkdir /storage/self 0777 root root
+    mkdir /storage/self/primary 0777 root root
+
     # We chown/chmod /data again so because mount is run as root + defaults
     chown system system /data
     chmod 0771 /data
