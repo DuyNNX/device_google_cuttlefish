@@ -93,6 +93,30 @@
       },
       "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ef0d5a_aafd9bd6",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-10T02:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c715e545_d3d241e4",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 4
+      },
+      "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
