@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3095954b_fd17e7ad",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-10T01:38:12Z",
+      "side": 1,
+      "message": "Looks like the copy constructor is deleted:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d143;drc\u003df07fd9c13a4a5ed16d1f7984ad70473941452761",
+      "parentUuid": "89fa9da3_e093240f",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "3ead6b8d6bed012c7d1377117ca7588a4050bd36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "715771c7_0f1d32ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-09T00:16:53Z",
       "side": 1,
       "message": "The original reason for the `WNOWAIT` distinction in `SubprocessWaiter` is to allow interrupting the procedure in a safe way.\n\nAnother thread can call e.g. [`CvdGenericCommandHandler::Interrupt`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/generic.cpp;l\u003d143;drc\u003da7312f3985ef01b2c6365bc888be70c093878816) which waits until the `CvdGenericCommandHandler` is in a safe place to interrupt it (by acquiring the interrupt lock) and then uses the [`SubprocessWaiter::Interrupt`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/subprocess_waiter.cpp;l\u003d56;drc\u003d3f325a3b7f52a436e699f44aae01a213f36f001d) logic. This is what the \"double wait avoids a race around the kernel reusing pids\" comment talks about.\n\nUnfortunately `InstanceManager::IssueStopCommand` is already not interrupt-aware as the prior implementation calls `Wait()` directly.\n\nCan this code now use `SubprocessWaiter` to simplify making `InstanceManager` interrupt-aware in the future?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "3ead6b8d6bed012c7d1377117ca7588a4050bd36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0daa44_9c1bfae6",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-10T01:38:12Z",
+      "side": 1,
+      "message": "Thank you for the review, and the explanation given in person. Modified accordingly, and filed a new bug:\n https://b.corp.google.com/issues/268563541\n\nWill make a complete fix later on there.",
+      "parentUuid": "715771c7_0f1d32ee",
       "range": {
         "startLine": 54,
         "startChar": 2,
