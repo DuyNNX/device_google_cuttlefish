@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81653f9e_f7c2a3be",
+        "filename": "host/commands/echo_server/helloworld.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-10T00:53:34Z",
+      "side": 1,
+      "message": "nit: It will be helpful to use proto names that represent the intended function, to keep it in the future since protobuf guidelines require backward compatibility.\nIt might be nice to select better names from now to minimize future tech debt",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "e3a4b4ee47cf1db2141cebddc3b960ea69ce6993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59e4a08_5ff3c03f",
+        "filename": "host/commands/echo_server/helloworld.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-10T00:53:34Z",
+      "side": 1,
+      "message": "same like previous comment",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "e3a4b4ee47cf1db2141cebddc3b960ea69ce6993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e84a938_6f60bd6f",
+        "filename": "host/commands/echo_server/helloworld.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-10T00:53:34Z",
+      "side": 1,
+      "message": "same like previous comment",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "e3a4b4ee47cf1db2141cebddc3b960ea69ce6993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "064fd81f_3fd95e74",
+        "filename": "host/commands/run_cvd/launch/echo_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-10T00:53:34Z",
+      "side": 1,
+      "message": "nit: please update date to 2023 ( unless it is a copy from other authored file with that date)",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e3a4b4ee47cf1db2141cebddc3b960ea69ce6993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
