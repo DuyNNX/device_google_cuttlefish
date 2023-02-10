@@ -46,10 +46,13 @@ cvd::Request MakeRequest(const MakeRequestParam& args_and_envs,
     (*command_request->mutable_env())[key] = value;
   }
 
-  if (!Contains(command_request->env(), "ANDROID_HOST_OUT")) {
+  if (!Contains(command_request->env(), kAndroidHostOut)) {
+    const std::string new_android_host_out =
+        Contains(command_request->env(), kAndroidSoongHostOut)
+            ? kAndroidSoongHostOut
+            : android::base::Dirname(android::base::GetExecutableDirectory());
     // see b/254418863
-    (*command_request->mutable_env())["ANDROID_HOST_OUT"] =
-        android::base::Dirname(android::base::GetExecutableDirectory());
+    (*command_request->mutable_env())[kAndroidHostOut] = new_android_host_out;
   }
 
   std::unique_ptr<char, void (*)(void*)> cwd(getcwd(nullptr, 0), &free);
