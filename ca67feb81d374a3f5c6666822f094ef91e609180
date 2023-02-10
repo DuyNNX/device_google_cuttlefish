@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1964f96e_a8c7dcd5",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-10T18:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dfa1c59_2812376d",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "ca67feb81d374a3f5c6666822f094ef91e609180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4da7cb15_a44848c7",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a3d208_1b275cff",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-10T18:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da7cb15_a44848c7",
+      "range": {
+        "startLine": 399,
+        "startChar": 12,
+        "endLine": 399,
+        "endChar": 44
+      },
+      "revId": "ca67feb81d374a3f5c6666822f094ef91e609180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad6df408_6d4eeb7c",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-09T23:29:01Z",
       "side": 1,
       "message": "Would this be the same as testing\n```\nassertThat(removedHostDisplaysDiff.areEqual());\n```\nor are `entriesOnlyOn*` being used for more informative text in the assertions? Maybe it would also work to use\n```\nassertThat(removedHostDisplaysDiff.entriesDiffering()).isEmpty();\n```\nto still get the contents in the assertion message.",
+      "range": {
+        "startLine": 418,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 75
+      },
+      "revId": "ca67feb81d374a3f5c6666822f094ef91e609180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be754e34_21b08bad",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-10T18:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6df408_6d4eeb7c",
       "range": {
         "startLine": 418,
         "startChar": 8,
