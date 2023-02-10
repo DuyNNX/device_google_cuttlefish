@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b4e7def_5f878c90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-10T00:55:47Z",
+      "side": 1,
+      "message": "please feel free to reach out if you need any further help or document clarification regarding validation.",
+      "parentUuid": "6d98b155_1da73bda",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c715e545_d3d241e4",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 2
