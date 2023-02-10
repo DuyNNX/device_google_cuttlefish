@@ -89,7 +89,13 @@ std::vector<std::string> CrosvmManager::ConfigureGraphics(
   }
   if (instance.gpu_mode() == kGpuModeGfxStream) {
     std::string gles_impl = instance.enable_gpu_angle() ? "angle" : "emulation";
+<<<<<<< PATCH SET (0eec16 Disable asg and use pipe when booting Android 11)
+    std::string gltransport = (instance.guest_android_version() == "11.0.0")
+                                  ? "virtio-gpu-pipe"
+                                  : "virtio-gpu-asg";
+=======
     std::string gles_version = instance.enable_gpu_angle() ? "196608" : "196609";
+>>>>>>> BASE      (7324a6 Revert "Disable accelerated graphics for R guest devices")
     return {
         "androidboot.cpuvulkan.version=0",
         "androidboot.hardware.gralloc=minigbm",
@@ -97,8 +103,13 @@ std::vector<std::string> CrosvmManager::ConfigureGraphics(
         "androidboot.hardware.hwcomposer.display_finder_mode=drm",
         "androidboot.hardware.egl=" + gles_impl,
         "androidboot.hardware.vulkan=ranchu",
+<<<<<<< PATCH SET (0eec16 Disable asg and use pipe when booting Android 11)
+        "androidboot.hardware.gltransport=" + gltransport,
+        "androidboot.opengles.version=196608",  // OpenGL ES 3.0
+=======
         "androidboot.hardware.gltransport=virtio-gpu-asg",
         "androidboot.opengles.version=" + gles_version,
+>>>>>>> BASE      (7324a6 Revert "Disable accelerated graphics for R guest devices")
     };
   }
 
