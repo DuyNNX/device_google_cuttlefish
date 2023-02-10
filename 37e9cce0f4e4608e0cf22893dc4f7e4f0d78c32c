@@ -22,6 +22,30 @@
       },
       "revId": "37e9cce0f4e4608e0cf22893dc4f7e4f0d78c32c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6cca61c_cceffb77",
+        "filename": "host/libs/web/credential_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-10T02:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b1df87_b7351ff2",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 67
+      },
+      "revId": "37e9cce0f4e4608e0cf22893dc4f7e4f0d78c32c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
