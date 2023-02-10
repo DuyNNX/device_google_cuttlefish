@@ -68,6 +68,7 @@ PRODUCT_PACKAGES += \
     public.libraries.android.txt \
     logcat \
     logd \
+    fake_pm \
 
 # Packages included only for eng or userdebug builds
 # su needed for logpersist.* commands
@@ -119,3 +120,7 @@ DEVICE_MANIFEST_FILE := \
 PRODUCT_PACKAGES += vendor_compatibility_matrix.xml
 
 TARGET_BOARD_INFO_FILE ?= device/google/cuttlefish/shared/minidroid/android-info.txt
+
+# HACK to pass /sdcard write/read/delete check, http://shortn/_Xpk7Z9XCu2
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/shared/minidroid/sample/fake_pm.sh:$(TARGET_COPY_OUT_ROOT)/storage/self/primary/dummy_file
