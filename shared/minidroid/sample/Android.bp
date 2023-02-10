@@ -29,3 +29,9 @@ cc_binary {
     ],
 }
 
+sh_binary {
+  name: "fake_pm",
+  filename: "pm",
+  src: "fake_pm.sh",
+  system_ext_specific: true,
+}

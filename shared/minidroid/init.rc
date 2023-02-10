@@ -160,6 +160,9 @@ on boot
     domainname localdomain
     ifup eth1
 
+    # HACK to pass /sdcard write/read/delete check, http://shortn/_Xpk7Z9XCu2
+    mount vfat /dev/block/vdc1 /storage/self/primary noexec nosuid noatime rw
+
     setprop sys.boot_completed 1
     setprop dev.bootcomplete 1
     write /dev/kmsg "VIRTUAL_DEVICE_BOOT_COMPLETED"
