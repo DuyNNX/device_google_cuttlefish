@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "870bf46a_0ad9ca53",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-11T04:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f88bf14_a8e8cc2e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9a7e3af_ccba2bfb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-09T23:47:45Z",
       "side": 1,
       "message": "The generated output by this will be different from the `acloud` command, but that may not be worth the trouble to update. The worst case is a repeated download when switching between the two. In particular, `FormattedCommand` applies some quoting/escaping to be extra safe in case a user tries to copy the command to a command line.",
+      "range": {
+        "startLine": 363,
+        "startChar": 27,
+        "endLine": 363,
+        "endChar": 59
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df3f38b_c27ecfc1",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-11T04:42:20Z",
+      "side": 1,
+      "message": "Agree. I checked original python acloud generated fetch-cvd-args.txt file, it only has fetch_cvd flag. I will align with original python acloud method so that we won\u0027t have repeated download when swtiching between the two.\n\n$ cat 9582942aosp_cf_x86_64_phone-userdebug/fetch-cvd-args.txt\n-default_build\u003d9582942/aosp_cf_x86_64_phone-userdebug",
+      "parentUuid": "d9a7e3af_ccba2bfb",
       "range": {
         "startLine": 363,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1400d2d_6ee3c272",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-11T04:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0cf2e92_e5dcd263",
+      "range": {
+        "startLine": 367,
+        "startChar": 8,
+        "endLine": 370,
+        "endChar": 41
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e24c79b_2e7bc9c3",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c97b5d_2a6b5892",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-11T04:42:20Z",
+      "side": 1,
+      "message": "Added host_dir which is the image-download-dir value. Used this host_dir to set ANDROID_PRODUCT_OUT and ANDROID_HOST_OUT.",
+      "parentUuid": "7e24c79b_2e7bc9c3",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 28
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1176afb2_e4c01afc",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-09T23:47:45Z",
       "side": 1,
       "message": "Can this use [`android::base::WriteStringToFile`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d90;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)?",
+      "range": {
+        "startLine": 569,
+        "startChar": 6,
+        "endLine": 571,
+        "endChar": 18
+      },
+      "revId": "17df0712847d1c64870f704875e6ed937237188b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0444f3b_4ec5df0a",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-11T04:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1176afb2_e4c01afc",
       "range": {
         "startLine": 569,
         "startChar": 6,
