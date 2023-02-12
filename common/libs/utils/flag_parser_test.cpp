@@ -14,15 +14,16 @@
  * limitations under the License.
  */
 
-#include <common/libs/utils/flag_parser.h>
-
-#include <gtest/gtest.h>
-#include <libxml/tree.h>
 #include <map>
 #include <optional>
 #include <sstream>
 #include <string>
 #include <vector>
+
+#include <common/libs/utils/flag_parser.h>
+
+#include <gtest/gtest.h>
+#include <libxml/tree.h>
 
 namespace cuttlefish {
 
@@ -51,6 +52,50 @@ TEST(FlagParser, StringFlag) {
   ASSERT_EQ(value, "d");
   ASSERT_TRUE(flag.Parse({"--myflag="}));
   ASSERT_EQ(value, "");
+}
+
+TEST(FlagParser, OptionalFlagsGiven) {
+  std::optional<std::string> str_value;
+  std::optional<std::int32_t> int_value;
+  std::optional<bool> bool_value;
+  std::vector<std::string> input{"--str", "str_val", "--int", "100", "--bool"};
+  std::vector<Flag> flags{GflagsCompatFlag("str", str_value),
+                          GflagsCompatFlag("int", int_value),
+                          GflagsCompatFlag("bool", bool_value)};
+
+  auto parse_ret_code = ParseFlags(flags, input);
+
+  ASSERT_TRUE(parse_ret_code);
+  ASSERT_TRUE(str_value);
+  ASSERT_TRUE(int_value);
+  ASSERT_TRUE(bool_value);
+  ASSERT_EQ(*str_value, "str_val");
+  ASSERT_EQ(*int_value, 100);
+  ASSERT_EQ(*bool_value, true);
+  std::stringstream input_not_empty_error;
+  input_not_empty_error << "Input should have been all consumed but "
+                        << "the following remained: \n";
+  for (const auto& left_over : input) {
+    input_not_empty_error << left_over << " ";
+  }
+  ASSERT_TRUE(input.empty()) << input_not_empty_error.str();
+}
+
+TEST(FlagParser, OptionalFlagsNotGiven) {
+  std::optional<std::string> str_value;
+  std::optional<std::int32_t> int_value;
+  std::optional<bool> bool_value;
+  std::vector<std::string> input{};
+  std::vector<Flag> flags{GflagsCompatFlag("str", str_value),
+                          GflagsCompatFlag("int", int_value),
+                          GflagsCompatFlag("bool", bool_value)};
+
+  auto parse_ret_code = ParseFlags(flags, input);
+
+  ASSERT_TRUE(parse_ret_code);
+  ASSERT_FALSE(str_value);
+  ASSERT_FALSE(int_value);
+  ASSERT_FALSE(bool_value);
 }
 
 std::optional<std::map<std::string, std::string>> flagXml(const Flag& f) {

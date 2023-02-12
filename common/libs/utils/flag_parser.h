@@ -159,4 +159,12 @@ Flag GflagsCompatFlag(const std::string& name, std::string& value);
 Flag GflagsCompatFlag(const std::string& name, std::int32_t& value);
 Flag GflagsCompatFlag(const std::string& name, bool& value);
 
+// With the three above, hard to know if match happened.
+// These versions will stay std::nullopt if match did never happen
+Flag GflagsCompatFlag(const std::string& name,
+                      std::optional<std::string>& value);
+Flag GflagsCompatFlag(const std::string& name,
+                      std::optional<std::int32_t>& value);
+Flag GflagsCompatFlag(const std::string& name, std::optional<bool>& value);
+
 }  // namespace cuttlefish

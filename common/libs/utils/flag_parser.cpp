@@ -411,6 +411,17 @@ Flag GflagsCompatFlag(const std::string& name, std::string& value) {
       });
 }
 
+Flag GflagsCompatFlag(const std::string& name,
+                      std::optional<std::string>& value) {
+  value = std::nullopt;
+  return GflagsCompatFlag(name)
+      .Getter([&value]() { return value ? *value : ""; })
+      .Setter([&value](const FlagMatch& match) {
+        value = match.value;
+        return true;
+      });
+}
+
 template <typename T>
 std::optional<T> ParseInteger(const std::string& value) {
   if (value.size() == 0) {
@@ -429,10 +440,22 @@ std::optional<T> ParseInteger(const std::string& value) {
   return r;
 }
 
+// T should be numeric types
+template <typename T>
+static std::string NumericToString(const T& value) {
+  return std::to_string(value);
+}
+
+// T should be numeric types
+template <typename T>
+static std::string NumericToString(const std::optional<T>& value) {
+  return value ? std::to_string(*value) : "";
+}
+
 template <typename T>
 static Flag GflagsCompatNumericFlagGeneric(const std::string& name, T& value) {
   return GflagsCompatFlag(name)
-      .Getter([&value]() { return std::to_string(value); })
+      .Getter([&value]() { return NumericToString(value); })
       .Setter([&value](const FlagMatch& match) {
         auto parsed = ParseInteger<T>(match.value);
         if (parsed) {
@@ -450,7 +473,12 @@ Flag GflagsCompatFlag(const std::string& name, int32_t& value) {
   return GflagsCompatNumericFlagGeneric(name, value);
 }
 
-Flag GflagsCompatFlag(const std::string& name, bool& value) {
+Flag GflagsCompatFlag(const std::string& name, std::optional<int32_t>& value) {
+  return GflagsCompatNumericFlagGeneric(name, value);
+}
+
+template <typename T>
+static Flag GflagsCompatNumericFlagBool(const std::string& name, T& value) {
   return Flag()
       .Alias({FlagAliasMode::kFlagPrefix, "-" + name + "="})
       .Alias({FlagAliasMode::kFlagPrefix, "--" + name + "="})
@@ -484,6 +512,15 @@ Flag GflagsCompatFlag(const std::string& name, bool& value) {
                    << " for \"" << name << "\"";
         return false;
       });
+}
+
+Flag GflagsCompatFlag(const std::string& name, bool& value) {
+  return GflagsCompatNumericFlagBool(name, value);
+};
+
+Flag GflagsCompatFlag(const std::string& name, std::optional<bool>& value) {
+  value = std::nullopt;
+  return GflagsCompatNumericFlagBool(name, value);
 };
 
 }  // namespace cuttlefish
