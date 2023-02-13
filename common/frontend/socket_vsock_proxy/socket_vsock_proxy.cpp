@@ -79,13 +79,6 @@ void WaitForAdbdToBeStarted(int events_fd) {
   }
 }
 
-void ProxyServer(Server& server, Client& client) {
-  LOG(DEBUG) << "[" << FLAGS_label << "] Accepting client connections";
-  Proxy(FLAGS_label, server.Start(), [&client]() {
-    return client.Start();
-  });
-}
-
 std::unique_ptr<Server> BuildServer() {
   if (FLAGS_server_fd >= 0) {
     LOG(INFO) << "[" << FLAGS_label << "] From: fd: " << FLAGS_server_fd;
@@ -171,5 +164,10 @@ int main(int argc, char* argv[]) {
   auto server = cuttlefish::socket_proxy::BuildServer();
   auto client = cuttlefish::socket_proxy::BuildClient();
 
-  cuttlefish::socket_proxy::ProxyServer(*server.get(), *client.get());
+  LOG(DEBUG) << "[" << FLAGS_label << "] Accepting client connections";
+  cuttlefish::ProxyServer proxy(FLAGS_label, server->Start(), [&client] {
+    return client->Start();
+  });
+  proxy.Start();
+  proxy.Join();
 }
