@@ -79,7 +79,7 @@ class SelectorCommonParser {
   // Never be nullptr as it is addressof(object).
   std::string client_user_home_;
   // these are pointers as the SelectorCommonParser is movable, and
-  // selector_args_ and envs_ must not be moved along with other fields
+  // selector_args_ must not be moved along with other fields
   cvd_common::Args* selector_args_;
   const cvd_common::Envs* envs_;
 

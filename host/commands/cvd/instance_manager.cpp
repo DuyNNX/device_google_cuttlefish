@@ -75,12 +75,22 @@ selector::InstanceDatabase& InstanceManager::GetInstanceDB(const uid_t uid) {
 Result<InstanceManager::GroupCreationInfo> InstanceManager::Analyze(
     const std::string& sub_cmd, const CreationAnalyzerParam& param,
     const ucred& credential) {
+  std::lock_guard assemblies_lock(instance_db_mutex_);
   const uid_t uid = credential.uid;
   auto& instance_db = GetInstanceDB(uid);
 
   auto group_creation_info = CF_EXPECT(CreationAnalyzer::Analyze(
       sub_cmd, param, credential, instance_db, lock_manager_));
   return {group_creation_info};
+}
+
+Result<InstanceManager::LocalInstanceGroup> InstanceManager::SelectGroup(
+    const cvd_common::Args& selector_args, const cvd_common::Envs& envs,
+    const uid_t uid) {
+  std::lock_guard assemblies_lock(instance_db_mutex_);
+  auto group = CF_EXPECT(
+      GroupSelector::Select(selector_args, uid, GetInstanceDB(uid), envs));
+  return {group};
 }
 
 bool InstanceManager::HasInstanceGroups(const uid_t uid) {
