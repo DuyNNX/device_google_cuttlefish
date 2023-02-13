@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed93fce4_77919daa",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-13T01:25:21Z",
+      "side": 1,
+      "message": "instead of adding rc file directly, how about adding init_rc in android.hardware.uwb-service as-is? it looks like rust_binary supports `init_rc` field as well as cc_binary.",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 751,
+        "endChar": 108
+      },
+      "revId": "657b7146dca93fa46438778a0e0f7f63bb2e542d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
