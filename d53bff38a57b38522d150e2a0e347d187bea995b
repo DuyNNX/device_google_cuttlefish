@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24cd365_a103b49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-13T20:48:18Z",
+      "side": 1,
+      "message": "Acloud.py could run `launch_cvd` directly by `acloud \u003coptions\u003e --use-launch_cvd`. The end-user may run unmanaged devices by directly running `launch_cvd`. We\u0027d like to know which devices started by `cvd server`, and we mark it in a new environment variable.",
+      "revId": "d53bff38a57b38522d150e2a0e347d187bea995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
