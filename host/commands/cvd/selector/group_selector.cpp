@@ -65,8 +65,6 @@ Result<LocalInstanceGroup> GroupSelector::FindGroup() {
   }
   // search by group and instances
   // search by HOME if overriden
-  if (IsHomeOverridden()) {
-  }
   return CF_ERR("Unsupported. Use HOME=<home dir> cvd stop");
 }
 
