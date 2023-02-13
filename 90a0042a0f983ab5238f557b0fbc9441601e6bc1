@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781a558a_a1d1ec71",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-13T21:46:33Z",
+      "side": 1,
+      "message": "nit: This can be written like this also (shorter version)\n\n```\nbool IsTrue(const std::string \u0026input) {\n  // Define the set of true strings\n  std::unordered_set\u003cstd::string\u003e trueStrings \u003d {\"y\", \"yes\", \"true\"};\n\n  // Convert input string to lower case\n  std::string input_lower \u003d input;\n  std::transform(input_lower.begin(), input_lower.end(), input_lower.begin(), ::tolower);\n\n  // Check if the input string is one of the true strings\n  return trueStrings.count(input_lower) !\u003d 0;\n}\n\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "90a0042a0f983ab5238f557b0fbc9441601e6bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
