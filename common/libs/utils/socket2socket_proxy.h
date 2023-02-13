@@ -16,7 +16,9 @@
 
 #pragma once
 
+#include <atomic>
 #include <functional>
+#include <thread>
 
 #include "common/libs/fs/shared_fd.h"
 
@@ -30,4 +32,25 @@ namespace cuttlefish {
 // behavior for SIGPIPE before calling this function, otherwise it runs the risk
 // or crashing the process when a connection breaks.
 void Proxy(const std::string& label, SharedFD server, std::function<SharedFD()> conn_factory);
+
+class ProxyServer {
+ public:
+  ProxyServer(std::string label, SharedFD server,
+              std::function<SharedFD()> connection_factory)
+      : label_(std::move(label)),
+        server_fd_(std::move(server)),
+        connection_factory_(std::move(connection_factory)) {}
+
+  void Start();
+  void Join();
+  void Stop();
+
+ private:
+  std::string label_;
+  std::atomic<bool> running_;
+  SharedFD server_fd_;
+  std::function<SharedFD()> connection_factory_;
+  std::thread server_;
+};
+
 }  // namespace cuttlefish

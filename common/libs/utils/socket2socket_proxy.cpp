@@ -16,6 +16,7 @@
 
 #include "common/libs/utils/socket2socket_proxy.h"
 
+#include <poll.h>
 #include <sys/socket.h>
 
 #include <cstring>
@@ -55,25 +56,69 @@ void SetupProxying(const std::string& label, SharedFD client, SharedFD target) {
 
 }  // namespace
 
-void Proxy(const std::string& label, SharedFD server, std::function<SharedFD()> conn_factory) {
-  while (server->IsOpen()) {
-    auto client = SharedFD::Accept(*server);
-    if (!client->IsOpen()) {
-      LOG(ERROR) << "[" << label << "] Failed to accept incoming connection: "
-                 << client->StrError();
-      continue;
+void Proxy(const std::string& label, SharedFD server,
+           std::function<SharedFD()> conn_factory) {
+  ProxyServer proxy(label, server, conn_factory);
+  proxy.Start();
+  proxy.Join();
+}
+
+void ProxyServer::Start() {
+  if (running_) return;
+
+  running_ = true;
+  server_ = std::thread([&]() {
+    std::vector<PollSharedFd> server_poll = {
+        {.fd = server_fd_, .events = POLLIN}};
+
+    while (server_fd_->IsOpen() && running_) {
+      server_poll[0].revents = 0;
+
+      // This thread maybe shutdown from outside, so wait only 2 seconds for
+      // the socket to become available to check the running_ flag
+      const int poll_result = SharedFD::Poll(server_poll, 2 * 1000);
+      if (poll_result < 0) {
+        LOG(ERROR) << "[" << label_ << "] Failed to poll to wait for incoming connection";
+        continue;
+      }
+      if (!(server_poll[0].revents & POLLIN)) {
+        // We didn't receive any incoming connections during waiting
+        // for poll, so starting again.
+        continue;
+      }
+      if (!running_) return;
+
+      auto client = SharedFD::Accept(*server_fd_);
+      if (!client->IsOpen()) {
+        LOG(ERROR) << "[" << label_ << "] Failed to accept incoming connection: "
+                   << client->StrError();
+        continue;
+      }
+      auto target = connection_factory_();
+      if (target->IsOpen()) {
+        SetupProxying(label_, client, target);
+      } else {
+        LOG(ERROR) << "[" << label_ << "] Cannot connect to the target to setup proxying: "
+                   << target->StrError();
+      }
+      // The client will close when it goes out of scope here if the target
+      // didn't open.
     }
-    auto target = conn_factory();
-    if (target->IsOpen()) {
-      SetupProxying(label, client, target);
-    } else {
-      LOG(ERROR) << "[" << label << "] Cannot connect to the target to setup proxying: "
-                 << target->StrError();
-    }
-    // The client will close when it goes out of scope here if the target didn't
-    // open.
-  }
-  LOG(INFO) << "[" << label << "] Proxying ended: " << server->StrError();
+
+    running_ = false;
+  });
+}
+
+void ProxyServer::Join() {
+  if (!running_) return;
+  server_.join();
+}
+
+void ProxyServer::Stop() {
+  if (!running_) return;
+
+  running_ = false;
+  server_.join();
 }
 
 }  // namespace cuttlefish
