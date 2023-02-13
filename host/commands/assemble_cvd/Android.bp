@@ -30,6 +30,7 @@ cc_binary {
         "flags.cc",
         "flag_feature.cpp",
         "misc_info.cc",
+        "sparse_image_utils.cc",
         "super_image_mixer.cc",
     ],
     header_libs: [
