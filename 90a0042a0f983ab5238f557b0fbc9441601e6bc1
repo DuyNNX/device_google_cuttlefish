@@ -22,6 +22,29 @@
       },
       "revId": "90a0042a0f983ab5238f557b0fbc9441601e6bc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c317b5_57acd188",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-13T21:55:34Z",
+      "side": 1,
+      "message": "shouldn\u0027t we check the return value of kill output ( Example)\n\n```\n    // Send the SIGHUP signal to the process\n    if (kill(pid, SIGHUP) \u003d\u003d 0) {\n      LOG(INFO) \u003c\u003c \"Process with PID \" \u003c\u003c pid \u003c\u003c \" received SIGHUP signal.\" \u003c\u003c std::endl;\n    } else {\n      // If SIGHUP fails, try SIGKILL\n      if (kill(pid, SIGKILL) \u003d\u003d 0) {\n        LOG(INFO) \u003c\u003c \"Process with PID \" \u003c\u003c pid \u003c\u003c \" received SIGKILL signal.\" \u003c\u003c std::endl;\n      } else {\n        LOG(ERROR) \u003c\u003c \"Error: Failed to kill process with PID \" \u003c\u003c pid \u003c\u003c std::endl;\n      }\n    }\n```",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 8
+      },
+      "revId": "90a0042a0f983ab5238f557b0fbc9441601e6bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
