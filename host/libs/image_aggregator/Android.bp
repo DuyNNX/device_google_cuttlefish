@@ -36,6 +36,7 @@ cc_library_static {
     name: "libimage_aggregator",
     srcs: [
         "image_aggregator.cc",
+        "sparse_image_utils.cc",
     ],
     export_include_dirs: ["."],
     shared_libs: [
@@ -47,6 +48,7 @@ cc_library_static {
     ],
     static_libs: [
         "libcdisk_spec",
+        "libcuttlefish_host_config",
         "libext2_uuid",
         "libsparse",
     ],
