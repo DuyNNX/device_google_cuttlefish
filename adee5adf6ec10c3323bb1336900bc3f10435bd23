@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1df101_76d5420a",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-13T20:08:31Z",
+      "side": 1,
+      "message": "There is a race here. You need to use a compare_and_exchange operation (https://en.cppreference.com/w/cpp/atomic/atomic/compare_exchange).\n\nThe race occurs if Start() is called simultaneously: running_ could be read as false by both threads at the same time and both will run the loop.\n\nYou need to read the value and \"act on it\" atomically, but the read and assignment are not atomic together.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c05b317_d281fee2",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-13T20:08:31Z",
+      "side": 1,
+      "message": "would it be possible to avoid the polls and call Accept directly if the stop is signaled by closing the server_fd?\nAlternatively, you could have an extra fd in the poll that\u0027s used only wake the thread on stop. That fd could be a pipe or socket_pair for example. that way you avoid the timeout and there is no delay between a stop call and actually stopping.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499804ca_8b84e166",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-13T20:08:31Z",
+      "side": 1,
+      "message": "This check is not useful: The value of `running` may change after you checked it but before you joined the thread.\n\nYou won\u0027t be able to use an atomic variable for synchronization if you want to support joining from multiple threads. The \ncalls to join need to be synchronized externally according to https://en.cppreference.com/w/cpp/thread/thread/join, the atomic variable is insuficient for that, so you\u0027ll probably have to use a mutex.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee1f55b_7d4199a7",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-13T20:08:31Z",
+      "side": 1,
+      "message": "same comment about compare_and_exchange",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
