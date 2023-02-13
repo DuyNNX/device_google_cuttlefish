@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86b84e3_49ebd2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-02-13T18:57:34Z",
+      "side": 1,
+      "message": "schuffelen: Hiya! Are you the right person to take a pass at this? :).",
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
