@@ -36,6 +36,7 @@ cc_library_static {
     name: "libimage_aggregator",
     srcs: [
         "image_aggregator.cc",
+        "sparse_image_utils.cc",
     ],
     export_include_dirs: ["."],
     shared_libs: [
