@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fdbd3a_4df07ffe",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-02-13T19:16:15Z",
+      "side": 1,
+      "message": "I am not particularly familiar with this code, but wouldn\u0027t we want the value of `ANDROID_SOONG_HOST_OUT`(...env()[kAndroidSoongHostOut]`)\u0027 to assign to `ANDROID_HOST_OUT` instead of the literal string?  \n\nOr maybe I am not understanding how these environment variables are used.",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "4e093ddec9ef422795b8a28a02d27f4c4abcac1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68b1b91_581e0824",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-02-13T19:16:15Z",
+      "side": 1,
+      "message": "I tried to look up this bug for context and Buganizer said it did not exist.  Can you navigate to it?",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "4e093ddec9ef422795b8a28a02d27f4c4abcac1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
