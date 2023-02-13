@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff3cefd_d91e8412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-13T17:26:39Z",
+      "side": 1,
+      "message": "Thanks for the quick response applying review comments",
+      "revId": "80c847bfc91b5dca31d16e6edfedfe23eeb36edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
