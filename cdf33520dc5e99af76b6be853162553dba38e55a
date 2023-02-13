@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4cf1fb_6ac1c275",
+        "filename": "host/commands/assemble_cvd/sparse_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-13T23:44:47Z",
+      "side": 1,
+      "message": "Can this converge with the existing [`DeAndroidSparse`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/image_aggregator/image_aggregator.cc;l\u003d453;drc\u003d8f918619da033b5ad8f2078f7e7abb4b7abf0074) functionality we have? I\u0027m a little attached to the code we have but this code could replace it as well.",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
