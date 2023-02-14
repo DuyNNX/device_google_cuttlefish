@@ -86,6 +86,7 @@ class SelectorCommonParser {
   // processed result
   std::optional<std::string> group_name_;
   std::optional<std::vector<std::string>> instance_names_;
+  std::string home_;
 };
 
 }  // namespace selector
