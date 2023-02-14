@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060eff0c_8323bee1",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T23:40:57Z",
+      "side": 1,
+      "message": "`LOG(FATAL)` isn\u0027t always fatal, add a return statement just in case.",
+      "revId": "f8ab00c12eee6888e3d1bb04e12ef5e603bb7834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a94a2e_46283cbe",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T23:40:57Z",
+      "side": 1,
+      "message": "`running_` should be written to **before** you notify the thread. The way you\u0027re using the event fd actually makes this variable redundant, so you could just delete it.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "f8ab00c12eee6888e3d1bb04e12ef5e603bb7834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
