@@ -39,6 +39,30 @@
       },
       "revId": "d53bff38a57b38522d150e2a0e347d187bea995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7e3c9e_3a3ae3aa",
+        "filename": "host/commands/cvd/common_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-14T02:10:08Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Done.",
+      "parentUuid": "97a96df0_ee164fb7",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "d53bff38a57b38522d150e2a0e347d187bea995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
