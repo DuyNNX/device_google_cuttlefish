@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f5d5be_09606805",
+        "filename": "shared/minidroid/sample/server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T09:20:28Z",
+      "side": 1,
+      "message": "do we need the random_sleep in each method, i thought we will add just in add_integer?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "fcfa7ff44f4bdb3ef36eb3391283d328f353fe97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81108ad2_8c554b64",
+        "filename": "shared/minidroid/sample/server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T09:20:28Z",
+      "side": 1,
+      "message": "maybe some doc of why we need it ? otherwise LGTM",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "fcfa7ff44f4bdb3ef36eb3391283d328f353fe97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
