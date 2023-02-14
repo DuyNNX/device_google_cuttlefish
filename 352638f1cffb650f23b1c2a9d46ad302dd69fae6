@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6572dc3e_b56ac802",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d3bcb0_72def3e2",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6b9852_d43e0e6f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-14T11:31:40Z",
       "side": 1,
       "message": "nit: replace with spaces?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282a6ca1_a615fd08",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6b9852_d43e0e6f",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b63a0cf_120b9164",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3865a06a_d9c89f0e",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306c983e_5055080f",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-14T11:31:40Z",
       "side": 1,
       "message": "log multithreading_enabled here ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c11175_a425e445",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306c983e_5055080f",
       "range": {
         "startLine": 72,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb4fbed_108bc867",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cade18_784ca89a",
+      "range": {
+        "startLine": 83,
+        "startChar": 48,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f039618_00d5b67c",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-14T11:31:40Z",
       "side": 1,
       "message": "can we use \"await?\" instead?\nsame below",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46006fe_f38ac5b0",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:14:42Z",
+      "side": 1,
+      "message": "AFAIU \"?\" can be used if the return type is a Result, and set.spawn returns a Joinhandle https://docs.rs/tokio/latest/tokio/task/struct.JoinSet.html#method.spawn",
+      "parentUuid": "5f039618_00d5b67c",
       "range": {
         "startLine": 116,
         "startChar": 18,
