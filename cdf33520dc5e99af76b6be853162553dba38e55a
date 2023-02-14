@@ -22,6 +22,30 @@
       },
       "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f664a258_44dbd7ef",
+        "filename": "host/commands/assemble_cvd/sparse_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-14T01:18:29Z",
+      "side": 1,
+      "message": "Would it be best to move this util to `device/google/cuttlefish/host/libs/image_aggregator/` and replace the converting logic in DeAndroidSparse with this util?\n\nI see in `DeAndroidSparse`, it\u0027s converting image partitions, could it be converted in the same way as images? If so, are there any resources I can use to verify the change? I feel it should work, as the implementation in `DeAndroidSparse` looks pretty similar to [simg2img implementation](https://source.corp.google.com/android/external/qemu/android/third_party/libsparse/src/simg2img.c;l\u003d55-86?q\u003dsimg2img).",
+      "parentUuid": "bd4cf1fb_6ac1c275",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
