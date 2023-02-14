@@ -50,9 +50,6 @@ class RootCanal : public CommandSource {
     // Bluetooth controller properties file
     command.AddParameter("--controller_properties_file=",
                          config_.rootcanal_config_file());
-    // Default commands file
-    command.AddParameter("--default_commands_file=",
-                         config_.rootcanal_default_commands_file());
 
     // Add parameters from passthrough option --rootcanal-args
     for (auto const& arg : config_.rootcanal_args()) {
