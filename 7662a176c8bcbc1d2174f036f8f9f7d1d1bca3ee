@@ -86,6 +86,30 @@
       },
       "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a8eb3c_8e580a9e",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1957925
+      },
+      "writtenOn": "2023-02-14T15:25:26Z",
+      "side": 1,
+      "message": "Can you explain more which async are you suggesting to remove ?",
+      "parentUuid": "d21dbd79_b04c94b1",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
