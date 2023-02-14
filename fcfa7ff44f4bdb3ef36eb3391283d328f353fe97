@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17e6be78_f29be9d4",
+        "filename": "shared/minidroid/sample/server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T10:21:46Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "93f5d5be_09606805",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "fcfa7ff44f4bdb3ef36eb3391283d328f353fe97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81108ad2_8c554b64",
         "filename": "shared/minidroid/sample/server.rs",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-14T09:20:28Z",
       "side": 1,
       "message": "maybe some doc of why we need it ? otherwise LGTM",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "fcfa7ff44f4bdb3ef36eb3391283d328f353fe97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5ed60c_d2de6db5",
+        "filename": "shared/minidroid/sample/server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T10:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81108ad2_8c554b64",
       "range": {
         "startLine": 49,
         "startChar": 3,
