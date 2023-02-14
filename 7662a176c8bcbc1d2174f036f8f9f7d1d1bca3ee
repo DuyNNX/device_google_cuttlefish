@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e754a3d8_ae70c97a",
+        "filename": "shared/minidroid/device.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213755c7_75c259ea",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21dbd79_b04c94b1",

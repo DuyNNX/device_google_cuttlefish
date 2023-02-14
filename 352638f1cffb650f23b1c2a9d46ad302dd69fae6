@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d3bcb0_72def3e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "Add \"Bug: XXXXX\" tag above?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6b9852_d43e0e6f",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "nit: replace with spaces?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3865a06a_d9c89f0e",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "nit: change to correspond to the new target name?",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306c983e_5055080f",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "log multithreading_enabled here ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cade18_784ca89a",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "add \n\"..., if this can be a compile-time decision\"?",
+      "range": {
+        "startLine": 83,
+        "startChar": 48,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f039618_00d5b67c",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-14T11:31:40Z",
+      "side": 1,
+      "message": "can we use \"await?\" instead?\nsame below",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "352638f1cffb650f23b1c2a9d46ad302dd69fae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
