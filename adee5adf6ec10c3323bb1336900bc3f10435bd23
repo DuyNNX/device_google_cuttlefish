@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb5456a_b89c417d",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2d88dbfd_798a6c74",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c05b317_d281fee2",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06a72d67_03ee7510",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "`SharedFD` is a glorified `std::shared_ptr\u003cint\u003e`, so while it\u0027s not truly thread safe some concurrent operations are supported. You are right that closing the server_fd is not a good idea, although using that server_fd outside the thread is also not a good idea.\nSo. why not just create an event fd use it alongside the server_fd? The thread loop polls the server_fd and the event_fd together, the main thread changes object state (`running_`) and notifies the thread by writing to the event_fd.",
+      "parentUuid": "6fbc5ca6_ccaf455b",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "499804ca_8b84e166",
         "filename": "common/libs/utils/socket2socket_proxy.cpp",
         "patchSetId": 3
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "I\u0027m checking the `running_` here to avoid joining something that hasn\u0027t been started yet. Not going to make ProxyServer thread safe as an instance (not supporting calling Start() / Stop() / Join() from the different threads).\n\nBut I see your point and decided to attach ProxyServer thread\u0027s lifecycle to the ProxyServer instance, so get rid of the case when ProxyServer hasn\u0027t been started when we call Join().",
       "parentUuid": "499804ca_8b84e166",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a50ccb1_28629e50",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "\u003e Not going to make ProxyServer thread safe as an instance\nThat explains it: SGTM",
+      "parentUuid": "e75055b9_6527f4ed",
       "range": {
         "startLine": 113,
         "startChar": 2,

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ec34f3_0aaf72f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "I realize I\u0027m nitpicking a lot here, I apologize for that. The main reason is that the original author of that class (myself 😅) didn\u0027t do a good job with it and I\u0027d like to fix that.",
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79673282_fa6978df",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "nit: make this lambda a private member function of `ProxyServer` and initialize `server_` in the constructor\u0027s initialization section (between `:` and `{`). I think the code will be cleaner that way.\nThat introduces a problem though: all member variables used from the thread need to be initialized before the thread runs, that\u0027s achieved now by initializing the thread in the constructor\u0027s body and in my proposal it would be guaranteed by initializing it last. Both are a bit brittle and can be improved. `clients_factory_`, `server_fd_` and `label_` are only used from the thread, so there is no need to have them be member variables of the `ProxyServer`, just make them parameters to the function being run by the thread.",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2948eea_2d4acf2c",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "nit: just call `Join()`",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecce3f1_9b940e09",
+        "filename": "common/libs/utils/socket2socket_proxy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-14T20:00:36Z",
+      "side": 1,
+      "message": "`Stop` should be private. `Start` is already part of the constructor, so once the proxy stops it\u0027s basically useless because it can\u0027t be restarted. Also, having the start/stop operations in the contructor/destructor makes this object more \"RAII\" like.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
