@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d88dbfd_798a6c74",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-14T14:06:38Z",
+      "side": 1,
+      "message": "I\u0027m checking the `running_` here to avoid starting something that has been already started.\n\nBut I see your point and decided to attach ProxyServer thread\u0027s lifecycle to the ProxyServer instance, so get rid of the case when we can start ProxyServer manually.",
+      "parentUuid": "df1df101_76d5420a",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c05b317_d281fee2",
         "filename": "common/libs/utils/socket2socket_proxy.cpp",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-13T20:08:31Z",
       "side": 1,
       "message": "would it be possible to avoid the polls and call Accept directly if the stop is signaled by closing the server_fd?\nAlternatively, you could have an extra fd in the poll that\u0027s used only wake the thread on stop. That fd could be a pipe or socket_pair for example. that way you avoid the timeout and there is no delay between a stop call and actually stopping.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbc5ca6_ccaf455b",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-14T14:06:38Z",
+      "side": 1,
+      "message": "Interesting idea to get rid of the manual timeout here, but unfortunately we cannot close the passed SharedFD because SharedFD isn\u0027t thread-safe, so using it in the separate thread and closing it in the main thread isn\u0027t safe. Introducing thread safe support for SharedFD is way more complex thing which may affect single threaded cases, so I would use atomic_boolean + join to syncrhonize this particular case instaed. What do you think?\n\nAnother reason not to close SharedFD is the fact that it\u0027s a shared instance, so it can be used outside and should be closed automatically when it\u0027s going out of the scope everywhere. Closing it here manually isn\u0027t safe (this paticular one can be solved by forcing Dup the FD).",
+      "parentUuid": "8c05b317_d281fee2",
       "range": {
         "startLine": 77,
         "startChar": 6,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e75055b9_6527f4ed",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-14T14:06:38Z",
+      "side": 1,
+      "message": "I\u0027m checking the `running_` here to avoid joining something that hasn\u0027t been started yet. Not going to make ProxyServer thread safe as an instance (not supporting calling Start() / Stop() / Join() from the different threads).\n\nBut I see your point and decided to attach ProxyServer thread\u0027s lifecycle to the ProxyServer instance, so get rid of the case when ProxyServer hasn\u0027t been started when we call Join().",
+      "parentUuid": "499804ca_8b84e166",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ee1f55b_7d4199a7",
         "filename": "common/libs/utils/socket2socket_proxy.cpp",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-13T20:08:31Z",
       "side": 1,
       "message": "same comment about compare_and_exchange",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "adee5adf6ec10c3323bb1336900bc3f10435bd23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efdd293_3ce7c404",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-14T14:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee1f55b_7d4199a7",
       "range": {
         "startLine": 118,
         "startChar": 2,
