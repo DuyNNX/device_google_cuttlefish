@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8fb2ae_eea7ed14",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-14T08:19:03Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Actually, you are right. It should have been the value of the `kAndroidSoongHostOut` environment variable. Done",
+      "parentUuid": "62fdbd3a_4df07ffe",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "4e093ddec9ef422795b8a28a02d27f4c4abcac1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68b1b91_581e0824",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-13T19:16:15Z",
       "side": 1,
       "message": "I tried to look up this bug for context and Buganizer said it did not exist.  Can you navigate to it?",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "4e093ddec9ef422795b8a28a02d27f4c4abcac1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cee005a_8afdf18f",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-14T08:19:03Z",
+      "side": 1,
+      "message": "Sorry for this one. I could not find the bug, either. Deleted the line, and add comments above the block.",
+      "parentUuid": "c68b1b91_581e0824",
       "range": {
         "startLine": 54,
         "startChar": 11,
