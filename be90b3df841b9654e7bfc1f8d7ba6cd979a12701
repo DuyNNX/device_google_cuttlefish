@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088c12e3_54d57f31",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-14T14:25:03Z",
+      "side": 1,
+      "message": "Nit - can you label this as _empty or _repacked so it\u0027s clear to users that this partition is modified?",
+      "range": {
+        "startLine": 213,
+        "startChar": 25,
+        "endLine": 213,
+        "endChar": 40
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2d3b60_157c7335",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-14T14:25:03Z",
+      "side": 1,
+      "message": "Nit - can you move this to the utils file? as maybe FolderSize?",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 3
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03526818_94461878",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-14T14:25:03Z",
+      "side": 1,
+      "message": "Maybe a short comment at the top of this function indicating what steps it\u0027s taking to accomplish the image build?",
+      "range": {
+        "startLine": 516,
+        "startChar": 1,
+        "endLine": 516,
+        "endChar": 29
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5484828a_67284cf4",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-14T14:25:03Z",
+      "side": 1,
+      "message": "What\u0027s the significance of adding 256K?",
+      "range": {
+        "startLine": 523,
+        "startChar": 57,
+        "endLine": 523,
+        "endChar": 67
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85f7d81_9a6a3310",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-14T14:25:03Z",
+      "side": 1,
+      "message": "Nit - can you label this as _empty or _repacked so it\u0027s clear to users that this partition is modified? And the same for the directory it\u0027s built from. And the superimg build as well?",
+      "range": {
+        "startLine": 590,
+        "startChar": 60,
+        "endLine": 590,
+        "endChar": 71
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
