@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6090db14_b0bd8683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-14T02:10:53Z",
+      "side": 1,
+      "message": "Per your comments in the previous CL. I missed the comments, and it looks like the CL was somehow automatically submitted. Sorry for that. Fixed it here.",
+      "revId": "48f2916c65a8eba5272f607d7b6ad25fc139c233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
