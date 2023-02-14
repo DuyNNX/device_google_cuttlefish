@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3241ae07_10585351",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-14T17:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28ed44fb_332c9fde",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d9d363b_8a898332",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-08T20:44:50Z",
       "side": 1,
       "message": "I think this meta component might be redundant. Why would we use `git mv`, and then fix lines there? To me, it might be better to install `LoadCommandComponent` here directly:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server.cc;l\u003d111\n\nWhat\u0027d be reason behind this decision?\n\nAnother issue might be, when another (future) team folks try to see the history of changes in the `load` command handler, it looks like the history would discontinue here. (I might be incorrect, and my understanding is that this file isn\u0027t `git move`\u0027ed to the `server_command/`. That would be confusing.",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6757db2_4b3a2340",
+        "filename": "host/commands/cvd/load_configs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-14T17:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d9d363b_8a898332",
       "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d28f37_87f66110",
+        "filename": "host/commands/cvd/server_command/load_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-14T17:44:42Z",
+      "side": 1,
+      "message": "I applied all the changes here , Thanks Steve for the detailed review",
+      "parentUuid": "cea79625_b7dd1495",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bab6c25_12a87947",
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fb4a34_75414dce",
+        "filename": "host/commands/cvd/server_command/load_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-14T17:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bab6c25_12a87947",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e2dc37_e3e7f2f2",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-02-08T20:44:50Z",
       "side": 1,
       "message": "I guess, as we eliminated the lock files from `DemoCommandSequence`, this now should be moved to just before line #134. It should be okay for the changes to be in the future CLs to minimally confusing git history.",
+      "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21a02d8_6917083c",
+        "filename": "host/commands/cvd/server_command/load_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-02-14T17:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e2dc37_e3e7f2f2",
       "revId": "6f6646609895cb09d11fe90023b58827d2ad081f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
