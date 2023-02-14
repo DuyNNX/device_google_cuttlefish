@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad62b75_19414c0e",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-14T23:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2948eea_2d4acf2c",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ecce3f1_9b940e09",
@@ -77,6 +101,30 @@
       "writtenOn": "2023-02-14T20:00:36Z",
       "side": 1,
       "message": "`Stop` should be private. `Start` is already part of the constructor, so once the proxy stops it\u0027s basically useless because it can\u0027t be restarted. Also, having the start/stop operations in the contructor/destructor makes this object more \"RAII\" like.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992d0e85_9739750f",
+        "filename": "common/libs/utils/socket2socket_proxy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-14T23:24:56Z",
+      "side": 1,
+      "message": "It\u0027s a good idea to fully rely on RAII here, thanks for sharing",
+      "parentUuid": "4ecce3f1_9b940e09",
       "range": {
         "startLine": 33,
         "startChar": 2,
