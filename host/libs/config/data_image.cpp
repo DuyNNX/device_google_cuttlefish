@@ -386,7 +386,7 @@ class InitializeEspImageImpl : public InitializeEspImage {
     auto linux = LinuxEspBuilder(instance_.ap_esp_image_path());
     InitLinuxArgs(linux);
     linux.Argument("instance_num", std::to_string(cuttlefish::GetInstance()));
-    if (NetworkInterfaceExists(instance_.wifi_bridge_name())) {
+    if (instance_.use_bridged_wifi_tap()) {
       linux.Argument("bridged_host_network", "true");
     }
 
