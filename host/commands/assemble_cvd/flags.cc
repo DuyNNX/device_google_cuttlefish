@@ -909,8 +909,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_wmediumd_config(FLAGS_wmediumd_config);
 
   // netsim flags allow all radios or selecting a specific radio
-  tmp_config_obj.set_rootcanal_default_commands_file(
-      FLAGS_bluetooth_default_commands_file);
   tmp_config_obj.set_rootcanal_config_file(
       FLAGS_bluetooth_controller_properties_file);
 

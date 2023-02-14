@@ -84,9 +84,6 @@ class NetsimServer : public CommandSource {
     // Bluetooth controller properties file
     cmd.AddParameter("--rootcanal_controller_properties_file=",
                      config_.rootcanal_config_file());
-    // Default commands file
-    cmd.AddParameter("--rootcanal_default_commands_file=",
-                     config_.rootcanal_default_commands_file());
     return single_element_emplace(std::move(cmd));
   }
 
