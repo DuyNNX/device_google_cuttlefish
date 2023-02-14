@@ -45,6 +45,30 @@
       },
       "revId": "83fdc44e9c67101d9d08bb1f690ee55a924dec78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f70eb9_f0fed80c",
+        "filename": "common/libs/utils/proc_file_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-14T00:26:04Z",
+      "side": 1,
+      "message": "Sorry. I missed the comment, and somehow, it was submitted automatically. Will fix it in a separate CL soon.",
+      "parentUuid": "24e7421b_c37e78f4",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "83fdc44e9c67101d9d08bb1f690ee55a924dec78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
