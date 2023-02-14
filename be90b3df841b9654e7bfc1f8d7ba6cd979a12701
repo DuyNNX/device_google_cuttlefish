@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47ea0cb_b2c27dca",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-14T18:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088c12e3_54d57f31",
+      "range": {
+        "startLine": 213,
+        "startChar": 25,
+        "endLine": 213,
+        "endChar": 40
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d2d3b60_157c7335",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-14T14:25:03Z",
       "side": 1,
       "message": "Nit - can you move this to the utils file? as maybe FolderSize?",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 3
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "215d0256_cdcde4b5",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-14T18:24:35Z",
+      "side": 1,
+      "message": "du is short for \u0027DiskUsage\u0027 , this name actually matches what it does under the hood: invoking `du`",
+      "parentUuid": "7d2d3b60_157c7335",
       "range": {
         "startLine": 498,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "988531ba_603a4832",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-14T18:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03526818_94461878",
+      "range": {
+        "startLine": 516,
+        "startChar": 1,
+        "endLine": 516,
+        "endChar": 29
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5484828a_67284cf4",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9509c8f_bb56852c",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-14T18:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5484828a_67284cf4",
+      "range": {
+        "startLine": 523,
+        "startChar": 57,
+        "endLine": 523,
+        "endChar": 67
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d85f7d81_9a6a3310",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-14T14:25:03Z",
       "side": 1,
       "message": "Nit - can you label this as _empty or _repacked so it\u0027s clear to users that this partition is modified? And the same for the directory it\u0027s built from. And the superimg build as well?",
+      "range": {
+        "startLine": 590,
+        "startChar": 60,
+        "endLine": 590,
+        "endChar": 71
+      },
+      "revId": "be90b3df841b9654e7bfc1f8d7ba6cd979a12701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9782c1_ef01523f",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-02-14T18:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85f7d81_9a6a3310",
       "range": {
         "startLine": 590,
         "startChar": 60,
