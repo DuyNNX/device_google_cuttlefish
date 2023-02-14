@@ -20,8 +20,6 @@
 #include "common/libs/utils/result.h"
 namespace cuttlefish {
 
-Result<void> ValidateInstancesConfigs(const Json::Value& root);
-
 void InitInstancesConfigs(Json::Value& root);
 std::vector<std::string> GenerateInstancesFlags(const Json::Value& root);
 
