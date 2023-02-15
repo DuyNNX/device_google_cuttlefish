@@ -114,6 +114,7 @@ cvd_host_tools = [
     "socket_vsock_proxy",
     "stop_cvd",
     "test_cvd_load_parser",
+    "test_json_merger",
     "tombstone_receiver",
     "toybox",
     "unpack_bootimg",
