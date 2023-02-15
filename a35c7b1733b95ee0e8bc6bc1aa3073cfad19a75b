@@ -22,6 +22,30 @@
       },
       "revId": "a35c7b1733b95ee0e8bc6bc1aa3073cfad19a75b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824ea949_f52ea135",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-15T00:06:39Z",
+      "side": 1,
+      "message": "Thanks for catching this issue. In addition, when I tested all the combination that I intentionally to miss some flags, and I found another issue, the default bootloader_branch value should be aosp_u-boot-mainline. Otherwise, if I don\u0027t give branch and build_id, it uses wrong branch.",
+      "parentUuid": "6e5ed80b_fe626310",
+      "range": {
+        "startLine": 368,
+        "startChar": 55,
+        "endLine": 368,
+        "endChar": 67
+      },
+      "revId": "a35c7b1733b95ee0e8bc6bc1aa3073cfad19a75b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
