@@ -94,6 +94,30 @@
       },
       "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02fa1eb_1df1c3b3",
+        "filename": "host/commands/assemble_cvd/sparse_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-15T02:14:11Z",
+      "side": 1,
+      "message": "Still a bit curious about the advantage of using `simg2img` over `sparse_file_import`: is `sparse_file_import` less of a stable API than `simg2img`?",
+      "parentUuid": "b43a5cc8_ab72c85c",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

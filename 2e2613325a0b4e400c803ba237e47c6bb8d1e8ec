@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b984074e_c58980f5",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-15T02:14:11Z",
+      "side": 1,
+      "message": "This should be at the bottom of the include directories. See the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes), this first include is only for the corresponding header file.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3b41bc_b372d809",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-15T02:14:11Z",
+      "side": 1,
+      "message": "nit: this is already in the `cuttlefish` namespace.",
+      "range": {
+        "startLine": 456,
+        "startChar": 9,
+        "endLine": 456,
+        "endChar": 20
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474b17a8_a79c0eb4",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-15T02:14:11Z",
+      "side": 1,
+      "message": "This is [not guaranteed to be initialized](https://godbolt.org/z/Whe5dW3ea).\n```\nchar buffer[5] \u003d {0};\n```\nfixes that.\n\nThis is relevant because when `strcmp` compares the null terminator of `ANDROID_SPARSE_IMAGE_MAGIC` to `buffer[4]`, `buffer[4]` is unset and may have any value.\n\nThe [specification of `strcmp`](https://en.cppreference.com/w/c/string/byte/strcmp) also writes\n\n\u003e Compares two null-terminated byte strings lexicographically.\n\nAnd `buffer` is not null-terminated here, as [`istream::read`](https://en.cppreference.com/w/cpp/io/basic_istream/read) does not null-terminate its output either.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d654ec_a4554fee",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-15T02:14:11Z",
+      "side": 1,
+      "message": "Rather than using `execute` this could also use `Command` to invoke `/bin/mv` or `/usr/bin/mv` similar to the way `simg2img` is invoked above.\n\nThe main advantage of using `Command` is that this `execute` command will fail if there are any spaces in `tmp_raw_image_path` or `image_path` as `bash` will interpret those as control characters to separate `argv` values.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 77
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5a7eef4_de0e7ff8",
         "filename": "host/libs/image_aggregator/sparse_image_utils.h",
         "patchSetId": 9
