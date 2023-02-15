@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52f9062d_454ce8a6",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-02-15T05:12:22Z",
+      "side": 1,
+      "message": "Can we make the buffer [4] and use strncmp?",
+      "parentUuid": "474b17a8_a79c0eb4",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16d654ec_a4554fee",
         "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
         "patchSetId": 9
