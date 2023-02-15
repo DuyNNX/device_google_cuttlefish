@@ -102,6 +102,22 @@ Result<Set<ConstRef<LocalInstance>>> LocalInstanceGroup::FindByInstanceName(
                    GenerateTooManyInstancesErrorMsg(1, kInstanceNameField));
 }
 
+Result<Set<ConstRef<LocalInstance>>> LocalInstanceGroup::FindAllInstances()
+    const {
+  auto subset = CollectToSet<LocalInstance>(
+      instances_, [](const std::unique_ptr<LocalInstance>& instance) {
+        if (instance) {
+          return true;
+        }
+        return false;
+      });
+
+  // note that inside a group, the instance name is unique. However,
+  // across groups, they can be multiple
+  return AtMostOne(subset,
+                   GenerateTooManyInstancesErrorMsg(1, kInstanceNameField));
+}
+
 bool LocalInstanceGroup::HasInstance(const unsigned instance_id) const {
   for (const auto& instance : instances_) {
     if (!instance) {

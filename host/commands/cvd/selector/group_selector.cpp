@@ -67,8 +67,6 @@ Result<LocalInstanceGroup> GroupSelector::FindGroup() {
     auto default_group = CF_EXPECT(FindDefaultGroup());
     return default_group;
   }
-  // search by group and instances
-  // search by HOME if overridden
   Queries queries;
   if (IsHomeOverridden()) {
     CF_EXPECT(common_parser_.Home());
@@ -79,9 +77,10 @@ Result<LocalInstanceGroup> GroupSelector::FindGroup() {
   }
   if (common_parser_.PerInstanceNames()) {
     const auto per_instance_names = common_parser_.PerInstanceNames().value();
-    for (const auto& per_instance_name : per_instance_names) {
-      queries.emplace_back(kInstanceNameField, per_instance_name);
-    }
+    CF_EXPECT(per_instance_names.size() == 1,
+              "Device selecting based on instance name"
+                  << " should give one instance name.");
+    queries.emplace_back(kInstanceNameField, per_instance_names.front());
   }
   CF_EXPECT(!queries.empty());
   auto groups = CF_EXPECT(instance_database_.FindGroups(queries));
