@@ -16,6 +16,29 @@
       "message": "Added `HelpXmlFlag()` that is similar to `HelpFlag()`. Reused the said method inside the setter.",
       "revId": "cc98e03f1590aa54ee25b819de550e7acd891735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddd0e49_c5cb3369",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-15T01:45:59Z",
+      "side": 1,
+      "message": "`--helpxml` was originally a boolean flag in [gflags](https://cs.android.com/android/platform/superproject/+/master:external/gflags/src/gflags_reporting.cc;l\u003d71;drc\u003d2c49763b73fd1ace75bab436a14e620f83846acc), what do you think of changing `HelpXmlFlag` to satisfy the `has_bool_aliases` conditions?",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 76
+      },
+      "revId": "cc98e03f1590aa54ee25b819de550e7acd891735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
