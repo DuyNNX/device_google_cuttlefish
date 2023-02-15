@@ -49,7 +49,28 @@ class LocalInstance {
   unsigned InstanceId() const;
   const std::string& PerInstanceName() const;
   std::string DeviceName() const;
+
   const LocalInstanceGroup& ParentGroup() const;
+
+  class Copy {
+    friend class LocalInstance;
+
+   public:
+    const std::string& InternalName() const;
+    const std::string& InternalDeviceName() const;
+    unsigned InstanceId() const;
+    const std::string& PerInstanceName() const;
+    const std::string& DeviceName() const;
+
+   private:
+    Copy(const LocalInstance& src);
+    std::string internal_name_;
+    std::string internal_device_name_;
+    unsigned instance_id_;
+    std::string per_instance_name_;
+    std::string device_name_;
+  };
+  Copy GetCopy() const;
 
  private:
   LocalInstance(const LocalInstanceGroup& parent_group,
