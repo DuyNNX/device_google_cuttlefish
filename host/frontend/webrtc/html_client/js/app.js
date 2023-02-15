@@ -718,6 +718,9 @@ class DeviceControlApp {
   }
 
   #initializeAdb() {
+    if (this.#adbConnected) {
+       return;
+    }
     init_adb(
         this.#deviceConnection, () => this.#onAdbConnected(),
         () => this.#showAdbError());
