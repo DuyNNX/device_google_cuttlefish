@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272b352d_66ba2315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047003
+      },
+      "writtenOn": "2023-02-15T21:49:29Z",
+      "side": 1,
+      "message": "Cody,\nCan you please provide owner approval on this?\nYour previous vote was lost on a rebase.\nThanks.",
+      "revId": "8fadf2e11b6b49102b7566bd17e7b8f535f42061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
