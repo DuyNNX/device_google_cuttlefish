@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f1bacd_90d0db36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-15T19:20:16Z",
+      "side": 1,
+      "message": "CL to enable:\n`cvd [device selector option] \u003cstop/status/display/...\u003e [subcmd options]`",
+      "revId": "d7fa152dd30714ca420378021f0eae90b6dd11ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
