@@ -110,6 +110,30 @@
       },
       "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a30cf9e_8f70c588",
+        "filename": "shared/minidroid/sample/tokio_client.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1725373
+      },
+      "writtenOn": "2023-02-15T14:27:06Z",
+      "side": 1,
+      "message": "After testing and offline discussion:\n\nAsync functions from AIDL are not lazy, since internally a tokio::spawn_blocking is invoked:\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/binder/rust/binder_tokio/lib.rs;l\u003d109;bpv\u003d1;bpt\u003d1\n\nthis means unlike \"add_number\" function here, which does nothing until .await is called on it\u0027s return value,\n\nservice.addInteger() starts talking to AIDL server-side immediately, regardless of whether the .await is called.\n\nTo sum up: we should not assume lazyness of async function in a general case.",
+      "parentUuid": "09a8eb3c_8e580a9e",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "7662a176c8bcbc1d2174f036f8f9f7d1d1bca3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
