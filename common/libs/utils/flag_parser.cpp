@@ -16,20 +16,16 @@
 
 #include "common/libs/utils/flag_parser.h"
 
+#include <algorithm>
 #include <cerrno>
-#include <cstdint>
 #include <cstdlib>
 #include <cstring>
-#include <functional>
-#include <optional>
-#include <ostream>
-#include <string>
+#include <iostream>
 #include <string_view>
 #include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
-#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
@@ -276,14 +272,24 @@ bool Flag::WriteGflagsCompatXml(std::ostream& out) const {
         HasAlias({FlagAliasMode::kFlagPrefix, "--" + name + "="}) &&
         HasAlias({FlagAliasMode::kFlagConsumesFollowing, "-" + name}) &&
         HasAlias({FlagAliasMode::kFlagConsumesFollowing, "--" + name});
-    if (has_bool_aliases && has_other_aliases) {
-      LOG(ERROR) << "Expected exactly one of has_bool_aliases and "
-                 << "has_other_aliases, got both for \"" << name << "\".";
+    bool has_help_aliases = HasAlias({FlagAliasMode::kFlagExact, "-help"}) &&
+                            HasAlias({FlagAliasMode::kFlagExact, "--help"});
+    std::vector<bool> has_aliases = {has_bool_aliases, has_other_aliases,
+                                     has_help_aliases};
+    const auto true_count =
+        std::count(has_aliases.cbegin(), has_aliases.cend(), true);
+    if (true_count > 1) {
+      LOG(ERROR) << "Expected exactly one of has_bool_aliases, "
+                 << "has_other_aliases, and has_help_aliases, got "
+                 << true_count << " for \"" << name << "\".";
       return false;
-    } else if (!has_bool_aliases && !has_other_aliases) {
+    }
+    if (true_count == 0) {
       continue;
     }
     found_alias = true;
+    std::string type_str =
+        (has_bool_aliases || has_help_aliases) ? "bool" : "string";
     // Lifted from external/gflags/src/gflags_reporting.cc:DescribeOneFlagInXML
     out << "<flag>\n";
     out << "  <file>file.cc</file>\n";
@@ -293,7 +299,7 @@ bool Flag::WriteGflagsCompatXml(std::ostream& out) const {
     auto value = getter_ ? XmlEscape((*getter_)()) : std::string{""};
     out << "  <default>" << value << "</default>\n";
     out << "  <current>" << value << "</current>\n";
-    out << "  <type>" << (has_bool_aliases ? "bool" : "string") << "</type>\n";
+    out << "  <type>" << type_str << "</type>\n";
     out << "</flag>\n";
   }
   return found_alias;
@@ -367,6 +373,21 @@ Flag HelpFlag(const std::vector<Flag>& flags, const std::string& text) {
   return Flag()
       .Alias({FlagAliasMode::kFlagExact, "-help"})
       .Alias({FlagAliasMode::kFlagExact, "--help"})
+      .Setter(setter);
+}
+
+Flag HelpXmlFlag(const std::vector<Flag>& flags, std::ostream& out,
+                 const std::string& text) {
+  auto setter = [&](FlagMatch) {
+    if (text.size() > 0) {
+      out << text << std::endl;
+    }
+    WriteGflagsCompatXml(flags, out);
+    return false;
+  };
+  return Flag()
+      .Alias({FlagAliasMode::kFlagExact, "-helpxml"})
+      .Alias({FlagAliasMode::kFlagExact, "--helpxml"})
       .Setter(setter);
 }
 
