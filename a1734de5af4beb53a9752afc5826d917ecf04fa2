@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e903287_a2e605b3",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-15T00:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79673282_fa6978df",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "a1734de5af4beb53a9752afc5826d917ecf04fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2948eea_2d4acf2c",
