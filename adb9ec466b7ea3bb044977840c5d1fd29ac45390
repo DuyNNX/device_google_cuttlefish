@@ -22,6 +22,30 @@
       },
       "revId": "adb9ec466b7ea3bb044977840c5d1fd29ac45390",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f478b5_c254f86c",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-15T00:10:15Z",
+      "side": 1,
+      "message": "Yes, after that CL merged, I will fix and add more code to handle new conditions here.",
+      "parentUuid": "3b114548_247235dc",
+      "range": {
+        "startLine": 365,
+        "startChar": 8,
+        "endLine": 365,
+        "endChar": 26
+      },
+      "revId": "adb9ec466b7ea3bb044977840c5d1fd29ac45390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
