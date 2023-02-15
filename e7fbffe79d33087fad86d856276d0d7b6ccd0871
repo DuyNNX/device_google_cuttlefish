@@ -22,6 +22,30 @@
       },
       "revId": "e7fbffe79d33087fad86d856276d0d7b6ccd0871",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bd79b6_6022b56b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T20:08:18Z",
+      "side": 1,
+      "message": "I can build `aosp_cf_x86_64_minidroid-userdebug` locally and run `launch_cvd` to bring it up.\n\nHow could I reproduce the issue?",
+      "parentUuid": "b3e70427_18702fd0",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "e7fbffe79d33087fad86d856276d0d7b6ccd0871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
