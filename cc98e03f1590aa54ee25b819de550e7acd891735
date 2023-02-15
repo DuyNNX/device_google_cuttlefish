@@ -39,6 +39,30 @@
       },
       "revId": "cc98e03f1590aa54ee25b819de550e7acd891735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1287f71_8289362c",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-15T03:01:43Z",
+      "side": 1,
+      "message": "Thank you! I was absentminded and omitted `--helpxml` here anyway. Agreed with that it makes more sense to have `--helpxml` as a bool flag. Fixed the bug, and changed the code in that way.",
+      "parentUuid": "9ddd0e49_c5cb3369",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 76
+      },
+      "revId": "cc98e03f1590aa54ee25b819de550e7acd891735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
