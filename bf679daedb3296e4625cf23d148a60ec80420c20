@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d44a559_6369c84f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-15T01:27:03Z",
+      "side": 1,
+      "message": "The format from `launch_cvd --xml` was, `AllProgram` node is the top level, single node. Inside that, the children nodes were a set of `flag` nodes and a few others. \n\nThus, the previous implementation was not really recursive searching to pick all `flag` nodes; rather it assumed the structure.\n\nAs of this change, we recursively visit all the nodes to find `flag` nodes, only assuming that `flag` nodes are not nested: no `flag` node inside another `flag` node.",
+      "revId": "bf679daedb3296e4625cf23d148a60ec80420c20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
