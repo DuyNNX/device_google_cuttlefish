@@ -118,6 +118,30 @@
       },
       "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a7bd15_a9ea928b",
+        "filename": "host/commands/assemble_cvd/sparse_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T06:32:01Z",
+      "side": 1,
+      "message": "I don\u0027t discern a fundamental difference. simg2img provides everything needed to wrap a binary, so we don\u0027t need to worry about the implementation details.",
+      "parentUuid": "a02fa1eb_1df1c3b3",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "cdf33520dc5e99af76b6be853162553dba38e55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

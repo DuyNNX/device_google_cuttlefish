@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07e494c_203b06d9",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T06:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b984074e_c58980f5",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3b41bc_b372d809",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-15T02:14:11Z",
       "side": 1,
       "message": "nit: this is already in the `cuttlefish` namespace.",
+      "range": {
+        "startLine": 456,
+        "startChar": 9,
+        "endLine": 456,
+        "endChar": 20
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30df56dd_fd93f150",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T06:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3b41bc_b372d809",
       "range": {
         "startLine": 456,
         "startChar": 9,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bee30f_ae0f164e",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T06:32:01Z",
+      "side": 1,
+      "message": "Thanks pointing that out! I should explicitly initialize the char array. Both suggestions are viable options.",
+      "parentUuid": "474b17a8_a79c0eb4",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d654ec_a4554fee",
@@ -117,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0991f6c7_e9b0d305",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T06:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d654ec_a4554fee",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 77
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a7eef4_de0e7ff8",
@@ -130,6 +226,30 @@
       "writtenOn": "2023-02-15T01:50:11Z",
       "side": 1,
       "message": "string?",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "2e2613325a0b4e400c803ba237e47c6bb8d1e8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c8ab0f_fd07ad80",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-02-15T06:32:01Z",
+      "side": 1,
+      "message": "it\u0027s header for `std::ifstream`.",
+      "parentUuid": "b5a7eef4_de0e7ff8",
       "range": {
         "startLine": 17,
         "startChar": 10,
