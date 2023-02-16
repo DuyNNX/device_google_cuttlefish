@@ -270,9 +270,18 @@ Result<bool> StartSelectorParser::CalcMayBeDefaultGroup() {
 Result<bool> StartSelectorParser::CalcAcquireFileLock() {
   auto must_acquire_file_lock_flag = CF_EXPECT(
       SelectorFlags::Get().GetFlag<bool>(SelectorFlags::kAcquireFileLock));
-  const bool value =
-      CF_EXPECT(must_acquire_file_lock_flag.ParseFlag(selector_args_));
-  return value;
+  const auto value_opt =
+      CF_EXPECT(must_acquire_file_lock_flag.FilterFlag(selector_args_));
+  if (value_opt) {
+    return *value_opt;
+  }
+  if (Contains(envs_, SelectorFlags::kNoAcquireFileLockEnv)) {
+    if (!envs_.at(SelectorFlags::kNoAcquireFileLockEnv).empty()) {
+      return false;
+    }
+  }
+  auto default_value = CF_EXPECT(must_acquire_file_lock_flag.DefaultValue());
+  return default_value;
 }
 
 Result<void> StartSelectorParser::ParseOptions() {
