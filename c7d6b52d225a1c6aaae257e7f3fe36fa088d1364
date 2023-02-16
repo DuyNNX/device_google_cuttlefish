@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82d4411_49b797e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-16T16:45:42Z",
+      "side": 1,
+      "message": "As of this CL, the device selector flags will be applied to most operations.",
+      "revId": "c7d6b52d225a1c6aaae257e7f3fe36fa088d1364",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
