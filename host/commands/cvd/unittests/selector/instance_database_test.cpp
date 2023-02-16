@@ -303,6 +303,37 @@ TEST_F(CvdInstanceDatabaseTest, FindByPerInstanceName) {
   ASSERT_FALSE(result_invalid.ok());
 }
 
+TEST_F(CvdInstanceDatabaseTest, FindInstancesByGroupName) {
+  // starting set up
+  if (!SetUpOk() || !AddGroups({"miau", "nyah"})) {
+    GTEST_SKIP() << Error().msg;
+  }
+  auto& db = GetDb();
+  std::vector<InstanceInfo> nyah_group_instance_id_name_pairs{
+      {7, "my_favorite_phone"}, {11, "tv_instance"}};
+  auto nyah_group = db.FindGroup({kHomeField, Workspace() + "/" + "nyah"});
+  if (!nyah_group.ok()) {
+    GTEST_SKIP() << "nyah group was not found";
+  }
+  if (!AddInstances(*nyah_group, nyah_group_instance_id_name_pairs)) {
+    GTEST_SKIP() << Error().msg;
+  }
+  // end of set up
+
+  auto result_nyah = db.FindInstances({kGroupNameField, "nyah"});
+  auto result_invalid = db.FindInstance({kGroupNameField, "name_never_seen"});
+
+  ASSERT_TRUE(result_nyah.ok());
+  ASSERT_FALSE(result_invalid.ok());
+
+  std::unordered_map<std::string, int> instance_names_counter{};
+  for (const auto& instance : *result_nyah) {
+    instance_names_counter[instance.Get().PerInstanceName()] += 1;
+  }
+  ASSERT_EQ(instance_names_counter["my_favorite_phone"], 1);
+  ASSERT_EQ(instance_names_counter["tv_instance"], 1);
+}
+
 TEST_F(CvdInstanceDatabaseTest, FindGroupByPerInstanceName) {
   // starting set up
   if (!SetUpOk() || !AddGroups({"miau", "nyah"})) {
