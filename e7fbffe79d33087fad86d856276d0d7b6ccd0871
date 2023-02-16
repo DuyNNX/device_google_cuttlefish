@@ -46,6 +46,30 @@
       },
       "revId": "e7fbffe79d33087fad86d856276d0d7b6ccd0871",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d67d3f_23e6f2ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-02-16T19:02:13Z",
+      "side": 1,
+      "message": "$ lunch aosp_cf_riscv64_minidroid-userdebug\n$ m -j32\n$ launch_cvd\n[...]\nFailed to desparse /home/adelva/cuttlefish/instances/cvd-1/uboot_env.img\nlaunch_cvd E 02-16 11:00:45 1067300 1067300 subprocess.cpp:162] Subprocess 1067321 was interrupted by a signal: 6\nlaunch_cvd E 02-16 11:00:45 1067300 1067300 main.cc:379] assemble_cvd returned -1",
+      "parentUuid": "a1bd79b6_6022b56b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "e7fbffe79d33087fad86d856276d0d7b6ccd0871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
