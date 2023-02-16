@@ -35,6 +35,12 @@ cuttlefish::FetcherConfig AvailableFilesReport() {
     config.LoadFromFile(current_directory + "/fetcher_config.json");
     return config;
   }
+  auto home_dir = cuttlefish::StringFromEnv("HOME", "");
+  if (home_dir != "" && cuttlefish::FileExists(home_dir + "/fetcher_config.json")) {
+    cuttlefish::FetcherConfig config;
+    config.LoadFromFile(current_directory + "/fetcher_config.json");
+    return config;
+  }
 
   std::set<std::string> files;
 
