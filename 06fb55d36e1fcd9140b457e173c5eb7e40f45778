@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dfe4c0_6ca4bd71",
+        "filename": "host/commands/cvd/selector/selector_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-16T21:57:30Z",
+      "side": 1,
+      "message": "Might make the implementation more messy to validate values, but what do you think of naming this `CVD_ACQUIRE_FILE_LOCK`?\n\ngo/tott/530 recommends\n\n\u003e make boolean checks about something positive rather than about something negative.\n\nthen it would look more like\n\n`CVD_ACQUIRE_FILE_LOCK\u003dfalse cvd start`\n\nAs written, the behavior is already a bit odd as `CVD_NO_ACQUIRE_FILE_LOCK\u003dtrue` does the same thing as `CVD_NO_ACQUIRE_FILE_LOCK\u003dfalse`.",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 75
+      },
+      "revId": "06fb55d36e1fcd9140b457e173c5eb7e40f45778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
