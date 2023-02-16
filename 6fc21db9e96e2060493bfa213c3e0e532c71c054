@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "898acd50_378b743c",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-16T08:26:17Z",
+      "side": 1,
+      "message": "Thanks for the kind answer in weekly meeting between SEO/MTV, and now I\u0027m thinking about just leaving a TODO comment for the case `IfaceType::wifiap`, like `implement addinterface for wifiap`. Does it sound good?",
+      "parentUuid": "669bdefe_ef354a3f",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 74
+      },
+      "revId": "6fc21db9e96e2060493bfa213c3e0e532c71c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d70010_cf63229e",
         "filename": "host/libs/allocd/resource_manager.cpp",
         "patchSetId": 2
