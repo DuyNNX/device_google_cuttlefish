@@ -19,6 +19,7 @@
 #include <iostream>
 #include <map>
 #include <optional>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
@@ -65,20 +66,7 @@ class CvdClient {
  public:
   Result<void> EnsureCvdServerRunning(const std::string& host_tool_directory,
                                       int num_retries = 1) {
-    cvd::Request request;
-    request.mutable_version_request();
-    auto response = SendRequest(request);
-
-    // If cvd_server is not running, start and wait before checking its version.
-    if (!response.ok()) {
-      CF_EXPECT(StartCvdServer(host_tool_directory));
-      response = CF_EXPECT(SendRequest(request));
-    }
-    CF_EXPECT(CheckStatus(response->status(), "GetVersion"));
-    CF_EXPECT(response->has_version_response(),
-              "GetVersion call missing VersionResponse.");
-
-    auto server_version = response->version_response().version();
+    auto server_version = CF_EXPECT(GetServerVersion(host_tool_directory));
     if (server_version.major() != cvd::kVersionMajor) {
       return CF_ERR("Major version difference: cvd("
                     << cvd::kVersionMajor << "." << cvd::kVersionMinor
@@ -191,8 +179,28 @@ class CvdClient {
     return {};
   }
 
+  Result<std::string> HandleVersion(const std::string& host_tool_directory) {
+    std::stringstream result;
+    auto server_version = CF_EXPECT(GetServerVersion(host_tool_directory));
+    result << "Server version:" << std::endl << std::endl;
+    PrintToString(result, server_version);
+    result << "Client version:" << std::endl << std::endl;
+    PrintToString(result, CvdClient::GetClientVersion());
+    return {result.str()};
+  }
+
  private:
   std::optional<UnixMessageSocket> server_;
+
+  Result<void> PrintToString(std::ostream& out,
+                             const cvd::Version& version_response) {
+    out << "major : " << version_response.major() << std::endl;
+    out << "minor : " << version_response.minor() << std::endl;
+    out << "build : " << version_response.build() << std::endl;
+    out << "crc32 : " << version_response.crc32() << std::endl;
+    out << std::endl;
+    return {};
+  }
 
   Result<void> SetServer(const SharedFD& server) {
     CF_EXPECT(!server_, "Already have a server");
@@ -268,6 +276,33 @@ class CvdClient {
                                                    << status.message()
                                                    << "\nIn client");
   }
+
+  cvd::Version GetClientVersion() {
+    cvd::Version client_version;
+    client_version.set_major(cvd::kVersionMajor);
+    client_version.set_minor(cvd::kVersionMinor);
+    client_version.set_build(android::build::GetBuildNumber());
+    client_version.set_crc32(FileCrc("/proc/self/exe"));
+    return client_version;
+  }
+
+  Result<cvd::Version> GetServerVersion(
+      const std::string& host_tool_directory) {
+    cvd::Request request;
+    request.mutable_version_request();
+    auto response = SendRequest(request);
+
+    // If cvd_server is not running, start and wait before checking its version.
+    if (!response.ok()) {
+      CF_EXPECT(StartCvdServer(host_tool_directory));
+      response = CF_EXPECT(SendRequest(request));
+    }
+    CF_EXPECT(CheckStatus(response->status(), "GetVersion"));
+    CF_EXPECT(response->has_version_response(),
+              "GetVersion call missing VersionResponse.");
+
+    return response->version_response().version();
+  }
 };
 
 [[noreturn]] void CallPythonAcloud(std::vector<std::string>& args) {
@@ -342,6 +377,16 @@ Result<int> CvdMain(int argc, char** argv, char** envp) {
   // stopping the cvd_server.
   if (argc > 1 && strcmp("kill-server", argv[1]) == 0) {
     CF_EXPECT(client.StopCvdServer(/*clear=*/true));
+    return 0;
+  }
+
+  if (argc > 1 && strcmp("version", argv[1]) == 0) {
+    const auto client_host_tool_path =
+        android::base::Dirname(android::base::GetExecutableDirectory());
+    auto host_tool_dir =
+        StringFromEnv("ANDROID_HOST_OUT", client_host_tool_path);
+    auto version_msg = CF_EXPECT(client.HandleVersion(host_tool_dir));
+    std::cout << version_msg;
     return 0;
   }
 
