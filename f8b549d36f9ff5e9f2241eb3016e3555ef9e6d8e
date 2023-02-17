@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276153eb_7159e20c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-17T21:08:11Z",
+      "side": 1,
+      "message": "Intended to fix `Android T`. Please let me know if I am in a wrong branch.\n\nAlso, the fix is to make sure the `Android T` client set `ANDROID_HOST_OUT` before sending a command request to a `Android U` or newer `cvd` server.",
+      "revId": "f8b549d36f9ff5e9f2241eb3016e3555ef9e6d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
