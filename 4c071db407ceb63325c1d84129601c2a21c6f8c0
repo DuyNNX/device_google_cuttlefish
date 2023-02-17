@@ -16,6 +16,345 @@
       "message": "schuffelen: Hiya! Are you the right person to take a pass at this? :).",
       "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ce0eab_0e30a0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "FYI not finished reviewing but didn\u0027t want to keep you waiting.",
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baaabca1_82a9e3f4",
+        "filename": "common/libs/security/gatekeeper_channel.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Maybe something for a future change, but I\u0027d rather have `GatekeeperChannelBase` be `GatekeeperChannel` and this can be `SharedFdGatekeeperChannel`.",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf3ed70_a30275da",
+        "filename": "common/libs/security/gatekeeper_channel.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "These should now be marked as `override`.\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Inheritance)\n\n\u003e Explicitly annotate overrides of virtual functions or virtual destructors with exactly one of an `override` or (less frequently) `final` specifier.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c7783b_0fa29bf8",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "This looks the same as the linux implementation, can it go in the common code?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcefc966_a74e1abe",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Please use curly brackets for conditionals.\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Conditionals) writes\n\n\u003e Some projects require curly braces always.",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf280c7_adff6e73",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "The other uses of `WaitForSingleObject` and `ResetEvent` are error-checked below, should these be error-checked as well?",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 38
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e59f42b_a4e1782b",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "The [`WriteFile` documentation](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile) states\n\n\u003e If *`hFile`* was opened with **`FILE_FLAG_OVERLAPPED`**, the following conditions are in effect:\n\u003e ...\n\u003e The *`lpNumberOfBytesWritten`* parameter should be set to **`NULL`**.\n\nNot sure if this conflicts with the other part of the page that writes\n\n\u003e `[out, optional] lpNumberOfBytesWritten`\n\u003e ...\n\u003e **Windows 7**:  This parameter can not be **`NULL`**.\n\nShould this be **`NULL`**? It looks like `StartSecureEnv` in `secure_env_windows_lib.cpp` uses `FILE_FLAG_OVERLAPPED`.",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 79
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3713ff3c_be141c49",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Similar issue as above, the [`ReadFile` documentation](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile) says\n\n\u003e If *`hFile`* was opened with **`FILE_FLAG_OVERLAPPED`**, the following conditions are in effect:\n\u003e ...\n\u003e The *`lpNumberOfBytesRead`* parameter should be set to **`NULL`**.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989ba639_f259b7f0",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Should this be inside the `if` block for when `ReadFile` returns `FALSE`? The [Set up asynchronous I/O page](https://learn.microsoft.com/en-US/troubleshoot/windows/win32/asynchronous-disk-io-synchronous) writes\n\n\u003e Be careful when you code for asynchronous I/O because the system reserves the right to make an operation synchronous if it needs to. So it is best if you write the program to correctly handle an I/O operation that may be completed either synchronously or asynchronously.\n\nIf the operating system chooses to make the write synchronous, then would it be possible for `ReadFile` to correctly populate `buffer` only for `GetOverlappedResult` to trash it immediately?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84b7078_c59ca704",
+        "filename": "common/libs/security/gatekeeper_channel_windows.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Please mark these as `override`.\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Inheritance)\n\n\u003e Explicitly annotate overrides of virtual functions or virtual destructors with exactly one of an `override` or (less frequently) `final` specifier.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714c5879_38a634dc",
+        "filename": "common/libs/security/keymaster_channel.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Maybe something for a future change, but I\u0027d rather have `KeymasterChannelBase` be `KeymasterChannel` and this can be `SharedFdKeymasterChannel`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4569e4_cebc6717",
+        "filename": "common/libs/security/keymaster_channel.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "These should now be marked as `override`.\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Inheritance)\n\n\u003e Explicitly annotate overrides of virtual functions or virtual destructors with exactly one of an `override` or (less frequently) `final` specifier.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e08739_d9db516c",
+        "filename": "common/libs/security/keymaster_channel_windows.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Please mark these as `override`.\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Inheritance)\n\n\u003e Explicitly annotate overrides of virtual functions or virtual destructors with exactly one of an `override` or (less frequently) `final` specifier.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537638cb_9856e5c9",
+        "filename": "host/commands/secure_env/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Is there an incompatibility between confui and windows or is it more that confui is not being used in the downstream implementation?",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 33
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290c4604_4cb91cb1",
+        "filename": "host/commands/secure_env/secure_env_windows_lib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-17T03:07:43Z",
+      "side": 1,
+      "message": "Is there any future work planned on integrating with the rust keymint implementation?\n\nSee b/239476536 for the changes to add the rust keymint implementation to `secure_env`.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 77
+      },
+      "revId": "4c071db407ceb63325c1d84129601c2a21c6f8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
