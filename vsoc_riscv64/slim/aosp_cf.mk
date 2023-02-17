@@ -27,11 +27,23 @@ TARGET_FLATTEN_APEX := false
 # TODO: this list should come via mainline_system.mk, but for now list
 # just the modules that work for riscv64.
 PRODUCT_PACKAGES := \
+    apexd \
+    boringssl_self_test \
+    cgroups.json \
+    com.android.adbd \
+    com.android.runtime \
+    fsck.f2fs \
+    hwservicemanager \
     init.environ.rc \
     init_first_stage \
     init_system \
     linker \
+    servicemanager \
     shell_and_utilities \
+    system_manifest.xml \
+    task_profiles.json \
+    vdc \
+    vold \
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/default_art_config.mk)
 PRODUCT_USES_DEFAULT_ART_CONFIG := false
