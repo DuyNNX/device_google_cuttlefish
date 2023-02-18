@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a26790_554ed8ba",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-18T00:16:50Z",
+      "side": 1,
+      "message": "It should be `\u003ccstdio\u003e, sorry for that. Often, a C library `x.h` is `cx` in C++.",
+      "parentUuid": "e6805620_ee866db0",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de23b64e_5e6b6d6a",
