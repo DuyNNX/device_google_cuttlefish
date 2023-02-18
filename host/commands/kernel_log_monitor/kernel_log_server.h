@@ -35,13 +35,14 @@ enum Event : int32_t {
   WifiNetworkConnected = 3,
   MobileNetworkConnected = 4,
   AdbdStarted = 5,
-  ScreenChanged = 6,
-  EthernetNetworkConnected = 7,
-  KernelLoaded = 8,     // BootStarted actually comes quite late in the boot.
-  BootloaderLoaded = 9, /* BootloaderLoaded is the earliest possible indicator
+  FastbootdStarted = 6,
+  ScreenChanged = 7,
+  EthernetNetworkConnected = 8,
+  KernelLoaded = 9,     // BootStarted actually comes quite late in the boot.
+  BootloaderLoaded = 10, /* BootloaderLoaded is the earliest possible indicator
                          * that we're booting a device.
                          */
-  DisplayPowerModeChanged = 10,
+  DisplayPowerModeChanged = 11,
 };
 
 enum class SubscriptionAction {
