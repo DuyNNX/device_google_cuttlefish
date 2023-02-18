@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5d21d6_51a630b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-18T08:46:56Z",
+      "side": 1,
+      "message": "code-review bit was gone during rebasing :( PTAL",
+      "revId": "80c847bfc91b5dca31d16e6edfedfe23eeb36edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab5e0dc_b926f33b",
