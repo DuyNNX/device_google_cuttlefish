@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbd651a_26aa702d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-18T08:46:30Z",
+      "side": 1,
+      "message": "thanks for sharing the document! I confirm that it works with SendGpsVector command in the internal taget.\n\nupdated commit msg as well.",
+      "parentUuid": "2b4e7def_5f878c90",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "feceb95a4d83178a74f25c06f294030bb3c6e1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c715e545_d3d241e4",
