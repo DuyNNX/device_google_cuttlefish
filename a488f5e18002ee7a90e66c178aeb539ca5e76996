@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f609c6af_3fe32f4a",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-18T01:31:00Z",
+      "side": 1,
+      "message": "Or, we could do it in any next CL as it doesn\u0027t seem to be crucial and the deadline is tight.",
+      "parentUuid": "c1bf9ba4_f84fa16b",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de23b64e_5e6b6d6a",
