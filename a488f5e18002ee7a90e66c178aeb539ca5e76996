@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6805620_ee866db0",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "No, it has this compile error.\ndevice/google/cuttlefish/host/commands/cvd/acloud_command.cpp:19:10: fatal error: \u0027cstdio.h\u0027 file not found\n#include \u003ccstdio.h\u003e\n         ^~~~~~~~~~\n1 error generated.\n15:01:02 ninja failed with: exit status 1",
+      "parentUuid": "534461b4_15bd3131",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de23b64e_5e6b6d6a",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-17T19:19:31Z",
       "side": 1,
       "message": "Can we name this as something meaningful? E.g. `device_workspace`? Not sure but `dir` might give little clue.",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e10ab34_fef14fd9",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "Done. Replace dir with device_workspace.",
+      "parentUuid": "de23b64e_5e6b6d6a",
       "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b704c9_01434b31",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72bad479_ddb1d8fc",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1063cbcb_1d178954",
@@ -65,6 +119,42 @@
       "writtenOn": "2023-02-17T19:19:31Z",
       "side": 1,
       "message": "`if (!DirectoryExists(host_dir)) {` would work.",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e865ed94_ffe726d2",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1063cbcb_1d178954",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c68655_683cede3",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1063cbcb_1d178954",
       "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30336a39_ecd43fa0",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "This line of code will be changed and improved later. We don\u0027t have the feature to get the latest valid build ID yet. Python acloud could do that.\n\nI have to discuss with Herbert and understand how python acloud get the latest build ID. I could add a TODO comment here.",
+      "parentUuid": "d8882b45_3c1c02d4",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7e575e_82fea431",
@@ -99,6 +207,24 @@
       "writtenOn": "2023-02-17T19:19:31Z",
       "side": 1,
       "message": "Probably, `if (FileExists(fetch_cvd_args_file)) {`",
+      "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f6a91b_596c81e3",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-02-18T00:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7e575e_82fea431",
       "revId": "a488f5e18002ee7a90e66c178aeb539ca5e76996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
