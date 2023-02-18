@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2579bc4_a1745643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-18T05:42:21Z",
+      "side": 1,
+      "message": "Did the best to make the codes look similar as the `aosp/master`. However, `aosp/master` became too different. The TextFormat::PrintToString did not work. It has a long story, which I will summarize in the bug.",
+      "revId": "f197a44de7085edbf88af4fb8644dbd3b3699917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
