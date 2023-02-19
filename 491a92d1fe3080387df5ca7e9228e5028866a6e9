@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf57631_550dcf82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-19T08:18:43Z",
+      "side": 1,
+      "message": "LOG(FATAL) does not make a difference for this bug. And, this one needs to be backported everywhere.",
+      "revId": "491a92d1fe3080387df5ca7e9228e5028866a6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
