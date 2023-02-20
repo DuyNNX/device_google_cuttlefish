@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b8baab_f2670752",
+        "filename": "host/commands/cvd/unittests/selector/instance_database_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-02-20T17:42:38Z",
+      "side": 1,
+      "message": "How about:\n\n```\nEXPECT_THAT(result_nyah,\n            IsOkAndValue(UnorderedElementsAre(\"my_favorite_phone\",\n                                              \"tv_instance\")));\nEXPECT_THAT(result_invalid,\n            IsOkAndValue(IsEmpty()));\n```\n\n(using the helper matchers from https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/result_matchers.h) which kind of more explicitly reads what you are trying to check and doesn\u0027t require the manual unpacking of the `Set\u003cLocalInstance\u003e` ?",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 54
+      },
+      "revId": "51a2d213d16a8f8949065a37546b4ef606410fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
