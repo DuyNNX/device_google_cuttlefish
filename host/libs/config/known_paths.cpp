@@ -52,6 +52,8 @@ std::string ModemSimulatorBinary() {
   return HostBinaryPath("modem_simulator");
 }
 
+std::string OpenwrtServerBinary() { return HostBinaryPath("openwrt_server"); }
+
 std::string RootCanalBinary() {
   return HostBinaryPath("root-canal");
 }
