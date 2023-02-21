@@ -1,0 +1,107 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_library_host_static {
+    name: "libopenwrt_server",
+    shared_libs: [
+        "libprotobuf-cpp-full",
+        "libgrpc++_unsecure",
+    ],
+    static_libs: [
+        "libgflags",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    generated_headers: [
+        "OpenwrtServerProto_h",
+    ],
+    generated_sources: [
+        "OpenwrtServerProto_cc",
+    ],
+    export_generated_headers: [
+        "OpenwrtServerProto_h",
+    ],
+    defaults: ["cuttlefish_host"],
+    include_dirs: [
+        "external/grpc-grpc/include",
+        "external/protobuf/src",
+    ],
+}
+
+cc_binary_host {
+    name: "openwrt_server",
+    shared_libs: [
+        "libbase",
+        "libcuttlefish_utils",
+        "libprotobuf-cpp-full",
+        "libgrpc++_unsecure",
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
+        "libgflags",
+        "libopenwrt_server",
+        "libgrpc++_reflection",
+    ],
+    srcs: [
+        "main.cpp",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    defaults: ["cuttlefish_host"],
+}
+
+filegroup {
+    name: "OpenwrtServerProto",
+    srcs: [
+        "openwrt.proto",
+    ],
+}
+
+genrule {
+    name: "OpenwrtServerProto_h",
+    tools: [
+        "aprotoc",
+        "protoc-gen-grpc-cpp-plugin",
+    ],
+    cmd: "$(location aprotoc) -Idevice/google/cuttlefish/host/commands/openwrt_server -Iexternal/protobuf/src --plugin=protoc-gen-grpc=$(location protoc-gen-grpc-cpp-plugin) $(in) --grpc_out=$(genDir) --cpp_out=$(genDir)",
+    srcs: [
+        ":OpenwrtServerProto",
+    ],
+    out: [
+        "openwrt.grpc.pb.h",
+        "openwrt.pb.h",
+    ],
+}
+
+genrule {
+    name: "OpenwrtServerProto_cc",
+    tools: [
+        "aprotoc",
+        "protoc-gen-grpc-cpp-plugin",
+    ],
+    cmd: "$(location aprotoc) -Idevice/google/cuttlefish/host/commands/openwrt_server -Iexternal/protobuf/src --plugin=protoc-gen-grpc=$(location protoc-gen-grpc-cpp-plugin) $(in) --grpc_out=$(genDir) --cpp_out=$(genDir)",
+    srcs: [
+        ":OpenwrtServerProto",
+    ],
+    out: [
+        "openwrt.grpc.pb.cc",
+        "openwrt.pb.cc",
+    ],
+}
