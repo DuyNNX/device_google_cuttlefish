@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391fd631_010e3edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-21T19:21:03Z",
+      "side": 1,
+      "message": "`emplace_back` has amortized constant time: https://en.cppreference.com/w/cpp/container/vector/push_back#Complexity.\n`reserve` is linear in the worst case: https://en.cppreference.com/w/cpp/container/vector/reserve#Complexity.\n\nThe performance gains from this, if any, are probably not significant. However, there is now one more line to read for any developer trying to understand the code.",
+      "revId": "c0fcedbbd4563b65e45ef5c55c8b35437df845bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
