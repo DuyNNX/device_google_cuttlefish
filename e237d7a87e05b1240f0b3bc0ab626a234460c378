@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c399b16_1a1d0bfa",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-21T23:40:10Z",
+      "side": 1,
+      "message": "It\u0027s public API at build time, meaning if you combine binaries built at different times this introduces incompatibilities.\nThe likelihood of this change causing trouble is low, but if it does the resulting issue is a nightmare to debug, so it\u0027s best to just avoid it by appending to the enum and keeping those values stable even though they\u0027re not part of the public api.",
+      "parentUuid": "2bce7e35_8344545d",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "873040ac_98417de9",
         "filename": "host/libs/config/adb/launch.cpp",
         "patchSetId": 3
