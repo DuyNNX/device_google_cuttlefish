@@ -40,6 +40,10 @@
 
 namespace cuttlefish {
 
+struct FramesFdInfo {
+  int frames_fd;
+};
+
 template <typename ProcessedFrameType>
 class ScreenConnector : public ScreenConnectorInfo,
                         public ScreenConnectorFrameRenderer {
@@ -67,7 +71,8 @@ class ScreenConnector : public ScreenConnectorInfo,
       ProcessedFrameType& msg)>;
 
   static std::unique_ptr<ScreenConnector<ProcessedFrameType>> Get(
-      const int frames_fd, HostModeCtrl& host_mode_ctrl) {
+      const FramesFdInfo& fd_info, HostModeCtrl& host_mode_ctrl) {
+    const auto frames_fd = fd_info.frames_fd;
     auto config = cuttlefish::CuttlefishConfig::Get();
     auto instance = config->ForDefaultInstance();
     ScreenConnector<ProcessedFrameType>* raw_ptr = nullptr;

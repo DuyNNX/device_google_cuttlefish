@@ -163,7 +163,7 @@ int main(int argc, char** argv) {
   auto instance = cvd_config->ForDefaultInstance();
   auto& host_mode_ctrl = cuttlefish::HostModeCtrl::Get();
   auto screen_connector_ptr = cuttlefish::DisplayHandler::ScreenConnector::Get(
-      FLAGS_frame_server_fd, host_mode_ctrl);
+      cuttlefish::FramesFdInfo{FLAGS_frame_server_fd}, host_mode_ctrl);
   auto& screen_connector = *(screen_connector_ptr.get());
   cuttlefish::confui::ConfUiRenderer conf_ui_renderer{screen_connector};
   auto client_server = cuttlefish::ClientFilesServer::New(FLAGS_client_dir);
@@ -172,14 +172,13 @@ int main(int argc, char** argv) {
   // create confirmation UI service, giving host_mode_ctrl and
   // screen_connector
   // keep this singleton object alive until the webRTC process ends
-  auto confui_to_guest_fd = cuttlefish::SharedFD::Dup(FLAGS_confui_in_fd);
+  cuttlefish::confui::PipeConnectionPair conf_ui_comm_fd_pair{
+      .from_guest_ = cuttlefish::SharedFD::Dup(FLAGS_confui_out_fd),
+      .to_guest_ = cuttlefish::SharedFD::Dup(FLAGS_confui_in_fd)};
   close(FLAGS_confui_in_fd);
-  auto confui_from_guest_fd = cuttlefish::SharedFD::Dup(FLAGS_confui_out_fd);
   close(FLAGS_confui_out_fd);
-
-  auto& host_confui_server = cuttlefish::confui::HostServer::Get(
-      host_mode_ctrl, conf_ui_renderer, confui_from_guest_fd,
-      confui_to_guest_fd);
+  cuttlefish::confui::HostServer host_confui_server(
+      host_mode_ctrl, conf_ui_renderer, conf_ui_comm_fd_pair);
   cuttlefish::confui::HostVirtualInput confui_virtual_input(host_confui_server,
                                                             host_mode_ctrl);
   StreamerConfig streamer_config;
