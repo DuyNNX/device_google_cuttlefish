@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01e0ce85_4ac62066",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-21T23:18:55Z",
+      "side": 1,
+      "message": "nit: check that `stop !\u003d -1` to make it evident that a stop event might be optionally provided.",
+      "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a54458_e7bf1850",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-21T23:18:55Z",
+      "side": 1,
+      "message": "nit: the `if` is unnecessary, `reset` is safe on `nullptr`",
+      "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fc1562e_fe4524f5",
         "filename": "host/commands/kernel_log_monitor/kernel_log_server.h",
         "patchSetId": 3
@@ -19,6 +53,29 @@
         "startChar": 2,
         "endLine": 38,
         "endChar": 23
+      },
+      "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873040ac_98417de9",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-21T23:18:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a stop event for ADB? for example, when the device reboots into fastboot mode.",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 80
       },
       "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
