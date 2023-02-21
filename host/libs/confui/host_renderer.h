@@ -27,9 +27,10 @@
 #include <teeui/utils.h>       // $(croot)/system/teeui/libteeui/.../include
 
 #include "common/libs/confui/confui.h"
+#include "common/libs/utils/result.h"
 #include "host/libs/confui/layouts/layout.h"
 #include "host/libs/confui/server_common.h"
-#include "host/libs/screen_connector/screen_connector_common.h"
+#include "host/libs/screen_connector/screen_connector.h"
 
 namespace cuttlefish {
 namespace confui {
@@ -64,11 +65,14 @@ class TeeUiFrameWrapper {
  * Many rendering code borrowed from the following source
  *  https://android.googlesource.com/trusty/app/confirmationui/+/0429cc7/src
  */
-class ConfUiRenderer {
+class ConfUiRendererImpl {
+  friend class ConfUiRenderer;
+
  public:
   using LabelConfMsg = teeui::LabelBody;
 
-  static std::unique_ptr<ConfUiRenderer> GenerateRenderer(
+ private:
+  static Result<std::unique_ptr<ConfUiRendererImpl>> GenerateRenderer(
       const std::uint32_t display, const std::string& confirmation_msg,
       const std::string& locale, const bool inverted, const bool magnified);
 
@@ -78,7 +82,7 @@ class ConfUiRenderer {
    * It does repaint its frame buffer only when w/h of
    * current display has changed
    */
-  std::shared_ptr<TeeUiFrameWrapper> RenderRawFrame();
+  std::unique_ptr<TeeUiFrameWrapper>& RenderRawFrame();
 
   bool IsFrameReady() const { return raw_frame_ && !raw_frame_->IsEmpty(); }
 
@@ -89,11 +93,11 @@ class ConfUiRenderer {
     return IsInside<teeui::LabelCancel>(x, y);
   }
 
- private:
   bool IsSetUpSuccessful() const { return is_setup_well_; }
-  ConfUiRenderer(const std::uint32_t display,
-                 const std::string& confirmation_msg, const std::string& locale,
-                 const bool inverted, const bool magnified);
+  ConfUiRendererImpl(const std::uint32_t display,
+                     const std::string& confirmation_msg,
+                     const std::string& locale, const bool inverted,
+                     const bool magnified);
 
   struct Boundary {            // inclusive but.. LayoutElement's size is float
     std::uint32_t x, y, w, h;  // (x, y) is the top left
@@ -166,7 +170,7 @@ class ConfUiRenderer {
    * be kept here, too, to be returned upon future requests.
    *
    */
-  std::shared_ptr<TeeUiFrameWrapper> raw_frame_;
+  std::unique_ptr<TeeUiFrameWrapper> raw_frame_;
   std::uint32_t current_height_;
   std::uint32_t current_width_;
   teeui::Color color_bg_;
@@ -188,5 +192,28 @@ class ConfUiRenderer {
   static constexpr const teeui::Color kColorText = 0xff212121;
   static constexpr const teeui::Color kColorTextInv = 0xffdedede;
 };
+
+class ConfUiRenderer {
+ public:
+  ConfUiRenderer(ScreenConnectorFrameRenderer& screen_connector)
+      : screen_connector_{screen_connector} {}
+  Result<void> RenderDialog(const std::uint32_t display_num,
+                            const std::string& prompt_text,
+                            const std::string& locale,
+                            const std::vector<teeui::UIOption>& ui_options);
+  bool IsInConfirm(const std::uint32_t x, const std::uint32_t y) {
+    return renderer_impl_ && renderer_impl_->IsInConfirm(x, y);
+  }
+  bool IsInCancel(const std::uint32_t x, const std::uint32_t y) {
+    return renderer_impl_ && renderer_impl_->IsInCancel(x, y);
+  }
+
+ private:
+  bool IsInverted(const std::vector<teeui::UIOption>& ui_options) const;
+  bool IsMagnified(const std::vector<teeui::UIOption>& ui_options) const;
+  ScreenConnectorFrameRenderer& screen_connector_;
+  std::unique_ptr<ConfUiRendererImpl> renderer_impl_;
+};
+
 }  // end of namespace confui
 }  // end of namespace cuttlefish
