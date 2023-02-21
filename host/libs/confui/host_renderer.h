@@ -23,6 +23,7 @@
 #include <tuple>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <freetype/ftglyph.h>  // $(croot)/external/freetype
 #include <teeui/utils.h>       // $(croot)/system/teeui/libteeui/.../include
 
@@ -202,9 +203,15 @@ class ConfUiRenderer {
                             const std::string& locale,
                             const std::vector<teeui::UIOption>& ui_options);
   bool IsInConfirm(const std::uint32_t x, const std::uint32_t y) {
+    if (!renderer_impl_) {
+      ConfUiLog(INFO) << "renderer_impl_ is nullptr";
+    }
     return renderer_impl_ && renderer_impl_->IsInConfirm(x, y);
   }
   bool IsInCancel(const std::uint32_t x, const std::uint32_t y) {
+    if (!renderer_impl_) {
+      ConfUiLog(INFO) << "renderer_impl_ is nullptr";
+    }
     return renderer_impl_ && renderer_impl_->IsInCancel(x, y);
   }
 
