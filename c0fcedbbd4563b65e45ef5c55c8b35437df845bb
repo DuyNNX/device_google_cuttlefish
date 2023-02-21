@@ -16,6 +16,24 @@
       "message": "`emplace_back` has amortized constant time: https://en.cppreference.com/w/cpp/container/vector/push_back#Complexity.\n`reserve` is linear in the worst case: https://en.cppreference.com/w/cpp/container/vector/reserve#Complexity.\n\nThe performance gains from this, if any, are probably not significant. However, there is now one more line to read for any developer trying to understand the code.",
       "revId": "c0fcedbbd4563b65e45ef5c55c8b35437df845bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc62472_30b9daa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-21T19:32:06Z",
+      "side": 1,
+      "message": "I guess `reserve` might be `O(N)` only if there were items in it. Thus, these `reserve()` looks `O(1)` to me as the `vector` is empty. If the number of items are 16, it might be 1 heap allocation (in `reserver` vs. (lg 16) allocations (in `push_back()`). Reserve() might be slightly better. I believe the default capacity of a `std::vector` when initialized with default constructor is 0.\n\nBut generally, agreed. The gain is small. It adds a line to read. \n\nFairly speaking, there is one benefit; the presubmit(?) test won\u0027t complain about \"performance,\" which is incorrect but it does.",
+      "parentUuid": "391fd631_010e3edf",
+      "revId": "c0fcedbbd4563b65e45ef5c55c8b35437df845bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
