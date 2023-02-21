@@ -26,6 +26,7 @@
 #include <type_traits>
 
 #include <android-base/logging.h>
+#include <fruit/fruit.h>
 
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_fd.h"
@@ -55,6 +56,29 @@ class ScreenConnector : public ScreenConnectorInfo,
 
   using FrameMultiplexer = ScreenConnectorInputMultiplexer<ProcessedFrameType>;
 
+  INJECT(ScreenConnector(const FramesFdInfo& frames_fd_info,
+                         HostModeCtrl& host_mode_ctrl))
+      : host_mode_ctrl_{host_mode_ctrl},
+        on_next_frame_cnt_{0},
+        render_confui_cnt_{0},
+        sc_frame_multiplexer_{host_mode_ctrl_} {
+    sc_android_src_ =
+        std::make_unique<WaylandScreenConnector>(frames_fd_info.frames_fd);
+    if (!sc_android_src_) {
+      LOG(FATAL) << "Failed to create WaylandScreenConnector";
+    }
+    auto config = cuttlefish::CuttlefishConfig::Get();
+    if (!config) {
+      LOG(FATAL) << "CuttlefishConfig is not available.";
+    }
+    auto instance = config->ForDefaultInstance();
+    if (instance.gpu_mode() != cuttlefish::kGpuModeDrmVirgl &&
+        instance.gpu_mode() != cuttlefish::kGpuModeGfxStream &&
+        instance.gpu_mode() != cuttlefish::kGpuModeGuestSwiftshader) {
+      LOG(FATAL) << "Invalid gpu mode: " << instance.gpu_mode();
+    }
+  }
+
   /**
    * This is the type of the callback function WebRTC is supposed to provide
    * ScreenConnector with.
@@ -69,24 +93,6 @@ class ScreenConnector : public ScreenConnectorInfo,
       std::uint8_t* /*frame_bytes*/,
       /* ScImpl enqueues this type into the Q */
       ProcessedFrameType& msg)>;
-
-  static std::unique_ptr<ScreenConnector<ProcessedFrameType>> Get(
-      const FramesFdInfo& fd_info, HostModeCtrl& host_mode_ctrl) {
-    const auto frames_fd = fd_info.frames_fd;
-    auto config = cuttlefish::CuttlefishConfig::Get();
-    auto instance = config->ForDefaultInstance();
-    ScreenConnector<ProcessedFrameType>* raw_ptr = nullptr;
-    if (instance.gpu_mode() == cuttlefish::kGpuModeDrmVirgl ||
-        instance.gpu_mode() == cuttlefish::kGpuModeGfxStream ||
-        instance.gpu_mode() == cuttlefish::kGpuModeGuestSwiftshader) {
-      raw_ptr = new ScreenConnector<ProcessedFrameType>(
-          std::make_unique<WaylandScreenConnector>(frames_fd), host_mode_ctrl);
-    } else {
-      LOG(FATAL) << "Invalid gpu mode: " << instance.gpu_mode();
-    }
-    return std::unique_ptr<ScreenConnector<ProcessedFrameType>>(raw_ptr);
-  }
-
   virtual ~ScreenConnector() = default;
 
   /**
@@ -171,13 +177,6 @@ class ScreenConnector : public ScreenConnectorInfo,
   }
 
  protected:
-  ScreenConnector(std::unique_ptr<WaylandScreenConnector>&& impl,
-                  HostModeCtrl& host_mode_ctrl)
-      : sc_android_src_{std::move(impl)},
-        host_mode_ctrl_{host_mode_ctrl},
-        on_next_frame_cnt_{0},
-        render_confui_cnt_{0},
-        sc_frame_multiplexer_{host_mode_ctrl_} {}
   ScreenConnector() = delete;
 
  private:
