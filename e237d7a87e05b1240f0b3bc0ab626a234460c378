@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc1562e_fe4524f5",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-21T12:49:16Z",
+      "side": 1,
+      "message": "Nit - add the enum at the end of the list in case anyone is hardcoding references.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
