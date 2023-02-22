@@ -51,15 +51,41 @@ namespace cuttlefish {
 class OpenwrtServiceImpl final : public OpenwrtService::Service {
   Status OpenwrtIpaddr(ServerContext* context, const Empty* request,
                        OpenwrtIpaddrReply* response) override {
-    // TODO(seungjaeyoo) : Find IP address from crosvm_openwrt.log when using
-    // cvd-wtap-XX after disabling DHCP inside OpenWRT in bridged_wifi_tap mode.
-    auto result = FindIpaddrLauncherLog();
+    Result<std::string> result;
+    if (FLAGS_bridged_wifi_tap) {
+      result = FindIpaddrOpenwrtLog();
+    } else {
+      result = FindIpaddrLauncherLog();
+    }
 
     response->set_is_error(!TypeIsSuccess(result));
     if (TypeIsSuccess(result)) {
       response->set_ipaddr(*result);
     }
     return Status::OK;
+  }
+
+  Result<std::string> FindIpaddrOpenwrtLog() {
+    if (!FileExists(FLAGS_openwrt_log_path)) {
+      return CF_ERR("crosvm_openwrt.log doesn't exist");
+    }
+
+    std::regex re(
+        "udhcpc: broadcasting select for [0-9]+.[0-9]+.[0-9]+.[0-9]+");
+    std::smatch matches;
+    std::ifstream ifs(FLAGS_openwrt_log_path);
+    std::string line, last_match;
+    while (std::getline(ifs, line)) {
+      if (std::regex_search(line, matches, re)) {
+        last_match = matches[0];
+      }
+    }
+
+    if (last_match.empty()) {
+      return CF_ERR("IP address is not found from crosvm_openwrt.log");
+    } else {
+      return last_match.substr(last_match.rfind(' ') + 1);
+    }
   }
 
   Result<std::string> FindIpaddrLauncherLog() {
