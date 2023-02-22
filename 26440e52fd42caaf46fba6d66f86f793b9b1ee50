@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbe9663_540b9bc2",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-02-22T23:44:33Z",
+      "side": 1,
+      "message": "Fix build warning",
+      "range": {
+        "startLine": 218,
+        "startChar": 13,
+        "endLine": 218,
+        "endChar": 18
+      },
+      "revId": "26440e52fd42caaf46fba6d66f86f793b9b1ee50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747df87d_0a5f09f7",
+        "filename": "host/commands/cvd/reset_client_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-02-22T23:44:33Z",
+      "side": 1,
+      "message": "Looks like a leftover?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 4
+      },
+      "revId": "26440e52fd42caaf46fba6d66f86f793b9b1ee50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
