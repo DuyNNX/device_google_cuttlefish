@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "350e0dfa_26a252e1",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T02:28:25Z",
+      "side": 1,
+      "message": "Sounds good. There is some work to port this code [to github](https://github.com/google/android-cuttlefish/tree/e3d0682f9c1013652146e38d55c1361b6b9feac1/allocd-port) but it looks like this directory hasn\u0027t been copied over yet.\n\nFYI @kwstephenkim@google.com",
+      "parentUuid": "898acd50_378b743c",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 74
+      },
+      "revId": "6fc21db9e96e2060493bfa213c3e0e532c71c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d70010_cf63229e",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-02-15T01:40:39Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 79
+      },
+      "revId": "6fc21db9e96e2060493bfa213c3e0e532c71c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db1b63b_021d583f",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T02:28:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4d70010_cf63229e",
       "range": {
         "startLine": 142,
         "startChar": 0,

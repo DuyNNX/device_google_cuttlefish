@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0efad4d_1e989758",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T02:28:25Z",
+      "side": 1,
+      "message": "nit: this should be in a category between `launch.h` and the other files.\n\nSee [the style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes), `android-base` is in the \"Other libraries\u0027 .h files.\" category.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "ce3b5308e4808cf04e8113123d5cd5c3dc56f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a070b1c_c17300d1",
+        "filename": "host/libs/config/openwrt_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T02:28:25Z",
+      "side": 1,
+      "message": "Please add a link to the relevant [config file](https://cs.android.com/android/platform/superproject/+/master:external/openwrt-prebuilts/shared/uci-defaults/0_default_config;drc\u003d2fb899a07fe42b3b79b3c710c66c876a96e3cfea) in a comment here so future readers know what these magic parameter names correspond to.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "ce3b5308e4808cf04e8113123d5cd5c3dc56f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f54ef1_20b3dc2c",
+        "filename": "host/libs/config/openwrt_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T02:28:25Z",
+      "side": 1,
+      "message": "Please add a link to the corresponding [init script](https://github.com/google/android-cuttlefish/blob/710c72535423ea578767c53830cea65d10c5b37b/base/debian/cuttlefish-base.cuttlefish-host-resources.init#L265) to explain what these values correspond to.",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "ce3b5308e4808cf04e8113123d5cd5c3dc56f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
