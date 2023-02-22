@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688db8a9_543b1714",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T21:39:42Z",
+      "side": 1,
+      "message": "As implemented here it\u0027s more that it keeps reading until \"either\" than \"both\" conditions are true considering both `break` out of the loop and stop `poll`ing and `read`ing from `log_fd`.\n\nI think the easiest way to read the remaining data after the `SIGINT` is received is another `poll` loop only over `log_fd` with `timeout\u003d0`, though it could be combined into this loop with some extra state.",
+      "range": {
+        "startLine": 88,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3ef0f8_4e5771c4",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T21:39:42Z",
+      "side": 1,
+      "message": "Assuming this is related to `process_restarter` holding these file descriptors open to support the next `crosvm` launch in the case of a reboot.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b4a6f0_86ed6a0c",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T21:39:42Z",
+      "side": 1,
+      "message": "Filed b/270424669 for this, can you please make it `TODO(b/270424669)`?",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6779dd64_4c890678",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T21:39:42Z",
+      "side": 1,
+      "message": "Rather than a `CHECK` here can this return `kStopFailure` and let the [stop loop](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/process_monitor.cc;l\u003d141;drc\u003d17eff7313dd4b437b66ed773cda9676e8d45ae9c) handle the failure?\n\nWon\u0027t make too much difference now but maybe the stop loop in the future can do something more graceful like best-effort stop the remaining processes.",
+      "range": {
+        "startLine": 359,
+        "startChar": 4,
+        "endLine": 360,
+        "endChar": 39
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
