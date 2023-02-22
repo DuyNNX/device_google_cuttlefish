@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da77cbe4_9fca54b6",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T03:07:34Z",
+      "side": 1,
+      "message": "\u003e if you combine binaries built at different times\n\nThis definitely seems possible as this CL also includes changes in `adb/launch.cpp` to pass these enum values as their integer constants in the process `argv`.",
+      "parentUuid": "9c399b16_1a1d0bfa",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "e237d7a87e05b1240f0b3bc0ab626a234460c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "873040ac_98417de9",
         "filename": "host/libs/config/adb/launch.cpp",
         "patchSetId": 3

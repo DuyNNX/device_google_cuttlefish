@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d352e3_0ddbaeee",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T03:07:34Z",
+      "side": 1,
+      "message": "Can these be passed as `Server\u0026` and `const Client\u0026` rather than `std::unique_ptr\u003cServer\u003e\u0026` and `const std::unique_ptr\u003cClient\u003e\u0026`? The implementation here doesn\u0027t need to know how the memory for these types is managed, only that they outlive this function. If they\u0027re intended to be nullable, then please use `Server*` and `const Client*.\n\nSee go/cpp-primer#prefer-to-pass-and-return-unique-ptr-values-not-pointers-or-references-to-unique-ptr\n\n\u003e In general, if you find yourself wanting to use a pointer or reference to a `unique_ptr`, you\u0027re probably not transferring ownership, so you should usually just pass a pointer or reference to the underlying object, and keep `unique_ptr` out of it.",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 96
+      },
+      "revId": "55841631b63aaa029c41049d1f1a6ab3f163a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a5114b_6db325de",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T03:07:34Z",
+      "side": 1,
+      "message": "Should this also have the `start !\u003d -1` test to match the `stop` block?",
+      "range": {
+        "startLine": 134,
+        "startChar": 33,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "55841631b63aaa029c41049d1f1a6ab3f163a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779a72e0_a4c2f871",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T03:07:34Z",
+      "side": 1,
+      "message": "Rather than using `FLAGS_label` everywhere, consider using [`android::base::SetDefaultTag`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/logging.cpp;l\u003d211;drc\u003db8009c1c4bfc327a829e190b6bc388b8e2962e46). This will put the message in every `LOG` line in the process.\n\nOne place we use this now is in [`log_tee`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/log_tee/log_tee.cpp;l\u003d52;drc\u003dfd77bd3939dab8fa858f82a53f4e3e0bded73055) which is responsible for logging output from executables we don\u0027t control to `launcher.log`.\n\nThe tag could even be something like `\"socket_vsock_proxy: \" + FLAGS_label` if you still want to reference both things.",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "55841631b63aaa029c41049d1f1a6ab3f163a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
