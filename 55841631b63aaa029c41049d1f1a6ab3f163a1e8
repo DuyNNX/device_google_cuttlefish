@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e69192_16752fee",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-22T19:57:09Z",
+      "side": 1,
+      "message": "Thanks for sharing this!",
+      "parentUuid": "78d352e3_0ddbaeee",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 96
+      },
+      "revId": "55841631b63aaa029c41049d1f1a6ab3f163a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9a5114b_6db325de",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13038746_7c5c7918",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-22T19:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a5114b_6db325de",
+      "range": {
+        "startLine": 134,
+        "startChar": 33,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "55841631b63aaa029c41049d1f1a6ab3f163a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779a72e0_a4c2f871",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-22T03:07:34Z",
       "side": 1,
       "message": "Rather than using `FLAGS_label` everywhere, consider using [`android::base::SetDefaultTag`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/logging.cpp;l\u003d211;drc\u003db8009c1c4bfc327a829e190b6bc388b8e2962e46). This will put the message in every `LOG` line in the process.\n\nOne place we use this now is in [`log_tee`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/log_tee/log_tee.cpp;l\u003d52;drc\u003dfd77bd3939dab8fa858f82a53f4e3e0bded73055) which is responsible for logging output from executables we don\u0027t control to `launcher.log`.\n\nThe tag could even be something like `\"socket_vsock_proxy: \" + FLAGS_label` if you still want to reference both things.",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "55841631b63aaa029c41049d1f1a6ab3f163a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34983caf_61a46de9",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-02-22T19:57:09Z",
+      "side": 1,
+      "message": "Great note, introduced TAG_AND_MESSAGE metadata level to the cuttlefish logging and used it inside socket_vsock_proxy to get rid of manual tags",
+      "parentUuid": "779a72e0_a4c2f871",
       "range": {
         "startLine": 182,
         "startChar": 25,
