@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131232d0_4cc3216f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-22T22:50:14Z",
+      "side": 1,
+      "message": "The build is broken as the preceding CL was just merged. The merge doesn\u0027t look like reflected. Locally it builds okay.",
+      "revId": "a102531ac5ab33af3c9cfbbf67e6bc41cea1d39e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
