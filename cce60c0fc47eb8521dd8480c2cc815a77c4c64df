@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d47b04_3645f0f9",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-02-22T22:40:34Z",
+      "side": 1,
+      "message": "I think I made it too subtle. If `poll_fds[0].revents !\u003d 0`, then it would always skip the `poll_fds[1].revents !\u003d 0` check and immediately go back to polling, so we\u0027d only try to handle the signal once `log_fd` had no data.\n\nI\u0027ve tried to make it more obvious by using a `continue` with a comment instead of `} else if (...) {`.",
+      "parentUuid": "688db8a9_543b1714",
+      "range": {
+        "startLine": 88,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bb3ef0f8_4e5771c4",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-22T21:39:42Z",
       "side": 1,
       "message": "Assuming this is related to `process_restarter` holding these file descriptors open to support the next `crosvm` launch in the case of a reboot.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ceefdb_84088d8a",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-02-22T22:40:34Z",
+      "side": 1,
+      "message": "Yeah, IIUC, the `Command` object is holding onto the FDs and you can\u0027t drop that object because you need it to restart the process. Maybe could switch from FDs to paths as an alternative solution.",
+      "parentUuid": "bb3ef0f8_4e5771c4",
       "range": {
         "startLine": 91,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87090609_1ffe44ab",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-02-22T22:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b4a6f0_86ed6a0c",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6779dd64_4c890678",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-22T21:39:42Z",
       "side": 1,
       "message": "Rather than a `CHECK` here can this return `kStopFailure` and let the [stop loop](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/process_monitor.cc;l\u003d141;drc\u003d17eff7313dd4b437b66ed773cda9676e8d45ae9c) handle the failure?\n\nWon\u0027t make too much difference now but maybe the stop loop in the future can do something more graceful like best-effort stop the remaining processes.",
+      "range": {
+        "startLine": 359,
+        "startChar": 4,
+        "endLine": 360,
+        "endChar": 39
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad47275c_cbc45422",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-02-22T22:40:34Z",
+      "side": 1,
+      "message": "Done. I made it match the crosvm_builder.cpp code, where it falls back to calling `KillSubprocess` and then returns `kStopCrash`.\n\nThat said, I like the go/disgracefully-explode mantra. Not sure if it is the case here, but sometimes graceful failure paths aren\u0027t loud enough for anyone to notice. I get that we probably shouldn\u0027t leave random processes running on someones workstation though.",
+      "parentUuid": "6779dd64_4c890678",
       "range": {
         "startLine": 359,
         "startChar": 4,
