@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b73031c_18526283",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T23:18:48Z",
+      "side": 1,
+      "message": "Ah I missed that, thanks for the explanation. And the other stated assumption is that after the `SIGINT` appears, there won\u0027t be any more data added to the `log_fd` channel.",
+      "parentUuid": "76d47b04_3645f0f9",
+      "range": {
+        "startLine": 88,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "cce60c0fc47eb8521dd8480c2cc815a77c4c64df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb3ef0f8_4e5771c4",
         "filename": "host/commands/log_tee/log_tee.cpp",
         "patchSetId": 1

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf09337_54567531",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T23:18:48Z",
+      "side": 1,
+      "message": "`poll` returning zero is not necessarily an error. From [`poll(2)`](https://man7.org/linux/man-pages/man2/poll.2.html)\n\n\u003e The call will block until either:\n\u003e - a file descriptor becomes ready;\n\u003e - the call is interrupted by a signal handler; or\n\u003e - the timeout expires.\n\u003e\n\u003e ...\n\u003e A return value of zero indicates that the system call timed out before any file descriptors became read.\n\nIf I understand this correctly, a signal that is by default ignored (like `SIGCHLD` or `SIGCONT`) will still cause `poll` to return early, possibly with no events on any file descriptor.",
+      "range": {
+        "startLine": 95,
+        "startChar": 62,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "5a18f5ea5a647403db32651b37b43afa28c1c3b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
