@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b950a0a_f4ddd9d8",
+        "filename": "host/commands/openwrt_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-22T03:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf39ee2_c5f1158d",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "324ad36e7d7f87fe3875e6b0a7ae9b6651ec5ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca78fa8_1628aa1d",
@@ -108,6 +132,30 @@
       "writtenOn": "2023-02-21T11:29:38Z",
       "side": 1,
       "message": "this method can fail, so its return type should be Result\u003cstd::string\u003e.\n\nor make it wait for ip address coming, but it might be inefficient.",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "324ad36e7d7f87fe3875e6b0a7ae9b6651ec5ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03778abf_389265fa",
+        "filename": "host/commands/openwrt_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-22T03:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca78fa8_1628aa1d",
       "range": {
         "startLine": 58,
         "startChar": 14,
@@ -141,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52804290_575d6a40",
+        "filename": "host/commands/openwrt_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-22T03:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c96c1b_a6beaa0a",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "324ad36e7d7f87fe3875e6b0a7ae9b6651ec5ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7145401_1258341c",
@@ -154,6 +226,30 @@
       "writtenOn": "2023-02-21T11:29:38Z",
       "side": 1,
       "message": "if OpenwrtIpaddr can fail, it should be bool success, string ipaddr",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "324ad36e7d7f87fe3875e6b0a7ae9b6651ec5ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2e7433_d8f61dae",
+        "filename": "host/commands/openwrt_server/openwrt.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-22T03:58:18Z",
+      "side": 1,
+      "message": "Added a boolean field `is_error` instead.\n\nI found it skipped to print field value in output log when it contains default value, so I changed the naming of the field. (If we keep the naming as success, we cannot get any information when OpenwrtIpaddr request fails since boolean field `success` returns false, the default value.)",
+      "parentUuid": "d7145401_1258341c",
       "range": {
         "startLine": 26,
         "startChar": 0,
