@@ -22,6 +22,30 @@
       },
       "revId": "33912ef05072e061eeffe4e8b20f73229c196051",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6117f3f5_a3c9d13e",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-02-22T23:11:44Z",
+      "side": 1,
+      "message": "We have at least one device (trout) still using 5.10 + Android 14, even though it\u0027s not officially allowed, so I didn\u0027t make the change for now. Once they upgrade, we can definitely do that.",
+      "parentUuid": "f628afeb_aa48fe27",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "33912ef05072e061eeffe4e8b20f73229c196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
