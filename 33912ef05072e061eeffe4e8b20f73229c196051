@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f628afeb_aa48fe27",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-02-22T22:58:10Z",
+      "side": 1,
+      "message": "Can this be gated on a version check for android 14? And maintain the invalid string for earlier versions. I can also add that later if you need to land this now.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "33912ef05072e061eeffe4e8b20f73229c196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
