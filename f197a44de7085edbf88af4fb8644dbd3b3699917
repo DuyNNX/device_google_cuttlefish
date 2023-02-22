@@ -16,6 +16,75 @@
       "message": "Did the best to make the codes look similar as the `aosp/master`. However, `aosp/master` became too different. The TextFormat::PrintToString did not work. It has a long story, which I will summarize in the bug.",
       "revId": "f197a44de7085edbf88af4fb8644dbd3b3699917",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4fc9660_40714b62",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T01:14:17Z",
+      "side": 1,
+      "message": "nit: `PrintToStream` would more accurately describe this behavior.\n\nAlso from [the style guide](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs)\n\n\u003e When ordering function parameters, put all input-only parameters before any output parameters.\n\nSo `out` should be after `version_response` if it\u0027s an output argument.\n\nFrom the same part of the style guide though,\n\n\u003e Prefer using return values over output parameters: they improve readability, and often provide the same or better performance.\n\nCould this instead be a true `PrintToString()` that returns a `std::string` to make it a [pure function](https://en.wikipedia.org/wiki/Pure_function)?",
+      "range": {
+        "startLine": 195,
+        "startChar": 15,
+        "endLine": 195,
+        "endChar": 28
+      },
+      "revId": "f197a44de7085edbf88af4fb8644dbd3b3699917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658d7d86_f6e2af96",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T01:14:17Z",
+      "side": 1,
+      "message": "Would it work to use `args[1] \u003d\u003d \"version\"` to avoid using C string libraries?",
+      "range": {
+        "startLine": 383,
+        "startChar": 18,
+        "endLine": 383,
+        "endChar": 43
+      },
+      "revId": "f197a44de7085edbf88af4fb8644dbd3b3699917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d680f5f3_f6301212",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-22T01:14:17Z",
+      "side": 1,
+      "message": "This looks somewhat duplicated with\n```\n    auto server_running \u003d client.EnsureCvdServerRunning(\n        android::base::Dirname(android::base::GetExecutableDirectory()));\n```\nabove, can these share a variable to make sure they don\u0027t diverge?",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 385,
+        "endChar": 72
+      },
+      "revId": "f197a44de7085edbf88af4fb8644dbd3b3699917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
