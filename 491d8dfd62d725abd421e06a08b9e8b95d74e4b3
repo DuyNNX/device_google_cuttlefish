@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4780f7_ff8674c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-23T06:08:32Z",
+      "side": 1,
+      "message": "While reading a document about grpc_cli, I found another usage for `grpc_cli call`. It seems we can use call command with streaming method by passing no arguments after the method name. (go/grpc_cli#call-a-remote-method)\n\nSo, I think just leaving current implementation and abandon this change might be the better option. HDYT? @jeongik@google.com",
+      "revId": "491d8dfd62d725abd421e06a08b9e8b95d74e4b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
