@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadacd21_766f1212",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-23T02:15:52Z",
+      "side": 1,
+      "message": "@mingchenchung@google.com\n\nHere\u0027s the CLI command for getting OpenWRT WAN IP address after submitting this change. The information is at the last part of the log.\n\n```\ncvd_internal_env I 02-23 11:05:48 1286587 1286587 main.cc:174] loading \"/usr/local/google/home/seungjaeyoo/cuttlefish/instances/cvd-1/grpc_socket/OpenwrtServer.sock\"\ncvd_internal_env I 02-23 11:05:48 1286587 1286587 main.cc:174] loading \"/usr/local/google/home/seungjaeyoo/cuttlefish/instances/cvd-1/grpc_socket/EchoServer.sock\"\ncvd_internal_env I 02-23 11:05:48 1286587 1286587 main.cc:174] loading \"/usr/local/google/home/seungjaeyoo/cuttlefish/instances/cvd-1/grpc_socket/GnssGrpcProxyServer.sock\"\nconnecting to unix:/usr/local/google/home/seungjaeyoo/cuttlefish/instances/cvd-1/grpc_socket/OpenwrtServer.sock\nRpc succeeded with OK status\nipaddr: \"192.168.94.2\"\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "fe3011319ec44f246927dbdb682c337a64a29045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
