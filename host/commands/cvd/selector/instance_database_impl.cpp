@@ -127,6 +127,21 @@ InstanceDatabase::FindGroupsByGroupName(const std::string& group_name) const {
                    GenerateTooManyInstancesErrorMsg(1, kGroupNameField));
 }
 
+Result<Set<ConstRef<LocalInstanceGroup>>>
+InstanceDatabase::FindGroupsByInstanceName(
+    const std::string& instance_name) const {
+  auto subset = CollectToSet<LocalInstanceGroup>(
+      local_instance_groups_,
+      [&instance_name](const std::unique_ptr<LocalInstanceGroup>& group) {
+        if (!group) {
+          return false;
+        }
+        auto instance_set_result = group->FindByInstanceName(instance_name);
+        return instance_set_result.ok() && (instance_set_result->size() == 1);
+      });
+  return subset;
+}
+
 Result<Set<ConstRef<LocalInstance>>> InstanceDatabase::FindInstancesById(
     const std::string& id) const {
   int parsed_int = 0;
@@ -154,6 +169,22 @@ InstanceDatabase::FindInstancesByInstanceName(
       -> Result<Set<ConstRef<LocalInstance>>> {
     CF_EXPECT(group != nullptr);
     return (group->FindByInstanceName(instance_specific_name));
+  };
+  return CollectAllElements<LocalInstance, LocalInstanceGroup>(
+      collector, local_instance_groups_);
+}
+
+Result<Set<ConstRef<LocalInstance>>> InstanceDatabase::FindInstancesByGroupName(
+    const Value& group_name) const {
+  auto collector =
+      [&group_name](const std::unique_ptr<LocalInstanceGroup>& group)
+      -> Result<Set<ConstRef<LocalInstance>>> {
+    CF_EXPECT(group != nullptr);
+    if (group->GroupName() != group_name) {
+      Set<ConstRef<LocalInstance>> empty_set;
+      return empty_set;
+    }
+    return (group->FindAllInstances());
   };
   return CollectAllElements<LocalInstance, LocalInstanceGroup>(
       collector, local_instance_groups_);
