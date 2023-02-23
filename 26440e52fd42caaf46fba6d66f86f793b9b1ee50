@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e9715e_d3bab66c",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-23T00:18:01Z",
+      "side": 1,
+      "message": "Thank you! Mistakenly thought it is `pid_t`.",
+      "parentUuid": "4dbe9663_540b9bc2",
+      "range": {
+        "startLine": 218,
+        "startChar": 13,
+        "endLine": 218,
+        "endChar": 18
+      },
+      "revId": "26440e52fd42caaf46fba6d66f86f793b9b1ee50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "747df87d_0a5f09f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-22T23:44:33Z",
       "side": 1,
       "message": "Looks like a leftover?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 4
+      },
+      "revId": "26440e52fd42caaf46fba6d66f86f793b9b1ee50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fbe20b_a2e3bf33",
+        "filename": "host/commands/cvd/reset_client_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-23T00:18:01Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Deleted.",
+      "parentUuid": "747df87d_0a5f09f7",
       "range": {
         "startLine": 44,
         "startChar": 0,
