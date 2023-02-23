@@ -34,6 +34,13 @@ namespace cuttlefish {
 
 static constexpr char kProcDir[] = "/proc";
 
+struct ProcInfo {
+  pid_t pid_;
+  std::unordered_map<std::string, std::string> envs_;
+  std::vector<std::string> args_;
+};
+Result<ProcInfo> ExtractProcInfo(const pid_t pid);
+
 // collects all pids whose owner is uid
 Result<std::vector<pid_t>> CollectPids(const uid_t uid = getuid());
 

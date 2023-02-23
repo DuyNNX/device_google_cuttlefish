@@ -17,13 +17,16 @@
 #include "host/commands/cvd/reset_client_utils.h"
 
 #include <signal.h>
+#include <sys/types.h>
 
 #include <algorithm>
 #include <cctype>
 #include <iomanip>   // std::setw
 #include <iostream>  // std::endl
 #include <sstream>
+#include <string>
 #include <unordered_set>
+#include <vector>
 
 #include <android-base/file.h>
 
@@ -33,8 +36,18 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/reset_client_utils.h"
+#include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
+
+struct RunCvdProcInfo {
+  pid_t pid_;
+  std::string home_;
+  cvd_common::Envs envs_;
+  cvd_common::Args cmd_args_;
+  std::string stop_cvd_path_;
+  bool is_cvd_server_started_;
+};
 
 static bool IsTrue(const std::string& value) {
   std::unordered_set<std::string> true_strings = {"y", "yes", "true"};
@@ -51,13 +64,14 @@ static bool IsTrue(const std::string& value) {
 }
 
 static Result<RunCvdProcInfo> AnalyzeRunCvdProcess(const pid_t pid) {
-  auto envs = CF_EXPECT(GetEnvs(pid));
+  auto proc_info = CF_EXPECT(ExtractProcInfo(pid));
   RunCvdProcInfo info;
-  info.pid_ = pid;
-  CF_EXPECT(Contains(envs, "HOME"));
-  info.pid_ = pid;
-  info.home_ = envs.at("HOME");
-  info.envs_ = std::move(envs);
+  info.pid_ = proc_info.pid_;
+  CF_EXPECT(Contains(proc_info.envs_, "HOME"));
+  info.home_ = proc_info.envs_.at("HOME");
+  info.envs_ = std::move(proc_info.envs_);
+  info.cmd_args_ = std::move(proc_info.args_);
+
   if (!Contains(info.envs_, kAndroidHostOut) &&
       !Contains(info.envs_, kAndroidSoongHostOut)) {
     const std::string server_host_out =
@@ -123,6 +137,34 @@ static Command CreateStopCvdCommand(const std::string& stopper_path,
   return command;
 }
 
+class RunCvdProcessManager {
+ public:
+  static Result<RunCvdProcessManager> Get();
+  RunCvdProcessManager(const RunCvdProcessManager&) = delete;
+  RunCvdProcessManager(RunCvdProcessManager&&) = default;
+  void ShowAll();
+  Result<void> KillAllCuttlefishInstances(const bool cvd_server_children_only,
+                                          const bool clear_runtime_dirs) {
+    auto stop_cvd_result =
+        RunStopCvdForEach(cvd_server_children_only, clear_runtime_dirs);
+    if (!stop_cvd_result.ok()) {
+      LOG(ERROR) << stop_cvd_result.error().Message();
+    }
+    CF_EXPECT(SendSignals(cvd_server_children_only));
+    return {};
+  }
+
+ private:
+  RunCvdProcessManager() = default;
+  static Result<void> RunStopCvd(const RunCvdProcInfo& run_cvd_info,
+                                 const bool clear_runtime_dirs);
+  Result<void> RunStopCvdForEach(const bool cvd_server_children_only,
+                                 const bool clear_runtime_dirs);
+  Result<void> SendSignals(const bool cvd_server_children_only);
+  Result<std::vector<RunCvdProcInfo>> CollectInfo();
+  std::vector<RunCvdProcInfo> run_cvd_processes_;
+};
+
 Result<RunCvdProcessManager> RunCvdProcessManager::Get() {
   RunCvdProcessManager run_cvd_processes_manager;
   run_cvd_processes_manager.run_cvd_processes_ =
@@ -177,23 +219,36 @@ void RunCvdProcessManager::ShowAll() {
 }
 
 Result<void> RunCvdProcessManager::RunStopCvd(
-    const RunCvdProcInfo& run_cvd_info) {
+    const RunCvdProcInfo& run_cvd_info, const bool clear_runtime_dirs) {
   const auto& stopper_path = run_cvd_info.stop_cvd_path_;
-  Command first_stop_cvd = CreateStopCvdCommand(
-      stopper_path, run_cvd_info.envs_, {"--clear_instance_dirs"});
-  LOG(ERROR) << "Running HOME=" << run_cvd_info.envs_.at("HOME") << " "
-             << stopper_path << " --clear_instance_dirs";
-  std::string stdout_str;
-  std::string stderr_str;
-  auto ret_code = RunWithManagedStdio(std::move(first_stop_cvd), nullptr,
-                                      std::addressof(stdout_str),
-                                      std::addressof(stderr_str));
-  if (ret_code != 0) {
-    LOG(ERROR) << "Failed.";
+  int ret_code = 0;
+
+  if (clear_runtime_dirs) {
+    Command first_stop_cvd = CreateStopCvdCommand(
+        stopper_path, run_cvd_info.envs_, {"--clear_instance_dirs=true"});
+    LOG(ERROR) << "Running HOME=" << run_cvd_info.envs_.at("HOME") << " "
+               << stopper_path << " --clear_instance_dirs";
+    std::string stdout_str;
+    std::string stderr_str;
+    ret_code = RunWithManagedStdio(std::move(first_stop_cvd), nullptr,
+                                   std::addressof(stdout_str),
+                                   std::addressof(stderr_str));
+    // TODO(kwstephenkim): deletes manually if `stop_cvd --clear_instance_dirs`
+    // failed.
+  }
+
+  if (!clear_runtime_dirs || ret_code != 0) {
+    if (clear_runtime_dirs) {
+      LOG(ERROR) << "Failed to run " << stopper_path
+                 << " --clear_runtime_dirs=true";
+      LOG(ERROR) << "Perhaps --clear_instance_dirs is not taken.";
+      LOG(ERROR) << "Trying again without it";
+    }
     Command second_stop_cvd =
         CreateStopCvdCommand(stopper_path, run_cvd_info.envs_, {});
-    LOG(ERROR) << "Trying HOME=" << run_cvd_info.envs_.at("HOME") << " "
+    LOG(ERROR) << "Running HOME=" << run_cvd_info.envs_.at("HOME") << " "
                << stopper_path;
+    LOG(ERROR) << error.str();
     std::string stdout_str;
     std::string stderr_str;
     ret_code = RunWithManagedStdio(std::move(second_stop_cvd), nullptr,
@@ -207,13 +262,13 @@ Result<void> RunCvdProcessManager::RunStopCvd(
           << run_cvd_info.stop_cvd_path_ + " Failed.";
     return CF_ERR(error.str());
   }
-  LOG(ERROR) << "\"" << stopper_path
+  LOG(ERROR) << "\"" << stopper_path << " successfully "
              << "\" stopped instances at HOME=" << run_cvd_info.home_;
   return {};
 }
 
 Result<void> RunCvdProcessManager::RunStopCvdForEach(
-    const bool cvd_server_children_only) {
+    const bool cvd_server_children_only, const bool clear_instance_dirs) {
   std::unordered_set<std::string> cvd_stopped_home;
   for (const auto& run_cvd_info : run_cvd_processes_) {
     if (cvd_server_children_only && !run_cvd_info.is_cvd_server_started_) {
@@ -223,7 +278,7 @@ Result<void> RunCvdProcessManager::RunStopCvdForEach(
     if (Contains(cvd_stopped_home, home_dir)) {
       continue;
     }
-    auto stop_cvd_result = RunStopCvd(run_cvd_info);
+    auto stop_cvd_result = RunStopCvd(run_cvd_info, clear_instance_dirs);
     if (!stop_cvd_result.ok()) {
       LOG(ERROR) << stop_cvd_result.error().Trace();
       continue;
@@ -272,9 +327,66 @@ Result<void> RunCvdProcessManager::SendSignals(
   return {};
 }
 
-Result<void> KillAllCuttlefishInstances(const bool cvd_server_children_only) {
+Result<void> KillAllCuttlefishInstances(const DeviceClearOptions& options) {
   RunCvdProcessManager manager = CF_EXPECT(RunCvdProcessManager::Get());
-  CF_EXPECT(manager.KillAllCuttlefishInstances(cvd_server_children_only));
+  CF_EXPECT(manager.KillAllCuttlefishInstances(options.cvd_server_children_only,
+                                               options.clear_instance_dirs));
+  return {};
+}
+
+Result<void> KillCvdServerProcess() {
+  std::vector<pid_t> self_exe_pids =
+      CF_EXPECT(CollectPidsByExecPath(kServerExecPath));
+  if (self_exe_pids.empty()) {
+    LOG(ERROR) << "cvd server is not running.";
+    return {};
+  }
+
+  std::vector<pid_t> cvd_server_pids;
+  /**
+   * Finds processes whose executable path is kServerExecPath, and
+   * that is owned by getuid(), and that has the "INTERNAL_server_fd"
+   * in the arguments list.
+   */
+  for (const auto pid : self_exe_pids) {
+    auto proc_info_result = ExtractProcInfo(pid);
+    if (!proc_info_result.ok()) {
+      LOG(ERROR) << "Failed to extract process info for pid " << pid;
+      continue;
+    }
+    auto owner_uid_result = OwnerUid(pid);
+    if (!owner_uid_result.ok()) {
+      LOG(ERROR) << "Failed to find the uid for pid " << pid;
+      continue;
+    }
+    if (getuid() != *owner_uid_result) {
+      continue;
+    }
+    for (const auto& arg : proc_info_result->args_) {
+      if (Contains(arg, "INTERNAL_server_fd")) {
+        cvd_server_pids.push_back(pid);
+        break;
+      }
+    }
+  }
+  if (cvd_server_pids.empty()) {
+    LOG(ERROR)
+        << "Cvd server process is not found. Perhaps, it is not running.";
+    return {};
+  }
+
+  if (cvd_server_pids.size() > 1) {
+    LOG(ERROR) << "There are " << cvd_server_pids.size() << " server processes "
+               << "running while it should be up to 1.";
+  }
+  for (const auto pid : cvd_server_pids) {
+    auto kill_ret = kill(pid, SIGKILL);
+    if (kill_ret != 0) {
+      LOG(ERROR) << "kill(" << pid << ", SIGKILL) failed.";
+    } else {
+      LOG(ERROR) << "Cvd server process #" << pid << " is killed.";
+    }
+  }
   return {};
 }
 

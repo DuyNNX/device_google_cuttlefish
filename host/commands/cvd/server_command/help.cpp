@@ -28,24 +28,46 @@ namespace cuttlefish {
 
 static constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
 
-usage: cvd <command> <args>
+usage: cvd <device selector/driver flags> <command> <command args>
 
 Commands:
-  help                Print this message.
-  help <command>      Print help for a command.
-  start               Start a device.
-  stop                Stop a running device.
-  clear               Stop all running devices and delete all instance and assembly directories.
-  fleet               View the current fleet status.
-  kill-server         Kill the cvd_server background process.
-  server-kill         Same as kill-server
-  restart-server      Restart the cvd_server background process.
-  status              Check and print the state of a running instance.
-  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
+  help                     Print this message.
+  help <command>           Print help for a command.
+  start                    Start a device.
+  stop                     Stop a running device.
+  clear                    Stop all running devices and delete all instance and
+                           assembly directories.
+  fleet                    View the current fleet status.
+  kill-server              Kill the cvd_server background process.
+  server-kill              Same as kill-server
+  restart-server           Restart the cvd_server background process.
+  status                   Check and print the state of a running instance.
+  host_bugreport           Capture a host bugreport, including configs, logs,
+                           and tombstones.
 
-Args:
-  <command args>      Each command has its own set of args. See cvd help <command>.
-  --clean             If provided, runs cvd kill-server before the requested command.
+Command Args:
+  <command args>           Each command has its own set of args.
+                           See cvd help <command>.
+
+Selector Flags:
+  --group_name             Instruct the name of the instance group being created
+                           or searched.
+  --instance_name          Comma separated list of per-instance names.
+
+Cvd Driver Flags:
+  --disable_default_group  The runtime directory for the default group (the group
+                           "cvd start" will create is automatically generated.
+                           Without this option, the user's HOME will be used for
+                           the runtime directory of the default user regarding
+                           backward compatibility. (default: false)
+  --acquire_lock_file      Cvd server does not acquire the instance lock file
+                           lock. (default: false)
+
+
+Experimental Commands:
+  reset                    Clear all the devices up, and kill the cvd server.
+                           Requires cvd client version >= 1.2. Device selector arguments
+                           are not permitted.
 )";
 
 class CvdHelpHandler : public CvdServerHandler {

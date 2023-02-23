@@ -194,4 +194,10 @@ Result<std::unordered_map<std::string, std::string>> GetEnvs(const pid_t pid) {
   return envs;
 }
 
+Result<ProcInfo> ExtractProcInfo(const pid_t pid) {
+  return ProcInfo{.pid_ = pid,
+                  .envs_ = CF_EXPECT(GetEnvs(pid)),
+                  .args_ = CF_EXPECT(GetCmdArgs(pid))};
+}
+
 }  // namespace cuttlefish

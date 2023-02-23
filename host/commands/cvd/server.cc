@@ -51,6 +51,7 @@
 #include "host/commands/cvd/server_command/generic.h"
 #include "host/commands/cvd/server_command/load_configs.h"
 #include "host/commands/cvd/server_command/operation_to_bins_map.h"
+#include "host/commands/cvd/server_command/reset_help.h"
 #include "host/commands/cvd/server_command/start.h"
 #include "host/commands/cvd/server_command/subcmd.h"
 #include "host/commands/cvd/server_constants.h"
@@ -106,6 +107,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(cvdCommandComponent)
       .install(cvdGenericCommandComponent)
       .install(CvdHelpComponent)
+      .install(CvdResetCommandComponent)
       .install(CvdRestartComponent)
       .install(cvdShutdownComponent)
       .install(cvdStartCommandComponent)
