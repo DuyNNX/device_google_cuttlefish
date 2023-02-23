@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516cbe4a_bc8f1b5c",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-02-23T05:23:02Z",
+      "side": 1,
+      "message": "|| boot_artifact",
+      "range": {
+        "startLine": 390,
+        "startChar": 67,
+        "endLine": 390,
+        "endChar": 68
+      },
+      "revId": "8badbc223e0783e1963ad92ca631df202602b194",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
