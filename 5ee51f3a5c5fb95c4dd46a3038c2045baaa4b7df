@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fb7ae8_9fb185cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-23T21:30:23Z",
+      "side": 1,
+      "message": "By the way, all the presumbit build errors are not reproducible locally. I think the CLs it depends were recently merged. That merged CLs are not reflected in the presubmit testings.",
+      "revId": "5ee51f3a5c5fb95c4dd46a3038c2045baaa4b7df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
