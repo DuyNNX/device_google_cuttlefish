@@ -125,14 +125,14 @@ Result<void> HandleTypeCmd(const std::vector<std::string>& server_address_list,
 
 Result<void> HandleCallCmd(const std::vector<std::string>& server_address_list,
                            const std::vector<std::string>& args) {
-  CF_EXPECT(args.size() >= 3,
-            "need to specify a service name, a method name, and text-formatted "
-            "proto");
+  CF_EXPECT(args.size() >= 2,
+            "need to specify a service name, a method name. Text-formatted "
+            "proto is optional.");
 
   const auto& service_name = args[0];
   const auto& method_name = args[1];
   // TODO(b/265384449): support more input options.
-  const auto& proto_text_format = args[2];
+  const auto& proto_text_format = args.size() > 2 ? args[2] : "";
   const auto& candidates = CandidateServices(server_address_list, service_name);
 
   CF_EXPECT(candidates.size() != 0, service_name + "." + method_name + "(" +
