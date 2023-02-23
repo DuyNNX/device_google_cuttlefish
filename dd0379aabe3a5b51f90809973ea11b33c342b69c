@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745cad25_ff9fca00",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-23T01:04:52Z",
+      "side": 1,
+      "message": "Not entirely sure what `auto\u0026` will do here since it\u0027s receiving a `std::unique_ptr` temporary value from `RenderRawFrame`. This is related to [temporary object lifetime](https://en.cppreference.com/w/cpp/language/lifetime#Temporary_object_lifetime) but [references can extend the lifetime of a temporary](https://en.cppreference.com/w/cpp/language/reference_initialization#Lifetime_of_a_temporary).\n\nTo avoid the reader having to think about all of this, would it be okay to use `auto` rather than `auto\u0026` here?",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 7
+      },
+      "revId": "dd0379aabe3a5b51f90809973ea11b33c342b69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17e2705_b1ac033e",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-23T01:04:52Z",
+      "side": 1,
+      "message": "Rather than making most of this class `private` with a single `friend class`, what do you think of moving this class declaration into `host_renderer.cc` and leaving only a class prototype in `host_renderer.h`? The `ConfUiRenderer` method implementations would also have to be moved to the c++ file.\n\nThat makes it follow the [private implementation idiom](https://en.cppreference.com/w/cpp/language/pimpl). In this case ABI stability isn\u0027t the highest priority, but it does help that `ConfUiRendererImpl` would still be able to hold private state inaccessible from `ConfUiRenderer`.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "dd0379aabe3a5b51f90809973ea11b33c342b69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c32b64_d078815c",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-23T01:04:52Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Build Warnings: parameter \u0027from_guest_fd\u0027 is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    parameter \u0027from_guest_fd\u0027 is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]\n      static HostServer host_server{host_mode_ctrl, host_renderer, from_guest_fd,\n                                                                   ^\n                                                                   std::move(   )\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P50439122/targets/aosp_arm64-userdebug_tidy, but may also be present on other builds.",
+      "range": {
+        "startLine": 68,
+        "startChar": 64,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "dd0379aabe3a5b51f90809973ea11b33c342b69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
