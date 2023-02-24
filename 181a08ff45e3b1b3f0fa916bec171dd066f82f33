@@ -33,6 +33,24 @@
       "message": "Just to check: did you manually enable the C++ version in order to test this?  \n\n(The Rust code is the variant enabled by default, cf. aosp/2393214)",
       "revId": "181a08ff45e3b1b3f0fa916bec171dd066f82f33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f69a0d_2e6ea5a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1611900
+      },
+      "writtenOn": "2023-02-24T19:54:42Z",
+      "side": 1,
+      "message": "By default Rust code is enabled, tests are working fine with the changes.\n\nAlso, manually enabled C++ version and made required changes to make it working.\n\nTests are working fine with both implementations.",
+      "parentUuid": "d4c2373e_00c02fbd",
+      "revId": "181a08ff45e3b1b3f0fa916bec171dd066f82f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
