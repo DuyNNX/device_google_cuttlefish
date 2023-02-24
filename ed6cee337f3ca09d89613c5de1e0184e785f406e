@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5357d868_ec9cf249",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-24T02:26:35Z",
+      "side": 1,
+      "message": "This can also be addressed with [annotations](https://github.com/google/fruit/wiki/quick-reference#annotated-injection) which lets you preserve the original types in the constructor. \n\ngo/totw/115#type-safe-wrappers has some discussion of the practice of creating these wrapper types, with some recommendations in go/totw/115#recommendations . I think the most relevant ones to this case are\n\n\u003e - If users need to understand the underlying storage type anyway, avoid fully encapsulated types, and possibly any form of explicit type at all.\n\u003e \n\u003e ...\n\u003e\n\u003e - For types with values likely to get mixed up, or especially impactful if they were, prefer type-safe types without implicit casting.\n\nThe issue originally being addressed is that fruit is mixing up instances of these types, but `fruit::Annotation` addresses that problem in a different way. So the remaining question is whether readers will mix them up. That doesn\u0027t seem so likely to me for `FramesFdInfo`. I could see an argument for `PipeConnectionPair`, but it would be better to define in a more central location, like near `SharedFD` and possibly used as a return value for [`SharedFD::Pipe`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d136;drc\u003dd419551b3e6f329fde3610cea117674833a2696e).\n\n\u003e One implication of this is that types should be defined as centrally as possible. In our ChangeNumber example, you\u0027d expect to see it defined only once throughout the piper codebase.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "ed6cee337f3ca09d89613c5de1e0184e785f406e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
