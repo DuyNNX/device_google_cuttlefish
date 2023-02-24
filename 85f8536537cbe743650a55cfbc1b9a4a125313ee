@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c6798c0e_9dd95f42",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1611900
+      },
+      "writtenOn": "2023-02-24T00:51:10Z",
+      "side": 1,
+      "message": "Since Cuttlefish returns same value for all IMEIs, keeping the same value.",
+      "parentUuid": "eb23ac25_14b137f9",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 50
+      },
+      "revId": "85f8536537cbe743650a55cfbc1b9a4a125313ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bbd5727e_e9c5e166",
         "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
         "patchSetId": 6

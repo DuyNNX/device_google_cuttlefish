@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf887ae6_fe2771e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1611900
+      },
+      "writtenOn": "2023-02-24T00:51:10Z",
+      "side": 1,
+      "message": "Changes made to use the `SetAttestationIdsKM3Request` message from aosp/2432415.\n\nSince cuttlefish implementation always returns same IMEI value, using the same value for Second-IMEI also.\n\nCurrently telephony shell command to get second IMEI on cuttlefish returns null. (cmd phone get-imei 1)\nI tried to discuss this with the Cuttlefish team, but they suspect the issue could be in the modem simulator or it could be in the cuttlefish radio HAL.\n\nI did testing second-imei tests by hardcoding the value in test.",
+      "revId": "181a08ff45e3b1b3f0fa916bec171dd066f82f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
