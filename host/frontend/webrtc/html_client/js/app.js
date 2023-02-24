@@ -119,6 +119,7 @@ class DeviceDetailsUpdater {
 
 class DeviceControlApp {
   #deviceConnection = {};
+  #deviceId = '';
   #currentRotation = 0;
   #currentScreenStyles = {};
   #displayDescriptions = [];
@@ -128,8 +129,9 @@ class DeviceControlApp {
   #micActive = false;
   #adbConnected = false;
 
-  constructor(deviceConnection) {
+  constructor(deviceConnection, deviceId) {
     this.#deviceConnection = deviceConnection;
+    this.#deviceId = deviceId;
   }
 
   start() {
@@ -546,8 +548,16 @@ class DeviceControlApp {
   }
 
   #updateDeviceDisplaysInfo() {
+    let deviceInfo = {};
+
+    deviceInfo['device_id'] = this.#deviceId;
+
     let labels = document.querySelectorAll('.device-display-info');
+    let displayInfos = [];
+
     labels.forEach(l => {
+      let displayInfo = {};
+
       let deviceDisplay = l.closest('.device-display');
       if (deviceDisplay == null) {
         console.error('Missing corresponding device display', l);
@@ -569,6 +579,8 @@ class DeviceControlApp {
       }
       displayId = displayId.slice(DISPLAY_PREFIX.length);
 
+      displayInfo['display_id'] = displayId;
+
       let stream = deviceDisplayVideo.srcObject;
       if (stream == null) {
         console.error('Missing corresponding device display video stream', l);
@@ -586,6 +598,11 @@ class DeviceControlApp {
           let streamWidth = streamSettings.width;
           let streamHeight = streamSettings.height;
 
+          displayInfo['width'] = streamWidth;
+          displayInfo['height'] = streamHeight;
+
+          displayInfos.push(displayInfo);
+
           text += `${streamWidth}x${streamHeight}`;
         }
       }
@@ -596,6 +613,13 @@ class DeviceControlApp {
 
       l.textContent = text;
     });
+
+    deviceInfo['displays'] = displayInfos;
+    deviceInfo['rotation'] = this.#currentRotation;
+
+    let displayInfoMessage = {'type': 'display_info', 'payload': deviceInfo};
+
+    window.parent.postMessage(displayInfoMessage);
   }
 
   #onControlMessage(message) {
@@ -785,6 +809,7 @@ class DeviceControlApp {
       // Ignore mouseout events if no mouse button is pressed.
       return;
     }
+
     this.#deviceConnection.sendControlMessage(JSON.stringify({
       command: command,
       button_state: e.type == 'mousedown' ? 'down' : 'up',
@@ -1073,7 +1098,7 @@ window.addEventListener("load", async evt => {
     document.title = deviceId;
     let deviceConnection =
         await ConnectDevice(deviceId, await connectorModule.createConnector());
-    let deviceControlApp = new DeviceControlApp(deviceConnection);
+    let deviceControlApp = new DeviceControlApp(deviceConnection, deviceId);
     deviceControlApp.start();
     document.getElementById('device-connection').style.display = 'block';
   } catch(err) {
