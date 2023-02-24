@@ -89,6 +89,9 @@ static Result<void> IsIdAvailable(const InstanceDatabase& instance_database,
                                   const unsigned id) {
   auto subset =
       CF_EXPECT(instance_database.FindInstances(Query{kInstanceIdField, id}));
+  for (const auto& instance : subset) {
+    LOG(ERROR) << "Unexpectedly found " << instance.Get().DeviceName();
+  }
   CF_EXPECT(subset.empty());
   return {};
 }
@@ -162,6 +165,8 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal() {
   const auto n_instances = selector_options_parser_.RequestedNumInstances();
   auto acquired_all_file_locks =
       CF_EXPECT(instance_file_lock_manager_.LockAllAvailable());
+  LOG(ERROR) << "size of acquired all lock files "
+             << acquired_all_file_locks.size();
   auto id_to_lockfile_map =
       ConstructIdLockFileMap(std::move(acquired_all_file_locks));
 
@@ -173,8 +178,10 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal() {
   for (const auto& [id, _] : id_to_lockfile_map) {
     id_pool.push_back(id);
   }
+  LOG(ERROR) << "size of id_pool = " << id_pool.size();
   auto unused_id_pool =
       CF_EXPECT(CollectUnusedIds(instance_database_, std::move(id_pool)));
+  LOG(ERROR) << "size of unused_id_pool is " << unused_id_pool.size();
   auto unique_id_allocator = std::move(IdAllocator::New(unused_id_pool));
   CF_EXPECT(unique_id_allocator != nullptr,
             "Memory allocation for UniqueResourceAllocator failed.");

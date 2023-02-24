@@ -189,7 +189,13 @@ cvd-wtap-02:       0       0    0    0    0     0          0         0        0 
     } else {
       continue;
     }
-    tap_set->insert(std::stoi(line.substr(std::string{"cvd-etap-"}.size())));
+    if (tap_set == std::addressof(wifiaps)) {
+      tap_set->insert(
+          std::stoi(line.substr(std::string{"cvd-wifiap-"}.size())));
+    } else {
+      // all the other devices have the same length of prefix
+      tap_set->insert(std::stoi(line.substr(std::string{"cvd-etap-"}.size())));
+    }
   }
   std::set<int> emtaps;
   std::set_intersection(etaps.begin(), etaps.end(), mtaps.begin(), mtaps.end(),
@@ -197,6 +203,9 @@ cvd-wtap-02:       0       0    0    0    0     0          0         0        0 
   std::set<int> emwtaps;
   std::set_intersection(emtaps.begin(), emtaps.end(), wtaps.begin(),
                         wtaps.end(), std::inserter(emwtaps, emwtaps.begin()));
+  if (wifiaps.empty()) {
+    return emwtaps;
+  }
   std::set<int> result;
   std::set_intersection(emwtaps.begin(), emwtaps.end(), wifiaps.begin(),
                         wifiaps.end(), std::inserter(result, result.begin()));
