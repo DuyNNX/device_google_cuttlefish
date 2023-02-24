@@ -119,6 +119,7 @@ class DeviceDetailsUpdater {
 
 class DeviceControlApp {
   #deviceConnection = {};
+  #parentController = null;
   #currentRotation = 0;
   #currentScreenStyles = {};
   #displayDescriptions = [];
@@ -128,8 +129,9 @@ class DeviceControlApp {
   #micActive = false;
   #adbConnected = false;
 
-  constructor(deviceConnection) {
+  constructor(deviceConnection, parentController) {
     this.#deviceConnection = deviceConnection;
+    this.#parentController = parentController;
   }
 
   start() {
@@ -547,6 +549,17 @@ class DeviceControlApp {
 
   #updateDeviceDisplaysInfo() {
     let labels = document.querySelectorAll('.device-display-info');
+    let deviceDisplaysMessage = null;
+
+    if (this.#parentController) {
+      // #currentRotation is device's physical rotation and currently used to
+      // determine display's rotation. It would be obtained from device's
+      // accelerometer sensor.
+      deviceDisplaysMessage =
+          this.#parentController.createDeviceDisplaysMessage(
+              this.#currentRotation);
+    }
+
     labels.forEach(l => {
       let deviceDisplay = l.closest('.device-display');
       if (deviceDisplay == null) {
@@ -586,6 +599,11 @@ class DeviceControlApp {
           let streamWidth = streamSettings.width;
           let streamHeight = streamSettings.height;
 
+          if (deviceDisplaysMessage) {
+            deviceDisplaysMessage.addDisplay(
+                displayId, streamWidth, streamHeight);
+          }
+
           text += `${streamWidth}x${streamHeight}`;
         }
       }
@@ -596,6 +614,10 @@ class DeviceControlApp {
 
       l.textContent = text;
     });
+
+    if (this.#parentController) {
+      this.#parentController.postDisplaysInfo(deviceDisplaysMessage);
+    }
   }
 
   #onControlMessage(message) {
@@ -1073,7 +1095,11 @@ window.addEventListener("load", async evt => {
     document.title = deviceId;
     let deviceConnection =
         await ConnectDevice(deviceId, await connectorModule.createConnector());
-    let deviceControlApp = new DeviceControlApp(deviceConnection);
+    let parentController = null;
+    if (connectorModule.createParentController) {
+      parentController = connectorModule.createParentController();
+    }
+    let deviceControlApp = new DeviceControlApp(deviceConnection, parentController);
     deviceControlApp.start();
     document.getElementById('device-connection').style.display = 'block';
   } catch(err) {
