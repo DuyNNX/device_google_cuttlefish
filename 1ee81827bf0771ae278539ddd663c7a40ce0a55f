@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01c5087_0dddcfd7",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-24T03:09:43Z",
+      "side": 1,
+      "message": "Dependency injection is conceptually about [receiving its dependencies from an external source](https://en.wikipedia.org/wiki/Dependency_injection). Would it be possible to inject `CuttlefishConfig` and the `WaylandScreenConnector` rather than `FramesFdInfo`?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "1ee81827bf0771ae278539ddd663c7a40ce0a55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
