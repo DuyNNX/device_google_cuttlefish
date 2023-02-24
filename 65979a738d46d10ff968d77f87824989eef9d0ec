@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf19b4d_0b3807aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-02-24T02:23:12Z",
+      "side": 1,
+      "message": "On start, the instance files are owned by the start handler. Thus, no other thread will touch them. The start handler should directly access the instance files, and write the `kInUse`. Please note that the `flock` is still held.\n\nOn stop, the instance files might be accessed by other handlers/threads/processes. `Flock` isn\u0027t at all held. The InstanceManager has the mutex, so writing the value should be done through `InstanceManager`.",
+      "revId": "65979a738d46d10ff968d77f87824989eef9d0ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
