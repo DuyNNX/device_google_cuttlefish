@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae1e4dd_2959b645",
+        "filename": "common/libs/utils/tee_logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-24T01:49:55Z",
+      "side": 1,
+      "message": "Please make it clear here that this level applies to `stderr` output but not to log file output, i.e. naming it `stderr_level`.",
+      "range": {
+        "startLine": 67,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "563dabf367305c7e0699ea839bea2733209c925c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f702e61d_cf3ab11a",
+        "filename": "host/libs/config/logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-02-24T01:49:55Z",
+      "side": 1,
+      "message": "Please make it clear here that this level applies to `stderr` output but not to log file output, i.e. naming it `stderr_level`.",
+      "range": {
+        "startLine": 22,
+        "startChar": 44,
+        "endLine": 22,
+        "endChar": 93
+      },
+      "revId": "563dabf367305c7e0699ea839bea2733209c925c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
