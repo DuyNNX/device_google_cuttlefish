@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b9a4d2_8bed4a99",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2023-02-24T03:59:22Z",
+      "side": 1,
+      "message": "shouldn\u0027t it be the other way around (i.e, keep the _only version, remove the non-_only)?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "12871cca46f2ea1ed8144e9237d8151346386c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
