@@ -16,6 +16,15 @@
 
 'use strict';
 
+// Set the theme as soon as possible.
+const params = new URLSearchParams(location.search);
+let theme = params.get('theme');
+if (theme === 'light') {
+  document.querySelector('body').classList.add('light-theme');
+} else if (theme === 'dark') {
+  document.querySelector('body').classList.add('dark-theme');
+}
+
 async function ConnectDevice(deviceId, serverConnector) {
   console.debug('Connect: ' + deviceId);
   // Prepare messages in case of connection failure
@@ -712,7 +721,14 @@ class DeviceControlApp {
         () => this.#showAdbError());
   }
 
+<<<<<<< HEAD   (7a3770 Snap for 9591423 from b26570b1715630bbe09184ed90234951084e7b)
   #showAdbConnected() {
+=======
+  #onAdbConnected() {
+    if (this.#adbConnected) {
+       return;
+    }
+>>>>>>> BRANCH (98cf26 Merge "Add UnpackRamdisk util functions")
     // Screen changed messages are not reported until after boot has completed.
     // Certain default adb buttons change screen state, so wait for boot
     // completion before enabling these buttons.
