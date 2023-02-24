@@ -290,3 +290,43 @@ class PollingConnector extends Connector {
     this.#pollerSchedule = setTimeout(pollerRoutine, currentPollDelay);
   }
 }
+
+
+// Just interfaces for sending information to parent frame.
+// Real implementation is at GitHub
+
+class DisplayInfo {
+  display_id = '';
+  width = 0;
+  height = 0;
+
+  constructor(display_id, width, height) {}
+}
+
+class DeviceDisplays {
+  device_id = '';
+  rotation = 0;
+  displays = [];
+
+  constructor(rotation) {}
+  addDisplay(display_id, width, height) {}
+}
+
+export class DeviceFrameMessage {
+  static TYPE_DISPLAYS_INFO = 'displays_info';
+  static [Symbol.hasInstance](instance) {}
+
+  type = '';
+  payload = {};
+
+  constructor(type, payload) {}
+}
+
+class ParentController {
+  createDeviceDisplaysMessage(rotation) {}
+  postMessageToParent(type, payload) {}
+  postDisplaysInfo(info) {}
+}
+
+export function createParentController() {
+}
