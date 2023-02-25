@@ -15,9 +15,11 @@
  */
 
 #include <algorithm>
+#include <cctype>
 #include <iostream>
 #include <iterator>
 #include <optional>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -33,9 +35,9 @@
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/shared_fd_flag.h"
 #include "host/commands/cvd/client.h"
-#include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/fetch/fetch_cvd.h"
 #include "host/commands/cvd/frontline_parser.h"
+#include "host/commands/cvd/handle_reset.h"
 #include "host/commands/cvd/reset_client_utils.h"
 #include "host/commands/cvd/server.h"
 #include "host/commands/cvd/server_constants.h"
@@ -66,7 +68,7 @@ std::unordered_map<std::string, std::string> EnvVectorToMap(char** envp) {
 
 bool IsServerModeExpected(const SharedFD& internal_server_fd,
                           const std::string& exec_file) {
-  return internal_server_fd->IsOpen() || exec_file == kServerExecPath;
+  return internal_server_fd->IsOpen() || exec_file == "/proc/self/exe";
 }
 
 Result<void> RunServer(const SharedFD& internal_server_fd,
@@ -84,32 +86,23 @@ Result<void> RunServer(const SharedFD& internal_server_fd,
 struct ParseResult {
   SharedFD internal_server_fd_;
   SharedFD carryover_client_fd_;
+  bool reset;
 };
 
 Result<ParseResult> Parse(std::vector<std::string>& all_args) {
+  bool reset = false;
+  if (all_args.size() > 1 && all_args.at(1) == "reset") {
+    reset = true;
+  }
   std::vector<Flag> flags;
   SharedFD internal_server_fd;
   flags.emplace_back(SharedFDFlag("INTERNAL_server_fd", internal_server_fd));
   SharedFD carryover_client_fd;
   flags.emplace_back(
       SharedFDFlag("INTERNAL_carryover_client_fd", carryover_client_fd));
-
   CF_EXPECT(ParseFlags(flags, all_args));
-  ParseResult result = {internal_server_fd, carryover_client_fd};
+  ParseResult result = {internal_server_fd, carryover_client_fd, reset};
   return {result};
-}
-
-Result<void> HandleReset(CvdClient& client,
-                         const cvd_common::Envs& /* envs placeholder */) {
-  auto kill_server_result = client.StopCvdServer(/*clear=*/true);
-  if (!kill_server_result.ok()) {
-    LOG(ERROR) << "cvd kill-server returned error"
-               << kill_server_result.error().Trace();
-    LOG(ERROR) << "However, cvd reset will continue cleaning up.";
-  }
-  // cvd reset handler placeholder. identical to cvd kill-server for now.
-  CF_EXPECT(KillAllCuttlefishInstances({false, true}));
-  return {};
 }
 
 Result<void> CvdMain(int argc, char** argv, char** envp) {
@@ -131,10 +124,18 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
     return client.HandleAcloud(all_args, env, host_tool_dir);
   }
 
-  auto [internal_server_fd, carryover_client_fd] = CF_EXPECT(Parse(all_args));
+  auto [internal_server_fd, carryover_client_fd, reset] =
+      CF_EXPECT(Parse(all_args));
 
   if (IsServerModeExpected(internal_server_fd, all_args[0])) {
     return RunServer(internal_server_fd, carryover_client_fd);
+  }
+
+  if (reset) {
+    CF_EXPECT_GT(all_args.size(), 1);
+    cvd_common::Args reset_args{all_args.begin() + 2, all_args.end()};
+    CF_EXPECT(HandleReset(client, reset_args));
+    return {};
   }
 
   /*
@@ -145,7 +146,8 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   CF_EXPECT(client.ValidateServerVersion(host_tool_dir),
             "Unable to ensure cvd_server is running.");
   std::vector<std::string> client_internal_commands{"kill-server",
-                                                    "server-kill", "reset"};
+                                                    "server-kill"};
+
   auto frontline_parser = CF_EXPECT(
       FrontlineParser::Parse(client, client_internal_commands, all_args, env));
   CF_EXPECT(frontline_parser != nullptr);
@@ -156,11 +158,6 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   std::string subcmd = frontline_parser->SubCmd().value_or("");
   if (Contains(kill_server_cmds, subcmd)) {
     CF_EXPECT(client.StopCvdServer(/*clear=*/true));
-    return {};
-  }
-
-  if (subcmd == "reset") {
-    CF_EXPECT(HandleReset(client, env));
     return {};
   }
 

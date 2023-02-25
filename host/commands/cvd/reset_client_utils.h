@@ -36,6 +36,23 @@ struct RunCvdProcInfo {
   cvd_common::Args cmd_args_;
   std::string stop_cvd_path_;
   bool is_cvd_server_started_;
+  std::optional<std::string> android_host_out_;
+  unsigned id_;
+};
+
+struct GroupProcInfo {
+  std::string home_;
+  std::string exec_path_;
+  std::string stop_cvd_path_;
+  bool is_cvd_server_started_;
+  std::optional<std::string> android_host_out_;
+  struct InstanceInfo {
+    pid_t pid_;
+    cvd_common::Envs envs_;
+    cvd_common::Args cmd_args_;
+    unsigned id_;
+  };
+  std::unordered_map<unsigned, InstanceInfo> instances_;
 };
 
 class RunCvdProcessManager {
@@ -43,11 +60,10 @@ class RunCvdProcessManager {
   static Result<RunCvdProcessManager> Get();
   RunCvdProcessManager(const RunCvdProcessManager&) = delete;
   RunCvdProcessManager(RunCvdProcessManager&&) = default;
-  void ShowAll();
   Result<void> KillAllCuttlefishInstances(const bool cvd_server_children_only,
                                           const bool clear_runtime_dirs) {
     auto stop_cvd_result =
-        RunStopCvdForEach(cvd_server_children_only, clear_runtime_dirs);
+        RunStopCvdAll(cvd_server_children_only, clear_runtime_dirs);
     if (!stop_cvd_result.ok()) {
       LOG(ERROR) << stop_cvd_result.error().Message();
     }
@@ -57,13 +73,13 @@ class RunCvdProcessManager {
 
  private:
   RunCvdProcessManager() = default;
-  static Result<void> RunStopCvd(const RunCvdProcInfo& run_cvd_info,
+  static Result<void> RunStopCvd(const GroupProcInfo& run_cvd_info,
                                  const bool clear_runtime_dirs);
-  Result<void> RunStopCvdForEach(const bool cvd_server_children_only,
-                                 const bool clear_runtime_dirs);
+  Result<void> RunStopCvdAll(const bool cvd_server_children_only,
+                             const bool clear_runtime_dirs);
   Result<void> SendSignals(const bool cvd_server_children_only);
-  Result<std::vector<RunCvdProcInfo>> CollectInfo();
-  std::vector<RunCvdProcInfo> run_cvd_processes_;
+  Result<std::vector<GroupProcInfo>> CollectInfo();
+  std::vector<GroupProcInfo> cf_groups_;
 };
 
 struct DeviceClearOptions {
