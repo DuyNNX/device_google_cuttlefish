@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c01a171_e0ced798",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1611900
+      },
+      "writtenOn": "2023-02-27T19:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d73c24_3bfc2579",
+      "revId": "3ebbace040dd9c78776bb458eafbd9c41880099f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2760d24e_b3507c5b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-27T06:50:00Z",
       "side": 1,
       "message": "This needs to use a new `SET_ATTESTATION_IDS_KM3` constant so that there continues to be a 1:1 setup between message constants and request/response structures.",
+      "revId": "3ebbace040dd9c78776bb458eafbd9c41880099f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c6b196_69783b42",
+        "filename": "host/commands/secure_env/keymaster_responder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1611900
+      },
+      "writtenOn": "2023-02-27T19:57:56Z",
+      "side": 1,
+      "message": "Added a new constant in `AndroidKeymasterCommand` in `include/keymaster/android_keymaster_messages.h`",
+      "parentUuid": "2760d24e_b3507c5b",
       "revId": "3ebbace040dd9c78776bb458eafbd9c41880099f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
