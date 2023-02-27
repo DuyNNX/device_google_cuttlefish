@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d73c24_3bfc2579",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-02-27T06:50:00Z",
+      "side": 1,
+      "message": "s/SET_ATTESTATION_IDS/SET_ATTESTATION_IDS_KM3/ as below.",
+      "revId": "3ebbace040dd9c78776bb458eafbd9c41880099f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2760d24e_b3507c5b",
+        "filename": "host/commands/secure_env/keymaster_responder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-02-27T06:50:00Z",
+      "side": 1,
+      "message": "This needs to use a new `SET_ATTESTATION_IDS_KM3` constant so that there continues to be a 1:1 setup between message constants and request/response structures.",
+      "revId": "3ebbace040dd9c78776bb458eafbd9c41880099f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
