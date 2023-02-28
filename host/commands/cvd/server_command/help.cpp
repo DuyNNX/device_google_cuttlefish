@@ -28,24 +28,48 @@ namespace cuttlefish {
 
 static constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
 
-usage: cvd <command> <args>
+usage: cvd <device selector/driver flags> <command> <args>
 
 Commands:
-  help                Print this message.
-  help <command>      Print help for a command.
-  start               Start a device.
-  stop                Stop a running device.
-  clear               Stop all running devices and delete all instance and assembly directories.
-  fleet               View the current fleet status.
-  kill-server         Kill the cvd_server background process.
-  server-kill         Same as kill-server
-  restart-server      Restart the cvd_server background process.
-  status              Check and print the state of a running instance.
-  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
+  help                         Print this message.
+  help <command>               Print help for a command.
+  version                      Prints the server and client versions
+  start                        Start a device.
+  stop                         Stop the running device group that has one or
+                               more devices in it
+  fleet                        View the current fleet status.
+  kill-server                  Kill the cvd_server background process.
+  server-kill                  Same as kill-server
+  clear                        Stop all running devices and delete all instance
+                               and assembly directories.
+  restart-server               Restart the cvd_server background process.
+  status                       Check and print the state of a running instance.
+  host_bugreport               Capture a host bugreport, including configs, logs,
+                               and tombstones.
 
-Args:
-  <command args>      Each command has its own set of args. See cvd help <command>.
-  --clean             If provided, runs cvd kill-server before the requested command.
+Device Selector Flags:
+  --group_name    <name>       The name of the instance group that the command
+                               will be delivered to. The group name should be in
+                               a C variable format: e.g. foo0_bar, FooBar, etc
+  --instance_name <name list>  The list of the instance names used to identify
+                               the groups or instances that the command will be
+                               delivered to. '-' in the middle is allowed, and
+                               an instance name can start with a digit:
+                                 e.g. --instance_name my-cvd-01,my-Tv-01,1,2key
+
+Cvd Driver Flags
+  --acquire_file_lock          Cvd will acquire the instance lock file locks
+                               while creating the devices (default: true)
+  --disable_default_group      Only for cvd start <args> without device selector
+                               flags or overriding HOME. This option being false,
+                               cvd start creates the new devices under $HOME.
+                               With this, cvd will automatically allocate the
+                               HOME directory.
+
+Command Args:
+  <command args>               Each command has its own set of args. The command
+                               args are mostly forwarded to the command.
+                               See cvd help <command>.
 )";
 
 class CvdHelpHandler : public CvdServerHandler {
