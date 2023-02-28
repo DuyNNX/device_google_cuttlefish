@@ -64,6 +64,18 @@ FetcherConfig FindFetcherConfig(const std::vector<std::string>& files) {
   FetcherConfig fetcher_config;
   for (const auto& file : files) {
     if (android::base::EndsWith(file, kFetcherConfigFile)) {
+      std::string home_directory = StringFromEnv("HOME", CurrentDirectory());
+      if (!FileExists(file) && FileExists(home_directory + "/" + file)) {
+        LOG(INFO) << "Found " << file << " in HOME directory ('"
+                  << home_directory
+                  << "'), changing working directory to HOME directory.";
+
+        if (chdir(home_directory.c_str()) != 0) {
+          LOG(ERROR) << "Unable to change dir into instance directory \""
+                     << home_directory << "\": " << strerror(errno);
+        }
+      }
+
       if (fetcher_config.LoadFromFile(file)) {
         return fetcher_config;
       }

@@ -21,6 +21,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <sys/types.h>
+#include <unistd.h>
 
 #include <android-base/logging.h>
 
@@ -28,28 +29,38 @@
 #include "common/libs/utils/environment.h"
 #include "host/libs/config/fetcher_config.h"
 
-cuttlefish::FetcherConfig AvailableFilesReport() {
-  std::string current_directory = cuttlefish::AbsolutePath(cuttlefish::CurrentDirectory());
-  if (cuttlefish::FileExists(current_directory + "/fetcher_config.json")) {
-    cuttlefish::FetcherConfig config;
+using namespace cuttlefish;
+
+FetcherConfig AvailableFilesReport() {
+  std::string current_directory = AbsolutePath(CurrentDirectory());
+  FetcherConfig config;
+
+  if (FileExists(current_directory + "/fetcher_config.json")) {
     config.LoadFromFile(current_directory + "/fetcher_config.json");
+    return config;
+  }
+
+  // If needed check if `fetch_config.json` exists inside the $HOME directory.
+  // `assemble_cvd` will perform a similar check.
+  std::string home_directory = StringFromEnv("HOME", CurrentDirectory());
+  std::string fetcher_config_path = home_directory + "/fetcher_config.json";
+  if (FileExists(fetcher_config_path)) {
+    config.LoadFromFile(fetcher_config_path);
     return config;
   }
 
   std::set<std::string> files;
 
-  std::string psuedo_fetcher_dir =
-      cuttlefish::StringFromEnv("ANDROID_HOST_OUT",
-                         cuttlefish::StringFromEnv("HOME", current_directory));
-  std::string psuedo_fetcher_config =
-      psuedo_fetcher_dir + "/launcher_pseudo_fetcher_config.json";
-  files.insert(psuedo_fetcher_config);
+  std::string pseudo_fetcher_dir = StringFromEnv(
+      "ANDROID_HOST_OUT", StringFromEnv("HOME", current_directory));
+  std::string pseudo_fetcher_config =
+      pseudo_fetcher_dir + "/launcher_pseudo_fetcher_config.json";
+  files.insert(pseudo_fetcher_config);
 
-  cuttlefish::FetcherConfig config;
   config.RecordFlags();
   for (const auto& file : files) {
-    config.add_cvd_file(cuttlefish::CvdFile(cuttlefish::FileSource::LOCAL_FILE, "", "", file));
+    config.add_cvd_file(CvdFile(FileSource::LOCAL_FILE, "", "", file));
   }
-  config.SaveToFile(psuedo_fetcher_config);
+  config.SaveToFile(pseudo_fetcher_config);
   return config;
 }
