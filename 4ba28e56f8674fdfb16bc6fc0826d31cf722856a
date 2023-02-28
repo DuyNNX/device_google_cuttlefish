@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09123b99_40f928c2",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-28T19:08:27Z",
+      "side": 1,
+      "message": "nit: please add a comment explaining that this is the device\u0027s physical rotation as it would be obtained from the accelerometer sensor and not the display\u0027s orientation (the fact that we\u0027re using display orientation is an implementation detail). This may change in the future to be rotation in space instead of on a plane as it is now.",
+      "revId": "4ba28e56f8674fdfb16bc6fc0826d31cf722856a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5872fe4f_de900318",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 4
