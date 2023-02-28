@@ -26,8 +26,11 @@
 #include <android-base/file.h>
 #include <android-base/strings.h>
 #include <android-base/parseint.h>
+#include <google/protobuf/text_format.h>
 
 #include "cvd_server.pb.h"
+#include "user_config.pb.h"
+#include "internal_config.pb.h"
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -62,6 +65,62 @@ const std::vector<std::string> _BOOT_IMAGE_NAME =
   {"boot.img"};
 const std::vector<std::string> _VENDOR_BOOT_IMAGE_NAME =
   {"vendor_boot.img"};
+
+template <typename ProtoType>
+Result<ProtoType> ParseTextProtoConfigHelper(const std::string& config_path) {
+  std::ifstream t(config_path);
+  std::stringstream buffer;
+  buffer << t.rdbuf();
+
+  ProtoType proto_result;
+  google::protobuf::TextFormat::Parser p;
+  CF_EXPECT(p.ParseFromString(buffer.str(), &proto_result),
+            "Failed to parse config: " << config_path);
+  return proto_result;
+}
+
+class AcloudConfig {
+ public:
+  INJECT(AcloudConfig(const acloud::UserConfig& usr_cfg))
+      : launch_args(usr_cfg.launch_args())
+  {
+    // TODO(weihsu): Add back fields/variables (except of cheeps and emulator fields)
+    // in config files. Remove cheeps (Android on ChromeOS) and emulator fields.
+
+    // TODO(weihsu): Verify validity of configurations.
+  }
+  ~AcloudConfig() = default;
+
+ public:
+  // UserConfig/user_config.proto members
+  std::string launch_args;
+
+  // InternalConfig/internal_config.proto members
+
+  // In both config
+};
+
+/**
+ * Return path to default config file.
+ */
+const std::string GetDefaultConfigFile(void) {
+  const char* home = getenv("HOME");
+  return (std::string(home) + "/.config/acloud/acloud.config");
+}
+
+Result<AcloudConfig> LoadAcloudConfig(const std::string& user_config_path) {
+  acloud::UserConfig proto_result_user;
+  if (FileExists(user_config_path)) {
+    proto_result_user = CF_EXPECT(ParseTextProtoConfigHelper<acloud::UserConfig>(user_config_path));
+  } else {
+    CF_EXPECT(user_config_path == GetDefaultConfigFile(),
+              "The specified config file does not exist.");
+
+    // If the default config does not exist, acloud creates an empty object.
+    proto_result_user = acloud::UserConfig();
+  }
+  return AcloudConfig(proto_result_user);
+}
 
 /**
  * Find a image file through the input path and pattern.
@@ -214,6 +273,16 @@ class ConvertAcloudCreateCommand {
               return true;
             }));
 
+    std::optional<std::string> config_file;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--config-file"})
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--config_file"})
+            .Setter([&config_file](const FlagMatch& m) {
+              config_file = m.value;
+              return true;
+            }));
+
     std::optional<std::string> bootloader_build_id;
     flags.emplace_back(
         Flag()
@@ -342,6 +411,14 @@ class ConvertAcloudCreateCommand {
     mkdir_command.add_args(device_workspace);
     auto& mkdir_env = *mkdir_command.mutable_env();
     mkdir_env[kAndroidHostOut] = host_artifacts_path->second;
+
+    // default user config path
+    std::string user_config_path = GetDefaultConfigFile();
+
+    if (config_file) {
+      user_config_path = config_file.value();
+    }
+    AcloudConfig acloud_config = CF_EXPECT(LoadAcloudConfig(user_config_path));
 
     // remove existing symlink host_bins, b/268599652#comment6
     remove((device_workspace + "/host_bins").c_str());
@@ -528,6 +605,11 @@ class ConvertAcloudCreateCommand {
 
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
+        start_command.add_args(arg);
+      }
+    }
+    if (acloud_config.launch_args != "") {
+      for (const auto& arg : CF_EXPECT(BashTokenize(acloud_config.launch_args))) {
         start_command.add_args(arg);
       }
     }
