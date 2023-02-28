@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8bcfc1_dc694603",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-02-28T04:15:06Z",
+      "side": 1,
+      "message": "I found a bug wifi is not working when using recent unstable version of cuttlefish-base w/ cvd-wifiap-XX and turning the flag on as `PRODUCT_ENFORCE_MAC80211_HWSIM\u003dfalse`.\n\nSo I added a condition to use bridged_wireless_tap for legacy wifi.",
+      "range": {
+        "startLine": 1154,
+        "startChar": 0,
+        "endLine": 1154,
+        "endChar": 77
+      },
+      "revId": "7592232bd4b583a9910d6488c61f7b34f04baa7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
