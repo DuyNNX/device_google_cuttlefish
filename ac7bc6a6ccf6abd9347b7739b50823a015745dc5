@@ -134,6 +134,30 @@
       },
       "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f24a34c_f58186f0",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-28T19:03:02Z",
+      "side": 1,
+      "message": "Actually, there is one: `server_connector.js`\n\nThat file exists in AOSP, but when requested by the html client (AOSP) the server ( github) intercepts that request and provides its own version. You could define the interface for sending these messages to the container in that file in AOSP with an empty implementation and provide a \"real\" implementation in github that uses the `postMessage` api.",
+      "parentUuid": "37b7170f_0b4cfeb4",
+      "range": {
+        "startLine": 621,
+        "startChar": 29,
+        "endLine": 621,
+        "endChar": 77
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
