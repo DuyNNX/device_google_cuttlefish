@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c28aa1a_37f20f9d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-02-28T06:48:40Z",
+      "side": 1,
+      "message": "Changed the code to set property of deviceInfo. Also updated GitHub PR for the operator side.",
+      "parentUuid": "6efd0307_9c921c8d",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 58
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa7970e6_e2156e3e",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 2
