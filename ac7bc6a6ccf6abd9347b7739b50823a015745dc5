@@ -158,6 +158,30 @@
       },
       "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a199b1a4_68e7175d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-02-28T19:11:37Z",
+      "side": 1,
+      "message": "When you move this to `server_connector.js` make sure to check that the api is present there before using it from `app.js`: The new code from `app.js` will be running for a while alongside older servers that don\u0027t include the feature yet.",
+      "parentUuid": "6f24a34c_f58186f0",
+      "range": {
+        "startLine": 621,
+        "startChar": 29,
+        "endLine": 621,
+        "endChar": 77
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
