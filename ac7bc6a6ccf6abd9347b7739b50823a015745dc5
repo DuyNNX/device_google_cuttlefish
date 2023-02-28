@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55525606_2d11e0ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-28T05:29:33Z",
+      "side": 1,
+      "message": "LGTM, but I think jemoreira@\u0027s review is needed.",
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9945189_5209a644",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-28T05:29:33Z",
+      "side": 1,
+      "message": "it looks like it should be in L613 after checking #currentRotation value?",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 58
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7970e6_e2156e3e",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-02-28T05:29:33Z",
+      "side": 1,
+      "message": "nits: is there shared js file between android web ui and contain web ui in github? it would be great if those structure and method could be resided in the same file.",
+      "range": {
+        "startLine": 621,
+        "startChar": 29,
+        "endLine": 621,
+        "endChar": 77
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
