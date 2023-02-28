@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6efd0307_9c921c8d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-02-28T05:39:31Z",
+      "side": 1,
+      "message": "#currentRotation can be 0 and 0 degree also needs to be sent, it seems that rotation needs to be deviceInfo\u0027s property. I\u0027ll move this code to L611 setting rotation as deviceInfo\u0027s property.",
+      "parentUuid": "c9945189_5209a644",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 58
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa7970e6_e2156e3e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-28T05:29:33Z",
       "side": 1,
       "message": "nits: is there shared js file between android web ui and contain web ui in github? it would be great if those structure and method could be resided in the same file.",
+      "range": {
+        "startLine": 621,
+        "startChar": 29,
+        "endLine": 621,
+        "endChar": 77
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b7170f_0b4cfeb4",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-02-28T05:39:31Z",
+      "side": 1,
+      "message": "Not currently, but it sounds like a good idea to share struct between two repositories. I\u0027ll check that there is a way to share code.",
+      "parentUuid": "aa7970e6_e2156e3e",
       "range": {
         "startLine": 621,
         "startChar": 29,
