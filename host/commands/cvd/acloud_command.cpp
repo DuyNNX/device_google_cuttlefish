@@ -26,8 +26,11 @@
 #include <android-base/file.h>
 #include <android-base/strings.h>
 #include <android-base/parseint.h>
+#include <google/protobuf/text_format.h>
 
 #include "cvd_server.pb.h"
+#include "user_config.pb.h"
+#include "internal_config.pb.h"
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -62,6 +65,274 @@ const std::vector<std::string> _BOOT_IMAGE_NAME =
   {"boot.img"};
 const std::vector<std::string> _VENDOR_BOOT_IMAGE_NAME =
   {"vendor_boot.img"};
+
+template <typename ProtoType>
+Result<ProtoType> ParseTextProtoConfigHelper(const std::string& config_path) {
+  std::ifstream t(config_path);
+  std::stringstream buffer;
+  buffer << t.rdbuf();
+
+  ProtoType proto_result;
+  google::protobuf::TextFormat::Parser p;
+  CF_EXPECT(p.ParseFromString(buffer.str(), &proto_result),
+            "Failed to parse config: " << config_path);
+  return proto_result;
+}
+
+class AcloudConfig {
+ public:
+  INJECT(AcloudConfig(const acloud::UserConfig& usr_cfg,
+                      const acloud::InternalConfig& internal_cfg))
+      : service_account_name(usr_cfg.service_account_name()),
+      service_account_private_key_path(usr_cfg.service_account_private_key_path()),
+      service_account_json_private_key_path(usr_cfg.service_account_json_private_key_path()),
+      client_id(usr_cfg.client_id()),
+      client_secret(usr_cfg.client_secret()),
+      project(usr_cfg.project()),
+      zone(usr_cfg.zone()),
+      ssh_private_key_path(usr_cfg.ssh_private_key_path()),
+      ssh_public_key_path(usr_cfg.ssh_public_key_path()),
+      storage_bucket_name(usr_cfg.storage_bucket_name()),
+      orientation(usr_cfg.orientation()),
+      resolution(usr_cfg.resolution()),
+      stable_host_image_family(usr_cfg.stable_host_image_family()),
+      betty_image(usr_cfg.betty_image()),
+      extra_args_ssh_tunnel(usr_cfg.extra_args_ssh_tunnel()),
+      hw_property(usr_cfg.hw_property()),
+      launch_args(usr_cfg.launch_args()),
+      oxygen_client(usr_cfg.oxygen_client()),
+      oxygen_lease_args(usr_cfg.oxygen_lease_args()),
+      connect_hostname(usr_cfg.connect_hostname()),
+      disk_type(usr_cfg.disk_type()),
+      creds_cache_file(internal_cfg.creds_cache_file()),
+      user_agent(internal_cfg.user_agent()),
+      device_resolution_map(internal_cfg.device_resolution_map().begin(),
+                            internal_cfg.device_resolution_map().end()),
+      device_default_orientation_map(internal_cfg.device_default_orientation_map().begin(),
+                                     internal_cfg.device_default_orientation_map().end()),
+      no_project_access_msg_map(internal_cfg.no_project_access_msg_map().begin(),
+                                internal_cfg.no_project_access_msg_map().end()),
+      min_machine_size(internal_cfg.min_machine_size()),
+      disk_image_name(internal_cfg.disk_image_name()),
+      disk_image_mime_type(internal_cfg.disk_image_mime_type()),
+      disk_image_extension(internal_cfg.disk_image_extension()),
+      disk_raw_image_name(internal_cfg.disk_raw_image_name()),
+      disk_raw_image_extension(internal_cfg.disk_raw_image_extension()),
+      valid_branch_and_min_build_id(internal_cfg.valid_branch_and_min_build_id().begin(),
+                                    internal_cfg.valid_branch_and_min_build_id().end()),
+      precreated_data_image_map(internal_cfg.precreated_data_image().begin(),
+                                internal_cfg.precreated_data_image().end()),
+      kernel_build_target(internal_cfg.kernel_build_target()),
+      emulator_build_target(internal_cfg.emulator_build_target()),
+      common_hw_property_map(internal_cfg.common_hw_property_map().begin(),
+                             internal_cfg.common_hw_property_map().end()),
+      metadata_variable(internal_cfg.default_usr_cfg().metadata_variable().begin(),
+                        internal_cfg.default_usr_cfg().metadata_variable().end())
+  {
+    if (usr_cfg.has_machine_type()) {
+      machine_type = usr_cfg.machine_type();
+    } else if (internal_cfg.default_usr_cfg().has_machine_type()) {
+      machine_type = internal_cfg.default_usr_cfg().machine_type();
+    } else {
+      machine_type = "";
+    }
+
+    if (usr_cfg.has_network()) {
+      network = usr_cfg.network();
+    } else if (internal_cfg.default_usr_cfg().has_network()) {
+      network = internal_cfg.default_usr_cfg().network();
+    } else {
+      network = "";
+    }
+    metadata_variable.insert(usr_cfg.metadata_variable().begin(), usr_cfg.metadata_variable().end());
+
+    if (usr_cfg.has_extra_data_disk_size_gb()) {
+      network = usr_cfg.extra_data_disk_size_gb();
+    } else if (internal_cfg.default_usr_cfg().has_extra_data_disk_size_gb()) {
+      network = internal_cfg.default_usr_cfg().extra_data_disk_size_gb();
+    } else {
+      extra_data_disk_size_gb = 0;
+    }
+    if (extra_data_disk_size_gb > 0) {
+      auto usr_cfg_metadata_variable = usr_cfg.metadata_variable();
+      if (usr_cfg_metadata_variable.find("cfg_sta_persistent_data_device") ==
+          usr_cfg_metadata_variable.end()) {
+        // If user did not set it explicity, use default.
+        metadata_variable["cfg_sta_persistent_data_device"] =
+            internal_cfg.default_extra_data_disk_device();
+      }
+      if (usr_cfg_metadata_variable.find("cfg_sta_ephemeral_data_size_mb") !=
+          usr_cfg_metadata_variable.end()) {
+        LOG(ERROR) << "The following settings can't be set at the same time: "
+                   << "extra_data_disk_size_gb and"
+                   << "metadata variable cfg_sta_ephemeral_data_size_mb.";
+      }
+
+      if (metadata_variable.find("cfg_sta_ephemeral_data_size_mb") !=
+          metadata_variable.end()) {
+        metadata_variable.erase("cfg_sta_ephemeral_data_size_mb");
+      }
+    }
+
+    for (const auto& extra_scope : usr_cfg.extra_scopes()) {
+      std::string new_scope = extra_scope;
+      extra_scopes.push_back(new_scope);
+    }
+
+    if (usr_cfg.has_stable_host_image_name()) {
+      stable_host_image_name = usr_cfg.stable_host_image_name();
+    } else if (internal_cfg.default_usr_cfg().has_stable_host_image_name()) {
+      stable_host_image_name = internal_cfg.default_usr_cfg().stable_host_image_name();
+    } else {
+      stable_host_image_name = "";
+    }
+    if (usr_cfg.has_stable_host_image_project()) {
+      stable_host_image_project = usr_cfg.stable_host_image_project();
+    } else if (internal_cfg.default_usr_cfg().has_stable_host_image_project()) {
+      stable_host_image_project = internal_cfg.default_usr_cfg().stable_host_image_project();
+    } else {
+      stable_host_image_project = "";
+    }
+
+    if (usr_cfg.has_stable_goldfish_host_image_name()) {
+      stable_goldfish_host_image_name = usr_cfg.stable_goldfish_host_image_name();
+    } else if (internal_cfg.default_usr_cfg().has_stable_goldfish_host_image_name()) {
+      stable_goldfish_host_image_name = internal_cfg.default_usr_cfg().stable_goldfish_host_image_name();
+    } else {
+      stable_goldfish_host_image_name = "";
+    }
+
+    if (usr_cfg.has_stable_goldfish_host_image_project()) {
+      stable_goldfish_host_image_project = usr_cfg.stable_goldfish_host_image_project();
+    } else if (internal_cfg.default_usr_cfg().has_stable_goldfish_host_image_project()) {
+      stable_goldfish_host_image_project = internal_cfg.default_usr_cfg().stable_goldfish_host_image_project();
+    } else {
+      stable_goldfish_host_image_project = "";
+    }
+
+    if (usr_cfg.has_stable_cheeps_host_image_name()) {
+      stable_cheeps_host_image_name = usr_cfg.stable_cheeps_host_image_name();
+    } else if (internal_cfg.default_usr_cfg().has_stable_cheeps_host_image_name()) {
+      stable_cheeps_host_image_name = internal_cfg.default_usr_cfg().stable_cheeps_host_image_name();
+    } else {
+      stable_cheeps_host_image_name = "";
+    }
+
+    if (usr_cfg.has_stable_cheeps_host_image_project()) {
+      stable_cheeps_host_image_project = usr_cfg.stable_cheeps_host_image_project();
+    } else if (internal_cfg.default_usr_cfg().has_stable_cheeps_host_image_project()) {
+      stable_cheeps_host_image_project = internal_cfg.default_usr_cfg().stable_cheeps_host_image_project();
+    } else {
+      stable_cheeps_host_image_project = "";
+    }
+
+    if (usr_cfg.has_instance_name_pattern()) {
+      instance_name_pattern = usr_cfg.instance_name_pattern();
+    } else if (internal_cfg.default_usr_cfg().has_instance_name_pattern()) {
+      instance_name_pattern = internal_cfg.default_usr_cfg().instance_name_pattern();
+    } else {
+      instance_name_pattern = "";
+    }
+
+    if (usr_cfg.has_fetch_cvd_version()) {
+      fetch_cvd_version = usr_cfg.fetch_cvd_version();
+    } else if (internal_cfg.default_usr_cfg().has_fetch_cvd_version()) {
+      fetch_cvd_version = internal_cfg.default_usr_cfg().fetch_cvd_version();
+    } else {
+      fetch_cvd_version = "";
+    }
+
+    if (usr_cfg.has_enable_multi_stage()) {
+      enable_multi_stage = usr_cfg.enable_multi_stage();
+    } else {
+      enable_multi_stage = false;
+    }
+
+    // TODO(weihsu): Verify validity of configurations.
+  }
+  ~AcloudConfig() = default;
+
+ public:
+  // UserConfig/user_config.proto members
+  std::string service_account_name;
+  std::string service_account_private_key_path;
+  std::string service_account_json_private_key_path;
+  std::string client_id;
+  std::string client_secret;
+  std::string project;
+  std::string zone;
+  std::string ssh_private_key_path;
+  std::string ssh_public_key_path;
+  std::string storage_bucket_name;
+  // Additional scopes to be passed to the created instance
+  std::vector<std::string> extra_scopes;
+  // Fields that can be overridden by args
+  std::string orientation;
+  std::string resolution;
+  std::string stable_host_image_family;
+  std::string betty_image;
+  std::string extra_args_ssh_tunnel;
+  std::string hw_property;
+  std::string launch_args;
+  std::string oxygen_client;
+  std::string oxygen_lease_args;
+  bool connect_hostname;
+  std::string disk_type;
+
+  // InternalConfig/internal_config.proto members
+  std::string creds_cache_file;
+  std::string user_agent;
+  std::unordered_map<std::string, std::string> device_resolution_map;
+  std::unordered_map<std::string, std::string> device_default_orientation_map;
+  std::unordered_map<std::string, std::string> no_project_access_msg_map;
+  std::string min_machine_size;
+  std::string disk_image_name;
+  std::string disk_image_mime_type;
+  std::string disk_image_extension;
+  std::string disk_raw_image_name;
+  std::string disk_raw_image_extension;
+  std::unordered_map<std::string, int> valid_branch_and_min_build_id;
+  std::unordered_map<int, std::string> precreated_data_image_map;
+  std::string kernel_build_target;
+  std::string emulator_build_target;
+  std::unordered_map<std::string, std::string> common_hw_property_map;
+
+  // In both config
+  std::string machine_type;
+  std::string network;
+  std::unordered_map<std::string, std::string> metadata_variable;
+  int extra_data_disk_size_gb;
+  std::string stable_host_image_name;
+  std::string stable_host_image_project;
+  std::string stable_goldfish_host_image_name;
+  std::string stable_goldfish_host_image_project;
+  std::string stable_cheeps_host_image_name;
+  std::string stable_cheeps_host_image_project;
+  std::string instance_name_pattern;
+  std::string fetch_cvd_version;
+  bool enable_multi_stage;
+};
+
+class AcloudConfigManager {
+ public:
+  INJECT(AcloudConfigManager(const std::string& user_config_path,
+                             const std::string& internal_config_path))
+      : user_config_path_(user_config_path),
+      internal_config_path_(internal_config_path) {}
+  ~AcloudConfigManager() = default;
+
+  Result<AcloudConfig> Load(void) {
+    auto proto_result_user = ParseTextProtoConfigHelper<acloud::UserConfig>(user_config_path_);
+    auto proto_result_internal = ParseTextProtoConfigHelper<acloud::InternalConfig>(internal_config_path_);
+
+    return AcloudConfig(*proto_result_user, *proto_result_internal);
+  }
+
+ private:
+  std::string user_config_path_;
+  std::string internal_config_path_;
+};
+
 
 /**
  * Find a image file through the input path and pattern.
@@ -214,6 +485,16 @@ class ConvertAcloudCreateCommand {
               return true;
             }));
 
+    std::optional<std::string> config_file;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--config-file"})
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--config_file"})
+            .Setter([&config_file](const FlagMatch& m) {
+              config_file = m.value;
+              return true;
+            }));
+
     std::optional<std::string> bootloader_build_id;
     flags.emplace_back(
         Flag()
@@ -342,6 +623,19 @@ class ConvertAcloudCreateCommand {
     mkdir_command.add_args(device_workspace);
     auto& mkdir_env = *mkdir_command.mutable_env();
     mkdir_env[kAndroidHostOut] = host_artifacts_path->second;
+
+    // default user config path
+    const char * home = getenv ("HOME");
+    std::string user_config_path = std::string(home) + "/.config/acloud/acloud.config";
+
+    const char * build_top = getenv ("ANDROID_BUILD_TOP");
+    std::string internal_config_path = std::string(build_top) + "/device/google/cuttlefish/host/commands/cvd/data/default.config";
+
+    if (config_file) {
+      user_config_path = config_file.value();
+    }
+    auto acloud_config_manager = AcloudConfigManager(user_config_path, internal_config_path);
+    AcloudConfig acloud_config = CF_EXPECT(acloud_config_manager.Load());
 
     // remove existing symlink host_bins, b/268599652#comment6
     remove((device_workspace + "/host_bins").c_str());
