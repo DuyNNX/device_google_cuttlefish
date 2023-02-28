@@ -157,3 +157,10 @@ cc_binary_host {
     ],
     defaults: ["cvd_and_fetch_cvd_defaults"],
 }
+
+prebuilt_etc_host {
+    name: "default.config_host",
+    src: "data/default.config",
+    filename: "default.config",
+    sub_dir: "acloud/data",
+}
