@@ -114,6 +114,8 @@ class SelectorFlagProxy {
     return std::get_if<SelectorFlag<T>>(&flag_);
   }
 
+  Result<std::string> Name() const;
+
  private:
   std::variant<SelectorFlag<std::int32_t>, SelectorFlag<bool>,
                SelectorFlag<std::string>>
