@@ -115,6 +115,17 @@ class SelectorFlagProxy {
   }
 
   Result<std::string> Name() const;
+  // CF_ERR if the type is wrong. The developers must make sure this doesn't
+  // happen.
+  Result<bool> HasDefaultValue() const;
+
+  template <typename T>
+  Result<T> DefaultValue() const {
+    CF_EXPECT(HasDefaultValue());
+    const auto* ptr = CF_EXPECT(std::get_if<SelectorFlag<T>>(&flag_));
+    CF_EXPECT(ptr != nullptr);
+    return ptr->DefaultValue();
+  }
 
  private:
   std::variant<SelectorFlag<std::int32_t>, SelectorFlag<bool>,
