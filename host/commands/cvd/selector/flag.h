@@ -127,6 +127,29 @@ class SelectorFlagProxy {
     return ptr->DefaultValue();
   }
 
+  // returns CF_ERR if parsing error,
+  // returns std::nullopt if parsing was okay but the flag wasn't given
+  template <typename T>
+  Result<void> FilterFlag(cvd_common::Args& args, std::optional<T>& output) {
+    output = std::nullopt;
+    CF_EXPECT(HasDefaultValue());
+    const auto* ptr = CF_EXPECT(std::get_if<SelectorFlag<T>>(&flag_));
+    CF_EXPECT(ptr != nullptr);
+    output = CF_EXPECT(ptr->FilterFlag(args));
+    return {};
+  }
+
+  // Parses the arguments. If flag is given, returns the parsed value. If not,
+  // returns the default value if any. If no default value, it returns CF_ERR.
+  template <typename T>
+  Result<void> ParseFlag(cvd_common::Args& args, T& output) {
+    CF_EXPECT(HasDefaultValue());
+    const auto* ptr = CF_EXPECT(std::get_if<SelectorFlag<T>>(&flag_));
+    CF_EXPECT(ptr != nullptr);
+    output = CF_EXPECT(ptr->ParseFlag(args));
+    return {};
+  }
+
  private:
   std::variant<SelectorFlag<std::int32_t>, SelectorFlag<bool>,
                SelectorFlag<std::string>>
