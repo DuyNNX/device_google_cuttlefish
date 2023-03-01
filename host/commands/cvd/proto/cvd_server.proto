@@ -102,8 +102,29 @@ message InstanceGroupInfo {
   repeated string home_directories = 3;
 }
 
+message ParsedCommandLine {
+  string prog_path = 1;
+  // The args that should be executed, including the subcommand.
+  repeated string cmd_args = 2;
+  // Environment variables that will be used by the subcommand.
+  map<string, string> env = 3;
+  repeated string selector_args = 4;
+  enum FlagType {
+    BOOL = 0;
+    STRING = 1;
+    INT32 = 2;
+  }
+  message Flag {
+    string name = 1;
+    FlagType type = 2;
+    string value = 3;
+  }
+  repeated Flag flags = 5;
+}
+
 message CommandResponse {
   oneof response_report {
     InstanceGroupInfo instance_group_info = 1;
+    ParsedCommandLine parsed_command_line = 2;
   }
 }

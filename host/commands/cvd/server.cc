@@ -48,6 +48,7 @@
 #include "host/commands/cvd/epoll_loop.h"
 #include "host/commands/cvd/logger.h"
 #include "host/commands/cvd/server_command/cmd_list.h"
+#include "host/commands/cvd/server_command/cmdline_parser.h"
 #include "host/commands/cvd/server_command/generic.h"
 #include "host/commands/cvd/server_command/load_configs.h"
 #include "host/commands/cvd/server_command/operation_to_bins_map.h"
@@ -103,6 +104,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .bindInstance(server->host_tool_target_manager_)
       .install(AcloudCommandComponent)
       .install(CvdCmdlistComponent)
+      .install(CvdCmdlineParserComponent)
       .install(CommandSequenceExecutorComponent)
       .install(cvdCommandComponent)
       .install(cvdGenericCommandComponent)

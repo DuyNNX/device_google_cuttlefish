@@ -213,6 +213,17 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
     return {};
   }
 
+  cvd_common::Args parse_command{"cvd", "cmdline-parser"};
+  cvd_common::Args args_to_parse{all_args};
+  auto parse_response =
+      CF_EXPECT(client.HandleCommand(parse_command, env, args_to_parse));
+  if (!parse_response.has_command_response()) {
+    return CF_ERR("The response does not include the parsing result.");
+  }
+  auto& parse_command_response = parse_response.command_response();
+  const auto& parsed = parse_command_response.parsed_command_line();
+  CF_EXPECT_EQ(android::base::Basename(parsed.prog_path()), "cvd");
+
   FrontlineParser::ParserParam server_param{
       .server_supported_subcmds = CF_EXPECT(client.ValidSubcmdsList(env)),
       .internal_cmds = std::vector<std::string>{},
