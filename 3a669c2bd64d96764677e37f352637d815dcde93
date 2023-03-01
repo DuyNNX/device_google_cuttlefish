@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5413f4d5_d1bb146d",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Could you remove the unused fields from this class?",
+      "range": {
+        "startLine": 310,
+        "startChar": 14,
+        "endLine": 310,
+        "endChar": 46
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27abadb_fe14f601",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Can you replace this class with a function LoadAcloudConfig(const std::string\u0026, const std::string\u0026) ?",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 316,
+        "endChar": 25
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00786ea5_73925346",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "CF_EXPECT",
+      "range": {
+        "startLine": 325,
+        "startChar": 9,
+        "endLine": 325,
+        "endChar": 26
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98115e15_7aca5e32",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Remove the space.",
+      "range": {
+        "startLine": 628,
+        "startChar": 30,
+        "endLine": 628,
+        "endChar": 31
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee774e1c_1ef06995",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Remove the space.",
+      "range": {
+        "startLine": 628,
+        "startChar": 14,
+        "endLine": 628,
+        "endChar": 15
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c764f6_c8e472c6",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Please generate an empty config if the file does not exist.\n\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/public/config.py;l\u003d400",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 32
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d615a5_2909c748",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Can you add default.config to the host package?",
+      "range": {
+        "startLine": 632,
+        "startChar": 16,
+        "endLine": 632,
+        "endChar": 36
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77dbeb55_74c3720e",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "AcloudConfigManager acloud_config_manager(...",
+      "range": {
+        "startLine": 637,
+        "startChar": 4,
+        "endLine": 637,
+        "endChar": 53
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f534bd6_40639168",
+        "filename": "host/commands/cvd/proto/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "add spaces",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a0841e_08f1a878",
+        "filename": "host/commands/cvd/proto/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "Is it feasible to add a cc_library_static to acloud project and let cvd depend on it?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf0de5a_7915ee24",
+        "filename": "host/commands/cvd/proto/internal_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-01T05:10:20Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
