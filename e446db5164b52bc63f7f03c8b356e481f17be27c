@@ -22,6 +22,30 @@
       },
       "revId": "e446db5164b52bc63f7f03c8b356e481f17be27c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5c6290_a3336da0",
+        "filename": "host/commands/cvd/reset_client_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-01T18:51:24Z",
+      "side": 1,
+      "message": "Done. Made it private by adding them into the owning class. I guess, given that `RunCvdProcInfo` symbol should appear in the header file and that Google C++ guide discourages forward declaration in general, we could keep them in the `RunCvdProcessManager` class.",
+      "parentUuid": "8ad252da_32c848d7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "e446db5164b52bc63f7f03c8b356e481f17be27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
