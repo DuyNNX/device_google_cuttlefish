@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cd73ca_738ed718",
+        "filename": "host/commands/cvd/handle_reset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-01T18:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8aad94_89237cb3",
+      "range": {
+        "startLine": 105,
+        "startChar": 15,
+        "endLine": 105,
+        "endChar": 62
+      },
+      "revId": "9580d304a8fc7779456d4c33070fb5772cc25c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e803d02_2b45a115",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ba5d81_4e202b11",
+        "filename": "host/commands/cvd/handle_reset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-01T18:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e803d02_2b45a115",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 65
+      },
+      "revId": "9580d304a8fc7779456d4c33070fb5772cc25c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c52cbde_01ae2aad",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-28T00:37:24Z",
       "side": 1,
       "message": "What to you think about using `CLOCK_BOOTTIME` here, instead?  \n\nAccording to [this documentation](https://man7.org/linux/man-pages/man2/clock_gettime.2.html) `CLOCK_REALTIME` is subject to time changes, which seems like we could get some unusual, irreproducible behavior that could be ruled out with a difference choice.",
+      "range": {
+        "startLine": 123,
+        "startChar": 20,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "9580d304a8fc7779456d4c33070fb5772cc25c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf499a12_989ea63b",
+        "filename": "host/commands/cvd/handle_reset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-01T18:04:50Z",
+      "side": 1,
+      "message": "Thank you for the reviews and comments!",
+      "parentUuid": "2c52cbde_01ae2aad",
       "range": {
         "startLine": 123,
         "startChar": 20,
