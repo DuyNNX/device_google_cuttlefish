@@ -22,6 +22,30 @@
       },
       "revId": "5b4e336fe7a798b09a1eb7b42a04e6c2d1221db9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a478cb6f_9a442134",
+        "filename": "host/commands/modem_simulator/sim_service.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-03-01T17:20:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36f961cc_b1327316",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "5b4e336fe7a798b09a1eb7b42a04e6c2d1221db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
