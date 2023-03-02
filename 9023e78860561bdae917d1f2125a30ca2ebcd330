@@ -33,6 +33,24 @@
       "message": "LGTM, leave +2 to Alistair",
       "revId": "9023e78860561bdae917d1f2125a30ca2ebcd330",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40299e4f_cf439f26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-03-02T17:40:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "3fed5e75_bbb12bed",
+      "revId": "9023e78860561bdae917d1f2125a30ca2ebcd330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
