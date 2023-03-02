@@ -14,68 +14,65 @@
  * limitations under the License.
  */
 
-#include "host/commands/cvd/selector/flag.h"
+#include "host/commands/cvd/flag.h"
 
 #include "host/commands/cvd/common_utils.h"
 
 namespace cuttlefish {
-namespace selector {
 
-Result<std::string> SelectorFlagProxy::Name() const {
+Result<std::string> CvdFlagProxy::Name() const {
   auto decoder = Overload{
-      [](const SelectorFlag<bool>& bool_flag) -> Result<std::string> {
+      [](const CvdFlag<bool>& bool_flag) -> Result<std::string> {
         return bool_flag.Name();
       },
-      [](const SelectorFlag<std::int32_t>& int32_flag) -> Result<std::string> {
+      [](const CvdFlag<std::int32_t>& int32_flag) -> Result<std::string> {
         return int32_flag.Name();
       },
-      [](const SelectorFlag<std::string>& string_flag) -> Result<std::string> {
+      [](const CvdFlag<std::string>& string_flag) -> Result<std::string> {
         return string_flag.Name();
       },
       [](auto) -> Result<std::string> {
-        return CF_ERR("The type is not handled by SelectorFlagProxy");
+        return CF_ERR("The type is not handled by CvdFlagProxy");
       },
   };
   auto name = CF_EXPECT(std::visit(decoder, flag_));
   return name;
 }
 
-Result<SelectorFlagProxy::Type> SelectorFlagProxy::GetType() const {
+Result<CvdFlagProxy::Type> CvdFlagProxy::GetType() const {
   auto decoder = Overload{
-      [](const SelectorFlag<bool>&) -> Result<Type> { return Type::kBool; },
-      [](const SelectorFlag<std::int32_t>&) -> Result<Type> {
-        return Type::kInt32;
-      },
-      [](const SelectorFlag<Type>&) -> Result<Type> { return Type::kString; },
+      [](const CvdFlag<bool>&) -> Result<Type> { return Type::kBool; },
+      [](const CvdFlag<std::int32_t>&) -> Result<Type> { return Type::kInt32; },
+      [](const CvdFlag<Type>&) -> Result<Type> { return Type::kString; },
       [](auto) -> Result<Type> {
-        return CF_ERR("The type is not handled by SelectorFlagProxy");
+        return CF_ERR("The type is not handled by CvdFlagProxy");
       },
   };
   auto type = CF_EXPECT(std::visit(decoder, flag_));
   return type;
 }
 
-Result<bool> SelectorFlagProxy::HasDefaultValue() const {
+Result<bool> CvdFlagProxy::HasDefaultValue() const {
   auto decoder = Overload{
-      [](const SelectorFlag<bool>& bool_flag) -> Result<bool> {
+      [](const CvdFlag<bool>& bool_flag) -> Result<bool> {
         return bool_flag.HasDefaultValue();
       },
-      [](const SelectorFlag<std::int32_t>& int32_flag) -> Result<bool> {
+      [](const CvdFlag<std::int32_t>& int32_flag) -> Result<bool> {
         return int32_flag.HasDefaultValue();
       },
-      [](const SelectorFlag<std::string>& string_flag) -> Result<bool> {
+      [](const CvdFlag<std::string>& string_flag) -> Result<bool> {
         return string_flag.HasDefaultValue();
       },
       [](auto) -> Result<bool> {
-        return CF_ERR("The type is not handled by SelectorFlagProxy");
+        return CF_ERR("The type is not handled by CvdFlagProxy");
       },
   };
   auto has_default_value = CF_EXPECT(std::visit(decoder, flag_));
   return has_default_value;
 }
 
-std::vector<SelectorFlagProxy> FlagCollection::Flags() const {
-  std::vector<SelectorFlagProxy> flags;
+std::vector<CvdFlagProxy> FlagCollection::Flags() const {
+  std::vector<CvdFlagProxy> flags;
   flags.reserve(name_flag_map_.size());
   for (const auto& [name, flag] : name_flag_map_) {
     flags.push_back(flag);
@@ -83,5 +80,4 @@ std::vector<SelectorFlagProxy> FlagCollection::Flags() const {
   return flags;
 }
 
-}  // namespace selector
 }  // namespace cuttlefish
