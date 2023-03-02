@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <functional>
 #include <optional>
 #include <string>
@@ -101,6 +102,12 @@ class SelectorFlagProxy {
   friend class FlagCollection;
 
  public:
+  enum class Type : std::uint32_t {
+    kUnknown = 0,
+    kBool,
+    kInt32,
+    kString,
+  };
   template <typename T>
   SelectorFlagProxy(SelectorFlag<T>&& flag) : flag_{std::move(flag)} {}
 
@@ -118,6 +125,8 @@ class SelectorFlagProxy {
   // CF_ERR if the type is wrong. The developers must make sure this doesn't
   // happen.
   Result<bool> HasDefaultValue() const;
+
+  Result<Type> GetType() const;
 
   template <typename T>
   Result<T> DefaultValue() const {

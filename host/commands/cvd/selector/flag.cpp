@@ -40,6 +40,21 @@ Result<std::string> SelectorFlagProxy::Name() const {
   return name;
 }
 
+Result<SelectorFlagProxy::Type> SelectorFlagProxy::GetType() const {
+  auto decoder = Overload{
+      [](const SelectorFlag<bool>&) -> Result<Type> { return Type::kBool; },
+      [](const SelectorFlag<std::int32_t>&) -> Result<Type> {
+        return Type::kInt32;
+      },
+      [](const SelectorFlag<Type>&) -> Result<Type> { return Type::kString; },
+      [](auto) -> Result<Type> {
+        return CF_ERR("The type is not handled by SelectorFlagProxy");
+      },
+  };
+  auto type = CF_EXPECT(std::visit(decoder, flag_));
+  return type;
+}
+
 Result<bool> SelectorFlagProxy::HasDefaultValue() const {
   auto decoder = Overload{
       [](const SelectorFlag<bool>& bool_flag) -> Result<bool> {
