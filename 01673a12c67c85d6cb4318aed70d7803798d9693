@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cd5e8e_1597d140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:27:42Z",
+      "side": 1,
+      "message": "Thanks for the change!",
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0025a8b5_50cdeaf5",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:27:42Z",
+      "side": 1,
+      "message": "Doing a process-level state change like `chdir` is a bit surprising inside a function named `FindFetcherConfig`. Would it be possible to return something like\n```\nstruct LocatedFetcherConfig {\n  FetcherConfig fetcher_config;\n  std::optional\u003cstd::string\u003e working_dir;\n};\n```\nand then `chdir` inside `assemble_cvd`\u0027s `main()` function?",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495ca240_ef9c64d8",
+        "filename": "host/commands/start/filesystem_explorer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:27:42Z",
+      "side": 1,
+      "message": "nit: forbidden by the [style guide](https://google.github.io/styleguide/cppguide.html#Namespaces)\n\n\u003e Do not use _using-directives_ (e.g., `using namespace foo`).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a162015_ba66a4c9",
+        "filename": "host/commands/start/filesystem_explorer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:27:42Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 53,
+        "startChar": 14,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
