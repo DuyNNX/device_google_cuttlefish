@@ -445,6 +445,14 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
       instance_manager_.RemoveInstanceGroup(uid, group_creation_info->home);
     }
   }
+
+  auto final_response = ResponseFromSiginfo(infop);
+  if (is_help || !final_response.has_status() ||
+      final_response.status().code() != cvd::Status::OK) {
+    return final_response;
+  }
+  MarkLockfilesInUse(*group_creation_info);
+
   if (!is_help) {
     auto set_build_id_result = SetBuildId(uid, group_creation_info->group_name,
                                           group_creation_info->home);
@@ -456,12 +464,6 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     }
   }
 
-  auto final_response = ResponseFromSiginfo(infop);
-  if (is_help || !final_response.has_status() ||
-      final_response.status().code() != cvd::Status::OK) {
-    return final_response;
-  }
-  MarkLockfilesInUse(*group_creation_info);
   // group_creation_info is nullopt only if is_help is false
   return FillOutNewInstanceInfo(std::move(final_response),
                                 *group_creation_info);
