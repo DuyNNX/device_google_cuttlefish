@@ -446,8 +446,14 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     }
   }
   if (!is_help) {
-    CF_EXPECT(SetBuildId(uid, group_creation_info->group_name,
-                         group_creation_info->home));
+    auto set_build_id_result = SetBuildId(uid, group_creation_info->group_name,
+                                          group_creation_info->home);
+    if (!set_build_id_result.ok()) {
+      LOG(ERROR) << "Failed to set a build Id for "
+                 << group_creation_info->group_name << " but will continue.";
+      LOG(ERROR) << "The error message was : "
+                 << set_build_id_result.error().Trace();
+    }
   }
 
   auto final_response = ResponseFromSiginfo(infop);
