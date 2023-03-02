@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e8485e_d218459b",
+        "filename": "host/libs/config/fastboot/launch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-03-02T15:47:06Z",
+      "side": 1,
+      "message": "Fix is here. https://atp.googleplex.com/test_runs/282130813 is pretty stable",
+      "revId": "2450f2ba9333116d31d39c6d5aa846ae64b8807d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
