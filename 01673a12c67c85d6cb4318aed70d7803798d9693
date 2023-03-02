@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60e07a1_30d4fffc",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1942600
+      },
+      "writtenOn": "2023-03-02T18:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cbd07e_1467d1fe",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "495ca240_ef9c64d8",
