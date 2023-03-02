@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c70fa1_18b5544e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "Sorry about the wait.",
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de462755_3b965445",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "Same as comment in `keymaster_channel_windows.cpp`",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e7353a_96b5c3ce",
+        "filename": "common/libs/security/keymaster_channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "nit: this should be in a group above the `\u003ckeymaster/*\u003e` includes ([style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)) as part of the \"C++ standard library headers\" category above the \"Other libraries\u0027 .h files.\" category.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c289badc_b6d9ab28",
+        "filename": "common/libs/security/keymaster_channel_windows.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "`WaitForConnection` looks like it is conceptually the same as a [public init method](go/cpp-primer#public-init-methods). Would it be possible to instead use a [factory function](go/cpp-primer#factory-functions), or follow the init method guidelines? Notably:\n\n\u003e If a \u0027zero\u0027 state is not possible, forbid all methods (or as many as possible) from being called before Init(), enforce that rule (e.g. with `CHECK`), and provide a way for clients to determine if the object is initialized.\n\nWhile this does follow\n\n\u003e Pass any initialization data as parameters to Init(), not as constructor parameters; avoid situations where an object may store pending-but-uninitialized data, as this is fertile ground for bugs. This has the useful side effect that Init() may be called multiple times to reset the object to different values.\n\nit looks like calling `WaitForConnection` multiple times will leak the previous `HANDLE` so it would be good to clean that up as well. This would also not be an issue with the factory function alternative.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131cf8d8_5e8a530e",
+        "filename": "common/libs/security/keymaster_channel_windows.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "nit: `override`",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebb4a04_6f956afa",
+        "filename": "host/commands/secure_env/keymaster_responder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "nit: the indentation in the [style guide](https://google.github.io/styleguide/cppguide.html#Function_Declarations_and_Definitions) is like\n```\nclass Class {\n public:\n  Method();\n};\n```\n\nCan you please run `git-clang-format` over the change?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b605b82d_2b800a1d",
+        "filename": "host/commands/secure_env/secure_env_windows_lib.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 61,
+        "startChar": 69,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc705e2_a2f158a0",
+        "filename": "host/commands/secure_env/secure_env_windows_lib.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-02T03:28:38Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 76,
+        "startChar": 71,
+        "endLine": 76,
+        "endChar": 78
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
