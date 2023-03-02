@@ -22,6 +22,30 @@
       },
       "revId": "e6e43a04344d8f157a1542a340fc23a0bc0ab70a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2995ca2f_fde6b54c",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-02T18:58:40Z",
+      "side": 1,
+      "message": "This looks fine to me. removedIface \u0026\u0026 !isManagedIface is not possible from the code above.",
+      "parentUuid": "7382341c_c2c5639f",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 18
+      },
+      "revId": "e6e43a04344d8f157a1542a340fc23a0bc0ab70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
