@@ -16,6 +16,23 @@
       "message": "Friendly ping for +2. Thanks in advance!",
       "revId": "9023e78860561bdae917d1f2125a30ca2ebcd330",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fed5e75_bbb12bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2023-03-02T17:16:17Z",
+      "side": 1,
+      "message": "LGTM, leave +2 to Alistair",
+      "revId": "9023e78860561bdae917d1f2125a30ca2ebcd330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
