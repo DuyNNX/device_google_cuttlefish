@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29cbd07e_1467d1fe",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1942600
+      },
+      "writtenOn": "2023-03-02T03:39:04Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ll look into adding that or something similar.",
+      "parentUuid": "0025a8b5_50cdeaf5",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "495ca240_ef9c64d8",
         "filename": "host/commands/start/filesystem_explorer.cc",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-02T03:27:42Z",
       "side": 1,
       "message": "nit: forbidden by the [style guide](https://google.github.io/styleguide/cppguide.html#Namespaces)\n\n\u003e Do not use _using-directives_ (e.g., `using namespace foo`).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "01673a12c67c85d6cb4318aed70d7803798d9693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442cf4a1_0af04954",
+        "filename": "host/commands/start/filesystem_explorer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1942600
+      },
+      "writtenOn": "2023-03-02T03:39:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "495ca240_ef9c64d8",
       "range": {
         "startLine": 31,
         "startChar": 0,
