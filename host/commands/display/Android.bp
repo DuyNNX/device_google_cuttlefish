@@ -22,6 +22,11 @@ cc_binary {
     srcs: [
         "main.cpp",
     ],
+    target: {
+        linux_bionic: {
+            static_executable: true,
+        },
+    },
     shared_libs: [
         "libbase",
         "libcuttlefish_fs",
