@@ -223,7 +223,7 @@ class FlagCollection {
   std::vector<CvdFlagProxy> Flags() const;
 
   struct FlagValuePair {
-    std::optional<std::variant<std::int32_t, bool, std::string>> value_opt;
+    std::optional<ValueVariant> value_opt;
     CvdFlagProxy flag;
   };
 
