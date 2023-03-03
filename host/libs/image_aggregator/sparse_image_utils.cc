@@ -61,13 +61,21 @@ bool ConvertToRawImage(const std::string& image_path) {
   }
 
   // Replace the original sparse image with the raw image.
+  Command rm_cmd("/bin/rm");
+  rm_cmd.AddParameter(image_path);
+  success = rm_cmd.Start().Wait();
+  if (success != 0) {
+    LOG(FATAL) << "Unable to delete original sparse image" << success;
+    return false;
+  }
+
   Command mv_cmd("/bin/mv");
   mv_cmd.AddParameter("-f");
   mv_cmd.AddParameter(tmp_raw_image_path);
   mv_cmd.AddParameter(image_path);
   success = mv_cmd.Start().Wait();
   if (success != 0) {
-    LOG(FATAL) << "Unable to replace original sparse image " << success;
+    LOG(FATAL) << "Unable to rename raw image " << success;
     return false;
   }
 
