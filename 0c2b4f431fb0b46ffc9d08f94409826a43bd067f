@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9de4929_7ac8d91d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2023-03-03T08:57:05Z",
+      "side": 1,
+      "message": "Hi Alistair,\n\nCould you please review this cl? It\u0027s a follow-up of the cl aosp/2446223.",
+      "revId": "0c2b4f431fb0b46ffc9d08f94409826a43bd067f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
