@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dded857_b66899a6",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-03-03T19:02:49Z",
+      "side": 1,
+      "message": "Checking for `null` everytime is error prone. Consider using a default implementation of the `ParentController` class that does nothing if `connectorModule.createParentController` is not defined.",
+      "revId": "feb910017c999a07d4f93aebb858111c554e1e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1e954f_1db1a961",
+        "filename": "host/frontend/webrtc_operator/assets/js/server_connector.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-03-03T19:02:49Z",
+      "side": 1,
+      "message": "Left this comment on your commit in github, copying here too:\n\nThis file is divided into an interface-defining section and implementation section. The division is currently at line 96. If this was C++ above line 96 would be in the header and the rest in the source.\n\nPlease put an interface for `ParentController` above line 95 (you can use the `Connector` interface as a guide) along with the `createParentController` function. Comment everything extensively, anything you put up there is going to be implemented by different applications, so you want to keep it simple and clear.\nI suggest the interface you put up there looks like this:\n```\nclass ParentController {\n  constructor() {\n    if (this.constructor \u003d\u003d ParentController) {\n      throw new Error(\u0027ParentController is an abstract class\u0027);\n    }\n  }\n  newDisplayInfoMessage(deviceId, rotation) {\n    throw \u0027Not implemented!\u0027;\n  }\n}\nclass DisplayInfoMsg {\n  constructor() {\n    if (this.constructor \u003d\u003d DisplayInfoMsg) {\n      throw new Error(\u0027ParentController is an abstract class\u0027);\n    }\n  }\n  addDisplay(displayId, width, height) {\n    throw \u0027Not implemented!\u0027;\n  }\n  send() {\n    throw \u0027Not implemented!\u0027;\n  }\n}\nexport function createParentController() {\n  return new PostMsgParentController();\n}\n```\n\nthe above could be used from app.js like this:\n```\nlet parentCtrl \u003d createParentController();\ndisplayMsg \u003d parentCtrl.newDisplayInfoMsg(\"cvd-2\", 90);\ndisplayMsg.addDisplay(\"display0\", 720, 1280);\ndisplayMsg.send();\n```\n\nIf you prefer `DisplayInfoMessage` to be a builder with a `build()` method and have the `send()` function in the `ParentController` that\u0027s ok too.",
+      "revId": "feb910017c999a07d4f93aebb858111c554e1e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
