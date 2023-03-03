@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8553ec2c_8d5ad35a",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-03T19:15:34Z",
+      "side": 1,
+      "message": "Also, please consider `TEST_F` and `TEST_P` blocks, depending on the needs.\n\nBesides, could you consider separating them into multiple test targets (i.e. multiple build targets in `Android.bp`)? As we\u0027ve learned, each may take a long time, so we\u0027d give high time limit. If something really hangs, that time limit is the amount of time we should wait to know that things went wrong. Merging all the commands in one test make the time higher than necessary",
+      "parentUuid": "3f2cc7a2_d743cb62",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b82b64f_610e6b55",
         "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
         "patchSetId": 3
