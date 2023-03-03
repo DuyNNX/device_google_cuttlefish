@@ -45,6 +45,28 @@
 
 namespace cuttlefish {
 namespace {
+template <typename T>
+static std::ostream& operator<<(std::ostream& out, const std::vector<T>& v) {
+  if (v.empty()) {
+    return (out << "{}");
+  }
+  if (v.size() == 1) {
+    return (out << "{" << v.front() << "}");
+  }
+  out << "{";
+  for (ssize_t i = 0; i != v.size() - 1; i++) {
+    out << v.at(i) << ", ";
+  }
+  out << v.back() << "}";
+  return out;
+}
+
+template <typename T>
+static std::ostream& operator<<(std::ostream& out,
+                                const std::optional<T>& opt) {
+  out << (!opt ? "std::nullopt" : *opt);
+  return out;
+}
 
 std::unordered_map<std::string, std::string> EnvVectorToMap(char** envp) {
   std::unordered_map<std::string, std::string> env_map;
@@ -209,11 +231,20 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
       .cvd_flags = cvd_flags};
   auto client_parser_result = FrontlineParser::Parse(client_param);
   if (client_parser_result.ok()) {
+    LOG(ERROR) << "client_parser_result was ok";
     auto client_parser = std::move(*client_parser_result);
     CF_EXPECT(client_parser != nullptr);
     auto cvd_args = client_parser->CvdArgs();
+    LOG(ERROR) << "Before, cvd_args : " << cvd_args;
     auto [is_clean, is_help] =
         CF_EXPECT(FilterDriverOptions(cvd_flags, cvd_args));
+    LOG(ERROR) << "client_parser->ProgPath()   : " << client_parser->ProgPath();
+    LOG(ERROR) << "cvd_args                    : " << cvd_args;
+    LOG(ERROR) << "client_parser->SubCmd()     : " << client_parser->SubCmd();
+    LOG(ERROR) << "client_parser->SubCmdArgs() : "
+               << client_parser->SubCmdArgs();
+    LOG(ERROR) << std::boolalpha << "is_clean  : " << is_clean;
+    LOG(ERROR) << std::boolalpha << "is_help   : " << is_help;
     all_args = AllArgs(client_parser->ProgPath(), cvd_args,
                        client_parser->SubCmd(), client_parser->SubCmdArgs());
 
@@ -260,26 +291,11 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
     return {};
   }
 
-  FrontlineParser::ParserParam server_param{
-      .server_supported_subcmds = CF_EXPECT(client.ValidSubcmdsList(env)),
-      .internal_cmds = std::vector<std::string>{},
-      .all_args = all_args,
-      .cvd_flags = cvd_flags};
-  auto frontline_parser = CF_EXPECT(FrontlineParser::Parse(server_param));
-  CF_EXPECT(frontline_parser != nullptr);
-
-  const auto prog_name = android::base::Basename(frontline_parser->ProgPath());
-  std::string subcmd = frontline_parser->SubCmd().value_or("");
-  cvd_common::Args cmd_args{frontline_parser->ProgPath()};
-  if (!subcmd.empty()) {
-    cmd_args.emplace_back(subcmd);
-  }
-  std::copy(frontline_parser->SubCmdArgs().begin(),
-            frontline_parser->SubCmdArgs().end(), std::back_inserter(cmd_args));
-  cvd_common::Args selector_args = frontline_parser->CvdArgs();
-
+  const cvd_common::Args new_cmd_args{"cvd", "process"};
+  CF_EXPECT(!all_args.empty());
+  const cvd_common::Args new_selector_args{all_args.begin(), all_args.end()};
   // TODO(schuffelen): Deduplicate when calls to setenv are removed.
-  CF_EXPECT(client.HandleCommand(cmd_args, env, selector_args));
+  CF_EXPECT(client.HandleCommand(new_cmd_args, env, new_selector_args));
   return {};
 }
 

@@ -90,6 +90,37 @@ static Result<std::unordered_set<std::string>> ValueFlagNames(
   return output;
 }
 
+template <typename T>
+static std::ostream& operator<<(std::ostream& out, const std::vector<T>& v) {
+  if (v.empty()) {
+    return (out << "{}");
+  }
+  if (v.size() == 1) {
+    return (out << "{" << v.front() << "}");
+  }
+  out << "{";
+  for (ssize_t i = 0; i != v.size() - 1; i++) {
+    out << v.at(i) << ", ";
+  }
+  out << v.back() << "}";
+  return out;
+}
+
+template <typename T>
+static std::ostream& operator<<(std::ostream& out,
+                                const std::unordered_set<T>& s) {
+  std::vector<T> v{s.begin(), s.end()};
+  out << v;
+  return out;
+}
+
+template <typename T>
+static std::ostream& operator<<(std::ostream& out,
+                                const std::optional<T>& opt) {
+  out << (!opt ? "std::nullopt" : *opt);
+  return out;
+}
+
 Result<std::unique_ptr<selector::ArgumentsSeparator>>
 FrontlineParser::CallSeparator() {
   auto valid_subcmds_vector = CF_EXPECT(ValidSubcmdsList());
@@ -99,6 +130,10 @@ FrontlineParser::CallSeparator() {
 
   auto known_bool_flags = CF_EXPECT(BoolFlagNames(cvd_flags));
   auto known_value_flags = CF_EXPECT(ValueFlagNames(cvd_flags));
+  LOG(ERROR) << "Parsing... " << all_args_;
+  LOG(ERROR) << "known_bool_flags : " << known_bool_flags;
+  LOG(ERROR) << "known_value_flags : " << known_value_flags;
+  LOG(ERROR) << "valid_subcmds : " << valid_subcmds;
 
   ArgumentsSeparator::FlagsRegistration flag_registration{
       .known_boolean_flags = known_bool_flags,
@@ -107,6 +142,13 @@ FrontlineParser::CallSeparator() {
   auto arguments_separator =
       CF_EXPECT(ArgumentsSeparator::Parse(flag_registration, all_args_));
   CF_EXPECT(arguments_separator != nullptr);
+
+  LOG(ERROR) << "Just after separation is done:";
+  LOG(ERROR) << "prog path   : " << arguments_separator->ProgPath();
+  LOG(ERROR) << "subcmd      : " << arguments_separator->SubCmd();
+  LOG(ERROR) << "subcmd_args : " << arguments_separator->SubCmdArgs();
+  LOG(ERROR) << "cvd_args    : " << arguments_separator->CvdArgs();
+  LOG(ERROR) << "Done listing";
   return arguments_separator;
 }
 

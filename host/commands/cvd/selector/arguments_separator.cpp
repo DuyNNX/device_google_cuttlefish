@@ -64,6 +64,44 @@ Result<std::unique_ptr<ArgumentsSeparator>> ArgumentsSeparator::Parse(
   return std::move(arg_separator);
 }
 
+template <typename T>
+static std::ostream& operator<<(std::ostream& out, const std::vector<T>& v) {
+  if (v.empty()) {
+    return (out << "{}");
+  }
+  if (v.size() == 1) {
+    return (out << "{" << v.front() << "}");
+  }
+  out << "{";
+  for (ssize_t i = 0; i != v.size() - 1; i++) {
+    out << v.at(i) << ", ";
+  }
+  out << v.back() << "}";
+  return out;
+}
+
+template <typename T>
+static std::ostream& operator<<(std::ostream& out, const std::deque<T>& q) {
+  std::vector<T> v{q.begin(), q.end()};
+  out << v;
+  return out;
+}
+
+template <typename T>
+static std::ostream& operator<<(std::ostream& out,
+                                const std::unordered_set<T>& s) {
+  std::vector<T> v{s.begin(), s.end()};
+  out << v;
+  return out;
+}
+
+template <typename T>
+static std::ostream& operator<<(std::ostream& out,
+                                const std::optional<T>& opt) {
+  out << (!opt ? "std::nullopt" : *opt);
+  return out;
+}
+
 ArgumentsSeparator::ArgumentsSeparator(
     std::unique_ptr<ArgumentsLexer>&& lexer,
     const std::vector<std::string>& input_args,
@@ -99,15 +137,19 @@ Result<ArgumentsSeparator::Output> ArgumentsSeparator::ParseInternal() {
   CF_EXPECT(lexer_ != nullptr);
   CF_EXPECT(!input_args_.empty());
   Output output;
-
+  LOG(ERROR) << "Sep::input_args_ : " << input_args_;
+  LOG(ERROR) << "Sep::known_boolean_flags_" << known_boolean_flags_;
+  LOG(ERROR) << "Sep::known_value_flags_" << known_value_flags_;
+  LOG(ERROR) << "Sep::valid_subcmds_" << valid_subcmds_;
   auto tokenized = CF_EXPECT(lexer_->Tokenize(input_args_));
   std::deque<ArgToken> tokens_queue{tokenized.begin(), tokenized.end()};
-
+  LOG(ERROR) << "tokens_queue : " << tokens_queue;
   // take program path/name
   CF_EXPECT(!tokens_queue.empty() &&
             tokens_queue.front().Type() == ArgType::kPositional);
   output.prog_path = std::move(tokens_queue.front().Token());
   tokens_queue.pop_front();
+  LOG(ERROR) << "tokens_queue : " << tokens_queue;
 
   // break loop either if there is no token or
   // the subcommand token is consumed
@@ -125,6 +167,7 @@ Result<ArgumentsSeparator::Output> ArgumentsSeparator::ParseInternal() {
     }
 
     switch (current_type) {
+      LOG(ERROR) << "Reading token " << current;
       case ArgType::kKnownValueFlag: {
         output.cvd_args.emplace_back(current_token);
         if (next && next->Type() == ArgType::kPositional) {
@@ -160,6 +203,10 @@ Result<ArgumentsSeparator::Output> ArgumentsSeparator::ParseInternal() {
     output.sub_cmd_args.emplace_back(std::move(token));
     tokens_queue.pop_front();
   }
+  LOG(ERROR) << "Output::prog_path : " << output.prog_path;
+  LOG(ERROR) << "Output::cvd_args : " << output.cvd_args;
+  LOG(ERROR) << "Output::sub_cmd  : " << output.sub_cmd;
+  LOG(ERROR) << "Output::sub_cmd_args  : " << output.sub_cmd_args;
   return output;
 }
 

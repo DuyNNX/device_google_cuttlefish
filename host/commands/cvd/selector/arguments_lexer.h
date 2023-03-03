@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <iostream>
 #include <memory>
 #include <string>
 #include <unordered_set>
@@ -71,7 +72,7 @@ namespace selector {
  *
  */
 enum class ArgType : int {
-  kKnownValueFlag,
+  kKnownValueFlag = 1,
   kKnownFlagAndValue,
   kKnownBoolFlag,
   kKnownBoolNoFlag,
@@ -82,6 +83,8 @@ enum class ArgType : int {
 };
 
 class ArgToken {
+  friend std::ostream& operator<<(std::ostream& out, const ArgToken& token);
+
  public:
   ArgToken() = delete;
   ArgToken(const ArgType arg_type, const std::string& token)
@@ -110,6 +113,11 @@ class ArgToken {
   ArgType type_;
   std::string token_;
 };
+
+inline std::ostream& operator<<(std::ostream& out, const ArgToken& token) {
+  out << "[" << token.Token() << " of type " << static_cast<int>(token.Type());
+  return out;
+}
 
 class ArgumentsLexer {
   friend class ArgumentsLexerBuilder;
