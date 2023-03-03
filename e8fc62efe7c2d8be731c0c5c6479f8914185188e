@@ -161,6 +161,30 @@
       },
       "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05bb283_8b6b8075",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T05:05:58Z",
+      "side": 1,
+      "message": "Uploaded new patchset, and removed it in this change.",
+      "parentUuid": "aee26393_48b0845e",
+      "range": {
+        "startLine": 645,
+        "startChar": 8,
+        "endLine": 645,
+        "endChar": 38
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
