@@ -55,4 +55,43 @@ std::vector<CvdFlagProxy> FlagCollection::Flags() const {
   return flags;
 }
 
+template <typename T>
+static Result<std::optional<CvdFlagProxy::ValueVariant>> FilterKnownTypeFlag(
+    const CvdFlag<T>& flag, cvd_common::Args& args) {
+  std::optional<T> opt = CF_EXPECT(flag.FilterFlag(args));
+  if (!opt) {
+    return std::nullopt;
+  }
+  CvdFlagProxy::ValueVariant value_variant = *opt;
+  return value_variant;
+}
+
+Result<std::unordered_map<std::string, FlagCollection::FlagValuePair>>
+FlagCollection::FilterFlags(cvd_common::Args& args) const {
+  auto filter_flag = Overload{
+      [&args](const CvdFlag<std::int32_t>& int32_t_flag)
+          -> Result<std::optional<ValueVariant>> {
+        return FilterKnownTypeFlag(int32_t_flag, args);
+      },
+      [&args](const CvdFlag<bool>& bool_flag)
+          -> Result<std::optional<ValueVariant>> {
+        return FilterKnownTypeFlag(bool_flag, args);
+      },
+      [&args](const CvdFlag<std::string>& string_flag)
+          -> Result<std::optional<ValueVariant>> {
+        return FilterKnownTypeFlag(string_flag, args);
+      },
+      [](auto) -> Result<std::optional<ValueVariant>> {
+        return CF_ERR("Invalid type is passed to FlagCollection::FilterFlags");
+      },
+  };
+  std::unordered_map<std::string, FlagCollection::FlagValuePair> output;
+  for (const auto& [name, flag_proxy] : name_flag_map_) {
+    output.emplace(name, FlagValuePair{.value_opt = CF_EXPECT(std::visit(
+                                           filter_flag, flag_proxy.flag_)),
+                                       flag_proxy});
+  }
+  return output;
+}
+
 }  // namespace cuttlefish
