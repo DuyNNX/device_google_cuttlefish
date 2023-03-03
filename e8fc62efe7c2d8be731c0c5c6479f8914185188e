@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be0be93_37f4e546",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T05:24:44Z",
+      "side": 1,
+      "message": "Sounds good! I thought that writing a comment in com.google.cf.wifi.rs would be better, so I left it there.",
+      "parentUuid": "61577fd7_70170eaa",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f418c180_258c4c36",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-03-03T04:33:35Z",
       "side": 1,
       "message": "You can remove this line. com.android.wifi.hal is no longer multi-install apexes",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 69
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dda18e7_d6d7ff01",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T05:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f418c180_258c4c36",
       "range": {
         "startLine": 315,
         "startChar": 0,
