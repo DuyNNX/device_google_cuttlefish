@@ -182,6 +182,30 @@
       },
       "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccf67a9_8185167a",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-03-03T06:37:39Z",
+      "side": 1,
+      "message": "Added common classes to GitHub\u0027s server_connector.js and added an empty interface to AOSP\u0027s server_connector.js. Change app.js to use common classes.",
+      "parentUuid": "a199b1a4_68e7175d",
+      "range": {
+        "startLine": 621,
+        "startChar": 29,
+        "endLine": 621,
+        "endChar": 77
+      },
+      "revId": "ac7bc6a6ccf6abd9347b7739b50823a015745dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

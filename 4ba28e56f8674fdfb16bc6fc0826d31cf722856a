@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29992d38_4f36b5c3",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-03-03T06:37:39Z",
+      "side": 1,
+      "message": "Added comment about #currentRotation.",
+      "parentUuid": "09123b99_40f928c2",
+      "revId": "4ba28e56f8674fdfb16bc6fc0826d31cf722856a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5872fe4f_de900318",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-28T17:58:14Z",
       "side": 1,
       "message": "When this page is not loaded in an iframe the message will be delivered to itself (`window.parent \u003d\u003d window` is `true` in that scenario). We should check for that to avoid sending a message to ourselves. That could become an issue if we ever want the parent window to send messages to the iframe.",
+      "revId": "4ba28e56f8674fdfb16bc6fc0826d31cf722856a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50261f46_e53aeca3",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-03-03T06:37:39Z",
+      "side": 1,
+      "message": "Added the check to server_connector.js\u0027 class function at GitHub source code.",
+      "parentUuid": "5872fe4f_de900318",
       "revId": "4ba28e56f8674fdfb16bc6fc0826d31cf722856a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
