@@ -50,6 +50,23 @@
       "message": "BOARD_BUILD_SYSTEM_ROOT_IMAGE",
       "revId": "470f986294af6cf99ddcd31e5fc4c6e5591fa3e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8395f9e_ba164722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943390
+      },
+      "writtenOn": "2023-03-03T17:02:46Z",
+      "side": 1,
+      "message": "wow",
+      "revId": "470f986294af6cf99ddcd31e5fc4c6e5591fa3e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
