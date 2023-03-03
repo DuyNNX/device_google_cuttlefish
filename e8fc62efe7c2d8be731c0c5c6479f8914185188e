@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cb0772_98c59803",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T06:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f14444_37dbb281",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61577fd7_70170eaa",
@@ -141,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57527c86_7721924e",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T06:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8ecbac_c1d6b3d0",
+      "range": {
+        "startLine": 611,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 76
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bcdd63a_bc28e6c1",
@@ -154,6 +202,30 @@
       "writtenOn": "2023-03-03T04:33:35Z",
       "side": 1,
       "message": "I think people might wonder what these two apexes are. Can you put a bit of comments? IIRC, The former serves `wpa_supplicant` and `hostapd` (and what?) while the latter contains `android.hardware.wifi.IWifi`.",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 45
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70c1de5_b30c5588",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T06:03:44Z",
+      "side": 1,
+      "message": "Wrote a comment, but I understood differently. When I read Android.bp of com.google.cf.wifi, it seems like there\u0027s a dependency between two.",
+      "parentUuid": "1bcdd63a_bc28e6c1",
       "range": {
         "startLine": 612,
         "startChar": 0,
