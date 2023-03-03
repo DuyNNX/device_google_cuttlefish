@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f14444_37dbb281",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T04:33:35Z",
+      "side": 1,
+      "message": "Probably you can import a module with fully-qualified name without making this file a soong namespace.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61577fd7_70170eaa",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T04:33:35Z",
+      "side": 1,
+      "message": "setup_wifi and init.wifi_apex sounds similar ;-)\n\nProbably we need more comments.",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f418c180_258c4c36",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T04:33:35Z",
+      "side": 1,
+      "message": "You can remove this line. com.android.wifi.hal is no longer multi-install apexes",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 69
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8ecbac_c1d6b3d0",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T04:33:35Z",
+      "side": 1,
+      "message": "If you remove `soong_namespace` in Android.bp, then this can be omitted.",
+      "range": {
+        "startLine": 611,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 76
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcdd63a_bc28e6c1",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T04:33:35Z",
+      "side": 1,
+      "message": "I think people might wonder what these two apexes are. Can you put a bit of comments? IIRC, The former serves `wpa_supplicant` and `hostapd` (and what?) while the latter contains `android.hardware.wifi.IWifi`.",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 45
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40fb779_b6b615e8",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T04:33:35Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 645,
+        "startChar": 8,
+        "endLine": 645,
+        "endChar": 38
+      },
+      "revId": "e8fc62efe7c2d8be731c0c5c6479f8914185188e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
