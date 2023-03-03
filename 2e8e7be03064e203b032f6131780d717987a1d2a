@@ -22,6 +22,30 @@
       },
       "revId": "2e8e7be03064e203b032f6131780d717987a1d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2274ce5b_0fee2afa",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-03T06:56:43Z",
+      "side": 1,
+      "message": "Ah, I misunderstood that. Thanks :)",
+      "parentUuid": "3b5859d3_ba236cc3",
+      "range": {
+        "startLine": 611,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 74
+      },
+      "revId": "2e8e7be03064e203b032f6131780d717987a1d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
