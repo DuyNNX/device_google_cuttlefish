@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "757d848c_3c270090",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-03T00:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a745927b_10053f34",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 49
+      },
+      "revId": "24566417ae376f8bd1d415a7a3bb3f970d3633d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daecef78_e204cf10",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e32095_8c85e9e9",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-03T00:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daecef78_e204cf10",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 57
+      },
+      "revId": "24566417ae376f8bd1d415a7a3bb3f970d3633d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b96d09_9fa920ba",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-01T22:15:08Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Build Warnings: \u0027push_back\u0027 is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    \u0027push_back\u0027 is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]\n        output.push_back(std::move(group));\n        ^\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P51165636/targets/aosp_arm64-userdebug_tidy, but may also be present on other builds.",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "24566417ae376f8bd1d415a7a3bb3f970d3633d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b9e3be_d91dfd63",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-03T00:44:14Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Done.",
+      "parentUuid": "b4b96d09_9fa920ba",
       "range": {
         "startLine": 181,
         "startChar": 5,
