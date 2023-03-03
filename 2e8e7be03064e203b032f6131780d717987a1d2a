@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5859d3_ba236cc3",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-03T06:14:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right.\n\nAFAIK,\n- com.google.cf.wifi has two services: hostapd and wpa_supplicant\n- com.android.hardware.wifi has one service: android.hardware.wifi-service",
+      "range": {
+        "startLine": 611,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 74
+      },
+      "revId": "2e8e7be03064e203b032f6131780d717987a1d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
