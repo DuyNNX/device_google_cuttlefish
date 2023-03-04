@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <optional>
 #include <vector>
 
 #include <fruit/fruit.h>
@@ -35,7 +36,7 @@ class CommandSequenceExecutor : public LateInjected {
 
   Result<void> Interrupt();
   Result<std::vector<cvd::Response>> Execute(
-      const std::vector<RequestWithStdio>&, SharedFD report);
+      const std::vector<RequestWithStdio>&, std::optional<SharedFD> report);
 
   std::vector<std::string> CmdList() const;
 
