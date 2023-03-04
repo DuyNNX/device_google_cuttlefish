@@ -44,7 +44,7 @@ class CvdServerHandlerProxy : public CvdServerHandler {
   //   cmd_args:      cvd cmdline-parser
   //   selector_args: [command args to parse]
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
-    std::lock_guard interrupt_lock(interruptible_);
+    std::unique_lock interrupt_lock(interruptible_);
     CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CanHandle(request));
 
@@ -89,8 +89,9 @@ class CvdServerHandlerProxy : public CvdServerHandler {
     RequestWithStdio forwarded_request(
         request.Client(), std::move(exec_request), request.FileDescriptors(),
         request.Credentials());
+    interrupt_lock.unlock();
     const auto responses = CF_EXPECT(
-        executor_.Execute({std::move(forwarded_request)}, request.Err()));
+        executor_.Execute({std::move(forwarded_request)}, std::nullopt));
     CF_EXPECT_EQ(responses.size(), 1);
     return responses.front();
   }
