@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb53182_84502078",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-06T22:19:18Z",
+      "side": 1,
+      "message": "NIT:  Best practice is to prefer return values over output parameters (see go/totw/176).  I do personally think assigning return values tends to be easier to read when revisiting the code.\n\nI tried it out locally and swapping to a `Result\u003coptional\u003ct\u003e\u003e` return type instead of the parameter does require specifying the type on the `FilterFlag` callsites (for example `FilterFlag\u003cstd::string\u003e(...)` or `FilterFlag\u003cbool\u003e(...)`).",
+      "revId": "04cefd75401e7e2c0a77c28f45f89934512b4574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e72c062_a84b87af",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-06T22:19:18Z",
+      "side": 1,
+      "message": "NIT:  See `FilterFlag` comment above about return types versus output parameters",
+      "revId": "04cefd75401e7e2c0a77c28f45f89934512b4574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
