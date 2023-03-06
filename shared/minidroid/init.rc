@@ -56,7 +56,11 @@ on init
     restorecon /mnt/extra-apk
 
     # Wait for apexd to finish activating APEXes before starting more processes.
-    wait_for_prop apexd.status activated
+    # Note that minidroid starts apexd in VM mode in which apexd sets
+    # apexd.status to ready immediately after setting it to activated.
+    # wait_for_prop may miss the property change event for activated, so it must
+    # wait for ready instead.
+    wait_for_prop apexd.status ready
     perform_apex_config
 
     # Notify to microdroid_manager that perform_apex_config is done.
