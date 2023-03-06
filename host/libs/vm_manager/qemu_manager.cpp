@@ -329,7 +329,8 @@ Result<std::vector<Command>> QemuManager::StartCommands(
     if (is_arm64) {
       // Only enable MTE in TCG mode. We haven't started to run on ARMv8/ARMv9
       // devices with KVM and MTE, so MTE will always require TCG
-      machine += ",mte=on";
+      // machine += ",mte=on";
+      machine += ",mte=off";
     }
     CF_EXPECT(instance.cpus() <= 8, "CPUs must be no more than 8 with GICv2");
   }
