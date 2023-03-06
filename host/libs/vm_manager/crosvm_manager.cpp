@@ -183,15 +183,15 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   const std::string gpu_common_3d_string =
       gpu_common_string + ",egl=true,surfaceless=true,glx=false,gles=true";
 
-  if (gpu_mode == kGpuModeGuestSwiftshader) {
-    crosvm_cmd.Cmd().AddParameter("--gpu=backend=2D", gpu_common_string);
-  } else if (gpu_mode == kGpuModeDrmVirgl) {
-    crosvm_cmd.Cmd().AddParameter("--gpu=backend=virglrenderer",
-                                  gpu_common_3d_string);
-  } else if (gpu_mode == kGpuModeGfxStream) {
-    crosvm_cmd.Cmd().AddParameter("--gpu=backend=gfxstream,gles31=true",
-                                  gpu_common_3d_string, gpu_angle_string);
-  }
+  //if (gpu_mode == kGpuModeGuestSwiftshader) {
+  //  crosvm_cmd.Cmd().AddParameter("--gpu=backend=2D", gpu_common_string);
+  //} else if (gpu_mode == kGpuModeDrmVirgl) {
+  //  crosvm_cmd.Cmd().AddParameter("--gpu=backend=virglrenderer",
+  //                                gpu_common_3d_string);
+  //} else if (gpu_mode == kGpuModeGfxStream) {
+  //  crosvm_cmd.Cmd().AddParameter("--gpu=backend=gfxstream,gles31=true",
+  //                                gpu_common_3d_string, gpu_angle_string);
+  //}
 
   if (instance.hwcomposer() != kHwComposerNone) {
     if (FileExists(instance.hwcomposer_pmem_path())) {
@@ -199,23 +199,23 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
                                     instance.hwcomposer_pmem_path());
     }
 
-    for (const auto& display_config : instance.display_configs()) {
-      const auto display_w = std::to_string(display_config.width);
-      const auto display_h = std::to_string(display_config.height);
-      const auto display_dpi = std::to_string(display_config.dpi);
-      const auto display_rr = std::to_string(display_config.refresh_rate_hz);
-      const auto display_params = android::base::Join(
-          std::vector<std::string>{
-              "mode=windowed[" + display_w + "," + display_h + "]",
-              "dpi=[" + display_dpi + "," + display_dpi + "]",
-              "refresh-rate=" + display_rr,
-          },
-          ",");
-      crosvm_cmd.Cmd().AddParameter("--gpu-display=", display_params);
-    }
+    //for (const auto& display_config : instance.display_configs()) {
+    //  const auto display_w = std::to_string(display_config.width);
+    //  const auto display_h = std::to_string(display_config.height);
+    //  const auto display_dpi = std::to_string(display_config.dpi);
+    //  const auto display_rr = std::to_string(display_config.refresh_rate_hz);
+    //  const auto display_params = android::base::Join(
+    //      std::vector<std::string>{
+    //          "mode=windowed[" + display_w + "," + display_h + "]",
+    //          "dpi=[" + display_dpi + "," + display_dpi + "]",
+    //          "refresh-rate=" + display_rr,
+    //      },
+    //      ",");
+    //  crosvm_cmd.Cmd().AddParameter("--gpu-display=", display_params);
+    //}
 
-    crosvm_cmd.Cmd().AddParameter("--wayland-sock=",
-                                  instance.frames_socket_path());
+    //crosvm_cmd.Cmd().AddParameter("--wayland-sock=",
+    //                              instance.frames_socket_path());
   }
 
   // crosvm_cmd.Cmd().AddParameter("--null-audio");
@@ -323,11 +323,11 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
       // allocated to Android's serial console, and redirect it to a sink. This
       // ensures that that the PCI device assignments (and thus sepolicy) don't
       // have to change
-      crosvm_cmd.AddHvcSink();
+      //crosvm_cmd.AddHvcSink();
     } else {
       crosvm_cmd.AddSerialSink();
-      crosvm_cmd.AddHvcReadWrite(instance.console_out_pipe_name(),
-                                 instance.console_in_pipe_name());
+      //crosvm_cmd.AddHvcReadWrite(instance.console_out_pipe_name(),
+      //                           instance.console_in_pipe_name());
     }
   } else {
     // Use an 8250 UART (ISA or platform device) for earlycon, as the
@@ -342,7 +342,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     // as above, create a fake virtio-console 'sink' port when the serial
     // console is disabled, so the PCI device ID assignments don't move
     // around
-    crosvm_cmd.AddHvcSink();
+    //crosvm_cmd.AddHvcSink();
   }
 
   auto crosvm_logs_path = instance.PerInstanceInternalPath("crosvm.fifo");
@@ -356,48 +356,48 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   crosvm_log_tee_cmd.AddParameter("--log_fd_in=", crosvm_logs);
 
   // Serial port for logcat, redirected to a pipe
-  crosvm_cmd.AddHvcReadOnly(instance.logcat_pipe_name());
+  //crosvm_cmd.AddHvcReadOnly(instance.logcat_pipe_name());
 
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-      instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
-      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+  //crosvm_cmd.AddHvcReadWrite(
+  //    instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+  //    instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
+  //crosvm_cmd.AddHvcReadWrite(
+  //    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+  //    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
 
-  if (config.enable_host_bluetooth()) {
-    crosvm_cmd.AddHvcReadWrite(
-        instance.PerInstanceInternalPath("bt_fifo_vm.out"),
-        instance.PerInstanceInternalPath("bt_fifo_vm.in"));
-  } else {
-    crosvm_cmd.AddHvcSink();
-  }
-  if (instance.enable_gnss_grpc_proxy()) {
-    crosvm_cmd.AddHvcReadWrite(
-        instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
-        instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"));
-    crosvm_cmd.AddHvcReadWrite(
-        instance.PerInstanceInternalPath("locationhvc_fifo_vm.out"),
-        instance.PerInstanceInternalPath("locationhvc_fifo_vm.in"));
-  } else {
-    for (auto i = 0; i < 2; i++) {
-      crosvm_cmd.AddHvcSink();
-    }
-  }
+  //if (config.enable_host_bluetooth()) {
+  //  crosvm_cmd.AddHvcReadWrite(
+  //      instance.PerInstanceInternalPath("bt_fifo_vm.out"),
+  //      instance.PerInstanceInternalPath("bt_fifo_vm.in"));
+  //} else {
+  //  crosvm_cmd.AddHvcSink();
+  //}
+  //if (instance.enable_gnss_grpc_proxy()) {
+  //  crosvm_cmd.AddHvcReadWrite(
+  //      instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
+  //      instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"));
+  //  crosvm_cmd.AddHvcReadWrite(
+  //      instance.PerInstanceInternalPath("locationhvc_fifo_vm.out"),
+  //      instance.PerInstanceInternalPath("locationhvc_fifo_vm.in"));
+  //} else {
+  //  for (auto i = 0; i < 2; i++) {
+  //    crosvm_cmd.AddHvcSink();
+  //  }
+  //}
 
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("confui_fifo_vm.out"),
-      instance.PerInstanceInternalPath("confui_fifo_vm.in"));
+  //crosvm_cmd.AddHvcReadWrite(
+  //    instance.PerInstanceInternalPath("confui_fifo_vm.out"),
+  //    instance.PerInstanceInternalPath("confui_fifo_vm.in"));
 
-  for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
-    crosvm_cmd.AddHvcSink();
-  }
-  CF_EXPECT(crosvm_cmd.HvcNum() + disk_num ==
-                VmManager::kMaxDisks + VmManager::kDefaultNumHvcs,
-            "HVC count (" << crosvm_cmd.HvcNum() << ") + disk count ("
-                          << disk_num << ") is not the expected total of "
-                          << VmManager::kMaxDisks + VmManager::kDefaultNumHvcs
-                          << " devices");
+  //for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
+  //  crosvm_cmd.AddHvcSink();
+  //}
+  //CF_EXPECT(crosvm_cmd.HvcNum() + disk_num ==
+  //              VmManager::kMaxDisks + VmManager::kDefaultNumHvcs,
+  //          "HVC count (" << crosvm_cmd.HvcNum() << ") + disk count ("
+  //                        << disk_num << ") is not the expected total of "
+  //                        << VmManager::kMaxDisks + VmManager::kDefaultNumHvcs
+  //                        << " devices");
 
   if (instance.enable_audio()) {
     crosvm_cmd.Cmd().AddParameter("--sound=", instance.audio_server_path());

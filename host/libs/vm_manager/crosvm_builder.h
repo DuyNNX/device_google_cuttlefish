@@ -30,9 +30,9 @@ class CrosvmBuilder {
   void ApplyProcessRestarter(const std::string& crosvm_binary, int exit_code);
   void AddControlSocket(const std::string&, const std::string&);
 
-  void AddHvcSink();
+  //void AddHvcSink();
   void AddHvcReadOnly(const std::string& output, bool console = false);
-  void AddHvcReadWrite(const std::string& output, const std::string& input);
+  //void AddHvcReadWrite(const std::string& output, const std::string& input);
 
   void AddReadOnlyDisk(const std::string& path);
   void AddReadWriteDisk(const std::string& path);

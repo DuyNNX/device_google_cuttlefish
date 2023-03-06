@@ -54,20 +54,20 @@ void CrosvmBuilder::AddControlSocket(const std::string& control_socket,
   command_.AddParameter("--socket=", control_socket);
 }
 
-void CrosvmBuilder::AddHvcSink() {
-  command_.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num_,
-                        ",type=sink");
-}
+//void CrosvmBuilder::AddHvcSink() {
+//  command_.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num_,
+//                        ",type=sink");
+//}
 void CrosvmBuilder::AddHvcReadOnly(const std::string& output, bool console) {
   command_.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num_,
                         ",type=file,path=", output,
                         console ? ",console=true" : "");
 }
-void CrosvmBuilder::AddHvcReadWrite(const std::string& output,
-                                    const std::string& input) {
-  command_.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num_,
-                        ",type=file,path=", output, ",input=", input);
-}
+//void CrosvmBuilder::AddHvcReadWrite(const std::string& output,
+//                                    const std::string& input) {
+//  command_.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num_,
+//                        ",type=file,path=", output, ",input=", input);
+//}
 
 void CrosvmBuilder::AddReadOnlyDisk(const std::string& path) {
   command_.AddParameter("--disk=", path);
