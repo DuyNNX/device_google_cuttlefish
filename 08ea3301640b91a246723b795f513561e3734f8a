@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8597ec7c_294a56d8",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-06T19:47:18Z",
+      "side": 1,
+      "message": "This is just an idea, feel free to make no changes.\n\nWhat if instead of this comment, we expanded the wording of the `CF_ERR` case in both `SelectorFlagProxy::Name/HasDefaultValue`?  Something like:\n`\"The type is not handled by SelectorFlagProxy, this is a developer error with handling std::variant types.\"`",
+      "revId": "08ea3301640b91a246723b795f513561e3734f8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
