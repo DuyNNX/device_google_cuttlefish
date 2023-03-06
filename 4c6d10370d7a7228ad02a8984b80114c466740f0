@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d4e271_ead28afa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-03-06T19:15:20Z",
+      "side": 1,
+      "message": "TODO: fix these issue or find a proper workaround.",
+      "revId": "4c6d10370d7a7228ad02a8984b80114c466740f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e593b4_0ca442c6",
+        "filename": "shared/minidroid/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-03-06T19:15:20Z",
+      "side": 1,
+      "message": "TODO: re-try this after Alistair has updated the mainline-arm kernel to include the missing module.",
+      "revId": "4c6d10370d7a7228ad02a8984b80114c466740f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
