@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8811cd_59358668",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-06T19:35:45Z",
+      "side": 1,
+      "message": "This line looks unused, maybe it is a leftover from an older version of the code?",
+      "revId": "4ebc0e966c7cb5762d101d248c524d69b3d7ee26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a895be_696ccba1",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-06T19:35:45Z",
+      "side": 1,
+      "message": "This is a question checking my own understanding, not a request for a change:\n\nIs the role `SelectorFlagProxy` to handle the `std::variant` logic, to keep it out of `FlagCollection` and `SelectorFlag`?",
+      "revId": "4ebc0e966c7cb5762d101d248c524d69b3d7ee26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad92388_0b4d7c8c",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-06T19:35:45Z",
+      "side": 1,
+      "message": "This is unused.  The same `std::variant` is stated above for `SelectorFlagProxy.flag_`",
+      "revId": "4ebc0e966c7cb5762d101d248c524d69b3d7ee26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
