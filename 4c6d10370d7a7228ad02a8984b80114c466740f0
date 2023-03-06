@@ -33,6 +33,24 @@
       "message": "TODO: re-try this after Alistair has updated the mainline-arm kernel to include the missing module.",
       "revId": "4c6d10370d7a7228ad02a8984b80114c466740f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee041c5_3b7c3737",
+        "filename": "shared/minidroid/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-06T20:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e593b4_0ca442c6",
+      "revId": "4c6d10370d7a7228ad02a8984b80114c466740f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
