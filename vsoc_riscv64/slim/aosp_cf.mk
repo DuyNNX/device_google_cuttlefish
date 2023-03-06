@@ -14,6 +14,8 @@
 # limitations under the License.
 #
 
+-include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+
 #
 # All components inherited here go to system image (same as GSI system)
 #
@@ -57,6 +59,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_product.mk)
 #
 LOCAL_PREFER_VENDOR_APEX := true
 #$(call inherit-product, device/google/cuttlefish/shared/slim/device_vendor.mk)
+
+$(call inherit-product, device/google/cuttlefish/shared/virgl/device_vendor.mk)
 
 # TODO: FIXME: Start workaround for slim/device_vendor.mk ####################
 PRODUCT_MANIFEST_FILES += device/google/cuttlefish/shared/config/product_manifest.xml
