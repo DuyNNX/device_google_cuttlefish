@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9236f277_7f707c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-06T03:33:44Z",
+      "side": 1,
+      "message": "Per discussion/agreement with schuffelen@google.com, we are adding --helpxml to all subtools we support via `cvd`",
+      "revId": "596c877ac809b1583b75c770fb4500d4236247a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
