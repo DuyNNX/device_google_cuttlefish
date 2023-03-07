@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0274b1_ac8f7bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994580
+      },
+      "writtenOn": "2023-03-07T11:08:54Z",
+      "side": 1,
+      "message": "Requires https://android-review.git.corp.google.com/c/platform/bionic/+/2474284",
+      "revId": "301e36e75c043d5e06e46beaaa3f79a9af794a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
