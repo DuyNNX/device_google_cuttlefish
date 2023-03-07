@@ -209,6 +209,24 @@
       "message": "I do not have self-confidence on that this `cvd stop` works. `cvd stop` basically find the instance with `--group_name` and `--instance_name` selector flags. Besides, it also consider `HOME` environment variable. Especially, it only skips considering `HOME` if `HOME` is actually the same as the user\u0027s `HOME` (e.g. `/home/my_user` or so)\n\nBesides `ANDROID_HOST_OUT` is missing. If it is missing, `cvd` client will use its own location: (i.e. `which cvd`). However, the `stop_cvd` should be found where the `launch_cvd` that started the device is located. (i.e. `/tmp/acloud_cvd_temp/local-instance-\u003cn\u003e`) \n\nPlease note that `cvd acloud create` sets the `ANDROID_HOST_OUT` environment variable. \n\nIt does not seem like any environment variable is being set.\n\nFor `cvd acloud create`, it does not need any, I guess. The `ANDROID_HOST_OUT` will be figured out effectively based on `which cvd`. The `HOME` is override when `cvd acloud` calls `cvd start`. \n\nHowever `cvd stop` doesn\u0027t have the same middle man. \n\nThere might be a few ways to identify the specific instance group. First off, I think you should have the `cvd stop` not use the `HOME` by assigning this value to the `env[\"HOME\"]`:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/users.h;l\u003d36?q\u003dSystemWideUs\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nThen, I guess you should use this selector flag:\n```\n$ cvd --group_name\u003d\u003cgroup name\u003e stop\n```\n\nThe question is what is the group name for your test. The best way. to figure this out is to run `cvd fleet`, parse the json output, and picks up the `webrtc_device_id`, tokenize it by `-`, and take the first token. However, that\u0027s too... complicated, as it could be claimed.\n\nAnother way of doing this might be to rely on the current rule that `cvd` server automatically generates the group name:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/selector/creation_analyzer.cpp;l\u003d349?q\u003dcreation_an\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nThis will be subject to change. Thus, if we rely on that rule, your code could be potentially broken silently in the future. However, it may be no big deal as it would be a short but manual patch.",
       "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfc6c47_c449ccf7",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-07T20:23:19Z",
+      "side": 1,
+      "message": "As we make sure that `cvd reset` kills all devices, and as the tester, we wouldn\u0027t start a new one by `launch_cvd` or so, I guess simple `cvd stop` should work.",
+      "parentUuid": "208fa29f_adf9e7c4",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
