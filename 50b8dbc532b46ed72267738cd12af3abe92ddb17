@@ -34,6 +34,23 @@
       "parentUuid": "b43a3f7a_4d562392",
       "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b9f58e_09765efe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983940
+      },
+      "writtenOn": "2023-03-07T09:49:02Z",
+      "side": 1,
+      "message": "Presubmit failure related to unrelated change reverted in ag/21806622",
+      "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
