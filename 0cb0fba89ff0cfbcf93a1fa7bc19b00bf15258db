@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e6dbe78_ab5963f1",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-07T20:43:43Z",
+      "side": 1,
+      "message": "Thank you for the changes!\n\nI am not yet convinced why we keep the three tests in a single `TEST` block. As it is a unit test, I guess it might be better separate them. Would there be a reason that we test the three operations in a row in the single test?\n\nAnother thing is that the test pattern we do here seems similar. We run a certain `cvd acloud create` command, and see if it works. Besides the command \u0026 command line arguments, only the 3rd test seems different in that it sets an environment variable. \n\nI guess in such cases -- when the code in `TEST` block is identical except a certain parameters (here, it might be the command string) --, we could use `TEST_P`.\n\nFor `TEST_P`, I\u0027d provide an example:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/unittests/selector/parser_ids_test.cpp;l\u003d25\n\nThere are three components:\n 1. The codes in the `TEST_P` block\n 2. `InstanceIdTest`, which serves as the base class of the class that has the `TEST_P` code block as a member function body\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/unittests/selector/parser_ids_helper.h;l\u003d39\n 3. `INSTANTIATE_TEST_SUITE_P` macro definition to provides the inputs\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/unittests/selector/parser_ids_test.cpp;l\u003d37",
+      "parentUuid": "dccb90a9_558eb586",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b82b64f_610e6b55",
         "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
         "patchSetId": 3
