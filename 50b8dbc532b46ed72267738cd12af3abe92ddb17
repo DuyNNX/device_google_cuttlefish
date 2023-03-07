@@ -69,6 +69,24 @@
       "parentUuid": "b8b9f58e_09765efe",
       "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0861c01c_6b857cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2023-03-07T13:34:55Z",
+      "side": 1,
+      "message": "Shall I create a CL for that as well?",
+      "parentUuid": "eb01d08f_d3c8423a",
+      "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
