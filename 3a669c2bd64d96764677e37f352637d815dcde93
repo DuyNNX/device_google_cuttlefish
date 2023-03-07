@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f35fc64_e5f86768",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "OK! I am remvoing these fields, but we will add back eventually.",
+      "parentUuid": "5413f4d5_d1bb146d",
+      "range": {
+        "startLine": 310,
+        "startChar": 14,
+        "endLine": 310,
+        "endChar": 46
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a27abadb_fe14f601",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18200c53_fb5cfa4a",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "This is from original python acloud code.\nOK. I changed to LoadAcloudConfig.",
+      "parentUuid": "a27abadb_fe14f601",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 316,
+        "endChar": 25
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00786ea5_73925346",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-01T05:10:20Z",
       "side": 1,
       "message": "CF_EXPECT",
+      "range": {
+        "startLine": 325,
+        "startChar": 9,
+        "endLine": 325,
+        "endChar": 26
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e2b98a_0f3e196a",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00786ea5_73925346",
       "range": {
         "startLine": 325,
         "startChar": 9,
@@ -116,6 +188,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbd9461_06597fa7",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee774e1c_1ef06995",
+      "range": {
+        "startLine": 628,
+        "startChar": 14,
+        "endLine": 628,
+        "endChar": 15
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed10b6b6_3e2f7793",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98115e15_7aca5e32",
+      "range": {
+        "startLine": 628,
+        "startChar": 30,
+        "endLine": 628,
+        "endChar": 31
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c764f6_c8e472c6",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-03-01T05:10:20Z",
       "side": 1,
       "message": "Please generate an empty config if the file does not exist.\n\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/public/config.py;l\u003d400",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 32
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aae9d0e_23f32318",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "In original python acloud source code, it create an empty acloud config directory if the directory does not exist.\n\nIf the config file does not exist, it allocate an empty config object. Done.",
+      "parentUuid": "77c764f6_c8e472c6",
       "range": {
         "startLine": 629,
         "startChar": 16,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef87489_7823efc1",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d615a5_2909c748",
+      "range": {
+        "startLine": 632,
+        "startChar": 16,
+        "endLine": 632,
+        "endChar": 36
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77dbeb55_74c3720e",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f1cedc_7b5d05c1",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Changed AcloudConfigManager class to function LoadAcloudConfig.",
+      "parentUuid": "77dbeb55_74c3720e",
+      "range": {
+        "startLine": 637,
+        "startChar": 4,
+        "endLine": 637,
+        "endChar": 53
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f534bd6_40639168",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-03-01T05:10:20Z",
       "side": 1,
       "message": "add spaces",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e34571_380f001b",
+        "filename": "host/commands/cvd/proto/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Added 4 spaces.",
+      "parentUuid": "3f534bd6_40639168",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -244,6 +460,30 @@
       "writtenOn": "2023-03-01T05:10:20Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b427f87_422458c2",
+        "filename": "host/commands/cvd/proto/internal_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T09:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf0de5a_7915ee24",
       "range": {
         "startLine": 1,
         "startChar": 13,
