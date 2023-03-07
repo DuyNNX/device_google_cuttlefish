@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0348e5bd_5ee55ab3",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-07T21:07:18Z",
+      "side": 1,
+      "message": "Besides, even if it is necessary, I believe `EnsureDirectoryExists` does not create directory recursively. It\u0027s `mkdir` equivalent`, not `mkdir -p` equivalent.",
+      "parentUuid": "e1ef98b7_a4039a9e",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 55
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed24b72d_ee3a8c9d",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 13
