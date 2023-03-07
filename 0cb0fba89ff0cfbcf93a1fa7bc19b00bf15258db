@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8136db28_75c9498a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T18:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e963911c_c8ac3e6c",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4615c426_d830bbc0",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2c4da9_a6af09e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T18:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4615c426_d830bbc0",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60510979_55ad9bdc",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-03T19:10:49Z",
       "side": 1,
       "message": "I think we should now use `cvd reset` rather than `cvd kill-server` Especially, when we prepares the test by cleaning up the system whatever state it was in. When cleaning up after testing, I think `cvd kill-server` makes more sense.",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3992c7d2_a7fb96e5",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T18:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60510979_55ad9bdc",
       "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -89,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dccb90a9_558eb586",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T18:48:57Z",
+      "side": 1,
+      "message": "Based on test purpoose and functions, I split to more TEST blocks. However, I didn\u0027t use TEST_F and TEST_P block. I need study these 2 blocks more.",
+      "parentUuid": "8553ec2c_8d5ad35a",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b82b64f_610e6b55",
         "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
         "patchSetId": 3
@@ -100,6 +172,24 @@
       "writtenOn": "2023-03-03T19:10:49Z",
       "side": 1,
       "message": "By default, the number of instances on a system is 10. It can be overridden to the point it hits the limitation with regard to the port ranges (about 100?). However, no one seems to actually override it. In the testing as we don\u0027t create a lot, it should be 10.",
+      "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0c6432_145a5916",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-07T18:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b82b64f_610e6b55",
       "revId": "0cb0fba89ff0cfbcf93a1fa7bc19b00bf15258db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
