@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43a3f7a_4d562392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-03-07T08:17:15Z",
+      "side": 1,
+      "message": "Jooyung, do you think we need to copy this to Microdroid as well?",
+      "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
