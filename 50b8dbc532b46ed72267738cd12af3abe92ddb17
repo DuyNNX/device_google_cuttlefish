@@ -16,6 +16,24 @@
       "message": "Jooyung, do you think we need to copy this to Microdroid as well?",
       "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb01d08f_d3c8423a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-03-07T08:28:21Z",
+      "side": 1,
+      "message": "Yes, I do. Microdroid uses the same `apexd-vm` mode, so init waiting for `ready` seems right.",
+      "parentUuid": "b43a3f7a_4d562392",
+      "revId": "50b8dbc532b46ed72267738cd12af3abe92ddb17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
