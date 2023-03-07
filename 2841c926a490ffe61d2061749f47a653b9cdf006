@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771b9d36_9a95a34e",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-07T10:14:29Z",
+      "side": 1,
+      "message": "Can this module be removed?",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2f53c9_6df5c4cb",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-07T10:14:29Z",
+      "side": 1,
+      "message": "Why does cvd need to load cheeps (Android on ChromeOS) and emulator fields?",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52eb8a5_1a08e9fd",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-07T10:14:29Z",
+      "side": 1,
+      "message": "If the user gives a non-existing --config-file, acloud reports an error.\nIf the default config does not exist, acloud creates an empty object.",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ef98b7_a4039a9e",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-07T10:14:29Z",
+      "side": 1,
+      "message": "The two lines are not necessary.",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 55
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed24b72d_ee3a8c9d",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-07T10:14:29Z",
+      "side": 1,
+      "message": "unused variable",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 409,
+        "endChar": 36
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
