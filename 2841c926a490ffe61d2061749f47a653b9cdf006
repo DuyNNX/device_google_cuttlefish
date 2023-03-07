@@ -24,6 +24,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3e74c0_57ea6e00",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-07T15:50:26Z",
+      "side": 1,
+      "message": "Could we separate this class to a separate file?",
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2f53c9_6df5c4cb",
