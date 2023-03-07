@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ef5a47_7f463aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-07T06:38:45Z",
+      "side": 1,
+      "message": "Agree. I already made an internal change here. ag/21734148\nThough I need to remove `Merged-in` line in the commit message..",
+      "parentUuid": "373f75f9_563ee585",
+      "revId": "aa0317ef8ccb3b36fad9f5cbe74104737f97ce79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f2f044a_f0071b8a",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-07T02:14:32Z",
       "side": 1,
       "message": "is it okay to include them for virtwifi case?",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 654,
+        "endChar": 0
+      },
+      "revId": "aa0317ef8ccb3b36fad9f5cbe74104737f97ce79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e28ee0_bef78ea2",
+        "filename": "shared/device.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-07T06:38:45Z",
+      "side": 1,
+      "message": "I wondered about it as well, but eventually virtwifi worked well.",
+      "parentUuid": "9f2f044a_f0071b8a",
       "range": {
         "startLine": 651,
         "startChar": 0,
