@@ -38,6 +38,7 @@
 #include "common/libs/utils/result.h"
 #include "cvd_server.pb.h"
 #include "host/commands/cvd/common_utils.h"
+#include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_command/server_handler.h"
 #include "host/commands/cvd/server_command/start_impl.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
@@ -451,7 +452,18 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
       final_response.status().code() != cvd::Status::OK) {
     return final_response;
   }
-  MarkLockfilesInUse(*group_creation_info);
+  /*
+   * b/272099988
+   * if launch_cvd --daemon=false, the control arrives here after the devices
+   * normally terminated. If --daemon=true, the device is not likey stopped.
+   *
+   * Anyway, check one more time if the instance group is still running.
+   */
+  auto running_group_result = instance_manager_.FindGroup(
+      uid, {selector::kHomeField, group_creation_info->group_name});
+  if (running_group_result.ok()) {
+    MarkLockfilesInUse(*group_creation_info);
+  }
 
   if (!is_help) {
     auto set_build_id_result = SetBuildId(uid, group_creation_info->group_name,
