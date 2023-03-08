@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9897ef43_b183fd07",
+        "filename": "host/commands/cvd/selector/flag.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-08T19:12:26Z",
+      "side": 1,
+      "message": "NIT:  can we change this enum and `GetType` to use `FlagType` instead of `Type`?  I imagine some potential confusion over seeing `Type` in function signatures and not being aware of the enum, since it is so generic.",
+      "revId": "486d98a1ebcf43e24e99e2b7f0b12f63e0870bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
