@@ -58,4 +58,8 @@ struct FileSizes {
   off_t disk_size;
 };
 FileSizes SparseFileSizes(const std::string& path);
+
+// Find file with name |target_name| under directory |path|, return path to
+// found file(if any)
+std::string FindFile(const char* path, const char* target_name);
 }  // namespace cuttlefish
