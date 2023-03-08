@@ -21,6 +21,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <cstdlib>
+#include <optional>
 
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
@@ -31,12 +32,27 @@
 namespace cuttlefish {
 namespace {
 
+static bool ShouldRestartProcess(std::optional<int> restart_exit_code,
+                                 siginfo_t& info) {
+  if (restart_exit_code.has_value()) {
+    return info.si_code == CLD_EXITED &&
+           info.si_status == restart_exit_code.value();
+  } else {
+    return info.si_code == CLD_KILLED || info.si_code == CLD_DUMPED;
+  }
+}
+
 Result<int> RunProcessRestarter(const char* exit_code_string,
                                 const char* exec_filepath, char** exec_args) {
   LOG(VERBOSE) << "process_restarter starting";
-  int restart_exit_code;
-  CF_EXPECT(android::base::ParseInt(exit_code_string, &restart_exit_code),
-            "Unable to parse exit code as int" << exit_code_string);
+  std::optional<int> restart_exit_code;
+  if (strcmp(exit_code_string, "*") != 0) {
+    int exit_code = 0;
+    CF_EXPECT(android::base::ParseInt(exit_code_string, &exit_code),
+              "Unable to parse exit code as int" << exit_code_string);
+    restart_exit_code = exit_code;
+  }
+
   siginfo_t infop;
   do {
     LOG(VERBOSE) << "Starting monitored process " << exec_filepath;
@@ -54,7 +70,7 @@ Result<int> RunProcessRestarter(const char* exit_code_string,
       LOG(VERBOSE) << exec_filepath
                    << " exited with exit code: " << infop.si_status;
     }
-  } while (infop.si_code == CLD_EXITED && infop.si_status == restart_exit_code);
+  } while (ShouldRestartProcess(restart_exit_code, infop));
   return {infop.si_status};
 }
 
@@ -66,8 +82,8 @@ int main(int argc, char** argv) {
   // these stderr logs are directed to log tee and logged at the proper level
   ::android::base::SetMinimumLogSeverity(android::base::VERBOSE);
   if (argc < 3) {
-    LOG(ERROR) << argc << " arguments provided, expected at least:"
-               << " <filename> <restart_exit_code> <crosvm>";
+    LOG(ERROR) << argc << " arguments provided, expected:" << argv[0]
+               << " [<restart_exit_code> OR *] <binary> [<arg>*]";
     return EXIT_FAILURE;
   }
   auto result = cuttlefish::RunProcessRestarter(argv[1], argv[2], argv + 2);

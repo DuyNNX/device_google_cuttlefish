@@ -37,7 +37,12 @@ class RootCanal : public CommandSource {
     if (!Enabled()) {
       return {};
     }
-    Command command(RootCanalBinary());
+
+    // Create the root-canal command with the process_restarter
+    // as runner to restart root-canal when it crashes.
+    Command command(HostBinaryPath("process_restarter"));
+    command.AddParameter("*");  // Restart root-canal with any exit code.
+    command.AddParameter(RootCanalBinary());
 
     // Test port
     command.AddParameter("--test_port=", config_.rootcanal_test_port());
