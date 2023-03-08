@@ -15,15 +15,21 @@
  */
 
 #include "host/commands/assemble_cvd/boot_image_utils.h"
+#include "common/libs/utils/result.h"
 #include "host/libs/config/cuttlefish_config.h"
 
+#include <fcntl.h>
+#include <ftw.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
+#include <deque>
 #include <fstream>
 #include <regex>
 #include <sstream>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 
@@ -105,6 +111,20 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
 
 }  // namespace
 
+void PackRamdisk(const std::string& ramdisk_stage_dir,
+                 const std::string& output_ramdisk) {
+  int success = execute({"/bin/bash", "-c",
+                         HostBinaryPath("mkbootfs") + " " + ramdisk_stage_dir +
+                             " > " + output_ramdisk + CPIO_EXT});
+  CHECK(success == 0) << "Unable to run cd or cpio. Exited with status "
+                      << success;
+
+  success = execute({"/bin/bash", "-c",
+                     HostBinaryPath("lz4") + " -c -l -12 --favor-decSpeed " +
+                         output_ramdisk + CPIO_EXT + " > " + output_ramdisk});
+  CHECK(success == 0) << "Unable to run lz4. Exited with status " << success;
+}
+
 void UnpackRamdisk(const std::string& original_ramdisk_path,
                    const std::string& ramdisk_stage_dir) {
   int success =
@@ -112,11 +132,9 @@ void UnpackRamdisk(const std::string& original_ramdisk_path,
                HostBinaryPath("lz4") + " -c -d -l " + original_ramdisk_path +
                    " > " + original_ramdisk_path + CPIO_EXT});
   CHECK(success == 0) << "Unable to run lz4. Exited with status " << success;
+  const auto ret = EnsureDirectoryExists(ramdisk_stage_dir);
+  CHECK(ret.ok()) << ret.error().Message();
 
-  success =
-      mkdir(ramdisk_stage_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
-  CHECK(success == 0) << "Could not mkdir \"" << ramdisk_stage_dir
-                      << "\", error was " << strerror(errno);
   success = execute(
       {"/bin/bash", "-c",
        "(cd " + ramdisk_stage_dir + " && while " + HostBinaryPath("toybox") +
