@@ -279,7 +279,8 @@ std::chrono::system_clock::time_point FileModificationTime(const std::string& pa
 bool RenameFile(const std::string& old_name, const std::string& new_name) {
   LOG(DEBUG) << "Renaming " << old_name << " to " << new_name;
   if(rename(old_name.c_str(), new_name.c_str())) {
-    LOG(ERROR) << "File rename failed due to " << strerror(errno);
+    LOG(ERROR) << "File rename `" << old_name << "` to `" << new_name
+               << "` failed due to " << strerror(errno);
     return false;
   }
 
@@ -399,6 +400,25 @@ int GetDiskUsage(const std::string& path) {
   CHECK_GT(bytes_read, 0) << "Failed to read from pipe " << strerror(errno);
   std::move(subprocess).Wait();
   return atoi(text_output.data()) * 1024;
+}
+
+std::string FindFile(const char* path, const char* target_name) {
+  Command find_cmd("find");
+  find_cmd.AddParameter(path);
+  find_cmd.AddParameter("-type");
+  find_cmd.AddParameter("f");
+  find_cmd.AddParameter("-name");
+  find_cmd.AddParameter(target_name);
+  SharedFD read_fd;
+  SharedFD write_fd;
+  SharedFD::Pipe(&read_fd, &write_fd);
+  find_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, write_fd);
+  auto subprocess = find_cmd.Start();
+  std::array<char, 1024> text_output{};
+  const auto bytes_read = read_fd->Read(text_output.data(), text_output.size());
+  CHECK_GT(bytes_read, 0) << "Failed to read from pipe " << strerror(errno);
+  std::move(subprocess).Wait();
+  return text_output.data();
 }
 
 }  // namespace cuttlefish
