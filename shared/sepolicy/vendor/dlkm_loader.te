@@ -27,4 +27,8 @@ allow dlkm_loader kmsg_device:chr_file rw_file_perms;
 dontaudit dlkm_loader debugfs_bootreceiver_tracing:dir search;
 dontaudit dlkm_loader debugfs_mm_events_tracing:dir search;
 
+# Dynamically built images are unlabeled, allow dlkm_loader to search these dirs
+allow dlkm_loader unlabeled:dir search;
+allow dlkm_loader unlabeled:file r_file_perms;
+
 set_prop(dlkm_loader, vendor_device_prop)
