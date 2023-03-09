@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83fe37a4_82e64322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-09T18:19:23Z",
+      "side": 1,
+      "message": "I have long been planning for that but unfortunately it wasn\u0027t materialized. Sorry for that. \n```\ncvd [selector/driver opts] subcmd [subcmd flags cvd parser will never understands]\n```\n\nThe input format is above. Firstly, we have two (exactly three but anyway) parsing steps at a high level: client parsing, server parsing.\n\nIn the client parsing, the subcmd is the list of client-specific commands. In the server parsing, the subcmd could be one of the list of server-specific commands. \n\n`cvd` client keeps what it supports but not what a server supports. The server keeps what it supports but not what the client supports. \n\nThe `driver` options are what client may support. The `selector` options are basically what the server supports.\n\nWhatever parsing it is, underneath we use `Gflags`. However, for that, we should separate `cvd` `[driver/selector opts]`, `subcmd`, `the rest`.\n\nThis could be ideally done by a real parser: even a recursive descendant parser, or LL(1) or LL(2) parser, etc. But.. `cvd` is the only component that has any grammar that is not `flags: \"\", \"flag\" or \"flags flag\"\n\nI felt it overkill implementing a parser or even a parser generator only for this. Thus, the client and server parsing has an ad-hoc separator. Then, each part is parsed with `Gflags` library APIs defined in `flag_parser.h`",
+      "parentUuid": "09a424d8_d40221d2",
+      "revId": "77d6cf20511d8dffe5345cb2e8b57979ea0a767f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "734a7fd9_54a1dd68",
         "filename": "host/commands/cvd/driver_flags.h",
         "patchSetId": 13
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-08T20:01:54Z",
       "side": 1,
       "message": "Is there an implementation or callsite somewhere for this method?",
+      "revId": "77d6cf20511d8dffe5345cb2e8b57979ea0a767f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ff2c43_56839fe6",
+        "filename": "host/commands/cvd/driver_flags.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-09T18:19:23Z",
+      "side": 1,
+      "message": "It will be used later on, I guess/guessed. The idea is that I want to have a pseudo-global specification for the set of driver-flags. By \"driver\" flags as opposed to subcommand flags, the subcommand flags belong to the subtools (e.g. `launch_cvd`, `stop_cvd`, etc) and are forwarded to it while the driver flags are consumed the `cvd` itself -- `cvd` serves as a driver like `gcc` serves as a driver for `cc`, `ld`, etc. \n\nAs opposed to \"selector\" flags that are mostly about how to choose an instance (group), the driver flags are not about devices. The list would be, I think, expanded. \n\nAn example I could think of is to override `Build ID`. `cvd acloud create` could fetch remotely \u0026 run. The Build ID we use for a local image \u0026 local instance is... somehow not too great. `cvd acloud` is in a much better position to figure the build ID out. Thus, it could help `cvd` server figure out about the build ID with the flag. That flag will be a driver option. \n\nInitially, driver options and selector flags was a bunch of `const char[]`s. The default values were scattered and sometimes implicit in the implementation. It might be clear that that\u0027s no good. Thus, I decide to gather them in one place. \n\nThe method would be used to check if we support a certain flag, and to get the flag from the place we gather the driver options.",
+      "parentUuid": "734a7fd9_54a1dd68",
       "revId": "77d6cf20511d8dffe5345cb2e8b57979ea0a767f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
