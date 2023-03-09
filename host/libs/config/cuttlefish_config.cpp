@@ -349,6 +349,14 @@ std::vector<std::string> CuttlefishConfig::extra_bootconfig_args() const {
   return bootconfig;
 }
 
+static constexpr char kEnforceMac80211Hwsim[] = "enforce_mac80211_hwsim";
+void CuttlefishConfig::set_enforce_mac80211_hwsim(bool enforce_mac80211_hwsim) {
+  (*dictionary_)[kEnforceMac80211Hwsim] = enforce_mac80211_hwsim;
+}
+bool CuttlefishConfig::enforce_mac80211_hwsim() const {
+  return (*dictionary_)[kEnforceMac80211Hwsim].asBool();
+}
+
 static constexpr char kVhostUserMac80211Hwsim[] = "vhost_user_mac80211_hwsim";
 void CuttlefishConfig::set_vhost_user_mac80211_hwsim(const std::string& path) {
   (*dictionary_)[kVhostUserMac80211Hwsim] = path;
