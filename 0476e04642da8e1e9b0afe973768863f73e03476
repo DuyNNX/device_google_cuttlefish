@@ -33,6 +33,23 @@
       "message": "I\u0027m not sure I follow what the issue is here. Minidroid now still has three 64 bit targets (vsoc_arm64_minidroid,vsoc_riscv64_minidroid and vsoc_x86_64_minidroid) as before, and a new 32 bit target was added (vsoc_arm_minidroid) for ARMv8 only.\n\nTo reflect that, core_64_bit_only.mk was moved to each of the 64 targets configs. If you add it back to the shared config for minidroid, then you will break the 32 target again.\n\ncc @adelva@google.com",
       "revId": "0476e04642da8e1e9b0afe973768863f73e03476",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5fc5ba_21705ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-09T18:05:21Z",
+      "side": 1,
+      "message": "Keith: you need to add this include back to your downstream aosp_cf.mk file",
+      "revId": "0476e04642da8e1e9b0afe973768863f73e03476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
