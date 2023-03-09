@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8f47bd_a06a0f76",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-09T18:31:04Z",
+      "side": 1,
+      "message": "Can we remove the `gles_version` variable and just have this be:\n\n`{\"androidboot.opengles.version\", \"196609\"},  // OpenGL ES 3.1`\n\n?",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "962e265267e290123e548363a5952e9469fddfef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
