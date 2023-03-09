@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725799d0_e4b67376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-09T00:58:20Z",
+      "side": 1,
+      "message": "This CL will make `cvd fleet` usable across android11 ~ 13 and aosp/master. Didn\u0027t test with android14. It does not seem to be available for `acloud create --branch aosp-android14-gsi`",
+      "revId": "950876437ec6d992c19cfd811bb7871fd23975ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
