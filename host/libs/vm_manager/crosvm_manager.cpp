@@ -92,7 +92,7 @@ CrosvmManager::ConfigureGraphics(
              instance.gpu_mode() == kGpuModeGfxstreamGuestAngle) {
     const bool uses_angle = instance.gpu_mode() == kGpuModeGfxstreamGuestAngle;
     const std::string gles_impl = uses_angle ? "angle" : "emulation";
-    const std::string gles_version = uses_angle ? "196608" : "196609";
+    const std::string gles_version = "196609";
     const std::string gltransport =
         (instance.guest_android_version() == "11.0.0") ? "virtio-gpu-pipe"
                                                        : "virtio-gpu-asg";
