@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "09e8d477_4fd00b5b",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-09T23:57:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "771b9d36_9a95a34e",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f3e74c0_57ea6e00",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 13
@@ -88,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae35c70_d06ef217",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-09T23:57:56Z",
+      "side": 1,
+      "message": "I can\u0027t answer this question. We have to ask Herbert and Cody to see if acloud and cvd acloud will support \" cheeps (Android on ChromeOS) and emulator fields\".",
+      "parentUuid": "9c2f53c9_6df5c4cb",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d52eb8a5_1a08e9fd",
@@ -101,6 +149,30 @@
       "writtenOn": "2023-03-07T10:14:29Z",
       "side": 1,
       "message": "If the user gives a non-existing --config-file, acloud reports an error.\nIf the default config does not exist, acloud creates an empty object.",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be53bd3_11fab4f0",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-09T23:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52eb8a5_1a08e9fd",
       "range": {
         "startLine": 106,
         "startChar": 4,
@@ -158,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be241d4_029e7177",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-09T23:57:56Z",
+      "side": 1,
+      "message": "This is the original python acloud code behavior. Yes, I don\u0027t think it make sense. I will delete it.",
+      "parentUuid": "e1ef98b7_a4039a9e",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 55
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed24b72d_ee3a8c9d",
@@ -181,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b2f3ed_3869c095",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-09T23:57:56Z",
+      "side": 1,
+      "message": "removed, but will add back when we support variables/fields inside default.config.",
+      "parentUuid": "ed24b72d_ee3a8c9d",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 409,
+        "endChar": 36
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6047c19e_66c5218d",
@@ -194,6 +314,30 @@
       "writtenOn": "2023-03-08T02:42:46Z",
       "side": 1,
       "message": "I think you don\u0027t need these fields (common_hw_property_map, device_resolution_map). Acloud will show the hw spec in console output accroding these settings. But it\u0027s reference from google/cuttlefish/shared/config. Cvd should have these settings, so we don\u0027t need to save it in config file.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "2841c926a490ffe61d2061749f47a653b9cdf006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7983061e_f410e0fa",
+        "filename": "host/commands/cvd/data/default.config",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-09T23:57:56Z",
+      "side": 1,
+      "message": "Thanks! Removed.",
+      "parentUuid": "6047c19e_66c5218d",
       "range": {
         "startLine": 54,
         "startChar": 0,
