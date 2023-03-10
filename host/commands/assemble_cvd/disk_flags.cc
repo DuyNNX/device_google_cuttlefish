@@ -27,7 +27,6 @@
 #include <fstream>
 
 #include "common/libs/fs/shared_buf.h"
-#include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/size_utils.h"
 #include "common/libs/utils/subprocess.h"
@@ -36,6 +35,7 @@
 #include "host/commands/assemble_cvd/disk_builder.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/assemble_cvd/super_image_mixer.h"
+#include "host/commands/assemble_cvd/vendor_dlkm_utils.h"
 #include "host/libs/config/bootconfig_args.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
@@ -468,15 +468,6 @@ static uint64_t AvailableSpaceAtPath(const std::string& path) {
   return static_cast<uint64_t>(vfs.f_frsize) * vfs.f_bavail;
 }
 
-namespace {
-constexpr size_t RoundDown(size_t a, size_t divisor) {
-  return a / divisor * divisor;
-}
-constexpr size_t RoundUp(size_t a, size_t divisor) {
-  return RoundDown(a + divisor, divisor);
-}
-}  // namespace
-
 class KernelRamdiskRepacker : public SetupFeature {
  public:
   INJECT(
@@ -495,83 +486,6 @@ class KernelRamdiskRepacker : public SetupFeature {
   }
 
  protected:
-  // Steps for building a vendor_dlkm.img:
-  // 1. call mkuserimg_mke2fs to build an image
-  // 2. call avbtool to add hashtree footer, so that init/bootloader can verify
-  // AVB chain
-  static bool BuildVendorDLKM(const std::string& src_dir, const bool is_erofs,
-                              const std::string& output_image) {
-    if (is_erofs) {
-      LOG(ERROR)
-          << "Building vendor_dlkm in EROFS format is currently not supported!";
-      return false;
-    }
-    // We are using directory size as an estimate of final image size. To avoid
-    // any rounding errors, add 256K of head room.
-    const auto fs_size = RoundUp(GetDiskUsage(src_dir) + 256 * 1024, 4096);
-    LOG(INFO) << "vendor_dlkm src dir " << src_dir << " has size "
-              << fs_size / 1024 << " KB";
-    const auto mkfs = HostBinaryPath("mkuserimg_mke2fs");
-    Command mkfs_cmd(mkfs);
-    // Arbitrary UUID/seed, just to keep output consistent between runs
-    mkfs_cmd.AddParameter("--mke2fs_uuid");
-    mkfs_cmd.AddParameter("cb09b942-ed4e-46a1-81dd-7d535bf6c4b1");
-    mkfs_cmd.AddParameter("--mke2fs_hash_seed");
-    mkfs_cmd.AddParameter("765d8aba-d93f-465a-9fcf-14bb794eb7f4");
-    // Arbitrary date, just to keep output consistent
-    mkfs_cmd.AddParameter("-T");
-    mkfs_cmd.AddParameter("900979200000");
-
-    mkfs_cmd.AddParameter(src_dir);
-    mkfs_cmd.AddParameter(output_image);
-    mkfs_cmd.AddParameter("ext4");
-    mkfs_cmd.AddParameter("/vendor_dlkm");
-    mkfs_cmd.AddParameter(std::to_string(fs_size));
-    int exit_code = mkfs_cmd.Start().Wait();
-    if (exit_code != 0) {
-      LOG(ERROR) << "Failed to build vendor_dlkm ext4 image";
-      return false;
-    }
-    auto avbtool_path = HostBinaryPath("avbtool");
-    Command avb_cmd(avbtool_path);
-    // Add host binary path to PATH, so that avbtool can locate host util
-    // binaries such as 'fec'
-    auto PATH =
-        StringFromEnv("PATH", "") + ":" + cpp_dirname(avb_cmd.Executable());
-    // Must unset an existing environment variable in order to modify it
-    avb_cmd.UnsetFromEnvironment("PATH");
-    avb_cmd.AddEnvironmentVariable("PATH", PATH);
-
-    avb_cmd.AddParameter("add_hashtree_footer");
-    // Arbitrary salt to keep output consistent
-    avb_cmd.AddParameter("--salt");
-    avb_cmd.AddParameter("62BBAAA0", "E4BD99E783AC");
-    avb_cmd.AddParameter("--image");
-    avb_cmd.AddParameter(output_image);
-    avb_cmd.AddParameter("--partition_name");
-    avb_cmd.AddParameter("vendor_dlkm");
-
-    exit_code = avb_cmd.Start().Wait();
-    if (exit_code != 0) {
-      LOG(ERROR) << "Failed to add avb footer to vendor_dlkm image "
-                 << output_image;
-      return false;
-    }
-
-    return true;
-  }
-  static bool RepackSuperWithVendorDLKM(const std::string& superimg_path,
-                                        const std::string& vendor_dlkm_path) {
-    Command lpadd(HostBinaryPath("lpadd"));
-    lpadd.AddParameter("--replace");
-    lpadd.AddParameter(superimg_path);
-    lpadd.AddParameter("vendor_dlkm_a");
-    lpadd.AddParameter("google_vendor_dynamic_partitions_a");
-    lpadd.AddParameter(vendor_dlkm_path);
-    const auto exit_code = lpadd.Start().Wait();
-    return exit_code == 0;
-  }
-
   bool RebuildSuperIfNeeded() {
     const auto superimg_build_dir = instance_.instance_dir() + "/superimg";
     const auto vendor_dlkm_build_dir = superimg_build_dir + "/vendor_dlkm";
