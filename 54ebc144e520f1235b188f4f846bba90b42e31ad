@@ -310,6 +310,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8148f36a_92511e3d",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-03-10T17:31:29Z",
+      "side": 1,
+      "message": "Using a local instance, the rootcanal logs are properly added to launcher.log.\nWe do have the same workaround I think:\n```\n commands.emplace_back(log_tee_.CreateLogTee(command, \"rootcanal\"));\n    commands.emplace_back(std::move(command));\n```",
+      "parentUuid": "97b78e90_68e9d14d",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 65
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b59bfbc9_54cac1f3",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 1
