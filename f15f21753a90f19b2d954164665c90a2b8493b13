@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44118ee_abcd72f3",
+        "filename": "host/commands/modem_simulator/pdu_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2023-03-10T21:11:06Z",
+      "side": 1,
+      "message": "does it make more sense to just remove this if session?",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "f15f21753a90f19b2d954164665c90a2b8493b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
