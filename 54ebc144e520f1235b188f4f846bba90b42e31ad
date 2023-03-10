@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47e2b64e_a662baf1",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T00:01:44Z",
+      "side": 1,
+      "message": "NIT:  we should add the `const` keyword to these parameters",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08cfb9e6_1bfd99e1",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 1
@@ -43,6 +66,122 @@
         "startChar": 11,
         "endLine": 41,
         "endChar": 68
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa59101_39f28acc",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T00:01:44Z",
+      "side": 1,
+      "message": "Let me preface this by saying I am not familiar with `rootcanal` and my only context is this CL.  Apologies if this is an unnecessary suggestion and this case has already been considered.\n\nI think we definitely want to add another case for `CLD_EXITED` here.  Right now you handle signal exits (like `ctrl+c`) with `CLD_KILLED` and abnormal exits with `CLD_DUMPED`.  This misses cases where `rootcanal` itself stops its own execution and returns an exit code with `CLD_EXITED`.\n\nI believe the conditional we would want to add should be: \n`(info.si_code \u003d\u003d CLD_EXITED \u0026\u0026 info.si_status !\u003d EXIT_SUCCESS) || ...`\nwhere means the process terminates with a failure exit code.  Well, terminated with a non-success, but this covers processes which use different failure exit codes to signal information to their callers (like `crosvm`).",
+      "parentUuid": "f0d68746_766537dd",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 68
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9954f4e_db1379d5",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T00:01:44Z",
+      "side": 1,
+      "message": "NIT:  The code is fine as-is, this is more of future-focused design thought.  Feel free to resolve this comment with no change.  \n\nMy thinking is that this new \"restart on crash\" behavior is somewhat an orthogonal concept to the existing \"restart when detecting an exit code\" behavior.  \n\nWhat do you think about swapping from using `std::optional` to signal this new behavior we use a separate boolean variable?  \n\nThe code mostly stays the same, but if in the future we add other sentinel values or some interaction between this one and exit codes then there is less to untangle for that development.  Also, the intermediate variable gives another chance to add clarity with its name to future developers about the this new behavior beyond its existence as with the `std::optional`.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5df146_eb0b0c23",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T00:01:44Z",
+      "side": 1,
+      "message": "What do you think about swapping the sentinel value to something more expressive and clear to users/future developers than `*`?  The exit code argument itself is already not particularly obvious, so I would rather we move towards clarity.\n\nAt a quick glance I can guess at `*` meaning something to do with wildcards. Without the context from the CL I have to look at the code and either see the comment in `root_canal.cpp`, or trace it all the way to the conditional in `ShouldRestartProcess` then derive the meaning from the boolean expression.  There is even some discussion over the contents of that conditional here in the CL.  \n \nSince the only thing we need to do is avoid integers so we do not clash with any possible exit codes, what if we just use a decent length string that states the intent obviously?  `RESTART_WHEN_NOT_EXIT_SUCCESS` or anything else that is a clear sentinel value for the behavior.  Users are not intended to interact with `process_restarter`, so there is no particular need for keeping its interface short and succinct.",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b78e90_68e9d14d",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T00:01:44Z",
+      "side": 1,
+      "message": "You will want to test to make sure we are still getting `rootcanal` logs as expected.  When we originally created this we were specifically designing around `crosvm`, which has another process that gathers up logs and gets them into the `launcher.log` file.  \n\nI do not remember all the details discussed at the time, but it is possible this could cause issues with the output or levels of the logs running as an intermediate process running `rootcanal`.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 65
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59bfbc9_54cac1f3",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T00:01:44Z",
+      "side": 1,
+      "message": "I really like to swap to `argv[0]` for the output, much cleaner!\n\nNIT:  can we swap the syntax to the more standard `man`-page style of `{\u003crestart_exit_code\u003e | *}` for a required parameters with mutually exclusive options?  Typically `[]` are used for optional parameters and I worry someone might get confused.",
+      "range": {
+        "startLine": 85,
+        "startChar": 62,
+        "endLine": 86,
+        "endChar": 65
       },
       "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
