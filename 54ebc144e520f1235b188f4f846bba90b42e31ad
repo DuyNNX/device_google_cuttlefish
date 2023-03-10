@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b0577b0_ed554a6f",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-10T01:00:37Z",
+      "side": 1,
+      "message": "Sounds good to me, that change would encapsulate and improve on all of my comments regarding clarity!",
+      "parentUuid": "a17ad748_62678682",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 68
+      },
+      "revId": "54ebc144e520f1235b188f4f846bba90b42e31ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9954f4e_db1379d5",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 1
