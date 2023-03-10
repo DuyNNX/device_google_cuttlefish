@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629d0d9b_eff4aa3a",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-10T12:46:35Z",
+      "side": 1,
+      "message": "The specified config file does not exist.",
+      "range": {
+        "startLine": 117,
+        "startChar": 15,
+        "endLine": 117,
+        "endChar": 86
+      },
+      "revId": "beca968493407614a9d7bc98b690642742ccd705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
