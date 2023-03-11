@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1f41d9_f1603821",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-11T07:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04f49f0_dbd96bba",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d64014_3be41273",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78f620e_62929492",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-11T07:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9d64014_3be41273",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4af620_463f268f",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-11T00:53:49Z",
       "side": 1,
       "message": "This is what we are testing, and thus, I think the line 51 should be visible on the `*_test.cpp` file. How about running `cvd reset` in the initialization, `cvd stop` and `cvd reset` in something like `TearDown()`? \nhttps://stackoverflow.com/questions/26030700/unit-testing-c-setup-and-teardown",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4f843d_eca3d564",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-11T07:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4af620_463f268f",
       "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a92670_a1878c9e",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-11T07:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c517d38_f3fdf00e",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "912ecff7_e93ce493",
@@ -103,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4b54bb_8087695e",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-11T07:45:48Z",
+      "side": 1,
+      "message": "Done. Changed to C++ API.",
+      "parentUuid": "912ecff7_e93ce493",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fc16831_e004763b",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-03-11T00:53:49Z",
       "side": 1,
       "message": "Could we comment like:\n```\nCvdInstanceLocalTest is testing different flags with \"cvd acloud create --local-instance\"\n```",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a1e39b_8ba1ab73",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-11T07:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc16831_e004763b",
       "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
