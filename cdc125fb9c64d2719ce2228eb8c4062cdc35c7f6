@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04f49f0_dbd96bba",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "2023, I guess.",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d64014_3be41273",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "Please move these include lines between lines 23 and line 25.",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4af620_463f268f",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "This is what we are testing, and thus, I think the line 51 should be visible on the `*_test.cpp` file. How about running `cvd reset` in the initialization, `cvd stop` and `cvd reset` in something like `TearDown()`? \nhttps://stackoverflow.com/questions/26030700/unit-testing-c-setup-and-teardown",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478e7147_fd632a1b",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "Likewise, I think line 60 should be visible on the `*_test.cpp` file.",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c517d38_f3fdf00e",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "2023",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912ecff7_e93ce493",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "Could use `\u003cchrono\u003e` and/or `\u003crandom\u003e` to remove the build error:\n https://www.techiedelight.com/generate-random-numbers-cpp/\n\nIt\u0027s okay to be done in the next CL, too.",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc16831_e004763b",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "Could we comment like:\n```\nCvdInstanceLocalTest is testing different flags with \"cvd acloud create --local-instance\"\n```",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6a366c_a9aa7282",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-11T00:53:49Z",
+      "side": 1,
+      "message": "The guideline here says this line shouldn\u0027t be needed:\n https://engdoc.corp.google.com/eng/doc/devguide/testing/unit/best-practices.md?cl\u003dhead\u0026polyglot\u003dcpp#logic\n\nI guess we could simply do like this for each test:\n```\nSetCommand(\"cvd acloud create --local-instance --branch git_master  --build-target\"\n    \"cf_x86_64_phone-userdebug --system-branch git_master --system-build-id \"\n    \"9684420 --system-build-target aosp_x86_64-userdebug\");\n```\n\nWe still could have them share the initialization and the clean up part. \n\nAlso, would it be the \"naming\" part that made you choose `TEST_F` over `TEST_P`?",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
