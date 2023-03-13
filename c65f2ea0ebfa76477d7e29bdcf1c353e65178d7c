@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92255e06_0ba9be87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-03-13T06:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38309f6f_a49d3ee0",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "c65f2ea0ebfa76477d7e29bdcf1c353e65178d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82dc85d1_4402e39b",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Removed unnecessary detail from the comment.",
       "parentUuid": "82dc85d1_4402e39b",
+      "range": {
+        "startLine": 96,
+        "startChar": 51,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "c65f2ea0ebfa76477d7e29bdcf1c353e65178d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4490752_07779d3b",
+        "filename": "host/frontend/webrtc_operator/assets/js/server_connector.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-03-13T06:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f70e48_8f948350",
       "range": {
         "startLine": 96,
         "startChar": 51,
