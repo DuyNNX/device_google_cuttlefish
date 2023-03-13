@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3af9717_aa7126ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-13T03:40:42Z",
+      "side": 1,
+      "message": "The purpose of this change is to reduce `#ifdef ENFORCE_MAC80211_HWSIM`, to manage it easier.",
+      "revId": "90ccf7bbccf19b9a15f3b62979e6fb4dd56df247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

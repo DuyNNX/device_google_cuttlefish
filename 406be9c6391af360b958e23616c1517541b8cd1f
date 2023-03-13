@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d71caf_2cdf5301",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-13T03:40:42Z",
+      "side": 0,
+      "message": "Here\u0027s a duplicated code, but it\u0027s executed when we use openwrt based wifi only.\nhttps://source.corp.google.com/aosp-master/device/google/cuttlefish/host/commands/run_cvd/launch/open_wrt.cpp;l\u003d56-73\nhttps://b.corp.google.com/issues/265385259#comment2\n\nAbout supporting wifi for RISC-V someday, I\u0027m roughly considering some options regarding this code..\n- Leaving code from here?\n- Moving code into `qemu_manager`, not `crosvm_manager`?\n- Remove code from here, and add again when supporting wifi for risc-v is ready?\n\nHDYT? @jeongik@google.com",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
