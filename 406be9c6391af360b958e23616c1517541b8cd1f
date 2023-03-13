@@ -22,6 +22,30 @@
       },
       "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e182bc28_8ff275cb",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-13T12:40:00Z",
+      "side": 0,
+      "message": "I think the last option is a way to go. for a while, risc-v is running on top of qemu, so its wifi impl is based on virtwifi.\n\nthis line is necessary as temp solution only if crosvm supports risc-v, but crosvm doesn\u0027t support vhost-user in risc-v.\n\nQ1. qemu manager doesn\u0027t have this lines, doesn\u0027t it need it for virtwifi?\nQ2. in openwrt, these block always run regardless of tap device category which it uses(wifiap or wtap), should we if block for that?",
+      "parentUuid": "51d71caf_2cdf5301",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
