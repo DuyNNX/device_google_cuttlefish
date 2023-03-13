@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a666eb_92fd0f0e",
+        "filename": "host/libs/graphics_detector/vk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-13T20:39:42Z",
+      "side": 1,
+      "message": "Fixed the check for ycbcr sampler conversions. See https://android-review.googlesource.com/c/device/google/cuttlefish/+/2420004/8..12 . This was the cause of the stuck lavapipe.",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 75
+      },
+      "revId": "07d0d679fbea2ab52245f9fe0906b8f31ae91c3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
