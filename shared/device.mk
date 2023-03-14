@@ -687,3 +687,5 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/pci.ids:$(TARGET_COPY_OUT_VENDOR)/pci.ids
+
+PRODUCT_IMPORTABLE_PATHS += system/% system_ext/%
