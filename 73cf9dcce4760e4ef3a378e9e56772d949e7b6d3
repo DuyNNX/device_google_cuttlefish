@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa47f820_17f8548e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-03-14T16:45:31Z",
+      "side": 1,
+      "message": "The name is a little misleading now. This function repacks the super image, vendor boot image, and vendor dlkm image if called. Can you convey that idea with a new name?",
+      "range": {
+        "startLine": 488,
+        "startChar": 7,
+        "endLine": 488,
+        "endChar": 27
+      },
+      "revId": "73cf9dcce4760e4ef3a378e9e56772d949e7b6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b5139e_7ab7b51b",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-03-14T16:45:31Z",
+      "side": 1,
+      "message": "Why copy this? You can just extract it into the staging directory and build the repacked RD out of that staging dir.",
+      "range": {
+        "startLine": 584,
+        "startChar": 8,
+        "endLine": 588,
+        "endChar": 9
+      },
+      "revId": "73cf9dcce4760e4ef3a378e9e56772d949e7b6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a100925_e618ee3a",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-03-14T16:45:31Z",
+      "side": 1,
+      "message": "What happens if this Find invocation returns multiple file paths? I think there\u0027s a way to cap the number of files returned.",
+      "range": {
+        "startLine": 406,
+        "startChar": 26,
+        "endLine": 406,
+        "endChar": 34
+      },
+      "revId": "73cf9dcce4760e4ef3a378e9e56772d949e7b6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5647c7aa_bed9294b",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-03-14T16:45:31Z",
+      "side": 1,
+      "message": "What happens to the pre-existing ramdisk? For context, I\u0027m concerned the pre-existing ramdisk would get be pre-pended to the resulting ramdisk.",
+      "range": {
+        "startLine": 443,
+        "startChar": 33,
+        "endLine": 443,
+        "endChar": 45
+      },
+      "revId": "73cf9dcce4760e4ef3a378e9e56772d949e7b6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
