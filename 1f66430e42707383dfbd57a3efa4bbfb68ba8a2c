@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d216f6_8eba611f",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-03-14T16:15:29Z",
+      "side": 1,
+      "message": "nit - can you toss this function into the following patch - https://r.android.com/c/2476195/19. It\u0027s not used in this patch.",
+      "range": {
+        "startLine": 405,
+        "startChar": 5,
+        "endLine": 405,
+        "endChar": 20
+      },
+      "revId": "1f66430e42707383dfbd57a3efa4bbfb68ba8a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
