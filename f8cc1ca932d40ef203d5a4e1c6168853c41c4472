@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aede160_41deff0a",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-14T22:16:14Z",
+      "side": 1,
+      "message": "`#include \u003cctime\u003e` and move before line 16, I think. But.. what is this header file for? Would it be a leftover from the previous patch?",
+      "revId": "f8cc1ca932d40ef203d5a4e1c6168853c41c4472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d197df7_47d19e48",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-14T22:16:14Z",
+      "side": 1,
+      "message": "Is this TearDown() necessary?",
+      "revId": "f8cc1ca932d40ef203d5a4e1c6168853c41c4472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
