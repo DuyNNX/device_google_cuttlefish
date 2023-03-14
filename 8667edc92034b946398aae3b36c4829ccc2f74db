@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba400d6_345389a6",
+        "filename": "common/libs/security/gatekeeper_channel_windows.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de462755_3b965445",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e7353a_96b5c3ce",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-02T03:28:38Z",
       "side": 1,
       "message": "nit: this should be in a group above the `\u003ckeymaster/*\u003e` includes ([style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)) as part of the \"C++ standard library headers\" category above the \"Other libraries\u0027 .h files.\" category.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d1181b_86df1b8d",
+        "filename": "common/libs/security/keymaster_channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e7353a_96b5c3ce",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690ba3fe_c52c0b83",
+        "filename": "common/libs/security/keymaster_channel_windows.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Good call; converted to factory function.",
+      "parentUuid": "c289badc_b6d9ab28",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "131cf8d8_5e8a530e",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-02T03:28:38Z",
       "side": 1,
       "message": "nit: `override`",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b331a732_3f61ada4",
+        "filename": "common/libs/security/keymaster_channel_windows.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "131cf8d8_5e8a530e",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e944ab_24619589",
+        "filename": "host/commands/secure_env/keymaster_responder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Done already via presubmit but I guess it didn\u0027t catch these since the public/private lines weren\u0027t actually touched in the CL. Fixed.",
+      "parentUuid": "7ebb4a04_6f956afa",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b605b82d_2b800a1d",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b873e1_4eba23ed",
+        "filename": "host/commands/secure_env/secure_env_windows_lib.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b605b82d_2b800a1d",
+      "range": {
+        "startLine": 61,
+        "startChar": 69,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc705e2_a2f158a0",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-03-02T03:28:38Z",
       "side": 1,
       "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 76,
+        "startChar": 71,
+        "endLine": 76,
+        "endChar": 78
+      },
+      "revId": "8667edc92034b946398aae3b36c4829ccc2f74db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ee435d_36aca4c7",
+        "filename": "host/commands/secure_env/secure_env_windows_lib.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc705e2_a2f158a0",
       "range": {
         "startLine": 76,
         "startChar": 71,

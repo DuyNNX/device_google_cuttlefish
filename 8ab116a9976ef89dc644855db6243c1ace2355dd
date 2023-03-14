@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3fa17b_3bba42c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-03-14T23:13:21Z",
+      "side": 1,
+      "message": "Thanks, and sorry for the delay in getting back to this.",
+      "revId": "8ab116a9976ef89dc644855db6243c1ace2355dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
