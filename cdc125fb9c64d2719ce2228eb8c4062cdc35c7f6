@@ -123,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7e5bb7_6e4a5462",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-14T22:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478e7147_fd632a1b",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c517d38_f3fdf00e",
@@ -241,6 +259,24 @@
       "writtenOn": "2023-03-11T00:53:49Z",
       "side": 1,
       "message": "The guideline here says this line shouldn\u0027t be needed:\n https://engdoc.corp.google.com/eng/doc/devguide/testing/unit/best-practices.md?cl\u003dhead\u0026polyglot\u003dcpp#logic\n\nI guess we could simply do like this for each test:\n```\nSetCommand(\"cvd acloud create --local-instance --branch git_master  --build-target\"\n    \"cf_x86_64_phone-userdebug --system-branch git_master --system-build-id \"\n    \"9684420 --system-build-target aosp_x86_64-userdebug\");\n```\n\nWe still could have them share the initialization and the clean up part. \n\nAlso, would it be the \"naming\" part that made you choose `TEST_F` over `TEST_P`?",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335b001d_ca054b22",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-14T22:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6a366c_a9aa7282",
       "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
