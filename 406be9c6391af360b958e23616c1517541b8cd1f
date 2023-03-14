@@ -46,6 +46,30 @@
       },
       "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3413c6e_c2ab9f9e",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-14T01:34:19Z",
+      "side": 0,
+      "message": "Also I haven\u0027t fully understood about this but IMO,\n\nwe need this for qemu manager as well, there\u0027s also an existing TODO comment.\n```\nTODO(schuffelen): QEMU also needs this and this is not the best place for this code. Find a better place to put it.\n```\n\nAnd blocking is optional, but I prefer to block it since it seems it\u0027s related to cvd-wbr, and cvd-wifiap doesn\u0027t use it.",
+      "parentUuid": "e182bc28_8ff275cb",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
