@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee336351_35f0703c",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1994580
+      },
+      "writtenOn": "2023-03-14T15:14:25Z",
+      "side": 1,
+      "message": "this implies we don\u0027t import product/generic_system.mk (which you do in line 23)\nCan you please remove this line and line 35?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 78
+      },
+      "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
