@@ -22,6 +22,30 @@
       },
       "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c89c13_937d3710",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-03-14T15:18:26Z",
+      "side": 1,
+      "message": "I\u0027m fine with renaming this, but the intention of this block is that it is \u0027undoing\u0027 things that are set in generic_system, it\u0027s flagging how we diverge from it.\n\nIn any case, I cannot land this as-is just yet, without the ld/bcc change and the vNDK change. Even after those changes, the system boots, but will repeatedly fail as this starts zygote (and therefore ART) which is not ready.",
+      "parentUuid": "ee336351_35f0703c",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 78
+      },
+      "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
