@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c4c72b_950de870",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-15T21:26:31Z",
+      "side": 1,
+      "message": "Does this have a use somewhere later in the CL chain?  Currently it seems unused.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "5d61865dbe0d8264ba6ef807e253bf4b8d4df129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b113f862_64a3d9cf",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-15T21:26:31Z",
+      "side": 1,
+      "message": "This comment is just a question to check my understanding:\n\nIs this greater than 1 because we expect `cvd` plus at least one operation?  I am imagining the example under \"Cvd Server Handler Proxy Handler\n- What It Is and How It Works\" from go/cvd-proxy-handler",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "5d61865dbe0d8264ba6ef807e253bf4b8d4df129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
