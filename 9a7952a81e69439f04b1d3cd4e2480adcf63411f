@@ -63,6 +63,30 @@
       },
       "revId": "9a7952a81e69439f04b1d3cd4e2480adcf63411f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9916a4af_5b4857f1",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-15T23:58:56Z",
+      "side": 1,
+      "message": "i thought rootcanal_data_port to match the parameter name.",
+      "parentUuid": "2edb070a_0ad3722a",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "9a7952a81e69439f04b1d3cd4e2480adcf63411f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
