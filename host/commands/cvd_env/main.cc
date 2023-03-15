@@ -23,20 +23,13 @@
 #include <grpcpp/ext/proto_server_reflection_plugin.h>
 #include <grpcpp/grpcpp.h>
 #include <test/cpp/util/grpc_tool.h>
+#include <test/cpp/util/test_config.h>
 
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 using grpc::InsecureChannelCredentials;
-
-DECLARE_string(call_creds);
-
-namespace grpc {
-namespace testing {
-DECLARE_bool(l);
-}  // namespace testing
-}  // namespace grpc
 
 namespace cuttlefish {
 namespace {
@@ -55,15 +48,33 @@ class InsecureCliCredentials final : public grpc::testing::CliCredentials {
   const grpc::string GetCredentialUsage() const override { return ""; }
 };
 
+std::vector<char*> ConvertToCharVec(const std::vector<std::string>& str_vec) {
+  std::vector<char*> char_vec;
+  char_vec.reserve(str_vec.size());
+  for (const auto& str : str_vec) {
+    char_vec.push_back(const_cast<char*>(str.data()));
+  }
+  return char_vec;
+}
+
+void RunGrpcCommand(std::vector<std::string> arguments,
+                    std::stringstream& output_stream) {
+  int grpc_cli_argc = arguments.size();
+  auto new_arguments = ConvertToCharVec(arguments);
+  char** grpc_cli_argv = &new_arguments[0];
+
+  grpc::testing::InitTest(&grpc_cli_argc, &grpc_cli_argv, true);
+  grpc::testing::GrpcToolMainLib(
+      grpc_cli_argc, (const char**)grpc_cli_argv, InsecureCliCredentials(),
+      std::bind(PrintStream, &output_stream, std::placeholders::_1));
+}
+
 std::vector<std::string> GetServiceList(const std::string& server_address) {
   std::vector<std::string> service_list;
   std::stringstream output_stream;
 
-  grpc::testing::FLAGS_l = false;
-  const char* new_argv[] = {"grpc_cli", "ls", server_address.c_str()};
-  grpc::testing::GrpcToolMainLib(
-      std::size(new_argv), new_argv, InsecureCliCredentials(),
-      std::bind(PrintStream, &output_stream, std::placeholders::_1));
+  std::vector<std::string> arguments{"grpc_cli", "ls", server_address};
+  RunGrpcCommand(arguments, output_stream);
 
   std::string service_name;
   while (std::getline(output_stream, service_name)) {
@@ -72,47 +83,107 @@ std::vector<std::string> GetServiceList(const std::string& server_address) {
     }
     service_list.emplace_back(service_name);
   }
+
   return service_list;
 }
 
-std::vector<std::string> CandidateServices(
+Result<std::string> GetServerAddress(
     const std::vector<std::string>& server_address_list,
     const std::string& service_name) {
   std::vector<std::string> candidates;
-
   for (const auto& server_address : server_address_list) {
-    for (auto& s : GetServiceList(server_address)) {
-      if (android::base::EndsWith(s, service_name)) {
+    for (auto& full_service_name : GetServiceList(server_address)) {
+      if (android::base::EndsWith(full_service_name, service_name)) {
         candidates.emplace_back(server_address);
         break;
       }
     }
   }
 
-  return candidates;
+  CF_EXPECT(candidates.size() > 0, service_name + " is not found.");
+  CF_EXPECT(candidates.size() < 2, service_name + " is ambiguous.");
+
+  return candidates[0];
 }
 
-std::string CallMethod(const std::string& server_address,
-                       const std::string& service_name,
-                       const std::string& method_name,
-                       const std::string& proto_text_format) {
-  std::stringstream output_stream;
-  const std::string formatted_method_name = service_name + "/" + method_name;
-  const char* new_argv[] = {"grpc_cli", "call", server_address.c_str(),
-                            formatted_method_name.c_str(),
-                            proto_text_format.c_str()};
+Result<std::string> GetFullServiceName(const std::string& server_address,
+                                       const std::string& service_name) {
+  std::vector<std::string> candidates;
+  for (auto& full_service_name : GetServiceList(server_address)) {
+    if (android::base::EndsWith(full_service_name, service_name)) {
+      candidates.emplace_back(full_service_name);
+    }
+  }
 
-  GrpcToolMainLib(
-      std::size(new_argv), new_argv, InsecureCliCredentials(),
-      std::bind(PrintStream, &output_stream, std::placeholders::_1));
+  CF_EXPECT(candidates.size() > 0, service_name + " is not found.");
+  CF_EXPECT(candidates.size() < 2, service_name + " is ambiguous.");
 
-  return output_stream.str();
+  return candidates[0];
+}
+
+Result<std::string> GetFullMethodName(const std::string& server_address,
+                                      const std::string& service_name,
+                                      const std::string& method_name) {
+  const auto& full_service_name =
+      CF_EXPECT(GetFullServiceName(server_address, service_name));
+  return full_service_name + "/" + method_name;
+}
+
+void DistinguishOptionArgs(std::vector<std::string>& option_args,
+                           std::vector<std::string>& non_option_args,
+                           const std::vector<std::string>& args) {
+  for (const auto& arg : args) {
+    if (arg[0] == '-') {
+      option_args.push_back(arg);
+    } else {
+      non_option_args.push_back(arg);
+    }
+  }
 }
 
 Result<void> HandleLsCmd(const std::vector<std::string>& server_address_list,
                          const std::vector<std::string>& args) {
-  // TODO(b/264201498)
-  LOG(INFO) << "TODO(b/264201498)";
+  std::vector<std::string> option_args;
+  std::vector<std::string> non_option_args;
+  DistinguishOptionArgs(option_args, non_option_args, args);
+
+  CF_EXPECT(non_option_args.size() > 0, "need to specify a service name");
+  CF_EXPECT(non_option_args.size() < 3, "too much arguments");
+
+  // TODO(b/264201498): Support the case without any given arguments.
+  std::vector<std::string> grpc_arguments{"grpc_cli", "ls"};
+  switch (non_option_args.size()) {
+    case 1: {
+      const auto& service_name = non_option_args[0];
+
+      const auto& server_address =
+          CF_EXPECT(GetServerAddress(server_address_list, service_name));
+      grpc_arguments.push_back(server_address);
+      const auto& full_service_name =
+          CF_EXPECT(GetFullServiceName(server_address, service_name));
+      grpc_arguments.push_back(full_service_name);
+      break;
+    }
+    case 2: {
+      const auto& service_name = non_option_args[0];
+      const auto& method_name = non_option_args[1];
+
+      const auto& server_address =
+          CF_EXPECT(GetServerAddress(server_address_list, service_name));
+      grpc_arguments.push_back(server_address);
+      const auto& full_method_name = CF_EXPECT(
+          GetFullMethodName(server_address, service_name, method_name));
+      grpc_arguments.push_back(full_method_name);
+      break;
+    }
+  }
+  grpc_arguments.insert(grpc_arguments.end(), option_args.begin(),
+                        option_args.end());
+
+  std::stringstream output_stream;
+  RunGrpcCommand(grpc_arguments, output_stream);
+  std::cout << output_stream.str();
+
   return {};
 }
 
@@ -125,28 +196,45 @@ Result<void> HandleTypeCmd(const std::vector<std::string>& server_address_list,
 
 Result<void> HandleCallCmd(const std::vector<std::string>& server_address_list,
                            const std::vector<std::string>& args) {
-  CF_EXPECT(args.size() >= 3,
+  std::vector<std::string> option_args;
+  std::vector<std::string> non_option_args;
+  DistinguishOptionArgs(option_args, non_option_args, args);
+
+  CF_EXPECT(non_option_args.size() > 2,
             "need to specify a service name, a method name, and text-formatted "
             "proto");
+  CF_EXPECT(non_option_args.size() < 4, "too much arguments");
 
-  const auto& service_name = args[0];
-  const auto& method_name = args[1];
-  // TODO(b/265384449): support more input options.
-  const auto& proto_text_format = args[2];
-  const auto& candidates = CandidateServices(server_address_list, service_name);
+  // TODO(b/265384449): support the case without text-formatted proto.
+  std::vector<std::string> grpc_arguments{"grpc_cli", "call"};
+  switch (non_option_args.size()) {
+    case 3: {
+      const auto& service_name = non_option_args[0];
+      const auto& method_name = non_option_args[1];
+      const auto& proto_text_format = non_option_args[2];
 
-  CF_EXPECT(candidates.size() != 0, service_name + "." + method_name + "(" +
-                                        proto_text_format + ") is not found");
-  CF_EXPECT(candidates.size() < 2, service_name + " is ambiguous.");
+      const auto& server_address =
+          CF_EXPECT(GetServerAddress(server_address_list, service_name));
+      grpc_arguments.push_back(server_address);
+      const auto& full_method_name = CF_EXPECT(
+          GetFullMethodName(server_address, service_name, method_name));
+      grpc_arguments.push_back(full_method_name);
+      grpc_arguments.push_back(proto_text_format);
+      break;
+    }
+  }
+  grpc_arguments.insert(grpc_arguments.end(), option_args.begin(),
+                        option_args.end());
 
-  std::cout << CallMethod(candidates[0], service_name, method_name,
-                          proto_text_format);
+  std::stringstream output_stream;
+  RunGrpcCommand(grpc_arguments, output_stream);
+  std::cout << output_stream.str();
+
   return {};
 }
 
 Result<void> CvdEnvMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
-  FLAGS_call_creds = "none";
   CF_EXPECT(argc >= 3, " need to specify a receiver and a command");
 
   const auto& receiver = argv[1];
