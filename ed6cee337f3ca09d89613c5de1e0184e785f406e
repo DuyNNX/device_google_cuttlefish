@@ -22,6 +22,30 @@
       },
       "revId": "ed6cee337f3ca09d89613c5de1e0184e785f406e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1336e538_31965d1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T21:19:57Z",
+      "side": 1,
+      "message": "Thank you for the review! For the `fruit::Annotation`, I will modify the code accordingly. \n\nFor the `PipeConnectionPair`, they are not the read and write ends of the same FIFO. I guess they are two separate files. The host holds the read end of the first file, and the write and end of the second file. Then, the guest holds the write end of the first file and the read end of the second file:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch/streamer.cpp;l\u003d152;drc\u003d7884e551eb6f054c86bf7dbf138a2351104e2414?q\u003dconfui_in_fd\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2F\u0026start\u003d1",
+      "parentUuid": "5357d868_ec9cf249",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "ed6cee337f3ca09d89613c5de1e0184e785f406e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
