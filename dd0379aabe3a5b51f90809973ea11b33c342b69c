@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f3d85a_2f953a68",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T22:31:18Z",
+      "side": 1,
+      "message": "The function returns a member data. At the time of the design, I thought that it might be, in the future, possible that we repaint part of the frame. (e.g. prompt text) Or, the contents of the frame could slightly change in the given session. Thus, I was thinking about reusing one framebuffer within a session.",
+      "parentUuid": "745cad25_ff9fca00",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 7
+      },
+      "revId": "dd0379aabe3a5b51f90809973ea11b33c342b69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f17e2705_b1ac033e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd282b0_7a2510a7",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T22:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f17e2705_b1ac033e",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "dd0379aabe3a5b51f90809973ea11b33c342b69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c32b64_d078815c",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-23T01:04:52Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Build Warnings: parameter \u0027from_guest_fd\u0027 is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    parameter \u0027from_guest_fd\u0027 is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]\n      static HostServer host_server{host_mode_ctrl, host_renderer, from_guest_fd,\n                                                                   ^\n                                                                   std::move(   )\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P50439122/targets/aosp_arm64-userdebug_tidy, but may also be present on other builds.",
+      "range": {
+        "startLine": 68,
+        "startChar": 64,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "dd0379aabe3a5b51f90809973ea11b33c342b69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503fa392_a4c23ec1",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T22:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c32b64_d078815c",
       "range": {
         "startLine": 68,
         "startChar": 64,
