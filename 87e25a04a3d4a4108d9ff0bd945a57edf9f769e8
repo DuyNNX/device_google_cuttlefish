@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6572a0_279175c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-15T15:38:34Z",
+      "side": 1,
+      "message": "Can you patch qemu_manager.cpp as well?",
+      "revId": "87e25a04a3d4a4108d9ff0bd945a57edf9f769e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
