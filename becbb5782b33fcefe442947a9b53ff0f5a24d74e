@@ -16,6 +16,24 @@
       "message": "Feel free to keep the behavior as is, but I personally think duplicate instance numbers should be an error case.  \n\nIn my mind I do not see a positive use-case other than saving a little hassle correcting a command invocation.  However, I imagine the negative case of a typo on one of the instance numbers being more difficult to discover since we quietly adjust the user-input.  \n\nI saw in chat you mentioned the implementation detail about checking the number of instances versus the number of flag values, but:  \n- If we agree it is a failure case we have a chance to more accurately express the error here\n- That is an implementation detail which could perhaps change in the future and then it is non-obvious we were relying on it\n\n\nAll that said, if we decide to stick with the current logic of ignoring duplicates, can we add a log entry to provide some form of feedback about it?",
       "revId": "becbb5782b33fcefe442947a9b53ff0f5a24d74e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9416b5d_c5bdc809",
+        "filename": "host/libs/config/instance_nums.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T18:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648335c3_863f23b8",
+      "revId": "becbb5782b33fcefe442947a9b53ff0f5a24d74e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
