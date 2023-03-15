@@ -22,6 +22,30 @@
       },
       "revId": "467aec92304f404a4133f105b8118990464e027d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6075459d_9b7cece2",
+        "filename": "host/commands/cvd/flag.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T16:05:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f243cae_a22ae384",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 60
+      },
+      "revId": "467aec92304f404a4133f105b8118990464e027d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
