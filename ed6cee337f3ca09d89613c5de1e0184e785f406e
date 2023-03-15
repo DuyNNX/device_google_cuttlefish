@@ -46,6 +46,30 @@
       },
       "revId": "ed6cee337f3ca09d89613c5de1e0184e785f406e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a04ddc4_01983e27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-15T21:22:49Z",
+      "side": 1,
+      "message": "A similar application of such cases seem to be here:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/secure_env/secure_env.cpp;l\u003d230;bpv\u003d0\n\nIt looks like the two are simply passed in in-order. I guess it could be justified to use `PipeConnectionPair` locally not to confuse the order. (Actually, I still have the bad memory of confusing the order and spent days on a weird error.)",
+      "parentUuid": "1336e538_31965d1c",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "ed6cee337f3ca09d89613c5de1e0184e785f406e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
