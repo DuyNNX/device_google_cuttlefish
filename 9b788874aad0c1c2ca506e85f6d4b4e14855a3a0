@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a552de_985e93b0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T00:04:17Z",
+      "side": 1,
+      "message": "does pica run per each cuttlefish instance?\nif so, you need to set pica uci port dynamically based on instance number to avoid port conflicts as rootcanal does.",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 41
+      },
+      "revId": "9b788874aad0c1c2ca506e85f6d4b4e14855a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb4df57_360eedde",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T00:04:17Z",
+      "side": 1,
+      "message": "nits: unused block.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "9b788874aad0c1c2ca506e85f6d4b4e14855a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
