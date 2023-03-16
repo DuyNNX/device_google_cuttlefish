@@ -87,6 +87,30 @@
       },
       "revId": "9a7952a81e69439f04b1d3cd4e2480adcf63411f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0094aea2_afe02dcf",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-16T00:01:15Z",
+      "side": 1,
+      "message": "The thing is I use `-data_port` to be generic with the different type of packet that would transit through this parameter. In the case of the UWB it will be the UCI packet and in case of the Bluetooth it would be the HCI packet. I am not sure that change the name from `rootcanal_hci_port` to `rootcanal_data_port` is what we want here since it is explicitly the hci port that need to flow through the data parameter.",
+      "parentUuid": "9916a4af_5b4857f1",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "9a7952a81e69439f04b1d3cd4e2480adcf63411f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
