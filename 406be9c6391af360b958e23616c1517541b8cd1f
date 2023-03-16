@@ -70,6 +70,30 @@
       },
       "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a30938c_8d9e6787",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T15:07:31Z",
+      "side": 0,
+      "message": "NVM, for Q2, it checks wifi_tap-\u003eIsOpen(), so this code never runs if mac80211_hwsim is used. so can we just remove it when the flag is gone? (so just leave comment until that moment not to forget removing it.)\n\n@schuffelen@google.com, do we need code below for qemu?",
+      "parentUuid": "e3413c6e_c2ab9f9e",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
