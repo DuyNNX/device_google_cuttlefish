@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38a7f647_e19c6bc4",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-03-16T04:39:09Z",
+      "side": 1,
+      "message": "minor comment. you may ignore) add an overloaded API that doesn\u0027t take output_stream and prints the result to stdout?",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5827f07_50964f4a",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-03-16T04:39:09Z",
+      "side": 1,
+      "message": "```\nconst auto\u0026 service_name \u003d non_option_args[0];\nconst auto\u0026 server_address \u003d CF_EXPECT(GetServerAddress(server_address_list, service_name));\ngrpc_arguments.push_back(server_address);\n\nif (non_option_args.size() \u003e 1) {\n    const auto\u0026 method_name \u003d non_option_args[1];\n    const auto\u0026 full_method_name \u003d CF_EXPECT(\n        GetFullMethodName(server_address, service_name, method_name));\n    grpc_arguments.push_back(full_method_name);\n} else {\n    const auto\u0026 full_service_name \u003d\n        CF_EXPECT(GetFullServiceName(server_address, service_name));\n    grpc_arguments.push_back(full_service_name);\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcc86220_1b9fd1f2",
         "filename": "host/commands/cvd_env/main.cc",
         "patchSetId": 5
@@ -14,6 +60,29 @@
       "writtenOn": "2023-03-16T04:28:23Z",
       "side": 1,
       "message": "I thought that `cvd env cvd-1 ls` without any following arguments should call run multiple command to print output from all server_address from the list. Does this look good to you? @jeongik@google.com",
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eca5544_33bb824f",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-03-16T04:39:09Z",
+      "side": 1,
+      "message": "many",
+      "range": {
+        "startLine": 219,
+        "startChar": 45,
+        "endLine": 219,
+        "endChar": 50
+      },
       "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -31,6 +100,29 @@
       "writtenOn": "2023-03-16T04:28:23Z",
       "side": 1,
       "message": "TODO comment is the reason for making switch statement though we don\u0027t need it in current logic.",
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f4b959_692dc3ce",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-03-16T04:39:09Z",
+      "side": 1,
+      "message": "Q) why do we need switch here? we can add later when needed.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 13
+      },
       "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
