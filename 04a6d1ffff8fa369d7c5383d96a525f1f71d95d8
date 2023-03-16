@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3e933a_36655a25",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T07:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2434da47_26e3e85e",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79f52255_a3c4a279",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T07:14:20Z",
       "side": 1,
       "message": "new_arguments.data() for the case that new_arguments is empty.",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99eb8fd4_c8db5ec0",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T07:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f52255_a3c4a279",
       "range": {
         "startLine": 64,
         "startChar": 25,
@@ -141,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b05ab3e_78718ae2",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T07:41:01Z",
+      "side": 1,
+      "message": "I removed DistinguishOptionArgs and the logic is in CvdEnvMain now.",
+      "parentUuid": "e12ede03_86601020",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 63
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e038561_38e97865",
@@ -154,6 +226,30 @@
       "writtenOn": "2023-03-16T07:14:20Z",
       "side": 1,
       "message": "it looks like every handler does that, how about doing that in CvdEnvMain?",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 60
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af8acf8_0792d642",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T07:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e038561_38e97865",
       "range": {
         "startLine": 206,
         "startChar": 2,
