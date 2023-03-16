@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "233b1e43_bd18291b",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T07:23:49Z",
+      "side": 1,
+      "message": "It\u0027s supported from c++20. Shall we change c++ version?",
+      "parentUuid": "dcaf259a_8d8566ed",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 21
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12ede03_86601020",
         "filename": "host/commands/cvd_env/main.cc",
         "patchSetId": 6
