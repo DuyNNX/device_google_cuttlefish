@@ -26,6 +26,7 @@
 #include <type_traits>
 
 #include <android-base/logging.h>
+#include <fruit/fruit.h>
 
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_fd.h"
@@ -50,6 +51,28 @@ class ScreenConnector : public ScreenConnectorInfo,
                 "ProcessedFrameType should inherit ScreenConnectorFrameInfo");
 
   using FrameMultiplexer = ScreenConnectorInputMultiplexer<ProcessedFrameType>;
+
+  INJECT(ScreenConnector(WaylandScreenConnector& sc_android_src,
+                         HostModeCtrl& host_mode_ctrl))
+      : sc_android_src_(sc_android_src),
+        host_mode_ctrl_{host_mode_ctrl},
+        on_next_frame_cnt_{0},
+        render_confui_cnt_{0},
+        sc_frame_multiplexer_{host_mode_ctrl_} {
+    if (!sc_android_src_) {
+      LOG(FATAL) << "Failed to create WaylandScreenConnector";
+    }
+    auto config = cuttlefish::CuttlefishConfig::Get();
+    if (!config) {
+      LOG(FATAL) << "CuttlefishConfig is not available.";
+    }
+    auto instance = config->ForDefaultInstance();
+    if (instance.gpu_mode() != cuttlefish::kGpuModeDrmVirgl &&
+        instance.gpu_mode() != cuttlefish::kGpuModeGfxStream &&
+        instance.gpu_mode() != cuttlefish::kGpuModeGuestSwiftshader) {
+      LOG(FATAL) << "Invalid gpu mode: " << instance.gpu_mode();
+    }
+  }
 
   /**
    * This is the type of the callback function WebRTC is supposed to provide
@@ -95,7 +118,7 @@ class ScreenConnector : public ScreenConnectorInfo,
     callback_from_streamer_ = std::move(frame_callback);
     streamer_callback_set_cv_.notify_all();
 
-    sc_android_src_->SetFrameCallback(
+    sc_android_src_.SetFrameCallback(
         [this](std::uint32_t display_number, std::uint32_t frame_w,
                std::uint32_t frame_h, std::uint32_t frame_stride_bytes,
                std::uint8_t* frame_bytes) {
@@ -125,7 +148,7 @@ class ScreenConnector : public ScreenConnectorInfo,
   }
 
   void SetDisplayEventCallback(DisplayEventCallback event_callback) {
-    sc_android_src_->SetDisplayEventCallback(std::move(event_callback));
+    sc_android_src_.SetDisplayEventCallback(std::move(event_callback));
   }
 
   /* returns the processed frame that also includes meta-info such as success/fail
@@ -167,17 +190,10 @@ class ScreenConnector : public ScreenConnectorInfo,
   }
 
  protected:
-  ScreenConnector(std::unique_ptr<WaylandScreenConnector>&& impl,
-                  HostModeCtrl& host_mode_ctrl)
-      : sc_android_src_{std::move(impl)},
-        host_mode_ctrl_{host_mode_ctrl},
-        on_next_frame_cnt_{0},
-        render_confui_cnt_{0},
-        sc_frame_multiplexer_{host_mode_ctrl_} {}
   ScreenConnector() = delete;
 
  private:
-  std::unique_ptr<WaylandScreenConnector> sc_android_src_;
+  WaylandScreenConnector& sc_android_src_;
   HostModeCtrl& host_mode_ctrl_;
   unsigned long long int on_next_frame_cnt_;
   unsigned long long int render_confui_cnt_;
