@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2434da47_26e3e85e",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T07:14:20Z",
+      "side": 1,
+      "message": "c_str",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f52255_a3c4a279",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T07:14:20Z",
+      "side": 1,
+      "message": "new_arguments.data() for the case that new_arguments is empty.",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcaf259a_8d8566ed",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T07:14:20Z",
+      "side": 1,
+      "message": "arg.starts_with(\u0027-\u0027)",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 21
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e038561_38e97865",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T07:14:20Z",
+      "side": 1,
+      "message": "it looks like every handler does that, how about doing that in CvdEnvMain?",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 60
+      },
+      "revId": "04a6d1ffff8fa369d7c5383d96a525f1f71d95d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
