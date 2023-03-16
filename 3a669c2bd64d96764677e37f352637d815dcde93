@@ -471,6 +471,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f15227_2d3e4541",
+        "filename": "host/commands/cvd/proto/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "I don\u0027t know why I missed this comment in patch5. Thanks for the explanation.",
+      "parentUuid": "b6306103_d118b4ee",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf0de5a_7915ee24",
@@ -532,6 +556,30 @@
       "side": 1,
       "message": "Disagree with this, the [Google Copyright Notice Usage](https://opensource.google/documentation/reference/copyright) page says to keep the original year.\n\n\u003e the year the file was created in full numeric form (e.g., 2010); don\u0027t change this if you edit, move, or copy the file.",
       "parentUuid": "4b427f87_422458c2",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3a669c2bd64d96764677e37f352637d815dcde93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df981493_b766c62b",
+        "filename": "host/commands/cvd/proto/internal_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c2f127_eb91a438",
       "range": {
         "startLine": 1,
         "startChar": 13,

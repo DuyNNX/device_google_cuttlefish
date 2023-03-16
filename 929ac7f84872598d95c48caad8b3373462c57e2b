@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cee6a79_202adffe",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb65f5cb_54578756",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "929ac7f84872598d95c48caad8b3373462c57e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b7380f_f82b108e",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-13T22:17:09Z",
       "side": 1,
       "message": "nit: `chmod -x` this file? Doesn\u0027t look like it should be executable.",
+      "revId": "929ac7f84872598d95c48caad8b3373462c57e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2913663e_df26a1c2",
+        "filename": "host/commands/cvd/proto/internal_config.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "These 2 proto files were copied from original alcoud, and they are executable in the original directory already.\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/proto/\n\nI am removing the executable attribute.",
+      "parentUuid": "51b7380f_f82b108e",
       "revId": "929ac7f84872598d95c48caad8b3373462c57e2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd175743_5f746223",
+        "filename": "host/commands/cvd/proto/internal_config.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7722a692_16093e83",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "929ac7f84872598d95c48caad8b3373462c57e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7e65eeb_85ccc958",
@@ -81,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b95507_73ba29d1",
+        "filename": "host/commands/cvd/proto/user_config.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "These 2 proto files were copied from original alcoud, and they are executable in the original directory already.\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/proto/\n\nI am removing the executable attribute.",
+      "parentUuid": "c7e65eeb_85ccc958",
+      "revId": "929ac7f84872598d95c48caad8b3373462c57e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78989752_b0b33edb",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-03-13T22:17:09Z",
       "side": 1,
       "message": "Copyright year should still be 2016 based on the [original file](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/proto/user_config.proto;l\u003d1;drc\u003d3f478b71a9200c296fd1218deff9d2e6ebf2c762).\n\nFrom the [Google Copyright Notice Usage](https://opensource.google/documentation/reference/copyright)\n\n\u003e the year the file was created in full numeric form (e.g., 2010); don\u0027t change this if you edit, move, or copy the file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "929ac7f84872598d95c48caad8b3373462c57e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e090ecfe_1ba96572",
+        "filename": "host/commands/cvd/proto/user_config.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T05:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78989752_b0b33edb",
       "range": {
         "startLine": 1,
         "startChar": 13,
