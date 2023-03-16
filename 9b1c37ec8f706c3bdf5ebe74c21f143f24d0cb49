@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc86220_1b9fd1f2",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T04:28:23Z",
+      "side": 1,
+      "message": "I thought that `cvd env cvd-1 ls` without any following arguments should call run multiple command to print output from all server_address from the list. Does this look good to you? @jeongik@google.com",
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fc4833_91a548dc",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T04:28:23Z",
+      "side": 1,
+      "message": "TODO comment is the reason for making switch statement though we don\u0027t need it in current logic.",
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
