@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1073cb9_eaaaf5f4",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-16T16:45:59Z",
+      "side": 1,
+      "message": "Won\u0027t work, needs an alternative solution",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
