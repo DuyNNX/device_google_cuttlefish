@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f00334dd_621e2f07",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T16:29:10Z",
+      "side": 1,
+      "message": "But there can be multiple instance groups. In that case, pica will run several times, and it causes port conflicts.\n\nIt happens as normal in arm64, because we don\u0027t use vm in that case. \n\nSo, I think it would be 7000+base_instance_num.",
+      "parentUuid": "f54f4597_eb7a627c",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 41
+      },
+      "revId": "9b788874aad0c1c2ca506e85f6d4b4e14855a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eb4df57_360eedde",
         "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
         "patchSetId": 2
