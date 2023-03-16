@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20defafc_1760e215",
+        "filename": "vsoc_arm64_only/phone/aosp_cf_fullmte.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-16T16:15:32Z",
+      "side": 1,
+      "message": "You can name it \"aosp_cf_arm64_phone_fullmte\". We are about to deprecate _only (it will become the default). For new targets I want to remove it preemptively.",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "fe8a9110dafccf79a33c2688bad3ba1a9dcfd3bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
