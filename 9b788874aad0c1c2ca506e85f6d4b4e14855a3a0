@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74e1da06_c8a61330",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-16T17:25:43Z",
+      "side": 1,
+      "message": "If I understand correctly it can have several instances per group and a lot of group.\n\nJust to confirm what you said, in that case we only want one instance of Pica per group. Is Pica started only once by group ?\n\nIndeed I need to handle the dynamic to avoid port conflict between the different groups.",
+      "parentUuid": "f00334dd_621e2f07",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 41
+      },
+      "revId": "9b788874aad0c1c2ca506e85f6d4b4e14855a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eb4df57_360eedde",
         "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
         "patchSetId": 2
