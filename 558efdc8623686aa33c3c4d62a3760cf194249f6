@@ -70,6 +70,29 @@
       },
       "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e09d18b_96395fc3",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-16T16:22:03Z",
+      "side": 1,
+      "message": "virgl is enabled now so this part of the comment can be dropped",
+      "range": {
+        "startLine": 75,
+        "startChar": 34,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
