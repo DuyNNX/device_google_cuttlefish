@@ -141,6 +141,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3aabaf_56f6f6e7",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T23:20:48Z",
+      "side": 1,
+      "message": "Move cmd_ to TEST body and changed Execute function with input parameter cmd_.",
+      "parentUuid": "478e7147_fd632a1b",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c517d38_f3fdf00e",
@@ -276,6 +294,24 @@
       "writtenOn": "2023-03-14T22:13:52Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "1a6a366c_a9aa7282",
+      "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e24567_aab01450",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T23:20:48Z",
+      "side": 1,
+      "message": "Changed Execute function with input parameter cmd_ and removed AddCommandFlag function.",
       "parentUuid": "1a6a366c_a9aa7282",
       "revId": "cdc125fb9c64d2719ce2228eb8c4062cdc35c7f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

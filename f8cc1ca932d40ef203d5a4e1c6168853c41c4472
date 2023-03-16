@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecc8667_3511d888",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T23:20:48Z",
+      "side": 1,
+      "message": "Removed \u003ctime.h\u003e. This is the leftover from previous patch that uses time function to seed random. Right now, we used C++ API to seed random.",
+      "parentUuid": "4aede160_41deff0a",
+      "revId": "f8cc1ca932d40ef203d5a4e1c6168853c41c4472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d197df7_47d19e48",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-14T22:16:14Z",
       "side": 1,
       "message": "Is this TearDown() necessary?",
+      "revId": "f8cc1ca932d40ef203d5a4e1c6168853c41c4472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea1e22b_590cb0a8",
+        "filename": "host/commands/cvd/unittests/server/local_instance_test.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-16T23:20:48Z",
+      "side": 1,
+      "message": "Removed TearDown() and moved the codes into Execution().",
+      "parentUuid": "8d197df7_47d19e48",
       "revId": "f8cc1ca932d40ef203d5a4e1c6168853c41c4472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
