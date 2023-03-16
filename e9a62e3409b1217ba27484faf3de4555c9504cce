@@ -16,6 +16,69 @@
       "message": "(friendly post weekend ping)",
       "revId": "e9a62e3409b1217ba27484faf3de4555c9504cce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ba7887_a760443f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-16T00:12:31Z",
+      "side": 1,
+      "message": "Sorry about the delay.",
+      "revId": "e9a62e3409b1217ba27484faf3de4555c9504cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0412f80_dbc19c94",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-16T00:12:31Z",
+      "side": 1,
+      "message": "Is it possible that SurfaceFlinger / DisplayManager could ever produce _too many_ displays? This could theoretically exit the loop early if SurfaceFlinger / DiplsayManager are still adding more displays, including ones that should fail the test.",
+      "range": {
+        "startLine": 399,
+        "startChar": 12,
+        "endLine": 402,
+        "endChar": 13
+      },
+      "revId": "e9a62e3409b1217ba27484faf3de4555c9504cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e453fcb_b69f9c42",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-16T00:12:31Z",
+      "side": 1,
+      "message": "Same issue as above for possibly losing too many displays. This actually seems more likely if the user tries to go from 3-\u003e2 displays, but in reality it ends up going from 3-\u003e1 displays.",
+      "range": {
+        "startLine": 448,
+        "startChar": 12,
+        "endLine": 450,
+        "endChar": 13
+      },
+      "revId": "e9a62e3409b1217ba27484faf3de4555c9504cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
