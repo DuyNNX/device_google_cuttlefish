@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1926962c_8e985fad",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T06:54:06Z",
+      "side": 1,
+      "message": "Done, with making a new function that returning string.",
+      "parentUuid": "38a7f647_e19c6bc4",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5827f07_50964f4a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T04:39:09Z",
       "side": 1,
       "message": "```\nconst auto\u0026 service_name \u003d non_option_args[0];\nconst auto\u0026 server_address \u003d CF_EXPECT(GetServerAddress(server_address_list, service_name));\ngrpc_arguments.push_back(server_address);\n\nif (non_option_args.size() \u003e 1) {\n    const auto\u0026 method_name \u003d non_option_args[1];\n    const auto\u0026 full_method_name \u003d CF_EXPECT(\n        GetFullMethodName(server_address, service_name, method_name));\n    grpc_arguments.push_back(full_method_name);\n} else {\n    const auto\u0026 full_service_name \u003d\n        CF_EXPECT(GetFullServiceName(server_address, service_name));\n    grpc_arguments.push_back(full_service_name);\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58e7919_e20aa494",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T06:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5827f07_50964f4a",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-16T04:39:09Z",
       "side": 1,
       "message": "many",
+      "range": {
+        "startLine": 219,
+        "startChar": 45,
+        "endLine": 219,
+        "endChar": 50
+      },
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1532a08c_730a223f",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T06:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eca5544_33bb824f",
       "range": {
         "startLine": 219,
         "startChar": 45,
@@ -141,6 +213,30 @@
       "side": 1,
       "message": "It\u0027s OK if you\u0027ll add more case in near future.",
       "parentUuid": "79f4b959_692dc3ce",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 13
+      },
+      "revId": "9b1c37ec8f706c3bdf5ebe74c21f143f24d0cb49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdcc8a32_50c7a7da",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-16T06:54:06Z",
+      "side": 1,
+      "message": "Though I\u0027ll add more cases, I removed switch statement in this change.",
+      "parentUuid": "7119be00_3ed5b0d3",
       "range": {
         "startLine": 223,
         "startChar": 2,
