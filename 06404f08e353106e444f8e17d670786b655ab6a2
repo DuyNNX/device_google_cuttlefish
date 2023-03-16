@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e87b91_bbaf0475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T14:53:44Z",
+      "side": 1,
+      "message": "a few nits.",
+      "revId": "06404f08e353106e444f8e17d670786b655ab6a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb2bd0e_d11c7104",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T14:53:44Z",
+      "side": 1,
+      "message": "const std::vector\u003cstd::string\u003e\u0026 as warning said.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "06404f08e353106e444f8e17d670786b655ab6a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a323bc4_dbcfedb3",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T14:53:44Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "06404f08e353106e444f8e17d670786b655ab6a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
