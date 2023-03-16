@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c5ff2c_96daebf9",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-16T17:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433ed4a2_008af828",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "5d61865dbe0d8264ba6ef807e253bf4b8d4df129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b113f862_64a3d9cf",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "`cvd` is included. Another assumption here was when only `cvd` is given, the client changes it to `cvd help`. I think, it should be done on the server side, though. I will change it accordingly.\n\nThe user can run, say, `fetch_cvd` or `acloud`, which are a symbolic link to `cvd`. In that case, `argv[0]` is `fetch_cvd` or `acloud`. At the moment, the client handles such cases. Eventually, the server will handle such cases as well, so the client is sending `argv[0]` altogether now.",
       "parentUuid": "b113f862_64a3d9cf",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "5d61865dbe0d8264ba6ef807e253bf4b8d4df129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b550bbc_2a96d0ca",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-16T17:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260e447a_b9d3727e",
       "range": {
         "startLine": 56,
         "startChar": 4,
