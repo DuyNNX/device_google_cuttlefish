@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c15cc75_2de8f16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2023-03-16T05:30:13Z",
+      "side": 1,
+      "message": "(This will need to wait for aosp/2492722 to be released in acloud.)",
+      "revId": "0c2880dbd7a5da755c3b39fe86441f0bb3c18e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
