@@ -159,6 +159,30 @@
       },
       "revId": "9a7952a81e69439f04b1d3cd4e2480adcf63411f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7563ee9_7e4c12c8",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-16T00:12:05Z",
+      "side": 1,
+      "message": "Got it! Thanks for clarification.",
+      "parentUuid": "349bd785_569af8e3",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "9a7952a81e69439f04b1d3cd4e2480adcf63411f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
