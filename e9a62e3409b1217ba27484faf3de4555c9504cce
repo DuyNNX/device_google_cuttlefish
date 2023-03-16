@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f620dba_15dbbefe",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-16T16:11:54Z",
+      "side": 1,
+      "message": "It is possible someone could introduce a SurfaceFlinger/DisplayManager bug that could do that. I suppose a particularly bad case would be if the bug caused them to remove exactly the same *too many* number of displays as the *too many* number added so that the \"final display state\" of this function still matched the \"original display state\". I guess at that point, we would expect (read \"hope\") that the test would become flaky and would not always happen to read the displays perfectly in the middle of processing the hotplugs. Unfortunately, I don\u0027t believe there is any kind of mechanism to check or track hotplug events through out the framework to see when \"the guest thinks it has fully settled\" and we are kind of stuck relying on timing :/",
+      "parentUuid": "a0412f80_dbc19c94",
+      "range": {
+        "startLine": 399,
+        "startChar": 12,
+        "endLine": 402,
+        "endChar": 13
+      },
+      "revId": "e9a62e3409b1217ba27484faf3de4555c9504cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e453fcb_b69f9c42",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-16T00:12:31Z",
       "side": 1,
       "message": "Same issue as above for possibly losing too many displays. This actually seems more likely if the user tries to go from 3-\u003e2 displays, but in reality it ends up going from 3-\u003e1 displays.",
+      "range": {
+        "startLine": 448,
+        "startChar": 12,
+        "endLine": 450,
+        "endChar": 13
+      },
+      "revId": "e9a62e3409b1217ba27484faf3de4555c9504cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1dcf2a_86a96bca",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-16T16:11:54Z",
+      "side": 1,
+      "message": "Ditto from comment above.",
+      "parentUuid": "4e453fcb_b69f9c42",
       "range": {
         "startLine": 448,
         "startChar": 12,
