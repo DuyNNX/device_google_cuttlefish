@@ -33,6 +33,24 @@
       "message": "I think the new order (local_recorder -\u003e display_handler) is crucial. It\u0027s not easy to notice, I guess. Could we add comments for that?",
       "revId": "219006e345eb24ae0a814ffd5359a339e15c7e51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90928d4_2aa6f193",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-17T20:53:49Z",
+      "side": 1,
+      "message": "Sure, though the ordering is enforced by `Streammer::Create` accepting a pointer argument to the local recorder now.",
+      "parentUuid": "d9b6a3dc_21da43b7",
+      "revId": "219006e345eb24ae0a814ffd5359a339e15c7e51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
