@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cd28e3_3201e11d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2023-03-17T05:38:57Z",
+      "side": 1,
+      "message": "I saw that you forked this into device/google/cuttlefish/shared/minidroid/BoardConfig.mk . I\u0027m not sure what that\u0027s for (is it like fvp_mini?), so I left it as is.",
+      "revId": "7dd52f0550fad07c97a4b3428028952be10b295d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
