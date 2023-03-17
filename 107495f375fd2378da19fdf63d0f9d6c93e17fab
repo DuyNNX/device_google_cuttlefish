@@ -46,6 +46,30 @@
       },
       "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e908d232_cca04ea1",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1550939
+      },
+      "writtenOn": "2023-03-17T11:19:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure you will \"boot further\". That JNI error may well be related to dexpreopt.\n\nIf you wish you can investigate b/270958097 (the reason why aosp/2458952 got reverted). It is confusing as the test failed on cuttlefish x86_64 while the change should only affect riscv64. If you find and fix the cause for the failure, you can temporarily reland aosp/2458952.",
+      "parentUuid": "b85799e1_94ab62b0",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
