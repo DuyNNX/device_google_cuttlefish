@@ -22,6 +22,30 @@
       },
       "revId": "aac2ab2c5d5fec8acc57d0fd743cb5b75480a419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4087a0dd_b260591c",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-17T18:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3919dd_0f7c59d7",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "aac2ab2c5d5fec8acc57d0fd743cb5b75480a419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
