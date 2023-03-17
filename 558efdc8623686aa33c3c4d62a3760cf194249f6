@@ -93,6 +93,30 @@
       },
       "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060e8ed5_d8524e98",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-03-17T03:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e09d18b_96395fc3",
+      "range": {
+        "startLine": 75,
+        "startChar": 34,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "558efdc8623686aa33c3c4d62a3760cf194249f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
