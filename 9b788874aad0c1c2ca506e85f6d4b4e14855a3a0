@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84b3586f_b47eef9f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-17T00:42:03Z",
+      "side": 1,
+      "message": "in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2491537, there is `instance.set_start_pica(is_first_instance);`\nis_first_instance means the first device in the group, so with the condition, only once pica instance is started.",
+      "parentUuid": "74e1da06_c8a61330",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 41
+      },
+      "revId": "9b788874aad0c1c2ca506e85f6d4b4e14855a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eb4df57_360eedde",
         "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
         "patchSetId": 2
