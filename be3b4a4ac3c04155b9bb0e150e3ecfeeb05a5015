@@ -70,6 +70,30 @@
       },
       "revId": "be3b4a4ac3c04155b9bb0e150e3ecfeeb05a5015",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8fa1ce_21a75fd9",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-03-17T21:20:04Z",
+      "side": 0,
+      "message": "Should have reacted earlier, missed the context 😕 \n\nYou should leave the cuttlefish options for link_port, link_ble_port for now. They configure the port for the respective link, ble_link connections in RootCanal. \n\nIt is fine however to remove the options that passed these links to bluetooth_connector since they are not used by the guest.\n\nI will do another change later to deprecated these options in rootcanal, but for now I would prefer that they have a known value.",
+      "parentUuid": "70c8bbd5_4796236d",
+      "range": {
+        "startLine": 33,
+        "startChar": 48,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "be3b4a4ac3c04155b9bb0e150e3ecfeeb05a5015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
