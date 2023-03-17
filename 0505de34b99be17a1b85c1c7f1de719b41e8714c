@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473121ae_8a82158f",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-17T00:51:01Z",
+      "side": 1,
+      "message": "My understanding is that `Stream::AddDisplay()` and `Stream::RecordDisplays()` are called in another threads. Is there a solid ground that the two thread would never access `impl_-\u003edislays_` data structure concurrently? Would this need to be surrounded by mutex/lock?",
+      "revId": "0505de34b99be17a1b85c1c7f1de719b41e8714c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
