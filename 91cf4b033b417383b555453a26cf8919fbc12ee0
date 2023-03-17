@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbab5fb2_1e1897c5",
+        "filename": "host/libs/graphics_detector/subprocess.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-17T23:57:30Z",
+      "side": 1,
+      "message": "Sorry, above line 19.",
+      "parentUuid": "bfef240f_71910c7c",
+      "revId": "91cf4b033b417383b555453a26cf8919fbc12ee0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc6bd619_dadad8a9",
         "filename": "host/libs/graphics_detector/subprocess.cpp",
         "patchSetId": 1
