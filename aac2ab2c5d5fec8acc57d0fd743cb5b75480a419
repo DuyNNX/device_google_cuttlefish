@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3919dd_0f7c59d7",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-17T02:05:07Z",
+      "side": 1,
+      "message": "This looks like it came out of `Get(...)` from below, but it\u0027s missing the `kGpuModeGfxstreamGuestAngle` line.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "aac2ab2c5d5fec8acc57d0fd743cb5b75480a419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
