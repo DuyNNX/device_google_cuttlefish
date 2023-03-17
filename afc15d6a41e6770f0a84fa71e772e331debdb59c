@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc0fba0_bedbedcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-17T19:31:46Z",
+      "side": 1,
+      "message": "Regardless of the build warnings, gtest requires `operator\u003c\u003c` in the `std` namespace. The function in concern is file static. `std` does not implement it, either.",
+      "revId": "afc15d6a41e6770f0a84fa71e772e331debdb59c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
