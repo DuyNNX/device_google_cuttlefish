@@ -172,6 +172,7 @@ class Streamer::Impl : public ServerConnectionObserver,
   std::unique_ptr<CameraStreamer> camera_streamer_;
   int registration_retries_left_ = kRegistrationRetries;
   int retry_interval_ms_ = kRetryFirstIntervalMs;
+  LocalRecorder* recorder_ = nullptr;
 };
 
 Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
@@ -246,6 +247,17 @@ std::shared_ptr<VideoSink> Streamer::AddDisplay(const std::string& label,
 
         for (auto& [_, client] : impl_->clients_) {
           client->AddDisplay(video_track, label);
+        }
+
+        if (impl_->recorder_) {
+          rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source2 =
+              source;
+          auto deleter = [](webrtc::VideoTrackSourceInterface* source) {
+            source->Release();
+          };
+          std::shared_ptr<webrtc::VideoTrackSourceInterface> source_shared(
+              source2.release(), deleter);
+          impl_->recorder_->AddDisplay(width, height, source_shared);
         }
 
         return std::shared_ptr<VideoSink>(
@@ -339,6 +351,7 @@ void Streamer::Unregister() {
 }
 
 void Streamer::RecordDisplays(LocalRecorder& recorder) {
+  CHECK(impl_->recorder_ == nullptr);
   for (auto& [key, display] : impl_->displays_) {
     rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source =
         display.source;
@@ -349,6 +362,7 @@ void Streamer::RecordDisplays(LocalRecorder& recorder) {
         source.release(), deleter);
     recorder.AddDisplay(display.width, display.height, source_shared);
   }
+  impl_->recorder_ = &recorder;
 }
 
 void Streamer::Impl::Register(std::weak_ptr<OperatorObserver> observer) {
