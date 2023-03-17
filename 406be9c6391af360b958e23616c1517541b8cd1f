@@ -94,6 +94,30 @@
       },
       "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90ba038_5808f7c9",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-17T22:29:49Z",
+      "side": 0,
+      "message": "This is mostly related to the size of the DHCP range available for the wifi network. Before [the wifi TAP devices were consolidated onto one DHCP segment](https://github.com/google/android-cuttlefish/commit/32dbcc175dd8435f4c09b719f9eb8b880eeaea33?diff\u003dsplit) it was easily possible to run out of DHCP addresses by resetting a device and having it re-negotiate a DHCP lease. Because the host image change that fixed that issue is already 3 years old, we can probably delete this code now.",
+      "parentUuid": "4a30938c_8d9e6787",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
