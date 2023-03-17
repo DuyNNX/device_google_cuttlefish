@@ -40,6 +40,11 @@ DEFINE_int32(console_out_fd,
 
 namespace cuttlefish {
 
+struct ConsolePipefdPair {
+    SharedFD pipefd_in;
+    SharedFD pipefd_out;
+};
+
 // Handles forwarding the serial console to a pseudo-terminal (PTY)
 // It receives a couple of fds for the console (could be the same fd twice if,
 // for example a socket_pair were used).
@@ -51,12 +56,10 @@ namespace cuttlefish {
 // protected by a mutex.
 class ConsoleForwarder {
  public:
-  ConsoleForwarder(std::string console_path, SharedFD console_in,
-                   SharedFD console_out, SharedFD console_log,
-                   SharedFD kernel_log)
+  ConsoleForwarder(std::string console_path, ConsolePipefdPair& console_pipefd_pair, 
+                    SharedFD console_log, SharedFD kernel_log)
       : console_path_(console_path),
-        console_in_(console_in),
-        console_out_(console_out),
+        console_pipefd_pair_(console_pipefd_pair),
         console_log_(console_log),
         kernel_log_(kernel_log) {}
   [[noreturn]] void StartServer() {
@@ -163,16 +166,17 @@ class ConsoleForwarder {
       }
 
       SharedFDSet read_set;
-      read_set.Set(console_out_);
+      read_set.Set(console_pipefd_pair_.pipefd_out);
       read_set.Set(client_fd);
 
       Select(&read_set, nullptr, nullptr, nullptr);
-      if (read_set.IsSet(console_out_)) {
+      if (read_set.IsSet(console_pipefd_pair_.pipefd_out)) {
         std::shared_ptr<std::vector<char>> buf_ptr = std::make_shared<std::vector<char>>(4096);
-        auto bytes_read = console_out_->Read(buf_ptr->data(), buf_ptr->size());
+        auto bytes_read = console_pipefd_pair_.pipefd_out->Read(
+            buf_ptr->data(), buf_ptr->size());
         // This is likely unrecoverable, so exit here
         CHECK(bytes_read > 0) << "Error reading from console output: "
-                              << console_out_->StrError();
+                              << console_pipefd_pair_.pipefd_out->StrError();
         buf_ptr->resize(bytes_read);
         EnqueueWrite(buf_ptr, console_log_);
         if (client_fd->IsOpen()) {
@@ -192,15 +196,14 @@ class ConsoleForwarder {
           client_fd->Close();
         } else {
           buf_ptr->resize(bytes_read);
-          EnqueueWrite(buf_ptr, console_in_);
+          EnqueueWrite(buf_ptr, console_pipefd_pair_.pipefd_in);
         }
       }
     }
   }
 
   std::string console_path_;
-  SharedFD console_in_;
-  SharedFD console_out_;
+  ConsolePipefdPair console_pipefd_pair_;
   SharedFD console_log_;
   SharedFD kernel_log_;
   std::thread writer_thread_;
@@ -218,14 +221,17 @@ int ConsoleForwarderMain(int argc, char** argv) {
       << "Invalid file descriptors: " << FLAGS_console_in_fd << ", "
       << FLAGS_console_out_fd;
 
-  auto console_in = SharedFD::Dup(FLAGS_console_in_fd);
-  CHECK(console_in->IsOpen()) << "Error dupping fd " << FLAGS_console_in_fd
-                              << ": " << console_in->StrError();
+  ConsolePipefdPair console_pipefd_pair = {
+      .pipefd_in = SharedFD::Dup(FLAGS_console_in_fd),
+      .pipefd_out = SharedFD::Dup(FLAGS_console_out_fd)};
+  CHECK(console_pipefd_pair.pipefd_in->IsOpen())
+      << "Error dupping fd " << FLAGS_console_in_fd << ": "
+      << console_pipefd_pair.pipefd_in->StrError();
   close(FLAGS_console_in_fd);
 
-  auto console_out = SharedFD::Dup(FLAGS_console_out_fd);
-  CHECK(console_out->IsOpen()) << "Error dupping fd " << FLAGS_console_out_fd
-                               << ": " << console_out->StrError();
+  CHECK(console_pipefd_pair.pipefd_out->IsOpen())
+      << "Error dupping fd " << FLAGS_console_out_fd << ": "
+      << console_pipefd_pair.pipefd_out->StrError();
   close(FLAGS_console_out_fd);
 
   auto config = CuttlefishConfig::Get();
@@ -238,7 +244,7 @@ int ConsoleForwarderMain(int argc, char** argv) {
       SharedFD::Open(console_log.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
   auto kernel_log_fd = SharedFD::Open(instance.kernel_log_pipe_name(),
                                       O_APPEND | O_WRONLY, 0666);
-  ConsoleForwarder console_forwarder(console_path, console_in, console_out,
+  ConsoleForwarder console_forwarder(console_path, console_pipefd_pair,
                                      console_log_fd, kernel_log_fd);
 
   // Don't get a SIGPIPE from the clients
