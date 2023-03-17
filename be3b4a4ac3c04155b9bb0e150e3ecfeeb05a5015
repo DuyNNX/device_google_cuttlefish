@@ -46,6 +46,30 @@
       },
       "revId": "be3b4a4ac3c04155b9bb0e150e3ecfeeb05a5015",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c8bbd5_4796236d",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-17T21:04:26Z",
+      "side": 0,
+      "message": "I think it should be good. I\u0027ve let test_port since it is used here: https://source.corp.google.com/h/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc/connection_observer.cpp;l\u003d323?q\u003dconnection_observer\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%20branch:master\n\nNot sure what it is used for but in the doubt, I let it here.",
+      "parentUuid": "916b06ac_9c0c9ea0",
+      "range": {
+        "startLine": 33,
+        "startChar": 48,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "be3b4a4ac3c04155b9bb0e150e3ecfeeb05a5015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
