@@ -16,6 +16,23 @@
       "message": "I built and ran this locally and it seemed to be working fine.",
       "revId": "3599143ac2ac4c07d5b873294052ee76122f59f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba227313_bf7a2758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109308
+      },
+      "writtenOn": "2023-03-17T17:11:21Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "3599143ac2ac4c07d5b873294052ee76122f59f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
