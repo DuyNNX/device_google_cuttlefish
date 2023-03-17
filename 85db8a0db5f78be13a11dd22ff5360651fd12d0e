@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb0519b_9b1e5b68",
+        "filename": "host/commands/cvd/unittests/server/local_instance_helper.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-17T17:16:25Z",
+      "side": 1,
+      "message": "Sorry. I changed the commit message, and it looks like I am the uploader. Leave this unresolved comment to prevent the CL from being submitted before weihsu@ takes the ownership back again.",
+      "revId": "85db8a0db5f78be13a11dd22ff5360651fd12d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
