@@ -22,6 +22,30 @@
       },
       "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85799e1_94ab62b0",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-03-17T03:39:21Z",
+      "side": 1,
+      "message": "It was mentioned this would work for local builds - does this mean this breaks only in infrastructure, or something else? Can we land this now to get boot farther, then swap it out for Ulya\u0027s proper fix?",
+      "parentUuid": "e1073cb9_eaaaf5f4",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
