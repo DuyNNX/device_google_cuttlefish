@@ -131,5 +131,36 @@ void LocalInstanceGroup::SetBuildId(const std::string& build_id) {
   build_id_ = build_id;
 }
 
+Json::Value LocalInstanceGroup::Serialize() const {
+  Json::Value group_json;
+  group_json[kJsonGroupName] = group_name_;
+  group_json[kJsonHomeDir] = home_dir_;
+  group_json[kJsonHostArtifactPath] = host_artifacts_path_;
+  group_json[kJsonProductOutPath] = product_out_path_;
+  group_json[kJsonBuildId] = BuildId().value_or(kJsonUnknownBuildId);
+  int i = 0;
+  Json::Value instances_array_json;
+  for (const auto& instance : instances_) {
+    Json::Value instance_json = Serialize(instance);
+    instance_json[kJsonParent] = group_name_;
+    instances_array_json[i] = instance_json;
+    i++;
+  }
+  group_json[kJsonInstances] = instances_array_json;
+  return group_json;
+}
+
+Json::Value LocalInstanceGroup::Serialize(
+    const std::unique_ptr<LocalInstance>& instance) const {
+  Json::Value instance_json;
+  if (!instance) {
+    return instance_json;
+  }
+  instance_json[LocalInstance::kJsonInstanceName] = instance->PerInstanceName();
+  instance_json[LocalInstance::kJsonId] =
+      std::to_string(instance->InstanceId());
+  return instance_json;
+}
+
 }  // namespace selector
 }  // namespace cuttlefish
