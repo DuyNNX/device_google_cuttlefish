@@ -55,6 +55,7 @@
 #include "host/commands/cvd/server_command/operation_to_bins_map.h"
 #include "host/commands/cvd/server_command/reset.h"
 #include "host/commands/cvd/server_command/start.h"
+#include "host/commands/cvd/server_command/status.h"
 #include "host/commands/cvd/server_command/subcmd.h"
 #include "host/commands/cvd/server_constants.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -116,6 +117,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(CvdRestartComponent)
       .install(cvdShutdownComponent)
       .install(cvdStartCommandComponent)
+      .install(CvdStatusCommandComponent)
       .install(cvdVersionComponent)
       .install(DemoMultiVdComponent)
       .install(LoadConfigsComponent);
