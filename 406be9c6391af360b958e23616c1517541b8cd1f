@@ -118,6 +118,30 @@
       },
       "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc9b3cb_5d9c31e3",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-20T01:16:58Z",
+      "side": 0,
+      "message": "Ah, I understood. There were `cvd-wbr-XX` several years ago, and this code is for dealing it with. So, we don\u0027t need this code anymore.\n\nThen, I\u0027ll remove this logic here as well.\nhttps://source.corp.google.com/aosp-master/device/google/cuttlefish/host/commands/run_cvd/launch/open_wrt.cpp;l\u003d56-73",
+      "parentUuid": "b90ba038_5808f7c9",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "406be9c6391af360b958e23616c1517541b8cd1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
