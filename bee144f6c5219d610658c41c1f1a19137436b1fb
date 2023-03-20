@@ -16,6 +16,24 @@
       "message": "Quick question: if you remove the clean flag/function, how could user clean the states?",
       "revId": "bee144f6c5219d610658c41c1f1a19137436b1fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882e50b0_f3154a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-20T21:58:20Z",
+      "side": 1,
+      "message": "`cvd kill-server` or `cvd reset` should be used in advance. `--clean` has given a lot of headache in parsing.",
+      "parentUuid": "0b0d7d9f_09d95058",
+      "revId": "bee144f6c5219d610658c41c1f1a19137436b1fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
