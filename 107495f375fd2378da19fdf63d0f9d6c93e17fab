@@ -70,6 +70,30 @@
       },
       "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a371694b_8a888017",
+        "filename": "vsoc_riscv64/slim/aosp_cf.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-03-20T18:46:46Z",
+      "side": 1,
+      "message": "Thanks to the help from Ulya over chat, I\u0027ve confirmed that WITH_DEXPREOPT is doing literally nothing here! Because the field is immediate-set to true in core/board_config.mk, this setting is moot. It\u0027s PRODUCT_USES_DEFAULT_ART_CONFIG that is allowing us to skip past the generation of the ART boot image via dex2oat, which is the only flag that we actually require here.",
+      "parentUuid": "e908d232_cca04ea1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "107495f375fd2378da19fdf63d0f9d6c93e17fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
