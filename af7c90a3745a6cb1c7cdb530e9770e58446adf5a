@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1cd01d7_a6173755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-20T02:07:12Z",
+      "side": 1,
+      "message": "LGTM, but I cannot give CR +2 since I\u0027m not aware of cvd selector in detail yet.",
+      "revId": "af7c90a3745a6cb1c7cdb530e9770e58446adf5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
