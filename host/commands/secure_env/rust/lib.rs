@@ -17,7 +17,7 @@
 
 extern crate alloc;
 
-use kmr_common::crypto;
+use kmr_common::{crypto, keyblob};
 use kmr_crypto_boring::{
     aes::BoringAes, aes_cmac::BoringAesCmac, des::BoringDes, ec::BoringEc, eq::BoringEq,
     hmac::BoringHmac, rng::BoringRng, rsa::BoringRsa,
@@ -97,13 +97,14 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     let soft_rpc = soft::RpcArtifacts::new(soft::Derive::default());
     let rpc: &dyn kmr_ta::device::RetrieveRpcArtifacts =
         if security_level == SecurityLevel::TrustedEnvironment { &tpm_rpc } else { &soft_rpc };
+    let mut in_memory_sdd_mgr = keyblob::sdd_mem::InMemorySlotManager::<10>::default();
     let dev = Implementation {
         keys,
         sign_info: &sign_info,
         // HAL populates attestation IDs from properties.
         attest_ids: None,
         // No secure storage.
-        sdd_mgr: None,
+        sdd_mgr: Some(&mut in_memory_sdd_mgr),
         // `BOOTLOADER_ONLY` keys not supported.
         bootloader: &BootloaderDone,
         // `STORAGE_KEY` keys not supported.
