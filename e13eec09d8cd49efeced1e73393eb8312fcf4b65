@@ -46,6 +46,30 @@
       },
       "revId": "e13eec09d8cd49efeced1e73393eb8312fcf4b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5aadd0_28a4b6b9",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-21T00:36:23Z",
+      "side": 1,
+      "message": "I lost your CR +2 after editing the code to resolve it. Could you kindly grant CR +2 again? @schuffelen@google.com",
+      "parentUuid": "fa77a445_f5f440e3",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 33
+      },
+      "revId": "e13eec09d8cd49efeced1e73393eb8312fcf4b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
