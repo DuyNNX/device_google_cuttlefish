@@ -34,6 +34,24 @@
       "parentUuid": "2b093a00_7cb76ec6",
       "revId": "f243fc0ceb06b07a02ab253b33652d6698a17928",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0466be35_2b0df7f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-21T18:28:20Z",
+      "side": 1,
+      "message": "Hi there,\n\nI would like to explain why I am currently using hvc9 instead of hvc10. It appears that the hvc port has not been opened, as seen(or not seen actually) here:\nhttps://source.corp.google.com/h/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;l\u003d412?q\u003dcrosvm_manager\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%20branch:master\n\nBecause of this, when I add my fifo in in aosp/2481791 (in both `host/libs/vm_manager/crosvm_manager.cpp` and `host/libs/vm_manager/qemu_manager.cpp`) the function `addHvc` is opening the `hvc9`.\n\nIf this sounds good to you, do you mind if I continue using hvc9 ?",
+      "parentUuid": "14f4c9f0_764c0f0e",
+      "revId": "f243fc0ceb06b07a02ab253b33652d6698a17928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
