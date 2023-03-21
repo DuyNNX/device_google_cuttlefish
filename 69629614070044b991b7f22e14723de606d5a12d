@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21214334_b1fd8a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-21T22:28:51Z",
+      "side": 1,
+      "message": "Bypassing presubmit to revert CL to fix b/273837689",
+      "revId": "69629614070044b991b7f22e14723de606d5a12d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
