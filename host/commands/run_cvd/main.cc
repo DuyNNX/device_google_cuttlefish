@@ -142,6 +142,7 @@ fruit::Component<> runCvdComponent(
       .install(SecureEnvComponent)
       .install(TombstoneReceiverComponent)
       .install(VehicleHalServerComponent)
+      .install(WmediumdControlServerComponent)
       .install(WmediumdServerComponent)
       .install(launchModemComponent)
       .install(launchStreamerComponent)

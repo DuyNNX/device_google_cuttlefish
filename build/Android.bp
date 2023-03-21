@@ -126,6 +126,7 @@ cvd_host_tools = [
     "operator_proxy",
     "wmediumd",
     "wmediumd_control",
+    "wmediumd_control_server",
     "wmediumd_gen_config",
 ]
 

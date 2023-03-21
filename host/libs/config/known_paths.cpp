@@ -89,6 +89,10 @@ std::string WebRtcSigServerProxyBinary() {
 
 std::string WmediumdBinary() { return HostBinaryPath("wmediumd"); }
 
+std::string WmediumdControlServerBinary() {
+  return HostBinaryPath("wmediumd_control_server");
+}
+
 std::string WmediumdGenConfigBinary() {
   return HostBinaryPath("wmediumd_gen_config");
 }

@@ -95,6 +95,9 @@ TombstoneReceiverComponent();
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 VehicleHalServerComponent();
 
+fruit::Component<fruit::Required<const CuttlefishConfig, GrpcSocketCreator>>
+WmediumdControlServerComponent();
+
 fruit::Component<
     fruit::Required<const CuttlefishConfig,
                     const CuttlefishConfig::InstanceSpecific, LogTeeCreator>>

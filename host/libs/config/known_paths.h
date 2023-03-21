@@ -37,6 +37,7 @@ std::string WebRtcBinary();
 std::string WebRtcSigServerBinary();
 std::string WebRtcSigServerProxyBinary();
 std::string WmediumdBinary();
+std::string WmediumdControlServerBinary();
 std::string WmediumdGenConfigBinary();
 
 } // namespace cuttlefish
