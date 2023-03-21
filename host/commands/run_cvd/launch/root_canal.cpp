@@ -53,10 +53,6 @@ class RootCanal : public CommandSource {
     command.AddParameter("--test_port=", config_.rootcanal_test_port());
     // HCI server port
     command.AddParameter("--hci_port=", config_.rootcanal_hci_port());
-    // Link server port
-    command.AddParameter("--link_port=", config_.rootcanal_link_port());
-    // Link ble server port
-    command.AddParameter("--link_ble_port=", config_.rootcanal_link_ble_port());
     // Bluetooth controller properties file
     command.AddParameter("--controller_properties_file=",
                          config_.rootcanal_config_file());
