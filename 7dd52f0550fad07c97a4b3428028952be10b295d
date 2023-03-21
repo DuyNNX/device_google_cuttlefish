@@ -33,6 +33,23 @@
       "message": "Ping.",
       "revId": "7dd52f0550fad07c97a4b3428028952be10b295d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549d993d_05c69852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-03-21T23:03:12Z",
+      "side": 1,
+      "message": "LGTM, but can you update minidroid at the same time? It\u0027s just copy/paste.",
+      "revId": "7dd52f0550fad07c97a4b3428028952be10b295d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
