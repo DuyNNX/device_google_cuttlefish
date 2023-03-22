@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d621e9da_b4f646ab",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-22T03:15:17Z",
+      "side": 1,
+      "message": "Does this rely on `pica` already having started? There\u0027s no ordering guarantee in when all of the `Command`s are started. Even if there was, a start order wouldn\u0027t be enough because I assume the relevant moment is when `pica` starts listening on this port, rather than when the `pica` process launches.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb3842a_2b8d210e",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 7
