@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23415c75_3e972cdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2023-03-22T01:49:42Z",
+      "side": 1,
+      "message": "As we build system_ext as well, this can be SSI for shared system image.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6642bd3_bfff2ac7",
+        "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2023-03-22T01:49:42Z",
+      "side": 1,
+      "message": "Does it include only the system side preopts? If so, can we use them for the vendor side build to skip the preopt for the system packages?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
