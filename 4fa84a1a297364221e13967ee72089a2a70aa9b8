@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8714ee03_a1d4a56d",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-22T04:23:22Z",
+      "side": 1,
+      "message": "Pica is starting listening at the very beginning of its launch: https://github.com/google/pica/blob/main/src/bin/server/mod.rs#L77\n\n\u003e Does this rely on pica already having started?\n\nThis is a good question. I\u0027ve tried launching CF without running Pica on side (by the time I didn\u0027t written the launcher yet) and it didn\u0027t block the device from booting but it still had some noisy logs regarding that and then when I runned Pica, CF was able to connect to it so I guess it is fine. Let me know what you think about it.",
+      "parentUuid": "d621e9da_b4f646ab",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb3842a_2b8d210e",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-22T03:10:30Z",
       "side": 1,
       "message": "When adding more virtio-console devices, please update the [`genfs_contexts` sepolicy](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/sepolicy/vendor/genfs_contexts;drc\u003dae5586082852b8f0914ead80f07ce161001cb59e) and [`kDefaultNumHvcs`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/vm_manager.h;l\u003d43;drc\u003db626559a3cfca074e65fcb638b5f434f1c238ad2) following aosp/2116678 and aosp/2134997.",
+      "range": {
+        "startLine": 413,
+        "startChar": 2,
+        "endLine": 419,
+        "endChar": 3
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5090f8_a9eeccdf",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-22T04:23:22Z",
+      "side": 1,
+      "message": "`kDefaultNumHvcs` is updated in aosp/2481792. Regarding `genfs_contexts` I will update this CL accordingly",
+      "parentUuid": "ebb3842a_2b8d210e",
       "range": {
         "startLine": 413,
         "startChar": 2,
