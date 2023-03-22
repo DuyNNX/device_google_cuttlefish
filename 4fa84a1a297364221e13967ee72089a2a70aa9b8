@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7c2c16e_79110a13",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-22T21:12:48Z",
+      "side": 1,
+      "message": "\u003e Pica is starting listening at the very beginning of its launch:\n\nSounds like \"we expect to win the race\".\n\nI assume the noisy logs are from this [retry logic](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/tcp_connector/main.cpp;l\u003d81;drc\u003d877c0cd4adca21df304b660c9b40122876ebc121) which is allowing it to recover from ordering issues. Probably worth downgrading the verbosity from `ERROR` to `DEBUG` there.",
+      "parentUuid": "8714ee03_a1d4a56d",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb3842a_2b8d210e",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 7
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Or maybe you would like me to move the `kDefaultNumHvcs` from the other CL to this one ?",
       "parentUuid": "fb5090f8_a9eeccdf",
+      "range": {
+        "startLine": 413,
+        "startChar": 2,
+        "endLine": 419,
+        "endChar": 3
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf8180c_04e7755a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-22T21:12:48Z",
+      "side": 1,
+      "message": "The `kDefaultNumHvcs` constant should be updated together with the `crosvm_cmd.addHvc...` calls. So yes, please move it to this CL and put the `genfs_contexts` changes here as well.\n\n`virtio-console` devices have a specific ordering in crosvm\u0027s pci device ordering. Adding new devices shifts the ids of all devices that come afterwards, so while it\u0027s fine to put stuff like `file_contexts` for `/dev/hvc/#` in a later change, the sepolicy for other virtio devices that come afterwards in the pci device list needs to be updated when adding a new virtio device.\n\nSee b/218364216 for more information on this issue.",
+      "parentUuid": "475d6bfb_c8e209ae",
       "range": {
         "startLine": 413,
         "startChar": 2,
