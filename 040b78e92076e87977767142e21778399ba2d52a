@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1197cacb_37387468",
+        "filename": "host/commands/wmediumd_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-22T01:51:22Z",
+      "side": 1,
+      "message": "The original command `wmediumd_control` uses an option that setting wmediumd_api_server by user. So I tried to implement, but I couldn\u0027t.\n\nCurrently gRPC doesn\u0027t support the optional field inside Request message.\n```\nwmediumd_control.proto: is a proto3 file that contains optional fields, but code generator protoc-gen-grpc hasn\u0027t been updated to support optional fields in proto3. Please ask the owner of this code generator to support proto3 optional.--grpc_out:\n```\n\nAlso, overloading the request type was not supported like below.\n```\nservice WmediumdControlService {\n  rpc ListStations (google.protobuf.Empty) returns (ListStationsReply) {}\n  rpc ListStations (ListStationsRequest) returns (ListStationsReply) {}\n}\n```\n\nNow I can consider 3 options.\n1. Do not support wmediumd_api_server option.\n2. Support wmediumd_api_server option, and use the path from CuttlefishConfig if the option value is empty string.\n3. Support 2 RPC methods w/ and w/o wmediumd_api_server option like ListStations / ListStationsWithWmediumdApiServer.\n\nHDYT? @jeongik@google.com",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "040b78e92076e87977767142e21778399ba2d52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a5bf09_6a6e2040",
+        "filename": "host/commands/wmediumd_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-22T01:51:22Z",
+      "side": 1,
+      "message": "While working and testing here, I found an issue for printing reply message.\n\nI hoped we could print all fields with in reply message, but it skips when it has the default value of the given type. It\u0027s critical for this method, because the x/y position set as 0 at the first.\n```\nsize: 2\nstations {\n  addr: \"42:00:00:00:00:00\"\n}\nstations {\n  addr: \"42:00:00:00:01:00\"\n}\n```\n\nHowever, it\u0027s not the issue for wmediumd_control_server only. All services working with cvd env have this issue as well.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "040b78e92076e87977767142e21778399ba2d52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64171302_d0b6e950",
+        "filename": "host/commands/wmediumd_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-22T01:51:22Z",
+      "side": 1,
+      "message": "Since implementing all subcommands in wmediumd_control with one change is too large, I made a TODO comment instead.",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 78
+      },
+      "revId": "040b78e92076e87977767142e21778399ba2d52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
