@@ -141,6 +141,30 @@
       },
       "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45c149f_018a067a",
+        "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-22T14:21:01Z",
+      "side": 1,
+      "message": "It depends on `BOARD_USES_SYSTEM_OTHER_ODEX` and `SYSTEM_OTHER_ODEX_FILTER` + some minor options. And for the default configuration, system, system_ext, and \"product \" app uses system_other for storing odex files.",
+      "parentUuid": "e832115c_550682ae",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
