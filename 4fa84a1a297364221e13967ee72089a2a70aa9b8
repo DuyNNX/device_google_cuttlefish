@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2784eba_c9e879d5",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-22T21:16:46Z",
+      "side": 1,
+      "message": "In general, the strategy we use to solve this problem with other Cuttlefish executable is to create the server socket within `run_cvd` before any subprocesses are launched, and then hand over the server socket file descriptors to to the server subprocesses when they are launched. Then the open servers can still accumulate client connections before the server subprocesses are ready to handle clients ([example](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch/tombstone_receiver.cpp;l\u003d53;drc\u003d0be7e2f59f72ea5adb7a5cf429550588dd83172a)).\n\nIf this strategy is not viable to use with `pica`, retry logic works as a substitute.",
+      "parentUuid": "d7c2c16e_79110a13",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb3842a_2b8d210e",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 7
