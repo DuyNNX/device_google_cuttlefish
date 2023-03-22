@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc6632bc_4f61d1fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-03-22T08:07:19Z",
+      "side": 1,
+      "message": "Do we have a clear different definition of CSI and SSI? I\u0027m OK to go with either term if they are properly defined.",
+      "parentUuid": "23415c75_3e972cdc",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6642bd3_bfff2ac7",
         "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-22T01:49:42Z",
       "side": 1,
       "message": "Does it include only the system side preopts? If so, can we use them for the vendor side build to skip the preopt for the system packages?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea5d7fd_d2f0b71f",
+        "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-03-22T08:07:19Z",
+      "side": 1,
+      "message": "I removed system_other image from the requirement. Thx.",
+      "parentUuid": "f6642bd3_bfff2ac7",
       "range": {
         "startLine": 6,
         "startChar": 0,
