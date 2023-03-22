@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9946333d_d44e96ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2023-03-22T11:01:09Z",
+      "side": 1,
+      "message": "We have SSI definition (https://source.android.com/docs/core/architecture/partitions/shared-system-image#images-partitions). CSI is an internal term that does not include system_ext.",
+      "parentUuid": "fc6632bc_4f61d1fe",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6642bd3_bfff2ac7",
         "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I removed system_other image from the requirement. Thx.",
       "parentUuid": "f6642bd3_bfff2ac7",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e832115c_550682ae",
+        "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2023-03-22T11:01:09Z",
+      "side": 1,
+      "message": "I am not sure about this. If it includes preopts for system and system_ext apps, that can be shared, too.\nJeongik, could you confirm?",
+      "parentUuid": "1ea5d7fd_d2f0b71f",
       "range": {
         "startLine": 6,
         "startChar": 0,
