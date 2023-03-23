@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c9cc2a_35db55a9",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-23T23:45:15Z",
+      "side": 1,
+      "message": "Should this extend `DeviceDisplaysMessage`?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "0b0a627b890ce2ec112e7e693cb82892a3d07b79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfcd007_85def098",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-23T23:45:15Z",
+      "side": 1,
+      "message": "Should this extend `ParentController`?",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "0b0a627b890ce2ec112e7e693cb82892a3d07b79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73a8bde_4a1c93c6",
+        "filename": "host/frontend/webrtc_operator/assets/js/server_connector.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-23T23:45:15Z",
+      "side": 1,
+      "message": "Should this be `ParentController`?",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "0b0a627b890ce2ec112e7e693cb82892a3d07b79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
