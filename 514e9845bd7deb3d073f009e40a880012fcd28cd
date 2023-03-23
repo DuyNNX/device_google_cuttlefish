@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "256b76f6_4e508d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2023-03-23T21:23:44Z",
+      "side": 1,
+      "message": "Ping. The acloud side of this has been released: aosp/2500457",
+      "revId": "514e9845bd7deb3d073f009e40a880012fcd28cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
