@@ -46,6 +46,30 @@
       },
       "revId": "f90934a0b8bba802b96de7c542d4afc217105bd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d722ec0b_8fcec7b0",
+        "filename": "shared/telephony/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2023-03-23T16:01:11Z",
+      "side": 1,
+      "message": "It is still accurate.\n\nThe \"normal\" way to prevent telephony is by not including this file. An alternative  way is by declaring `TARGET_NO_TELEPHONY`, which is used for devices that inherit from telephony-based devices even though they themselves are non-telephony.",
+      "parentUuid": "40ca5db0_1401ac3e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "f90934a0b8bba802b96de7c542d4afc217105bd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
