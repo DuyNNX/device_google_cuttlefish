@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2bbeb1_42d431e7",
+        "filename": "host/commands/cvd/selector/instance_record.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-23T22:35:53Z",
+      "side": 1,
+      "message": "NIT: typo\n\"disconnecte\" -\u003e \"disconnected\"",
+      "revId": "dc65a4669788e66112050949534e424227ea63ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
