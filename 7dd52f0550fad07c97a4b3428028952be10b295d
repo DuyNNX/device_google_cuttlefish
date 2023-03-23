@@ -68,6 +68,24 @@
       "parentUuid": "549d993d_05c69852",
       "revId": "7dd52f0550fad07c97a4b3428028952be10b295d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af13a2d0_5dbeb616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2023-03-23T21:40:24Z",
+      "side": 1,
+      "message": "Ping, needs restamp.",
+      "parentUuid": "3416e166_aad33757",
+      "revId": "7dd52f0550fad07c97a4b3428028952be10b295d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
