@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdae328e_b08bc631",
+        "filename": "shared/telephony/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1060347
+      },
+      "writtenOn": "2023-03-23T12:44:02Z",
+      "side": 1,
+      "message": "Is this line no longer accurate?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "f90934a0b8bba802b96de7c542d4afc217105bd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
