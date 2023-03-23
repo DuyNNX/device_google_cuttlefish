@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc687df_f69c958c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-03-23T02:23:58Z",
+      "side": 1,
+      "message": "I renamed all terms into SSI.",
+      "parentUuid": "9946333d_d44e96ba",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6642bd3_bfff2ac7",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "We still may use the odex files from this system_other partition, but we cannot guarantee that the bootclasspaths for the ssi and the actual targets are the same because system_ext still can provide the bootjars.\nI think we may keep generating odexes from the build instead of fetching them from here.",
       "parentUuid": "a45c149f_018a067a",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0968d120_c1185a65",
+        "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-03-23T02:23:58Z",
+      "side": 1,
+      "message": "IIUC, it means we don\u0027t need to generate system other image for now. \n\nAs Justin mentioned, re-using odex files is out of scope for now, so I think it makes sense not to generate system other image.",
+      "parentUuid": "3cb45bec_a0908df8",
       "range": {
         "startLine": 6,
         "startChar": 0,
