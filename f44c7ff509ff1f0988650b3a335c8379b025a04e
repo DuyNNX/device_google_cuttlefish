@@ -237,6 +237,30 @@
       },
       "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ade55ce_cd8ec221",
+        "filename": "vsoc_x86_64/phone/aosp_cf_csi.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2023-03-23T02:39:06Z",
+      "side": 1,
+      "message": "I agree with it.",
+      "parentUuid": "0968d120_c1185a65",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "f44c7ff509ff1f0988650b3a335c8379b025a04e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
