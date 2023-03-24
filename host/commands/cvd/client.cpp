@@ -202,6 +202,7 @@ Result<cvd::Response> CvdClient::HandleCommand(
                                        << kServerExecPath << "\": \""
                                        << (*exe_fd)->StrError() << "\"");
   }
+
   cvd::Request request = MakeRequest(
       {.cmd_args = args, .env = env, .selector_args = selector_args},
       cvd::WAIT_BEHAVIOR_COMPLETE);
