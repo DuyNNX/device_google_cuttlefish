@@ -724,8 +724,9 @@ static bool IsSubOperationSupported(const RequestWithStdio& request) {
 
 class TryAcloudCommand : public CvdServerHandler {
  public:
-  INJECT(TryAcloudCommand(ConvertAcloudCreateCommand& converter))
-      : converter_(converter) {}
+  INJECT(TryAcloudCommand(ConvertAcloudCreateCommand& converter,
+                          ANNOTATED(AcloudTranslatorOptOut, const std::atomic<bool>&) optout))
+      : converter_(converter), optout_(optout) {}
   ~TryAcloudCommand() = default;
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
@@ -739,23 +740,35 @@ class TryAcloudCommand : public CvdServerHandler {
     CF_EXPECT(CanHandle(request));
     CF_EXPECT(IsSubOperationSupported(request));
     CF_EXPECT(converter_.Convert(request));
-    return CF_ERR("Unreleased");
+    // currently, optout/optin feature only works in local instance
+    // remote instance still uses legacy python acloud
+    CF_EXPECT(!optout_);
+    cvd::Response response;
+    response.mutable_command_response();
+    return response;    
   }
   Result<void> Interrupt() override { return CF_ERR("Can't be interrupted."); }
 
  private:
   ConvertAcloudCreateCommand& converter_;
+  const std::atomic<bool>& optout_;
 };
 
 class AcloudTranslatorCommand : public CvdServerHandler {
  public:
-  INJECT(AcloudTranslatorCommand(std::atomic<bool>& optout))
+  INJECT(AcloudTranslatorCommand(
+         ANNOTATED(AcloudTranslatorOptOut, std::atomic<bool>&) optout))
       : optout_(optout) {}
   ~AcloudTranslatorCommand() = default;
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
     auto invocation = ParseInvocation(request.Message());
-    return invocation.command == "translator";
+    if (invocation.arguments.size() >= 2) {
+      if (invocation.command == "acloud" && invocation.arguments[0] == "translator") {
+        return true;
+      }
+    }
+    return false;
   }
 
   cvd_common::Args CmdList() const override { return {}; }
@@ -780,13 +793,13 @@ class AcloudTranslatorCommand : public CvdServerHandler {
       GflagsCompatFlag("opt-in", flag_optin),
     };
     CF_EXPECT(ParseFlags(translator_flags, invocation.arguments),
-          "Failed to process translator flag.");
+                  "Failed to process translator flag.");
     if (help) {
       WriteAll(request.Out(), kTranslatorHelpMessage);
       return response;
     }
     CF_EXPECT(flag_optout != flag_optin,
-          "Only one of --opt-out or --opt-in should be given.");
+              "Only one of --opt-out or --opt-in should be given.");
     if (flag_optout) {
       optout_ = true;
     } else if (flag_optin) {
@@ -809,6 +822,11 @@ class AcloudCommand : public CvdServerHandler {
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
     auto invocation = ParseInvocation(request.Message());
+    if (invocation.arguments.size() >= 2) {
+      if (invocation.command == "acloud" && invocation.arguments[0] == "translator") {
+        return false;
+      }
+    }
     return invocation.command == "acloud";
   }
 
@@ -856,7 +874,7 @@ class AcloudCommand : public CvdServerHandler {
 }  // namespace
 
 fruit::Component<fruit::Required<CommandSequenceExecutor,
-                     std::atomic<bool>>>
+                 fruit::Annotated<AcloudTranslatorOptOut, std::atomic<bool>>>>
 AcloudCommandComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, AcloudCommand>()
