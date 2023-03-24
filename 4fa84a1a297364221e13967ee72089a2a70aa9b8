@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b44041d_7fae2b0e",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-24T01:08:33Z",
+      "side": 1,
+      "message": "If I understand correctly, doing this will mean we will need to create the Server within `run_cvd` directly and then give the server FD to `pica` as an argument when running it. Doing so is leaving us which two downsides:\n* We will need to create a \"Posix server compliant\" within Pica directly.\n* We will need to create an unsafe function (since Pica is written in Rust) to accomplish this logic which I am not really willing to do.\n\nFurthermore, the UWB connector will launch only if Pica if activated. Relying on the retry in our situation is, I guess, the preferred option here.\n\nLet me know what you think.",
+      "parentUuid": "e2784eba_c9e879d5",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb3842a_2b8d210e",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 7
