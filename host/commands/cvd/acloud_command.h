@@ -24,8 +24,10 @@
 
 namespace cuttlefish {
 
+struct AcloudTranslatorOptOut {};
+
 fruit::Component<fruit::Required<CommandSequenceExecutor,
-                     std::atomic<bool>>>
+                 fruit::Annotated<AcloudTranslatorOptOut, std::atomic<bool>>>>
 AcloudCommandComponent();
 
 }
