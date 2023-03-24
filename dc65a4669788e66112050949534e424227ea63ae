@@ -16,6 +16,24 @@
       "message": "NIT: typo\n\"disconnecte\" -\u003e \"disconnected\"",
       "revId": "dc65a4669788e66112050949534e424227ea63ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa7ef6f_36bcffa8",
+        "filename": "host/commands/cvd/selector/instance_record.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T15:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2bbeb1_42d431e7",
+      "revId": "dc65a4669788e66112050949534e424227ea63ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
