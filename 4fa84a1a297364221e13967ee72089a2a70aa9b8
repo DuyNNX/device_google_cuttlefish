@@ -189,6 +189,30 @@
       },
       "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3f70f5_2e3c351f",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-03-24T00:48:51Z",
+      "side": 1,
+      "message": "Just did the modification as you mentioned it. I\u0027ll let you resolve this comment if everything is ok for you.",
+      "parentUuid": "dbf8180c_04e7755a",
+      "range": {
+        "startLine": 413,
+        "startChar": 2,
+        "endLine": 419,
+        "endChar": 3
+      },
+      "revId": "4fa84a1a297364221e13967ee72089a2a70aa9b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
