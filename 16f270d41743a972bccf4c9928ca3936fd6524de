@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b5d214_3d621b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T15:45:53Z",
+      "side": 1,
+      "message": "The plan is to serialize the instance (group) data structures into json, and use them for both `cvd status/fleet` and self-updating server feature. Part of self-updating server is that the server saves the in-memory data structure in a memory file, and exec the `cvd` binary of a new version in the same process. Once exec\u0027ed, the process will rebuild the in-memory data structure from the saved memory file.\n\nThe reason that `cvd fleet/status` will use json is as follows. `cvd fleet/status` should run `cvd_internal_status`, which prints out a json format. Then, it will build a data structure out of it, and merges the two somehow to print, optionally, in json format for Python `acloud`.",
+      "revId": "16f270d41743a972bccf4c9928ca3936fd6524de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
