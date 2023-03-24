@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94106db6_003cda69",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T05:11:21Z",
+      "side": 1,
+      "message": "I think.. the `acloud` file is already huge, and getting bigger. This command handler should go to another file.",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f671c7a_c3a6d482",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T05:11:21Z",
+      "side": 1,
+      "message": "I guess the proper error message is not \"Unreleased.\"",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf68385_35f0dc19",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T05:11:21Z",
+      "side": 1,
+      "message": "I guess we could use `GflagCompatFlag` here. Besides these two, I guess it shouldsupport `--help` flag.",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032e0358_8267e63f",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T05:11:21Z",
+      "side": 1,
+      "message": "This logic should be moved to `cvd acloud` handler. Should not be in the client.",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
