@@ -40,11 +40,14 @@ mod tpm;
 #[cfg(test)]
 mod tests;
 
+static LOGGER: AndroidCppLogger = AndroidCppLogger;
+
 /// Main routine for the KeyMint TA. Only returns if there is a fatal error.
 pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: *mut libc::c_void) {
-    let _ = env_logger::builder().filter_level(log::LevelFilter::Info).try_init();
+    log::set_logger(&LOGGER).unwrap();
+    log::set_max_level(log::LevelFilter::Trace); // Filtering happens elsewhere
     info!(
-        "KeyMint TA running with fd_id={}, fd_out={}, security_level={:?}",
+        "KeyMint TA running with fd_in={}, fd_out={}, security_level={:?}",
         fd_in, fd_out, security_level,
     );
 
@@ -165,4 +168,41 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         }
         let _ = outfile.flush();
     }
+}
+
+// TODO(schuffelen): Use android_logger when rust works with host glibc, see aosp/1415969
+struct AndroidCppLogger;
+
+impl log::Log for AndroidCppLogger {
+    fn enabled(&self, _metadata: &log::Metadata) -> bool {
+        true
+    }
+
+    fn log(&self, record: &log::Record) {
+        let file = std::ffi::CString::new(record.file().unwrap_or("(no file)"))
+            .unwrap_or_else(|_| std::ffi::CString::new("(file invalid)").unwrap());
+        let line = record.line().unwrap_or(0);
+        let severity = match record.level() {
+            log::Level::Trace => 0,
+            log::Level::Debug => 1,
+            log::Level::Info => 2,
+            log::Level::Warn => 3,
+            log::Level::Error => 4,
+        };
+        let tag = std::ffi::CString::new(record.target())
+            .unwrap_or_else(|_| std::ffi::CString::new("(tag invalid)").unwrap());
+        let msg = std::ffi::CString::new(format!("{}", record.args()))
+            .unwrap_or_else(|_| std::ffi::CString::new("(tag invalid)").unwrap());
+        unsafe {
+            secure_env_tpm::secure_env_log(
+                file.as_ptr(),
+                line,
+                severity,
+                tag.as_ptr(),
+                msg.as_ptr(),
+            );
+        }
+    }
+
+    fn flush(&self) {}
 }
