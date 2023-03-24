@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae48e2b9_e74a5ab7",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T15:08:03Z",
+      "side": 1,
+      "message": "I suggest that we could separate this CL into two:\n 1. `CvdOptInOutCommand`, which sets the `atomic\u003cbool\u003e` flag, and print the value in the `Handle()`\n 2. The entire CL\n\nAlso, to be consistent, the name of the command handler should change, I guess.",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f671c7a_c3a6d482",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 3
