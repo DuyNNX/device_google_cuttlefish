@@ -686,8 +686,9 @@ static bool IsSubOperationSupported(const RequestWithStdio& request) {
 
 class TryAcloudCommand : public CvdServerHandler {
  public:
-  INJECT(TryAcloudCommand(ConvertAcloudCreateCommand& converter))
-      : converter_(converter) {}
+  INJECT(TryAcloudCommand(ConvertAcloudCreateCommand& converter,
+                          const std::atomic<bool>& optout))
+      : converter_(converter), optout_(optout) {}
   ~TryAcloudCommand() = default;
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
@@ -700,6 +701,11 @@ class TryAcloudCommand : public CvdServerHandler {
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     CF_EXPECT(CanHandle(request));
     CF_EXPECT(IsSubOperationSupported(request));
+    if (!optout_) {
+      cvd::Response response;
+      response.mutable_command_response();
+      return response;
+    }
     CF_EXPECT(converter_.Convert(request));
     return CF_ERR("Unreleased");
   }
@@ -707,6 +713,47 @@ class TryAcloudCommand : public CvdServerHandler {
 
  private:
   ConvertAcloudCreateCommand& converter_;
+  const std::atomic<bool>& optout_;
+};
+
+class OptInOutCommand : public CvdServerHandler {
+ public:
+  INJECT(OptInOutCommand(std::atomic<bool>& optout))
+      : optout_(optout) {}
+  ~OptInOutCommand() = default;
+
+  Result<bool> CanHandle(const RequestWithStdio& request) const override {
+    auto invocation = ParseInvocation(request.Message());
+    return invocation.command == "translator";
+  }
+
+  cvd_common::Args CmdList() const override { return {"translator"}; }
+
+  Result<cvd::Response> Handle(const RequestWithStdio& request) override {
+    CF_EXPECT(CanHandle(request));
+    auto invocation = ParseInvocation(request.Message());
+    if (invocation.arguments.empty() || invocation.arguments.size() < 2) {
+      return CF_ERR("Unreleased");
+    }
+
+    // cvd acloud translator --opt-out
+    // cvd acloud translator --opt-in
+    if (invocation.arguments[1] == "--opt-out") {
+      optout_ = true;
+    } else if (invocation.arguments[1] == "--opt-in") {
+      optout_ = false;
+    } else {
+      return CF_ERR("Unreleased");
+    }
+
+    cvd::Response response;
+    auto& command_response = *(response.mutable_command_response());
+    return response;
+  }
+  Result<void> Interrupt() override { return CF_ERR("Can't be interrupted."); }
+
+ private:
+  std::atomic<bool>& optout_;
 };
 
 class AcloudCommand : public CvdServerHandler {
@@ -764,11 +811,13 @@ class AcloudCommand : public CvdServerHandler {
 
 }  // namespace
 
-fruit::Component<fruit::Required<CommandSequenceExecutor>>
+fruit::Component<fruit::Required<CommandSequenceExecutor,
+                     std::atomic<bool>>>
 AcloudCommandComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, AcloudCommand>()
-      .addMultibinding<CvdServerHandler, TryAcloudCommand>();
+      .addMultibinding<CvdServerHandler, TryAcloudCommand>()
+      .addMultibinding<CvdServerHandler, OptInOutCommand>();
 }
 
 }  // namespace cuttlefish
