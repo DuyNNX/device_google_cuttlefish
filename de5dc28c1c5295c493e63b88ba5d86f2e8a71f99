@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e165836_39721fd5",
+        "filename": "host/commands/cvd/selector/instance_group_record.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-03-24T23:03:42Z",
+      "side": 1,
+      "message": "I think it\u0027s more common to test for positive handling the positive branch first.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 3
+      },
+      "revId": "de5dc28c1c5295c493e63b88ba5d86f2e8a71f99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7bf475_843a40a8",
+        "filename": "host/commands/cvd/selector/instance_group_record.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-03-24T23:03:42Z",
+      "side": 1,
+      "message": "nit: `Group Name` instead? in order to be consistent with the format used in the other names down below.",
+      "range": {
+        "startLine": 105,
+        "startChar": 50,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "de5dc28c1c5295c493e63b88ba5d86f2e8a71f99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e278b9_662915cf",
+        "filename": "host/commands/cvd/selector/instance_record.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-03-24T23:03:42Z",
+      "side": 1,
+      "message": "nit: I see we use `instance_id` in this context most of the time, wouldn\u0027t `kJsonId` only be confusing?",
+      "range": {
+        "startLine": 115,
+        "startChar": 30,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "de5dc28c1c5295c493e63b88ba5d86f2e8a71f99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
