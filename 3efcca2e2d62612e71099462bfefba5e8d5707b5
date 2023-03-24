@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd230eb4_2b72be6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-24T10:03:10Z",
+      "side": 1,
+      "message": "Does the `stderr` output end up being piped to somewhere retrievable/visible?",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b08e0b4_537b8052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-24T10:03:10Z",
+      "side": 1,
+      "message": "Sorry, this is my mistake -- you shouldn\u0027t have needed to do this.\n\nI had a TODO for this, but it got attached to the wrong code (the HAL/guest code rather than the TA/host code) so when I came back to it the logging there appeared to work fine and I mistakenly removed the TODO.\n\nSo thanks for fixing my mistake.",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e57043_f4af6b24",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-24T10:03:10Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the `static LOGGER`; as it\u0027s an empty `struct`, this can be:\n```\n    log::set_logger(\u0026AndroidCppLogger).unwrap();\n```",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d935df_aeed38ec",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-24T10:03:10Z",
+      "side": 1,
+      "message": "Maybe add a comment like \"Filtering is done in the underlying C++ logger, so indicate to the Rust code that all logs should be included.\"?",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d43a752_aa50c547",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-24T10:03:10Z",
+      "side": 1,
+      "message": "nit: I\u0027d probably `use std::ffi::CString` as there\u0027s a few of them.",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b05cc1_3d410cc3",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-24T10:03:10Z",
+      "side": 1,
+      "message": "fyi, we normally put a \"Safety\" comment in `unsafe` blocks just as a reminder that they need a little more thought than normal Rust -- just something like \"All pointer arguments are generated from valid owned `CString` instances.\"",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
