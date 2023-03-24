@@ -202,8 +202,16 @@ Result<cvd::Response> CvdClient::HandleCommand(
                                        << kServerExecPath << "\": \""
                                        << (*exe_fd)->StrError() << "\"");
   }
+
+  std::vector<std::string> args_copy{args};
+  // opt-out and opt-in case
+  if (args.size() > 3 && android::base::Basename(args[0]) == "cvd" &&
+      args[1] == "acloud" && args[2] == "translator") {
+      args_copy[1] = "translator";
+  }
+
   cvd::Request request = MakeRequest(
-      {.cmd_args = args, .env = env, .selector_args = selector_args},
+      {.cmd_args = args_copy, .env = env, .selector_args = selector_args},
       cvd::WAIT_BEHAVIOR_COMPLETE);
   auto response = CF_EXPECT(SendRequest(request, new_control_fd, exe_fd));
   CF_EXPECT(CheckStatus(response.status(), "HandleCommand"));
