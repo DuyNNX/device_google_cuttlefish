@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a1df4f_b981d199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2023-03-24T15:12:16Z",
+      "side": 1,
+      "message": "The default handler for UWB will be netsim. So any changes to startup UWB may also require us to change Bluetooth.",
+      "tag": "mailMessageId\u003d\u003cCADPaP8z11-NAPZqxjhjz49uVq8fey8nEnSGYSPGALjuH0fbSFw@mail.gmail.com\u003e",
+      "revId": "407fd02aaa53468fadbf083e07ff1ec340d956b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
