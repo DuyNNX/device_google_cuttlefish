@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0071580_558c77c4",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-24T15:05:34Z",
+      "side": 1,
+      "message": "I think our conversation was too brief. However, I think this should check the line 709? Otherwise, the `try-acloud` will tell the client everything is okay, and the client will try `cvd acloud`, and then fail. Is this expected?",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94106db6_003cda69",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 3
