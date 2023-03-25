@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b4c538_035b7931",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-25T03:31:11Z",
+      "side": 1,
+      "message": "No, this if-else checking has to been before convert() function line 709.\n\nThis is TryAcloudCommand class and the request is \"try-acloud xxx xxx\". Therefore, convert() here will always fail and never execute if-else checking if we put if-else checking after convert() line 709.\n\nOn the other hand, this part of code is what we discussed in the meeting but I removed the else part, because the convert()+cf_err() is the else part. In my code logic, if optout_\u003d\u003dtrue, then it works as original flow (outside if block) and executes line 709,710 and return failed. TryAcloudCommand Handle failure means continue python acloud.\n\nIf optout_\u003d\u003dfalse, then the if block return dummy response.ok(), then it will execute cvd acloud.",
+      "parentUuid": "b0071580_558c77c4",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94106db6_003cda69",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32e31db5_2dc88b04",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-25T03:31:11Z",
+      "side": 1,
+      "message": "Changed OptInOutCommand to AcloudTranslatorCommand.",
+      "parentUuid": "ae48e2b9_e74a5ab7",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f671c7a_c3a6d482",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 3
@@ -65,6 +101,24 @@
       "writtenOn": "2023-03-24T05:11:21Z",
       "side": 1,
       "message": "I guess the proper error message is not \"Unreleased.\"",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ba0686_c5c19196",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-25T03:31:11Z",
+      "side": 1,
+      "message": "Changed to \"Translator command not support\".",
+      "parentUuid": "9f671c7a_c3a6d482",
       "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a678390_eb970f6d",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-25T03:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf68385_35f0dc19",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "032e0358_8267e63f",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-03-24T05:11:21Z",
       "side": 1,
       "message": "This logic should be moved to `cvd acloud` handler. Should not be in the client.",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39d657b_65c77386",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-25T03:31:11Z",
+      "side": 1,
+      "message": "No, we can\u0027t moved this logic to \"cvd acloud\" handler. The reason is because \"cvd acloud translator\" command and \"cvd acloud\" command all go into this function CvdClient::HandleCommand. In order to route \"cvd acloud translator\" command to translator handler (NOT cvd acloud handler), I need to add this part of code so that it will execute translator handler.\n\nIn addition, I moved the flag checking, such as \"--opt-out\" and \"-opt-in\", into translator handler instead.",
+      "parentUuid": "032e0358_8267e63f",
       "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
