@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e33d8cf0_d3a4d32b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "Not at the moment. With the current implementation, for `launch_cvd --daemon` mode (used by CI) the `stderr` output is gone.",
+      "parentUuid": "cd230eb4_2b72be6c",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b08e0b4_537b8052",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -31,6 +49,41 @@
       "writtenOn": "2023-03-24T10:03:10Z",
       "side": 1,
       "message": "Sorry, this is my mistake -- you shouldn\u0027t have needed to do this.\n\nI had a TODO for this, but it got attached to the wrong code (the HAL/guest code rather than the TA/host code) so when I came back to it the logging there appeared to work fine and I mistakenly removed the TODO.\n\nSo thanks for fixing my mistake.",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb925fa8_16ecf56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bca8ac_75f9c96b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "No problem, I had a good time writing this CL.",
+      "parentUuid": "8b08e0b4_537b8052",
       "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +107,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f23da23d_eb18d6a5",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e57043_f4af6b24",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "50d935df_aeed38ec",
         "filename": "host/commands/secure_env/rust/lib.rs",
         "patchSetId": 3
@@ -65,6 +136,24 @@
       "writtenOn": "2023-03-24T10:03:10Z",
       "side": 1,
       "message": "Maybe add a comment like \"Filtering is done in the underlying C++ logger, so indicate to the Rust code that all logs should be included.\"?",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123a7496_045a0b02",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d935df_aeed38ec",
       "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +177,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f0b1feb_0de30f01",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d43a752_aa50c547",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2b05cc1_3d410cc3",
         "filename": "host/commands/secure_env/rust/lib.rs",
         "patchSetId": 3
@@ -99,6 +206,24 @@
       "writtenOn": "2023-03-24T10:03:10Z",
       "side": 1,
       "message": "fyi, we normally put a \"Safety\" comment in `unsafe` blocks just as a reminder that they need a little more thought than normal Rust -- just something like \"All pointer arguments are generated from valid owned `CString` instances.\"",
+      "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9b8866_a1215258",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-25T09:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b05cc1_3d410cc3",
       "revId": "3efcca2e2d62612e71099462bfefba5e8d5707b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
