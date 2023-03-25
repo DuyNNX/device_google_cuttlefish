@@ -191,6 +191,24 @@
       "parentUuid": "032e0358_8267e63f",
       "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab097330_a75be409",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-25T15:32:36Z",
+      "side": 1,
+      "message": "The way it should work I believe is as follows. `cvd acloud translator` command should go to `cvd acloud` command first. The `cvd acloud` command handler checks if the arguments start with `translator`, and if so, should forward it to the `cvd transalator` using `CommandSequenceExecutioner`.",
+      "parentUuid": "a39d657b_65c77386",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
