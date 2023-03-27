@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bddfdb_d8002ef3",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:09:47Z",
+      "side": 1,
+      "message": "```\nbool flag_optout \u003d false;\nbool flag_optin \u003d false;\n```\n\nThe `GflagsCompatFlag` and the `Parse()` functions do not initialize the value buffer. C++ does not initialize local variables of primitive types.",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea96e64_407ee35f",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:09:47Z",
+      "side": 1,
+      "message": "```\nCF_EXPECT(ParseFlags(translator_flags, invocation.arguments),\n          \"Failed to process translator flag.\");\n```\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d135?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e277d3f4_01693ff2",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:09:47Z",
+      "side": 1,
+      "message": "I think we should use `WriteAll(request.Out(), help_message)` or so:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/help.cpp;l\u003d103",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7d50de_b31f8acd",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:09:47Z",
+      "side": 1,
+      "message": "Perhaps, the handler should return `cvd::Response` rather than continuing to set the flags?",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcaf8b1f_f7fbbf15",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:09:47Z",
+      "side": 1,
+      "message": "I think if the user gives both flags, it doesn\u0027t make sense. This logic silently prioritizes `--opt-out`. \n\nWhat about this one?\n```\nCF_EXPECT(opt_out !\u003d opt_in,\n          \"Only one of --opt-out or --opt-in should be given.\");\n```",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
