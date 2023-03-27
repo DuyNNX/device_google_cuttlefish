@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64000d9_2a6704c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T18:03:39Z",
+      "side": 1,
+      "message": "The changes mostly removed unused codes. Besides, the change is about a unit test that is NOT executed in presubmit testing. Thus, it must not affect the presubmit tests outcome. The failed tests must not be related with the CL.",
+      "revId": "80b29b1fb0ddcc372340726a1979919db858a24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
