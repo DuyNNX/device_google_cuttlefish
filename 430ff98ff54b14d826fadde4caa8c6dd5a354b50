@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb5cfb3_ee457113",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-03-27T16:19:58Z",
+      "side": 1,
+      "message": "This line is different than the original CL -- `Debug` rather than `Trace`.",
+      "revId": "430ff98ff54b14d826fadde4caa8c6dd5a354b50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
