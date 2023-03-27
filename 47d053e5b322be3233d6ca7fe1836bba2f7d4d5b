@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f8d2e77_768ce2f0",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:13:56Z",
+      "side": 1,
+      "message": "This should return an empty vector.",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1bddfdb_d8002ef3",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 3
