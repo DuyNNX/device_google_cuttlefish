@@ -281,6 +281,24 @@
       "parentUuid": "7b253531_054553d3",
       "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d63fcac_6cdcc4e2",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:17:13Z",
+      "side": 1,
+      "message": "I am quite strongly against leaving the logic in client unnecessarily, and I do not see the necessity. And, I guess we have miscommunication here. \n\nRegarding #1, it\u0027s up to you. If you think so, I would agree. \n\nRegarding #2, I think we SHOULD have the separate `AcloudTranslatorCommand` handler. I have not asked to delete it. \n\nWhat I think we should do is:\n\n  First of all, the client should send `cvd acloud translator --opt-in/--opt-out` as a normal command request like this:\n     https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/main.cc;l\u003d251\n\n   Then, according to the current implementations, the `AcloudCommand` handler will take the request:\n     https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/acloud_command.cpp;l\u003d750\n\n  However, the `cvd acloud translator` command should be handled by the new `AcloudTranslatorCommand` handler.\n  \n  How would we achieve that? I guess there are a few options. One is to change the `AcloudTranslatorCommand` and the `AcloudCommand` handler\u0027s `CanHandle()` method without necessarily changing the `ParseInvocation()` function. Two is `AcloudCommand` taking the request, and \"forward\" the request to the `AcloudTranslatorCommand` handler.",
+      "parentUuid": "7d19dee6_4d26e342",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
