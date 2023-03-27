@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "887655b9_5ac76e98",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:16:46Z",
+      "side": 1,
+      "message": "If we use `LOG(INFO)`, some redundant information will be printed out together.",
+      "parentUuid": "e277d3f4_01693ff2",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f7d50de_b31f8acd",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 3
@@ -100,6 +118,24 @@
       "writtenOn": "2023-03-27T19:09:47Z",
       "side": 1,
       "message": "Perhaps, the handler should return `cvd::Response` rather than continuing to set the flags?",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900eb9b6_3bd52f1f",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-27T19:16:46Z",
+      "side": 1,
+      "message": "In other words, what\u0027s expected behavior for this one?\n```\ncvd acloud translator --help --opt-out\n```",
+      "parentUuid": "6f7d50de_b31f8acd",
       "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
