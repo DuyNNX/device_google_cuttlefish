@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514ee816_ec1b961e",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T18:41:23Z",
+      "side": 1,
+      "message": "Created CL aosp/2509778 for action item #1 which contains translator handler.",
+      "parentUuid": "32e31db5_2dc88b04",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f671c7a_c3a6d482",
