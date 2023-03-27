@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0df932_058d8bcd",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-27T23:51:27Z",
+      "side": 1,
+      "message": "Can this be [annotated](https://github.com/google/fruit/wiki/tutorial:-annotated-injection)?\n\ni.e.\n```\nstruct AcloudTranslatorOptOut {};\n...\nINJECT(AcloudTranslatorCommand(ANNOTATED(AcloudTranslatorOptOut, std::atomic\u003cbool\u003e\u0026 opt_out)))\n...\nfruit::Component\u003cfruit::Required\u003cCommandSequenceExecutor,\n                 fruit::Annotated\u003cAcloudTranslatorOptOut, std::atomic\u003cbool\u003e\u003e\u003e\u003e\n...\n.bindInstance\u003cfruit::Annotated\u003cAcloudTranslatorOptOut, std::atomic\u003cbool\u003e\u003e\u003e(...);\n```",
+      "range": {
+        "startLine": 721,
+        "startChar": 33,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "revId": "d0d6de96853d83ec1bcb2cfa14238629768ff4cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
