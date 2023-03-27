@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87dca19c_763f72e9",
+        "filename": "host/commands/wmediumd_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-03-27T01:21:53Z",
+      "side": 1,
+      "message": "I\u0027ll abandon these changes, since we changed the way to implement grpc server inside wmediumd binary.",
+      "parentUuid": "ae68137f_45735652",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "040b78e92076e87977767142e21778399ba2d52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5a5bf09_6a6e2040",
         "filename": "host/commands/wmediumd_control_server/main.cpp",
         "patchSetId": 1
