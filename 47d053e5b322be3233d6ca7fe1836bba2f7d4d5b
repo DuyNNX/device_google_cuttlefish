@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228cc41d_402624d7",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T20:11:07Z",
+      "side": 1,
+      "message": "Thanks for explain. I didn\u0027t know the reason of return string and just copy+change from try-acloud handler.",
+      "parentUuid": "ccce8061_0ef74056",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1bddfdb_d8002ef3",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-03-27T19:09:47Z",
       "side": 1,
       "message": "```\nbool flag_optout \u003d false;\nbool flag_optin \u003d false;\n```\n\nThe `GflagsCompatFlag` and the `Parse()` functions do not initialize the value buffer. C++ does not initialize local variables of primitive types.",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df70ae46_9bfb7163",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T20:11:07Z",
+      "side": 1,
+      "message": "Sorry, I forgot to initialize these vars.",
+      "parentUuid": "c1bddfdb_d8002ef3",
       "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -105,6 +141,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8c0f21_7992e19d",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T20:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "887655b9_5ac76e98",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f7d50de_b31f8acd",
@@ -140,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e3c189_f3cdefc8",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T20:11:07Z",
+      "side": 1,
+      "message": "Changed the code.",
+      "parentUuid": "900eb9b6_3bd52f1f",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcaf8b1f_f7fbbf15",
@@ -153,6 +225,24 @@
       "writtenOn": "2023-03-27T19:09:47Z",
       "side": 1,
       "message": "I think if the user gives both flags, it doesn\u0027t make sense. This logic silently prioritizes `--opt-out`. \n\nWhat about this one?\n```\nCF_EXPECT(opt_out !\u003d opt_in,\n          \"Only one of --opt-out or --opt-in should be given.\");\n```",
+      "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f035f0_89548edd",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T20:11:07Z",
+      "side": 1,
+      "message": "Thanks for sharing the code.",
+      "parentUuid": "dcaf8b1f_f7fbbf15",
       "revId": "47d053e5b322be3233d6ca7fe1836bba2f7d4d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
