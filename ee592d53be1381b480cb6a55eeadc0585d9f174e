@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9434e93_727993dc",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T16:30:44Z",
+      "side": 1,
+      "message": "This change to move command handler into another file will be in another CL.",
+      "parentUuid": "94106db6_003cda69",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f671c7a_c3a6d482",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 3
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "Or, alternatively, you can modify the `CanHandle()` method of both `cvd acloud` and `cvd translator` handlers.",
       "parentUuid": "ab097330_a75be409",
+      "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d19dee6_4d26e342",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T16:30:44Z",
+      "side": 1,
+      "message": "But your comment will change our original plan in the meeting. \n\nYour comment means there is NO translator handler. We will either (1) merge translator handler into CanHandle() logic, or (2) merge translator handler into cvd acloud command handler.\n\nAnd this will directly added action item #4 into this CL.",
+      "parentUuid": "7b253531_054553d3",
       "revId": "ee592d53be1381b480cb6a55eeadc0585d9f174e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
