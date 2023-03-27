@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88ba9a6_87bfd987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-03-27T17:31:19Z",
+      "side": 1,
+      "message": "Just FYI, the QEMU options are based on:\n\nhttps://gitlab.freedesktop.org/gurchetansingh/qemu-gfxstream\n\nThe plan is to boot Android first, and then send an RFC upstream in 1-2 weeks.  It may be possible to merge `virtio-gpu-rutabaga-pci` into `virtio-gpu-gl-pci` eventually, but the patchstack doesn\u0027t do this right now.",
+      "revId": "7cb04acb40f71d3b65928aa34e37c0af4673a02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
