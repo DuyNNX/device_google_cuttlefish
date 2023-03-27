@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba28309b_653205fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-03-27T23:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "384c4cd8_2c78936b",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "39ea011b94f4737e16bd2dedc107d83ff59a0252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb5d2d2d_d1b8c29c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-27T23:44:58Z",
       "side": 1,
       "message": "Can this be\n```\nstd::string msgstr(msg, msg + size);\n```\n\n[Sample usage](https://godbolt.org/z/r4bj7P3rz)",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 35
+      },
+      "revId": "39ea011b94f4737e16bd2dedc107d83ff59a0252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97671ba_8081bbc0",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-03-27T23:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb5d2d2d_d1b8c29c",
       "range": {
         "startLine": 338,
         "startChar": 4,
