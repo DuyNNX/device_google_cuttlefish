@@ -16,6 +16,24 @@
       "message": "The only thing that I was not sure about is the commit message; it misses the `TEST:` line. Would that be okay?\n\nOtherwise, looks okay to me. I think, depending on the decision, we can change this in the next CL. \n\nFeel free to mark this as resolved, and submit the CL. Will +2.",
       "revId": "163896749c5c7dae8dd81f681f0c85a85b247951",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8529538a_b810cbaa",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-27T22:26:28Z",
+      "side": 1,
+      "message": "This CL only has handler, therefore, it can\u0027t test. It requires another CL aosp/2507297 for entire translator commands feature.",
+      "parentUuid": "594d88f1_9e80c825",
+      "revId": "163896749c5c7dae8dd81f681f0c85a85b247951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
