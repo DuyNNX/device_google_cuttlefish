@@ -70,6 +70,30 @@
       },
       "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ec98a6_31f2d385",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-03-28T17:02:08Z",
+      "side": 1,
+      "message": "I\u0027ll leave it here and aosp/2511339 can go in after this one so it merges downstream",
+      "parentUuid": "afa08e91_b5ad973d",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 74
+      },
+      "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
