@@ -46,6 +46,30 @@
       },
       "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa08e91_b5ad973d",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-28T16:48:46Z",
+      "side": 1,
+      "message": "\u003e I guess I would rather remove this restriction and just be careful about what we run this test against.\n\nThis is also my preference unless we find a way to make sure that the test at least gets executed on one device.",
+      "parentUuid": "b59aff7f_9b63ecf5",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 74
+      },
+      "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
