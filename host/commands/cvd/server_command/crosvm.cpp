@@ -73,10 +73,9 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
     bool is_help = help_parse_result.ok() && (*help_parse_result);
 
     Command command =
-        is_help
-            ? CF_EXPECT(HelpCommand(request, uid, crosvm_op, subcmd_args, envs))
-            : CF_EXPECT(
-                  NonHelpCommand(request, uid, crosvm_op, subcmd_args, envs));
+        is_help ? CF_EXPECT(HelpCommand(request, crosvm_op, subcmd_args, envs))
+                : CF_EXPECT(NonHelpCommand(request, uid, crosvm_op, subcmd_args,
+                                           envs));
     SubprocessOptions options;
     CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
     interrupt_lock.unlock();
@@ -103,39 +102,22 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
     return {};
   }
 
-  Result<Command> HelpCommand(const RequestWithStdio& request, const uid_t uid,
+  Result<Command> HelpCommand(const RequestWithStdio& request,
                               const std::string& crosvm_op,
                               const cvd_common::Args& subcmd_args,
                               cvd_common::Envs envs) {
     CF_EXPECT(Contains(envs, kAndroidHostOut));
-    auto crosvm_bin_path =
-        ConcatToString(envs.at(kAndroidHostOut), "/bin/crosvm");
-    std::string home = Contains(envs, "HOME")
-                           ? envs.at("HOME")
-                           : CF_EXPECT(SystemWideUserHome(uid));
-    envs["HOME"] = home;
-    envs[kAndroidSoongHostOut] = envs.at(kAndroidHostOut);
     cvd_common::Args crosvm_args{crosvm_op};
     crosvm_args.insert(crosvm_args.end(), subcmd_args.begin(),
                        subcmd_args.end());
-    ConstructCommandParam construct_cmd_param{
-        .bin_path = crosvm_bin_path,
-        .home = home,
-        .args = crosvm_args,
-        .envs = envs,
-        .working_dir = request.Message().command_request().working_directory(),
-        .command_name = "crosvm",
-        .in = request.In(),
-        .out = request.Out(),
-        .err = request.Err()};
-    Command command = CF_EXPECT(ConstructCommand(construct_cmd_param));
-    return command;
+    return CF_EXPECT(
+        ConstructCvdHelpCommand("crosvm", envs, crosvm_args, request));
   }
 
   Result<Command> NonHelpCommand(const RequestWithStdio& request,
                                  const uid_t uid, const std::string& crosvm_op,
                                  const cvd_common::Args& subcmd_args,
-                                 cvd_common::Envs envs) {
+                                 const cvd_common::Envs& envs) {
     const auto& selector_opts =
         request.Message().command_request().selector_opts();
     const auto selector_args = cvd_common::ConvertToArgs(selector_opts.args());
@@ -153,33 +135,18 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
     auto android_host_out = instance_group.HostArtifactsPath();
     auto crosvm_bin_path = ConcatToString(android_host_out, "/bin/crosvm");
 
-    std::stringstream crosvm_cmd;
-    crosvm_cmd << crosvm_bin_path << " " << crosvm_op << " ";
-    for (const auto& arg : subcmd_args) {
-      crosvm_cmd << arg << " ";
-    }
-    crosvm_cmd << socket_file_path << std::endl;
-    WriteAll(request.Err(), crosvm_cmd.str());
-
     cvd_common::Args crosvm_args{crosvm_op};
     crosvm_args.insert(crosvm_args.end(), subcmd_args.begin(),
                        subcmd_args.end());
     crosvm_args.push_back(socket_file_path);
-    envs["HOME"] = home;
-    envs[kAndroidHostOut] = android_host_out;
-    envs[kAndroidSoongHostOut] = android_host_out;
-    ConstructCommandParam construct_cmd_param{
-        .bin_path = crosvm_bin_path,
-        .home = home,
-        .args = crosvm_args,
-        .envs = envs,
-        .working_dir = request.Message().command_request().working_directory(),
-        .command_name = "crosvm",
-        .in = request.In(),
-        .out = request.Out(),
-        .err = request.Err()};
-    Command command = CF_EXPECT(ConstructCommand(construct_cmd_param));
-    return command;
+    return CF_EXPECT(
+        ConstructCvdGenericNonHelpCommand({.bin_file = "crosvm",
+                                           .envs = envs,
+                                           .cmd_args = std::move(crosvm_args),
+                                           .android_host_out = android_host_out,
+                                           .home = home,
+                                           .verbose = true},
+                                          request));
   }
 
   InstanceManager& instance_manager_;
