@@ -16,6 +16,23 @@
       "message": "Ping. The acloud side of this has been released: aosp/2500457",
       "revId": "514e9845bd7deb3d073f009e40a880012fcd28cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29575523_ec25c6f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2023-03-28T03:43:17Z",
+      "side": 1,
+      "message": "This new version of the change fixes a bug where this change would have previously caused `m` to not install the host package contents in the host `bin` directory (causing local `launch_cvd` to fail) because that was happening as a side effect of the install rule on the tarball.\n\nThe fix was to install a stamp file and have the directory dependencies use that instead; this also addresses the following problem that could occur if ninja is interrupted while creating the host package directory:\n```\n$ ninja\n[0/1] mkdir bar; touch bar/foo; sleep 1^Cninja: error: remove(bar): Directory not empty\n\nninja: build stopped: interrupted by user.\nninja: error: remove(bar): Directory not empty\n$ cat build.ninja\nrule foo\n  command \u003d mkdir $out; touch $out/foo; sleep 1\n\nbuild bar: foo\n```",
+      "revId": "514e9845bd7deb3d073f009e40a880012fcd28cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
