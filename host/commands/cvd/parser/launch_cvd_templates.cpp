@@ -63,7 +63,25 @@ static const char* kPhoneInstanceTemplate = R""""(
 static const char* kTabletInstanceTemplate = R""""(
 {
     "vm": {
-        "memory_mb": 4096
+        "memory_mb": 4096,
+        "custom_actions" : [
+          {
+            "shell_command":"dumpsys DockObserver | grep 3 && dumpsys DockObserver set state 0 || dumpsys DockObserver set state 3; dumpsys DockObserver | grep 3 && dumpsys battery reset || dumpsys battery unplug",
+            "button":{
+              "command":"dock",
+              "title":"Dock/Undock",
+              "icon_name":"call_to_action"
+            }
+          },
+          {
+            "shell_command":"dumpsys DockObserver set state 0; dumpsys battery | grep \"AC powered: true\" && dumpsys battery unplug || dumpsys battery reset",
+            "button":{
+              "command":"plug",
+              "title":"Plug/Unplug",
+              "icon_name":"power"
+            }
+          }
+        ]
     },
     "graphics":{
         "displays":[
