@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ba1f7a_cf1e815f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-28T23:25:43Z",
+      "side": 1,
+      "message": "the second(non-first) cuttlefish instance doesn\u0027t launch rootcanal but it still needs bt connector.",
+      "revId": "5cd61764962c2382a089b2afd9faa878642914b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
