@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed47c98_4b217985",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-28T16:38:09Z",
+      "side": 1,
+      "message": "This is kind of risky, because it could be changed at anytime.\n\nCould we exclude specific device or add a comment in the cuttlefish build files?",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 74
+      },
+      "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
