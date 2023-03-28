@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9516a2a_ad1dc70d",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-03-28T18:21:16Z",
+      "side": 1,
+      "message": "I don\u0027t see anything arm64 specific in this script other than the name. Could it be generalized for all architectures?",
+      "revId": "65db89f4de789d3008e1f447412782adeef48dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
