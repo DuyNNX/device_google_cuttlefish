@@ -22,6 +22,30 @@
       },
       "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59aff7f_9b63ecf5",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-03-28T16:47:07Z",
+      "side": 1,
+      "message": "\u003e exclude specific device\n\nThat list would be too large if we had to exclude every physical device.\n\n\u003e add a comment in the cuttlefish build files?\n\nLike a comment next to the place setting this value?\n\nI guess I would rather remove this restriction and just be careful about what we run this test against. We may get some bugs in the future for it failing on some device, but that would probably be better than wasting cycles building/running this test against that device when it\u0027s always skipped anyways. WDYT?",
+      "parentUuid": "2ed47c98_4b217985",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 74
+      },
+      "revId": "c1baeecf7bbec1cdec876d34edda715aa9bdeb98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
