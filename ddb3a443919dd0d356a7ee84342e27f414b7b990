@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c3f294_a1a28985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-03-28T15:11:22Z",
+      "side": 1,
+      "message": "Presubmit failure is pre-existing: b/275121234",
+      "revId": "ddb3a443919dd0d356a7ee84342e27f414b7b990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
