@@ -16,6 +16,23 @@
       "message": "Presubmit failure is pre-existing: b/275121234",
       "revId": "ddb3a443919dd0d356a7ee84342e27f414b7b990",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606e7788_a46dd2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2023-03-28T15:28:12Z",
+      "side": 1,
+      "message": "file_contexts and hal_occupant_awareness_default.te already exist under https://cs.android.com/android/platform/superproject/+/master:packages/services/Car/car_product/occupant_awareness/sepolicy/\n\nIsn\u0027t is better to move those two files under `packages/services/Car/car_product/occupant_awareness/sepolicy/private/` instead of creating new files under cuttlefish-specific location?",
+      "revId": "ddb3a443919dd0d356a7ee84342e27f414b7b990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
