@@ -16,6 +16,24 @@
       "message": "Thanks for the helpful script.\nNit: I added documentation to it here , that may help in the future for readability, please feel free to use it if you find it helpful.\n\nhttps://paste.googleplex.com/5707815069941760",
       "revId": "8ffb2ed3b88368f124de4a2de1a2c644adf0bee1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d7762c_d282062a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T00:32:51Z",
+      "side": 1,
+      "message": "thanks! applied.",
+      "parentUuid": "7b6028a8_1bf4e20d",
+      "revId": "8ffb2ed3b88368f124de4a2de1a2c644adf0bee1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

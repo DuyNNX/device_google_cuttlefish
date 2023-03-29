@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc1ee11_c5818f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T00:32:51Z",
+      "side": 1,
+      "message": "it turns out it uses arm64-specific host tool path, will find a way to make it arch-agnostic.",
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
