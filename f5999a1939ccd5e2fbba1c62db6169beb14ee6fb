@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3629fb4_863ec22f",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-29T22:36:03Z",
+      "side": 1,
+      "message": "`CmdList()` is telling the parser what commands are exposed to the end-user. As `cvd translator` is not exposed to the user, this should be either `{\"acloud\"}` or `{}` given that there is another `acloud` handler.\n\nBut I guess.. this entire handler was separated to another CL, so perhaps, this is before rebasing?",
+      "revId": "f5999a1939ccd5e2fbba1c62db6169beb14ee6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
