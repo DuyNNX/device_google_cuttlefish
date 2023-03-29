@@ -16,6 +16,24 @@
       "message": "`CmdList()` is telling the parser what commands are exposed to the end-user. As `cvd translator` is not exposed to the user, this should be either `{\"acloud\"}` or `{}` given that there is another `acloud` handler.\n\nBut I guess.. this entire handler was separated to another CL, so perhaps, this is before rebasing?",
       "revId": "f5999a1939ccd5e2fbba1c62db6169beb14ee6fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d13b61c_839a1f07",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-29T23:10:19Z",
+      "side": 1,
+      "message": "You are right. I need to merge another CL first and then rebase this CL. However, I agree that I have to match both CL as much as possible so that it won\u0027t have too much rebase issues. I am fixing this part.",
+      "parentUuid": "e3629fb4_863ec22f",
+      "revId": "f5999a1939ccd5e2fbba1c62db6169beb14ee6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
