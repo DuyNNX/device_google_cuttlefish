@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f372abae_f86d0831",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-29T01:45:53Z",
+      "side": 1,
+      "message": "This API is not widely used across Cuttlefish. This is specifically for `cvd` server and client. I assume that, in the future, the server would use this more often.\n\nThe server\u0027s current working directory is set to `/` by calling `daemon(0,0)`. Thus, I think that it\u0027s worth explicitly requiring the call site to specify the current working directory for the new process that runs the command in the `request`.",
+      "revId": "3adc14a9782fc24a780512e4f368f050c2bc6e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
