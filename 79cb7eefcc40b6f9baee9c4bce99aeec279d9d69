@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39d276c_03c56003",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T02:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf0ec4b_817e8d58",
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01841db0_384ac178",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-29T00:51:12Z",
       "side": 1,
       "message": "```\nset -ex\n```",
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94692240_c9e079a9",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T02:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01841db0_384ac178",
       "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +124,54 @@
       "writtenOn": "2023-03-29T00:51:12Z",
       "side": 1,
       "message": "$ANDROID_PRODUCT_OUT/required_images contains the name list.",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca16ea3_1b3abfe6",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T02:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08603e5_a5de2d1a",
+      "range": {
+        "startLine": 18,
+        "startChar": 35,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c939dbcd_5388cb80",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T02:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "429f5f19_2b62a630",
       "range": {
         "startLine": 18,
         "startChar": 18,
@@ -144,6 +228,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba34f08_f4536c67",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T02:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e801855_52b4a909",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06407ea_99c4d147",
@@ -157,6 +265,30 @@
       "writtenOn": "2023-03-29T00:51:12Z",
       "side": 1,
       "message": "Add base_instance_num to the ports.",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ba9835_fcd4f985",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-03-29T02:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06407ea_99c4d147",
       "range": {
         "startLine": 29,
         "startChar": 30,
