@@ -16,6 +16,24 @@
       "message": "Am I supposed to be able to use `cvd suspend/resume` without `--instance_name` after `cvd --instance_name\u003dx,y start`?\n\nWhen I tried it, I get the error: \n```\nReceived error response for \"handleCommand\":\nExpected \"instances.size()\" \u003d\u003d \"1\" but was 2 vs 1.Default instance is the single instance in the default group.\n...\n(stack trace information omitted)\n```\n\nWith the `--instance_name` parameter everything seemed to work great, so no need to hold up the review over this unless there is an actual problem.",
       "revId": "d6197c5330e37cc843a67bc3b9801b6e34af9408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f1b0b6_fe16abe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-29T21:59:47Z",
+      "side": 1,
+      "message": "It seems like the instance group had two instances. In that case, `cvd suspend/resume` is supposed to fail. \n\n`cvd suspend/resume` will find the \"default\" instance in that case, and the default instance is either:\n\n 1. The ONLY instance in the only active instance group at the moment\n 2. The only instance of the instance group whose `HOME` is the user\u0027s `HOME`",
+      "parentUuid": "b46b301e_110945b0",
+      "revId": "d6197c5330e37cc843a67bc3b9801b6e34af9408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
