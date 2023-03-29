@@ -22,6 +22,30 @@
       },
       "revId": "d0d6de96853d83ec1bcb2cfa14238629768ff4cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b314c205_0b4dcacd",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-29T18:06:27Z",
+      "side": 1,
+      "message": "Thanks for sharing the code. I added annotated and it works.",
+      "parentUuid": "1f0df932_058d8bcd",
+      "range": {
+        "startLine": 721,
+        "startChar": 33,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "revId": "d0d6de96853d83ec1bcb2cfa14238629768ff4cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
