@@ -15,6 +15,7 @@
 
 #include "host/commands/run_cvd/launch/launch.h"
 
+#include <unistd.h>
 #include <unordered_set>
 #include <vector>
 
@@ -79,6 +80,45 @@ class WmediumdServer : public CommandSource {
   std::string config_path_;
 };
 
+// SetupFeature class for waiting wmediumd server to be settled.
+// This class is used by the instance that does not launches wmediumd.
+class ValidateWmediumdService : public SetupFeature {
+ public:
+  INJECT(ValidateWmediumdService(
+      const CuttlefishConfig& config,
+      const CuttlefishConfig::InstanceSpecific& instance))
+      : config_(config), instance_(instance) {}
+  std::string Name() const override { return "ValidateWmediumdService"; }
+  bool Enabled() const override { return !instance_.start_wmediumd(); }
+
+ private:
+  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
+  Result<void> ResultSetup() override {
+    int retry = 30;
+    auto apiServerSocketPath = config_.wmediumd_api_server_socket();
+    auto vhostUserSocketPath = config_.vhost_user_mac80211_hwsim();
+
+    while (retry-- > 0) {
+      bool apiServerSocketExists =
+          access(apiServerSocketPath.c_str(), F_OK) == 0;
+      bool vhostUserSocketExists =
+          access(vhostUserSocketPath.c_str(), F_OK) == 0;
+
+      if (apiServerSocketExists && vhostUserSocketExists) {
+        return {};
+      }
+
+      sleep(1);
+    }
+
+    return CF_ERR("Waiting for wmediumd service is timed out");
+  }
+
+ private:
+  const CuttlefishConfig& config_;
+  const CuttlefishConfig::InstanceSpecific& instance_;
+};
+
 }  // namespace
 
 fruit::Component<
@@ -87,7 +127,8 @@ fruit::Component<
 WmediumdServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, WmediumdServer>()
-      .addMultibinding<SetupFeature, WmediumdServer>();
+      .addMultibinding<SetupFeature, WmediumdServer>()
+      .addMultibinding<SetupFeature, ValidateWmediumdService>();
 }
 
 }  // namespace cuttlefish
