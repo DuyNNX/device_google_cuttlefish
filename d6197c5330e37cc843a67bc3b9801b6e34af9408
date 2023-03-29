@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46b301e_110945b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-03-29T01:16:08Z",
+      "side": 1,
+      "message": "Am I supposed to be able to use `cvd suspend/resume` without `--instance_name` after `cvd --instance_name\u003dx,y start`?\n\nWhen I tried it, I get the error: \n```\nReceived error response for \"handleCommand\":\nExpected \"instances.size()\" \u003d\u003d \"1\" but was 2 vs 1.Default instance is the single instance in the default group.\n...\n(stack trace information omitted)\n```\n\nWith the `--instance_name` parameter everything seemed to work great, so no need to hold up the review over this unless there is an actual problem.",
+      "revId": "d6197c5330e37cc843a67bc3b9801b6e34af9408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
