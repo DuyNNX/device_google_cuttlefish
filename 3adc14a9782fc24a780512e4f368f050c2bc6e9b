@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e756d77c_e44dd1fa",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-29T14:54:51Z",
+      "side": 1,
+      "message": "I was not 100% convinced that we should use the current working directory of the process that executes the function as the default value. For now, there are only 1 call site on both client and server. It will be 1 vs. N in the future. The server handler could implement one request using another handlers by sending one or more manufactured requests.\n\nBut, at the moment, I agree that the CL as is is okay. Will +2. Please feel free to fix or not fix, and mark the comment resolved regardless. Thank you!",
+      "parentUuid": "5bc1de55_cb330b71",
+      "revId": "3adc14a9782fc24a780512e4f368f050c2bc6e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e4e7d28f_19282eb9",
