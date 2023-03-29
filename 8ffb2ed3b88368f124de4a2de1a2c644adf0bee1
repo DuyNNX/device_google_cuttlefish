@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6028a8_1bf4e20d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-03-29T00:14:32Z",
+      "side": 1,
+      "message": "Thanks for the helpful script.\nNit: I added documentation to it here , that may help in the future for readability, please feel free to use it if you find it helpful.\n\nhttps://paste.googleplex.com/5707815069941760",
+      "revId": "8ffb2ed3b88368f124de4a2de1a2c644adf0bee1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
