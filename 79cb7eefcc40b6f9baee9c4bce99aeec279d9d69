@@ -16,6 +16,155 @@
       "message": "it turns out it uses arm64-specific host tool path, will find a way to make it arch-agnostic.",
       "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf0ec4b_817e8d58",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "Please add license.",
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01841db0_384ac178",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "```\nset -ex\n```",
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08603e5_a5de2d1a",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "CF loads boot.img. Can this be removed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 35,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429f5f19_2b62a630",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "$ANDROID_PRODUCT_OUT/required_images contains the name list.",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa362a3_60833061",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "FYI, there is a proposal to not build it. b/273862156",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 22,
+        "endChar": 78
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e801855_52b4a909",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "Please check whether it\u0027s defined.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06407ea_99c4d147",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-03-29T00:51:12Z",
+      "side": 1,
+      "message": "Add base_instance_num to the ports.",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "79cb7eefcc40b6f9baee9c4bce99aeec279d9d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
