@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cc4054_0d294075",
+        "filename": "host/commands/cvd/server_command/display.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-30T23:40:02Z",
+      "side": 1,
+      "message": "Is this just for debugging? Should this be `LOG(VERBOSE)` / removed / written to `reqeust.Err()` such as [here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/crosvm.cpp;drc\u003d864f6add26e145d446cc08c81baacb2b89db8157;l\u003d88)?",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 55
+      },
+      "revId": "58a0fbc0a422ddbcf1379136f782a6b91c7da4f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a69a9d_d4cd06eb",
+        "filename": "host/commands/cvd/server_command/display.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-30T23:40:02Z",
+      "side": 1,
+      "message": "optional: `const`",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 26
+      },
+      "revId": "58a0fbc0a422ddbcf1379136f782a6b91c7da4f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
