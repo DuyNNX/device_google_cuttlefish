@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54af27fd_753ef811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-03-30T17:48:22Z",
+      "side": 1,
+      "message": "looks like all of these types of changes will need to go internal first due to the differences in versions of the other interfaces in these lists. ag/22354907 for this one.",
+      "revId": "8c94206c5a031ee830621edff676222f9c92bdb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
