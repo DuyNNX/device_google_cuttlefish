@@ -22,6 +22,7 @@ use kmr_common::{
     wire::keymint::EcCurve, Error,
 };
 use kmr_ta::device::{RetrieveCertSigningInfo, SigningAlgorithm, SigningKeyType};
+use kmr_wire::TryClone;
 
 /// RSA attestation private key in PKCS#1 format.
 ///
@@ -409,8 +410,8 @@ impl CertSignInfo {
 impl RetrieveCertSigningInfo for CertSignInfo {
     fn signing_key(&self, key_type: SigningKeyType) -> Result<KeyMaterial, Error> {
         Ok(match key_type.algo_hint {
-            SigningAlgorithm::Rsa => self.rsa_info.key.clone(),
-            SigningAlgorithm::Ec => self.ec_info.key.clone(),
+            SigningAlgorithm::Rsa => self.rsa_info.key.try_clone()?,
+            SigningAlgorithm::Ec => self.ec_info.key.try_clone()?,
         })
     }
 
