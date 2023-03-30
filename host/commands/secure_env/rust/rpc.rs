@@ -24,7 +24,7 @@ use kmr_ta::device::{
 };
 use kmr_wire::coset::{iana, CoseSign1Builder, HeaderBuilder};
 use kmr_wire::keymint::Digest;
-use kmr_wire::{cbor::value::Value, coset::AsCborValue, rpc, CborError};
+use kmr_wire::{cbor::value::Value, coset::AsCborValue, rpc, CborError, TryClone};
 
 /// Trait to encapsulate deterministic derivation of secret data.
 pub trait DeriveBytes {
@@ -53,12 +53,13 @@ impl<T: DeriveBytes> RetrieveRpcArtifacts for Artifacts<T> {
             self.generate_dice_artifacts(rpc::TestMode(false))?;
         }
 
-        let (dice_info, _) = self
+        let dice_info = self
             .dice_artifacts
             .borrow()
             .as_ref()
             .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
-            .clone();
+            .0
+            .try_clone()?;
         Ok(dice_info)
     }
 
@@ -70,17 +71,21 @@ impl<T: DeriveBytes> RetrieveRpcArtifacts for Artifacts<T> {
     ) -> Result<Vec<u8>, Error> {
         // DICE artifacts should have been initialized via `get_dice_info` by the time this
         // method is called.
-        let (dice_info, private_key) = self
-            .dice_artifacts
-            .borrow()
+        let dice_artifacts = self.dice_artifacts.borrow();
+        let (dice_info, private_key) = dice_artifacts
             .as_ref()
-            .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
-            .clone();
+            .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?;
 
         let mut op = match dice_info.signing_algorithm {
-            CsrSigningAlgorithm::ES256 => ec.begin_sign(private_key.into(), Digest::Sha256)?,
-            CsrSigningAlgorithm::ES384 => ec.begin_sign(private_key.into(), Digest::Sha384)?,
-            CsrSigningAlgorithm::EdDSA => ec.begin_sign(private_key.into(), Digest::None)?,
+            CsrSigningAlgorithm::ES256 => {
+                ec.begin_sign(private_key.try_clone()?.into(), Digest::Sha256)?
+            }
+            CsrSigningAlgorithm::ES384 => {
+                ec.begin_sign(private_key.try_clone()?.into(), Digest::Sha384)?
+            }
+            CsrSigningAlgorithm::EdDSA => {
+                ec.begin_sign(private_key.try_clone()?.into(), Digest::None)?
+            }
         };
         op.update(data)?;
         op.finish()
@@ -139,7 +144,7 @@ impl<T: DeriveBytes> Artifacts<T> {
             .protected(protected)
             .payload(dice_chain_entry_payload_data)
             .try_create_signature(&[], |input| {
-                let mut op = ec.begin_sign(private_key.clone(), Digest::None)?;
+                let mut op = ec.begin_sign(private_key.try_clone()?, Digest::None)?;
                 op.update(input)?;
                 op.finish()
             })?
