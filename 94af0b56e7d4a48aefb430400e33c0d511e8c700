@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6954636_bc0a0740",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-30T18:33:43Z",
+      "side": 1,
+      "message": "This is my fault and made it too complicated. Originally, My thought was to avoid CVD Converter if it is optin (!optout) and directly return response.\n\nBut you are right. It doesn\u0027t matter if the program executes Converter for both optin and optout case.\n\nIn addition, for local-instance/remote-instance case, I didn\u0027t know that the Converter triggers exception when there is no \"--local-instance\" flag. Then it will need more codes here when we want to enable remote-instance case. I added the 2 lines comments to explain it.",
+      "parentUuid": "3d5947a1_748e6325",
+      "range": {
+        "startLine": 744,
+        "startChar": 3,
+        "endLine": 755,
+        "endChar": 5
+      },
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc41e6e9_0b318e6b",
@@ -65,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67f9002_b8c78152",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-30T18:33:43Z",
+      "side": 1,
+      "message": "Done.\n\nBut in the future, if we have more translator special commands without optout/optin flags, then the parser will set both optout and optin flag default values as \"false\". \n\nTherefore, in the future, if there are new translator commands without optout/optin flags, we need to consider this case. But it is NOT now.",
+      "parentUuid": "bc41e6e9_0b318e6b",
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05124b58_e6e9cfac",
@@ -78,6 +120,24 @@
       "writtenOn": "2023-03-30T01:08:48Z",
       "side": 1,
       "message": "nit: extra line",
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc246fd7_f7077371",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-03-30T18:33:43Z",
+      "side": 1,
+      "message": "When I did merge conflict fix, it has this extra line. I don\u0027t know why. Fixed it.",
+      "parentUuid": "05124b58_e6e9cfac",
       "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
