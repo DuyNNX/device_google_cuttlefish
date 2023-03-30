@@ -87,7 +87,7 @@ bool ValidateHostConfiguration(std::vector<std::string>* config_commands) {
   auto in_cvdnetwork = UserInGroup("cvdnetwork", config_commands);
 
   // if we're in the virtaccess group this is likely to be a CrOS environment.
-  auto is_cros = InGroup("virtaccess");
+  auto is_cros = false; // InGroup("virtaccess");
   if (is_cros) {
     // relax the minimum kernel requirement slightly, as chromeos-4.4 has the
     // needed backports to enable vhost_vsock
