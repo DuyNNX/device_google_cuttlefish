@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d5947a1_748e6325",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-30T01:31:01Z",
+      "side": 1,
+      "message": "Sorry, to be more specific, is the `local-instance` check necessary?\n\nTheoretically all you need is\n\n```\nResult\u003ccvd::Response\u003e Handle(const RequestWithStdio\u0026 request) override {\n    CF_EXPECT(CanHandle(request));\n    CF_EXPECT(IsSubOperationSupported(request));\n    CF_EXPECT(converter_.Convert(request));\n    CF_EXPECT(!optout_);\n    cvd::Response response;\n    response.mutable_command_response();\n    return response;\n}\n```",
+      "parentUuid": "ace6e8eb_cdabdd05",
+      "range": {
+        "startLine": 744,
+        "startChar": 3,
+        "endLine": 755,
+        "endChar": 5
+      },
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc41e6e9_0b318e6b",
         "filename": "host/commands/cvd/acloud_command.cpp",
         "patchSetId": 16
