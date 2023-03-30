@@ -16,6 +16,24 @@
       "message": "Thank you for finding the issue! I think, however, the `MakeRequest` should be extended to take the `current_working_directory`. And, the added code from lines 90 to 91 should be inside `MakeRequest()`. \n\nThe only other call site for `MakeRequest` is here:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/client.cpp;l\u003d205;drc\u003de32570b11273e703580b60fc9d59b96223f376da;bpv\u003d1;bpt\u003d1\n\nThe following line that is currently inside `MakeRequest()` should be moved to the caller:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/common_utils.cpp;l\u003d68;drc\u003de32570b11273e703580b60fc9d59b96223f376da;bpv\u003d1;bpt\u003d1\n\nAnd, \"the only other caller\" should pass the `current_working_directory` as well.",
       "revId": "6af294962b564a99491a16665e78b8fb05f1611e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c958e2_3d8fbfab",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-03-30T11:41:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b28f875_ba6355a8",
+      "revId": "6af294962b564a99491a16665e78b8fb05f1611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
