@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc41e6e9_0b318e6b",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-30T01:18:36Z",
+      "side": 1,
+      "message": "As one of the two values should be true, this could be:\n```\noptout_ \u003d flag_optout;\n```",
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05124b58_e6e9cfac",
         "filename": "host/commands/cvd/client.cpp",
         "patchSetId": 16
