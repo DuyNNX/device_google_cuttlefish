@@ -24,7 +24,7 @@ use kmr_ta::device::{
 };
 use kmr_wire::coset::{iana, CoseSign1Builder, HeaderBuilder};
 use kmr_wire::keymint::{Digest, EcCurve};
-use kmr_wire::{cbor::value::Value, coset::AsCborValue, rpc, CborError};
+use kmr_wire::{cbor::value::Value, coset::AsCborValue, rpc, CborError, TryClone};
 
 /// Trait to encapsulate deterministic derivation of secret data.
 pub trait DeriveBytes {
@@ -64,7 +64,7 @@ impl<T: DeriveBytes> RetrieveRpcArtifacts for Artifacts<T> {
             .borrow()
             .as_ref()
             .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
-            .clone())
+            .try_clone()?)
     }
 
     fn sign_data(
@@ -79,10 +79,9 @@ impl<T: DeriveBytes> RetrieveRpcArtifacts for Artifacts<T> {
             .bcc_signing_key
             .borrow()
             .as_ref()
-            .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?
-            .clone();
+            .ok_or_else(|| rpc_err!(Failed, "DICE artifacts are not initialized."))?;
 
-        let mut op = ec.begin_sign(private_key.into(), self.signing_digest())?;
+        let mut op = ec.begin_sign(private_key.try_clone()?.into(), self.signing_digest())?;
         op.update(data)?;
         let sig = op.finish()?;
         crypto::ec::to_cose_signature(self.signing_curve(), sig)
@@ -189,7 +188,7 @@ impl<T: DeriveBytes> Artifacts<T> {
             .protected(protected)
             .payload(dice_chain_entry_payload_data)
             .try_create_signature(&[], |input| {
-                let mut op = ec.begin_sign(private_key.clone(), self.signing_digest())?;
+                let mut op = ec.begin_sign(private_key.try_clone()?, self.signing_digest())?;
                 op.update(input)?;
                 let sig = op.finish()?;
                 crypto::ec::to_cose_signature(self.signing_curve(), sig)
