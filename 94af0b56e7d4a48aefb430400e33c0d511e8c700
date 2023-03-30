@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace6e8eb_cdabdd05",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-30T01:08:48Z",
+      "side": 1,
+      "message": "Is this check necessary? `CF_EXPECT(converter_.Convert(request));` below will [already fail](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/acloud_command.cpp;l\u003d400;drc\u003d418ba23e37bb82de8528d923b36f7aae10363184) when `--local-instance` is not set.\n\nIn fact, putting the `return response;` line here defeats the purpose of including `CF_EXPECT(converter_.Convert(request));` below. The point of that line is to test whether `ConvertAcloudCreateCommand` supports the flags. That\u0027s the idea behind the incremental rollout: if `ConvertAcloudCreateCommand` sees a flag it doesn\u0027t recognize, it already returns an error.",
+      "range": {
+        "startLine": 744,
+        "startChar": 3,
+        "endLine": 755,
+        "endChar": 5
+      },
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05124b58_e6e9cfac",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-03-30T01:08:48Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "94af0b56e7d4a48aefb430400e33c0d511e8c700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
