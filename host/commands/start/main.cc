@@ -18,6 +18,7 @@
 #include <sstream>
 #include <unordered_set>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <gflags/gflags.h>
@@ -69,8 +70,18 @@ DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
 
 namespace {
 
-std::string kAssemblerBin = cuttlefish::HostBinaryPath("assemble_cvd");
-std::string kRunnerBin = cuttlefish::HostBinaryPath("run_cvd");
+std::string SubtoolPath(const std::string& subtool_base) {
+  auto my_own_dir = android::base::GetExecutableDirectory();
+  if (my_own_dir.empty()) {
+    return cuttlefish::HostBinaryPath(subtool_base);
+  }
+  std::stringstream subtool_path;
+  subtool_path << my_own_dir << "/" << subtool_base;
+  return subtool_path.str();
+}
+
+std::string kAssemblerBin = SubtoolPath("assemble_cvd");
+std::string kRunnerBin = SubtoolPath("run_cvd");
 
 cuttlefish::Subprocess StartAssembler(cuttlefish::SharedFD assembler_stdin,
                                cuttlefish::SharedFD assembler_stdout,
