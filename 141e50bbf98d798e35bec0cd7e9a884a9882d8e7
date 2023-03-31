@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd18b60_f0acb77c",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-03-31T17:21:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nicer if we move this between lines 741 and 742? If the user opted out, I think we don\u0027t have to waste the CPU time while potentially changing the status of the file system -- i.e. we don\u0027t have to run `converter_.Convert(request)`.",
+      "revId": "141e50bbf98d798e35bec0cd7e9a884a9882d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
