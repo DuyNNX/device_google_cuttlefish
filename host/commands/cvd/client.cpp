@@ -16,8 +16,9 @@
 
 #include "client.h"
 
-#include <stdlib.h>
+#include <unistd.h>
 
+#include <cstdlib>
 #include <iostream>
 #include <sstream>
 
@@ -37,11 +38,11 @@ namespace {
 
 Result<SharedFD> ConnectToServer() {
   auto connection =
-      SharedFD::SocketLocalClient(cvd::kServerSocketPath,
+      SharedFD::SocketLocalClient(cvd::ServerSocketPath(getuid()),
                                   /*is_abstract=*/true, SOCK_SEQPACKET);
   if (!connection->IsOpen()) {
     auto connection =
-        SharedFD::SocketLocalClient(cvd::kServerSocketPath,
+        SharedFD::SocketLocalClient(cvd::ServerSocketPath(getuid()),
                                     /*is_abstract=*/true, SOCK_STREAM);
   }
   if (!connection->IsOpen()) {
@@ -261,7 +262,7 @@ Result<cvd::Response> CvdClient::SendRequest(const cvd::Request& request,
 
 Result<void> CvdClient::StartCvdServer(const std::string& host_tool_directory) {
   SharedFD server_fd =
-      SharedFD::SocketLocalServer(cvd::kServerSocketPath,
+      SharedFD::SocketLocalServer(cvd::ServerSocketPath(getuid()),
                                   /*is_abstract=*/true, SOCK_SEQPACKET, 0666);
   CF_EXPECT(server_fd->IsOpen(), server_fd->StrError());
 
@@ -275,9 +276,9 @@ Result<void> CvdClient::StartCvdServer(const std::string& host_tool_directory) {
   command.Start(options);
 
   // Connect to the server_fd, which waits for startup.
-  CF_EXPECT(SetServer(SharedFD::SocketLocalClient(cvd::kServerSocketPath,
-                                                  /*is_abstract=*/true,
-                                                  SOCK_SEQPACKET)));
+  CF_EXPECT(SetServer(
+      SharedFD::SocketLocalClient(cvd::ServerSocketPath(getuid()),
+                                  /*is_abstract=*/true, SOCK_SEQPACKET)));
   return {};
 }
 

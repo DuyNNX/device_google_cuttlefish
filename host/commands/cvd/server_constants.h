@@ -14,6 +14,11 @@
  * limitations under the License.
  */
 
+#include <sys/types.h>
+
+#include <sstream>
+#include <string>
+
 namespace cuttlefish {
 namespace cvd {
 
@@ -23,7 +28,12 @@ constexpr int kVersionMajor = 1;
 constexpr int kVersionMinor = 2;
 
 // Pathname of the abstract cvd_server socket.
-constexpr char kServerSocketPath[] = "cvd_server";
+inline std::string ServerSocketPath(const uid_t uid) {
+  std::stringstream socket_path;
+  socket_path << "cvd_server"
+              << "_" << uid;
+  return socket_path.str();
+}
 
 }  // namespace cvd
 }  // namespace cuttlefish
