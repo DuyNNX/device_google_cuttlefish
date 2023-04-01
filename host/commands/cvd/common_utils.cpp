@@ -94,7 +94,7 @@ Result<void> EnsureDirectoryExistsAllTheWay(const std::string& dir) {
   return {};
 }
 
-static bool IsAbsolutePath(const std::string& path) {
+bool IsAbsolutePath(const std::string& path) {
   // path is not empty
   if (path.at(0) != '/') {
     return false;

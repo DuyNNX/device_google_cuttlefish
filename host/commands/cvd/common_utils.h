@@ -72,6 +72,10 @@ std::string ConcatToString(Args&&... args) {
 // all directories from /a through /a/b/c/d/e exist
 Result<void> EnsureDirectoryExistsAllTheWay(const std::string& dir);
 
+// does this include ., .., ~? does this start with "/"?
+//   note: this does not resolve the symbolic links
+bool IsAbsolutePath(const std::string& path);
+
 struct InputPathForm {
   std::string current_working_dir;
   std::string path_to_convert;
