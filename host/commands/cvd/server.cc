@@ -303,8 +303,67 @@ Result<void> CvdServer::HandleMessage(EpollEvent event) {
   return {};
 }
 
-Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio request,
+// convert HOME, ANDROID_HOST_OUT, ANDROID_SOONG_HOST_OUT
+// and ANDROID_PRODUCT_OUT into absolute paths if any.
+static Result<RequestWithStdio> ConvertDirPathToAbsolute(
+    const RequestWithStdio& request) {
+  if (request.Message().contents_case() !=
+      cvd::Request::ContentsCase::kCommandRequest) {
+    return request;
+  }
+
+  if (request.Message().command_request().env().empty()) {
+    return request;
+  }
+
+  auto envs =
+      cvd_common::ConvertToEnvs(request.Message().command_request().env());
+  std::unordered_set<std::string> interested_envs{
+      kAndroidHostOut, kAndroidSoongHostOut, "HOME", kAndroidProductOut};
+  const auto& current_dir =
+      request.Message().command_request().working_directory();
+  for (const auto& key : interested_envs) {
+    if (!Contains(envs, key)) {
+      continue;
+    }
+    if (envs.at(key).empty()) {
+      if (key != "HOME") {
+        continue;
+      }
+      CF_EXPECT(!current_dir.empty() && current_dir.at(0) == '/');
+      envs["HOME"] = current_dir;
+      continue;
+    }
+    envs[key] = CF_EXPECT(EmulateAbsolutePath(
+        {.current_working_dir = current_dir, .path_to_convert = envs.at(key)}));
+  }
+
+  cvd::Request new_request(request.Message());
+  auto* new_cmd_request = new_request.mutable_command_request();
+  if (!new_cmd_request->mutable_env()) {
+    // no modification
+    return request;
+  }
+  new_cmd_request->set_working_directory(
+      request.Message().command_request().working_directory());
+  new_cmd_request->set_wait_behavior(
+      request.Message().command_request().wait_behavior());
+  new_cmd_request->clear_env();
+  for (const auto& [key, value] : envs) {
+    (*new_cmd_request->mutable_env())[key] = value;
+  }
+
+  RequestWithStdio new_request_with_stdio{request.Client(), new_request,
+                                          request.FileDescriptors(),
+                                          request.Credentials()};
+
+  return new_request_with_stdio;
+}
+
+Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
                                                SharedFD client) {
+  auto request = CF_EXPECT(ConvertDirPathToAbsolute(orig_request),
+                           "Failed to convert paths to absolute paths.");
   fruit::Injector<> injector(RequestComponent, this);
 
   for (auto& late_injected : injector.getMultibindings<LateInjected>()) {

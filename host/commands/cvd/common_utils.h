@@ -68,4 +68,25 @@ std::string ConcatToString(Args&&... args) {
   return ConcatToStream(concatenator, std::forward<Args>(args)...).str();
 }
 
+// given /a/b/c/d/e, ensures
+// all directories from /a through /a/b/c/d/e exist
+Result<void> EnsureDirectoryExistsAllTheWay(const std::string& dir);
+
+struct InputPathForm {
+  std::string current_working_dir;
+  std::string path_to_convert;
+};
+
+/*
+ * if path_to_convert is not absolute:
+ *   CF_EXPECT(current_working_dir is absolute)
+ *   return current_working_dir + "/" + path_to_convert
+ * if path_to_convert is absolute:
+ *   path_to_convert
+ * if path_to_convert is null
+ *   CF_EXPECT(current_working_dir is absolute)
+ *   return current_working_dir
+ */
+Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info);
+
 }  // namespace cuttlefish
