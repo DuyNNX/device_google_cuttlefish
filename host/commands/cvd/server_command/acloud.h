@@ -24,8 +24,7 @@
 
 namespace cuttlefish {
 
-fruit::Component<fruit::Required<CommandSequenceExecutor,
-                     std::atomic<bool>>>
+fruit::Component<fruit::Required<CommandSequenceExecutor, std::atomic<bool>>>
 AcloudCommandComponent();
 
 }
