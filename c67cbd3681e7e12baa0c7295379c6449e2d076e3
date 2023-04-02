@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b923f4_469d35f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-02T21:18:46Z",
+      "side": 1,
+      "message": "This is to allow `acloud delete/list` to stop or list cvd-started devices.",
+      "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
