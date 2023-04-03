@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdefd562_e6113977",
+        "filename": "host/commands/cvd/server_command/crosvm.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-03T15:09:50Z",
+      "side": 1,
+      "message": "for command-wise, it looks like the only difference between NonHelpCommand and HelpCommand is crosvm_control.sock part, why should we divide it?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "53bfbdfea08929b86a9f9f07cb04530334327c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
