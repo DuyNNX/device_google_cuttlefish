@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b454d4c7_d9e58003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-04-03T19:22:26Z",
+      "side": 1,
+      "message": "This `auto-presubmit` is only running on post-submits right now while the AAOS team is working on fixing the currently broken test cases before enabling it for presubmits.\n\nI tested this on aosp/udc-dev and on udc-car-dev with https://android-build.googleplex.com/builds/abtd/run/L22500000959566505",
+      "revId": "6adb3ee151a85f59399d343f52c2f2fad73c47dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
