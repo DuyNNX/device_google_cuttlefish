@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f118b95_648b7665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-03T15:16:30Z",
+      "side": 1,
+      "message": "thanks! a few nits..",
+      "revId": "ed1dea49fec732d1390cb2570ea2383d39a03a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a5c0b5_27cb1c47",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-03T15:16:30Z",
+      "side": 1,
+      "message": "nits: we don\u0027t need it?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "ed1dea49fec732d1390cb2570ea2383d39a03a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ce51fe_f16e8723",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-03T15:16:30Z",
+      "side": 1,
+      "message": "this block is also used in crosvm, can we extract it as utils or equivalent?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "ed1dea49fec732d1390cb2570ea2383d39a03a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325511fc_e93710b1",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-03T15:16:30Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 19
+      },
+      "revId": "ed1dea49fec732d1390cb2570ea2383d39a03a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
