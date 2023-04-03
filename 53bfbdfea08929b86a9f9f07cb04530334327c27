@@ -22,6 +22,30 @@
       },
       "revId": "53bfbdfea08929b86a9f9f07cb04530334327c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c439df45_badadbc7",
+        "filename": "host/commands/cvd/server_command/crosvm.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-03T16:03:47Z",
+      "side": 1,
+      "message": "Thank you for the reviews!\n\nGiven that multiple builds are available on the local machine (i.e. `android12`, `android13`, `aosp/master`, etc), the question is which `crosvm` binary we should use. If it is not `--help`, the server should look up the data structure (called `InstanceManager` here), and use the `crosvm` from the build that was used to `launch` the instance group. If `--help`, there might be no running device at all. Thus, ideally, the build that the `cvd` client belongs to should offer the `crosvm` binary for `--help`.",
+      "parentUuid": "bdefd562_e6113977",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "53bfbdfea08929b86a9f9f07cb04530334327c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
