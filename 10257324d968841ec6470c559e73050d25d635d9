@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc857f5_043eec8f",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-03T21:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "617c73fe_f3525a9a",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 34
+      },
+      "revId": "10257324d968841ec6470c559e73050d25d635d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7f0f98_cc5fde5e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-31T19:04:33Z",
       "side": 1,
       "message": "Please use [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)",
+      "range": {
+        "startLine": 125,
+        "startChar": 14,
+        "endLine": 125,
+        "endChar": 29
+      },
+      "revId": "10257324d968841ec6470c559e73050d25d635d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ddd2b5_07e8bbeb",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-03T21:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb7f0f98_cc5fde5e",
       "range": {
         "startLine": 125,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dda4539_f17d4e36",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-03T21:16:15Z",
+      "side": 1,
+      "message": "Yes , Ideally every passed parameter should be include value , I did additional validation here to since validation will happen after merge and it will be better to catch it early",
+      "parentUuid": "aa712186_503baf95",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "10257324d968841ec6470c559e73050d25d635d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73aba36c_a0b221e9",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-31T19:04:33Z",
       "side": 1,
       "message": "This loop doesn\u0027t do anything, when the `if` condition is `true` it will `continue`, but when the `if` condition is `false` it will fall through and go to the next iteration anyway.\n\nShould there be a `return false;` in here somewhere, like in the case the `if` condition is `false` it means there\u0027s a sequence of two dots?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "10257324d968841ec6470c559e73050d25d635d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88057c3c_7cb32072",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-03T21:16:15Z",
+      "side": 1,
+      "message": "yes that was the whole purpose for multiple dot case , Thanks Cody ..nice catch",
+      "parentUuid": "73aba36c_a0b221e9",
       "range": {
         "startLine": 168,
         "startChar": 0,
