@@ -16,6 +16,121 @@
       "message": "This is to allow `acloud delete/list` to stop or list cvd-started devices.",
       "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177c279f_04a5d462",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-03T23:40:03Z",
+      "side": 1,
+      "message": "Since this is adding a `std::string` and a `char*` string literal, can this be\n\n```\nstd::string acloud_compat_home_prefix \u003d TempDir() + \"/acloud_cvd_temp/local-instance-\";\n```",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 68
+      },
+      "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f425ceaa_6a7478b5",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-03T23:40:03Z",
+      "side": 1,
+      "message": "Is this logic necessary? It doesn\u0027t look like the `result` variable is used anywhere after being calculated here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 67
+      },
+      "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb501de_014260da",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-03T23:40:03Z",
+      "side": 1,
+      "message": "nit: following go/totw/94, this would be easier to understand as\n```\nif (!DirectoryExists(acloud_compat_home, /*follow_symlinks\u003d*/false)) {\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 54
+      },
+      "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66fb099_c81e08da",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-03T23:40:03Z",
+      "side": 1,
+      "message": "What does TreeHugger have to do with this? I\u0027m not aware of TreeHugger ever running `acloud create --local-instance`.",
+      "range": {
+        "startLine": 172,
+        "startChar": 35,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbcb345c_2308d47d",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-03T23:40:03Z",
+      "side": 1,
+      "message": "What do you think of holding this lock for most of the function, only releasing it right before `command_executor_.Execute`? Then there\u0027s less possible overlap between the interrupting logic and this function, which seems easier to reason about.",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "c67cbd3681e7e12baa0c7295379c6449e2d076e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
