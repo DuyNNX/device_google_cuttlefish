@@ -106,7 +106,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .bindInstance(server->build_api_)
       .bindInstance(server->host_tool_target_manager_)
       .bindInstance(server->optout_)
-      .install(AcloudCommandComponent)
+      .install(CvdAcloudComponent)
       .install(CvdCmdlistComponent)
       .install(CommandSequenceExecutorComponent)
       .install(CvdCrosVmComponent)
