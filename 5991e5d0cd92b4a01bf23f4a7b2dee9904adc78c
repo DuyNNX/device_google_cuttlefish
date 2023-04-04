@@ -22,6 +22,30 @@
       },
       "revId": "5991e5d0cd92b4a01bf23f4a7b2dee9904adc78c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6115d1_b68c6d40",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-04T22:14:07Z",
+      "side": 1,
+      "message": "I think the first trial would not fail. If ever ever fail, it would falls back to `HostBinaryPath`. The only way that it fails would be `launch_cvd` is not together with `run_cvd` or `assemble_cvd`",
+      "parentUuid": "e7d0eb11_200bdf21",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 48
+      },
+      "revId": "5991e5d0cd92b4a01bf23f4a7b2dee9904adc78c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
