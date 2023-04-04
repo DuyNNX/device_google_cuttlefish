@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t it be nicer if we move this between lines 741 and 742? If the user opted out, I think we don\u0027t have to waste the CPU time while potentially changing the status of the file system -- i.e. we don\u0027t have to run `converter_.Convert(request)`.",
       "revId": "141e50bbf98d798e35bec0cd7e9a884a9882d8e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86397d47_0ba5b555",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-04-04T17:50:22Z",
+      "side": 1,
+      "message": "I believe Steve\u0027s taken care of this offline. Resolving.",
+      "parentUuid": "9dd18b60_f0acb77c",
+      "revId": "141e50bbf98d798e35bec0cd7e9a884a9882d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
