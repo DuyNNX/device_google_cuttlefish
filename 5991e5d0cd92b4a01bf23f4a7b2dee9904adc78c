@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d0eb11_200bdf21",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-04T22:07:40Z",
+      "side": 1,
+      "message": "`assemble_cvd` and `run_cvd` will immediately run into the same problem of `cuttlefish::HostBinaryPath` returning results based on `ANDROID_HOST_OUT`, so changing this here only pushes the problem one level down.\n\nMight also be worth looking at [`known_paths.cpp`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/known_paths.cpp;drc\u003d5814560b62134e51fa4151f9844f256421bba80c) and other callers of `HostBinaryPath` to see if they should also use a similar mechanism.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 48
+      },
+      "revId": "5991e5d0cd92b4a01bf23f4a7b2dee9904adc78c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
