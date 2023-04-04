@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ec58e7_0c883c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-04T14:45:34Z",
+      "side": 1,
+      "message": "thanks! LGTM except build warning.",
+      "revId": "d017be0db4c0a505f23ffa1961845be47c13d3ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9848c8a_1ad9a1fa",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-04T14:45:34Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Build Warnings: the parameter \u0027envs\u0027 is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    the parameter \u0027envs\u0027 is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]\n                                     cvd_common::Envs envs) {\n                                                      ^\n                                     const           \u0026\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P53884907/targets/aosp_arm64-userdebug_tidy, but may also be present on other builds.",
+      "range": {
+        "startLine": 116,
+        "startChar": 51,
+        "endLine": 116,
+        "endChar": 57
+      },
+      "revId": "d017be0db4c0a505f23ffa1961845be47c13d3ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
