@@ -16,6 +16,24 @@
       "message": "sorry, but I\u0027m not familiar with cuttlefish. where is getattr needed?",
       "revId": "cf5ed4ddd1dc2fe2a11f9040ca2afb951dbf40a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d756e98_6058baa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2000950
+      },
+      "writtenOn": "2023-04-04T20:08:22Z",
+      "side": 1,
+      "message": "I saw an SELinux error related to getattr, but it looks like camera still works without this.",
+      "parentUuid": "607c0334_a2af4c48",
+      "revId": "cf5ed4ddd1dc2fe2a11f9040ca2afb951dbf40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
