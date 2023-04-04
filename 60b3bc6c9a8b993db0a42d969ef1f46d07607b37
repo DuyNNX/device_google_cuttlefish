@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e1596d_754cac5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1602351
+      },
+      "writtenOn": "2023-04-04T10:13:54Z",
+      "side": 1,
+      "message": "+1 as the overall approach looks good. Would let experts to +2 on the exact implementation.",
+      "revId": "60b3bc6c9a8b993db0a42d969ef1f46d07607b37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
