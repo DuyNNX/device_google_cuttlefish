@@ -22,10 +22,6 @@ namespace cuttlefish {
 
 struct GraphicsAvailability {
   bool has_egl = false;
-  bool has_gles2 = false;
-  bool has_gles3 = false;
-  bool has_vulkan = false;
-
   std::string egl_client_extensions;
   std::string egl_version;
   std::string egl_vendor;
@@ -43,6 +39,7 @@ struct GraphicsAvailability {
   std::string gles3_renderer;
   std::string gles3_extensions;
 
+  bool has_vulkan = false;
   bool has_discrete_gpu = false;
   std::string discrete_gpu_device_name;
   std::string discrete_gpu_device_extensions;
@@ -51,7 +48,6 @@ struct GraphicsAvailability {
   bool vulkan_has_issue_with_precision_qualifiers_on_yuv_samplers = false;
 };
 
-bool ShouldEnableAcceleratedRendering(const GraphicsAvailability& availability);
 GraphicsAvailability GetGraphicsAvailabilityWithSubprocessCheck();
 
 std::ostream& operator<<(std::ostream& out, const GraphicsAvailability& info);

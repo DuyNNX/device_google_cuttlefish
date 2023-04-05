@@ -1200,32 +1200,40 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
         gpu_mode != kGpuModeGuestSwiftshader && gpu_mode != kGpuModeNone) {
       LOG(FATAL) << "Invalid gpu_mode: " << gpu_mode;
     }
+
+    std::string gpu_mode_missing_requirements_info;
     if (gpu_mode == kGpuModeAuto) {
-      if (ShouldEnableAcceleratedRendering(graphics_availability)) {
-        LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
-            "rendering support.";
-        if (vm_manager_vec[0] == QemuManager::name()) {
-          LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
-          gpu_mode = kGpuModeDrmVirgl;
-        } else {
-          LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
-          gpu_mode = kGpuModeGfxstream;
-        }
+      const bool is_crosvm = vm_manager_vec[0] == CrosvmManager::name();
+      const bool is_qemu = vm_manager_vec[0] == QemuManager::name();
+      if (is_qemu && HasRequirementsForRenderingMode(
+                         RenderingMode::kVirglRenderer, graphics_availability,
+                         &gpu_mode_missing_requirements_info)) {
+        LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
+        gpu_mode = kGpuModeDrmVirgl;
+      } else if (is_crosvm &&
+                 HasRequirementsForRenderingMode(
+                     RenderingMode::kGfxstream, graphics_availability,
+                     &gpu_mode_missing_requirements_info)) {
+        LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
+        gpu_mode = kGpuModeGfxstream;
       } else {
         LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
-            "accelerated rendering support, enabling "
-            "--gpu_mode=guest_swiftshader.";
+                     "accelerated rendering support: "
+                  << gpu_mode_missing_requirements_info
+                  << " Enabling --gpu_mode=guest_swiftshader.";
         gpu_mode = kGpuModeGuestSwiftshader;
       }
-    } else if (gpu_mode == kGpuModeGfxstream ||
-               gpu_mode == kGpuModeGfxstreamGuestAngle ||
-               gpu_mode == kGpuModeDrmVirgl) {
-      if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
+    } else {
+      if (!HasRequirementsForRenderingMode(
+              CF_EXPECT(GetRenderingMode(gpu_mode)), graphics_availability,
+              &gpu_mode_missing_requirements_info)) {
         LOG(ERROR) << "--gpu_mode=" << gpu_mode
-                   << " was requested but the prerequisites for accelerated "
-                      "rendering were not detected so the device may not "
-                      "function correctly. Please consider switching to "
-                      "--gpu_mode=auto or --gpu_mode=guest_swiftshader.";
+                   << " was requested but did not detect the prerequisites so "
+                      "the device may not "
+                      "function correctly: "
+                   << gpu_mode_missing_requirements_info
+                   << " Please consider switching to --gpu_mode=auto or "
+                      "--gpu_mode=guest_swiftshader.";
       }
     }
     instance.set_gpu_mode(gpu_mode);

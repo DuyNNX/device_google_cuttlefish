@@ -38,4 +38,8 @@ struct AngleFeatureOverrides {
 Result<AngleFeatureOverrides> GetNeededAngleFeatures(
     RenderingMode mode, const GraphicsAvailability& availability);
 
+bool HasRequirementsForRenderingMode(const RenderingMode& mode,
+                                     const GraphicsAvailability& availability,
+                                     std::string* missing_requirements);
+
 }  // namespace cuttlefish

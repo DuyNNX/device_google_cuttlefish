@@ -76,6 +76,18 @@ AngleFeatures GetNeededAngleFeaturesBasedOnQuirks(
   return features;
 }
 
+std::string ToLower(const std::string& v) {
+  std::string result = v;
+  std::transform(result.begin(), result.end(), result.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  return result;
+}
+
+bool IsLikelySoftwareRenderer(const std::string& renderer) {
+  const std::string lower_renderer = ToLower(renderer);
+  return lower_renderer.find("llvmpipe") != std::string::npos;
+}
+
 }  // namespace
 
 Result<RenderingMode> GetRenderingMode(const std::string& mode) {
@@ -121,6 +133,75 @@ Result<AngleFeatureOverrides> GetNeededAngleFeatures(
       .angle_feature_overrides_disabled =
           android::base::Join(disable_feature_strings, ':'),
   };
+}
+
+namespace {
+
+void CheckCommonGlRequirements(const GraphicsAvailability& availability,
+                               std::vector<std::string>* missing_requirements) {
+  if (!availability.has_egl) {
+    missing_requirements->push_back("Failed to load libEGL. ");
+  } else if (!availability.can_init_gles2_on_egl_surfaceless &&
+             !availability.can_init_gles3_on_egl_surfaceless) {
+    missing_requirements->push_back(
+        "Failed to create GLES context: Are you running on a very old GPU?");
+  } else if ((availability.can_init_gles2_on_egl_surfaceless &&
+              IsLikelySoftwareRenderer(availability.gles2_renderer)) ||
+             (availability.can_init_gles3_on_egl_surfaceless &&
+              IsLikelySoftwareRenderer(availability.gles3_renderer))) {
+    missing_requirements->push_back(
+        "Running with a software renderer is not recommended.");
+  }
+}
+
+void CheckCommonVkRequirements(const GraphicsAvailability& availability,
+                               std::vector<std::string>* missing_requirements) {
+  if (!availability.has_vulkan) {
+    missing_requirements->push_back(
+        "Failed to load Vulkan: Are you running on a machine without a GPU or "
+        "is your GPU driver not installed?");
+  } else if (!availability.has_discrete_gpu) {
+    missing_requirements->push_back(
+        "Running with a software renderer is not recommended.");
+  }
+}
+
+}  // namespace
+
+bool HasRequirementsForRenderingMode(const RenderingMode& mode,
+                                     const GraphicsAvailability& availability,
+                                     std::string* missing_requirements) {
+  std::vector<std::string> missing_requirements_parts;
+  switch (mode) {
+    case RenderingMode::kGfxstream: {
+      CheckCommonGlRequirements(availability, &missing_requirements_parts);
+      CheckCommonVkRequirements(availability, &missing_requirements_parts);
+      break;
+    }
+    case RenderingMode::kGfxstreamGuestAngle: {
+      CheckCommonVkRequirements(availability, &missing_requirements_parts);
+      break;
+    }
+    case RenderingMode::kGuestSwiftShader: {
+      // No requirements.
+      break;
+    }
+    case RenderingMode::kVirglRenderer: {
+      CheckCommonGlRequirements(availability, &missing_requirements_parts);
+      break;
+    }
+    case RenderingMode::kNone: {
+      // No requirements.
+      break;
+    }
+  }
+  if (missing_requirements_parts.empty()) {
+    return true;
+  } else {
+    *missing_requirements =
+        android::base::Join(missing_requirements_parts, " ");
+    return false;
+  }
 }
 
 }  // namespace cuttlefish
