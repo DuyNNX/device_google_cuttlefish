@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705e6017_30c6dcbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-05T16:42:02Z",
+      "side": 1,
+      "message": "No auto-sumbit. Will wait for 3-4 days.",
+      "revId": "1199587c241c4235b8e1dfb0c3773ce742b0bef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
