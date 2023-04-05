@@ -21,13 +21,13 @@
 #include <fruit/fruit.h>
 
 #include "host/commands/cvd/command_sequence.h"
+#include "host/commands/cvd/server_command/acloud_common.h"
 
 namespace cuttlefish {
-
-struct AcloudTranslatorOptOut {};
 
 fruit::Component<fruit::Required<
     CommandSequenceExecutor,
     fruit::Annotated<AcloudTranslatorOptOut, std::atomic<bool>>>>
-AcloudCommandComponent();
-}  // namespace cuttlefish
+CvdAcloudComponent();
+
+}
