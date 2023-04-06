@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8987ddb_c1fabd7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-06T07:41:49Z",
+      "side": 1,
+      "message": "@jemoreira\nI tried the minimally impacting version of the logic we discussed and it did not seem clean, so I went ahead and made the churning change.  \n\nI also like that this version makes it completely straightforward for anybody to go in and mark other `Command` instances as critical.",
+      "revId": "bf8a1599898d949e0f023e759b6a02ef48e28fc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

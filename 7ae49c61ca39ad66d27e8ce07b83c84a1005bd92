@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1d0fd6_3e861ea7",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-06T07:41:49Z",
+      "side": 0,
+      "message": "@schuffelen@google.com\n\nI removed this because it was unused since its introduction in aosp/1800931\n\nShould it be used and there is missing logic?",
+      "revId": "7ae49c61ca39ad66d27e8ce07b83c84a1005bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
