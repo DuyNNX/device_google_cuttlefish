@@ -15,8 +15,10 @@
 
 #pragma once
 
-#include <fruit/fruit.h>
+#include <memory>
 #include <vector>
+
+#include <fruit/fruit.h>
 
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
@@ -24,10 +26,15 @@
 
 namespace cuttlefish {
 
+struct MonitorCommand {
+  std::unique_ptr<Command> command;
+  bool is_critical;
+};
+
 class CommandSource : public virtual SetupFeature {
  public:
   virtual ~CommandSource() = default;
-  virtual Result<std::vector<Command>> Commands() = 0;
+  virtual Result<std::vector<MonitorCommand>> Commands() = 0;
 };
 
 }  // namespace cuttlefish

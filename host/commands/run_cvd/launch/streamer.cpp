@@ -15,16 +15,22 @@
 
 #include "host/commands/run_cvd/launch/launch.h"
 
-#include <android-base/logging.h>
+#include <memory>
 #include <sstream>
 #include <string>
+#include <unordered_set>
 #include <utility>
+#include <vector>
+
+#include <android-base/logging.h>
+#include <fruit/fruit.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/run_cvd/reporting.h"
+#include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
@@ -208,8 +214,8 @@ class WebRtcServer : public virtual CommandSource,
   }
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    std::vector<Command> commands;
+  Result<std::vector<MonitorCommand>> Commands() override {
+    std::vector<MonitorCommand> commands;
     if (instance_.start_webrtc_sig_server()) {
       Command sig_server(WebRtcSigServerBinary());
       sig_server.AddParameter("-assets_dir=", instance_.webrtc_assets_dir());
@@ -219,13 +225,17 @@ class WebRtcServer : public virtual CommandSource,
         sig_server.AddParameter("-certs_dir=", config_.webrtc_certs_dir());
       }
       sig_server.AddParameter("-http_server_port=", config_.sig_server_port());
-      commands.emplace_back(std::move(sig_server));
+      commands.emplace_back(MonitorCommand{
+          .command =
+              std::unique_ptr<Command>(new Command(std::move(sig_server)))});
     }
 
     if (instance_.start_webrtc_sig_server_proxy()) {
       Command sig_proxy(WebRtcSigServerProxyBinary());
       sig_proxy.AddParameter("-server_port=", config_.sig_server_port());
-      commands.emplace_back(std::move(sig_proxy));
+      commands.emplace_back(MonitorCommand{
+          .command =
+              std::unique_ptr<Command>(new Command(std::move(sig_proxy)))});
     }
 
     auto stopper = [host_socket = std::move(host_socket_)](Subprocess* proc) {
@@ -270,10 +280,11 @@ class WebRtcServer : public virtual CommandSource,
     const auto& actions =
         custom_action_config_.CustomActionServers(instance_.id());
     for (auto& action : LaunchCustomActionServers(webrtc, actions)) {
-      commands.emplace_back(std::move(action));
+      commands.emplace_back(MonitorCommand{
+          .command = std::unique_ptr<Command>(new Command(std::move(action)))});
     }
-    commands.emplace_back(std::move(webrtc));
-
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(webrtc)))});
     return commands;
   }
 
