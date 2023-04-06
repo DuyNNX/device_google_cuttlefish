@@ -15,6 +15,17 @@
 
 #include "host/commands/run_cvd/launch/launch.h"
 
+#include <memory>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+#include <fruit/fruit.h>
+
+#include "common/libs/utils/result.h"
+#include "host/libs/config/command_source.h"
+#include "host/libs/config/known_paths.h"
+
 #define UCI_HEADER_SIZE 4
 #define UCI_MAX_PAYLOAD_SIZE 255
 #define UCI_MAX_PACKET_SIZE (UCI_HEADER_SIZE + UCI_MAX_PAYLOAD_SIZE)
@@ -31,13 +42,16 @@ class UwbConnector : public CommandSource {
       : config_(config), instance_(instance) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    Command command(HostBinaryPath("tcp_connector"));
+  Result<std::vector<MonitorCommand>> Commands() override {
+    Command command(TcpConnectorBinary());
     command.AddParameter("-fifo_out=", fifos_[0]);
     command.AddParameter("-fifo_in=", fifos_[1]);
     command.AddParameter("-data_port=", config_.pica_uci_port());
     command.AddParameter("-buffer_size=", kBufferSize);
-    return single_element_emplace(std::move(command));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(command)))});
+    return commands;
   }
 
   // SetupFeature

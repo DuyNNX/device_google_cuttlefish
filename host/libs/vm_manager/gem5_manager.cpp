@@ -26,9 +26,11 @@
 
 #include <cstdlib>
 #include <fstream>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <thread>
+#include <unordered_map>
 #include <vector>
 
 #include <android-base/strings.h>
@@ -37,8 +39,10 @@
 
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/users.h"
+#include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 
@@ -166,7 +170,7 @@ Gem5Manager::ConfigureBootDevices(int /*num_disks*/, bool /*have_gpu*/) {
   }
 }
 
-Result<std::vector<Command>> Gem5Manager::StartCommands(
+Result<std::vector<MonitorCommand>> Gem5Manager::StartCommands(
     const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
 
@@ -223,9 +227,11 @@ Result<std::vector<Command>> Gem5Manager::StartCommands(
 
   LogAndSetEnv("M5_PATH", config.assembly_dir());
 
-  std::vector<Command> ret;
-  ret.push_back(std::move(gem5_cmd));
-  return ret;
+  std::vector<MonitorCommand> commands;
+  commands.emplace_back(MonitorCommand{
+      .command = std::unique_ptr<Command>(new Command(std::move(gem5_cmd))),
+      .is_critical = true});
+  return commands;
 }
 
 } // namespace vm_manager

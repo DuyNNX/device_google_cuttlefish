@@ -15,7 +15,16 @@
  */
 #include "host/libs/config/adb/adb.h"
 
+#include <memory>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+#include <fruit/fruit.h>
+
+#include "common/libs/utils/result.h"
 #include "host/commands/kernel_log_monitor/utils.h"
+#include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 
@@ -69,8 +78,7 @@ class AdbConnector : public CommandSource {
   INJECT(AdbConnector(const AdbHelper& helper)) : helper_(helper) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    Command console_forwarder_cmd(ConsoleForwarderBinary());
+  Result<std::vector<MonitorCommand>> Commands() override {
     Command adb_connector(AdbConnectorBinary());
     std::set<std::string> addresses;
 
@@ -90,9 +98,12 @@ class AdbConnector : public CommandSource {
     }
     address_arg.pop_back();
     adb_connector.AddParameter(address_arg);
-    std::vector<Command> commands;
-    commands.emplace_back(std::move(adb_connector));
-    return std::move(commands);
+
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command =
+            std::unique_ptr<Command>(new Command(std::move(adb_connector)))});
+    return commands;
   }
 
   // SetupFeature
@@ -118,8 +129,8 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
         log_pipe_provider_(log_pipe_provider) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    std::vector<Command> commands;
+  Result<std::vector<MonitorCommand>> Commands() override {
+    std::vector<MonitorCommand> commands;
     if (helper_.VsockTunnelEnabled()) {
       Command adb_tunnel(SocketVsockProxyBinary());
       /**
@@ -143,7 +154,9 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
       adb_tunnel.AddParameter("--client_type=vsock");
       adb_tunnel.AddParameter("--client_vsock_port=6520");
       adb_tunnel.AddParameter("--client_vsock_id=", instance_.vsock_guest_cid());
-      commands.emplace_back(std::move(adb_tunnel));
+      commands.emplace_back(MonitorCommand{
+          .command =
+              std::unique_ptr<Command>(new Command(std::move(adb_tunnel)))});
     }
     if (helper_.VsockHalfTunnelEnabled()) {
       Command adb_tunnel(SocketVsockProxyBinary());
@@ -165,7 +178,9 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
       adb_tunnel.AddParameter("--client_vsock_port=", 5555);
       adb_tunnel.AddParameter("--client_vsock_id=", instance_.vsock_guest_cid());
       adb_tunnel.AddParameter("--label=", "adb");
-      commands.emplace_back(std::move(adb_tunnel));
+      commands.emplace_back(MonitorCommand{
+          .command =
+              std::unique_ptr<Command>(new Command(std::move(adb_tunnel)))});
     }
     return commands;
   }
