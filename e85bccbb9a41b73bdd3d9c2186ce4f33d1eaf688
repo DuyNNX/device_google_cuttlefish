@@ -39,6 +39,24 @@
       "message": "From our discussion the other day I understood you were going to add another virtual method with a default implementation that called `Commands()` to avoid having to edit so many files. What made you change your mind?",
       "revId": "e85bccbb9a41b73bdd3d9c2186ce4f33d1eaf688",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dea6e25_5ed7933f",
+        "filename": "host/libs/config/command_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-06T19:07:42Z",
+      "side": 1,
+      "message": "never mind",
+      "parentUuid": "1d97812a_44084e6b",
+      "revId": "e85bccbb9a41b73bdd3d9c2186ce4f33d1eaf688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
