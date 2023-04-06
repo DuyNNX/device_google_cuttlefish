@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3524e72_e45b7823",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-06T01:59:53Z",
+      "side": 1,
+      "message": "Added TODO about run_env.",
+      "parentUuid": "e648b76b_512ee828",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "864a22c3cc095af1b8f0453750a82574a7767d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affec3cc_52c5d4ce",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-31T05:02:07Z",
       "side": 1,
       "message": "how about using inotify and select?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "864a22c3cc095af1b8f0453750a82574a7767d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ad266a_878d69c0",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-06T01:59:53Z",
+      "side": 1,
+      "message": "As discussed offline, inotify for watching creating files only applies to the parent directory. To keep logic simple, we concluded to use current logic.",
+      "parentUuid": "affec3cc_52c5d4ce",
       "range": {
         "startLine": 100,
         "startChar": 0,
