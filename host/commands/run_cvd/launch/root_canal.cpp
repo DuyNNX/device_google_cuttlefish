@@ -15,10 +15,16 @@
 
 #include "host/commands/run_cvd/launch/launch.h"
 
+#include <memory>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
+#include <fruit/fruit.h>
+
+#include "common/libs/utils/result.h"
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
+#include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 
@@ -33,11 +39,7 @@ class RootCanal : public CommandSource {
       : config_(config), instance_(instance), log_tee_(log_tee) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    if (!Enabled()) {
-      return {};
-    }
-
+  Result<std::vector<MonitorCommand>> Commands() override {
     // Create the root-canal command with the process_restarter
     // as runner to restart root-canal when it crashes.
     Command command(HostBinaryPath("process_restarter"));
@@ -67,9 +69,12 @@ class RootCanal : public CommandSource {
       command.AddParameter(arg);
     }
 
-    std::vector<Command> commands;
-    commands.emplace_back(log_tee_.CreateLogTee(command, "rootcanal"));
-    commands.emplace_back(std::move(command));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(
+            std::move(log_tee_.CreateLogTee(command, "rootcanal"))))});
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(command)))});
     return commands;
   }
 

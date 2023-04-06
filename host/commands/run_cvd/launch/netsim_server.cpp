@@ -13,8 +13,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "common/libs/utils/files.h"
 #include "host/commands/run_cvd/launch/launch.h"
+
+#include <memory>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+#include <fruit/fruit.h>
+
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/files.h"
+#include "common/libs/utils/result.h"
+#include "host/libs/config/command_source.h"
 
 namespace cuttlefish {
 namespace {
@@ -75,7 +86,7 @@ class NetsimServer : public CommandSource {
       : config_(config), instance_(instance) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
+  Result<std::vector<MonitorCommand>> Commands() override {
     Command cmd(HostBinaryPath("netsimd"));
     cmd.AddParameter("-s");
     AddDevicesParameter(cmd);
@@ -87,7 +98,10 @@ class NetsimServer : public CommandSource {
     // Default commands file
     cmd.AddParameter("--rootcanal_default_commands_file=",
                      config_.rootcanal_default_commands_file());
-    return single_element_emplace(std::move(cmd));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(cmd)))});
+    return commands;
   }
 
   // Convert devices_ to json for netsimd -s <arg>. The devices_, created and
