@@ -139,6 +139,7 @@ class DeviceControlApp {
   #deviceCount = 0;
   #micActive = false;
   #adbConnected = false;
+  #cameraSource = null;
 
   constructor(deviceConnection, parentController) {
     this.#deviceConnection = deviceConnection;
@@ -251,6 +252,26 @@ class DeviceControlApp {
     positionModal('device-details-button', 'location-prompt-modal');
     positionModal('device-details-button', 'location-set-modal');
     positionModal('device-details-button', 'locations-import-modal');
+
+    createInputListener('device-details-camera-radio-none', null, evt => {
+      this.#enableCamera(!evt.target.checked, null);
+    });
+
+    createInputListener('device-details-camera-radio-hw', null, evt => {
+      this.#enableCamera(evt.target.checked, 'hw');
+    });
+
+    createInputListener('device-details-camera-radio-file', null, evt => {
+      this.#enableCamera(evt.target.checked, 'file');
+    });
+
+    createInputListener('device-details-camera-input-file', null, evt => {
+      const src = document.getElementById('device-details-camera-input-video-src');
+      src.setAttribute('src', URL.createObjectURL(evt.target.files[0]));
+      const video = document.getElementById('device-details-camera-input-video');
+      video.load();
+      video.play();
+    });
 
     createButtonListener('bluetooth-prompt-list', null, this.#deviceConnection,
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
@@ -463,6 +484,17 @@ class DeviceControlApp {
       ...document.querySelectorAll('#control-panel-default-buttons button'),
       ...document.querySelectorAll('#control-panel-custom-buttons button'),
     ];
+  }
+
+  #enableCamera(enable, source) {
+    const cameraButton = document.getElementById('camera_off_btn');
+    if (enable) {
+      cameraButton.classList.remove('hidden');
+      this.#cameraSource = source;
+    } else {
+      cameraButton.classList.add('hidden');
+      this.#cameraSource = null;
+    }
   }
 
   #takePhoto() {
@@ -1012,7 +1044,12 @@ class DeviceControlApp {
   }
 
   #onCameraCaptureToggle(enabled) {
-    return this.#deviceConnection.useCamera(enabled);
+    let stream = null;
+    if (this.#cameraSource == 'file') {
+      const video = document.getElementById('device-details-camera-input-video');
+      stream = video.captureStream();
+    }
+    return this.#deviceConnection.useCamera(enabled, stream);
   }
 
   #getZeroPaddedString(value, desiredLength) {

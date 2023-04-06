@@ -104,7 +104,7 @@ body {
   align-items: center;
 }
 
-#camera_off_btn {
+#camera_off_btn.hidden {
   display: none !important;
 }
 #record_video_btn {

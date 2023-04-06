@@ -300,7 +300,7 @@ class DeviceConnection {
   }
 
   async #useDevice(
-      in_use, senders_arr, device_opt, requestedFn = () => {in_use}, enabledFn = (stream) => {}) {
+      in_use, senders_arr, device_opt, in_stream, requestedFn = () => {in_use}, enabledFn = (stream) => {}) {
     // An empty array means no tracks are currently in use
     if (senders_arr.length > 0 === !!in_use) {
       return in_use;
@@ -308,7 +308,10 @@ class DeviceConnection {
     let renegotiation_needed = false;
     if (in_use) {
       try {
-        let stream = await navigator.mediaDevices.getUserMedia(device_opt);
+        let stream = in_stream;
+        if (stream == null) {
+          await navigator.mediaDevices.getUserMedia(device_opt);
+        }
         // The user may have changed their mind by the time we obtain the
         // stream, check again
         if (!!in_use != requestedFn()) {
@@ -350,17 +353,17 @@ class DeviceConnection {
     }
     this.#micRequested = !!in_use;
     return this.#useDevice(
-        in_use, this.#micSenders, {audio: true, video: false},
+        in_use, this.#micSenders, {audio: true, video: false}, null,
         () => this.#micRequested);
   }
 
-  async useCamera(in_use) {
+  async useCamera(in_use, in_stream) {
     if (this.#cameraRequested == !!in_use) {
       return in_use;
     }
     this.#cameraRequested = !!in_use;
     return this.#useDevice(
-        in_use, this.#micSenders, {audio: false, video: true},
+        in_use, this.#cameraSenders, {audio: false, video: true}, in_stream,
         () => this.#cameraRequested,
         (stream) => this.sendCameraResolution(stream));
   }

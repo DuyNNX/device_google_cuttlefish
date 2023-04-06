@@ -49,7 +49,7 @@
             <button id='volume_up_btn' title='Volume up' disabled='true' class='material-icons'>volume_up</button>
             <button id='volume_down_btn' title='Volume down' disabled='true' class='material-icons'>volume_down</button>
             <button id='volume_off_btn' title='Volume off' class='material-icons'>volume_off</button>
-            <button id='camera_off_btn' title='Capture camera' class='material-icons'>videocam_off</button>
+            <button id='camera_off_btn' title='Capture camera' class='material-icons hidden'>videocam_off</button>
             <button id='record_video_btn' title='Record screen' class='material-icons'>movie_creation</button>
             <button id='mic_btn' title='Microphone' disabled='true' class='material-icons'>mic</button>
             <button id='location-modal-button' title='location console' class='material-icons'>location_on </button>
@@ -68,6 +68,20 @@
         <hr>
         <h3>Hardware Configuration</h3>
         <span id='device-details-hardware'>unknown</span>
+        <h3>Camera Source</h3>
+        <fieldset>
+          <input type='radio' id='device-details-camera-radio-none' name='device-details-camera-radio' checked/>
+          <label for='device-details-camera-radio-none'>None</label>
+          <input type='radio' id='device-details-camera-radio-hw' name='device-details-camera-radio'/>
+          <label for='device-details-camera-radio-hw'>Hardware Camera</label>
+          <input type='radio' id='device-details-camera-radio-file' name='device-details-camera-radio'/>
+          <label for='device-details-camera-radio-file'>Video File</label>
+        </fieldset>
+        <label for='device-details-camera-input-file'>Choose a video file:</label>
+        <input type='file' id='device-details-camera-input-file' name='device-details-camera-input-file' accept='video/*'/>
+        <video muted loop id='device-details-camera-input-video'>
+          <source id='device-details-camera-input-video-src'/>
+        </video>
       </div>
 
       <div id='bluetooth-modal' class='modal-wrapper'>
