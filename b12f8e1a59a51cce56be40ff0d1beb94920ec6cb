@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5ca005_4b8ad24d",
+        "filename": "host/commands/run_cvd/launch/launch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-06T19:06:19Z",
+      "side": 0,
+      "message": "Thanks for removing this. vector accepts initializer lists so this function is equivalent to `{element}`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "b12f8e1a59a51cce56be40ff0d1beb94920ec6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

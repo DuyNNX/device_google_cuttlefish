@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e431284b_2309792f",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-06T19:06:19Z",
+      "side": 1,
+      "message": "`emplace_back` expects the parameters to the constructor of `MonitorCommand` and calls that constructor (in this case the move constructor probably). If you add a constructor in `MonitorCommand` that takes a `Command` (see my other comment about the pointer) this could be written as `commands.emplace_back(std::move(command))`",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "e85bccbb9a41b73bdd3d9c2186ce4f33d1eaf688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d97812a_44084e6b",
+        "filename": "host/libs/config/command_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-06T19:06:19Z",
+      "side": 1,
+      "message": "From our discussion the other day I understood you were going to add another virtual method with a default implementation that called `Commands()` to avoid having to edit so many files. What made you change your mind?",
+      "revId": "e85bccbb9a41b73bdd3d9c2186ce4f33d1eaf688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
