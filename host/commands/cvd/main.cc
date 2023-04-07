@@ -69,21 +69,28 @@ bool IsServerModeExpected(const std::string& exec_file) {
   return exec_file == kServerExecPath;
 }
 
-Result<void> RunServer(const SharedFD& internal_server_fd,
-                       const SharedFD& carryover_client_fd) {
-  if (!internal_server_fd->IsOpen()) {
+struct RunServerParam {
+  SharedFD internal_server_fd;
+  SharedFD carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd;
+};
+Result<void> RunServer(const RunServerParam& fds) {
+  if (!fds.internal_server_fd->IsOpen()) {
     return CF_ERR(
         "Expected to be in server mode, but didn't get a server "
         "fd: "
-        << internal_server_fd->StrError());
+        << fds.internal_server_fd->StrError());
   }
-  CF_EXPECT(CvdServerMain(internal_server_fd, carryover_client_fd));
+  CF_EXPECT(CvdServerMain({.internal_server_fd = fds.internal_server_fd,
+                           .carryover_client_fd = fds.carryover_client_fd,
+                           .memory_carryover_fd = fds.memory_carryover_fd}));
   return {};
 }
 
 struct ParseResult {
-  SharedFD internal_server_fd_;
-  SharedFD carryover_client_fd_;
+  SharedFD internal_server_fd;
+  SharedFD carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd;
 };
 
 Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
@@ -93,9 +100,19 @@ Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
   SharedFD carryover_client_fd;
   flags.emplace_back(
       SharedFDFlag("INTERNAL_carryover_client_fd", carryover_client_fd));
-
+  SharedFD memory_carryover_fd;
+  flags.emplace_back(
+      SharedFDFlag("INTERNAL_memory_carryover_fd", memory_carryover_fd));
   CF_EXPECT(ParseFlags(flags, all_args));
-  ParseResult result = {internal_server_fd, carryover_client_fd};
+  ParseResult result = {
+      .internal_server_fd = internal_server_fd,
+      .carryover_client_fd = carryover_client_fd,
+  };
+  if (memory_carryover_fd->IsOpen()) {
+    result.memory_carryover_fd = memory_carryover_fd;
+  } else {
+    LOG(ERROR) << "Memory carryover FD is not open.";
+  }
   return {result};
 }
 
@@ -195,9 +212,11 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   }
 
   if (IsServerModeExpected(all_args[0])) {
-    auto [internal_server_fd, carryover_client_fd] =
-        CF_EXPECT(ParseIfServer(all_args));
-    return RunServer(internal_server_fd, carryover_client_fd);
+    auto parsed_fds = CF_EXPECT(ParseIfServer(all_args));
+
+    return RunServer({.internal_server_fd = parsed_fds.internal_server_fd,
+                      .carryover_client_fd = parsed_fds.carryover_client_fd,
+                      .memory_carryover_fd = parsed_fds.memory_carryover_fd});
   }
 
   CF_EXPECT_EQ(android::base::Basename(all_args[0]), "cvd");

@@ -187,25 +187,33 @@ void CvdServer::Join() {
   }
 }
 
-Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
+Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
-  Stop();
   android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
   CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  android::base::unique_fd client_dup{client_fd->UNMANAGED_Dup()};
+  android::base::unique_fd client_dup{
+      exec_param.carryover_client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
   std::vector<std::string> argv_str = {
-      "cvd_server",
+      kServerExecPath,
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
   };
+
+  if (exec_param.in_memory_data_fd) {
+    android::base::unique_fd in_memory_dup{
+        exec_param.in_memory_data_fd.value()->UNMANAGED_Dup()};
+    argv_str.push_back("-INTERNAL_memory_carryover_fd=" +
+                       std::to_string(in_memory_dup));
+  }
   std::vector<char*> argv_cstr;
   for (const auto& argv : argv_str) {
     argv_cstr.emplace_back(strdup(argv.c_str()));
   }
   argv_cstr.emplace_back(nullptr);
-  android::base::unique_fd new_exe_dup{new_exe->UNMANAGED_Dup()};
-  CF_EXPECT(new_exe_dup.get() >= 0, "dup: \"" << new_exe->StrError() << "\"");
+  android::base::unique_fd new_exe_dup{exec_param.new_exe->UNMANAGED_Dup()};
+  CF_EXPECT(new_exe_dup.get() >= 0,
+            "dup: \"" << exec_param.new_exe->StrError() << "\"");
   fexecve(new_exe_dup.get(), argv_cstr.data(), environ);
   for (const auto& argv : argv_cstr) {
     free(argv);
@@ -428,6 +436,13 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
   return response;
 }
 
+Result<void> CvdServer::LoadFromJson(const std::string& json_string) {
+  const uid_t uid = getuid();
+  auto json = CF_EXPECT(ParseJson(json_string));
+  CF_EXPECT(instance_manager_.LoadFromJson(uid, json));
+  return {};
+}
+
 static fruit::Component<> ServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServer, CvdServer>()
@@ -437,7 +452,27 @@ static fruit::Component<> ServerComponent() {
       .install(OperationToBinsMapComponent);
 }
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
+static Result<std::string> ReadAll(const SharedFD& fd) {
+  CF_EXPECT(fd->IsOpen());
+  // should be good size to read all Envs or Args,
+  // whichever bigger
+  const int buf_size = 1024;
+  std::string output;
+  ssize_t nread = 0;
+  do {
+    std::vector<char> buf(buf_size);
+    nread = ReadExact(fd, buf.data(), buf_size);
+    CF_EXPECT(nread >= 0, "ReadExact returns " << nread);
+    output.append(buf.begin(), buf.end());
+  } while (nread > 0);
+  return output;
+}
+
+Result<int> CvdServerMain(const ServerMainParam& fds) {
+  const SharedFD& server_fd = fds.internal_server_fd;
+  const SharedFD& carryover_client = fds.carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd = fds.memory_carryover_fd;
+
   LOG(INFO) << "Starting server";
 
   CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
@@ -456,6 +491,11 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   CF_EXPECT(server_bindings.size() == 1,
             "Expected 1 server binding, got " << server_bindings.size());
   auto& server = *(server_bindings[0]);
+
+  if (memory_carryover_fd) {
+    std::string json_string = CF_EXPECT(ReadAll(*memory_carryover_fd));
+    CF_EXPECT(server.LoadFromJson(json_string));
+  }
   server.StartServer(server_fd);
 
   if (carryover_client->IsOpen()) {
