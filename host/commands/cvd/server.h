@@ -49,7 +49,13 @@ class CvdServer {
   ~CvdServer();
 
   Result<void> StartServer(SharedFD server);
-  Result<void> Exec(SharedFD new_exe, SharedFD client);
+  struct ExecParam {
+    SharedFD new_exe;
+    SharedFD carryover_client_fd;  // the client that called cvd restart-server
+    std::optional<SharedFD>
+        in_memory_data_fd;  // fd to carry over in-memory data
+  };
+  Result<void> Exec(const ExecParam&);
   Result<void> AcceptCarryoverClient(SharedFD client);
   void Stop();
   void Join();
