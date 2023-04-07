@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694d4e23_a768900e",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-07T00:52:17Z",
+      "side": 1,
+      "message": "This is currently not equivalent to the previous logic.  I need to update the conditional in `GetBuildsFromSources` when assigning the `default_build` value. My first thought is to be keyed off of the kernel build\u0027s existence.",
+      "revId": "13235792bc30223aaad8a1799af8dadb19637ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
