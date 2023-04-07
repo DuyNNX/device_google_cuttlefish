@@ -89,12 +89,18 @@ CrosvmManager::ConfigureGraphics(
         {"androidboot.opengles.version", "196608"},  // OpenGL ES 3.0
     };
   } else if (instance.gpu_mode() == kGpuModeGfxstream ||
-             instance.gpu_mode() == kGpuModeGfxstreamGuestAngle) {
-    const bool uses_angle = instance.gpu_mode() == kGpuModeGfxstreamGuestAngle;
+             instance.gpu_mode() == kGpuModeGfxstreamGuestAngle ||
+             instance.gpu_mode() ==
+                 kGpuModeGfxstreamGuestAngleHostSwiftShader) {
+    const bool uses_angle =
+        instance.gpu_mode() == kGpuModeGfxstreamGuestAngle ||
+        instance.gpu_mode() == kGpuModeGfxstreamGuestAngleHostSwiftShader;
+
     const std::string gles_impl = uses_angle ? "angle" : "emulation";
     const std::string gltransport =
         (instance.guest_android_version() == "11.0.0") ? "virtio-gpu-pipe"
                                                        : "virtio-gpu-asg";
+
     bootconfig_args = {
         {"androidboot.cpuvulkan.version", "0"},
         {"androidboot.hardware.gralloc", "minigbm"},
@@ -178,7 +184,11 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   const auto gpu_mode = instance.gpu_mode();
 
   const std::string gpu_angle_string =
-      gpu_mode == kGpuModeGfxstreamGuestAngle ? ",angle=true" : "";
+      gpu_mode == kGpuModeGfxstreamGuestAngle ||
+              gpu_mode == kGpuModeGfxstreamGuestAngleHostSwiftShader
+          ? ",angle=true"
+          : "";
+
   // 256MB so it is small enough for a 32-bit kernel.
   const std::string gpu_pci_bar_size = ",pci-bar-size=268435456";
   const std::string gpu_udmabuf_string =
@@ -194,9 +204,15 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--gpu=backend=virglrenderer",
                                   gpu_common_3d_string);
   } else if (gpu_mode == kGpuModeGfxstream ||
-             gpu_mode == kGpuModeGfxstreamGuestAngle) {
+             gpu_mode == kGpuModeGfxstreamGuestAngle ||
+             gpu_mode == kGpuModeGfxstreamGuestAngleHostSwiftShader) {
     crosvm_cmd.Cmd().AddParameter("--gpu=backend=gfxstream,gles31=true",
                                   gpu_common_3d_string, gpu_angle_string);
+
+    if (gpu_mode == kGpuModeGfxstreamGuestAngleHostSwiftShader) {
+      crosvm_cmd.Cmd().AddEnvironmentVariable(
+          "VK_ICD_FILENAMES", "usr/share/vulkan/icd.d/vk_swiftshader_icd.json");
+    }
   }
 
   if (instance.hwcomposer() != kHwComposerNone) {

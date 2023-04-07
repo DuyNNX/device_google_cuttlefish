@@ -127,6 +127,7 @@ cvd_host_tools = [
     "wmediumd",
     "wmediumd_control",
     "wmediumd_gen_config",
+    "vulkan.pastel",
 ]
 
 cvd_openwrt_images = [
@@ -257,6 +258,24 @@ cvd_host_avb_testkey = [
     "cvd_avb_pubkey",
     "cvd_avb_testkey",
 ]
+
+genrule {
+    name: "vk_swiftshader_icd.json",
+    srcs: [
+        "//external/swiftshader:swiftshader_icd_json_template",
+    ],
+    out: [
+        "vk_swiftshader_icd.json",
+    ],
+    cmd: "sed -e 's|$${ICD_LIBRARY_PATH}|lib64/vulkan.pastel|g' $(in) > $(out)",
+}
+
+prebuilt_usr_share_host {
+    name: "vk_swiftshader_icd_json_prebuilt",
+    filename: "vk_swiftshader_icd.json",
+    relative_install_path: "vulkan/icd.d",
+    src: ":vk_swiftshader_icd.json",
+}
 
 cvd_host_package_customization {
     name: "cvd-host_package",
