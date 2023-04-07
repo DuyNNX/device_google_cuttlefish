@@ -49,10 +49,18 @@ class CvdServer {
   ~CvdServer();
 
   Result<void> StartServer(SharedFD server);
-  Result<void> Exec(SharedFD new_exe, SharedFD client);
+  struct ExecParam {
+    SharedFD new_exe;
+    SharedFD carryover_client_fd;  // the client that called cvd restart-server
+    std::optional<SharedFD>
+        in_memory_data_fd;  // fd to carry over in-memory data
+    SharedFD client_stderr_fd;
+  };
+  Result<void> Exec(const ExecParam&);
   Result<void> AcceptCarryoverClient(SharedFD client);
   void Stop();
   void Join();
+  Result<void> LoadFromJson(const std::string& json_string);
 
  private:
   struct OngoingRequest {
@@ -91,6 +99,18 @@ Result<CvdServerHandler*> RequestHandler(
     const RequestWithStdio& request,
     const std::vector<CvdServerHandler*>& handlers);
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client);
+struct ServerMainParam {
+  SharedFD internal_server_fd;
+  SharedFD carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd;
+};
+Result<int> CvdServerMain(const ServerMainParam& fds);
+// SharedFD server_fd, SharedFD carryover_client);
+
+// Doesn't look like we can rely on end of file or so
+Result<std::string> ReadAllFromMemFd(const SharedFD& mem_fd);
+
+// paired with ReadFromMemFd
+Result<void> WriteToMemFd(const SharedFD& mem_fd, const std::string& message);
 
 }  // namespace cuttlefish

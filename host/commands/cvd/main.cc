@@ -15,6 +15,7 @@
  */
 
 #include <algorithm>
+#include <fstream>
 #include <iostream>
 #include <iterator>
 #include <optional>
@@ -28,6 +29,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
@@ -44,6 +46,21 @@
 #include "host/libs/config/host_tools_version.h"
 
 namespace cuttlefish {
+
+static bool called_my_log = false;
+
+template <typename... Args>
+static void MyLog(Args&&... args) {
+  std::ofstream temp_log;
+  if (!called_my_log) {
+    RemoveFile("/tmp/mylog.txt");
+    called_my_log = true;
+  }
+  temp_log.open("/tmp/mylog.txt", std::ios_base::app);
+  (temp_log << ... << std::forward<Args>(args)) << std::endl << std::flush;
+  temp_log.close();
+}
+
 namespace {
 
 std::unordered_map<std::string, std::string> EnvVectorToMap(char** envp) {
@@ -69,33 +86,61 @@ bool IsServerModeExpected(const std::string& exec_file) {
   return exec_file == kServerExecPath;
 }
 
-Result<void> RunServer(const SharedFD& internal_server_fd,
-                       const SharedFD& carryover_client_fd) {
-  if (!internal_server_fd->IsOpen()) {
+struct RunServerParam {
+  SharedFD internal_server_fd;
+  SharedFD carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd;
+};
+Result<void> RunServer(const RunServerParam& fds) {
+  if (!fds.internal_server_fd->IsOpen()) {
     return CF_ERR(
         "Expected to be in server mode, but didn't get a server "
         "fd: "
-        << internal_server_fd->StrError());
+        << fds.internal_server_fd->StrError());
   }
-  CF_EXPECT(CvdServerMain(internal_server_fd, carryover_client_fd));
+  if (fds.memory_carryover_fd) {
+    if ((*fds.memory_carryover_fd)->IsOpen()) {
+      MyLog("memory fd is : ", (*(fds.memory_carryover_fd))->Fd());
+    }
+  }
+  CF_EXPECT(CvdServerMain({.internal_server_fd = fds.internal_server_fd,
+                           .carryover_client_fd = fds.carryover_client_fd,
+                           .memory_carryover_fd = fds.memory_carryover_fd}));
   return {};
 }
 
 struct ParseResult {
-  SharedFD internal_server_fd_;
-  SharedFD carryover_client_fd_;
+  SharedFD internal_server_fd;
+  SharedFD carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd;
 };
 
 Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
+  MyLog("Launched command was: ", android::base::Join(all_args, " "));
   std::vector<Flag> flags;
   SharedFD internal_server_fd;
   flags.emplace_back(SharedFDFlag("INTERNAL_server_fd", internal_server_fd));
   SharedFD carryover_client_fd;
   flags.emplace_back(
       SharedFDFlag("INTERNAL_carryover_client_fd", carryover_client_fd));
-
+  SharedFD memory_carryover_fd;
+  flags.emplace_back(
+      SharedFDFlag("INTERNAL_memory_carryover_fd", memory_carryover_fd));
   CF_EXPECT(ParseFlags(flags, all_args));
-  ParseResult result = {internal_server_fd, carryover_client_fd};
+  ParseResult result = {
+      .internal_server_fd = internal_server_fd,
+      .carryover_client_fd = carryover_client_fd,
+  };
+  if (memory_carryover_fd->IsOpen()) {
+    MyLog("Memory carryover FD is open and the fd is : ",
+          memory_carryover_fd->Fd());
+    result.memory_carryover_fd = memory_carryover_fd;
+  } else {
+    MyLog("Memory carryover FD is not open.");
+    LOG(ERROR) << "Memory carryover FD is not open.";
+  }
+  MyLog("server_fd = ", internal_server_fd->Fd());
+  MyLog("carry over client fd = ", carryover_client_fd->Fd());
   return {result};
 }
 
@@ -195,9 +240,11 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   }
 
   if (IsServerModeExpected(all_args[0])) {
-    auto [internal_server_fd, carryover_client_fd] =
-        CF_EXPECT(ParseIfServer(all_args));
-    return RunServer(internal_server_fd, carryover_client_fd);
+    auto parsed_fds = CF_EXPECT(ParseIfServer(all_args));
+
+    return RunServer({.internal_server_fd = parsed_fds.internal_server_fd,
+                      .carryover_client_fd = parsed_fds.carryover_client_fd,
+                      .memory_carryover_fd = parsed_fds.memory_carryover_fd});
   }
 
   CF_EXPECT_EQ(android::base::Basename(all_args[0]), "cvd");
