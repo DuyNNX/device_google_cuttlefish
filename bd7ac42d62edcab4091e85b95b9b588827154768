@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed0655b5_b324cfc4",
+        "filename": "host/commands/run_cvd/launch/config_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T00:04:43Z",
+      "side": 1,
+      "message": "Doesn\u0027t work, because it tries to use the copy constructor of `std::unique_ptr`, because initializer lists don\u0027t accept rvalue references.\n\nSee the [compilation error](https://godbolt.org/z/Kjn4sebbG) and [explanation](https://stackoverflow.com/questions/8193102/initializer-list-and-move-semantics).",
+      "parentUuid": "bc63d428_3d73ef18",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "bd7ac42d62edcab4091e85b95b9b588827154768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c79d95d_16ebc00b",
         "filename": "host/libs/config/command_source.h",
         "patchSetId": 3

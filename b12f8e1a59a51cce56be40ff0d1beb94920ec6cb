@@ -22,6 +22,30 @@
       },
       "revId": "b12f8e1a59a51cce56be40ff0d1beb94920ec6cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03872969_dd2cb767",
+        "filename": "host/commands/run_cvd/launch/launch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T00:04:43Z",
+      "side": 0,
+      "message": "It\u0027s wasn\u0027t equivalent. You can\u0027t put an rvalue reference in an initializer list. That\u0027s why the calls that looked like\n```\n    return single_element_emplace(std::move(command));\n```\nare now\n```\n    std::vector\u003cMonitorCommand\u003e commands;\n    commands.emplace_back(MonitorCommand{\n        .command \u003d std::unique_ptr\u003cCommand\u003e(new Command(std::move(command)))});\n    return commands;\n```\nrather than something like\n```\n    std::unique_ptr\u003cMonitorCommand\u003e monitor(new Command(std::move(command)));\n    return single_element_emplace(std::move(monitor));\n```",
+      "parentUuid": "9f5ca005_4b8ad24d",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "b12f8e1a59a51cce56be40ff0d1beb94920ec6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

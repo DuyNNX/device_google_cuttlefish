@@ -16,6 +16,24 @@
       "message": "@schuffelen@google.com\n\nI removed this because it was unused since its introduction in aosp/1800931\n\nShould it be used and there is missing logic?",
       "revId": "7ae49c61ca39ad66d27e8ce07b83c84a1005bd92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb71196_bc5ecdf6",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T00:04:43Z",
+      "side": 0,
+      "message": "I think this was originally a copy-paste error, thanks for catching this. I tracked it down to aosp/1711556 originally introducing it.",
+      "parentUuid": "be1d0fd6_3e861ea7",
+      "revId": "7ae49c61ca39ad66d27e8ce07b83c84a1005bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
