@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b4d89c_e3d6cb6e",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T22:47:36Z",
+      "side": 1,
+      "message": "Can this be an integer? There\u0027s a [`Flag GflagsCompatFlag(const std::string\u0026 name, std::int32_t\u0026 value);` overload](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d164;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176), then you don\u0027t need to use `android::base::ParseInt` on it elsewhere.",
+      "range": {
+        "startLine": 108,
+        "startChar": 33,
+        "endLine": 108,
+        "endChar": 44
+      },
+      "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98937837_15d8cae3",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T22:47:36Z",
+      "side": 1,
+      "message": "`USAGE_MESSAGE` should probably go into a [`HelpFlag` and `HelpXmlFlag`](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d145;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) created here rather than `gflags::SetUsageMessage(USAGE_MESSAGE);` below. Adding those here also substitutes for losing that functionality when switching away from gflags.",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 22
+      },
+      "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea22dc8_0c62d0d2",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T22:47:36Z",
+      "side": 1,
+      "message": "`curl`, `retrying_http_client_`, and `credential_source` are all `std::unique_ptr\u003c...\u003e` instances which will go out of scope when `GetBuildApi` returns, leaving the returned `BuildApi` instance with dangling references / pointers internally. If you want to configure all of them in this function, they should all be returned in a structure together so they will be guaranteed to have the same lifetime.",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 54
+      },
+      "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9b9715_7e06fdfa",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T22:47:36Z",
+      "side": 1,
+      "message": "`RecordFlags()` depends on gflags globals, so it is probably not relevant anymore.",
+      "range": {
+        "startLine": 494,
+        "startChar": 9,
+        "endLine": 494,
+        "endChar": 23
+      },
+      "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
