@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be15ad36_cf2d9809",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T20:00:50Z",
+      "side": 1,
+      "message": "That\u0027s not what this flag does.\n\n`--local-system-image` triggers [build mixing](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/public/actions/remote_instance_cf_device_factory.py;l\u003d115;drc\u003d46347a9783a9300340f048ba199776e433e46d61) through [`_CreateMixedSuperImage`](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/public/actions/remote_instance_cf_device_factory.py;l\u003d161;drc\u003d46347a9783a9300340f048ba199776e433e46d61) which internally [uses `lpmake`](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/lib/ota_tools.py;l\u003d192;drc\u003d2772ab952edf43111d4ec4c165b8cc19904e4a9b).\n\nOn the other hand, when [`--local-image` is given a path argument](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/create_args.py;l\u003d540;drc\u003dfbe22b73b6ef8eefc801afa4b635b7beda2ad5f0), it [sets `_local_image_dir `](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/avd_spec.py;l\u003d543;drc\u003df23b2329464d3684db0c8abe0e7841001b2ca360), which is [put in `artifact_paths.image_dir`](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d487;drc\u003d46347a9783a9300340f048ba199776e433e46d61) which is [mapped to `--system_image_dir`](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d609;drc\u003d46347a9783a9300340f048ba199776e433e46d61) in [`_CMD_LAUNCH_CVD_ARGS `](https://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d82;drc\u003d46347a9783a9300340f048ba199776e433e46d61).",
+      "range": {
+        "startLine": 665,
+        "startChar": 6,
+        "endLine": 666,
+        "endChar": 57
+      },
+      "revId": "b2c91fad9ae88166688411c970b6a7ee7e415350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
