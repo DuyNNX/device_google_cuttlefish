@@ -91,6 +91,30 @@
       },
       "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079735a8_7f5207f0",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T22:49:43Z",
+      "side": 1,
+      "message": "It uses [`gflags::GetAllFlags`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/fetcher_config.cpp;l\u003d143;drc\u003d382804974aa761bc1b3a3d4fac49b889a037b198).",
+      "parentUuid": "ce9b9715_7e06fdfa",
+      "range": {
+        "startLine": 494,
+        "startChar": 9,
+        "endLine": 494,
+        "endChar": 23
+      },
+      "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
