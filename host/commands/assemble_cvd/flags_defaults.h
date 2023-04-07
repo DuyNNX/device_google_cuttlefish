@@ -149,6 +149,7 @@
 // UWB default parameters
 #define CF_DEFAULTS_ENABLE_HOST_UWB false
 #define CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM 0
+#define CF_DEFAULTS_PICA_PCAPNG_DIR "./logs/"
 
 // Bluetooth default parameters
 #define CF_DEFAULTS_BLUETOOTH_CONTROLLER_PROPERTIES_FILE \

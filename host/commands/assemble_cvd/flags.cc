@@ -168,6 +168,8 @@ DEFINE_int32(
     "If it is greater than 0, use an existing pica instance which is "
     "launched from cuttlefish instance "
     "with pica_instance_num. Else, launch a new pica instance");
+DEFINE_string(pica_pcapng_dir, CF_DEFAULTS_PICA_PCAPNG_DIR,
+              "Output directory for storing .pcapng traces.");
 DEFINE_bool(netsim, CF_DEFAULTS_NETSIM,
             "[Experimental] Connect all radios to netsim.");
 
@@ -1019,6 +1021,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb);
   tmp_config_obj.set_enable_host_uwb_connector(FLAGS_enable_host_uwb);
   tmp_config_obj.set_pica_uci_port(7000 + pica_instance_num);
+  tmp_config_obj.set_pica_pcapng_dir(FLAGS_pica_pcapng_dir);
   LOG(DEBUG) << "pica_instance_num: " << pica_instance_num;
   LOG(DEBUG) << "launch pica: " << (FLAGS_pica_instance_num <= 0);
 

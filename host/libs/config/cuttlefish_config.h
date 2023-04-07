@@ -214,6 +214,9 @@ class CuttlefishConfig {
   void set_pica_uci_port(int pica_uci_port);
   int pica_uci_port() const;
 
+  void set_pica_pcapng_dir(const std::string& pica_pcapng_dir);
+  std::string pica_pcapng_dir() const;
+
   void set_rootcanal_args(const std::string& rootcanal_args);
   std::vector<std::string> rootcanal_args() const;
 
