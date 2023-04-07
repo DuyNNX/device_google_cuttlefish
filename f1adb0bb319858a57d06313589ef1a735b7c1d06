@@ -63,6 +63,30 @@
       },
       "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b30b87f_1812e0e1",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T23:03:30Z",
+      "side": 1,
+      "message": "The sequence of operations on the server side is:\n\n1. `socket`\n2. `bind`\n3. `listen`\n4. `accept`\n\nThe sequence of operations on the client side is:\n\n1. `socket`\n2. `connect`\n\nIf I understand correctly, `inotify` signals after the server calls `bind`, but `connect` doesn\u0027t work until the server calls `listen`. It\u0027s a narrow window, but still technically a race, so it would be safer to keep the polling logic.\n\nMy understanding of [`SO_ACCEPTCON`](https://man7.org/linux/man-pages/man7/socket.7.html) is that only returns something interesting if it\u0027s called on the server file descriptor?\n\n\u003e Returns a value indicating whether or not this socket has been marked to accept connections with [listen(2)](https://man7.org/linux/man-pages/man2/listen.2.html). The value 0 indicates that this is not a listening socket, the value 1 indicates that this is a listening socket. This socket option is read-only.\n\nThe server is the only place where `listen` is being called anyway. On the client side, it\u0027s an unbound `socket` not related to any server until the `connect` call, and the `connect` call does not work until `listen` is called on the server side.",
+      "parentUuid": "2dce623d_f8ea92e9",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
