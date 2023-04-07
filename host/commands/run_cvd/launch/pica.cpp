@@ -42,6 +42,8 @@ class Pica : public CommandSource {
     // UCI server port
     command.AddParameter("--uci-port=", config_.pica_uci_port());
 
+    // pcap dir
+    command.AddParameter("--pcapng-dir=", config_.pica_pcapng_dir());
 
     std::vector<Command> commands;
     commands.emplace_back(log_tee_.CreateLogTee(command, "pica"));

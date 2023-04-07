@@ -1019,6 +1019,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb);
   tmp_config_obj.set_enable_host_uwb_connector(FLAGS_enable_host_uwb);
   tmp_config_obj.set_pica_uci_port(7000 + pica_instance_num);
+  tmp_config_obj.set_pica_pcapng_dir("./logs/");
   LOG(DEBUG) << "pica_instance_num: " << pica_instance_num;
   LOG(DEBUG) << "launch pica: " << (FLAGS_pica_instance_num <= 0);
 

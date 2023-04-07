@@ -279,6 +279,13 @@ int CuttlefishConfig::pica_uci_port() const {
 void CuttlefishConfig::set_pica_uci_port(int pica_uci_port) {
   (*dictionary_)[kPicaUciPort] = pica_uci_port;
 }
+static constexpr char kPicaPcapngDir[] = "pica_pcapng_dir";
+std::string CuttlefishConfig::pica_pcapng_dir() const {
+  return (*dictionary_)[kPicaPcapngDir].asString();
+}
+void CuttlefishConfig::set_pica_pcapng_dir(const std::string& pica_pcapng_dir) {
+  (*dictionary_)[kPicaPcapngDir] = pica_pcapng_dir;
+}
 
 static constexpr char kenableHostBluetooth[] = "enable_host_bluetooth";
 void CuttlefishConfig::set_enable_host_bluetooth(bool enable_host_bluetooth) {
