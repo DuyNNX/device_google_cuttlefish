@@ -21,6 +21,8 @@
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
+#include "common/libs/utils/files.h"
+#include "common/libs/utils/result.h"
 
 namespace cuttlefish {
 namespace {
@@ -42,6 +44,10 @@ class Pica : public CommandSource {
     // UCI server port
     command.AddParameter("--uci-port=", config_.pica_uci_port());
 
+    // pcap dir
+    std::string pcap_dir = instance_.PerInstanceLogPath("/pica/");
+    CF_EXPECT(EnsureDirectoryExists(pcap_dir), "Pica pcap directory cannot be created.");
+    command.AddParameter("--pcapng-dir=", pcap_dir);
 
     std::vector<MonitorCommand> commands;
     commands.emplace_back(std::move(log_tee_.CreateLogTee(command, "pica")));
