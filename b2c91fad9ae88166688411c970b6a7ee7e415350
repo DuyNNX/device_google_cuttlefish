@@ -22,6 +22,30 @@
       },
       "revId": "b2c91fad9ae88166688411c970b6a7ee7e415350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283a114b_a36819d0",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T20:01:59Z",
+      "side": 1,
+      "message": "Whoops, I see I [already wrote a similar comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2399133/2..8/host/commands/cvd/acloud_command.cpp#b343) the first time I looked at this CL.",
+      "parentUuid": "be15ad36_cf2d9809",
+      "range": {
+        "startLine": 665,
+        "startChar": 6,
+        "endLine": 666,
+        "endChar": 57
+      },
+      "revId": "b2c91fad9ae88166688411c970b6a7ee7e415350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
