@@ -20,7 +20,10 @@
 #include <unistd.h>
 
 #include <atomic>
+#include <cstdio>
+#include <fstream>
 #include <future>
+#include <iostream>
 #include <map>
 #include <mutex>
 #include <optional>
@@ -68,6 +71,14 @@
 namespace cuttlefish {
 
 static constexpr int kNumThreads = 10;
+
+template <typename... Args>
+static void MyLog(Args&&... args) {
+  std::ofstream temp_log;
+  temp_log.open("/tmp/mylog.txt", std::ios_base::app);
+  (temp_log << ... << std::forward<Args>(args)) << std::endl << std::flush;
+  temp_log.close();
+}
 
 CvdServer::CvdServer(BuildApi& build_api, EpollPool& epoll_pool,
                      InstanceManager& instance_manager,
@@ -189,25 +200,40 @@ void CvdServer::Join() {
   }
 }
 
-Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
+Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
-  Stop();
   android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
   CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  android::base::unique_fd client_dup{client_fd->UNMANAGED_Dup()};
+  android::base::unique_fd client_dup{
+      exec_param.carryover_client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
   std::vector<std::string> argv_str = {
-      "cvd_server",
+      kServerExecPath,
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
   };
+
+  if (exec_param.in_memory_data_fd) {
+    auto in_memory_dup = exec_param.in_memory_data_fd.value()->UNMANAGED_Dup();
+    CF_EXPECT(
+        in_memory_dup >= 0,
+        "dup: \"" << exec_param.in_memory_data_fd.value()->StrError() << "\"");
+    argv_str.push_back("-INTERNAL_memory_carryover_fd=" +
+                       std::to_string(in_memory_dup));
+  }
   std::vector<char*> argv_cstr;
   for (const auto& argv : argv_str) {
     argv_cstr.emplace_back(strdup(argv.c_str()));
   }
   argv_cstr.emplace_back(nullptr);
-  android::base::unique_fd new_exe_dup{new_exe->UNMANAGED_Dup()};
-  CF_EXPECT(new_exe_dup.get() >= 0, "dup: \"" << new_exe->StrError() << "\"");
+  android::base::unique_fd new_exe_dup{exec_param.new_exe->UNMANAGED_Dup()};
+  CF_EXPECT(new_exe_dup.get() >= 0,
+            "dup: \"" << exec_param.new_exe->StrError() << "\"");
+  android::base::unique_fd copied_client_stderr{
+      exec_param.client_stderr_fd->UNMANAGED_Dup()};
+  CF_EXPECT(copied_client_stderr.get() >= 0,
+            "dup: \"" << exec_param.client_stderr_fd->StrError() << "\"");
+  setenv("CLI_STDERR", std::to_string(copied_client_stderr.get()).c_str(), 1);
   fexecve(new_exe_dup.get(), argv_cstr.data(), environ);
   for (const auto& argv : argv_cstr) {
     free(argv);
@@ -430,6 +456,13 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
   return response;
 }
 
+Result<void> CvdServer::LoadFromJson(const std::string& json_string) {
+  const uid_t uid = getuid();
+  auto json = CF_EXPECT(ParseJson(json_string));
+  CF_EXPECT(instance_manager_.LoadFromJson(uid, json));
+  return {};
+}
+
 static fruit::Component<> ServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServer, CvdServer>()
@@ -439,8 +472,31 @@ static fruit::Component<> ServerComponent() {
       .install(OperationToBinsMapComponent);
 }
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
+Result<int> CvdServerMain(const ServerMainParam& fds) {
+  const SharedFD& server_fd = fds.internal_server_fd;
+  const SharedFD& carryover_client = fds.carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd = fds.memory_carryover_fd;
+
   LOG(INFO) << "Starting server";
+  MyLog("Server Started");
+
+  std::string json_string;
+  if (fds.memory_carryover_fd) {
+    SharedFD memory_carryover_fd = fds.memory_carryover_fd.value();
+    std::stringstream fd_path;
+    fd_path << "/proc/" << getpid() << "/fd/" << memory_carryover_fd->Fd();
+    MyLog(fd_path.str(), " is the file path");
+    std::string link;
+    android::base::Readlink(fd_path.str(), std::addressof(link));
+    MyLog("linked to : ", link);
+
+    MyLog("Trying to read json contents from memory file....");
+    json_string = CF_EXPECT(ReadAllFromMemFd(memory_carryover_fd));
+    MyLog(json_string);
+
+  } else {
+    MyLog("memory carried fd is not open");
+  }
 
   CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
 
@@ -458,15 +514,69 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   CF_EXPECT(server_bindings.size() == 1,
             "Expected 1 server binding, got " << server_bindings.size());
   auto& server = *(server_bindings[0]);
+
+  LOG(ERROR) << "Got server bindings" << std::flush;
+
   server.StartServer(server_fd);
 
   if (carryover_client->IsOpen()) {
     CF_EXPECT(server.AcceptCarryoverClient(carryover_client));
   }
 
+  MyLog("Returned from AcceptCarryoverClient....");
+
+  if (!json_string.empty()) {
+    CF_EXPECT(server.LoadFromJson(json_string), json_string);
+  }
   server.Join();
 
   return 0;
+}
+
+Result<std::string> ReadAllFromMemFd(const SharedFD& mem_fd) {
+  std::ofstream temp_log;
+  std::int32_t n_message_size = 0;
+  CF_EXPECT(mem_fd->IsOpen(), "Memory FD is not open");
+  MyLog("Mem FD is open, fd = ", mem_fd->Fd());
+  CF_EXPECT_EQ(mem_fd->LSeek(0, SEEK_SET), 0, mem_fd->StrError());
+  MyLog("Mem FD seek to 0 succeeded");
+  auto n_read = ReadExactBinary(mem_fd, std::addressof(n_message_size));
+  MyLog("Mem FD ReadExactBinary for size: n_read = ", n_read,
+        " n_message_size = ", n_message_size);
+  CF_EXPECT(n_read == sizeof(std::int32_t),
+            "Failed to read the size header, n_read = " << n_read);
+  if (n_message_size == 0) {
+    return "";
+  }
+
+  std::vector<char> buffer(n_message_size);
+  MyLog("Mem FD Going to do ReadExact for message with n being ",
+        n_message_size);
+  n_read = ReadExact(mem_fd, buffer.data(), n_message_size);
+  MyLog("Mem FD Going to do ReadExact read message in ", n_read, " bytes");
+  CF_EXPECT(n_read == n_message_size,
+            "Expected to read " << n_message_size << " bytes but actually read "
+                                << n_read << " bytes.");
+  std::string message(buffer.begin(), buffer.end());
+  return message;
+}
+
+Result<void> WriteToMemFd(const SharedFD& mem_fd, const std::string& message) {
+  CF_EXPECT(mem_fd->IsOpen(), "Memory FD is not open");
+  mem_fd->Truncate(message.size() + sizeof(std::int32_t));
+  LOG(ERROR) << "Wrting " << message.size() << " bytes";
+  // write header
+  std::int32_t message_size = message.size();
+  auto n_write = WriteAllBinary(mem_fd, std::addressof(message_size));
+  CF_EXPECT(n_write == sizeof(std::int32_t),
+            "Expected to write " << sizeof(std::int32_t) << " but wrote "
+                                 << n_write << " bytes.");
+  // write message
+  n_write = WriteAll(mem_fd, message);
+  CF_EXPECT(n_write == message.size(), "Expected to write "
+                                           << message.size() << " but wrote "
+                                           << n_write << " bytes.");
+  return {};
 }
 
 }  // namespace cuttlefish

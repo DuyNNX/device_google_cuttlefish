@@ -341,6 +341,7 @@ class FileInstance {
   ssize_t Write(const void* buf, size_t count);
   int EventfdWrite(eventfd_t value);
   bool IsATTY();
+  int Fd() const { return fd_; }
 
  private:
   FileInstance(int fd, int in_errno);
