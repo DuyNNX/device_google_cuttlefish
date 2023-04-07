@@ -46,6 +46,30 @@
       },
       "revId": "1c010fda643309e3272258bfa2bf3e7bad78b3ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9527716_0f93aab5",
+        "filename": "host/commands/run_cvd/launch/pica.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-04-07T23:12:39Z",
+      "side": 1,
+      "message": "I\u0027ll abandoned this patch since the lasts CLs are being reverted due to b/277344614. But I\u0027ll do it when I\u0027ll come back tho this",
+      "parentUuid": "5e3e051f_8678ca63",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "1c010fda643309e3272258bfa2bf3e7bad78b3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
