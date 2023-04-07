@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3e051f_8678ca63",
+        "filename": "host/commands/run_cvd/launch/pica.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-07T23:10:21Z",
+      "side": 1,
+      "message": "We have a dedicated instance-specific logs directory at `cuttlefish/instances/\u003cinstance\u003e/logs`, can these files go in there?\n\nCan get the file path with [`instance_.PerInstanceLogPath(\"/\")`](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/libs/config/cuttlefish_config_instance.cpp;l\u003d1426;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176).",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "1c010fda643309e3272258bfa2bf3e7bad78b3ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
