@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563bbf26_47913944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2001629
+      },
+      "writtenOn": "2023-04-08T21:51:06Z",
+      "side": 1,
+      "message": "/vendor/bin/sh\n# Switch into /proc/irq/$IRQ for the dwc3 usb controller\ncd /proc/irq/*/dwc3/.. || exit 7\n# Move the USB Controller (DWC3) interrupt as requested\n# Modem and DIT are on 0/2/5 depending on throughput, so avoid those.\n# 0-3 small, 4-5 medium, 6-7 big\ncase \"$1\" in\n  medium) core\u003d4;;\n  big) core\u003d6;;\n  *) core\u003d0;;\nesac",
+      "revId": "f0fad41675c86b4fd2ff73db053212f052a1bd17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
