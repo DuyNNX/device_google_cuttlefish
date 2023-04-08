@@ -22,6 +22,30 @@
       },
       "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0536306f_fb0294f6",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-08T00:05:51Z",
+      "side": 1,
+      "message": "Assemble_cvd/launch_cvd have similar function BuildSuperImage to use OTA tools to build new super.img file. Therefore, I have some questions:\n1. Could acloud not handle this super.img rebuild and let assemble_cvd/launch_cvd to handle it?\n2. If acloud has to rebuild super.img before executing assemble/launch_cvd, could I just copy the BuildSuperImage function and modify the code?",
+      "parentUuid": "a8738fa8_4b2b63f9",
+      "range": {
+        "startLine": 343,
+        "startChar": 29,
+        "endLine": 343,
+        "endChar": 55
+      },
+      "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
