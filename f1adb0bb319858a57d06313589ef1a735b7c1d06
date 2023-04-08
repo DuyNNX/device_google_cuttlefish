@@ -87,6 +87,30 @@
       },
       "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cf5e82_5409c000",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-08T02:08:28Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right, I misread SO_ACCEPTCON. Thanks for clarification.\n\nI think it would be great if we would have more general way to get readiness status from those shared processes ultimately. (such as run_cvd(or run_env?) passes a kind of callback way(something like pipe, socket, etc.) to each process, and each process notifies run_cvd(or run_env?) about its readiness.)",
+      "parentUuid": "2b30b87f_1812e0e1",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
