@@ -136,6 +136,9 @@ class CvdFlagProxy {
   CvdFlagProxy(CvdFlag<T>&& flag) : flag_{std::move(flag)} {}
 
   template <typename T>
+  CvdFlagProxy(const CvdFlag<T>& flag) : flag_{flag} {}
+
+  template <typename T>
   const CvdFlag<T>* GetFlag() const {
     return std::get_if<CvdFlag<T>>(&flag_);
   }
@@ -203,17 +206,31 @@ class FlagCollection {
  public:
   using ValueVariant = CvdFlagProxy::ValueVariant;
 
-  Result<void> EnrollFlag(CvdFlagProxy&& flag) {
+  Result<void> EnrollFlag(const CvdFlagProxy& flag) {
     auto name = CF_EXPECT(flag.Name());
     CF_EXPECT(!Contains(name_flag_map_, name),
               name << " is already registered.");
-    name_flag_map_.emplace(name, std::move(flag));
+    name_flag_map_.emplace(name, flag);
+    return {};
+  }
+
+  Result<void> EnrollFlag(CvdFlagProxy&& flag) {
+    CvdFlagProxy copied(std::move(flag));
+    CF_EXPECT(EnrollFlag(copied));
+    return {};
+  }
+
+  template <typename T>
+  Result<void> EnrollFlag(const CvdFlag<T>& flag) {
+    CvdFlagProxy copied(flag);
+    CF_EXPECT(EnrollFlag(copied));
     return {};
   }
 
   template <typename T>
   Result<void> EnrollFlag(CvdFlag<T>&& flag) {
-    CF_EXPECT(EnrollFlag(CvdFlagProxy(std::move(flag))));
+    CvdFlagProxy copied(std::move(flag));
+    CF_EXPECT(EnrollFlag(copied));
     return {};
   }
 
