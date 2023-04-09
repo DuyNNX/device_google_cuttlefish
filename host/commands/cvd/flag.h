@@ -46,14 +46,14 @@ class CvdFlag {
       std::function<Flag(const std::string& name, T& value_out)>;
   CvdFlag(const std::string& name)
       : name_(name),
-        gflag_factory_cb([](const std::string& name, T& value_out) {
+        gflag_factory_cb_([](const std::string& name, T& value_out) {
           return GflagsCompatFlag(name, value_out);
         }) {}
 
   CvdFlag(const std::string& name, const T& default_value)
       : name_(name),
         default_value_(default_value),
-        gflag_factory_cb([](const std::string& name, T& value_out) {
+        gflag_factory_cb_([](const std::string& name, T& value_out) {
           return GflagsCompatFlag(name, value_out);
         }) {}
 
@@ -74,13 +74,16 @@ class CvdFlag {
   }
 
   CvdFlag& SetGflagFactory(GflagFactoryCallback factory) & {
-    gflag_factory_cb = std::move(factory);
+    gflag_factory_cb_ = std::move(factory);
     return *this;
   }
+
   CvdFlag SetGflagFactory(GflagFactoryCallback factory) && {
-    gflag_factory_cb = std::move(factory);
+    gflag_factory_cb_ = std::move(factory);
     return *this;
   }
+
+  GflagFactoryCallback GetGflagFactory() { return gflag_factory_cb_; }
 
   // returns CF_ERR if parsing error,
   // returns std::nullopt if parsing was okay but the flag wasn't given
@@ -90,7 +93,7 @@ class CvdFlag {
       return std::nullopt;
     }
     T value;
-    CF_EXPECT(ParseFlags({gflag_factory_cb(name_, value)}, args),
+    CF_EXPECT(ParseFlags({gflag_factory_cb_(name_, value)}, args),
               "Failed to parse --" << name_);
     if (args.size() == args_initial_size) {
       // not consumed
@@ -119,7 +122,7 @@ class CvdFlag {
    * common/libs/utils/flag_parser.h. The name is this CvdFlag's name.
    * The value is a buffer that is kept in this object
    */
-  GflagFactoryCallback gflag_factory_cb;
+  GflagFactoryCallback gflag_factory_cb_;
 };
 
 class CvdFlagProxy {
