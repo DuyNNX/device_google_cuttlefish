@@ -188,6 +188,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   const std::string gpu_common_3d_string =
       gpu_common_string + ",egl=true,surfaceless=true,glx=false,gles=true";
 
+
   if (gpu_mode == kGpuModeGuestSwiftshader) {
     crosvm_cmd.Cmd().AddParameter("--gpu=backend=2D", gpu_common_string);
   } else if (gpu_mode == kGpuModeDrmVirgl) {
@@ -195,8 +196,10 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
                                   gpu_common_3d_string);
   } else if (gpu_mode == kGpuModeGfxstream ||
              gpu_mode == kGpuModeGfxstreamGuestAngle) {
+    const std::string capset_names = ",context-types=gfxstream";
     crosvm_cmd.Cmd().AddParameter("--gpu=backend=gfxstream,gles31=true",
-                                  gpu_common_3d_string, gpu_angle_string);
+                                  gpu_common_3d_string, gpu_angle_string,
+                                  capset_names);
   }
 
   if (instance.hwcomposer() != kHwComposerNone) {
