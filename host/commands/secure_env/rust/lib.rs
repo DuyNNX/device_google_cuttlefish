@@ -35,6 +35,7 @@ use std::os::unix::{ffi::OsStrExt, io::FromRawFd};
 pub mod attest;
 mod clock;
 pub mod rpc;
+mod sdd;
 mod soft;
 mod tpm;
 
@@ -70,6 +71,15 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     };
 
     let mut rng = BoringRng::default();
+    let mut host_sdd_mgr = sdd::HostSddManager::default();
+    let sdd_mgr: Option<&mut dyn kmr_common::keyblob::SecureDeletionSecretManager> =
+        match host_sdd_mgr.init(&mut rng) {
+            Ok(_) => Some(&mut host_sdd_mgr),
+            Err(e) => {
+                error!("Failed to initialize secure deletion data manager: {:?}", e);
+                None
+            }
+        };
     let clock = clock::StdClock::default();
     let rsa = BoringRsa::default();
     let ec = BoringEc::default();
@@ -104,8 +114,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         sign_info: &sign_info,
         // HAL populates attestation IDs from properties.
         attest_ids: None,
-        // No secure storage.
-        sdd_mgr: None,
+        sdd_mgr,
         // `BOOTLOADER_ONLY` keys not supported.
         bootloader: &BootloaderDone,
         // `STORAGE_KEY` keys not supported.
