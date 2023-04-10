@@ -35,6 +35,7 @@ use std::os::unix::{ffi::OsStrExt, io::FromRawFd};
 pub mod attest;
 mod clock;
 pub mod rpc;
+mod sdd;
 mod soft;
 mod tpm;
 
@@ -99,13 +100,13 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     let soft_rpc = soft::RpcArtifacts::new(soft::Derive::default());
     let rpc: &dyn kmr_ta::device::RetrieveRpcArtifacts =
         if security_level == SecurityLevel::TrustedEnvironment { &tpm_rpc } else { &soft_rpc };
+    let mut host_sdd_mgr = sdd::HostSddManager::default();
     let dev = Implementation {
         keys,
         sign_info: &sign_info,
         // HAL populates attestation IDs from properties.
         attest_ids: None,
-        // No secure storage.
-        sdd_mgr: None,
+        sdd_mgr: Some(&mut host_sdd_mgr),
         // `BOOTLOADER_ONLY` keys not supported.
         bootloader: &BootloaderDone,
         // `STORAGE_KEY` keys not supported.
