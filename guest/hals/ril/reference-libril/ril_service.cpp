@@ -4324,24 +4324,24 @@ int prepareNetworkScanRequest_1_5(RIL_NetworkScanRequest_v1_5 &scan_request,
                 break;
             case V1_5::RadioAccessNetworks::UTRAN:
                 ras_to.bands_length = ras_from.bands.utranBands().size();
-                bands = (std::vector<uint32_t> *) &ras_from.bands;
-                // safe to copy to geran_bands because it's a union member
+                bands = (std::vector<uint32_t>*)&ras_from.bands.utranBands();
+                // safe to copy to utran_bands because it's a union member
                 for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
                     ras_to.bands.utran_bands[idx] = (RIL_UtranBands) (*bands)[idx];
                 }
                 break;
             case V1_5::RadioAccessNetworks::EUTRAN:
                 ras_to.bands_length = ras_from.bands.eutranBands().size();
-                bands = (std::vector<uint32_t> *) &ras_from.bands;
-                // safe to copy to geran_bands because it's a union member
+                bands = (std::vector<uint32_t>*)&ras_from.bands.eutranBands();
+                // safe to copy to eutran_bands because it's a union member
                 for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
                     ras_to.bands.eutran_bands[idx] = (RIL_EutranBands) (*bands)[idx];
                 }
                 break;
             case V1_5::RadioAccessNetworks::NGRAN:
                 ras_to.bands_length = ras_from.bands.ngranBands().size();
-                bands = (std::vector<uint32_t> *) &ras_from.bands;
-                // safe to copy to geran_bands because it's a union member
+                bands = (std::vector<uint32_t>*)&ras_from.bands.ngranBands();
+                // safe to copy to ngran_bands because it's a union member
                 for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
                     ras_to.bands.ngran_bands[idx] = (RIL_NgranBands) (*bands)[idx];
                 }
