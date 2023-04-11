@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6908770f_ce757554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-11T21:53:31Z",
+      "side": 1,
+      "message": "Please note that the namespace `std` surrounding a file static function appears to be necessary even though the build system will complain.",
+      "revId": "98c0cc95b9ab7b38ed377a66d0c76d8b9faf9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
