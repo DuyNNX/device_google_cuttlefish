@@ -33,6 +33,29 @@
       "message": "thanks for the fix!",
       "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6595656d_5e6264fa",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-11T17:42:41Z",
+      "side": 1,
+      "message": "If I understand correctly, from the [generated code](https://cs.android.com/android/platform/superproject/+/master:prebuilts/vndk/v30/x86/include/generated-headers/hardware/interfaces/radio/1.5/android.hardware.radio@1.5_genc++_headers/gen/android/hardware/radio/1.5/types.h;l\u003d255;drc\u003d0e2401cb12bef5c2d7598e5643248f767895a9fe) the signature is\n```\n::android::hardware::hidl_vec\u003c::android::hardware::radio::V1_5::UtranBands\u003e\u0026 utranBands();\n```\nand [`UtranBands`](https://cs.android.com/android/platform/superproject/+/master:prebuilts/vndk/v33/arm/include/generated-headers/hardware/interfaces/radio/aidl/android.hardware.radio.network-V1-ndk-source/gen/include/aidl/android/hardware/radio/network/UtranBands.h;l\u003d19;drc\u003d7f4c5ad7087caecb7cadabb7c8d6cc4cc7601980) is an `enum class UtranBands : int32_t { ... }`.\n\nIn general, doing a pointer conversion between `std::vector\u003cT\u003e*` to `std::vector\u003cS\u003e*` is [undefined behavior](https://yaqs.corp.google.com/eng/q/6705846143287296#a6647170447572992).\n\nI believe it will work better to use an array cast on the vector `data()` member, as the docs on [`reinterpret_cast`](https://en.cppreference.com/w/cpp/language/reinterpret_cast) writes\n\n\u003e Informally, two types are _similar_ if, ignoring top-level cv-qualification:\n\u003e ...\n\u003e they are both arrays of the same size or both arrays of unknown bound, and the array element types are similar.\n\nwhich sounds more promising? Or even a simpler conversion like iterating through one vector to create another one, using `static_cast` or a safer conversion method to convert the members individually.\n\nIn this case I\u0027m not sure that it\u0027s even safe to cast between `::android::hardware::hidl_vec` and `std::vector`, unless there\u0027s a `typedef` marking them as equal. Considering [helpers like this one](https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/bluetooth/1.0/default/test/fuzzer/bluetoothV1.0_fuzzer.cpp;l\u003d47;drc\u003daad9365193e82d30704a1c6271883f86ac7ea03e), they seem like distinct types.",
+      "range": {
+        "startLine": 4327,
+        "startChar": 64,
+        "endLine": 4327,
+        "endChar": 74
+      },
+      "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
