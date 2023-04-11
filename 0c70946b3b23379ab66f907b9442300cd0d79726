@@ -46,6 +46,30 @@
       },
       "revId": "0c70946b3b23379ab66f907b9442300cd0d79726",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9377ea_e6a5caf0",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1942897
+      },
+      "writtenOn": "2023-04-11T20:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f5ba53f_13c167f6",
+      "range": {
+        "startLine": 156,
+        "startChar": 65,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "0c70946b3b23379ab66f907b9442300cd0d79726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
