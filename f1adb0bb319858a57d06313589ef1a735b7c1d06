@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2ed8da_b6e1bb10",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-11T01:08:07Z",
+      "side": 1,
+      "message": "As discussed other comment, I\u0027ll try to use connect to check availability.",
+      "parentUuid": "2c4bac6e_781f84e2",
+      "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e73fd1_2db8c943",
@@ -103,6 +121,30 @@
       "side": 1,
       "message": "Yeah, you\u0027re right, I misread SO_ACCEPTCON. Thanks for clarification.\n\nI think it would be great if we would have more general way to get readiness status from those shared processes ultimately. (such as run_cvd(or run_env?) passes a kind of callback way(something like pipe, socket, etc.) to each process, and each process notifies run_cvd(or run_env?) about its readiness.)",
       "parentUuid": "2b30b87f_1812e0e1",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15219d7_ad483286",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-11T01:08:07Z",
+      "side": 1,
+      "message": "I agree, I\u0027ll try to create and use methods for checking existence and readiness(may connectivity) for a file.",
+      "parentUuid": "66cf5e82_5409c000",
       "range": {
         "startLine": 112,
         "startChar": 6,
