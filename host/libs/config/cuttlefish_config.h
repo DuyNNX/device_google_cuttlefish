@@ -304,6 +304,7 @@ class CuttlefishConfig {
     std::string ethernet_bridge_name() const;
     std::string ethernet_mac() const;
     std::string ethernet_ipv6() const;
+    std::string uboot_primary_interface() const;
     uint32_t session_id() const;
     bool use_allocd() const;
     int vsock_guest_cid() const;
@@ -604,6 +605,7 @@ class CuttlefishConfig {
     void set_ethernet_bridge_name(const std::string& set_ethernet_bridge_name);
     void set_ethernet_mac(const std::string& mac);
     void set_ethernet_ipv6(const std::string& ip);
+    void set_uboot_primary_interface(const std::string& interface);
     void set_session_id(uint32_t session_id);
     void set_use_allocd(bool use_allocd);
     void set_vsock_guest_cid(int vsock_guest_cid);

@@ -1159,6 +1159,15 @@ void CuttlefishConfig::MutableInstanceSpecific::set_ethernet_ipv6(
   (*Dictionary())[kEthernetIPV6] = ip;
 }
 
+static constexpr char kUbootPimaryInterface[] = "uboot_primary_interface";
+std::string CuttlefishConfig::InstanceSpecific::uboot_primary_interface() const {
+  return (*Dictionary())[kUbootPimaryInterface].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_uboot_primary_interface(
+    const std::string& interface) {
+  (*Dictionary())[kUbootPimaryInterface] = interface;
+}
+
 static constexpr char kUseAllocd[] = "use_allocd";
 bool CuttlefishConfig::InstanceSpecific::use_allocd() const {
   return (*Dictionary())[kUseAllocd].asBool();

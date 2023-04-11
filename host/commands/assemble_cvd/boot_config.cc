@@ -86,6 +86,7 @@ size_t WriteEnvironment(const CuttlefishConfig::InstanceSpecific& instance,
                         const std::string& env_path) {
   std::ostringstream env;
 
+  env << "ethprime=" << instance.uboot_primary_interface() << '\0';
   if (!kernel_args.empty()) {
     env << "uenvcmd=setenv bootargs \"$cbootargs " << kernel_args << "\" && ";
   } else {

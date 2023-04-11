@@ -1187,6 +1187,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_wifi_mac(MacAddressToString(wifi_mac));
     instance.set_ethernet_ipv6(Ipv6ToString(ethernet_ipv6));
 
+    // U-boot network interface is used for bootloader fastboot support.
+    instance.set_uboot_primary_interface("eth1");
+
     instance.set_tombstone_receiver_port(calc_vsock_port(6600));
     instance.set_vehicle_hal_server_port(9300 + num - 1);
     instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
