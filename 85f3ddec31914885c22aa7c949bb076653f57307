@@ -16,6 +16,23 @@
       "message": "Verified locally the patch here fixed the original crash. Thanks for the quick help!",
       "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3804bbb4_2f617a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542950
+      },
+      "writtenOn": "2023-04-11T17:41:58Z",
+      "side": 1,
+      "message": "thanks for the fix!",
+      "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
