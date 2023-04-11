@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2915c13_6133e10d",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-04-11T18:06:28Z",
+      "side": 1,
+      "message": "Please add the change that adds the `gem5` display finder mode to a topic with this change.",
+      "range": {
+        "startLine": 156,
+        "startChar": 65,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "0c70946b3b23379ab66f907b9442300cd0d79726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
