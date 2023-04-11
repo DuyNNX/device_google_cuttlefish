@@ -16,6 +16,24 @@
       "message": "You\u0027re probably already aware, but this *might* mean that a CF device won\u0027t survive reboot. \n\n- If secure storage appears to be available, `vold` will use rollback-resistant keys for disk encryption. \n- However, I\u0027m not sure whether the host-side portion of CF (`secure_env`) gets restarted on emulated-device reboot or not.  If it does, then obviously the in-memory secrets that are needed to decrypt `vold`\u0027s keys will be lost.",
       "revId": "73b94d0f70ecf69cb6fe249598631eeb3a243256",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc98a515_21fe7354",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-11T18:57:59Z",
+      "side": 1,
+      "message": "Makes sense. Thanks for pointing it out!\nDevice can\u0027t survive reboot with this. I made a persistent implementation instead aosp/2530088",
+      "parentUuid": "dcd3d4d1_52147197",
+      "revId": "73b94d0f70ecf69cb6fe249598631eeb3a243256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
