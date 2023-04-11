@@ -22,6 +22,30 @@
       },
       "revId": "0c70946b3b23379ab66f907b9442300cd0d79726",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5ba53f_13c167f6",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1942897
+      },
+      "writtenOn": "2023-04-11T18:21:12Z",
+      "side": 1,
+      "message": "Added topic \"aosp-gem5-display-finder\" to this change and the corresponding goldfish-opengl change. PTAL. Thanks.",
+      "parentUuid": "c2915c13_6133e10d",
+      "range": {
+        "startLine": 156,
+        "startChar": 65,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "0c70946b3b23379ab66f907b9442300cd0d79726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
