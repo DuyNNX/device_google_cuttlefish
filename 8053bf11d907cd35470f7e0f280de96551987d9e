@@ -46,6 +46,30 @@
       },
       "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a357c36f_e9c5900f",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-11T21:55:48Z",
+      "side": 1,
+      "message": "I am working on this CL and found my original code (and assumption) is wrong. The acloud \"--local-system-image\" is NOT equal to launch_cvd/cvd start flag \"-system_image_dir\".\n\nThis is the reason, according to the python source code, \"-system_image_dir\" is hard-coded and mapped to artifact_paths.image_dir which maps to avd_spec.local_image_dir. Therefore, python flag \"local_image_dir\" is equal to launch_cvd/cvd start flag \"-system_image_dir\". NOT this \"--local-system-image\" flag.\n\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d81-84\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d608-609\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d487",
+      "parentUuid": "0536306f_fb0294f6",
+      "range": {
+        "startLine": 343,
+        "startChar": 29,
+        "endLine": 343,
+        "endChar": 55
+      },
+      "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
