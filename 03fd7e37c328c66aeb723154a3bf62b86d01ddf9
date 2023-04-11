@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d5623a_1d260b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2023-04-11T03:36:16Z",
+      "side": 1,
+      "message": "Verified locally and confirm the patch indeed fixes the original crash in libcuttlefish-rild. Thanks for the prompt fix!",
+      "revId": "03fd7e37c328c66aeb723154a3bf62b86d01ddf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
