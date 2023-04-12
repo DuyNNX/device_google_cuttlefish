@@ -34,8 +34,12 @@ class MetricsService : public CommandSource {
   INJECT(MetricsService(const CuttlefishConfig& config)) : config_(config) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    return single_element_emplace(Command(MetricsBinary()));
+  Result<std::vector<MonitorCommand>> Commands() override {
+    Command command(MetricsBinary());
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(
+        std::move(std::unique_ptr<Command>(new Command(std::move(command)))));
+    return commands;
   }
 
   // SetupFeature

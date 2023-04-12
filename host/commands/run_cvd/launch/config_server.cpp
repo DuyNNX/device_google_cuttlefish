@@ -35,9 +35,13 @@ class ConfigServer : public CommandSource {
       : instance_(instance) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    return single_element_emplace(
-        Command(ConfigServerBinary()).AddParameter("-server_fd=", socket_));
+  Result<std::vector<MonitorCommand>> Commands() override {
+    Command command(ConfigServerBinary());
+    command.AddParameter("-server_fd=", socket_);
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(
+        std::move(std::unique_ptr<Command>(new Command(std::move(command)))));
+    return commands;
   }
 
   // SetupFeature

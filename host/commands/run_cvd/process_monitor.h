@@ -22,15 +22,21 @@
 
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/libs/config/command_source.h"
 
 namespace cuttlefish {
 
 struct MonitorEntry {
   std::unique_ptr<Command> cmd;
   std::unique_ptr<Subprocess> proc;
+  bool is_critical;
+
+  MonitorEntry(std::unique_ptr<Command> command, bool is_critical)
+      : cmd(std::move(command)), is_critical(is_critical) {}
 };
 
-// Keeps track of launched subprocesses, restarts them if they unexpectedly exit
+// Launches and keeps track of subprocesses, decides response if they
+// unexpectedly exit
 class ProcessMonitor {
  public:
   class Properties {
@@ -38,8 +44,8 @@ class ProcessMonitor {
     Properties& RestartSubprocesses(bool) &;
     Properties RestartSubprocesses(bool) &&;
 
-    Properties& AddCommand(Command) &;
-    Properties AddCommand(Command) &&;
+    Properties& AddCommand(MonitorCommand) &;
+    Properties AddCommand(MonitorCommand) &&;
 
     template <typename T>
     Properties& AddCommands(T commands) & {
