@@ -39,7 +39,7 @@ class OpenwrtControlServer : public CommandSource {
       : instance_(instance), grpc_socket_(grpc_socket) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
+  Result<std::vector<MonitorCommand>> Commands() override {
     Command openwrt_control_server_cmd(OpenwrtControlServerBinary());
     openwrt_control_server_cmd.AddParameter(
         "--grpc_uds_path=", grpc_socket_.CreateGrpcSocket(Name()));
@@ -52,7 +52,10 @@ class OpenwrtControlServer : public CommandSource {
         "--openwrt_log_path=",
         AbsolutePath(instance_.PerInstanceLogPath("crosvm_openwrt.log")));
 
-    return single_element_emplace(std::move(openwrt_control_server_cmd));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(std::move(std::unique_ptr<Command>(
+        new Command(std::move(openwrt_control_server_cmd)))));
+    return commands;
   }
 
   // SetupFeature
