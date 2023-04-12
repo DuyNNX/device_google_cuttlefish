@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f70309_316d3a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950650
+      },
+      "writtenOn": "2023-04-12T02:38:46Z",
+      "side": 1,
+      "message": "This had been configured to hit our pre-staging (autopush) server, but we will now run integration tests in g3 tooling between autopush and cuttlefish. So the design here is to have autopush break but make staging the \"stable\" testing environment for Android presubmit.",
+      "revId": "45fdb55b061736c34192d8f2f8ee1f1b37af4a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
