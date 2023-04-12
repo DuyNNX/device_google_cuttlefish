@@ -181,13 +181,13 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
               return true;
             }));
 
-    bool local_image;
+    std::optional<std::string> local_image_path;
     flags.emplace_back(
         Flag()
             .Alias({FlagAliasMode::kFlagConsumesArbitrary, "--local-image"})
-            .Setter([&local_image](const FlagMatch& m) {
-              local_image = true;
-              return m.value == "";
+            .Setter([&local_image_path](const FlagMatch& m) {
+              local_image_path = m.value;
+              return true;
             }));
 
     std::optional<std::string> build_id;
@@ -409,7 +409,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
     AcloudConfig acloud_config =
         CF_EXPECT(LoadAcloudConfig(user_config_path, uid));
 
-    if (local_image) {
+    if (local_image_path) {
       CF_EXPECT(!(system_branch || system_build_target || system_build_id),
                 "--local-image incompatible with --system-* flags");
       CF_EXPECT(!(bootloader_branch || bootloader_build_target ||
@@ -622,7 +622,15 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
         "=true");
     static constexpr char kAndroidProductOut[] = "ANDROID_PRODUCT_OUT";
     auto& start_env = *start_command.mutable_env();
-    if (local_image) {
+    if (local_image_path) {
+      std::string local_image_path_str = local_image_path.value();
+      if (local_image_path_str != "") {
+        // Python acloud source: local_image_local_instance.py;l=81
+        // this acloud flag is equal to launch_cvd flag system_image_dir
+        start_command.add_args("-system_image_dir");
+        start_command.add_args(local_image_path_str);
+      }
+
       start_env[kAndroidHostOut] = host_artifacts_path->second;
 
       auto product_out = request_command.env().find(kAndroidProductOut);
