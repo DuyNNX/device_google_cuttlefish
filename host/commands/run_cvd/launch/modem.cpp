@@ -71,7 +71,7 @@ class ModemSimulator : public CommandSource {
       : instance_(instance) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
+  Result<std::vector<MonitorCommand>> Commands() override {
     Command cmd(ModemSimulatorBinary(), [this](Subprocess* proc) {
       auto stopped = StopModemSimulator(instance_.modem_simulator_host_id());
       if (stopped) {
@@ -96,8 +96,9 @@ class ModemSimulator : public CommandSource {
       first_socket = false;
     }
 
-    std::vector<Command> commands;
-    commands.emplace_back(std::move(cmd));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(cmd)))});
     return commands;
   }
 

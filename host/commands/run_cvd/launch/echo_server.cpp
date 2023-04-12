@@ -36,11 +36,14 @@ class EchoServer : public CommandSource {
       : grpc_socket_(grpc_socket) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    return single_element_emplace(
-        Command(EchoServerBinary())
-            .AddParameter("--grpc_uds_path=",
-                          grpc_socket_.CreateGrpcSocket(Name())));
+  Result<std::vector<MonitorCommand>> Commands() override {
+    Command command(EchoServerBinary());
+    command.AddParameter("--grpc_uds_path=",
+                         grpc_socket_.CreateGrpcSocket(Name()));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(command)))});
+    return commands;
   }
 
   // SetupFeature

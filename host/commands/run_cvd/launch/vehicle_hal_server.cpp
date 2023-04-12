@@ -36,7 +36,7 @@ class VehicleHalServer : public CommandSource {
       : instance_(instance) {}
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
+  Result<std::vector<MonitorCommand>> Commands() override {
     Command grpc_server(VehicleHalGrpcServerBinary());
 
     const unsigned vhal_server_cid = 2;
@@ -52,7 +52,11 @@ class VehicleHalServer : public CommandSource {
                              vhal_server_power_state_file);
     grpc_server.AddParameter("--power_state_socket=",
                              vhal_server_power_state_socket);
-    return single_element_emplace(std::move(grpc_server));
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command =
+            std::unique_ptr<Command>(new Command(std::move(grpc_server)))});
+    return commands;
   }
 
   // SetupFeature

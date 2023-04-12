@@ -40,9 +40,13 @@ class LogcatReceiver : public CommandSource, public DiagnosticInformation {
   }
 
   // CommandSource
-  Result<std::vector<Command>> Commands() override {
-    return single_element_emplace(
-        Command(LogcatReceiverBinary()).AddParameter("-log_pipe_fd=", pipe_));
+  Result<std::vector<MonitorCommand>> Commands() override {
+    Command command(LogcatReceiverBinary());
+    command.AddParameter("-log_pipe_fd=", pipe_);
+    std::vector<MonitorCommand> commands;
+    commands.emplace_back(MonitorCommand{
+        .command = std::unique_ptr<Command>(new Command(std::move(command)))});
+    return commands;
   }
 
   // SetupFeature
