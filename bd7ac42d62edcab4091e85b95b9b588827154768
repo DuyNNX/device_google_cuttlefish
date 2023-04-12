@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b10a35_ba1b77c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-12T03:24:00Z",
+      "side": 1,
+      "message": "Done, split off into aosp/2530905",
+      "parentUuid": "b099bae3_b2179a94",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 164
+      },
+      "revId": "bd7ac42d62edcab4091e85b95b9b588827154768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc63d428_3d73ef18",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad461de_e1022cf7",
+        "filename": "host/commands/run_cvd/launch/config_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-12T03:24:00Z",
+      "side": 1,
+      "message": "Like Cody mentioned there is no way to use initializer-list syntax without implicit copy-constructor calls.\n\nAfter implementing Jorge\u0027s other couple of suggestions we are essentially back to the status quo of `single_emplace_element` calls, just expanded in each location.  If anybody wants I can revert back to using `single_emplace_element`, otherwise I will leave it as is.",
+      "parentUuid": "ed0655b5_b324cfc4",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "bd7ac42d62edcab4091e85b95b9b588827154768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c79d95d_16ebc00b",
@@ -84,6 +132,30 @@
       "writtenOn": "2023-04-06T19:06:19Z",
       "side": 1,
       "message": "IIRC `Command` is already move-only, so you can use it directly here without the pointer.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "bd7ac42d62edcab4091e85b95b9b588827154768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427b7dca_45e880b1",
+        "filename": "host/libs/config/command_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-12T03:24:00Z",
+      "side": 1,
+      "message": "Done.\n\nTurns out the original reason I was struggling to get anything to compile while trying to avoid `std::unique_ptr` here is because `Command` has no default constructor.  I ended up inadvertently calling the copy constructor working around that and was fixated on those errors.  Adding the `std::unique_ptr` wrapper here gave me what I actually needed to solve my error, a default constructor.\n\nImplementing the constructor for the `emplace_back` comment also gave me a workaround for it, so thanks for that 😄",
+      "parentUuid": "0c79d95d_16ebc00b",
       "range": {
         "startLine": 30,
         "startChar": 2,

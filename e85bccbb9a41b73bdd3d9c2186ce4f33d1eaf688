@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54301931_d02ee84e",
+        "filename": "host/commands/run_cvd/launch/bluetooth_connector.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-12T03:24:00Z",
+      "side": 1,
+      "message": "Added the `MonitorCommand` constructor and converted all of the `emplace_back` calls to utilize it.  Will reply about `std::unique_ptr` usage in the other comment.\n\nEdit:  Also did the same to `MonitorEntry`.",
+      "parentUuid": "e431284b_2309792f",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "e85bccbb9a41b73bdd3d9c2186ce4f33d1eaf688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d97812a_44084e6b",
