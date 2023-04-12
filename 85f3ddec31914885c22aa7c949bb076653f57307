@@ -56,6 +56,30 @@
       },
       "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7abd88d9_f156f15c",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1886780
+      },
+      "writtenOn": "2023-04-12T07:29:32Z",
+      "side": 1,
+      "message": "Thank you for your review for the casting.\n\nI changed to use hidl_vec as it is without casting to std::vector.\n\nIn copying the value, static_cast was used when copying `enum class UtranBands : int32_t` to `typedef enum {,,,} RIL_UtranBands`.\n\nCould you please review again if there are any problems with type conversions?",
+      "parentUuid": "6595656d_5e6264fa",
+      "range": {
+        "startLine": 4327,
+        "startChar": 64,
+        "endLine": 4327,
+        "endChar": 74
+      },
+      "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
