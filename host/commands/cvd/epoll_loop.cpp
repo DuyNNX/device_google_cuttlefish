@@ -86,6 +86,19 @@ Result<void> EpollPool::Remove(SharedFD fd) {
   return {};
 }
 
+Result<epoll_impl::FreezedLocks> EpollPool::ClearCallbacks() {
+  auto instance_lock =
+      std::make_unique<std::unique_lock<std::shared_mutex>>(instance_mutex_);
+  CF_EXPECT(instance_lock != nullptr);
+  auto callbacks_lock =
+      std::make_unique<std::unique_lock<std::mutex>>(callbacks_mutex_);
+  CF_EXPECT(callbacks_lock != nullptr);
+  callbacks_.clear();
+  epoll_impl::FreezedLocks freezed_locks(std::move(instance_lock),
+                                         std::move(callbacks_lock));
+  return freezed_locks;
+}
+
 fruit::Component<EpollPool> EpollLoopComponent() {
   return fruit::createComponent().registerProvider([]() -> EpollPool {
     auto epoll = Epoll::Create();

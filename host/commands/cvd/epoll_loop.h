@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#pragma once
+
 #include <functional>
 #include <map>
 #include <mutex>
@@ -23,8 +25,7 @@
 #include "common/libs/fs/epoll.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
-
-#pragma once
+#include "host/commands/cvd/epoll_freezed_lock.h"
 
 namespace cuttlefish {
 
@@ -49,6 +50,15 @@ class EpollPool {
   Result<void> Register(SharedFD fd, uint32_t events, EpollCallback callback);
   Result<void> HandleEvent();
   Result<void> Remove(SharedFD fd);
+  /**
+   * Clears all the FDs and returns the instance and callbacks mutex
+   *
+   * The caller, cvd restart handler, can block new fds from being registed
+   * by holding the two mutex. Also, the same handler can clean up the
+   * file descriptors so new requests cannot trigger request handlers
+   * in the middle.
+   */
+  Result<epoll_impl::FreezedLocks> ClearCallbacks();
 
  private:
   std::shared_mutex instance_mutex_;

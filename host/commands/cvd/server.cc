@@ -189,16 +189,20 @@ void CvdServer::Join() {
 
 Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
+  auto epoll_locks = CF_EXPECT(epoll_pool_.ClearCallbacks());
   Stop();
   android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
   CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
   android::base::unique_fd client_dup{client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
   std::vector<std::string> argv_str = {
-      "cvd_server",
+      kServerExecPath,
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
   };
+  LOG(ERROR) << "Calling exec with the calculated file descriptor";
+  LOG(ERROR) << "The mock command is, however, as follows: "
+             << android::base::Join(argv_str, " ");
   std::vector<char*> argv_cstr;
   for (const auto& argv : argv_str) {
     argv_cstr.emplace_back(strdup(argv.c_str()));

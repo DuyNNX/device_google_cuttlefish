@@ -25,6 +25,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_manager.h"
 #include "host/commands/cvd/server_command/components.h"
@@ -94,8 +95,16 @@ class CvdRestartHandler : public CvdServerHandler {
     auto arguments = ParseInvocation(request.Message()).arguments;
     SharedFD new_exe;
     if (arguments.size() > 0 && arguments[0] == "match-client") {
-      CF_EXPECT(request.Extra(), "Missing executable file descriptor");
-      new_exe = *request.Extra();
+      if (request.Extra()) {
+        new_exe = *request.Extra();
+      } else {
+        std::string exec_path;
+        CF_EXPECT(ParseFlags(
+            std::vector<Flag>{GflagsCompatFlag("exec_path", exec_path)},
+            arguments));
+        CF_EXPECT(!exec_path.empty(), "missing executable file path.");
+        new_exe = SharedFD::Open(exec_path, O_RDONLY);
+      }
     } else if (arguments.size() > 0 && arguments[0] == "latest") {
       new_exe = CF_EXPECT(LatestCvdAsFd(build_api_));
     } else if (arguments.size() == 0) {

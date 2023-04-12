@@ -98,6 +98,7 @@ cc_library_host_static {
         "driver_flags.cpp",
         "flag.cpp",
         "frontline_parser.cpp",
+        "epoll_freezed_lock.cpp",
         "epoll_loop.cpp",
         "handle_reset.cpp",
         "instance_lock.cpp",
