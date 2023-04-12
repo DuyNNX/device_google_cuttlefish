@@ -193,7 +193,7 @@ Gem5Manager::ConfigureBootDevices(int /*num_disks*/, bool /*have_gpu*/) {
   }
 }
 
-Result<std::vector<Command>> Gem5Manager::StartCommands(
+Result<std::vector<MonitorCommand>> Gem5Manager::StartCommands(
     const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
 
@@ -250,9 +250,11 @@ Result<std::vector<Command>> Gem5Manager::StartCommands(
 
   LogAndSetEnv("M5_PATH", config.assembly_dir());
 
-  std::vector<Command> ret;
-  ret.push_back(std::move(gem5_cmd));
-  return ret;
+  std::vector<MonitorCommand> commands;
+  commands.emplace_back(
+      std::move(std::unique_ptr<Command>(new Command(std::move(gem5_cmd)))),
+      true);
+  return commands;
 }
 
 } // namespace vm_manager

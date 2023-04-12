@@ -210,7 +210,7 @@ QemuManager::ConfigureBootDevices(int num_disks, bool have_gpu) {
   }
 }
 
-Result<std::vector<Command>> QemuManager::StartCommands(
+Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
     const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
 
@@ -673,9 +673,11 @@ Result<std::vector<Command>> QemuManager::StartCommands(
 
   LogAndSetEnv("QEMU_AUDIO_DRV", "none");
 
-  std::vector<Command> ret;
-  ret.push_back(std::move(qemu_cmd));
-  return ret;
+  std::vector<MonitorCommand> commands;
+  commands.emplace_back(
+      std::move(std::unique_ptr<Command>(new Command(std::move(qemu_cmd)))),
+      true);
+  return commands;
 }
 
 } // namespace vm_manager
