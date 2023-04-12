@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14eed2ef_e15a7cd2",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-12T21:57:54Z",
+      "side": 1,
+      "message": "Just wondering. This `FlagAliasMode::kFlagConsumesArbitrary` is the only blocker for application of recursive descendant parser to the `cvd` and their subtools where we support a \"subcommand.\" The original `acloud` was using this flags so it could take 0 or more arguments. \n\nHowever, in `cvd` acloud, the `setter` looks like taking the last argument only, discarding all the preceding positional arguments. Am I correct, and is this intended?",
+      "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
