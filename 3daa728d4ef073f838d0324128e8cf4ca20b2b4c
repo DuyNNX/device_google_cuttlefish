@@ -22,6 +22,30 @@
       },
       "revId": "3daa728d4ef073f838d0324128e8cf4ca20b2b4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef358127_04cb141a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-04-13T14:46:57Z",
+      "side": 1,
+      "message": "Agree with that. Using it as a code constant and added more comments about tap devices ordering. Thank you!",
+      "parentUuid": "c68bdae5_493165cc",
+      "range": {
+        "startLine": 1191,
+        "startChar": 4,
+        "endLine": 1191,
+        "endChar": 49
+      },
+      "revId": "3daa728d4ef073f838d0324128e8cf4ca20b2b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
