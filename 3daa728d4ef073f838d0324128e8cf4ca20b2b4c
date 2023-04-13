@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68bdae5_493165cc",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-13T02:01:32Z",
+      "side": 1,
+      "message": "If this a fixed string, what\u0027s the value of storing it in `CuttlefishConfig::InstanceSpecific` rather than putting it as a constant in a header file somewhere?\n\nFollowing [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it), can this be put in the config at the point it becomes dynamic?",
+      "range": {
+        "startLine": 1191,
+        "startChar": 4,
+        "endLine": 1191,
+        "endChar": 49
+      },
+      "revId": "3daa728d4ef073f838d0324128e8cf4ca20b2b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
