@@ -153,6 +153,30 @@
       },
       "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d676b6_3957f6d3",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-13T10:25:35Z",
+      "side": 1,
+      "message": "Changed to use inotify for waiting file creation and tried connecting to ensure service is available.",
+      "parentUuid": "d15219d7_ad483286",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "f1adb0bb319858a57d06313589ef1a735b7c1d06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
