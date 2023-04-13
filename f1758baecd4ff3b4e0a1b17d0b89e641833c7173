@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e960b5_78740ef5",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-13T14:17:10Z",
+      "side": 1,
+      "message": "how about making it InotifyWatcher? watch in constructor, and remove it in destructor.",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 2
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05278e98_f9609fd7",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-13T14:17:10Z",
+      "side": 1,
+      "message": "can we reuse https://source.corp.google.com/android-internal/device/google/cuttlefish/guest/monitoring/tombstone_transmit/tombstone_transmit.cpp;l\u003d73?q\u003dinotify_event%20cuttlefish\u0026sq\u003dpackage:%5Eandroid-internal$ those blocks after extracting it util method?",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 55
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
