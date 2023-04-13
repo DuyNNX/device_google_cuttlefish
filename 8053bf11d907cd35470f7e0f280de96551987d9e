@@ -70,6 +70,30 @@
       },
       "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9123ef03_3c3ab517",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2023-04-13T03:46:03Z",
+      "side": 1,
+      "message": "In Acloud, the local-system-image is defining the system.img path and use it to build super.image. It\u0027s not for \"launch_cvd -system_image_dir\".",
+      "parentUuid": "a357c36f_e9c5900f",
+      "range": {
+        "startLine": 343,
+        "startChar": 29,
+        "endLine": 343,
+        "endChar": 55
+      },
+      "revId": "8053bf11d907cd35470f7e0f280de96551987d9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
