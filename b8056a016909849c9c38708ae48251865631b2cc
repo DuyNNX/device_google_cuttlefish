@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fd8f6a_bb59b20a",
+        "filename": "host/commands/secure_env/rust/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "My understanding from reading b/270895633 is that the non-deprecated alternative isn\u0027t ready yet.",
+      "parentUuid": "d7736fbe_8e496994",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de58033c_3af1e612",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6068d38_d1777c65",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de58033c_3af1e612",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef6e7f7_f8fc0aa5",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-04-12T06:49:27Z",
       "side": 1,
       "message": "super-nit: read/write functions not named consistently",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4ccbd5_1aa1fe32",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "Oh wow, not sure how I didn\u0027t notice that",
+      "parentUuid": "fef6e7f7_f8fc0aa5",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "89a18e5e_dbdd1c13",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "Good point! I actually used Debug to print the secrets for debugging.",
+      "parentUuid": "b6eccc74_b05b33aa",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3951eb3b_9aa3e9ae",
         "filename": "host/commands/secure_env/rust/sdd.rs",
         "patchSetId": 3
@@ -99,6 +171,24 @@
       "writtenOn": "2023-04-12T06:49:27Z",
       "side": 1,
       "message": "It would be nice to `#[derive(ZeroizeOnDrop)]` here but I suspect that won\u0027t work because it\u0027s not possible to `impl Zeroize` for the proto-generated structure (on account of the orphan rule).",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b815724c_8671d825",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "yeah, that seems to be the case",
+      "parentUuid": "3951eb3b_9aa3e9ae",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +210,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89036d01_c9ffec73",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d8f725_08ffe821",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65d77ae7_e0eede75",
@@ -133,6 +241,24 @@
       "writtenOn": "2023-04-12T06:49:27Z",
       "side": 1,
       "message": "If we use a constructor that always sets up the factory reset secret, we could skip this check.",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08db8cb2_b24cc5f9",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "That\u0027s what I thought too. However, `delete_all` will get us back to the state where we need to reinitialize. Vold calls `delete_all` if it can\u0027t find its key in metadata partition. This happens on first boot.",
+      "parentUuid": "65d77ae7_e0eede75",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -173,6 +299,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "319b191e_6bfdff44",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "The way slot IDs are allocated here makes it impossible for slot IDs to collide. So if this happens, we are in an unrecoverable broken state. So I felt like assert is more appropriate.",
+      "parentUuid": "5adb3d83_b278715c",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95bad698_d4297980",
         "filename": "host/commands/secure_env/rust/sdd.rs",
         "patchSetId": 3
@@ -184,6 +328,24 @@
       "writtenOn": "2023-04-12T06:49:27Z",
       "side": 1,
       "message": "Would something like `self.data \u003d storage::SecureDeletionData::default()` work here, instead of the field-by-field clearance?",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f80f42_79021911",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95bad698_d4297980",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -201,6 +363,24 @@
       "writtenOn": "2023-04-12T06:49:27Z",
       "side": 1,
       "message": "Safer to have an iteration limit on this loop, rather than infinite looping.  (e.g. what if the file exists but has messed up permissions that prevent this process deleting it?)",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96eef6d8_98ef7066",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-13T23:40:12Z",
+      "side": 1,
+      "message": "I don\u0027t think a best effort deletion is sufficient here. `delete_all()` doesn\u0027t have a return value. So, if this function returns at all, the client has to assume that deletion succeeded. Otherwise, the client has no way to tell if rollback-protected keys were actually deleted.",
+      "parentUuid": "b6735bc1_171bc6fc",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
