@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34adfb78_4f5d2c73",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-13T02:19:22Z",
+      "side": 1,
+      "message": "Am I understanding correctly that `!local_image_path.has_value()` means \"this flag was not given\", and `local_image_path \u003d\u003d std::optional(\"\")` means \"this flag was given but without a value\"?\n\nMight be worth mentioning the intention here at least in a comment. Using the same reasoning as go/tott/600, `std::optional` and `std::string` don\u0027t imply any semantics on their own so a future reader doesn\u0027t get a lot of signal there.",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14eed2ef_e15a7cd2",
         "filename": "host/commands/cvd/acloud/converter.cpp",
         "patchSetId": 2
@@ -14,6 +37,24 @@
       "writtenOn": "2023-04-12T21:57:54Z",
       "side": 1,
       "message": "Just wondering. This `FlagAliasMode::kFlagConsumesArbitrary` is the only blocker for application of recursive descendant parser to the `cvd` and their subtools where we support a \"subcommand.\" The original `acloud` was using this flags so it could take 0 or more arguments. \n\nHowever, in `cvd` acloud, the `setter` looks like taking the last argument only, discarding all the preceding positional arguments. Am I correct, and is this intended?",
+      "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462b2649_c94314e8",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-13T02:19:22Z",
+      "side": 1,
+      "message": "The [one other user of `FlagAliasMode::kFlagConsumesArbitrary`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/acloud/converter.cpp;l\u003d124;drc\u003d132eb8b7c96cf9e8195091a9f6bbf2fb04b064ef) has some validation that it receives only a single non-empty value. Might be worth replicating that validation here to make the behavior more obvious.",
+      "parentUuid": "14eed2ef_e15a7cd2",
       "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
