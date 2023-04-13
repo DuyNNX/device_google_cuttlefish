@@ -22,6 +22,30 @@
       },
       "revId": "9f54fcf6f9999294aee0a1f3a65959435c540feb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7d054a_a8ff1d93",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1886780
+      },
+      "writtenOn": "2023-04-13T02:59:57Z",
+      "side": 1,
+      "message": "Thank you! That\u0027s good point.\nI modified to assign length to min value between size of vecter and `MAX_BANDS` defined in array.",
+      "parentUuid": "b95b9a46_a20e8cd6",
+      "range": {
+        "startLine": 4319,
+        "startChar": 43,
+        "endLine": 4319,
+        "endChar": 62
+      },
+      "revId": "9f54fcf6f9999294aee0a1f3a65959435c540feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
