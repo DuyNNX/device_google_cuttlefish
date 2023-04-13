@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95b9a46_a20e8cd6",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-13T00:29:44Z",
+      "side": 1,
+      "message": "For this and the other switch cases, should there be validation that the `ras_from` input vector is not larger than [`MAX_BANDS`](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/guest/hals/ril/reference-libril/ril.h;l\u003d2746;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) to avoid going outside of the array?",
+      "range": {
+        "startLine": 4319,
+        "startChar": 43,
+        "endLine": 4319,
+        "endChar": 62
+      },
+      "revId": "9f54fcf6f9999294aee0a1f3a65959435c540feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

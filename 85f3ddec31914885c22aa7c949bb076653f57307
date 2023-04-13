@@ -80,6 +80,30 @@
       },
       "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757b3e54_d0ac07cf",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-13T00:29:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "7abd88d9_f156f15c",
+      "range": {
+        "startLine": 4327,
+        "startChar": 64,
+        "endLine": 4327,
+        "endChar": 74
+      },
+      "revId": "85f3ddec31914885c22aa7c949bb076653f57307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
