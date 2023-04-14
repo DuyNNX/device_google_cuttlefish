@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3ce3c6_fb2e47a4",
+        "filename": "host/commands/cvd/server_command/restart_device.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-04-14T22:54:12Z",
+      "side": 1,
+      "message": "nit: empty line in between?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "e1849b0f1c6b6d56dcfadbb2bb9aba6569a9a7f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
