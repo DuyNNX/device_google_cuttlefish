@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package wp;
+
+message AudioFormat {
+  enum Encoding {
+    UNSPECIFIED_ENCODING = 0;
+
+    // Linux PulseAudio: PA_SAMPLE_FLOAT32LE
+    // Windows WAVEFORMATEX: WAVE_FORMAT_IEEE_FLOAT
+    // Windows WAVEFORMATEXTENSIBLE: KSDATAFORMAT_SUBTYPE_IEEE_FLOAT
+    IEEE_FLOAT_LITTLE_ENDIAN = 1;
+
+    // Linux PulseAudio: PA_SAMPLE_S16LE
+    // Windows WAVEFORMATEX: WAVE_FORMAT_PCM
+    PCM_SINT_LITTLE_ENDIAN = 2;
+  }
+  enum ChannelFormat {
+    UNSPECIFIED_CHANNEL_FORMAT = 0;
+
+    MONO = 2;
+
+    // Each frame is left channel sample then right channel sample.
+    // AudioBuffer.data = L[0]R[0]..L[N-1]R[N-1], for N frames.
+    STEREO_INTERLEAVED = 1;
+  }
+
+  Encoding encoding = 1;
+  ChannelFormat channel_format = 2;
+
+  // For example, 44100 Hz.
+  uint32 samples_per_second = 3;
+
+  // PulseAudio PA_SAMPLE_FLOAT32LE requires 32 bits.
+  uint32 bits_per_sample = 4;
+}
+
+message AudioBuffer {
+  AudioFormat format = 1;
+  bytes data = 2;
+}

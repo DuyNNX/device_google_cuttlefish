@@ -1,0 +1,36 @@
+package {
+  default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+
+cc_library_static {
+    name: "audio_proto",
+    host_supported: true,
+    proto: {
+      export_proto_headers: true,
+      type: "full",
+    },
+    srcs: [
+        "audio.proto",
+    ],
+}
+
+cc_library_static {
+    name: "pulse_audio_playback",
+    host_supported: true,
+    proto: {
+      export_proto_headers: true,
+      type: "full",
+    },
+    srcs: [
+        "audio.proto",
+        "pulse_audio_playback.cc",
+    ],
+    cflags: [
+        "-lpulse",
+    ],
+    static_libs:  [
+	"libprotobuf-cpp-full",
+    ],
+    defaults: ["cuttlefish_buildhost_only"],
+}

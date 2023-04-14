@@ -325,6 +325,12 @@ void AudioHandler::StreamsInfo(StreamInfoCommand& cmd) {
 }
 
 void AudioHandler::SetStreamParameters(StreamSetParamsCommand& cmd) {
+  LOG(INFO) << "buffer_bytes_; period_bytes_; features_; channels_; format_; rate_;";
+  LOG(INFO) << cmd.buffer_bytes() << ", " << cmd.period_bytes() << ", " << cmd.features() << ", "
+            << static_cast<unsigned int>(cmd.channels()) << ", "
+            << static_cast<unsigned int>(cmd.format()) << ", "
+            << static_cast<unsigned int>(cmd.rate());
+
   if (cmd.stream_id() >= NUM_STREAMS) {
     cmd.Reply(AudioStatus::VIRTIO_SND_S_BAD_MSG);
     return;
