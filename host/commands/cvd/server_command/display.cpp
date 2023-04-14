@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "host/commands/cvd/server_command/crosvm.h"
+#include "host/commands/cvd/server_command/display.h"
 
 #include <android-base/strings.h>
 
