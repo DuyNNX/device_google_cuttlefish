@@ -1,2 +1,4 @@
 untrusted_app selinuxfs file b/175910397
 zygote ramdump_app process b/139558100
+system_suspend sysfs dir b/278276785
+system_suspend sysfs file b/278276785
