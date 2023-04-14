@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c11e09_4b4a2ba3",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-14T03:46:20Z",
+      "side": 1,
+      "message": "You are correct.  \n\nI split off aosp/2536857 to give the `BuildApi` control over those lifetimes by taking ownership their `unique_ptr` instances.",
+      "parentUuid": "dea22dc8_0c62d0d2",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 54
+      },
+      "revId": "d36f8d283a403c974ccea56404d20b770048b6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9b9715_7e06fdfa",
