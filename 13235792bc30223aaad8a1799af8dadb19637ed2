@@ -16,6 +16,24 @@
       "message": "This is currently not equivalent to the previous logic.  I need to update the conditional in `GetBuildsFromSources` when assigning the `default_build` value. My first thought is to be keyed off of the kernel build\u0027s existence.",
       "revId": "13235792bc30223aaad8a1799af8dadb19637ed2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f48e90_b6b30ec3",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-14T05:16:06Z",
+      "side": 1,
+      "message": "Fixed.  Now in `GetBuildsFromSources` we only assign `otatools` the `default_build` value when there is no `otatools` build, no `system` build, but there IS a `kernel` build.",
+      "parentUuid": "694d4e23_a768900e",
+      "revId": "13235792bc30223aaad8a1799af8dadb19637ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
