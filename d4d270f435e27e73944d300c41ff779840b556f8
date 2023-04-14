@@ -16,6 +16,24 @@
       "message": "nit: Does this still need to be `pub` ?",
       "revId": "d4d270f435e27e73944d300c41ff779840b556f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35699f7_f037fad0",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-14T22:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bdc486d_f39ca475",
+      "revId": "d4d270f435e27e73944d300c41ff779840b556f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -437,6 +437,24 @@
       "parentUuid": "96eef6d8_98ef7066",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc82177_748d65ce",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-14T22:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0cb659_5d6e44d6",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
