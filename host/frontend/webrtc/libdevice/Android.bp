@@ -18,6 +18,21 @@ package {
 }
 
 cc_library_static {
+    name: "audio_proto",
+    host_supported: true,
+    proto: {
+      export_proto_headers: true,
+      type: "full",
+    },
+    srcs: [
+        "audio.proto",
+    ],
+    include_dirs: [
+        "external/protobuf/src",
+    ],
+}
+
+cc_library_static {
     name: "libcuttlefish_webrtc_device",
     srcs: [
         "audio_track_source_impl.cpp",
@@ -29,6 +44,7 @@ cc_library_static {
         "streamer.cpp",
         "video_track_source_impl.cpp",
         "server_connection.cpp",
+        "pulse_audio_playback.cc",
     ],
     cflags: [
         // libwebrtc headers need this
@@ -36,7 +52,19 @@ cc_library_static {
         "-D_XOPEN_SOURCE",
         "-DWEBRTC_POSIX",
         "-DWEBRTC_LINUX",
+        "-lpulse",
     ],
+    host_ldlibs: [
+      "-lpulse",
+      "-lprotobuf",
+      //"-lpulsecommon-16.1",
+      //"-lpulse-simple",
+      //"-lpulse-mainloop-glib",
+    ],
+
+    // Bad flag: use shared_libs or host_ldlibs instead
+    //ldflags: [ "-lpulse" ],
+
     header_libs: [
         "webrtc_signaling_headers",
         "libwebrtc_absl_headers",
@@ -61,6 +89,7 @@ cc_library_static {
         "libwebrtc_absl_types",
         "libcvd_gnss_grpc_proxy",
         "liblocation",
+	"audio_proto",
     ],
     shared_libs: [
         "libbase",
@@ -73,6 +102,11 @@ cc_library_static {
         "libprotobuf-cpp-full",
         "libgrpc++_unsecure",
         "libxml2",
+        "libxml2",
+	//"libpulse",
+    ],
+    include_dirs: [
+        "external/protobuf/src",
     ],
     defaults: ["cuttlefish_buildhost_only"],
 }

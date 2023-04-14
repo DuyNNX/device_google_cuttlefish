@@ -15,6 +15,8 @@
  */
 
 #include "host/frontend/webrtc/libdevice/audio_track_source_impl.h"
+#include "host/frontend/webrtc/libdevice/pulse_audio_playback.h"
+#include "audio.pb.h"
 
 #include <android-base/logging.h>
 
@@ -51,6 +53,7 @@ const cricket::AudioOptions AudioTrackSourceImpl::options() const {
   return cricket::AudioOptions();
 }
 
+static std::unique_ptr<swim::audio::PulseAudioPlayback> playback = nullptr;
 void AudioTrackSourceImpl::OnFrame(std::shared_ptr<AudioFrameBuffer> frame,
                                    int64_t timestamp_ms) {
     std::lock_guard<std::mutex> lock(sinks_mutex_);
@@ -58,6 +61,32 @@ void AudioTrackSourceImpl::OnFrame(std::shared_ptr<AudioFrameBuffer> frame,
       sink->OnData(frame->data(), frame->bits_per_sample(),
                    frame->sample_rate(), frame->channels(), frame->frames(),
                    timestamp_ms);
+    }
+
+    if (!playback) {
+      playback = swim::audio::PulseAudioPlayback::Create("game_audio_sink_stereo");
+      LOG(INFO) << "frame->bits_per_sample(), frame->sample_rate(), frame->channels(), frame->frames()";
+      LOG(INFO) << frame->bits_per_sample() << ", " << frame->sample_rate() << ", " << frame->channels() << ", " << frame->frames();
+    }
+
+    //wp::AudioFormat format;
+
+    //std::unique_ptr<swim::audio::PulseAudioPlayback> playback = nullptr;
+    //wp::AudioBuffer buffer;
+    //auto format = buffer.mutable_format();
+    //format->set_encoding(wp::AudioFormat::Encoding::PCM_SINT_LITTLE_ENDIAN);
+    //format->set_channel_format(wp::AudioFormat::ChannelFormat::STEREO_INTERLEAVED);
+    //format->set_samples_per_second(44100);
+    //format->set_bits_per_sample(32);
+    //buffer.set_format(format);
+
+    //buffer.set_data(reinterpret_cast<const char*>(frame->data()));
+
+    //bool result = playback->WriteAudioBuffer(buffer);
+    bool result = playback->WriteAudioBuffer(frame->data(), frame->bits_per_sample(),
+                   frame->sample_rate(), frame->channels(), frame->frames());
+    if (!result) {
+      exit(0);
     }
 }
 

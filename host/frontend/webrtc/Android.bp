@@ -40,6 +40,9 @@ cc_binary_host {
         "-DWEBRTC_POSIX",
         "-DWEBRTC_LINUX",
     ],
+    host_ldlibs: [
+      "-lpulse",
+    ],
     header_libs: [
         "webrtc_signaling_headers",
         "libwebrtc_absl_headers",
