@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73411183_3477a76e",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-14T17:48:09Z",
+      "side": 1,
+      "message": "I was wrong. It should be same implementation as local_instance flag. I should keep local_image bool variable and create one more optional string variable to store input path.\n\nTo answer the question, yes, you are correct and my original code (patch 1) has problem that it can\u0027t really get the flag value. \n\nI solved this issue by doing same implementation as local_instance flag.",
+      "parentUuid": "34adfb78_4f5d2c73",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14eed2ef_e15a7cd2",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "The [one other user of `FlagAliasMode::kFlagConsumesArbitrary`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/acloud/converter.cpp;l\u003d124;drc\u003d132eb8b7c96cf9e8195091a9f6bbf2fb04b064ef) has some validation that it receives only a single non-empty value. Might be worth replicating that validation here to make the behavior more obvious.",
       "parentUuid": "14eed2ef_e15a7cd2",
+      "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ec296f_7c44e909",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-14T17:48:09Z",
+      "side": 1,
+      "message": "I was wrong. It should be same implementation as local_instance flag. I should keep local_image bool variable and create one more optional string variable to store input path.\n\nTo answer the question, yes, you are correct and my original code (patch 1) has problem that it can\u0027t really get the flag value. \n\nI solved this issue by doing same implementation as local_instance flag.",
+      "parentUuid": "462b2649_c94314e8",
       "revId": "85aac77ce71a21bfb9930b45ea2152eac68d9660",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
