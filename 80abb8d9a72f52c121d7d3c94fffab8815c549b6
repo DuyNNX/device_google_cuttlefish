@@ -16,6 +16,24 @@
       "message": "I guess the build system would later on complain that we should use const reference as `std::chrono::seconds` might not be a primitive type?",
       "revId": "80abb8d9a72f52c121d7d3c94fffab8815c549b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1737d6d_a5d39ab7",
+        "filename": "host/libs/web/build_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-14T22:12:25Z",
+      "side": 1,
+      "message": "TLDR; it looks like this is equivalent to a `long long`(64-bits) and to me that seems reasonable to pass by value\n\n\n`std::chrono::seconds` is a specialization of `std::chrono::duration\u003cRep, Period\u003e`.  Quoting from https://en.cppreference.com/w/cpp/chrono/duration -\n\n```\nIt consists of a count of ticks of type Rep and a tick period, where the tick period is a compile-time rational fraction representing the time in seconds from one tick to the next.\n\nThe only data stored in a duration is a tick count of type Rep. If Rep is floating point, then the duration can represent fractions of ticks. Period is included as part of the duration\u0027s type, and is only used when converting between different durations.\n```\nand from the \"Helper Types\" section down the page - \n```\nstd::chrono::seconds\tduration\u003c/*signed integer type of at least 35 bits*/\u003e\n```\n\nThen tracking down the specific definition in [Code Search](https://source.corp.google.com/android-internal/external/libcxx/include/chrono;bpv\u003d1;bpt\u003d1;rcl\u003deeae447b7baf32568765801cb304d72dadfcd739;l\u003d1097) - \n```\ntypedef duration\u003clong long              \u003e seconds;\n```\nshows that we should only be using 8-bytes.",
+      "parentUuid": "32fd519d_f060d1b5",
+      "revId": "80abb8d9a72f52c121d7d3c94fffab8815c549b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
