@@ -265,6 +265,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f12ed143_1a778330",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-04-14T06:13:24Z",
+      "side": 1,
+      "message": "Ah, I see, thanks for pointing that out.",
+      "parentUuid": "08db8cb2_b24cc5f9",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dd7b404e_19b7c40b",
         "filename": "host/commands/secure_env/rust/sdd.rs",
         "patchSetId": 3
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "The way slot IDs are allocated here makes it impossible for slot IDs to collide. So if this happens, we are in an unrecoverable broken state. So I felt like assert is more appropriate.",
       "parentUuid": "5adb3d83_b278715c",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b645671d_7d7b5369",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-04-14T06:13:24Z",
+      "side": 1,
+      "message": "Fair enough (although my personal preference with Rust code is to lean on `?` as heavily as possible).",
+      "parentUuid": "319b191e_6bfdff44",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -381,6 +417,24 @@
       "side": 1,
       "message": "I don\u0027t think a best effort deletion is sufficient here. `delete_all()` doesn\u0027t have a return value. So, if this function returns at all, the client has to assume that deletion succeeded. Otherwise, the client has no way to tell if rollback-protected keys were actually deleted.",
       "parentUuid": "b6735bc1_171bc6fc",
+      "revId": "b8056a016909849c9c38708ae48251865631b2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0cb659_5d6e44d6",
+        "filename": "host/commands/secure_env/rust/sdd.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-04-14T06:13:24Z",
+      "side": 1,
+      "message": "Yeah, it might be nice if this method could have an error return, but that would probably just push the problem elsewhere -- what would / could the caller do about an error response?\n\nHowever, an infinite busy loop still seems scary.  Count to 5 then panic instead?",
+      "parentUuid": "96eef6d8_98ef7066",
       "revId": "b8056a016909849c9c38708ae48251865631b2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
