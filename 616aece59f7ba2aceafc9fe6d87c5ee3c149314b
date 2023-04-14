@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609cfa46_f5341af9",
+        "filename": "host/commands/run_cvd/validate.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-14T01:24:44Z",
+      "side": 1,
+      "message": "I think `CF_EXPECT_EQ(uname(\u0026uname_data), 0, \"uname failed: \" \u003c\u003c strerror(errno()` should be considered:\n https://man7.org/linux/man-pages/man2/uname.2.html\n\nAs they would not likely change the return type to `unsigned`, the suggested change is not at all important, I guess. Will give +2, and please feel free to fix or resolve as is.",
+      "revId": "616aece59f7ba2aceafc9fe6d87c5ee3c149314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
