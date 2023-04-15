@@ -469,4 +469,42 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   return 0;
 }
 
+Result<std::string> ReadAllFromMemFd(const SharedFD& mem_fd) {
+  std::int32_t n_message_size = 0;
+  CF_EXPECT(mem_fd->IsOpen(), "Memory FD is not open");
+  CF_EXPECT_EQ(mem_fd->LSeek(0, SEEK_SET), 0, mem_fd->StrError());
+  auto n_read = ReadExactBinary(mem_fd, std::addressof(n_message_size));
+  CF_EXPECT(n_read == sizeof(std::int32_t),
+            "Failed to read the size header, n_read = " << n_read);
+  if (n_message_size == 0) {
+    return "";
+  }
+
+  std::vector<char> buffer(n_message_size);
+  n_read = ReadExact(mem_fd, buffer.data(), n_message_size);
+  CF_EXPECT(n_read == n_message_size,
+            "Expected to read " << n_message_size << " bytes but actually read "
+                                << n_read << " bytes.");
+  std::string message(buffer.begin(), buffer.end());
+  return message;
+}
+
+Result<void> WriteToMemFd(const SharedFD& mem_fd, const std::string& message) {
+  CF_EXPECT(mem_fd->IsOpen(), "Memory FD is not open");
+  mem_fd->Truncate(message.size() + sizeof(std::int32_t));
+
+  // write header
+  std::int32_t message_size = message.size();
+  auto n_write = WriteAllBinary(mem_fd, std::addressof(message_size));
+  CF_EXPECT(n_write == sizeof(std::int32_t),
+            "Expected to write " << sizeof(std::int32_t) << " but wrote "
+                                 << n_write << " bytes.");
+  // write message
+  n_write = WriteAll(mem_fd, message);
+  CF_EXPECT(n_write == message.size(), "Expected to write "
+                                           << message.size() << " but wrote "
+                                           << n_write << " bytes.");
+  return {};
+}
+
 }  // namespace cuttlefish
