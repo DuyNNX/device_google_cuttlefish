@@ -93,4 +93,10 @@ Result<CvdServerHandler*> RequestHandler(
 
 Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client);
 
+// Doesn't look like we can rely on end of file or so
+Result<std::string> ReadAllFromMemFd(const SharedFD& mem_fd);
+
+// paired with ReadFromMemFd
+Result<void> WriteToMemFd(const SharedFD& mem_fd, const std::string& message);
+
 }  // namespace cuttlefish
