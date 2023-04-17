@@ -672,6 +672,17 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type) {
   return vsock;
 }
 
+SharedFD::Debugger SharedFD::GetDeveloperDebugger() const {
+  return Debugger(*this);
+}
+
+SharedFD::Debugger::Debugger(const SharedFD& shared_fd)
+    : monitored_fd_{shared_fd} {}
+
+int SharedFD::Debugger::GetFd() const {
+  return (monitored_fd_.value_ ? monitored_fd_.value_->fd_ : -1);
+}
+
 SharedFD WeakFD::lock() const {
   auto locked_file_instance = value_.lock();
   if (locked_file_instance) {
