@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12850d28_0a198b85",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-17T18:57:38Z",
+      "side": 1,
+      "message": "Could we do `Result\u003cstd::vector\u003cstd::string\u003e\u003e`?",
+      "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d405c74_c17d6ceb",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-17T18:57:38Z",
+      "side": 1,
+      "message": "nit: `!images.empty()`",
+      "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987f9b57_70322e8b",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-17T18:57:38Z",
+      "side": 1,
+      "message": "I guess we could change these two to return `Result\u003cvoid\u003e` before too late. At the moment, no call sites of these two would need change.",
+      "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
