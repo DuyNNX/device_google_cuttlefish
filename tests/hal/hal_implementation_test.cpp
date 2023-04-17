@@ -237,6 +237,7 @@ static const std::vector<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.automotive.computepipe.runner.", 2, 273549907},
     {"android.frameworks.automotive.display.", 1, 274161444},
     {"android.hardware.automotive.audiocontrol.", 2, 0},
+    {"android.hardware.usb.gadget", 1, 130076572},
 };
 
 // AOSP packages which are never considered
