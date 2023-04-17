@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f419fb4f_a0dd814e",
+        "filename": "host/commands/run_cvd/launch/root_canal.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-04-17T18:59:13Z",
+      "side": 1,
+      "message": "nit: guest",
+      "range": {
+        "startLine": 67,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "2e35ebab2dc6218cade561439ee72f480ddb322d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
