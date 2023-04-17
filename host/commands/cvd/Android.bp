@@ -104,6 +104,7 @@ cc_library_host_static {
         "instance_manager.cpp",
         "lock_file.cpp",
         "logger.cpp",
+        "overridden_logger.cpp",
         "reset_client_utils.cpp",
         "server.cc",
         "server_client.cpp",
