@@ -189,25 +189,52 @@ void CvdServer::Join() {
   }
 }
 
-Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
+static void Verbose(const cvd_common::Args& args) {
+  LOG(ERROR) << "Server Exec'ing: " << android::base::Join(args, " ");
+}
+
+Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
   Stop();
   android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
   CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  android::base::unique_fd client_dup{client_fd->UNMANAGED_Dup()};
+  android::base::unique_fd client_dup{
+      exec_param.carryover_client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  std::vector<std::string> argv_str = {
+  android::base::unique_fd client_stderr_dup{
+      exec_param.client_stderr_fd->UNMANAGED_Dup()};
+  CF_EXPECT(client_stderr_dup.get() >= 0,
+            "dup: \"" << exec_param.client_stderr_fd->StrError() << "\"");
+  cvd_common::Args argv_str = {
       kServerExecPath,
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
+      "-INTERNAL_carryover_stderr_fd=" +
+          std::to_string(client_stderr_dup.get()),
   };
+
+  if (exec_param.in_memory_data_fd) {
+    auto in_memory_dup = exec_param.in_memory_data_fd.value()->UNMANAGED_Dup();
+    CF_EXPECT(
+        in_memory_dup >= 0,
+        "dup: \"" << exec_param.in_memory_data_fd.value()->StrError() << "\"");
+    argv_str.push_back("-INTERNAL_memory_carryover_fd=" +
+                       std::to_string(in_memory_dup));
+  }
+
   std::vector<char*> argv_cstr;
   for (const auto& argv : argv_str) {
     argv_cstr.emplace_back(strdup(argv.c_str()));
   }
   argv_cstr.emplace_back(nullptr);
-  android::base::unique_fd new_exe_dup{new_exe->UNMANAGED_Dup()};
-  CF_EXPECT(new_exe_dup.get() >= 0, "dup: \"" << new_exe->StrError() << "\"");
+  android::base::unique_fd new_exe_dup{exec_param.new_exe->UNMANAGED_Dup()};
+  CF_EXPECT(new_exe_dup.get() >= 0,
+            "dup: \"" << exec_param.new_exe->StrError() << "\"");
+
+  if (exec_param.verbose) {
+    Verbose(argv_str);
+  }
+
   fexecve(new_exe_dup.get(), argv_cstr.data(), environ);
   for (const auto& argv : argv_cstr) {
     free(argv);
@@ -430,6 +457,13 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
   return response;
 }
 
+Result<void> CvdServer::LoadFromJson(const std::string& json_string) {
+  const uid_t uid = getuid();
+  auto json = CF_EXPECT(ParseJson(json_string));
+  CF_EXPECT(instance_manager_.LoadFromJson(uid, json));
+  return {};
+}
+
 static fruit::Component<> ServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServer, CvdServer>()
@@ -439,8 +473,23 @@ static fruit::Component<> ServerComponent() {
       .install(OperationToBinsMapComponent);
 }
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
-  LOG(INFO) << "Starting server";
+Result<int> CvdServerMain(const ServerMainParam& fds) {
+  const SharedFD& server_fd = fds.internal_server_fd;
+  const SharedFD& carryover_client = fds.carryover_client_fd;
+  std::optional<SharedFD> memory_carryover_fd = fds.memory_carryover_fd;
+  const SharedFD& carryover_stderr_fd = fds.client_stderr_fd;
+
+  if (carryover_stderr_fd->IsOpen()) {
+    WriteAll(carryover_stderr_fd, "Starting server\n");
+  } else {
+    LOG(INFO) << "Starting server";
+  }
+
+  std::string json_string;
+  if (memory_carryover_fd) {
+    std::stringstream fd_path;
+    json_string = CF_EXPECT(ReadAllFromMemFd(*memory_carryover_fd));
+  }
 
   CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
 
@@ -462,6 +511,11 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
 
   if (carryover_client->IsOpen()) {
     CF_EXPECT(server.AcceptCarryoverClient(carryover_client));
+  }
+
+  if (!json_string.empty()) {
+    CF_EXPECT(server.LoadFromJson(json_string),
+              "Failed to load from: " << json_string);
   }
 
   server.Join();
