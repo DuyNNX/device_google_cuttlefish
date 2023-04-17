@@ -42,37 +42,43 @@ class RootCanal : public CommandSource {
   Result<std::vector<MonitorCommand>> Commands() override {
     // Create the root-canal command with the process_restarter
     // as runner to restart root-canal when it crashes.
-    Command command(ProcessRestarterBinary());
-    command.AddParameter("-when_killed");
-    command.AddParameter("-when_dumped");
-    command.AddParameter("-when_exited_with_failure");
-    command.AddParameter("--");
-    command.AddParameter(RootCanalBinary());
+    Command rootcanal(ProcessRestarterBinary());
+    rootcanal.AddParameter("-when_killed");
+    rootcanal.AddParameter("-when_dumped");
+    rootcanal.AddParameter("-when_exited_with_failure");
+    rootcanal.AddParameter("--");
+    rootcanal.AddParameter(RootCanalBinary());
 
-    // Test port
-    command.AddParameter("--test_port=", config_.rootcanal_test_port());
-    // HCI server port
-    command.AddParameter("--hci_port=", config_.rootcanal_hci_port());
-    // Link server port
-    command.AddParameter("--link_port=", config_.rootcanal_link_port());
-    // Link ble server port
-    command.AddParameter("--link_ble_port=", config_.rootcanal_link_ble_port());
-    // Bluetooth controller properties file
-    command.AddParameter("--controller_properties_file=",
-                         config_.rootcanal_config_file());
-    // Default commands file
-    command.AddParameter("--default_commands_file=",
-                         config_.rootcanal_default_commands_file());
+    // Port configuration.
+    rootcanal.AddParameter("--test_port=", config_.rootcanal_test_port());
+    rootcanal.AddParameter("--hci_port=", config_.rootcanal_hci_port());
+    rootcanal.AddParameter("--link_port=", config_.rootcanal_link_port());
+    rootcanal.AddParameter("--link_ble_port=", config_.rootcanal_link_ble_port());
+
+    // Bluetooth configuration.
+    rootcanal.AddParameter("--controller_properties_file=",
+                           config_.rootcanal_config_file());
+    rootcanal.AddParameter("--default_commands_file=",
+                           config_.rootcanal_default_commands_file());
 
     // Add parameters from passthrough option --rootcanal-args
     for (auto const& arg : config_.rootcanal_args()) {
-      command.AddParameter(arg);
+      rootcanal.AddParameter(arg);
     }
+
+    // Add command for forwarding the HCI port to a vsock server.
+    Command adb_tunnel(SocketVsockProxyBinary());
+    adb_tunnel.AddParameter("--server_type=vsock");
+    adb_tunnel.AddParameter("--server_vsock_port=", config_.rootcanal_hci_port());
+    adb_tunnel.AddParameter("--client_type=tcp");
+    adb_tunnel.AddParameter("--client_tcp_host=127.0.0.1");
+    adb_tunnel.AddParameter("--client_tcp_port=", config_.rootcanal_hci_port());
 
     std::vector<MonitorCommand> commands;
     commands.emplace_back(
-        std::move(log_tee_.CreateLogTee(command, "rootcanal")));
-    commands.emplace_back(std::move(command));
+        std::move(log_tee_.CreateLogTee(rootcanal, "rootcanal")));
+    commands.emplace_back(std::move(rootcanal));
+    commands.emplace_back(std::move(adb_tunnel));
     return commands;
   }
 
