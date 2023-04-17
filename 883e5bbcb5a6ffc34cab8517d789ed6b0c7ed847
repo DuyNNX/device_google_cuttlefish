@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c9f7ed_2b014e63",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-17T18:52:26Z",
+      "side": 1,
+      "message": "I think the `Rename` looks an improved version of `RenameFile`. `RenameFile` has only 4 call sites at the moment. Could we replace it rather than inventing one that returns `Result`?",
+      "revId": "883e5bbcb5a6ffc34cab8517d789ed6b0c7ed847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0af33c_e7c4fa13",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-17T18:52:26Z",
+      "side": 1,
+      "message": "My understanding is that this call is for a handful of callsites where the relative path must not be calculated based on the process\u0027 current directory (e.g. `cvd` server or `cvd` modules). I guess, however, that functionality should be implemented as a wrapper for the `Rename/RenameFile` on the client\u0027s library or so. (e.g. `cvd` common library, etc)",
+      "revId": "883e5bbcb5a6ffc34cab8517d789ed6b0c7ed847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
