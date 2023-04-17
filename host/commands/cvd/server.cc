@@ -189,28 +189,60 @@ void CvdServer::Join() {
   }
 }
 
-Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
+static void Verbose(const cvd_common::Args& args) {
+  LOG(ERROR) << "Server Exec'ing: " << android::base::Join(args, " ");
+}
+
+Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
   Stop();
   android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
   CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  android::base::unique_fd client_dup{client_fd->UNMANAGED_Dup()};
+  android::base::unique_fd client_dup{
+      exec_param.carryover_client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  std::vector<std::string> argv_str = {
+  android::base::unique_fd client_stderr_dup{
+      exec_param.client_stderr_fd->UNMANAGED_Dup()};
+  CF_EXPECT(client_stderr_dup.get() >= 0,
+            "dup: \"" << exec_param.client_stderr_fd->StrError() << "\"");
+  cvd_common::Args argv_str = {
       kServerExecPath,
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
+      "-INTERNAL_carryover_stderr_fd=" +
+          std::to_string(client_stderr_dup.get()),
   };
+
+  int in_memory_dup = -1;
+  if (exec_param.in_memory_data_fd) {
+    in_memory_dup = exec_param.in_memory_data_fd.value()->UNMANAGED_Dup();
+    CF_EXPECT(
+        in_memory_dup >= 0,
+        "dup: \"" << exec_param.in_memory_data_fd.value()->StrError() << "\"");
+    argv_str.push_back("-INTERNAL_memory_carryover_fd=" +
+                       std::to_string(in_memory_dup));
+  }
+
   std::vector<char*> argv_cstr;
   for (const auto& argv : argv_str) {
     argv_cstr.emplace_back(strdup(argv.c_str()));
   }
   argv_cstr.emplace_back(nullptr);
-  android::base::unique_fd new_exe_dup{new_exe->UNMANAGED_Dup()};
-  CF_EXPECT(new_exe_dup.get() >= 0, "dup: \"" << new_exe->StrError() << "\"");
+  android::base::unique_fd new_exe_dup{exec_param.new_exe->UNMANAGED_Dup()};
+  CF_EXPECT(new_exe_dup.get() >= 0,
+            "dup: \"" << exec_param.new_exe->StrError() << "\"");
+
+  if (exec_param.verbose) {
+    Verbose(argv_str);
+  }
+
   fexecve(new_exe_dup.get(), argv_cstr.data(), environ);
   for (const auto& argv : argv_cstr) {
     free(argv);
+  }
+  if (in_memory_dup > 0) {
+    CF_EXPECT(close(in_memory_dup) != 0,
+              "Failed to run fexecve and closing the memory file.");
   }
   return CF_ERR("fexecve failed: \"" << strerror(errno) << "\"");
 }
@@ -241,18 +273,20 @@ Result<void> CvdServer::StartServer(SharedFD server_fd) {
   return {};
 }
 
-Result<void> CvdServer::AcceptCarryoverClient(SharedFD client) {
-  cvd::Response success_message;
-  success_message.mutable_status()->set_code(cvd::Status::OK);
-  success_message.mutable_command_response();
-  CF_EXPECT(SendResponse(client, success_message));
-
+Result<void> CvdServer::AcceptCarryoverClient(
+    SharedFD client,
+    std::unique_ptr<ServerLogger::ScopedLogger>&& scoped_logger) {
   auto self_cb = [this](EpollEvent ev) -> Result<void> {
     CF_EXPECT(HandleMessage(ev));
     return {};
   };
   CF_EXPECT(epoll_pool_.Register(client, EPOLLIN, self_cb));
 
+  cvd::Response success_message;
+  success_message.mutable_status()->set_code(cvd::Status::OK);
+  success_message.mutable_command_response();
+  CF_EXPECT(SendResponse(client, success_message));
+  auto tmp_to_discard_scoped_logger = std::move(scoped_logger);
   return {};
 }
 
@@ -430,17 +464,38 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
   return response;
 }
 
-static fruit::Component<> ServerComponent() {
+Result<void> CvdServer::LoadFromJson(const std::string& json_string) {
+  const uid_t uid = getuid();
+  auto json = CF_EXPECT(ParseJson(json_string));
+  CF_EXPECT(instance_manager_.LoadFromJson(uid, json));
+  return {};
+}
+
+static fruit::Component<> ServerComponent(ServerLogger* server_logger) {
   return fruit::createComponent()
       .addMultibinding<CvdServer, CvdServer>()
+      .bindInstance(*server_logger)
       .install(BuildApiModule)
       .install(EpollLoopComponent)
       .install(HostToolTargetManagerComponent)
       .install(OperationToBinsMapComponent);
 }
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
+Result<int> CvdServerMain(ServerMainParam&& fds) {
   LOG(INFO) << "Starting server";
+
+  SharedFD server_fd = std::move(fds.internal_server_fd);
+  SharedFD carryover_client = std::move(fds.carryover_client_fd);
+  std::optional<SharedFD> memory_carryover_fd =
+      std::move(fds.memory_carryover_fd);
+  std::string json_string;
+  std::unique_ptr<ServerLogger> server_logger = std::move(fds.server_logger);
+  std::unique_ptr<ServerLogger::ScopedLogger> scoped_logger =
+      std::move(fds.scoped_logger);
+
+  if (memory_carryover_fd) {
+    json_string = CF_EXPECT(ReadAllFromMemFd(*memory_carryover_fd));
+  }
 
   CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
 
@@ -448,7 +503,7 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
 
   CF_EXPECT(server_fd->IsOpen(), "Did not receive a valid cvd_server fd");
 
-  fruit::Injector<> injector(ServerComponent);
+  fruit::Injector<> injector(ServerComponent, server_logger.get());
 
   for (auto& late_injected : injector.getMultibindings<LateInjected>()) {
     CF_EXPECT(late_injected->LateInject(injector));
@@ -458,12 +513,23 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   CF_EXPECT(server_bindings.size() == 1,
             "Expected 1 server binding, got " << server_bindings.size());
   auto& server = *(server_bindings[0]);
+
   server.StartServer(server_fd);
 
-  if (carryover_client->IsOpen()) {
-    CF_EXPECT(server.AcceptCarryoverClient(carryover_client));
+  if (!json_string.empty()) {
+    CF_EXPECT(server.LoadFromJson(json_string),
+              "Failed to load from: " << json_string);
   }
 
+  // The carryover_client wouldn't be available after AcceptCarryoverClient()
+  if (carryover_client->IsOpen()) {
+    // release scoped_logger for this thread inside AcceptCarryoverClient()
+    CF_EXPECT(server.AcceptCarryoverClient(carryover_client,
+                                           std::move(scoped_logger)));
+  } else {
+    // release scoped_logger now and delete the object
+    scoped_logger.reset();
+  }
   server.Join();
 
   return 0;
