@@ -134,14 +134,6 @@ class CvdRestartHandler : public CvdServerHandler {
       return response;
     }
 
-    if (instance_manager_.HasInstanceGroups(getuid())) {
-      response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
-      response.mutable_status()->set_message(
-          "Cannot restart cvd_server while devices are being tracked. "
-          "Try `cvd kill-server`.");
-      return response;
-    }
-
     // On CF_ERR, the locks will be released automatically
     WriteAll(request.Out(), "Stopping the cvd_server.\n");
     server_.Stop();
@@ -153,6 +145,12 @@ class CvdRestartHandler : public CvdServerHandler {
     std::optional<SharedFD> mem_fd;
     if (instance_manager_.HasInstanceGroups(client_uid)) {
       mem_fd = CF_EXPECT(CreateMemFileWithSerializedDb(json_string));
+      CF_EXPECT(mem_fd != std::nullopt && (*mem_fd)->IsOpen(),
+                "mem file not open?");
+    }
+
+    if (parsed.verbose && mem_fd) {
+      Verbose(request.Err(), *mem_fd);
     }
 
     const std::string subcmd = parsed.subcmd.value_or("reuse-server");
@@ -176,7 +174,12 @@ class CvdRestartHandler : public CvdServerHandler {
     } else if (subcmd == "reuse-server") {
       new_exe = CF_EXPECT(NewExecFromPath(request, kServerExecPath));
     }
-    CF_EXPECT(server_.Exec(new_exe, request.Client()));
+
+    CF_EXPECT(server_.Exec({.new_exe = new_exe,
+                            .carryover_client_fd = request.Client(),
+                            .client_stderr_fd = request.Err(),
+                            .in_memory_data_fd = mem_fd,
+                            .verbose = parsed.verbose}));
     return CF_ERR("Should be unreachable");
   }
 
@@ -265,6 +268,25 @@ class CvdRestartHandler : public CvdServerHandler {
     CF_EXPECT(WriteToMemFd(mem_fd, json_string),
               "Write to the memory file failed.");
     return mem_fd;
+  }
+
+  void Verbose(const SharedFD& fd_stream, const SharedFD& mem_fd) const {
+    std::string link;
+    auto shared_fd_debugger = mem_fd.GetDeveloperDebugger();
+    std::string mem_fd_link =
+        ConcatToString("/proc/", getpid(), "/fd/", shared_fd_debugger.GetFd());
+    std::string mem_fd_target;
+    if (!android::base::Readlink(mem_fd_link, &mem_fd_target)) {
+      LOG(ERROR) << "Getting link for the memory file \"" << mem_fd_link
+                 << "\" failed";
+      return;
+    }
+    std::stringstream message;
+    message << "Memory from linked from " << mem_fd_link << " to "
+            << mem_fd_target << " is "
+            << (mem_fd->IsOpen() ? "open" : "not open") << std::endl;
+    WriteAll(fd_stream, message.str());
+    return;
   }
 
   BuildApi& build_api_;

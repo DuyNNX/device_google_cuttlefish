@@ -177,6 +177,18 @@ class SharedFD {
 
   FileInstance& operator*() { return *value_; }
 
+  class Debugger {
+    friend class SharedFD;
+
+   public:
+    int GetFd() const;
+
+   private:
+    Debugger(const SharedFD& shared_fd);
+    const SharedFD& monitored_fd_;
+  };
+  Debugger GetDeveloperDebugger() const;
+
  private:
   static SharedFD ErrorFD(int error);
 
@@ -361,7 +373,7 @@ struct PollSharedFd {
 /* Methods that need both a fully defined SharedFD and a fully defined
    FileInstance. */
 
-inline SharedFD::SharedFD() : value_(FileInstance::ClosedInstance()) {}
+SharedFD::SharedFD() : value_(FileInstance::ClosedInstance()) {}
 
 }  // namespace cuttlefish
 
