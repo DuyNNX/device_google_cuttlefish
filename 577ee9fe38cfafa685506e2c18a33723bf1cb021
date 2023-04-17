@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20783e47_9a8ebcec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-17T20:08:39Z",
+      "side": 1,
+      "message": "Thanks for the fix and for the repeated definitions cleanup",
+      "revId": "577ee9fe38cfafa685506e2c18a33723bf1cb021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
