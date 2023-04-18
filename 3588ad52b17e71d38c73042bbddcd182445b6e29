@@ -22,6 +22,30 @@
       },
       "revId": "3588ad52b17e71d38c73042bbddcd182445b6e29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef8aa20_46477793",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-18T05:51:25Z",
+      "side": 1,
+      "message": "I kept the logic just in case that this script is running in older branch. IIRC, in old branch, there is only tar.gz file, isn\u0027t it?",
+      "parentUuid": "8b5da764_cbab1c3c",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "3588ad52b17e71d38c73042bbddcd182445b6e29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
