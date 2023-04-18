@@ -122,8 +122,13 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
                                  DownloadFlags& download_flags,
                                  int& retry_period) {
   std::vector<Flag> flags;
-  flags.emplace_back(GflagsCompatFlag("directory", fetch_flags.target_directory)
-                         .Help("Target directory to fetch files into."));
+  flags.emplace_back(
+      GflagsCompatFlag("directory", fetch_flags.target_directory)
+          .Alias({FlagAliasMode::kFlagPrefix, "--target_directory="})
+          .Alias({FlagAliasMode::kFlagPrefix, "-target_directory="})
+          .Alias({FlagAliasMode::kFlagConsumesFollowing, "--target_directory"})
+          .Alias({FlagAliasMode::kFlagConsumesFollowing, "-target_directory"})
+          .Help("Target directory to fetch files into."));
   flags.emplace_back(GflagsCompatFlag("keep_downloaded_archives",
                                       fetch_flags.keep_downloaded_archives)
                          .Help("Keep downloaded zip/tar."));
@@ -174,6 +179,7 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
                        download_flags.download_target_files_zip)
           .Help("Whether to fetch the -target_files-*.zip file."));
 
+  flags.emplace_back(UnexpectedArgumentGuard());
   flags.emplace_back(HelpFlag(flags, USAGE_MESSAGE));
   flags.emplace_back(
       HelpXmlFlag(flags, std::cout, fetch_flags.helpxml, USAGE_MESSAGE));
