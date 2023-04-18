@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ed2e15_b8197aff",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T18:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c9f7ed_2b014e63",
+      "revId": "883e5bbcb5a6ffc34cab8517d789ed6b0c7ed847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c0af33c_e7c4fa13",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-17T18:52:26Z",
       "side": 1,
       "message": "My understanding is that this call is for a handful of callsites where the relative path must not be calculated based on the process\u0027 current directory (e.g. `cvd` server or `cvd` modules). I guess, however, that functionality should be implemented as a wrapper for the `Rename/RenameFile` on the client\u0027s library or so. (e.g. `cvd` common library, etc)",
+      "revId": "883e5bbcb5a6ffc34cab8517d789ed6b0c7ed847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacf2388_b6a9713c",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T18:55:45Z",
+      "side": 1,
+      "message": "Turns out I was not even using this overload anymore, so I removed it entirely.  Must have forgotten to remove it from some older version of the code.",
+      "parentUuid": "5c0af33c_e7c4fa13",
       "revId": "883e5bbcb5a6ffc34cab8517d789ed6b0c7ed847",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
