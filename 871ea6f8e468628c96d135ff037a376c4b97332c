@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6b9b0a_cb036188",
+        "filename": "host/commands/run_cvd/launch/root_canal.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-04-18T21:05:49Z",
+      "side": 1,
+      "message": "We will also need to forward the `test_port` for pts-bot. Can we add it to this cl ?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "871ea6f8e468628c96d135ff037a376c4b97332c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
