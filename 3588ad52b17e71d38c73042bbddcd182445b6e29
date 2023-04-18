@@ -46,6 +46,30 @@
       },
       "revId": "3588ad52b17e71d38c73042bbddcd182445b6e29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cf1964_287f4a08",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-18T06:45:18Z",
+      "side": 1,
+      "message": "How about checking the directory first?\n\n```\nif [ -d $ANDROID_HOST_OUT/../linux_bionic-arm64/cvd-host_package ]; then\n  # new branch\nelif [ -f $ANDROID_HOST_OUT/../linux_bionic-arm64/cvd-host_package.tar.gz ]; then\n  # old branch\nelse\n  # error\nfi\n```",
+      "parentUuid": "fef8aa20_46477793",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "3588ad52b17e71d38c73042bbddcd182445b6e29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
