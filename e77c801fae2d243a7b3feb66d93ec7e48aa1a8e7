@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d44f61_1c314a49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-18T05:05:24Z",
+      "side": 1,
+      "message": "This is how we could use `HostToolTargetManager` to figure out the name of/availability of the executable file that conducts a given operation (e.g. `start`, `stop`, etc) at runtime. \n\nFor example, `restart_cvd` is available only as of `Android12-gsi`. Thus, if we are running `launch_cvd` from `android11`, `restart_cvd` request should not be accepted by the `cvd` server.",
+      "revId": "e77c801fae2d243a7b3feb66d93ec7e48aa1a8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
