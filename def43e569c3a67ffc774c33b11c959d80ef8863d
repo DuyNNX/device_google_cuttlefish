@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9454225c_a5bd4092",
+        "filename": "host/commands/cvd/server_command/help.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T18:45:28Z",
+      "side": 1,
+      "message": "NIT: reinitializing",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "def43e569c3a67ffc774c33b11c959d80ef8863d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
