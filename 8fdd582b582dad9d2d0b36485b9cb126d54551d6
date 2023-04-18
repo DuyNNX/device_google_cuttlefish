@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855cd2ab_e7a2da30",
+        "filename": "host/commands/cvd/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-18T23:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40abcd1f_e92047dd",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "8fdd582b582dad9d2d0b36485b9cb126d54551d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48f924e4_cddaea08",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T22:48:09Z",
       "side": 1,
       "message": "Rather than the extra protocol with the size at the front, is it possible to use `lseek` with `SEEK_END` to find the end of the file? It [seems to work](https://godbolt.org/z/v4v98n19G) both with and without `ftruncate`. The [`memfd_create` man page](https://man7.org/linux/man-pages/man2/memfd_create.2.html) has this to say:\n\n\u003e The initial size of the file is set to 0.  Following the call, the file size should be set using [ftruncate(2)](https://man7.org/linux/man-pages/man2/ftruncate.2.html).  (Alternatively, the file may be populated by calls to [write(2)](https://man7.org/linux/man-pages/man2/write.2.html) or similar.)\n\nThen you can even use [`SharedFD::MemfdCreateWithData`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.cpp;l\u003d392;drc\u003d9aa7dd42d9810aa73fbcee57974f8011136fdf05) instead of this `WriteToMemFd` function.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "8fdd582b582dad9d2d0b36485b9cb126d54551d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f90c98_5e0ee01f",
+        "filename": "host/commands/cvd/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-18T23:25:47Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Done.",
+      "parentUuid": "48f924e4_cddaea08",
       "range": {
         "startLine": 99,
         "startChar": 0,
