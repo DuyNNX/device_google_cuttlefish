@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06eebfe_5c4ffd97",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-18T22:20:06Z",
+      "side": 1,
+      "message": "I think we don\u0027t have to do this. If the implementation of `GflagsCompatFlag` changes, these lines should be manually modified.\n\nI guess, I\u0027d rather use two flags: `--target-directory` and `--directory` with the same value buffer (`fetch_flags.target_directory`). If the user gives both differently, only the last one would be taken.\n\nHowever, that\u0027s the same if the user mistakenly gives two `--target-directory` flags with different values. I guess we blame the users, then.",
+      "revId": "6b02aee8df870528ca54b20024356f0037788ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
