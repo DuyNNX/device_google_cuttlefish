@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8109ea7b_675850a7",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-18T14:50:36Z",
+      "side": 1,
+      "message": "nits: Contains(filename, names) in common/libs/utils",
+      "range": {
+        "startLine": 520,
+        "startChar": 4,
+        "endLine": 521,
+        "endChar": 26
+      },
+      "revId": "96d57621d138481a9208be4c1a58f1f930f287de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
