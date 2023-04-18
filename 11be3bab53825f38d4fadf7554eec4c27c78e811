@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf312bb_2e930713",
+        "filename": "host/commands/cvd/overridden_logger.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-18T23:23:25Z",
+      "side": 1,
+      "message": "An issue with calling this in the `OverriddenProcessLogger` destructor here is setting the logger global state here overrides the [request logger](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/logger.cpp;l\u003d45;drc\u003d409c9b7096c382d7267814114e124911bf0434ac) which is set up [initial injection time](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server.cc;l\u003d451;drc\u003de3c4bc226a3027ac22def90a4f472af74bf20536) as it\u0027s done in a constructor.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8294980f_dcf21cb0",
+        "filename": "host/commands/cvd/overridden_logger.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-18T23:23:25Z",
+      "side": 1,
+      "message": "Is the `Dup` intentionally late here? When the constructor of this class runs `2` is the `stderr` the process started with, but the `daemon` call happens in between the constructor and destructor of this class, so `2` is probably `/dev/null` at this moment.",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95718a8f_1cdd825c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-18T23:23:25Z",
+      "side": 1,
+      "message": "Should this also go in a `unique_fd`? Otherwise it will leak if `fexecve` fails.",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0d3dea_57503b71",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-18T23:23:25Z",
+      "side": 1,
+      "message": "Can this be included in `SharedFD` rather than through a `GetDeveloperDebugger()` interface? Like a function that produces the output of `readlink(/proc/\u003cpid\u003e/fd/\u003cfd\u003e)` as a `std::string`.",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 5
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
