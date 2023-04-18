@@ -22,6 +22,30 @@
       },
       "revId": "0abcbb9271395c67996ba6478be35a1da2a4c332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058a7a28_816b26f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-04-18T17:47:31Z",
+      "side": 1,
+      "message": "You\u0027re right, confused myself with adb (updated the description). Fastboot is different because:\n\n1. We don\u0027t use vsock, so we\u0027re safe in terms of vsock race condition\n2. We started to have 2 different fastboots (u-boot and userspace one) which makes it harder to support (need to start fastboot proxying as a reaction to 2 different events, that isn\u0027t supported in socket_vsock_proxy ATM)\n\nWe can support this case but I decided to keep it simple and proxy it all the time instead of trying to find the right events to support both. We will see how it goes and in case of having any problems we can follow more complicated approach.\n\nWhat do you think?",
+      "parentUuid": "c8ae9594_13fb7c66",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "0abcbb9271395c67996ba6478be35a1da2a4c332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
