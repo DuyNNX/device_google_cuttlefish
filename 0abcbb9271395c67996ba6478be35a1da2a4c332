@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ae9594_13fb7c66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-18T07:53:05Z",
+      "side": 1,
+      "message": "Doesn\u0027t `adb` still forwarding use the kernel log pipe to [wait to connect until the guest is ready](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp;l\u003d137;drc\u003d2450f2ba9333116d31d39c6d5aa846ae64b8807d)?\n\nThat was originally added in aosp/955270 to deal with some host kernel race conditions. What makes fastboot different?",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "0abcbb9271395c67996ba6478be35a1da2a4c332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
