@@ -16,6 +16,24 @@
       "message": "I think we don\u0027t have to do this. If the implementation of `GflagsCompatFlag` changes, these lines should be manually modified.\n\nI guess, I\u0027d rather use two flags: `--target-directory` and `--directory` with the same value buffer (`fetch_flags.target_directory`). If the user gives both differently, only the last one would be taken.\n\nHowever, that\u0027s the same if the user mistakenly gives two `--target-directory` flags with different values. I guess we blame the users, then.",
       "revId": "6b02aee8df870528ca54b20024356f0037788ac7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432cd1ae_49b22d1d",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T23:37:09Z",
+      "side": 1,
+      "message": "One thing you mentioned is chat was detecting use of `--directory` and giving the user feedback that it is being deprecated.  I do think that is a good idea, but if we use aliases or the same value buffer for different flags I do not know how we would detect that case.\n\nI just uploaded an idea your comment gave me, where I manually coalesce two separate flags together.  This way we can always prioritize `--target_directory` over `--directory` no matter the order, and gives a place to `LOG` a message to the user to not use `--directory`.",
+      "parentUuid": "b06eebfe_5c4ffd97",
+      "revId": "6b02aee8df870528ca54b20024356f0037788ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
