@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd67de34_53608bb4",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-04-18T17:02:33Z",
+      "side": 1,
+      "message": "We need to open that bug and find a new owner for it. This `kKnownMissingAidl` is only supposed to have things here temporarily.",
+      "range": {
+        "startLine": 240,
+        "startChar": 39,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "1615204ec262b459af08eac1a30dc0e8c5f0a347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
