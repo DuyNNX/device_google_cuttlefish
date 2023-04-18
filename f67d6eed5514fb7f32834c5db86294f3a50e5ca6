@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9383f3ba_2c5d4785",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T21:56:45Z",
+      "side": 1,
+      "message": "I am splitting this function into two in the next CL, aosp/2537590.  \n\nThis CL is just moving the logic from `install_zip.cc/h` to `archive.cpp/h` to make that CL with logic changes less noisy.\n\nYou can see right now in that CL that I actually do change the return type to a `Result`.",
+      "parentUuid": "12850d28_0a198b85",
+      "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d405c74_c17d6ceb",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89373f77_240ba612",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T21:56:45Z",
+      "side": 1,
+      "message": "I am splitting this function into two in the next CL, aosp/2537590.  \n\nThis CL is just moving the logic from `install_zip.cc/h` to `archive.cpp/h` to make that CL with logic changes less noisy.\n\nIn that next CL we no longer rely on checking the `images` parameter to determine if we are extracting certain files or all the contents.  Those will be separate functions to call, rather than passing an empty vector.  In my opinion that makes the separate calls make desired behavior more clear when reading the logic.  See the callsite changes in that CL for examples of this.",
+      "parentUuid": "4d405c74_c17d6ceb",
+      "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "987f9b57_70322e8b",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-17T18:57:38Z",
       "side": 1,
       "message": "I guess we could change these two to return `Result\u003cvoid\u003e` before too late. At the moment, no call sites of these two would need change.",
+      "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcbe12e_cdcd7127",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-18T21:56:45Z",
+      "side": 1,
+      "message": "I am splitting this function into two in the next CL, aosp/2537590.\n\nThis CL is just moving the logic from install_zip.cc/h to archive.cpp/h to make that CL with logic changes less noisy.\n\nI change the return types in that CL.",
+      "parentUuid": "987f9b57_70322e8b",
       "revId": "f67d6eed5514fb7f32834c5db86294f3a50e5ca6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
