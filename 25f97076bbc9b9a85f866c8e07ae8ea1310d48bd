@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040b2f42_7e3b74fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-18T18:07:29Z",
+      "side": 1,
+      "message": "Could you keep both flags? Make --directory as alias of --target_directory, therefore, user could have time to change the code and phase out the old flag. Thanks!",
+      "revId": "25f97076bbc9b9a85f866c8e07ae8ea1310d48bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
