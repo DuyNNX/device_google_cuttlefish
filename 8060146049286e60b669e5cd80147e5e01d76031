@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9fc24d_98aca6df",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "Changed to spaces.",
+      "parentUuid": "5a17f258_10bcbb64",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "8060146049286e60b669e5cd80147e5e01d76031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e70386aa_41c4a06b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T01:46:26Z",
       "side": 1,
       "message": "nits: GetCreatedFileListFromInotifyFd?",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "8060146049286e60b669e5cd80147e5e01d76031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9e6ef6_bd69a56d",
+        "filename": "common/libs/utils/inotify.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "It seems better, changed name to GetCreatedFileListFromInotifyFd.",
+      "parentUuid": "e70386aa_41c4a06b",
       "range": {
         "startLine": 27,
         "startChar": 25,

@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3af9ab9_dab80b23",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "Changed to use constructor / destructor.",
+      "parentUuid": "8ab081f4_0da036f6",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 2
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7d14a8_0b933375",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-04-14T00:08:25Z",
       "side": 1,
       "message": "Please report an error with `strerror(errno)` here if `read` returns `-1`.",
+      "range": {
+        "startLine": 513,
+        "startChar": 19,
+        "endLine": 513,
+        "endChar": 23
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d9de69_7822e8b6",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "This was changed to use common method at inotify.cpp and it handles the read error.",
+      "parentUuid": "fb7d14a8_0b933375",
       "range": {
         "startLine": 513,
         "startChar": 19,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307761db_d364208a",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "Extracted common parts to inotify.cpp and made other codes use it.",
+      "parentUuid": "05278e98_f9609fd7",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 55
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a757b64_832586bd",
@@ -117,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e9f640_49213f6e",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "Changed to use CF_EXPECT().",
+      "parentUuid": "3a757b64_832586bd",
+      "range": {
+        "startLine": 534,
+        "startChar": 13,
+        "endLine": 534,
+        "endChar": 60
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfdfad9e_ac74a609",
@@ -130,6 +226,30 @@
       "writtenOn": "2023-04-14T00:08:25Z",
       "side": 1,
       "message": "Not a big deal for a method this short, but putting this in a destructor would guarantee that it runs when the method exits. For example, with [`ScopeGuard`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/scope_guard.h;l\u003d22;drc\u003db67c2dc1cac066312f7f92246de55db190912fda), the method would look like\n\n```\nauto inotify \u003d inotify_init1(IN_CLOEXEC);\nScopeGuard close_inotify([inotify]() { close(inotify); });\n\nreturn WaitForFileInternal(path, timeoutSec, inotify);\n```",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 536,
+        "endChar": 17
+      },
+      "revId": "f1758baecd4ff3b4e0a1b17d0b89e641833c7173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bac622_15e0b74d",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-18T23:23:28Z",
+      "side": 1,
+      "message": "Changed to use ScopeGuard class to close inotify.",
+      "parentUuid": "dfdfad9e_ac74a609",
       "range": {
         "startLine": 536,
         "startChar": 2,
