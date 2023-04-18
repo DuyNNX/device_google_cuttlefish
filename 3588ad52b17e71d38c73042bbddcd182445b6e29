@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5da764_cbab1c3c",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-18T05:16:54Z",
+      "side": 1,
+      "message": "The directory is always newer than the tar.gz because of the dependency between them. Is there any reason for choosing the tar.gz?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "3588ad52b17e71d38c73042bbddcd182445b6e29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
