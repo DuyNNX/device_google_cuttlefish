@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b97919a_1b72eb59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-18T23:28:59Z",
+      "side": 1,
+      "message": "Instead of exposing another vsock port in the host, and relaying, how about adding port forward rule in GCE for rootcanal?",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
