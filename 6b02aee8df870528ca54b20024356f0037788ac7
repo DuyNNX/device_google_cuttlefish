@@ -34,6 +34,24 @@
       "parentUuid": "b06eebfe_5c4ffd97",
       "revId": "6b02aee8df870528ca54b20024356f0037788ac7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0197b35f_206d1e60",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-19T15:45:56Z",
+      "side": 1,
+      "message": "In general, I agree with your idea. I have a slightly different opinion in the implementation than the current CL. However, it\u0027s up to you. Also, it\u0027s up to you whether this CL is landed as is and the refactoring happens in the next CL at some point.",
+      "parentUuid": "432cd1ae_49b22d1d",
+      "revId": "6b02aee8df870528ca54b20024356f0037788ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
