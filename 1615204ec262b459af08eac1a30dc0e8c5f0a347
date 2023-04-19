@@ -46,6 +46,30 @@
       },
       "revId": "1615204ec262b459af08eac1a30dc0e8c5f0a347",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5488ac81_a81a8ae7",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-04-19T15:57:10Z",
+      "side": 1,
+      "message": "\u003e Would it be appropriate in this case to have this in kAlwaysMissingAidl instead?\n\nYeah, that would be the place. And leave a comment there discussing why we don\u0027t plan to have a usb gadget HAL on cuttlefish.",
+      "parentUuid": "6ee7d4ee_3c85bb94",
+      "range": {
+        "startLine": 240,
+        "startChar": 39,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "1615204ec262b459af08eac1a30dc0e8c5f0a347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
