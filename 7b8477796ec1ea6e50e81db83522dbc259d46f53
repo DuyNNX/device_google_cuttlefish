@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1410feec_f883d475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2023-04-19T18:37:20Z",
+      "side": 1,
+      "message": "@jemoreira@google.com\n\nHi! This is Hyun Jae Moon from Better Together / Betosim. \n\nHere I\u0027m trying to serve the netsim web gui assets on cvd-host_pacakage.tar.gz, and I\u0027ve followed your response on yaqs/5229873237004910592. Wanted to run this CL by you. Thank you! 😊",
+      "revId": "7b8477796ec1ea6e50e81db83522dbc259d46f53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
