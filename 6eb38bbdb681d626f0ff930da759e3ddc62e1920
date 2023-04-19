@@ -16,6 +16,24 @@
       "message": "In my opinion, this is okay to land. However, I\u0027d consider refactoring in the next CL -- or in this CL. \n\nWe could use a custom setter for `GflagsCompat*`:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d83\n\nBesides, the `GflagsCompat*` flag parser works a bit less intuitive -- compared to the classical parsing logic we\u0027ve learned in a compiler class, in my opinion. The parser iterates over flags in the flag vector in order. For each flag, it scans the entire arguments to see if there is a match for that flag. \n\nThus, it guarantees that the flag that comes first is matched first. \n\nSo, perhaps, we could do `fetch_flags.target_directory` as a `std::optional`. In the `--target_directory` setter, we can set the value. In the `--directory` setter, in addition to all nice things you are doing, I guess we could set the value only if the `fetch_flags.target_directory` is `std::nullopt`. After parsing, if `fetch_flags.target_directory` is `std::nullopt`, we could set the `CurrentDirectory()` then. \n\nFor sure, we should add `--target_directory` flag first before `--directory` flag.\n\nWhat\u0027d be your thoughts?",
       "revId": "6eb38bbdb681d626f0ff930da759e3ddc62e1920",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c669c9_b16cd849",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-19T21:10:44Z",
+      "side": 1,
+      "message": "I completely agree that is a better version and we should implement it, but for the sake of pushing forward on fetch_cvd I made a bug and plan to come back around to it later on.\n\nb/278923637 links back to your comment here, so I have a reminder to come back.",
+      "parentUuid": "f7eb284e_cf481285",
+      "revId": "6eb38bbdb681d626f0ff930da759e3ddc62e1920",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
