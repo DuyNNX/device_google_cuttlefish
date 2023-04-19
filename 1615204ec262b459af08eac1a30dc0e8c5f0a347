@@ -22,6 +22,30 @@
       },
       "revId": "1615204ec262b459af08eac1a30dc0e8c5f0a347",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee7d4ee_3c85bb94",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1949396
+      },
+      "writtenOn": "2023-04-19T01:46:22Z",
+      "side": 1,
+      "message": "This is the latest discussion on this topic that I know of: https://groups.google.com/a/google.com/g/android-idl-discuss/c/0SaiY0p-vJw/m/FVHg0TMFBwAJ\n\nIt looks like we currently don\u0027t have a plan to support usb gadget on cuttlefish.\n\nWould it be appropriate in this case to have this in `kAlwaysMissingAidl` instead?",
+      "parentUuid": "cd67de34_53608bb4",
+      "range": {
+        "startLine": 240,
+        "startChar": 39,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "1615204ec262b459af08eac1a30dc0e8c5f0a347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
