@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffb5822_70d2d56e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-04-19T17:00:16Z",
+      "side": 1,
+      "message": "Please add the bug number here:\nBug: 265144446\nBug: 261847616",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b97919a_1b72eb59",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-04-18T23:28:59Z",
       "side": 1,
       "message": "Instead of exposing another vsock port in the host, and relaying, how about adding port forward rule in GCE for rootcanal?",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e52a11_30d7ecc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-04-19T17:00:16Z",
+      "side": 1,
+      "message": "Hi Jeongik, couple of questions here:\n\n* Does it mean every time a CF instance is run then these ports would be forwarded directly to the host (even in remote instance )?\n\n* Does it require a lot of work to do that ? Can we land these changements first then switch to adding a port forward rule in GCE later if this is preferable ?\n\n* The reason why I am asking the amount of work it is because we would need to land this changement to enable pts-bot on Android TV target: b/265144446\n\nThanks",
+      "parentUuid": "3b97919a_1b72eb59",
       "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
