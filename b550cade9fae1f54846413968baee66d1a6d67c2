@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34383ca_278868c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-04-19T12:45:41Z",
+      "side": 1,
+      "message": "Looks good to me, but I experienced rsync error at second launch of instance with the message. \n\nThe command `rsync -aSvzch --recursive ...` failed with the following message.\n\n`deflate on token returned 0 (9487 bytes left)`\n\nI succeeded to launch first instance and exited it with Ctrl + C. And then I re-launched with same command and got the error.\n\nCan you take a look?",
+      "revId": "b550cade9fae1f54846413968baee66d1a6d67c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
