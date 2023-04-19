@@ -36,6 +36,7 @@ public:
 
 std::vector<std::string> ExtractImages(const std::string& archive_file,
                                        const std::string& target_directory,
-                                       const std::vector<std::string>& images);
+                                       const std::vector<std::string>& images,
+                                       const bool keep_archives);
 
 } // namespace cuttlefish

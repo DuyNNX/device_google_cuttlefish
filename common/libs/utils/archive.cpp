@@ -16,6 +16,8 @@
 
 #include "common/libs/utils/archive.h"
 
+#include <unistd.h>
+
 #include <ostream>
 #include <string>
 #include <utility>
@@ -94,7 +96,8 @@ std::string Archive::ExtractToMemory(const std::string& path) {
 
 std::vector<std::string> ExtractImages(const std::string& archive_file,
                                        const std::string& target_directory,
-                                       const std::vector<std::string>& images) {
+                                       const std::vector<std::string>& images,
+                                       const bool keep_archives) {
   Archive archive(archive_file);
   bool extracted = images.size() > 0
                        ? archive.ExtractFiles(images, target_directory)
@@ -115,6 +118,12 @@ std::vector<std::string> ExtractImages(const std::string& archive_file,
       it++;
     }
   }
+
+  if (!keep_archives && unlink(archive_file.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << archive_file;
+    files.push_back(archive_file);
+  }
+
   return files;
 }
 
