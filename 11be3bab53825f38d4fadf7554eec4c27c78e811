@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6bacf9_e55d71ac",
+        "filename": "host/commands/cvd/overridden_logger.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-19T04:48:11Z",
+      "side": 1,
+      "message": "Thank you for the reviews, and thank you for the catch. I guess I\u0027d create the `ServerLogger` early on, and use `ScopedLogger` even before the server starts. Then, once the server is done with the carryover client, that particular `ScopedLogger` for the server main thread could be reset. The `ServerLogger` object can be passed to the `createComponent()` and the friend; instead of using `INJECT(ServerLogger())`, we could use `bindInstance` with the `ServerLogger` object created early on.",
+      "parentUuid": "cdf312bb_2e930713",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8294980f_dcf21cb0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096d8ffe_e76965e8",
+        "filename": "host/commands/cvd/overridden_logger.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-19T04:48:11Z",
+      "side": 1,
+      "message": "This code has completely gone.",
+      "parentUuid": "8294980f_dcf21cb0",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95718a8f_1cdd825c",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-18T23:23:25Z",
       "side": 1,
       "message": "Should this also go in a `unique_fd`? Otherwise it will leak if `fexecve` fails.",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a65515_11a7119d",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-19T04:48:11Z",
+      "side": 1,
+      "message": "Not sure why. I did try `unique_fd`, and it looked like the memory file was completely closed. Once I change it to this raw fd, the file wasn\u0027t closed across `fexecve` call. I\u0027ll instead close the `in_memory_dup` if `fexecve` fails.",
+      "parentUuid": "95718a8f_1cdd825c",
       "range": {
         "startLine": 217,
         "startChar": 9,
