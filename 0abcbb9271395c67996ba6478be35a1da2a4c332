@@ -46,6 +46,30 @@
       },
       "revId": "0abcbb9271395c67996ba6478be35a1da2a4c332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e4c3ab_6bb52e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-20T23:02:20Z",
+      "side": 1,
+      "message": "Ah, I missed that this was TCP to TCP. I was mostly worried about the vsock race condition, so that seems reasonable.",
+      "parentUuid": "058a7a28_816b26f8",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "0abcbb9271395c67996ba6478be35a1da2a4c332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
