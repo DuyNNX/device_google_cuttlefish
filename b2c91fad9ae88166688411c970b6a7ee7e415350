@@ -46,6 +46,30 @@
       },
       "revId": "b2c91fad9ae88166688411c970b6a7ee7e415350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8961d2a_69a1d011",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-20T07:10:17Z",
+      "side": 1,
+      "message": "Solved the issue and local test passed. I converted python acloud code into c++ and mimic same behavior.",
+      "parentUuid": "283a114b_a36819d0",
+      "range": {
+        "startLine": 665,
+        "startChar": 6,
+        "endLine": 666,
+        "endChar": 57
+      },
+      "revId": "b2c91fad9ae88166688411c970b6a7ee7e415350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
