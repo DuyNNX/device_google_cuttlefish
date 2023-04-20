@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b98296_d7215ee7",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T01:43:41Z",
+      "side": 1,
+      "message": "Perhaps, `android-base/logging.h` not necessary? Also, `\u003costream\u003e`, `\u003cutility\u003e` might not be necessary to build the file. And the order of header files in line 26 and 27 appears to be reversed.",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937f9bfc_3baa1dd4",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T01:43:41Z",
+      "side": 1,
+      "message": "nit: `unlink(archive_file.data())` as it takes `const char*`:\n https://man7.org/linux/man-pages/man2/unlink.2.html",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
