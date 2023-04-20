@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc8da71_6631e85f",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-04-20T22:50:06Z",
+      "side": 1,
+      "message": "suggest to have a `domain` variable instead and use a switch..case statement down below as it\u0027s more descriptive. It could also be reused in the logic down below.",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 9
+      },
+      "revId": "aea5d0f365f283bdd7cd74c07780f9304ddbb5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2862e8_4e8d36ea",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-04-20T22:50:06Z",
+      "side": 1,
+      "message": "I understand this has already been tested. I\u0027m just curious why  IPPROTO_IPV6  is not used here when relevant.",
+      "range": {
+        "startLine": 553,
+        "startChar": 57,
+        "endLine": 553,
+        "endChar": 67
+      },
+      "revId": "aea5d0f365f283bdd7cd74c07780f9304ddbb5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
