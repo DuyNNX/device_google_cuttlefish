@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0786cd92_7c98887b",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T00:22:35Z",
+      "side": 1,
+      "message": "Thank you for refactoring the code! As you are already refactoring, could we change `file` to `file_`?",
+      "revId": "9ec112acce329a83eb2328ba022c055ea2541419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9748b3dd_2f31a3d0",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T00:22:35Z",
+      "side": 1,
+      "message": "Isn\u0027t it now possible that there is no `vendor_boot.img` but the `extracted_vendor_boot` isn\u0027t empty because of `keep_archives` being true?",
+      "revId": "9ec112acce329a83eb2328ba022c055ea2541419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
