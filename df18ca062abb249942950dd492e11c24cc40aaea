@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1836ec49_3ce2e0e3",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T04:07:44Z",
+      "side": 1,
+      "message": "I think somehow, my memory was corrupted. Until c++98, `data()` did not guarantee null-termination and `c_str()` does. Can\u0027t find any clue that `data()` returns the internal buffer and `c_str()` creates a new buffer. Looks like they are the same. Thank you!",
+      "parentUuid": "8bd49765_6b7d7307",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937f9bfc_3baa1dd4",
