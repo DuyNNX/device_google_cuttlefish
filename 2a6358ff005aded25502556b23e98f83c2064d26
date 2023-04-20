@@ -69,6 +69,24 @@
       "parentUuid": "3b97919a_1b72eb59",
       "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4b09ea_c653f6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-20T03:49:58Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/lib/utils.py;l\u003d92?q\u003dacloud%20forward\n\nyou can add port forward rule in acloud.(if you use acloud to run cf in gce)\n(in local instance, we don\u0027t need port forward, because you can reach it directly)\n\nin long term, we can use go/cvd-env\u0027s rest api instead of adding additional port forward rule..",
+      "parentUuid": "e4e52a11_30d7ecc0",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
