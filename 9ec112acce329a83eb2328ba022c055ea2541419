@@ -33,6 +33,24 @@
       "message": "Isn\u0027t it now possible that there is no `vendor_boot.img` but the `extracted_vendor_boot` isn\u0027t empty because of `keep_archives` being true?",
       "revId": "9ec112acce329a83eb2328ba022c055ea2541419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d31accd_4301ef53",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T00:23:35Z",
+      "side": 1,
+      "message": "Sorry, this comment should have gone to the next CL",
+      "parentUuid": "9748b3dd_2f31a3d0",
+      "revId": "9ec112acce329a83eb2328ba022c055ea2541419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
