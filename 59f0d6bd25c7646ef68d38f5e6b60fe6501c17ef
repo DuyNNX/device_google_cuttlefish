@@ -51,6 +51,24 @@
       "message": "Could we simply pass `images` and remove the need of `files`?",
       "revId": "59f0d6bd25c7646ef68d38f5e6b60fe6501c17ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405b1a4f_d01ad426",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T01:12:25Z",
+      "side": 1,
+      "message": "We could, but then we are modifying the `images` vector that this function does not have ownership over.  \n\nTheoretically the logic at the callsite of `ExtractImages` could go on and use its `images` argument for some other purpose afterwards.  We would potentially be causing unexpected side effects that the user would not know about without reviewing the implementation.  Making a copy here does have a cost, but it does ensure we never mangle a caller\u0027s data.\n\nWe happen to know right now that is not the case because `fetch_cvd` is the only place these functions are called, but given that this logic is sitting in a common utility library that could be used elsewhere I figured this was best.",
+      "parentUuid": "36b27e4a_a1ed7858",
+      "revId": "59f0d6bd25c7646ef68d38f5e6b60fe6501c17ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
