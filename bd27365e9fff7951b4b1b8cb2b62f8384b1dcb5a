@@ -50,6 +50,23 @@
       "message": "My failing aosp instance was\n\ngeneric/aosp_cf_x86_64_phone/vsoc_x86_64:UpsideDownCake/AOSP.MASTER.b5844a20/eng.maze.20230419.144235:userdebug/test-keys\n6.1.23-android14-3-00203-g3e4bbbe1031b-ab9922178",
       "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16795d62_eeb3d705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-20T00:16:17Z",
+      "side": 1,
+      "message": "I\u0027m guessing the 6.1 kernel side fix might be\n\nhttps://android-review.googlesource.com/c/kernel/common/+/2534704 \u0026 friends\n\nassuming it is indeed missing from the current 6.1 prebuilts",
+      "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
