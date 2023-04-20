@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e83ef69_8ad542c6",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T00:23:01Z",
+      "side": 1,
+      "message": "Just wondering as this seems to be different from the previous code. Why would we adding the archive file itself -- if not deleted -- to the return value of `ExtractImages()`?\n\nWould that potentially make a difference somewhere like here?\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/fetch/fetch_cvd.cc;l\u003d392?q\u003dExtractImages\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2Fcvd%2F",
+      "revId": "59f0d6bd25c7646ef68d38f5e6b60fe6501c17ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b27e4a_a1ed7858",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T00:23:01Z",
+      "side": 1,
+      "message": "Could we simply pass `images` and remove the need of `files`?",
+      "revId": "59f0d6bd25c7646ef68d38f5e6b60fe6501c17ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
