@@ -87,6 +87,24 @@
       "parentUuid": "937f9bfc_3baa1dd4",
       "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624bf5b9_7c880caa",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T04:03:58Z",
+      "side": 1,
+      "message": "Probably, what I remember is too old and/or incorrect. I thought `data()` returns the pointer to its internal buffer. `c_str()` allocates a new buffer. Thus, when the original `std::string` goes out of scope, `data()` would be invalidated while `c_str()` stays valid. And, `data()` wouldn\u0027t waste memory and time.",
+      "parentUuid": "be457816_1c60cd22",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
