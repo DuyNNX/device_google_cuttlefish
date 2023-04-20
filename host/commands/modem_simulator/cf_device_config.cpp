@@ -47,7 +47,8 @@ std::string DeviceConfig::DefaultHostArtifactsPath(const std::string& file) {
 std::string DeviceConfig::ril_address_and_prefix() {
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();
   if (!device_config_helper) {
-      return "10.0.2.15/24";
+      //return "100.127.30.1/23";
+      return "2401:fa00:480:13d:21a:11ff:fee0:cf00/64";
   }
   const auto& ril_config = device_config_helper->GetDeviceConfig().ril_config();
   return ril_config.ipaddr() + "/" + std::to_string(ril_config.prefixlen());
@@ -56,7 +57,8 @@ std::string DeviceConfig::ril_address_and_prefix() {
 std::string DeviceConfig::ril_gateway() {
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();
   if (!device_config_helper) {
-      return "10.0.2.2";
+      //return "100.127.31.254";
+      return "fe80::200:5eff:fe00:2aa";
   }
   const auto& ril_config = device_config_helper->GetDeviceConfig().ril_config();
   return ril_config.gateway();
@@ -65,7 +67,9 @@ std::string DeviceConfig::ril_gateway() {
 std::string DeviceConfig::ril_dns() {
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();
   if (!device_config_helper) {
-      return "8.8.8.8";
+      //return "8.8.4.4,8.8.8.8";
+      //return "2001:4860:4860::64;2001:4860:4860::6464";
+      return "2001:4860:4860::64,2001:4860:4860::6464"; // only first IP works
   }
   const auto& ril_config = device_config_helper->GetDeviceConfig().ril_config();
   return ril_config.dns();

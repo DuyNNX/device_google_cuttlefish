@@ -549,7 +549,7 @@ static void set_Ip_Addr(const char *addr, const char* radioInterfaceName) {
         radioInterfaceName);
   struct ifreq request;
   int status = 0;
-  int sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
+  int sock = socket(AF_INET6, SOCK_DGRAM, IPPROTO_IP);
   if (sock == -1) {
     RLOGE("Failed to open interface socket: %s (%d)", strerror(errno), errno);
     return;
@@ -559,6 +559,12 @@ static void set_Ip_Addr(const char *addr, const char* radioInterfaceName) {
   strncpy(request.ifr_name, radioInterfaceName, sizeof(request.ifr_name));
   request.ifr_name[sizeof(request.ifr_name) - 1] = '\0';
 
+  if (ioctl(sock, SIOGIFINDEX, &request) < 0) {
+    RLOGE("%s: failed!", __func__);
+    close(sock);
+    return;
+  }
+
   char *myaddr = strdup(addr);
   char *pch = NULL;
   pch = strchr(myaddr, '/');
@@ -566,10 +572,14 @@ static void set_Ip_Addr(const char *addr, const char* radioInterfaceName) {
     *pch = '\0';
   }
 
-  struct sockaddr_in *sin = (struct sockaddr_in *)&request.ifr_addr;
-  sin->sin_family = AF_INET;
-  sin->sin_addr.s_addr = inet_addr(myaddr);
-  if (ioctl(sock, SIOCSIFADDR, &request) < 0) {
+  struct in6_ifreq r = {
+     // struct in6_addr ifr6_addr;
+     .ifr6_prefixlen = 64,  // __u32
+     .ifr6_ifindex = request.ifr_ifindex,  // int
+  };
+  inet_pton(AF_INET6, myaddr, &r.ifr6_addr);
+
+  if (ioctl(sock, SIOCSIFADDR, &r) < 0) {
     RLOGE("%s: failed.", __func__);
   }
 
@@ -2830,7 +2840,7 @@ static void requestSetupDataCall(void *data, size_t datalen, RIL_Token t)
         if (datalen > 6 * sizeof(char *)) {
             pdp_type = ((const char **)data)[6];
         } else {
-            pdp_type = "IP";
+            pdp_type = "IPV6";  // needed?
         }
 
         cid = getPDP();
