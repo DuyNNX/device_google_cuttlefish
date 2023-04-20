@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4fc865_936615e2",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-20T23:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc8da71_6631e85f",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 9
+      },
+      "revId": "aea5d0f365f283bdd7cd74c07780f9304ddbb5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab2862e8_4e8d36ea",
