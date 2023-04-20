@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "656e9083_f8a288a2",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T01:33:22Z",
+      "side": 1,
+      "message": "Moved from `fetch_cvd.cc` as this is now only used internally in `BuildApi`",
+      "revId": "02bcc4e26b8260955ef7a0222e0a170c1d30203b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5845920b_534f9483",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T01:33:22Z",
+      "side": 1,
+      "message": "Multiple artifact arguments are now allowed for the sake of `DownloadFileWithBackup`. That method is useful because the kernel or bootloader artifacts each have a pair of possible filenames, and batching the artifact list call to the API saves time.",
+      "revId": "02bcc4e26b8260955ef7a0222e0a170c1d30203b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

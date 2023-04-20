@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1febfd_9693be8e",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T01:33:22Z",
+      "side": 0,
+      "message": "The `specified_artifact` must have been a holdover from a previous version of the code or some intended future change.  The callsite was hard-coded to an empty string argument.",
+      "revId": "84bcdb999f383ab1c7eb6cd579c76383e628529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51dc2582_619346ba",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T01:33:22Z",
+      "side": 0,
+      "message": "Moved to `build_api.cc` as this is now only used internally in `BuildApi`",
+      "revId": "84bcdb999f383ab1c7eb6cd579c76383e628529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
