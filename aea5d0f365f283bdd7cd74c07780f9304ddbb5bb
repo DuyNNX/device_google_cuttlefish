@@ -45,6 +45,30 @@
       },
       "revId": "aea5d0f365f283bdd7cd74c07780f9304ddbb5bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5174f23_30661b69",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-20T22:52:09Z",
+      "side": 1,
+      "message": "This is a documentation bug.\n\nIt just works because this constant\u0027s value is 0.\n\nIt should either be 0 or IPPROTO_UDP\n\nI\u0027ll change it to 0.",
+      "parentUuid": "ab2862e8_4e8d36ea",
+      "range": {
+        "startLine": 553,
+        "startChar": 57,
+        "endLine": 553,
+        "endChar": 67
+      },
+      "revId": "aea5d0f365f283bdd7cd74c07780f9304ddbb5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
