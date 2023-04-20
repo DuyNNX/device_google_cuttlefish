@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de61266_622a95a1",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T03:34:04Z",
+      "side": 1,
+      "message": "- `android-base/logging.h` is needed for the [`LOG` calls](https://source.corp.google.com/android-internal/system/libbase/include/android-base/logging.h;rcl\u003deeae447b7baf32568765801cb304d72dadfcd739;l\u003d221).\n- `utility` is needed for [`std::move`](https://en.cppreference.com/w/cpp/utility/move).\n- I think technically `ostream` is for the `\u003c\u003c` operator, but that is also exported from `std::string` and we rely on that in most places.  I removed it here.\n- Swapped the order of the two `android-base` includes to be alphabetically sorted",
+      "parentUuid": "05b98296_d7215ee7",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937f9bfc_3baa1dd4",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-20T01:43:41Z",
       "side": 1,
       "message": "nit: `unlink(archive_file.data())` as it takes `const char*`:\n https://man7.org/linux/man-pages/man2/unlink.2.html",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be457816_1c60cd22",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-20T03:34:04Z",
+      "side": 1,
+      "message": "Both [`c_str`](https://en.cppreference.com/w/cpp/string/basic_string/c_str) and [`data`](https://en.cppreference.com/w/cpp/string/basic_string/data) return a `const char*` (though `data` also has an overload that can return a non-`const` result).  [This stackoverflow](https://stackoverflow.com/questions/194634/string-c-str-vs-data) question seems to suggest they are identical implementations since C++11 when it comes to `const` return values.  Scanning the manpage for `unlink` I do not see anything specifically to one or the other, but maybe I missed a crucial line?\n\nSemantically I agree that `.data()` makes more sense here, so I went ahead and changed it.  I did not make a conscious choice previously, I was just copy-pasting the previous logic in `fetch_cvd`.",
+      "parentUuid": "937f9bfc_3baa1dd4",
       "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
