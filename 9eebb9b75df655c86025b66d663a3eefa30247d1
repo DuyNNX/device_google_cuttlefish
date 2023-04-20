@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d5f2be_b10e9321",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-20T23:28:31Z",
+      "side": 0,
+      "message": "This validation still seems important, if no `if` branch matches `new_exe` will be a non-open `SharedFD`.",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 157,
+        "endChar": 5
+      },
+      "revId": "9eebb9b75df655c86025b66d663a3eefa30247d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
