@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3349db_4836f547",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T00:27:45Z",
+      "side": 1,
+      "message": "I was confused reading previous CL. This looks like resolved.",
+      "parentUuid": "7e83ef69_8ad542c6",
+      "revId": "59f0d6bd25c7646ef68d38f5e6b60fe6501c17ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b27e4a_a1ed7858",
