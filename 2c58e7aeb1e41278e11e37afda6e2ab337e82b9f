@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b52eb18_e08ef85f",
+        "filename": "host/libs/web/build_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-20T21:36:01Z",
+      "side": 1,
+      "message": "nit: Add brief comments to these methods. The 2 download... ones are self-explanatory, but this one and the one in line 98 are not.",
+      "range": {
+        "startLine": 102,
+        "startChar": 17,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "2c58e7aeb1e41278e11e37afda6e2ab337e82b9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
