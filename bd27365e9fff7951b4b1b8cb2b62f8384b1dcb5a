@@ -84,6 +84,23 @@
       "message": "Yeah\n\nhttps://android.googlesource.com/kernel/common/+log/a705bf779b8143d8fbc4b1adb6e8e85bcac5ad06\n\n3e4bbbe ANDROID: abi_gki_aarch64_qcom: Add sock_gen_put by Subash Abhinov Kasiviswanathan · 9 days ago\n\nis about halfway down the first page.\n\nSo presumably/hopefully this just needs newer 6.1 prebuilts",
       "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd8b0da_3637f838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-20T00:30:55Z",
+      "side": 1,
+      "message": "Yeah, unsurprisingly after this revert android.net.cts.IpSecManagerTunnelTest is happy.\n\nI guess submit this, and revert this along with newer 6.1 prebuilts?",
+      "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
