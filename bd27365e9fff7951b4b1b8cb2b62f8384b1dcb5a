@@ -101,6 +101,23 @@
       "message": "Yeah, unsurprisingly after this revert android.net.cts.IpSecManagerTunnelTest is happy.\n\nI guess submit this, and revert this along with newer 6.1 prebuilts?",
       "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5ebfcf_bd69e3f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-20T00:36:52Z",
+      "side": 1,
+      "message": "I think it likely that https://android-review.git.corp.google.com/q/topic:%22android14-6.1-20230419%22 would fix this",
+      "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
