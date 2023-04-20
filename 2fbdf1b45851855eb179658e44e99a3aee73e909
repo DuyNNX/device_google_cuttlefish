@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd58613d_1d3e0d07",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 52,
+        "startChar": 52,
+        "endLine": 52,
+        "endChar": 53
+      },
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef03798_eab530b7",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "also add a note that this needs to run in with `delegated-tf` to avoid device manager cleanup.",
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0b4e5c_8cd4379c",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "ratio?",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0ac324_7f01a0de",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "can we calculate based on test count? (100/10) * 6, so default can be 1 hour max.",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 42
+      },
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4aa6ad3_695d76ef",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "inclue the error ratio in the message.",
+      "range": {
+        "startLine": 103,
+        "startChar": 39,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0130cfd_8b6569b8",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "clean",
+      "range": {
+        "startLine": 124,
+        "startChar": 24,
+        "endLine": 124,
+        "endChar": 37
+      },
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f465bc4c_168c658a",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "try to collect the log from gcs first.",
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b8df9b_626f6dd9",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "no need to double check.",
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8320fa9f_2d89a4fc",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "try to collect log first if test (bringup/powerwash) failed.",
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53252c9d_9b6019c7",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-20T18:20:46Z",
+      "side": 1,
+      "message": "as discussed, no need to cleanup, just add a comment to explain this.",
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
