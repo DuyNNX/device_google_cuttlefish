@@ -16,6 +16,23 @@
       "message": "Likely related\nhttps://b.corp.google.com/issues/236423446\nhttps://b.corp.google.com/issues/277711867\n\nMaybe the 6.1 prebuilt is too old?",
       "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f763dae1_2e89c57e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-20T00:13:27Z",
+      "side": 1,
+      "message": "I\u0027m still confirm the revert fixes things.  But I see lots of failure in a local aosp/master cf instance I didn\u0027t see before.",
+      "revId": "bd27365e9fff7951b4b1b8cb2b62f8384b1dcb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
