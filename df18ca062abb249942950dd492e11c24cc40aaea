@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd49765_6b7d7307",
+        "filename": "common/libs/utils/archive.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-20T04:01:30Z",
+      "side": 1,
+      "message": "Thank you!\n\n`std::move` is defined in `utility` but literally any other `STL` library would include it -- I thought `\u003cvector\u003e` implementation must have one. I guess it may not be necessary to include `utility` explicitly.\n\nFor `android-base/logging.h`, I guess my memory was incorrect. I thought it is not necessary to include the file only to use `LOG(level)`.",
+      "parentUuid": "1de61266_622a95a1",
+      "revId": "df18ca062abb249942950dd492e11c24cc40aaea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937f9bfc_3baa1dd4",
