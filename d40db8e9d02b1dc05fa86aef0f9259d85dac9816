@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d766e5e_00cb96ed",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-04-21T17:44:34Z",
+      "side": 1,
+      "message": "discard this, I see this gets added in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2553218.",
+      "parentUuid": "1925e58f_f6761127",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 49
+      },
+      "revId": "d40db8e9d02b1dc05fa86aef0f9259d85dac9816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f3c24ba_63cc902d",
@@ -102,6 +126,30 @@
       "writtenOn": "2023-04-21T17:42:50Z",
       "side": 1,
       "message": "I see `pfxlen` only used in the IPv6 block. Can we have its initialization here to be closer to where it\u0027s used?",
+      "range": {
+        "startLine": 586,
+        "startChar": 25,
+        "endLine": 586,
+        "endChar": 31
+      },
+      "revId": "d40db8e9d02b1dc05fa86aef0f9259d85dac9816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a228496f_242248c1",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-04-21T17:44:34Z",
+      "side": 1,
+      "message": "discard this comment, I see it\u0027s for IPv4 in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2553218.",
+      "parentUuid": "8f3c24ba_63cc902d",
       "range": {
         "startLine": 586,
         "startChar": 25,
