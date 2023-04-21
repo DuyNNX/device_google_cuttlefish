@@ -22,6 +22,30 @@
       },
       "revId": "a81e417ac7dff36f241a7ae2bd7953b844773ea9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9d140d_e2e61000",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-21T21:44:28Z",
+      "side": 1,
+      "message": "Because I introduced a couple of bugs when I moved the `unlink` call to remove archives into the `Extract...` logic.  This was me catching the fact that I was potentially deleting the archives before all the extractions on it were done, but your comment made me go back and double-check [an older version](https://android.googlesource.com/device/google/cuttlefish/+/refs/changes/15/2323715/1/host/commands/cvd/fetch/fetch_cvd.cc).\n\nLooks like there never was a removal of the `system_target_files` archive previously, so I removed all of those.  The only location left with sequential extractions on the same archive is on line 532, which I added a comment to help explain the difference from the call above.  \n\nI feel like the default parameter keeps callsites like those from 455-475 cleaner by not needing to include the extra variable when the goal is keeping the archive around and not leaving it up to the user.",
+      "parentUuid": "bfd62420_adb332a9",
+      "range": {
+        "startLine": 449,
+        "startChar": 45,
+        "endLine": 449,
+        "endChar": 75
+      },
+      "revId": "a81e417ac7dff36f241a7ae2bd7953b844773ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
