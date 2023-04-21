@@ -22,6 +22,30 @@
       },
       "revId": "9eebb9b75df655c86025b66d663a3eefa30247d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f10d5df_afe6d9e3",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T00:17:31Z",
+      "side": 0,
+      "message": "It\u0027s good to have an additional test as the future maintainer (even myself) could make a mistake. This is, however, being also checked in line 146/155.\n\nBut later on, someone could add another subcommand to `supported_modes_` and forget to cover it in the if-else.",
+      "parentUuid": "b5d5f2be_b10e9321",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 157,
+        "endChar": 5
+      },
+      "revId": "9eebb9b75df655c86025b66d663a3eefa30247d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
