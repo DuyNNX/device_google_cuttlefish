@@ -105,6 +105,24 @@
       "parentUuid": "2f4b09ea_c653f6e7",
       "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec48bda_efe4dae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-21T01:16:58Z",
+      "side": 1,
+      "message": "using virtio-console instead of vsock in cuttlefish guest is couraged. go/cuttlefish-vsock-vs-virtio-console",
+      "parentUuid": "fa185884_34201eba",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
