@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfe0d11_bb7ee56c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18add17b_ce493902",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0d3dea_57503b71",

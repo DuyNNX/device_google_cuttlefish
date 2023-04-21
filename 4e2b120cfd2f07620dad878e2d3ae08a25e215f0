@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76508c50_c378e8ff",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d17ef3e_34138ba9",
+      "range": {
+        "startLine": 345,
+        "startChar": 27,
+        "endLine": 345,
+        "endChar": 42
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e6160b1_22b83a3b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-21T00:35:17Z",
       "side": 1,
       "message": "Same comment as in `restart.cpp` on `Verbose`\n\nCan this be combined into `Exec` for now since it\u0027s only one line?",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31923ebd_cc598390",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6160b1_22b83a3b",
       "range": {
         "startLine": 192,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cbc8da_ebae4760",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76143c24_e260f094",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 63
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a7a067e_89789f68",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-21T00:35:17Z",
       "side": 1,
       "message": "nit: load what from json? Maybe `InstanceDbFromJson`",
+      "range": {
+        "startLine": 467,
+        "startChar": 24,
+        "endLine": 467,
+        "endChar": 28
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1b44d6_fe67710b",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a7a067e_89789f68",
       "range": {
         "startLine": 467,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8f4849_9109a3da",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5adb3dcf_34e5cf3c",
+      "range": {
+        "startLine": 517,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 32
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "260b4b5d_f6b4a0bf",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57cef29_cac5a393",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260b4b5d_f6b4a0bf",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 3
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49381361_f8462e43",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-04-21T00:35:17Z",
       "side": 1,
       "message": "nit: this method name relates more to how it is called than what it does. What do you think of calling it something like `PrintFileLink`, so this code becomes\n\n```\nif (parsed.verbose \u0026\u0026 mem_fd) {\n  PrintFileLink(request.Err(), *mem_fd);\n}\n```\n\nSee go/tott/538",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b751544c_03a67ae6",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-21T04:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49381361_f8462e43",
       "range": {
         "startLine": 147,
         "startChar": 6,
