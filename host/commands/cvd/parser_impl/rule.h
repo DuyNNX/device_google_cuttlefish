@@ -1,0 +1,62 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "common/libs/utils/result.h"
+#include "host/commands/cvd/common_utils.h"
+
+namespace cuttlefish {
+
+template <typename RuleMatch, typename Token>
+class Rule;
+
+template <typename RuleMatch, typename Token>
+struct RuleMatchTreeNode {
+  RuleMatchTreeNode(Rule<RuleMatch, Token>* rule,
+                    std::vector<std::unique_ptr<RuleMatchTreeNode>> child_nodes)
+      : rule_(rule), child_nodes_(std::move(child_nodes)) {}
+  RuleMatchTreeNode(Rule<RuleMatch, Token>* rule,
+                    std::vector<std::unique_ptr<RuleMatchTreeNode>> child_nodes,
+                    const RuleMatch& matched_value)
+      : rule_(rule),
+        child_nodes_(std::move(child_nodes)),
+        matched_value_(matched_value) {}
+  Rule<RuleMatch, Token> const* rule_;
+  std::vector<std::unique_ptr<RuleMatchTreeNode>> child_nodes_;
+  std::optional<RuleMatch> matched_value_;
+};
+
+template <typename RuleMatch, typename Token>
+class Rule {
+ public:
+  using RuleMatchTreeNodePtr =
+      std::unique_ptr<RuleMatchTreeNode<RuleMatch, Token>>;
+  virtual ~Rule() = 0;
+  virtual std::string Name() const = 0;
+  virtual Result<RuleMatchTreeNodePtr> AnalyzeSyntax(
+      const std::vector<Token>& input_tokens) = 0;
+};
+
+template <typename RuleMatch, typename Token>
+Rule<RuleMatch, Token>::~Rule() {}
+
+}  // namespace cuttlefish
