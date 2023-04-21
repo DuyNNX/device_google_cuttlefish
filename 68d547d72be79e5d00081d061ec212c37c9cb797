@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a473f9f8_4b6b07d6",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-21T04:15:44Z",
+      "side": 1,
+      "message": "With multi-build this will not be a direct copy of the `fetch_root_directory` variable, so right now it is a slightly unnecessary placeholder.",
+      "revId": "68d547d72be79e5d00081d061ec212c37c9cb797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
