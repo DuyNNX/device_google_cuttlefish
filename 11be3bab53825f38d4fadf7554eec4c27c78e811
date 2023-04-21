@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18add17b_ce493902",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "It still leaks if any `CF_EXPECT` call fails in between the `UNMANAGED_Dup` because those will `return` inside the macro.",
+      "parentUuid": "e9a65515_11a7119d",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "11be3bab53825f38d4fadf7554eec4c27c78e811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da0d3dea_57503b71",
         "filename": "host/commands/cvd/server_command/restart.cpp",
         "patchSetId": 5

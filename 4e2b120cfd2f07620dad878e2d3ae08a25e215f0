@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d17ef3e_34138ba9",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "Sorry, [what I said](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2542051/comment/da0d3dea_57503b71/) was probably misleading, but is this usable with any other `pid` than that of the current process? If it always needs to be the current process, can it either use `getpid()` internally or use `/proc/self/...`?",
+      "range": {
+        "startLine": 345,
+        "startChar": 27,
+        "endLine": 345,
+        "endChar": 42
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6160b1_22b83a3b",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "Same comment as in `restart.cpp` on `Verbose`\n\nCan this be combined into `Exec` for now since it\u0027s only one line?",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76143c24_e260f094",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "This wouldn\u0027t be necessary if the method took a `std::unique_ptr\u003c...\u003e` instead of a `std::unique_ptr\u003c...\u003e\u0026\u0026`. See this [destructor ordering example](https://godbolt.org/z/qG5T5j41P): `m_simple` is destroyed with in the scope of `ConsumerSimple`, but `ConsumerRvalueRef` is destroyed within the scope of `main()`.\n\nConfusing behavior like this is likely why the [style guide discourages using rvalue references in most cases](https://google.github.io/styleguide/cppguide.html#Rvalue_references).",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 63
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7a067e_89789f68",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "nit: load what from json? Maybe `InstanceDbFromJson`",
+      "range": {
+        "startLine": 467,
+        "startChar": 24,
+        "endLine": 467,
+        "endChar": 28
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adb3dcf_34e5cf3c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "Should this be after `server.LoadFromJson`? Then the `LoadFromJson` logic can\u0027t possibly interact with any new clients connecting, which makes it easier to reason about.",
+      "range": {
+        "startLine": 517,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 32
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260b4b5d_f6b4a0bf",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "nit: following the [style guide](https://google.github.io/styleguide/cppguide.html#Local_Variables)\n\n\u003e Place a function\u0027s variables in the narrowest scope possible, and initialize variables in the declaration.\n\u003e\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in a scope as local as possible, and as close to the first use as possible.\n\nThe declaration of `json_string` could be moved closer to this by combining the `if (memory_carryover_fd)` conditional with this.\n\n```\nif (memory_carryover_fd) {\n  auto json \u003d CF_EXPECT(ReadAllFromMemFd(*memory_carryover_fd));\n  CF_EXPECT(server.LoadFromJson(json_string),\n            \"Failed to load from: \" \u003c\u003c json_string);\n}\n```\n\nI assume it was done this way to fail-fast before `StartServer` on `ReadAllFromMemFd`, but following the other comment here, can the same reasoning justify moving `LoadFromJson` before `StartServer` as well?",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 3
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49381361_f8462e43",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-04-21T00:35:17Z",
+      "side": 1,
+      "message": "nit: this method name relates more to how it is called than what it does. What do you think of calling it something like `PrintFileLink`, so this code becomes\n\n```\nif (parsed.verbose \u0026\u0026 mem_fd) {\n  PrintFileLink(request.Err(), *mem_fd);\n}\n```\n\nSee go/tott/538",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "4e2b120cfd2f07620dad878e2d3ae08a25e215f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
