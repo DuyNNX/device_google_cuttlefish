@@ -121,6 +121,8 @@ Flag Flag::Setter(std::function<bool(const FlagMatch&)> fn) && {
   return *this;
 }
 
+const std::vector<FlagAlias>& Flag::Aliases() const { return aliases_; }
+
 static bool LikelyFlag(const std::string& next_arg) {
   return android::base::StartsWith(next_arg, "-");
 }
@@ -438,6 +440,7 @@ Flag HelpXmlFlag(const std::vector<Flag>& flags, std::ostream& out, bool& value,
 }
 
 Flag InvalidFlagGuard() {
+  // Fix IsInvalidFlagGuard() if this function is to change.
   return Flag()
       .UnvalidatedAlias({FlagAliasMode::kFlagPrefix, "-"})
       .Help(
@@ -449,7 +452,17 @@ Flag InvalidFlagGuard() {
       });
 }
 
+bool IsInvalidFlagGuard(const Flag& flag) {
+  const auto& aliases = flag.Aliases();
+  if (aliases.size() != 1) {
+    return false;
+  }
+  const auto& alias = aliases.front();
+  return (alias.mode == FlagAliasMode::kFlagPrefix && alias.name == "-");
+}
+
 Flag UnexpectedArgumentGuard() {
+  // Fix IsUnexpectedArgumentGuard() if this function is to change
   return Flag()
       .UnvalidatedAlias({FlagAliasMode::kFlagPrefix, ""})
       .Help(
@@ -459,6 +472,15 @@ Flag UnexpectedArgumentGuard() {
         LOG(ERROR) << "Unexpected argument \"" << match.value << "\"";
         return false;
       });
+}
+
+bool IsUnexpectedArgumentGuard(const Flag& flag) {
+  const auto& aliases = flag.Aliases();
+  if (aliases.size() != 1) {
+    return false;
+  }
+  const auto& alias = aliases.front();
+  return (alias.mode == FlagAliasMode::kFlagPrefix && alias.name.empty());
 }
 
 Flag GflagsCompatFlag(const std::string& name) {

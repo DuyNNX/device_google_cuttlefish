@@ -91,6 +91,7 @@ class Flag {
 
   /* Write gflags `--helpxml` style output for a string-type flag. */
   bool WriteGflagsCompatXml(std::ostream&) const;
+  const std::vector<FlagAlias>& Aliases() const;
 
  private:
   /* Reports whether `Process` wants to consume zero, one, or two arguments. */
@@ -151,9 +152,12 @@ Flag HelpXmlFlag(const std::vector<Flag>& flags, std::ostream&, bool& value,
 /* Catches unrecognized arguments that begin with `-`, and errors out. This
  * effectively denies unknown flags. */
 Flag InvalidFlagGuard();
+bool IsInvalidFlagGuard(const Flag& flag);
+
 /* Catches any arguments not extracted by other Flag matchers and errors out.
  * This effectively denies unknown flags and any positional arguments. */
 Flag UnexpectedArgumentGuard();
+bool IsUnexpectedArgumentGuard(const Flag& flag);
 
 // Create a flag resembling a gflags argument of the given type. This includes
 // "-[-]flag=*",support for all types, "-[-]noflag" support for booleans, and
