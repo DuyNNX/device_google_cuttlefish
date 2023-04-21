@@ -108,8 +108,16 @@ class ValidateWmediumdService : public SetupFeature {
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   Result<void> ResultSetup() override {
-    CF_EXPECT(WaitForUnixSocket(config_.wmediumd_api_server_socket(), 30));
-    CF_EXPECT(WaitForUnixSocket(config_.vhost_user_mac80211_hwsim(), 30));
+    auto apiServerSocketPath = config_.wmediumd_api_server_socket();
+    auto vhostUserMac80211Path = config_.vhost_user_mac80211_hwsim();
+
+    if (apiServerSocketPath != "") {
+      CF_EXPECT(WaitForUnixSocket(apiServerSocketPath, 30));
+    }
+
+    if (vhostUserMac80211Path != "") {
+      CF_EXPECT(WaitForUnixSocket(vhostUserMac80211Path, 30));
+    }
 
     return {};
   }
