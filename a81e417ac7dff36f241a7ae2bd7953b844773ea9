@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd62420_adb332a9",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-21T17:21:38Z",
+      "side": 1,
+      "message": "Why are some artifacts kept unconditionally (using the constant) and others according to the flag?",
+      "range": {
+        "startLine": 449,
+        "startChar": 45,
+        "endLine": 449,
+        "endChar": 75
+      },
+      "revId": "a81e417ac7dff36f241a7ae2bd7953b844773ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
