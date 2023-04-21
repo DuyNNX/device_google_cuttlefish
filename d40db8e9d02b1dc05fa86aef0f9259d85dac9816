@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba003ad4_ef29ffd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-21T09:38:35Z",
+      "side": 1,
+      "message": "(i\u0027ll do it in a follow up)",
+      "revId": "d40db8e9d02b1dc05fa86aef0f9259d85dac9816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "961cf020_8f85cb2a",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-04-21T09:34:39Z",
       "side": 1,
       "message": "note that this defaults prefixlen to 32 for point-to-point interfaces (this ain\u0027t one) or to class A/B/C addressing otherwise (unlikely to be correct nowadays)\n\nIt should probably afterwards call:\n\nsin-\u003esin_addr.s_addr \u003d htonl(0xFFFFFFFFu \u003c\u003c (32 - (pfxlen ?: 32)));\nif (ioctl(sock, SIOCSIFNETMASK, \u0026request) \u003c 0) {\n  RLOGE(\"%s: SIOCSIFNETMASK failed.\", __func__);\n}",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 49
+      },
+      "revId": "d40db8e9d02b1dc05fa86aef0f9259d85dac9816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf581d5f_0b359a1b",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-04-21T09:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961cf020_8f85cb2a",
       "range": {
         "startLine": 576,
         "startChar": 0,
