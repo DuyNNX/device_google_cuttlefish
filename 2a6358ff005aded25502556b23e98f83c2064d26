@@ -141,6 +141,24 @@
       "parentUuid": "7ec48bda_efe4dae7",
       "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d64c78_0ec7799a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-04-24T18:51:51Z",
+      "side": 1,
+      "message": "\u003e you can add port forward rule in acloud.(if you use acloud to run cf in gce)\n\nI don\u0027t think this is sustainable solution, as `acloud` is being deprecated in favor of `oxygen` and `cvd`. Do you know more about this?\n\nAlso, is `cvd` already supported in the CI? I feel like this is not the right solution for the short term, but more of a long term solution. This brings me back to my original question:\n\nCan we land these changes? It would be beneficial to Android TV, as it would allow them to start working on pts-bot, which is currently not possible with the current setup.",
+      "parentUuid": "19caf3b4_935545f3",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
