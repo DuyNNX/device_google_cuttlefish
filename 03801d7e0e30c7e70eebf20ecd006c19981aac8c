@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1806f5d9_6453f1a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-24T17:50:12Z",
+      "side": 1,
+      "message": "nit: \nif you can add more details that will be amazing \n```\n- Consolidate fetcher_config logic\n- enable override_entry by default\n- extract repeated code to GetBuildIdAndTarget function\n- extract common code to SaveConfig function\n- update AddFilesToConfig API\n``",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "03801d7e0e30c7e70eebf20ecd006c19981aac8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c90025c_285657bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-24T17:50:12Z",
+      "side": 1,
+      "message": "Thanks Chad for the clean work",
+      "revId": "03801d7e0e30c7e70eebf20ecd006c19981aac8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
