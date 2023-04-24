@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab01aa3_2fb25d07",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "Remove this line.",
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a67a550_46d64886",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "temporary directory",
+      "range": {
+        "startLine": 544,
+        "startChar": 18,
+        "endLine": 544,
+        "endChar": 51
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05c3fc6_d83419c3",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "my_dir",
+      "range": {
+        "startLine": 546,
+        "startChar": 19,
+        "endLine": 546,
+        "endChar": 24
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c497684_821d5b1c",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "There is only one comma in required_paths. Is that a valid input to mix-super-image?",
+      "range": {
+        "startLine": 577,
+        "startChar": 8,
+        "endLine": 577,
+        "endChar": 14
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3415127e_bc5e8adb",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "Add `\u0026`.\nPlease refer to the presubmit warnings.",
+      "range": {
+        "startLine": 148,
+        "startChar": 17,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7def03_1719c947",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d47\n\nTokenize does not return empty strings.",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a81636_e8bb3bea",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-24T04:22:32Z",
+      "side": 1,
+      "message": "The variables are not necessary.\n\n```\nstd::map\u003cstd::string, std::string\u003e image_paths \u003d {{\"system\", system_image_path}};\n```",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 32
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
