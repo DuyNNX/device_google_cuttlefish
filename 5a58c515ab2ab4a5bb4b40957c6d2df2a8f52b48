@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9eb8e3_f18b561c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-04-25T06:17:02Z",
+      "side": 1,
+      "message": "Just to check -- presumably you\u0027ve tested that a device survives reboot with this?\n\n(Also, there are a couple of the presubmit errors that look worthy of further investigation -- even though the tests are a bit flaky their names include \"storage\"...)",
+      "revId": "5a58c515ab2ab4a5bb4b40957c6d2df2a8f52b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cced90_df1dd086",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-04-25T06:17:02Z",
+      "side": 1,
+      "message": "I don\u0027t know this test -- what does it do?",
+      "revId": "5a58c515ab2ab4a5bb4b40957c6d2df2a8f52b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
