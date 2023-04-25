@@ -39,6 +39,30 @@
       },
       "revId": "bc6c7c81c6d79e577c68984880dd28522357c85f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce607c15_88a627c5",
+        "filename": "host/commands/stop/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-25T20:17:29Z",
+      "side": 1,
+      "message": "Thank you for the review! I\u0027ve removed the mutex. I think each thread should release its own resource through the `allocd`. \n\nI wanted to explicitly specify which variable is captured. However, taking the address of each variable and passing the pointer as a value was not necessary. Fixed to do something like:\n```\n[\u0026a, \u0026b, \u0026c]() { ... }\n```",
+      "parentUuid": "2ed77937_3abcacb9",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 58
+      },
+      "revId": "bc6c7c81c6d79e577c68984880dd28522357c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
