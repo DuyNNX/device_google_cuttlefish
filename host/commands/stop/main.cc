@@ -20,8 +20,10 @@
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
+#include <future>
 #include <iostream>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include <android-base/strings.h>
@@ -206,28 +208,49 @@ int StopCvdMain(const std::int32_t wait_for_launcher,
   }
 
   int exit_code = 0;
-  for (const auto& instance : config->Instances()) {
-    auto session_id = instance.session_id();
-    int exit_status = StopInstance(*config, instance, wait_for_launcher);
-    if (exit_status == 0 && instance.use_allocd()) {
-      // only release session resources if the instance was stopped
-      SharedFD allocd_sock =
-          SharedFD::SocketLocalClient(kDefaultLocation, false, SOCK_STREAM);
-      if (!allocd_sock->IsOpen()) {
-        LOG(ERROR) << "Unable to connect to allocd on "
-                   << kDefaultLocation << ": "
-                   << allocd_sock->StrError();
-      }
-      ReleaseAllocdResources(allocd_sock, session_id);
-    }
+  auto instances = config->Instances();
+  std::vector<std::future<int>> exit_state_futures;
+  std::mutex allocd_mutex;
+  bool allocd_released = false;
+  exit_state_futures.reserve(instances.size());
+  for (const auto& instance : instances) {
+    auto* instance_ptr = std::addressof(instance);
+    auto* allocd_mutex_ptr = std::addressof(allocd_mutex);
+    std::future<int> exit_code_from_thread = std::async(
+        std::launch::async,
+        [instance_ptr, config, allocd_mutex_ptr, wait_for_launcher,
+         clear_instance_dirs, &allocd_released]() -> int {
+          auto& instance = *instance_ptr;
+          auto session_id = instance.session_id();
+          int exit_status = StopInstance(*config, instance, wait_for_launcher);
+          {
+            std::lock_guard<std::mutex> allocd_lock(*allocd_mutex_ptr);
+            if (exit_status == 0 && instance.use_allocd() && !allocd_released) {
+              // only release session resources if the instance was stopped
+              SharedFD allocd_sock = SharedFD::SocketLocalClient(
+                  kDefaultLocation, false, SOCK_STREAM);
+              if (!allocd_sock->IsOpen()) {
+                LOG(ERROR) << "Unable to connect to allocd on "
+                           << kDefaultLocation << ": "
+                           << allocd_sock->StrError();
+              }
+              ReleaseAllocdResources(allocd_sock, session_id);
+              allocd_released = true;
+            }
+          }
 
-    if (clear_instance_dirs && DirectoryExists(instance.instance_dir())) {
-      LOG(INFO) << "Deleting instance dir " << instance.instance_dir();
-      if (!RecursivelyRemoveDirectory(instance.instance_dir())) {
-        LOG(ERROR) << "Unable to rmdir " << instance.instance_dir();
-      }
-    }
-    exit_code |= exit_status;
+          if (clear_instance_dirs && DirectoryExists(instance.instance_dir())) {
+            LOG(INFO) << "Deleting instance dir " << instance.instance_dir();
+            if (!RecursivelyRemoveDirectory(instance.instance_dir())) {
+              LOG(ERROR) << "Unable to rmdir " << instance.instance_dir();
+            }
+          }
+          return exit_status;
+        });
+    exit_state_futures.push_back(std::move(exit_code_from_thread));
+  }
+  for (auto& exit_status : exit_state_futures) {
+    exit_code |= exit_status.get();
   }
   return exit_code;
 }
