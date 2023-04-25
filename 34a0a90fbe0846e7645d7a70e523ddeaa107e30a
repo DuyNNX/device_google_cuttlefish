@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94bfde6_e8fd526c",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-25T21:22:00Z",
+      "side": 1,
+      "message": "nit: many of these variables could be `auto` or `const auto`",
+      "range": {
+        "startLine": 526,
+        "startChar": 6,
+        "endLine": 556,
+        "endChar": 69
+      },
+      "revId": "34a0a90fbe0846e7645d7a70e523ddeaa107e30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
