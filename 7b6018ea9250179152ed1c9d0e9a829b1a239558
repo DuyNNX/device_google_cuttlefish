@@ -22,6 +22,30 @@
       },
       "revId": "7b6018ea9250179152ed1c9d0e9a829b1a239558",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30343728_141be137",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-25T21:29:57Z",
+      "side": 1,
+      "message": "The way I see it, no.  \n\nYou only end up with at most a few empty directories, it does not add any entries in the `fetcher_config.json` that might disrupt something relying on that, and once we are fully on `cvd load` it is already going to know what and where it expects the files to be so they will not matter there.\n\nI figured unconditional creation reduces the likelihood someone makes a change where they intend to download files to a certain directory and that directory is not there.  And it reduces complexity by not needing something like `std::optional` values in the `TargetDirectory` struct (or not checking at all like the previous versions of the code were doing and being susceptible to errors).",
+      "parentUuid": "346b2875_0885b4ef",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 57
+      },
+      "revId": "7b6018ea9250179152ed1c9d0e9a829b1a239558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
