@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "996e095c_af846ad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-25T17:46:20Z",
+      "side": 1,
+      "message": "I tested reboots, plus various combination of reboots and tests.\nCtsScopedStorageDeviceOnlyTest is a flake due to timeouts. It passes for me locally.",
+      "parentUuid": "7f9eb8e3_f18b561c",
+      "revId": "5a58c515ab2ab4a5bb4b40957c6d2df2a8f52b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54cced90_df1dd086",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-25T06:17:02Z",
       "side": 1,
       "message": "I don\u0027t know this test -- what does it do?",
+      "revId": "5a58c515ab2ab4a5bb4b40957c6d2df2a8f52b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "decc7b2b_056bf63a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2023-04-25T17:46:20Z",
+      "side": 1,
+      "message": "That one doesn\u0027t directly tests this patch. However, that\u0027s the one that failed with the previous revision of the patch and was caught in b/278915312.",
+      "parentUuid": "54cced90_df1dd086",
       "revId": "5a58c515ab2ab4a5bb4b40957c6d2df2a8f52b48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
