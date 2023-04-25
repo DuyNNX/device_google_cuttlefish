@@ -16,6 +16,24 @@
       "message": "Can we just remove hwcomposer 2.4 configuration now? Everything should be working with ranchu hwc.",
       "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da61fd7_b6a7c844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-04-25T15:59:56Z",
+      "side": 1,
+      "message": "+1, I believe this was originally only kept around for some of the auto targets which wanted to use drm_hwcomposer. I believe everyone is using ranchu now so we can just clean up and remove.",
+      "parentUuid": "1db48748_9e2e6033",
+      "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
