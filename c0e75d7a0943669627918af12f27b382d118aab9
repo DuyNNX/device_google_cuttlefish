@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a05594c_f10afd13",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-26T00:45:27Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 404,
+        "startChar": 11,
+        "endLine": 404,
+        "endChar": 17
+      },
+      "revId": "c0e75d7a0943669627918af12f27b382d118aab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ba8f1a_4c417234",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-26T00:45:27Z",
+      "side": 1,
+      "message": "NIT:  You could make this (and line 410) `CF_EXPECT` calls to reduce indentation.  `FetchCvdMain` already returns a `Result`, so a `CF_EXPECT` calling this function is no issue.  \n\nMy thinking is that if the user provides credentials that fail they would want to know rather than falling back.",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 26
+      },
+      "revId": "c0e75d7a0943669627918af12f27b382d118aab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
