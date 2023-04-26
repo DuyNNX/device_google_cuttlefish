@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c2659d_7028ed5d",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-04-26T23:03:29Z",
+      "side": 1,
+      "message": "might as well change this to ratio",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "68ccc88101e599797b6deb7e2e9b33d4724e3e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
