@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7117e178_6bd29ac0",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab01aa3_2fb25d07",
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a67a550_46d64886",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-24T04:22:32Z",
       "side": 1,
       "message": "temporary directory",
+      "range": {
+        "startLine": 544,
+        "startChar": 18,
+        "endLine": 544,
+        "endChar": 51
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cece01a_fadcd328",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "forgot to correct the comment, but we may change it again after discuss with Steve.",
+      "parentUuid": "4a67a550_46d64886",
       "range": {
         "startLine": 544,
         "startChar": 18,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a627a2b_571f5ab5",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05c3fc6_d83419c3",
+      "range": {
+        "startLine": 546,
+        "startChar": 19,
+        "endLine": 546,
+        "endChar": 24
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c497684_821d5b1c",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-04-24T04:22:32Z",
       "side": 1,
       "message": "There is only one comma in required_paths. Is that a valid input to mix-super-image?",
+      "range": {
+        "startLine": 577,
+        "startChar": 8,
+        "endLine": 577,
+        "endChar": 14
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5f5b01_84a908ea",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "It is ok and valid, because in acloud_mixsuperimage.cpp, there is a parser to parse and split/tokenize the required_paths. If no comma in the following paths, the parser would just keep the default path which is empty \"\" in most of time.\n\nIt is same logic in python alcoud that if there is no input for specific path flag, python acloud would just keep the default path, either empty \"\" or environment variable like $ANDROID_PRODUCT_OUT.\n\nBut you pointed one issue in acloud_mixsuperimage.cpp where I should assign the default value outside parser/tokenize. Please review acloud_mixsuperimage.cpp line 207 - 223 which are my new change for default image_dir.",
+      "parentUuid": "5c497684_821d5b1c",
       "range": {
         "startLine": 577,
         "startChar": 8,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee13d07_360965de",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3415127e_bc5e8adb",
+      "range": {
+        "startLine": 148,
+        "startChar": 17,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7def03_1719c947",
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "734a5c18_a7ddf157",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7def03_1719c947",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0a81636_e8bb3bea",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-04-24T04:22:32Z",
       "side": 1,
       "message": "The variables are not necessary.\n\n```\nstd::map\u003cstd::string, std::string\u003e image_paths \u003d {{\"system\", system_image_path}};\n```",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 32
+      },
+      "revId": "0a8d386a20e7bf601cffbc5ed1fb954e6a60a0ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42a8a29_39208c7c",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T00:08:26Z",
+      "side": 1,
+      "message": "In our meeting today, we decided that we will NOT support OEM use cases, therefore, for this CL I will remove these variables.\n\nHowever, Chris will follow up with OEM users to make sure it is OK for cvd acloud to NOT support OEM cases.",
+      "parentUuid": "e0a81636_e8bb3bea",
       "range": {
         "startLine": 231,
         "startChar": 2,
