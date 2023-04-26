@@ -22,6 +22,30 @@
       },
       "revId": "8a429379987033bc134f458ef0ecb0ef0b71a9bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2923a705_56eff4dd",
+        "filename": "vsoc_riscv64/phone/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-04-26T13:29:00Z",
+      "side": 0,
+      "message": "Yup, they are (the \u0027generic_system.mk\u0027 include is what pulls in all the ART configs, so this \u0027overrides\u0027 that default behavior). You can remove the TODO block entirely here.",
+      "parentUuid": "2b99585d_d8368138",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "8a429379987033bc134f458ef0ecb0ef0b71a9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
