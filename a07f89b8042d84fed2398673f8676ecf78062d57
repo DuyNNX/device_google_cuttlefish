@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4c9a72_13e11475",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T05:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81fbe12d_e04d0ce3",
+      "range": {
+        "startLine": 544,
+        "startChar": 29,
+        "endLine": 544,
+        "endChar": 50
+      },
+      "revId": "a07f89b8042d84fed2398673f8676ecf78062d57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "360a0d83_97340d65",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a3813c_18549532",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T05:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360a0d83_97340d65",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "a07f89b8042d84fed2398673f8676ecf78062d57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43095607_2f6fdd86",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-26T04:51:57Z",
       "side": 1,
       "message": "Add `\u0026`.\nPlease trigger presubmit and review all warning messages.",
+      "range": {
+        "startLine": 207,
+        "startChar": 17,
+        "endLine": 207,
+        "endChar": 18
+      },
+      "revId": "a07f89b8042d84fed2398673f8676ecf78062d57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1042d309_0b6ddcb8",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-04-26T05:36:40Z",
+      "side": 1,
+      "message": "github is strange these days. I already changed the code and added \u0026. But I don\u0027t know why sometimes the new patch overwrite my previous change and rollback to my old code. Very strange.",
+      "parentUuid": "43095607_2f6fdd86",
       "range": {
         "startLine": 207,
         "startChar": 17,
