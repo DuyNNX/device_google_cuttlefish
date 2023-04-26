@@ -104,6 +104,23 @@
       "message": "I\u0027m resetting my vote , \nAfter quick chat with Jason ,this change might no necessary",
       "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88374887_8af81980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-04-26T20:48:44Z",
+      "side": 1,
+      "message": "Wencheng, since we have to do extra work to delete this build option, it would be helpful if you could tell us how we are using it? If you have a valid reason for now we can accept this.",
+      "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
