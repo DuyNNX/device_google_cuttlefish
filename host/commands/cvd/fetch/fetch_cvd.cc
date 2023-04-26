@@ -689,6 +689,59 @@ Result<ExtractToRename> ExtractFiles(
   return {to_rename};
 }
 
+Result<void> RenameFiles(const Builds& builds,
+                         const TargetDirectories& target_directories,
+                         const DownloadToRename& download_to_rename,
+                         const ExtractToRename& extract_to_rename,
+                         FetcherConfig& config) {
+  if (download_to_rename.kernel.has_value()) {
+    std::string kernel_filepath = target_directories.root + "/kernel";
+    CF_EXPECT(RenameFile(download_to_rename.kernel.value(), kernel_filepath));
+    const auto [kernel_id, kernel_target] =
+        GetBuildIdAndTarget(builds.kernel.value());
+    CF_EXPECT(config.AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_id,
+                                      kernel_target, {kernel_filepath},
+                                      target_directories.root));
+  }
+  if (download_to_rename.bootloader.has_value()) {
+    std::string bootloader_filepath = target_directories.root + "/bootloader";
+    RenameFile(download_to_rename.bootloader.value(), bootloader_filepath);
+    const auto [bootloader_id, bootloader_target] =
+        GetBuildIdAndTarget(builds.bootloader.value());
+    CF_EXPECT(config.AddFilesToConfig(
+        FileSource::BOOTLOADER_BUILD, bootloader_id, bootloader_target,
+        {bootloader_filepath}, target_directories.root, OVERRIDE_ENTRIES));
+  }
+
+  if (extract_to_rename.system_img.has_value()) {
+    CF_EXPECT(RenameFile(extract_to_rename.system_img.value(),
+                         target_directories.root + "/system.img"));
+  }
+  if (extract_to_rename.product_img.has_value()) {
+    CF_EXPECT(RenameFile(extract_to_rename.product_img.value(),
+                         target_directories.root + "/product.img"));
+  }
+  if (extract_to_rename.system_ext_img.has_value()) {
+    CF_EXPECT(RenameFile(extract_to_rename.system_ext_img.value(),
+                         target_directories.root + "/system_ext.img"));
+  }
+  if (extract_to_rename.vbmeta_system_img.has_value()) {
+    CF_EXPECT(RenameFile(extract_to_rename.vbmeta_system_img.value(),
+                         target_directories.root + "/vbmeta_system.img"));
+  }
+  if (extract_to_rename.boot_img.has_value()) {
+    std::string boot_filepath =
+        CF_EXPECT(RenameFile(extract_to_rename.boot_img.value(),
+                             target_directories.root + "/boot.img"));
+    const auto [boot_id, boot_target] =
+        GetBuildIdAndTarget(builds.boot.value());
+    CF_EXPECT(config.AddFilesToConfig(
+        FileSource::BOOT_BUILD, boot_id, boot_target, {boot_filepath},
+        target_directories.root, OVERRIDE_ENTRIES));
+  }
+  return {};
+}
+
 Result<void> SaveConfig(FetcherConfig& config,
                         const std::string& target_directory) {
   // Due to constraints of the build system, artifacts intentionally cannot
@@ -729,64 +782,13 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     const Builds builds =
         CF_EXPECT(GetBuildsFromSources(build_api, flags.build_source_flags));
 
-    const auto [default_build_id, default_build_target] =
-        GetBuildIdAndTarget(builds.default_build);
     const auto [to_extract, download_to_rename] = CF_EXPECT(DownloadFiles(
         build_api, builds, target_directories, flags.download_flags, config));
     const auto extract_to_rename = CF_EXPECT(ExtractFiles(
         builds, to_extract, target_directories, flags.keep_downloaded_archives,
         config, flags.build_source_flags.host_package_build == ""));
-
-    if (extract_to_rename.system_img.has_value()) {
-      CF_EXPECT(RenameFile(extract_to_rename.system_img.value(),
-                           target_directories.root + "/system.img"));
-    }
-
-    if (extract_to_rename.product_img.has_value()) {
-      CF_EXPECT(RenameFile(extract_to_rename.product_img.value(),
-                           target_directories.root + "/product.img"));
-    }
-
-    if (extract_to_rename.system_ext_img.has_value()) {
-      CF_EXPECT(RenameFile(extract_to_rename.system_ext_img.value(),
-                           target_directories.root + "/system_ext.img"));
-    }
-
-    if (extract_to_rename.vbmeta_system_img.has_value()) {
-      CF_EXPECT(RenameFile(extract_to_rename.vbmeta_system_img.value(),
-                           target_directories.root + "/vbmeta_system.img"));
-    }
-
-    if (download_to_rename.kernel.has_value()) {
-      std::string kernel_filepath = target_directories.root + "/kernel";
-      CF_EXPECT(RenameFile(download_to_rename.kernel.value(), kernel_filepath));
-      const auto [kernel_id, kernel_target] =
-          GetBuildIdAndTarget(builds.kernel.value());
-      CF_EXPECT(config.AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_id,
-                                        kernel_target, {kernel_filepath},
-                                        target_directories.root));
-    }
-
-    if (extract_to_rename.boot_img.has_value()) {
-      std::string boot_filepath =
-          CF_EXPECT(RenameFile(extract_to_rename.boot_img.value(),
-                               target_directories.root + "/boot.img"));
-      const auto [boot_id, boot_target] =
-          GetBuildIdAndTarget(builds.boot.value());
-      CF_EXPECT(config.AddFilesToConfig(
-          FileSource::BOOT_BUILD, boot_id, boot_target, {boot_filepath},
-          target_directories.root, OVERRIDE_ENTRIES));
-    }
-
-    if (download_to_rename.bootloader.has_value()) {
-      std::string bootloader_filepath = target_directories.root + "/bootloader";
-      RenameFile(download_to_rename.bootloader.value(), bootloader_filepath);
-      const auto [bootloader_id, bootloader_target] =
-          GetBuildIdAndTarget(builds.bootloader.value());
-      CF_EXPECT(config.AddFilesToConfig(
-          FileSource::BOOTLOADER_BUILD, bootloader_id, bootloader_target,
-          {bootloader_filepath}, target_directories.root, OVERRIDE_ENTRIES));
-    }
+    CF_EXPECT(RenameFiles(builds, target_directories, download_to_rename,
+                          extract_to_rename, config));
   }
   curl_global_cleanup();
   CF_EXPECT(SaveConfig(config, target_directories.root));
