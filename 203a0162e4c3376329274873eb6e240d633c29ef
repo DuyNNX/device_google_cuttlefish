@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99002dbb_53693994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-26T01:51:33Z",
+      "side": 1,
+      "message": "The error was reported in multiple CLs in recent couple of days under different titles.",
+      "revId": "203a0162e4c3376329274873eb6e240d633c29ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
