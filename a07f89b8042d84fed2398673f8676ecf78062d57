@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fbe12d_e04d0ce3",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-26T04:51:57Z",
+      "side": 1,
+      "message": "This is for --local-vendor-image.",
+      "range": {
+        "startLine": 544,
+        "startChar": 29,
+        "endLine": 544,
+        "endChar": 50
+      },
+      "revId": "a07f89b8042d84fed2398673f8676ecf78062d57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360a0d83_97340d65",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-26T04:51:57Z",
+      "side": 1,
+      "message": "Tokenize does not return the delimiters, either.",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "a07f89b8042d84fed2398673f8676ecf78062d57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43095607_2f6fdd86",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-04-26T04:51:57Z",
+      "side": 1,
+      "message": "Add `\u0026`.\nPlease trigger presubmit and review all warning messages.",
+      "range": {
+        "startLine": 207,
+        "startChar": 17,
+        "endLine": 207,
+        "endChar": 18
+      },
+      "revId": "a07f89b8042d84fed2398673f8676ecf78062d57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
