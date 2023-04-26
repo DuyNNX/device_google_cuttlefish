@@ -107,8 +107,7 @@ struct FetchFlags {
   bool keep_downloaded_archives = false;
   bool helpxml = false;
   BuildApiFlags build_api_flags;
-  BuildSourceFlags build_source_flags;
-  DownloadFlags download_flags;
+  std::vector<std::tuple<BuildSourceFlags, DownloadFlags>> build_target_flags;
 };
 
 struct Builds {
@@ -246,8 +245,8 @@ Result<FetchFlags> GetFlagValues(int argc, char** argv) {
   }
 
   fetch_flags.build_api_flags = build_api_flags;
-  fetch_flags.build_source_flags = build_source_flags;
-  fetch_flags.download_flags = download_flags;
+  fetch_flags.build_target_flags.emplace_back(build_source_flags,
+                                              download_flags);
   return {fetch_flags};
 }
 
@@ -767,25 +766,36 @@ Result<void> FetchCvdMain(int argc, char** argv) {
 #endif
 
   std::string fetch_root_directory = AbsolutePath(flags.target_directory);
-  const TargetDirectories target_directories =
-      CF_EXPECT(CreateDirectories(fetch_root_directory));
-  FetcherConfig config;
   curl_global_init(CURL_GLOBAL_DEFAULT);
   {
     BuildApi build_api = CF_EXPECT(GetBuildApi(flags.build_api_flags));
-    const Builds builds =
-        CF_EXPECT(GetBuildsFromSources(build_api, flags.build_source_flags));
+    int i = 1;
+    for (const auto& [build_source_flags, download_flags] :
+         flags.build_target_flags) {
+      std::string build_root_directory = fetch_root_directory;
+      // retain legacy behavior for single-build fetches
+      if (flags.build_target_flags.size() > 1) {
+        build_root_directory += "/build_" + std::to_string(i);
+        ++i;
+      }
+      const TargetDirectories target_directories =
+          CF_EXPECT(CreateDirectories(build_root_directory));
+      const Builds builds =
+          CF_EXPECT(GetBuildsFromSources(build_api, build_source_flags));
+      FetcherConfig config;
 
-    const auto [to_extract, download_to_rename] = CF_EXPECT(DownloadFiles(
-        build_api, builds, target_directories, flags.download_flags, config));
-    const auto extract_to_rename = CF_EXPECT(ExtractFiles(
-        builds, to_extract, target_directories, flags.keep_downloaded_archives,
-        config, flags.build_source_flags.host_package_build == ""));
-    CF_EXPECT(RenameFiles(builds, target_directories, download_to_rename,
-                          extract_to_rename, config));
+      const auto [to_extract, download_to_rename] = CF_EXPECT(DownloadFiles(
+          build_api, builds, target_directories, download_flags, config));
+      const auto extract_to_rename =
+          CF_EXPECT(ExtractFiles(builds, to_extract, target_directories,
+                                 flags.keep_downloaded_archives, config,
+                                 build_source_flags.host_package_build == ""));
+      CF_EXPECT(RenameFiles(builds, target_directories, download_to_rename,
+                            extract_to_rename, config));
+      CF_EXPECT(SaveConfig(config, target_directories.root));
+    }
   }
   curl_global_cleanup();
-  CF_EXPECT(SaveConfig(config, target_directories.root));
   return {};
 }
 
