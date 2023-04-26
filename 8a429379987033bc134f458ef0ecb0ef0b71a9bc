@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b99585d_d8368138",
+        "filename": "vsoc_riscv64/phone/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1550939
+      },
+      "writtenOn": "2023-04-26T10:47:08Z",
+      "side": 0,
+      "message": "I\u0027m not sure if this and line 25 are related to the removed fragment (and should also be removed).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "8a429379987033bc134f458ef0ecb0ef0b71a9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
