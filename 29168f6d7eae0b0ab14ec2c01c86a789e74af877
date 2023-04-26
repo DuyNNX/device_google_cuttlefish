@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34b7923_7c5f0e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-26T18:49:00Z",
+      "side": 1,
+      "message": "The same patch to `android13-gsi`. Thank you for the code reviews!",
+      "revId": "29168f6d7eae0b0ab14ec2c01c86a789e74af877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
