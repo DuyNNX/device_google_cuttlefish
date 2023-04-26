@@ -34,6 +34,41 @@
       "parentUuid": "1db48748_9e2e6033",
       "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85023f7_68894f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994451
+      },
+      "writtenOn": "2023-04-26T05:43:45Z",
+      "side": 1,
+      "message": "\u003e +1, I believe this was originally only kept around for some of the auto targets which wanted to use drm_hwcomposer. I believe everyone is using ranchu now so we can just clean up and remove.",
+      "parentUuid": "7da61fd7_b6a7c844",
+      "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d49c588_16d26a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994451
+      },
+      "writtenOn": "2023-04-26T05:43:45Z",
+      "side": 1,
+      "message": "In the file device/google/cuttlefish/shared/graphics/device_vendor.mk, this xml file is used below the defined TARGET_ENABLE_DRMHWCOMPOSER macro",
+      "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
