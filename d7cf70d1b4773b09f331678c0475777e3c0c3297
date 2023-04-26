@@ -69,6 +69,24 @@
       "message": "In the file device/google/cuttlefish/shared/graphics/device_vendor.mk, this xml file is used below the defined TARGET_ENABLE_DRMHWCOMPOSER macro",
       "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f86633d_d3ebe0b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-04-26T15:53:54Z",
+      "side": 1,
+      "message": "Correct. AFAIK, some auto targets were originally the only ones to use the TARGET_ENABLE_DRMHWCOMPOSER macro but they no longer use it now.",
+      "parentUuid": "8d49c588_16d26a78",
+      "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
