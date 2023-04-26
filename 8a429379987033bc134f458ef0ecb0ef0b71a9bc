@@ -46,6 +46,30 @@
       },
       "revId": "8a429379987033bc134f458ef0ecb0ef0b71a9bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4532cecd_4adcba19",
+        "filename": "vsoc_riscv64/phone/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1550939
+      },
+      "writtenOn": "2023-04-26T14:18:53Z",
+      "side": 0,
+      "message": "Thanks! Done.",
+      "parentUuid": "2923a705_56eff4dd",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "8a429379987033bc134f458ef0ecb0ef0b71a9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
