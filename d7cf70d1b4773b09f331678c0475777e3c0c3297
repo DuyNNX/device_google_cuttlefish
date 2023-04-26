@@ -87,6 +87,23 @@
       "parentUuid": "8d49c588_16d26a78",
       "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f72790_c67e8bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-04-26T18:49:53Z",
+      "side": 1,
+      "message": "I\u0027m resetting my vote , \nAfter quick chat with Jason ,this change might no necessary",
+      "revId": "d7cf70d1b4773b09f331678c0475777e3c0c3297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
