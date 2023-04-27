@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365a655c_be96635e",
+        "filename": "tests/wifi/src/com/android/cuttlefish/wifi/tests/WifiE2eTests.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T18:41:32Z",
+      "side": 1,
+      "message": "I guess the CL got this warning below:\n\n```\nPlease fix this WARNING reported by Check Contents: Do not use \"Thread.sleep()\". If this warning is not applicable to you, add `MUST_SLEEP` to the commit message.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nDo not use \"Thread.sleep()\". If this warning is not applicable to you, add MUST_SLEEP to the commit message.\n```\n\nI am not very familiar with the issue. If you think it is okay, perhaps, `MUST_SLEEP` should be added to commit message. Or, I found a few alternatives, for example, like this one:\nhttps://medium.com/my-random-thoughts-in-software-engineering/get-rid-of-thread-sleep-e2abf3cadb6\n\nBut.. when I tried something in Java in AOSP, the set of APIs looked quite different.",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "e0e59b8294cdff8b784fb7f36d58f2d608236a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
