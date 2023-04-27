@@ -487,29 +487,47 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin_str,
   return code;
 }
 
-int execute(const std::vector<std::string>& command,
-            const std::vector<std::string>& env) {
+template <typename... Args>
+static int ExecuteImpl(const std::vector<std::string>& command,
+                       const std::optional<std::vector<std::string>>& envs,
+                       Args&&... wait_args) {
   Command cmd(command[0]);
   for (size_t i = 1; i < command.size(); ++i) {
     cmd.AddParameter(command[i]);
   }
-  cmd.SetEnvironment(env);
+  if (envs) {
+    cmd.SetEnvironment(*envs);
+  }
   auto subprocess = cmd.Start();
   if (!subprocess.Started()) {
     return -1;
   }
-  return subprocess.Wait();
+  return subprocess.Wait(std::forward<Args>(wait_args)...);
 }
-int execute(const std::vector<std::string>& command) {
-  Command cmd(command[0]);
-  for (size_t i = 1; i < command.size(); ++i) {
-    cmd.AddParameter(command[i]);
-  }
-  auto subprocess = cmd.Start();
-  if (!subprocess.Started()) {
-    return -1;
-  }
-  return subprocess.Wait();
+
+int Execute(const std::vector<std::string>& command,
+            const std::vector<std::string>& env) {
+  return ExecuteImpl(command, env);
+}
+
+int Execute(const std::vector<std::string>& command) {
+  return ExecuteImpl(command, /* envs */ std::nullopt);
+}
+
+SubprocessExecuteReturnType Execute(const std::vector<std::string>& command,
+                                    const std::vector<std::string>& envs,
+                                    const int options) {
+  SubprocessExecuteReturnType ret_val;
+  ret_val.ret_code = ExecuteImpl(command, envs, &(ret_val.infop), options);
+  return ret_val;
+}
+
+SubprocessExecuteReturnType Execute(const std::vector<std::string>& command,
+                                    const int options) {
+  SubprocessExecuteReturnType ret_val;
+  ret_val.ret_code =
+      ExecuteImpl(command, /* envs */ std::nullopt, &(ret_val.infop), options);
+  return ret_val;
 }
 
 }  // namespace cuttlefish
