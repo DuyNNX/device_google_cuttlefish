@@ -154,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52eaf24_467f5992",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T23:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c1c686_95620e27",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8aa23ce_9b0e65ad",
@@ -297,6 +321,24 @@
       "side": 1,
       "message": "Even when this is going to be the default behavior and there are no use cases (currently) where the subprocess won\u0027t exit with its parent, I still think it\u0027s important to make that explicit here.\nThe problem is that this parent process\u0027 relationship with its child process is somewhat different to the other cases in our code base. So if the requirements change elsewhere (process monitor, for example) a developer could be tempted to change the default and assume that it applies to all usages of the class, which would break this code.\nThere are two ways you could make this explicit here:\n- add a parameter to the call to specify the desired behavior\n- add a getter that returns whether the behavior is enabled and assert on it with `CHECK`\nGiven that the api you\u0027re using is a single function now, I think the extra parameter is the best choice, but it would be ok to go back to having a `Command` object and calling `Execute` on it.",
       "parentUuid": "0e464652_02393cdd",
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd217b8_8010cc70",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T23:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773ef168_b8ce4af2",
       "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
