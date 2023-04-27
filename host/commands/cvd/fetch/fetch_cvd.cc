@@ -19,6 +19,7 @@
 
 #include <chrono>
 #include <fstream>
+#include <functional>
 #include <future>
 #include <iostream>
 #include <iterator>
@@ -391,19 +392,39 @@ Result<std::tuple<ToExtract, DownloadToRename>> DownloadFiles(
     FetcherConfig& config) {
   ToExtract to_extract;
   DownloadToRename to_rename;
-  const auto [default_build_id, default_build_target] =
-      GetBuildIdAndTarget(builds.default_build);
+  // TODO(chadreynolds) change to structured binding decomposition once we move
+  // to C++20
+  const auto id_and_target = GetBuildIdAndTarget(builds.default_build);
+  const std::string default_build_id = std::get<0>(id_and_target);
+  const std::string default_build_target = std::get<1>(id_and_target);
+  std::vector<std::future<Result<void>>> download_asyncs;
 
-  to_extract.host_tools = CF_EXPECT(build_api.DownloadFile(
-      builds.host_package.value(), target_directories.root, HOST_TOOLS));
+  download_asyncs.emplace_back(std::async(
+      std::launch::async,
+      [&to_extract, &build_api, &builds,
+       &target_directories]() -> Result<void> {
+        to_extract.host_tools = CF_EXPECT(build_api.DownloadFile(
+            builds.host_package.value(), target_directories.root, HOST_TOOLS));
+        return {};
+      }));
 
-  // Some older builds might not have misc_info.txt
-  Result<std::string> misc_info_result = build_api.DownloadFile(
-      builds.default_build, target_directories.root, "misc_info.txt");
-  if (misc_info_result.ok()) {
-    CF_EXPECT(config.AddFilesToConfig(
-        FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
-        {misc_info_result.value()}, target_directories.root, OVERRIDE_ENTRIES));
+  download_asyncs.emplace_back(std::async(
+      std::launch::async,
+      [&build_api, &builds, &target_directories, &config, &default_build_id,
+       &default_build_target]() -> Result<void> {
+        // Some older builds might not have misc_info.txt
+        Result<std::string> misc_info_result = build_api.DownloadFile(
+            builds.default_build, target_directories.root, "misc_info.txt");
+        if (misc_info_result.ok()) {
+          CF_EXPECT(config.AddFilesToConfig(
+              FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
+              {misc_info_result.value()}, target_directories.root,
+              OVERRIDE_ENTRIES));
+        }
+        return {};
+      }));
+  for (auto& future : download_asyncs) {
+    CF_EXPECT(future.get());
   }
 
   if (builds.otatools.has_value()) {
