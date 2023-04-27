@@ -486,29 +486,53 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin_str,
   return code;
 }
 
-int execute(const std::vector<std::string>& command,
-            const std::vector<std::string>& env) {
+static ExecuteResult ExecuteImpl(
+    const std::vector<std::string>& command,
+    const std::optional<std::vector<std::string>>& envs,
+    const std::optional<ExecuteExtraParam>& extra_param) {
+  ExecuteResult execution_result{
+      .wait_ret_code = -1,
+      .infop = nullptr,
+  };
   Command cmd(command[0]);
   for (size_t i = 1; i < command.size(); ++i) {
     cmd.AddParameter(command[i]);
   }
-  cmd.SetEnvironment(env);
-  auto subprocess = cmd.Start();
-  if (!subprocess.Started()) {
-    return -1;
+  if (envs) {
+    cmd.SetEnvironment(*envs);
   }
-  return subprocess.Wait();
+  auto subprocess = (extra_param == std::nullopt
+                         ? cmd.Start()
+                         : cmd.Start(SubprocessOptions().ExitWithParent(
+                               extra_param->exit_with_parent)));
+  if (!subprocess.Started()) {
+    return execution_result;
+  }
+
+  if (extra_param) {
+    execution_result.infop = std::make_unique<siginfo_t>();
+    if (!execution_result.infop) {
+      LOG(ERROR) << "Memory allocation failed for siginfo_t";
+      return execution_result;
+    }
+    execution_result.wait_ret_code =
+        subprocess.Wait(execution_result.infop.get(), extra_param->options);
+  } else {
+    execution_result.wait_ret_code = subprocess.Wait();
+  }
+
+  return execution_result;
 }
-int execute(const std::vector<std::string>& command) {
-  Command cmd(command[0]);
-  for (size_t i = 1; i < command.size(); ++i) {
-    cmd.AddParameter(command[i]);
-  }
-  auto subprocess = cmd.Start();
-  if (!subprocess.Started()) {
-    return -1;
-  }
-  return subprocess.Wait();
+
+ExecuteResult Execute(const std::vector<std::string>& command,
+                      const std::vector<std::string>& envs,
+                      const std::optional<ExecuteExtraParam>& extra_params) {
+  return ExecuteImpl(command, envs, extra_params);
+}
+
+ExecuteResult Execute(const std::vector<std::string>& command,
+                      const std::optional<ExecuteExtraParam>& extra_params) {
+  return ExecuteImpl(command, /* env */ std::nullopt, extra_params);
 }
 
 }  // namespace cuttlefish

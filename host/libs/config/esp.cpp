@@ -30,7 +30,7 @@ bool NewfsMsdos(const std::string& data_image, int data_image_mb,
   image_size_bytes -= offset_size_bytes;
   off_t image_size_sectors = image_size_bytes / 512;
   auto newfs_msdos_path = HostBinaryPath("newfs_msdos");
-  return execute({newfs_msdos_path,
+  return Execute({newfs_msdos_path,
                   "-F",
                   "32",
                   "-m",
@@ -51,7 +51,8 @@ bool NewfsMsdos(const std::string& data_image, int data_image_mb,
                   std::to_string(data_image_mb) + "M",
                   "-@",
                   std::to_string(offset_size_bytes),
-                  data_image}) == 0;
+                  data_image})
+             .wait_ret_code == 0;
 }
 
 bool CanGenerateEsp(Arch arch) {
@@ -85,7 +86,7 @@ bool MsdosMakeDirectories(const std::string& image_path,
   std::vector<std::string> command {mmd, "-i", image_path};
   command.insert(command.end(), directories.begin(), directories.end());
 
-  const auto success = execute(command);
+  const auto success = Execute(command).wait_ret_code;
   if (success != 0) {
     return false;
   }
@@ -95,7 +96,9 @@ bool MsdosMakeDirectories(const std::string& image_path,
 bool CopyToMsdos(const std::string& image, const std::string& path,
                  const std::string& destination) {
   const auto mcopy = HostBinaryPath("mcopy");
-  const auto success = execute({mcopy, "-o", "-i", image, "-s", path, destination});
+  const auto success =
+      Execute({mcopy, "-o", "-i", image, "-s", path, destination})
+          .wait_ret_code;
   if (success != 0) {
     return false;
   }
@@ -110,7 +113,7 @@ bool GrubMakeImage(const std::string& prefix, const std::string& format,
                                       "--output", output};
   std::move(modules.begin(), modules.end(), std::back_inserter(command));
 
-  const auto success = execute(command);
+  const auto success = Execute(command).wait_ret_code;
   return success == 0;
 }
 

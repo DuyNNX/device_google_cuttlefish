@@ -321,12 +321,27 @@ int RunWithManagedStdio(Command&& command, const std::string* stdin,
                         std::string* stdout, std::string* stderr,
                         SubprocessOptions options = SubprocessOptions());
 
-// Convenience wrapper around Command and Subprocess class, allows to easily
-// execute a command and wait for it to complete. The version without the env
-// parameter starts the command with the same environment as the parent. Returns
-// zero if the command completed successfully, non zero otherwise.
-int execute(const std::vector<std::string>& command,
-            const std::vector<std::string>& env);
-int execute(const std::vector<std::string>& command);
+/* Convenience wrapper around Command and Subprocess class, allows to easily
+ * execute a command and wait for it to complete. The version without the env
+ * parameter starts the command with the same environment as the parent. Returns
+ * zero if the command completed successfully, non zero otherwise.
+ *
+ * options are being passed to Wait() if given.
+ */
+struct ExecuteResult {
+  int wait_ret_code;
+  std::unique_ptr<siginfo_t> infop;
+};
+struct ExecuteExtraParam {
+  int options;
+  bool exit_with_parent;
+};
+ExecuteResult Execute(
+    const std::vector<std::string>& command,
+    const std::vector<std::string>& envs,
+    const std::optional<ExecuteExtraParam>& extra_params = std::nullopt);
+ExecuteResult Execute(
+    const std::vector<std::string>& command,
+    const std::optional<ExecuteExtraParam>& extra_params = std::nullopt);
 
 }  // namespace cuttlefish
