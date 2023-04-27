@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8aa23ce_9b0e65ad",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T19:01:59Z",
+      "side": 1,
+      "message": "The command should be built outside the loop and reused on all iterations.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3edfc233_f8801362",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 3
