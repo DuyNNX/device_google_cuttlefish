@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835b5ba7_83c3295c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T18:57:49Z",
+      "side": 1,
+      "message": "Even though it\u0027s using a utility the new code is more complex than the original. The only thing being hidden by this utility is the call to `prctl(PR_SET_PDEATHSIG, SIGHUP)`, everything else this code did has to be done by the new code, only with extra steps to convert arrays into vectors and maps.\n\nCommand and Subprocess are great for doing more complicated stuff, like ensuring file descriptors passed as parameters are also inherited by the child process. For something simple like this I think its usage is overkill.",
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9188a54c_d2d7f9d1",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T18:57:49Z",
+      "side": 1,
+      "message": "a loop with a condition is preferable over an infinite loop with a break/return inside.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edfc233_f8801362",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T18:57:49Z",
+      "side": 1,
+      "message": "This is not an error",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
