@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160cb83e_a87ed9ef",
+        "filename": "vsoc_riscv64_minidroid/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-04-27T16:44:40Z",
+      "side": 1,
+      "message": "As long as we\u0027re starting a semi-new use case, can you use linux_musl here instead of linux_bionic?",
+      "revId": "28551e5a3e85259d8e8acd7b05875716693384ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
