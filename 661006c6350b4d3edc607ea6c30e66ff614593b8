@@ -85,6 +85,23 @@
       },
       "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a320efee_77c07546",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-27T19:03:35Z",
+      "side": 1,
+      "message": "NIT:  I think we should explicitly pass a `SubprocessOptions` argument here that sets `exit_with_parent_ \u003d true`.  \n\nThe default value is currently `true` so there will be no behavior change, but if it ever changed we would not want the behavior here to follow.  We explicitly rely on the child process reaping behavior set by that flag, so in my opinion we should explicitly set it.",
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
