@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bda5aa_e17a253d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T21:10:29Z",
+      "side": 1,
+      "message": "Used modified `execute()` call, and I guess it\u0027s simpler than the original code.",
+      "parentUuid": "835b5ba7_83c3295c",
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0841430_c87054af",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-27T20:54:36Z",
       "side": 1,
       "message": "Noticed this duplicate expression while I was comparing behaviors between before/after.  We should remove it.",
+      "range": {
+        "startLine": 206,
+        "startChar": 16,
+        "endLine": 206,
+        "endChar": 44
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fd2305_02237df3",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T21:10:29Z",
+      "side": 1,
+      "message": "The CL is split into three pieces, and this is fixed in the first CL.",
+      "parentUuid": "c0841430_c87054af",
       "range": {
         "startLine": 206,
         "startChar": 16,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27e68d9_5ef0f60c",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T21:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9188a54c_d2d7f9d1",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8aa23ce_9b0e65ad",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-04-27T19:01:59Z",
       "side": 1,
       "message": "The command should be built outside the loop and reused on all iterations.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7973a1ad_975c8dfd",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T21:10:29Z",
+      "side": 1,
+      "message": "The code is entirely removed.",
+      "parentUuid": "a8aa23ce_9b0e65ad",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e654f3_65823eb1",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T21:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edfc233_f8801362",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a320efee_77c07546",
@@ -123,6 +237,24 @@
       "writtenOn": "2023-04-27T19:03:35Z",
       "side": 1,
       "message": "NIT:  I think we should explicitly pass a `SubprocessOptions` argument here that sets `exit_with_parent_ \u003d true`.  \n\nThe default value is currently `true` so there will be no behavior change, but if it ever changed we would not want the behavior here to follow.  We explicitly rely on the child process reaping behavior set by that flag, so in my opinion we should explicitly set it.",
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e464652_02393cdd",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-27T21:10:29Z",
+      "side": 1,
+      "message": "I guess this problem is everywhere now. As the changeset is using `Execute()`, I\u0027d like to set the `exit_with_parent_` field when this happens to all the modules.",
+      "parentUuid": "a320efee_77c07546",
       "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
