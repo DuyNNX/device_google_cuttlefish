@@ -16,6 +16,24 @@
       "message": "As long as we\u0027re starting a semi-new use case, can you use linux_musl here instead of linux_bionic?",
       "revId": "28551e5a3e85259d8e8acd7b05875716693384ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80cb06b_1ad531ed",
+        "filename": "vsoc_riscv64_minidroid/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-04-27T19:59:24Z",
+      "side": 1,
+      "message": "I don\u0027t think we should do two things at once. This is just bringing the arm64 host tools to the riscv64 lunch target.. relative to aosp_cf_arm64, it\u0027s not anything new (and we don\u0027t want new problems!). I am happy to upload another change which can be better tested in parallel, which switches both cf_arm64 and cf_riscv64 to musl libc host tools.",
+      "parentUuid": "160cb83e_a87ed9ef",
+      "revId": "28551e5a3e85259d8e8acd7b05875716693384ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
