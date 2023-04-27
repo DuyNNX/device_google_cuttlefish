@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10383d1_88d07950",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T21:57:41Z",
+      "side": 1,
+      "message": "nit: That name is a mouthful, could you name it something shorter like `ExecuteResult` or `ProcessInfo`?",
+      "range": {
+        "startLine": 337,
+        "startChar": 7,
+        "endLine": 337,
+        "endChar": 34
+      },
+      "revId": "dad56cac10e32e75a0b02c109c59c466fe79bb19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c658d030_a65d9d21",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T21:57:41Z",
+      "side": 1,
+      "message": "`siginfo_t` is quite large, consider having an `std::unique_ptr\u003csiginfo_t\u003e` member or returning `std::unique_ptr\u003cSubprocessExecuteReturnType\u003e` from `Execute`.",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 339,
+        "endChar": 11
+      },
+      "revId": "dad56cac10e32e75a0b02c109c59c466fe79bb19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8775b840_33ce4467",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T21:57:41Z",
+      "side": 1,
+      "message": "Instead of 4 overloads with different return types you could have just two that return the `SubprocessExecuteReturnType` and have an optional `options` parameter with a default value. Something like this:\n```\nSubProcessExecuteReturnType Execute(command, int options \u003d 0);\nSubProcessExecuteReturnType Execute(command, env, int options \u003d 0);\n```\n\nThis will keep the interface simpler at the cost of having to modify the call sites too in this cl.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 55
+      },
+      "revId": "dad56cac10e32e75a0b02c109c59c466fe79bb19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
