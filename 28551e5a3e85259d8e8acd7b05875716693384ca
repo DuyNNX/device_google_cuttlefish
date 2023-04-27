@@ -34,6 +34,24 @@
       "parentUuid": "160cb83e_a87ed9ef",
       "revId": "28551e5a3e85259d8e8acd7b05875716693384ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0b6879_8045f6ba",
+        "filename": "vsoc_riscv64_minidroid/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-04-27T20:00:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e80cb06b_1ad531ed",
+      "revId": "28551e5a3e85259d8e8acd7b05875716693384ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
