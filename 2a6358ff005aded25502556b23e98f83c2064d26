@@ -159,6 +159,24 @@
       "parentUuid": "19caf3b4_935545f3",
       "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3350ab_837d6fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-04-27T02:40:58Z",
+      "side": 1,
+      "message": "For `oxygen`, we can add port-forward rule as well.\n\nYeah, I agree that it might not be sustainable solution, for a long term, we need a scaleable solution(such as cvd env) to deal with that.\n\nI am tentatively okay with vsock solution or port forward solution for only debug/test feature if the device side doesn\u0027t depend on that because I don\u0027t want to block your use-case, but we need long-term solution as well.",
+      "parentUuid": "49d64c78_0ec7799a",
+      "revId": "2a6358ff005aded25502556b23e98f83c2064d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
