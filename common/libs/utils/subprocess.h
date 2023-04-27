@@ -325,8 +325,23 @@ int RunWithManagedStdio(Command&& command, const std::string* stdin,
 // execute a command and wait for it to complete. The version without the env
 // parameter starts the command with the same environment as the parent. Returns
 // zero if the command completed successfully, non zero otherwise.
-int execute(const std::vector<std::string>& command,
-            const std::vector<std::string>& env);
-int execute(const std::vector<std::string>& command);
+int Execute(const std::vector<std::string>& command,
+            const std::vector<std::string>& envs);
+int Execute(const std::vector<std::string>& command);
+
+/**
+ * These are similar as the two execute() above except that internally
+ * Wait(siginfo_t*, int) is called, and siginfo_t is also returned.
+ *
+ */
+struct SubprocessExecuteReturnType {
+  int ret_code;
+  siginfo_t infop;
+};
+SubprocessExecuteReturnType Execute(const std::vector<std::string>& command,
+                                    const std::vector<std::string>& envs,
+                                    const int options);
+SubprocessExecuteReturnType Execute(const std::vector<std::string>& command,
+                                    const int options);
 
 }  // namespace cuttlefish
