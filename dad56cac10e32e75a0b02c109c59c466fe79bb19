@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8db2d0ce_62f9ae50",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-04-27T22:10:28Z",
+      "side": 1,
+      "message": "rename this as `wait_ret_code` to make it clear it\u0027s the return code from the `wait` call instead of the process\u0027 exit code.",
+      "range": {
+        "startLine": 338,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 14
+      },
+      "revId": "dad56cac10e32e75a0b02c109c59c466fe79bb19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c658d030_a65d9d21",
         "filename": "common/libs/utils/subprocess.h",
         "patchSetId": 2
