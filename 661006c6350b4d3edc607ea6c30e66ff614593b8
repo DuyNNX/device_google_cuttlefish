@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0841430_c87054af",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-04-27T20:54:36Z",
+      "side": 1,
+      "message": "Noticed this duplicate expression while I was comparing behaviors between before/after.  We should remove it.",
+      "range": {
+        "startLine": 206,
+        "startChar": 16,
+        "endLine": 206,
+        "endChar": 44
+      },
+      "revId": "661006c6350b4d3edc607ea6c30e66ff614593b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9188a54c_d2d7f9d1",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 3
