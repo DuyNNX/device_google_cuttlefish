@@ -123,7 +123,8 @@ bool FetcherConfig::SaveToFile(const std::string& file) const {
   return !ofs.fail();
 }
 
-bool FetcherConfig::LoadFromFile(const std::string& file) {
+bool FetcherConfig::LoadFromFile(const std::string& file,
+                                 bool update_cvd_file_paths) {
   auto real_file_path = AbsolutePath(file);
   if (real_file_path.empty()) {
     LOG(ERROR) << "Could not get real path for file " << file;
@@ -136,6 +137,18 @@ bool FetcherConfig::LoadFromFile(const std::string& file) {
     LOG(ERROR) << "Could not read config file " << file << ": " << errorMessage;
     return false;
   }
+
+  auto base_dir = cpp_dirname(file);
+  if (update_cvd_file_paths && base_dir != "." &&
+      dictionary_->isMember(kCvdFiles)) {
+    LOG(INFO) << "Adjusting cvd_file paths to directory: " << base_dir;
+    for (const auto& member_name : (*dictionary_)[kCvdFiles].getMemberNames()) {
+      (*dictionary_)[kCvdFiles][base_dir + "/" + member_name] =
+          (*dictionary_)[kCvdFiles][member_name];
+      (*dictionary_)[kCvdFiles].removeMember(member_name);
+    }
+  }
+
   return true;
 }
 
