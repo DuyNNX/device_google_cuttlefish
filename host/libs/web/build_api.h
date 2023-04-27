@@ -20,7 +20,6 @@
 #include <memory>
 #include <ostream>
 #include <string>
-#include <tuple>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -172,6 +171,6 @@ class BuildApi {
 
 std::string GetBuildZipName(const Build& build, const std::string& name);
 
-std::tuple<std::string, std::string> GetBuildIdAndTarget(const Build& build);
+std::pair<std::string, std::string> GetBuildIdAndTarget(const Build& build);
 
 }  // namespace cuttlefish
