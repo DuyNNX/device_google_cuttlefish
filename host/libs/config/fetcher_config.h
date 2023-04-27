@@ -71,13 +71,16 @@ std::ostream& operator<<(std::ostream&, const CvdFile&);
  */
 class FetcherConfig {
   std::unique_ptr<Json::Value> dictionary_;
-public:
+  std::string base_dir_;
+
+ public:
   FetcherConfig();
   FetcherConfig(FetcherConfig&&);
   ~FetcherConfig();
 
   bool SaveToFile(const std::string& file) const;
-  bool LoadFromFile(const std::string& file);
+  bool LoadFromFile(const std::string& file,
+                    bool update_cvd_file_paths = false);
 
   // For debugging only, not intended for programmatic access.
   void RecordFlags();
