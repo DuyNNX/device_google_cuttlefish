@@ -70,8 +70,6 @@ std::ostream& operator<<(std::ostream&, const CvdFile&);
  * flags fetch_cvd was invoked with.
  */
 class FetcherConfig {
-  std::unique_ptr<Json::Value> dictionary_;
-
  public:
   FetcherConfig();
   FetcherConfig(FetcherConfig&&);
@@ -93,6 +91,9 @@ class FetcherConfig {
                                 const std::vector<std::string>& paths,
                                 const std::string& directory_prefix,
                                 bool override_entry = false);
+
+ private:
+  std::unique_ptr<Json::Value> dictionary_;
 };
 
 } // namespace cuttlefish

@@ -105,8 +105,7 @@ std::ostream& operator<<(std::ostream& os, const CvdFile& cvd_file) {
   return os;
 }
 
-FetcherConfig::FetcherConfig() : dictionary_(new Json::Value()) {
-}
+FetcherConfig::FetcherConfig() : dictionary_(new Json::Value()) {}
 
 FetcherConfig::FetcherConfig(FetcherConfig&&) = default;
 

@@ -19,6 +19,7 @@
 
 #include <chrono>
 #include <fstream>
+#include <functional>
 #include <future>
 #include <iostream>
 #include <iterator>
@@ -112,12 +113,12 @@ struct FetchFlags {
 
 struct Builds {
   Build default_build;
+  Build host_package;
   std::optional<Build> system;
   std::optional<Build> kernel;
   std::optional<Build> boot;
   std::optional<Build> bootloader;
   std::optional<Build> otatools;
-  std::optional<Build> host_package;
 };
 
 struct TargetDirectories {
@@ -125,6 +126,18 @@ struct TargetDirectories {
   std::string otatools;
   std::string default_target_files;
   std::string system_target_files;
+};
+
+struct DownloadFutures {
+  std::future<Result<void>> host_package;
+  std::future<Result<std::optional<std::string>>> misc_info;
+  std::future<Result<void>> otatools;
+  std::future<Result<void>> default_img_zip;
+  std::future<Result<std::string>> default_target_files;
+  std::future<Result<std::string>> system_target_files;
+  std::future<Result<std::optional<std::string>>> boot_img;
+  std::future<Result<std::optional<std::string>>> initramfs_img;
+  std::future<Result<void>> bootloader;
 };
 
 struct ToExtract {
@@ -334,8 +347,12 @@ Result<Builds> GetBuildsFromSources(BuildApi& build_api,
   std::optional<Build> default_build = CF_EXPECT(GetBuildHelper(
       build_api, build_sources.default_build, DEFAULT_BUILD_TARGET));
   CF_EXPECT(default_build.has_value());
+  std::optional<Build> host_package = CF_EXPECT(GetBuildHelper(
+      build_api, build_sources.host_package_build, DEFAULT_BUILD_TARGET));
+
   Builds result = Builds{
       .default_build = default_build.value(),
+      .host_package = host_package.value_or(result.default_build),
       .system = CF_EXPECT(GetBuildHelper(build_api, build_sources.system_build,
                                          DEFAULT_BUILD_TARGET)),
       .kernel = CF_EXPECT(
@@ -346,17 +363,14 @@ Result<Builds> GetBuildsFromSources(BuildApi& build_api,
           build_api, build_sources.bootloader_build, "u-boot_crosvm_x86_64")),
       .otatools = CF_EXPECT(GetBuildHelper(
           build_api, build_sources.otatools_build, DEFAULT_BUILD_TARGET)),
-      .host_package = CF_EXPECT(GetBuildHelper(
-          build_api, build_sources.host_package_build, DEFAULT_BUILD_TARGET))};
+  };
+
   if (!result.otatools.has_value()) {
     if (result.system.has_value()) {
       result.otatools = result.system.value();
     } else if (result.kernel.has_value()) {
       result.otatools = result.default_build;
     }
-  }
-  if (!result.host_package.has_value()) {
-    result.host_package = result.default_build;
   }
   return {result};
 }
@@ -377,123 +391,230 @@ Result<TargetDirectories> CreateDirectories(
   return {targets};
 }
 
+Result<void> ProcessDownloadFutures(DownloadFutures& futures,
+                                    const Builds& builds,
+                                    const TargetDirectories& target_directories,
+                                    FetcherConfig& config) {
+  const auto [default_build_id, default_build_target] =
+      GetBuildIdAndTarget(builds.default_build);
+  // futures that will always exist
+  CF_EXPECT(futures.host_package.get());
+  std::optional<std::string> misc_info = CF_EXPECT(futures.misc_info.get());
+  if (misc_info.has_value()) {
+    CF_EXPECT(config.AddFilesToConfig(
+        FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
+        {misc_info.value()}, target_directories.root, OVERRIDE_ENTRIES));
+  }
+
+  // conditional futures
+  if (futures.otatools.valid()) {
+    CF_EXPECT(futures.otatools.get());
+  }
+  if (futures.default_img_zip.valid()) {
+    CF_EXPECT(futures.default_img_zip.get());
+  }
+  if (futures.default_target_files.valid()) {
+    std::string default_target_files =
+        CF_EXPECT(futures.default_target_files.get());
+    CF_EXPECT(config.AddFilesToConfig(
+        FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
+        {default_target_files}, target_directories.root));
+  }
+  if (futures.system_target_files.valid()) {
+    std::string system_target_files =
+        CF_EXPECT(futures.system_target_files.get());
+    const auto [system_id, system_target] =
+        GetBuildIdAndTarget(builds.system.value());
+    CF_EXPECT(config.AddFilesToConfig(FileSource::SYSTEM_BUILD, system_id,
+                                      system_target, {system_target_files},
+                                      target_directories.root));
+  }
+  if (futures.boot_img.valid()) {
+    std::optional<std::string> boot_img = CF_EXPECT(futures.boot_img.get());
+    if (boot_img.has_value()) {
+      const auto [boot_id, boot_target] =
+          GetBuildIdAndTarget(builds.boot.value());
+      CF_EXPECT(config.AddFilesToConfig(
+          FileSource::BOOT_BUILD, boot_id, boot_target, {boot_img.value()},
+          target_directories.root, OVERRIDE_ENTRIES));
+    }
+  }
+  if (futures.initramfs_img.valid()) {
+    std::optional<std::string> initramfs_img =
+        CF_EXPECT(futures.initramfs_img.get());
+    if (initramfs_img.has_value()) {
+      const auto [kernel_id, kernel_target] =
+          GetBuildIdAndTarget(builds.kernel.value());
+      CF_EXPECT(config.AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_id,
+                                        kernel_target, {initramfs_img.value()},
+                                        target_directories.root));
+    }
+  }
+  if (futures.bootloader.valid()) {
+    CF_EXPECT(futures.initramfs_img.get());
+  }
+  return {};
+}
+
 Result<std::tuple<ToExtract, DownloadToRename>> DownloadFiles(
     BuildApi& build_api, const Builds& builds,
     const TargetDirectories& target_directories, const DownloadFlags& flags,
     FetcherConfig& config) {
   ToExtract to_extract;
   DownloadToRename to_rename;
-  const auto [default_build_id, default_build_target] =
-      GetBuildIdAndTarget(builds.default_build);
+  DownloadFutures futures;
 
-  to_extract.host_tools = CF_EXPECT(build_api.DownloadFile(
-      builds.host_package.value(), target_directories.root, HOST_TOOLS));
+  futures.host_package = std::async(
+      std::launch::async,
+      [&to_extract, &build_api, &builds,
+       &target_directories]() -> Result<void> {
+        to_extract.host_tools = CF_EXPECT(build_api.DownloadFile(
+            builds.host_package, target_directories.root, HOST_TOOLS));
+        return {};
+      });
 
-  // Some older builds might not have misc_info.txt
-  Result<std::string> misc_info_result = build_api.DownloadFile(
-      builds.default_build, target_directories.root, "misc_info.txt");
-  if (misc_info_result.ok()) {
-    CF_EXPECT(config.AddFilesToConfig(
-        FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
-        {misc_info_result.value()}, target_directories.root, OVERRIDE_ENTRIES));
-  }
+  futures.misc_info = std::async(
+      std::launch::async,
+      [&build_api, &builds,
+       &target_directories]() -> Result<std::optional<std::string>> {
+        // Some older builds might not have misc_info.txt
+        Result<std::string> misc_info_result = build_api.DownloadFile(
+            builds.default_build, target_directories.root, "misc_info.txt");
+        if (misc_info_result.ok()) {
+          return misc_info_result.value();
+        }
+        return std::nullopt;
+      });
 
   if (builds.otatools.has_value()) {
-    to_extract.otatools = CF_EXPECT(build_api.DownloadFile(
-        builds.otatools.value(), target_directories.root, OTA_TOOLS));
+    futures.otatools = std::async(
+        std::launch::async,
+        [&to_extract, &build_api, &builds,
+         &target_directories]() -> Result<void> {
+          to_extract.otatools = CF_EXPECT(build_api.DownloadFile(
+              builds.otatools.value(), target_directories.root, OTA_TOOLS));
+          return {};
+        });
   }
 
   if (flags.download_img_zip) {
-    std::string img_zip_name = GetBuildZipName(builds.default_build, "img");
-    to_extract.default_img_zip = CF_EXPECT(build_api.DownloadFile(
-        builds.default_build, target_directories.root, img_zip_name));
+    futures.default_img_zip = std::async(
+        std::launch::async,
+        [&to_extract, &build_api, &builds,
+         &target_directories]() -> Result<void> {
+          std::string img_zip_name =
+              GetBuildZipName(builds.default_build, "img");
+          to_extract.default_img_zip = CF_EXPECT(build_api.DownloadFile(
+              builds.default_build, target_directories.root, img_zip_name));
+          return {};
+        });
   }
 
   if (builds.system.has_value() || flags.download_target_files_zip) {
-    std::string target_files_name =
-        GetBuildZipName(builds.default_build, "target_files");
-    std::string target_files = CF_EXPECT(build_api.DownloadFile(
-        builds.default_build, target_directories.default_target_files,
-        target_files_name));
-    CF_EXPECT(config.AddFilesToConfig(FileSource::DEFAULT_BUILD,
-                                      default_build_id, default_build_target,
-                                      {target_files}, target_directories.root));
+    futures.default_target_files = std::async(
+        std::launch::async,
+        [&build_api, &builds, &target_directories]() -> Result<std::string> {
+          std::string target_files_name =
+              GetBuildZipName(builds.default_build, "target_files");
+          std::string target_files = CF_EXPECT(build_api.DownloadFile(
+              builds.default_build, target_directories.default_target_files,
+              target_files_name));
+          return target_files;
+        });
   }
 
   if (builds.system.has_value()) {
-    std::string target_files_name =
-        GetBuildZipName(builds.system.value(), "target_files");
-    std::string system_target_files = CF_EXPECT(build_api.DownloadFile(
-        builds.system.value(), target_directories.system_target_files,
-        target_files_name));
-    const auto [system_id, system_target] =
-        GetBuildIdAndTarget(builds.system.value());
-    CF_EXPECT(config.AddFilesToConfig(FileSource::SYSTEM_BUILD, system_id,
-                                      system_target, {system_target_files},
-                                      target_directories.root));
+    futures.system_target_files = std::async(
+        std::launch::async,
+        [&builds, &build_api, &target_directories, &flags,
+         &to_extract]() -> Result<std::string> {
+          std::string target_files_name =
+              GetBuildZipName(builds.system.value(), "target_files");
+          std::string system_target_files = CF_EXPECT(build_api.DownloadFile(
+              builds.system.value(), target_directories.system_target_files,
+              target_files_name));
 
-    if (flags.download_img_zip) {
-      std::string system_img_zip_name =
-          GetBuildZipName(builds.system.value(), "img");
-      Result<std::string> system_img_zip_result = build_api.DownloadFile(
-          builds.system.value(), target_directories.root, system_img_zip_name);
-      if (system_img_zip_result.ok()) {
-        to_extract.system_img_zip = system_img_zip_result.value();
-      }
-      to_extract.system_target_files = system_target_files;
-    }
+          if (flags.download_img_zip) {
+            std::string system_img_zip_name =
+                GetBuildZipName(builds.system.value(), "img");
+            Result<std::string> system_img_zip_result = build_api.DownloadFile(
+                builds.system.value(), target_directories.root,
+                system_img_zip_name);
+            if (system_img_zip_result.ok()) {
+              to_extract.system_img_zip = system_img_zip_result.value();
+            }
+            to_extract.system_target_files = system_target_files;
+          }
+          return system_target_files;
+        });
   }
 
   if (builds.boot.has_value()) {
-    std::string boot_img_zip_name = GetBuildZipName(builds.boot.value(), "img");
-    std::string boot_img;
-    if (flags.boot_artifact != "") {
-      boot_img = CF_EXPECT(build_api.DownloadFileWithBackup(
-          builds.boot.value(), target_directories.root, flags.boot_artifact,
-          boot_img_zip_name));
-    } else {
-      boot_img = CF_EXPECT(build_api.DownloadFile(
-          builds.boot.value(), target_directories.root, boot_img_zip_name));
-    }
-    // downloaded a zip that needs to be extracted
-    if (android::base::EndsWith(boot_img, boot_img_zip_name)) {
-      std::string extract_target =
-          flags.boot_artifact != "" ? flags.boot_artifact : "boot.img";
-      to_extract.boot_img_zip_target = {boot_img, extract_target};
-    } else {
-      const auto [boot_id, boot_target] =
-          GetBuildIdAndTarget(builds.boot.value());
-      CF_EXPECT(config.AddFilesToConfig(
-          FileSource::BOOT_BUILD, boot_id, boot_target, {boot_img},
-          target_directories.root, OVERRIDE_ENTRIES));
-    }
+    futures.boot_img = std::async(
+        std::launch::async,
+        [&builds, &flags, &build_api, &target_directories,
+         &to_extract]() -> Result<std::optional<std::string>> {
+          std::string boot_img_zip_name =
+              GetBuildZipName(builds.boot.value(), "img");
+          std::string boot_img;
+          if (flags.boot_artifact != "") {
+            boot_img = CF_EXPECT(build_api.DownloadFileWithBackup(
+                builds.boot.value(), target_directories.root,
+                flags.boot_artifact, boot_img_zip_name));
+          } else {
+            boot_img = CF_EXPECT(build_api.DownloadFile(builds.boot.value(),
+                                                        target_directories.root,
+                                                        boot_img_zip_name));
+          }
+          // downloaded a zip that needs to be extracted
+          if (android::base::EndsWith(boot_img, boot_img_zip_name)) {
+            std::string extract_target =
+                flags.boot_artifact != "" ? flags.boot_artifact : "boot.img";
+            to_extract.boot_img_zip_target = {boot_img, extract_target};
+          } else {
+            return boot_img;
+          }
+          return std::nullopt;
+        });
   }
 
   if (builds.kernel.has_value()) {
-    // If the kernel is from an arm/aarch64 build, artifact will be called
-    // Image.
-    to_rename.kernel = CF_EXPECT(build_api.DownloadFileWithBackup(
-        builds.kernel.value(), target_directories.root, "bzImage", "Image"));
+    futures.initramfs_img = std::async(
+        std::launch::async,
+        [&to_rename, &build_api, &builds,
+         &target_directories]() -> Result<std::optional<std::string>> {
+          // If the kernel is from an arm/aarch64 build, artifact will be called
+          // Image.
+          to_rename.kernel = CF_EXPECT(build_api.DownloadFileWithBackup(
+              builds.kernel.value(), target_directories.root, "bzImage",
+              "Image"));
 
-    // Certain kernel builds do not have corresponding ramdisks.
-    Result<std::string> initramfs_img_result = build_api.DownloadFile(
-        builds.kernel.value(), target_directories.root, "initramfs.img");
-    if (initramfs_img_result.ok()) {
-      const auto [kernel_id, kernel_target] =
-          GetBuildIdAndTarget(builds.kernel.value());
-      CF_EXPECT(config.AddFilesToConfig(
-          FileSource::KERNEL_BUILD, kernel_id, kernel_target,
-          {initramfs_img_result.value()}, target_directories.root));
-    }
+          // Certain kernel builds do not have corresponding ramdisks.
+          Result<std::string> initramfs_img_result = build_api.DownloadFile(
+              builds.kernel.value(), target_directories.root, "initramfs.img");
+          if (initramfs_img_result.ok()) {
+            return initramfs_img_result.value();
+          }
+          return std::nullopt;
+        });
   }
 
   if (builds.bootloader.has_value()) {
-    // If the bootloader is from an arm/aarch64 build, the artifact will be of
-    // filetype bin.
-    to_rename.bootloader = CF_EXPECT(build_api.DownloadFileWithBackup(
-        builds.bootloader.value(), target_directories.root, "u-boot.rom",
-        "u-boot.bin"));
+    futures.bootloader = std::async(
+        std::launch::async,
+        [&to_rename, &build_api, &builds,
+         &target_directories]() -> Result<void> {
+          // If the bootloader is from an arm/aarch64 build, the artifact will
+          // be of filetype bin.
+          to_rename.bootloader = CF_EXPECT(build_api.DownloadFileWithBackup(
+              builds.bootloader.value(), target_directories.root, "u-boot.rom",
+              "u-boot.bin"));
+          return {};
+        });
   }
+  CF_EXPECT(
+      ProcessDownloadFutures(futures, builds, target_directories, config));
+
   return {{to_extract, to_rename}};
 }
 
@@ -550,8 +671,7 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     std::string host_target = default_build_target;
     if (flags.build_source_flags.host_package_build != "") {
       host_filesource = FileSource::HOST_PACKAGE_BUILD;
-      const auto [id, target] =
-          GetBuildIdAndTarget(builds.host_package.value());
+      const auto [id, target] = GetBuildIdAndTarget(builds.host_package);
       host_id = id;
       host_target = target;
     }
