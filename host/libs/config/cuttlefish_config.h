@@ -66,6 +66,7 @@ constexpr char kLogDirName[] = "logs";
 constexpr char kCrosvmVarEmptyDir[] = "/var/empty";
 constexpr char kKernelLoadedMessage[] = "] Linux version";
 constexpr char kBootloaderLoadedMessage[] = "U-Boot 20";
+constexpr char kLaunchedByAcloud[] = "LAUNCHED_BY_ACLOUD";
 
 enum class SecureHal {
   Unknown,

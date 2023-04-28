@@ -697,6 +697,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
     }
 
     auto& start_env = *start_command.mutable_env();
+    start_env[kLaunchedByAcloud] = "true";
     if (local_image) {
       if (local_image_path) {
         std::string local_image_path_str = local_image_path.value();
