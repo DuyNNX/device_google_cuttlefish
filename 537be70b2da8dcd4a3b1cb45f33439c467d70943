@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a7353f_365cbde1",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-28T23:19:20Z",
+      "side": 1,
+      "message": "`cvd acloud` should not change. If `cvd acloud` is to set this, `cvd acloud` should clean up the `HOME` directory first. The thing is that `cvd acloud` does not know the instance ID, and does not know `HOME`, either. \n\nThe environment variable is to let `cvd start` knows who\u0027s calling `cvd start` -- particularly whether it\u0027s python `acloud` or not. Python `acloud` cleaned the `HOME` directory; so `cvd start` doesn\u0027t have to. Python `acloud` adds a few image files potentially (the `super.img` or others?). Thus, `cvd start` should not delete the `HOME` directory created by `acloud`.\n\nI think this CL should be closed.",
+      "revId": "537be70b2da8dcd4a3b1cb45f33439c467d70943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad9e8218_28c91806",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 3
