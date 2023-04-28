@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87b8d8c_13894ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-28T18:29:30Z",
+      "side": 1,
+      "message": "I think this is not where things should change. My understanding is that the CL intends that `cvd acloud` also saves the generated files in `HOME`, which it shouldn\u0027t under the current implementation. \n\nThe change should be, I guess, this:\n\n```\n1. If `cvd start` is invoked by `acloud`, it should do things differently like by not deleting the `HOME` directory before running `mkdir`\n2. If `cvd start` is not invoked by `acloud` (but by `cvd acloud` `cvd load` or the users, orchestrator, etc), there would be no change needed. \n```",
+      "revId": "537be70b2da8dcd4a3b1cb45f33439c467d70943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
