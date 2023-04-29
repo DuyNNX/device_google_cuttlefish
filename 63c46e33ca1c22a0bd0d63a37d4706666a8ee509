@@ -16,6 +16,24 @@
       "message": "NIT:  \nIs there a plan for using `base_dir_` outside the scope of this method?  Maybe I am missing some detail why it cannot be local?",
       "revId": "63c46e33ca1c22a0bd0d63a37d4706666a8ee509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5087f0_146fe075",
+        "filename": "host/libs/config/fetcher_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1942600
+      },
+      "writtenOn": "2023-04-29T21:37:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4699eb79_ef4d9830",
+      "revId": "63c46e33ca1c22a0bd0d63a37d4706666a8ee509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
