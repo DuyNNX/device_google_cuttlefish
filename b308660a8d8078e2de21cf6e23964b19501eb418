@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5019f3_d23cdaf1",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-04-29T22:36:43Z",
+      "side": 1,
+      "message": "Thank you for the code review! I think there have been miscommunication.\n\nFirstly, I want to have two different versions of `execute()`: one calls `Subprocess::Wait()` and the other callse `Subprocess::Wait(siginfo_t*, int)`. Each calls, respectively, Linux `wait()` and `waitid()`. I am not sure if we need to provide more information that the callers usually required. \n\nSecondly, the original implementation allows the caller to pass environment variables optionally, and I\u0027d like to have that feature for both calls. \n\nFor the first version, I think it should return `int`. If we don\u0027t want to see up to 4 APIs, it could be:\n```\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            const std::vector\u003cstd::string\u003e\u0026 envs \u003d {});\n```\n\nHowever, if we still want to pass the `exit_with_parent` argument to the first version, sometimes, the caller may want to override the `exit_with_parent` but not the `env`. If that\u0027s the case, the first version would be two methods:\n\n```\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            const std::vector\u003cstd::string\u003e\u0026 envs,\n            SubprocessOptions options \u003d SubprocessOptions());\n\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            SubprocessOptions options \u003d SubprocessOptions());\n```\n\nThe advantage of having default value for `options` is that the callsite might be simpler. However, the `SubprocessOptions()` may not be forever the default value of `Subprocess` constructor. Thus, to me, even though the callsite is less simple, these two would be also okay:\n\n```\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            const std::vector\u003cstd::string\u003e\u0026 envs,\n            const std::optional\u003cSubprocessOptions\u003e\u0026 options \u003d std::nullopt);\n\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            const std::optional\u003cSubprocessOptions\u003e\u0026 options \u003d std::nullopt);\n```\n\nThen, let\u0027s see the second version. It needs extra options to pass ```Subprocess::Wait(siginfo_t*, int)```. Besides, it needs the `SubprocessOptions`. The second version(s) should return `ExecuteResult`:\n\n```\nExecuteResult Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n                      const std::vector\u003cstd::string\u003e\u0026 envs,\n                      const ExecuteWaitParams\u0026 params,\n                      const std::optional\u003cSubprocessOptions\u003e options\u0026 \u003d std::nullopt);\n\nExecuteResult Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n                      const ExecuteWaitParams\u0026 params,\n                      const std::optional\u003cSubprocessOptions\u003e\u0026 options \u003d std::nullopt);\n``` \n\nOr, as Google style guide wants us to put the output parameters after inputs and `siginfo_t` is 128 bytes on Linux, I guess we could do:\n\n```\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            const std::vector\u003cstd::string\u003e\u0026 envs,\n            siginfo_t* infop, int wait_options,\n            const std::optional\u003cSubprocessOptions\u003e\u0026 options \u003d std::nullopt);\nint Execute(const std::vector\u003cstd::string\u003e\u0026 commands,\n            siginfo_t* infop, int wait_options,\n            const std::optional\u003cSubprocessOptions\u003e\u0026 options \u003d std::nullopt);\n```\n\nThey will be 4 function although the implementation will be unified. Besides, this will violate the Google c++ style guide in that the input/output parameter (`infop`) comes before read-only parameter (i.e. `options`).\n\nLet me know your thoughts/suggestions.",
+      "parentUuid": "479ec564_20bad716",
+      "range": {
+        "startLine": 521,
+        "startChar": 5,
+        "endLine": 521,
+        "endChar": 54
+      },
+      "revId": "b308660a8d8078e2de21cf6e23964b19501eb418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cd6a68a_c6f8d93c",
