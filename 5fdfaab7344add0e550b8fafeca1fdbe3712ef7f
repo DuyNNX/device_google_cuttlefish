@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4b6159_5bd5b001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-01T20:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979ef62e_88656eaf",
+      "range": {
+        "startLine": 14,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "5fdfaab7344add0e550b8fafeca1fdbe3712ef7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3741b421_fe98394b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-01T17:52:34Z",
       "side": 1,
       "message": "why tuple instead of pair?",
+      "range": {
+        "startLine": 136,
+        "startChar": 21,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "5fdfaab7344add0e550b8fafeca1fdbe3712ef7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed78aa8_12d896d5",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-01T20:25:38Z",
+      "side": 1,
+      "message": "Because I did not think of `std::pair` 😊\n\nI swapped, but at the usage site (line 644) I still think the structured binding is cleaner due to the `std::optional` wrapper.",
+      "parentUuid": "3741b421_fe98394b",
       "range": {
         "startLine": 136,
         "startChar": 21,
