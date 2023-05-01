@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bae6517_4bf37eab",
+        "filename": "host/commands/cvd/fetch/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-01T21:52:29Z",
+      "side": 1,
+      "message": "Is there a way to have this file built, but not exposed in the library?\n\nI wrapped the `fetch_util.h/cc` logic in an extra `fetch` namespace, but it would be nicer if I could avoid that without polluting the `cuttlefish` namespace.\n\nA brief look at the \"Soong Build System\" SAC doc did not make anything obvious, but I need to look into it more.",
+      "revId": "0951480988969a55385a68ea079e2b3ad42b8ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
