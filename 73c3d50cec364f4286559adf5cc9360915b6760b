@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6002f462_d68caa8d",
+        "filename": "host/libs/config/fetcher_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-01T18:41:31Z",
+      "side": 1,
+      "message": "Rather than make this a configurable boolean, should this behavior always be enabled?\n\nThe [other callers of `LoadFromFile`](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/start/filesystem_explorer.cc;l\u003d46;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) are used to write file paths [into the `assemble_cvd` stdin](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/start/main.cc;l\u003d367;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176), should those be corrected as well? It might simplify the `FindFetcherConfig` code, as that file list comes from the `assemble_cvd` stdin.",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "73c3d50cec364f4286559adf5cc9360915b6760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
