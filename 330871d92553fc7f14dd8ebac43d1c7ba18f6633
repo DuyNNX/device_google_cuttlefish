@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe35a5e_1d12eb96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-01T18:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eba16fb3_5250d86c",
+      "revId": "330871d92553fc7f14dd8ebac43d1c7ba18f6633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b80d459d_a5505550",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-01T17:17:03Z",
       "side": 1,
       "message": "Not necessary if you run `acloud-dev`. `acloud-dev` does not go through the `cvd` client.",
+      "revId": "330871d92553fc7f14dd8ebac43d1c7ba18f6633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54392203_101f1849",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-01T18:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b80d459d_a5505550",
       "revId": "330871d92553fc7f14dd8ebac43d1c7ba18f6633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a17a618_f1abcb46",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-01T18:21:21Z",
+      "side": 1,
+      "message": "Yes, I want to save space and just reused the same envs variable. Changed back to original code location and use group_creation_info.envs instead.",
+      "parentUuid": "e9bf9118_98061b93",
+      "revId": "330871d92553fc7f14dd8ebac43d1c7ba18f6633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4f1552b_9cdf294b",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-01T17:14:17Z",
       "side": 1,
       "message": "This whole block might be clearer if:\n\n```\nif (!Contains(some_envs, kLaunchedByAcloud) ||\n    some_envs.at(kLauncedByAcloud) \u003d\u003d \"true)) {\n  Recursively...(...);\n}\n```",
+      "revId": "330871d92553fc7f14dd8ebac43d1c7ba18f6633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abe1dc4_03c05ff0",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-01T18:21:21Z",
+      "side": 1,
+      "message": "Done, but it is \"!\u003d\" true which means we delete home directory when it is NOT launched by python acloud.",
+      "parentUuid": "e4f1552b_9cdf294b",
       "revId": "330871d92553fc7f14dd8ebac43d1c7ba18f6633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
