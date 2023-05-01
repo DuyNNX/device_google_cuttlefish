@@ -22,6 +22,30 @@
       },
       "revId": "73c3d50cec364f4286559adf5cc9360915b6760b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803e6a5f_df8bb742",
+        "filename": "host/libs/config/fetcher_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1942600
+      },
+      "writtenOn": "2023-05-01T18:55:02Z",
+      "side": 1,
+      "message": "Good point, I\u0027ll look into it. I was aiming for a lower surface area change, but with only a few call sites it\u0027s not that much more to validate and enable for all.",
+      "parentUuid": "6002f462_d68caa8d",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "73c3d50cec364f4286559adf5cc9360915b6760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
