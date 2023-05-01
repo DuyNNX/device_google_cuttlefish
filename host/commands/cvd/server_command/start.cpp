@@ -162,6 +162,7 @@ Result<void> CvdStartCommandHandler::AcloudCompatActions(
     const RequestWithStdio& request) {
   std::unique_lock interrupt_lock(interruptible_);
   CF_EXPECT(!interrupted_, "Interrupted");
+  const cvd_common::Envs& common_envs = group_creation_info.envs;
   // rm -fr "TempDir()/acloud_cvd_temp/local-instance-<i>"
   std::string acloud_compat_home_prefix =
       TempDir() + "/acloud_cvd_temp/local-instance-";
@@ -185,7 +186,15 @@ Result<void> CvdStartCommandHandler::AcloudCompatActions(
       // rm -fr isn't supporetd by TreeHugger, so if we fork-and-exec to
       // literally run "rm -fr", the presubmit testing may fail if ever this
       // code is tested in the future.
-      result_id = RecursivelyRemoveDirectory(acloud_compat_home);
+      bool launched_by_acloud = false;
+      if (common_envs.find(kLaunchedByAcloud) != common_envs.end()) {
+        if(common_envs.at(kLaunchedByAcloud) == "true") {
+          launched_by_acloud = true;
+          }
+      }
+      if (!launched_by_acloud) {
+        result_id = RecursivelyRemoveDirectory(acloud_compat_home);
+      }
     }
     if (!result_id) {
       LOG(ERROR) << "Removing " << acloud_compat_home << " failed.";
@@ -199,7 +208,6 @@ Result<void> CvdStartCommandHandler::AcloudCompatActions(
   // 3. for each i in ids,
   //     ln -f -s home /tmp/acloud_cvd_temp/local-instance-<i>
   std::vector<MakeRequestForm> request_forms;
-  const cvd_common::Envs& common_envs = group_creation_info.envs;
 
   const std::string& home_dir = group_creation_info.home;
   const std::string client_pwd =
