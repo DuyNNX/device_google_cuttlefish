@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e487d28a_fc88f9ca",
+        "filename": "host/commands/run_cvd/launch/pica.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-01T23:16:58Z",
+      "side": 1,
+      "message": "Please add the directory creation logic to the `Setup` phase rather than putting it in `Commands()`.\n\nTo be able to use the `CF_EXPECT` macro, it\u0027ll help to replace `Setup()` with `ResultSetup()` ([example](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/validate.cpp;l\u003d42;drc\u003d1fa9476233e854a47e163b4df625c1d9119fc00d))",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "574871cf25396f3a744a48bb56f7662066c6213e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
