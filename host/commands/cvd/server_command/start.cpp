@@ -177,15 +177,20 @@ Result<void> CvdStartCommandHandler::AcloudCompatActions(
     if (!FileExists(acloud_compat_home)) {
       continue;
     }
-    if (!DirectoryExists(acloud_compat_home, /*follow_symlinks=*/false)) {
-      // cvd created a symbolic link
-      result_id = RemoveFile(acloud_compat_home);
+    if (!Contains(group_creation_info.envs, kLaunchedByAcloud) ||
+        group_creation_info.envs.at(kLaunchedByAcloud) != "true") {
+      if (!DirectoryExists(acloud_compat_home, /*follow_symlinks=*/false)) {
+        // cvd created a symbolic link
+        result_id = RemoveFile(acloud_compat_home);
+      } else {
+        // acloud created a directory
+        // rm -fr isn't supporetd by TreeHugger, so if we fork-and-exec to
+        // literally run "rm -fr", the presubmit testing may fail if ever this
+        // code is tested in the future.
+        result_id = RecursivelyRemoveDirectory(acloud_compat_home);
+      }
     } else {
-      // acloud created a directory
-      // rm -fr isn't supporetd by TreeHugger, so if we fork-and-exec to
-      // literally run "rm -fr", the presubmit testing may fail if ever this
-      // code is tested in the future.
-      result_id = RecursivelyRemoveDirectory(acloud_compat_home);
+      result_id = true;
     }
     if (!result_id) {
       LOG(ERROR) << "Removing " << acloud_compat_home << " failed.";
