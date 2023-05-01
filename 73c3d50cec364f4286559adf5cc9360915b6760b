@@ -46,6 +46,30 @@
       },
       "revId": "73c3d50cec364f4286559adf5cc9360915b6760b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca97fde_68f7f0ab",
+        "filename": "host/libs/config/fetcher_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1942600
+      },
+      "writtenOn": "2023-05-01T21:33:45Z",
+      "side": 1,
+      "message": "Made the changes.",
+      "parentUuid": "803e6a5f_df8bb742",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "73c3d50cec364f4286559adf5cc9360915b6760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
