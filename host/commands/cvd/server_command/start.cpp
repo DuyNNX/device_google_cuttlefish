@@ -185,7 +185,10 @@ Result<void> CvdStartCommandHandler::AcloudCompatActions(
       // rm -fr isn't supporetd by TreeHugger, so if we fork-and-exec to
       // literally run "rm -fr", the presubmit testing may fail if ever this
       // code is tested in the future.
-      result_id = RecursivelyRemoveDirectory(acloud_compat_home);
+      if (!Contains(group_creation_info.envs, kLaunchedByAcloud) ||
+        group_creation_info.envs.at(kLaunchedByAcloud) != "true") {
+        result_id = RecursivelyRemoveDirectory(acloud_compat_home);
+      }
     }
     if (!result_id) {
       LOG(ERROR) << "Removing " << acloud_compat_home << " failed.";
