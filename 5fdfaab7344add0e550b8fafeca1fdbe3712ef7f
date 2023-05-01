@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979ef62e_88656eaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-01T17:52:34Z",
+      "side": 1,
+      "message": "SG, please use a gerrit topic to enforce the \"submit together\" part.",
+      "range": {
+        "startLine": 14,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "5fdfaab7344add0e550b8fafeca1fdbe3712ef7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3741b421_fe98394b",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-01T17:52:34Z",
+      "side": 1,
+      "message": "why tuple instead of pair?",
+      "range": {
+        "startLine": 136,
+        "startChar": 21,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "5fdfaab7344add0e550b8fafeca1fdbe3712ef7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
