@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06a6df3b_af5a2a34",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-01T17:13:01Z",
+      "side": 1,
+      "message": "I don\u0027t mind having as many functions as necessary, my main concern is readability and not surprising the user. So, if you still want to have one function that calls `wait` and another that calls `waitid` that\u0027s ok with me, but make sure the one calling `wait` doesn\u0027t have `siginfo_t` in its return type. You can ensure this by returning `int` instead of `ExecuteResult` from those.\n\n\u003e However, the SubprocessOptions() may not be forever the default value of Subprocess constructor.\n\nYou\u0027re right that it\u0027s a problem to have \"defaults\" for an object specified in two different places. However, the `Subprocess` class is only meant to be constructed from inside a command, never on its own. So I propose to delete `Subprocess`\u0027 default constructor and have it always accept `SubprocessOptions`. That way whatever is the default `SubprocessOptions` will be the default for `Subprocess`.\n\nTo summarize, my proposal is to have these functions:\n```\n// Returns the exit code of the process or an error if fork, exec or wait failed.\nResult\u003cint\u003e Execute(const std::vector\u003cstd::string\u003e\u0026 commands);\nResult\u003cstd::unique_ptr\u003csiginfo_t\u003e\u003e Execute(const std::vector\u003cstd::string\u003e\u0026 commands, SubprocessOptions options);\n// Same as above, but with env param\nResult\u003cint\u003e Execute(const std::vector\u003cstd::string\u003e\u0026 commands, const std::vector\u003cstd::string\u003e\u0026 env);\nResult\u003cstd::unique_ptr\u003csiginfo_t\u003e\u003e Execute(const std::vector\u003cstd::string\u003e\u0026 commands, const std::vector\u003cstd::string\u003e\u0026 env, SubprocessOptions options);\n```\n\nNote that `options` is no longer an optional parameter, however calling the second version with `options \u003d {}` should be the default to keep a consistent behavior when more attributes are added to `SubprocessOptions` (without having to edit all places where the function is called).",
+      "parentUuid": "8d5019f3_d23cdaf1",
+      "range": {
+        "startLine": 521,
+        "startChar": 5,
+        "endLine": 521,
+        "endChar": 54
+      },
+      "revId": "b308660a8d8078e2de21cf6e23964b19501eb418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cd6a68a_c6f8d93c",
         "filename": "common/libs/utils/subprocess.h",
         "patchSetId": 3
