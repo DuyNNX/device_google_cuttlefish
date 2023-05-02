@@ -175,7 +175,10 @@ DEFINE_int32(
 DEFINE_string(casimir_args, CF_DEFAULTS_CASIMIR_ARGS,
               "Space-separated list of casimir args.");
 DEFINE_bool(enable_host_uwb, CF_DEFAULTS_ENABLE_HOST_UWB,
-            "Enable Pica in the host.");
+            "Enable the uwb host and the uwb connector.");
+DEFINE_bool(enable_pica, CF_DEFAULTS_ENABLE_PICA,
+    "Activate Pica as the UWB emulator. The UWB host must be enabled for "
+    "proper functioning using the enable_host_uwb flag.");
 DEFINE_int32(
     pica_instance_num, CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM,
     "If it is greater than 0, use an existing pica instance which is "
@@ -1216,10 +1219,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     pica_instance_num = FLAGS_pica_instance_num - 1;
   }
   tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb);
-  tmp_config_obj.set_enable_host_uwb_connector(FLAGS_enable_host_uwb);
   tmp_config_obj.set_pica_uci_port(7000 + pica_instance_num);
   LOG(DEBUG) << "pica_instance_num: " << pica_instance_num;
-  LOG(DEBUG) << "launch pica: " << (FLAGS_pica_instance_num <= 0);
+  LOG(DEBUG) << "launch pica: " << (FLAGS_enable_host_uwb && FLAGS_enable_pica);
 
   // Environment specific configs
   // Currently just setting for the default environment
@@ -1608,7 +1610,11 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     instance.set_start_casimir(is_first_instance && FLAGS_casimir_instance_num <= 0);
 
+    // current
     instance.set_start_pica(is_first_instance && FLAGS_pica_instance_num <= 0);
+
+    // incoming
+    // instance.set_start_pica(is_first_instance && FLAGS_enable_pica && FLAGS_enable_host_uwb);
 
     if (!FLAGS_ap_rootfs_image.empty() && !FLAGS_ap_kernel_image.empty() && start_wmediumd) {
       // TODO(264537774): Ubuntu grub modules / grub monoliths cannot be used to boot
