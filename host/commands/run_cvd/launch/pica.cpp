@@ -30,7 +30,7 @@ Result<std::vector<MonitorCommand>> Pica(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance,
     LogTeeCreator& log_tee) {
-  if (!(config.enable_host_uwb_connector() && instance.start_pica())) {
+  if (!instance.start_pica()) {
     return {};
   }
   auto pcap_dir = instance.PerInstanceLogPath("/pica/");
