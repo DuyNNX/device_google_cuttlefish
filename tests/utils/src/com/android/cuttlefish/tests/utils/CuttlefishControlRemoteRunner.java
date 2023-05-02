@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.junit.Assert;
 
@@ -76,7 +77,8 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
     public CommandResult run(long timeout, String... originalCommand) {
         // Note: IRunUtil has setEnvVariable() but that ends up setting the environment
         // variable for the ssh command and not the environment variable on the ssh target.
-        List<String> command = new ArrayList<>(Arrays.asList(originalCommand));
+        List<String> command = Arrays.stream(originalCommand).map(arg -> "\'" + arg + "\'").collect(Collectors.toCollection(ArrayList::new));
+
         command.add(0, String.format("HOME=%s", this.basePath));
         String[] commandArray = Iterables.toArray(command, String.class);
 
