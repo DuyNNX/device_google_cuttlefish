@@ -22,6 +22,30 @@
       },
       "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23abf86f_51639494",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-02T01:12:52Z",
+      "side": 1,
+      "message": "I think it is fine for now since it is unused by default. We\u0027ll put them to true when Pica will pass the Uwb CTS tests",
+      "parentUuid": "62364dce_f88ff3cc",
+      "range": {
+        "startLine": 152,
+        "startChar": 32,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
