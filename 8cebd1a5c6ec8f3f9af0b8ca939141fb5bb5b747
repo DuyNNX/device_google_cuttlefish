@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7a941ae_a10f9bfb",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-02T03:43:51Z",
+      "side": 1,
+      "message": "I forgot to mention. I think `result_id` should be initialized as true as when it\u0027s `acloud`, we don\u0027t delete the directory. Or, between line 191 and 192, there should be:\n```\nresult_id \u003d true;\n```",
+      "revId": "8cebd1a5c6ec8f3f9af0b8ca939141fb5bb5b747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35eacd52_6198f9c0",
         "filename": "host/commands/cvd/server_command/start.cpp",
         "patchSetId": 5
