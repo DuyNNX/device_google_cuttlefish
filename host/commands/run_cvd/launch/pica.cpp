@@ -67,7 +67,7 @@ class Pica : public CommandSource {
   // SetupFeature
   std::string Name() const override { return "Pica"; }
   bool Enabled() const override {
-    return config_.enable_host_uwb_connector() && instance_.start_pica();
+    return instance_.start_pica();
   }
 
  private:

@@ -149,6 +149,7 @@
 
 // UWB default parameters
 #define CF_DEFAULTS_ENABLE_HOST_UWB false
+#define CF_DEFAULTS_ENABLE_PICA true
 #define CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM 0
 
 // Bluetooth default parameters
