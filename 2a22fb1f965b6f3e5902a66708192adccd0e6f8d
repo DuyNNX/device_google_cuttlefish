@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f8c0d8_0fc1f134",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-05-02T06:38:44Z",
+      "side": 1,
+      "message": "```suggestion\n      if (!result_id) {\n        LOG(ERROR) \u003c\u003c \"Removing \" \u003c\u003c acloud_compat_home \u003c\u003c \" failed.\";\n      }\n    }\n```",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "2a22fb1f965b6f3e5902a66708192adccd0e6f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
