@@ -16,6 +16,24 @@
       "message": "The `result_id` should be true -- not sure why I named this `result_id`, it\u0027d be better be another name, sorry -- if `acloud` ran `cvd start`. The `acloud`-driven `cvd start` does not do anything to delete `acloud_compat_home`, so it will be always success. \n\nIf this is `false`, the test at line 192 will fail, and unnecessary message will be printed out.",
       "revId": "e93289a936236625fc12aadcd4f3193d2ed092e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf27bc2_7d71696e",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-02T16:52:26Z",
+      "side": 1,
+      "message": "Changed name to result_deleted and default value as true.",
+      "parentUuid": "fa50ac0a_4834622f",
+      "revId": "e93289a936236625fc12aadcd4f3193d2ed092e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
