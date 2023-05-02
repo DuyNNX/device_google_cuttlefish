@@ -264,12 +264,12 @@ bool CuttlefishConfig::enable_host_uwb() const {
   return (*dictionary_)[kenableHostUwb].asBool();
 }
 
-static constexpr char kenableHostUwbConnector[] = "enable_host_uwb_connector";
-void CuttlefishConfig::set_enable_host_uwb_connector(bool enable_host_uwb) {
-  (*dictionary_)[kenableHostUwbConnector] = enable_host_uwb;
+static constexpr char kenablePica[] = "enable_pica";
+void CuttlefishConfig::set_enable_pica(bool enable_pica) {
+  (*dictionary_)[kenablePica] = enable_pica;
 }
-bool CuttlefishConfig::enable_host_uwb_connector() const {
-  return (*dictionary_)[kenableHostUwbConnector].asBool();
+bool CuttlefishConfig::enable_pica() const {
+  return (*dictionary_)[kenablePica].asBool();
 }
 
 static constexpr char kPicaUciPort[] = "pica_uci_port";

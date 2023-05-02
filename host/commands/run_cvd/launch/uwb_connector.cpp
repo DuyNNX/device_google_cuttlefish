@@ -44,7 +44,7 @@ class UwbConnector : public CommandSource {
 
   // SetupFeature
   std::string Name() const override { return "UwbConnector"; }
-  bool Enabled() const override { return config_.enable_host_uwb_connector(); }
+  bool Enabled() const override { return config_.enable_host_uwb(); }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
