@@ -26,6 +26,7 @@ namespace cuttlefish {
 Result<MonitorCommand> UwbConnector(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance) {
+  CF_EXPECT(config.enable_host_uwb());
   std::vector<std::string> fifo_paths = {
       instance.PerInstanceInternalPath("uwb_fifo_vm.in"),
       instance.PerInstanceInternalPath("uwb_fifo_vm.out"),
