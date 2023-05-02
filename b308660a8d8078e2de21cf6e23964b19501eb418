@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21abd5a_07bec667",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-02T00:45:02Z",
+      "side": 1,
+      "message": "The patch reflects our discussion. Only that the first versions still returns `int`. Otherwise, we should change the callsites (quite a few) sometimes a lot. Added a `TODO` item in the code.",
+      "parentUuid": "1466b309_edbfe2f9",
+      "range": {
+        "startLine": 521,
+        "startChar": 5,
+        "endLine": 521,
+        "endChar": 54
+      },
+      "revId": "b308660a8d8078e2de21cf6e23964b19501eb418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cd6a68a_c6f8d93c",
