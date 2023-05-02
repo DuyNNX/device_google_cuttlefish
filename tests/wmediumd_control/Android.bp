@@ -22,7 +22,8 @@ java_test_host {
         "src/**/*.java",
     ],
     data_native_bins: [
-        "wmediumd_control",
+        "cvd",
+        "cvd_internal_env",
     ],
     test_suites: [
         "device-tests",
@@ -35,21 +36,7 @@ java_test_host {
     static_libs: [
         "cuttlefish_host_test_utils",
         "platform-test-annotations",
-    ],
-    jni_libs: [
-        "libext2_blkid",
-        "libfruit",
-        "libbase",
-        "libcuttlefish_fs",
-        "libcuttlefish_utils",
-        "libcurl",
-        "libcrypto",
-        "libext2_uuid",
-        "liblog",
-        "libssl",
-        "libz",
-        "libjsoncpp",
-        "libprotobuf-cpp-full",
+        "WmediumdServerProto_java",
     ],
     plugins: ["auto_value_plugin", "auto_annotation_plugin"],
 }
