@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "804a251b_6cdc45c6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-02T02:29:38Z",
+      "side": 1,
+      "message": "```suggestion\n  LOG(DEBUG) \u003c\u003c \"launch pica: \" \u003c\u003c (FLAGS_enable_host_uwb \u0026\u0026 FLAGS_enable_pica);\n```",
+      "range": {
+        "startLine": 1026,
+        "startChar": 36,
+        "endLine": 1026,
+        "endChar": 65
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62364dce_f88ff3cc",
         "filename": "host/commands/assemble_cvd/flags_defaults.h",
         "patchSetId": 2
@@ -43,6 +66,52 @@
         "startChar": 32,
         "endLine": 152,
         "endChar": 37
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f540be_148312fe",
+        "filename": "host/commands/run_cvd/launch/pica.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-02T02:29:38Z",
+      "side": 1,
+      "message": "can we embed enable_host_uwb \u0026\u0026 enable_pica into start_pica?",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b024a19_67cfb2a3",
+        "filename": "shared/sepolicy/vendor/hal_uwb.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-02T02:29:38Z",
+      "side": 1,
+      "message": "```suggestion\nallow hal_uwb_default uwb_device:chr_file { open read write ioctl};\n```\nnits: unrelated change.",
+      "range": {
+        "startLine": 1,
+        "startChar": 65,
+        "endLine": 1,
+        "endChar": 66
       },
       "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
