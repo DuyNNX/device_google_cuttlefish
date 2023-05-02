@@ -115,6 +115,54 @@
       },
       "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55705dc7_36f2aee4",
+        "filename": "shared/sepolicy/vendor/hal_uwb.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-02T16:00:02Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5b024a19_67cfb2a3",
+      "range": {
+        "startLine": 1,
+        "startChar": 65,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d68daf1_4a915d14",
+        "filename": "shared/sepolicy/vendor/hal_uwb.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-02T16:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b024a19_67cfb2a3",
+      "range": {
+        "startLine": 1,
+        "startChar": 65,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
