@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fbf2dc_0350b46d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-02T16:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "804a251b_6cdc45c6",
+      "range": {
+        "startLine": 1026,
+        "startChar": 36,
+        "endLine": 1026,
+        "endChar": 65
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62364dce_f88ff3cc",
@@ -108,6 +132,30 @@
       "writtenOn": "2023-05-02T02:29:38Z",
       "side": 1,
       "message": "can we embed enable_host_uwb \u0026\u0026 enable_pica into start_pica?",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc72d51d_bb4c295b",
+        "filename": "host/commands/run_cvd/launch/pica.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-02T16:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f540be_148312fe",
       "range": {
         "startLine": 71,
         "startChar": 21,
