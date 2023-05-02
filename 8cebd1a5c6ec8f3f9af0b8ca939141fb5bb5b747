@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35eacd52_6198f9c0",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-05-02T02:09:03Z",
+      "side": 1,
+      "message": "`acloud-dev create --local-instance-dir /user/dir` creates a symbolic link. It\u0027s for automated tests.\n\nCould you not remove the link if the env variable is true?",
+      "range": {
+        "startLine": 182,
+        "startChar": 18,
+        "endLine": 182,
+        "endChar": 28
+      },
+      "revId": "8cebd1a5c6ec8f3f9af0b8ca939141fb5bb5b747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
