@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1ddb5e_68ba4b18",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-02T16:15:26Z",
+      "side": 1,
+      "message": "Having a second thought here, you are right, having true here by default is the wanted behavior.",
+      "parentUuid": "23abf86f_51639494",
+      "range": {
+        "startLine": 152,
+        "startChar": 32,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "d135f4a9ab41287432d8d03cb3f7141289da5af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42f540be_148312fe",
