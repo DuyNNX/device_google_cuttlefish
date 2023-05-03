@@ -140,6 +140,30 @@
       },
       "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700bfc5d_4b6df0f4",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-05-03T22:35:03Z",
+      "side": 1,
+      "message": "Thanks! We opened hci_port and will open test_port",
+      "parentUuid": "56998b12_47db9b10",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
