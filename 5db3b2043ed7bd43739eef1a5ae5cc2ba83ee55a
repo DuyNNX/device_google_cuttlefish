@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b557409f_b8c7b70b",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-05-03T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c857f2dd_703db4b5",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ffe4122_e5c9e1f3",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-05-03T19:23:51Z",
       "side": 1,
       "message": "Same issue as above.",
+      "range": {
+        "startLine": 121,
+        "startChar": 53,
+        "endLine": 121,
+        "endChar": 62
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6bc05c_08c349cb",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-05-03T22:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ffe4122_e5c9e1f3",
       "range": {
         "startLine": 121,
         "startChar": 53,
