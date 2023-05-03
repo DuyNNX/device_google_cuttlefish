@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c857f2dd_703db4b5",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-03T19:23:51Z",
+      "side": 1,
+      "message": "Using the loopback address `127.0.0.1` here means that this TCP address will only be accessible [from the local machine](https://stackoverflow.com/a/7951468). Is this intentional?\n\nAt most this will be accessible through SSH tunneling which can connect to a TCP port.",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffe4122_e5c9e1f3",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-03T19:23:51Z",
+      "side": 1,
+      "message": "Same issue as above.",
+      "range": {
+        "startLine": 121,
+        "startChar": 53,
+        "endLine": 121,
+        "endChar": 62
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
