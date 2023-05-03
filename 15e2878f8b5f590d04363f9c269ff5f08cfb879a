@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4eb93fe7_4f059c47",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-03T19:31:46Z",
+      "side": 1,
+      "message": "Should there be validation that this `std::optional` is present?",
+      "range": {
+        "startLine": 401,
+        "startChar": 32,
+        "endLine": 401,
+        "endChar": 39
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "898123a4_4bb89ff5",
         "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
         "patchSetId": 5
@@ -72,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e783de0_82cb87d7",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-03T19:31:46Z",
+      "side": 1,
+      "message": "Not related to this CL, but should this download be accounted for with `AddFilesToConfig`?",
+      "range": {
+        "startLine": 563,
+        "startChar": 53,
+        "endLine": 563,
+        "endChar": 75
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca373dd2_6f593f33",
         "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
         "patchSetId": 5
@@ -83,6 +129,30 @@
       "writtenOn": "2023-05-03T09:43:14Z",
       "side": 1,
       "message": "Maybe something for the future, but making the functions return `Result`s with contents other than `void` would let you put the `std::future` instances into the output tuple, then the caller can choose when to wait on the various tasks running in parallel.",
+      "range": {
+        "startLine": 570,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 3
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0587dcc_d820353b",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-03T19:31:46Z",
+      "side": 1,
+      "message": "Though this would also make the memory management more complicated, as any local variables that are held by reference in the anonymous functions could go out of scope before the anonymous functions actually finish running.",
+      "parentUuid": "ca373dd2_6f593f33",
       "range": {
         "startLine": 570,
         "startChar": 2,
