@@ -16,7 +16,9 @@
 
 #include "host/commands/run_cvd/boot_state_machine.h"
 
+#include <linux/prctl.h>
 #include <poll.h>
+#include <sys/prctl.h>
 
 #include <memory>
 #include <thread>
@@ -143,6 +145,22 @@ class ProcessLeader : public SetupFeature {
           return false;
         }
       }
+    }
+    // Address 50% performance penalty introduced with CONFIG_SCHED_CORE
+#ifndef PR_SCHED_CORE
+#define PR_SCHED_CORE 62
+#endif
+#ifndef PR_SCHED_CORE_CREATE
+#define PR_SCHED_CORE_CREATE 1
+#endif
+#ifndef PR_SCHED_CORE_SCOPE_PROCESS_GROUP
+#define PR_SCHED_CORE_SCOPE_PROCESS_GROUP 2
+#endif
+    int sched = prctl(PR_SCHED_CORE, PR_SCHED_CORE_CREATE, getpid(),
+                      PR_SCHED_CORE_SCOPE_PROCESS_GROUP);
+    if (sched != 0) {
+      PLOG(ERROR) << "Failed to apply co-scheduling policy. If the kernel has "
+                  << "CONFIG_SCHED_CORE=y, there can be performance penalties.";
     }
     return true;
   }
