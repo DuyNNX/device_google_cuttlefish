@@ -306,6 +306,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "784be204_98183314",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-05-03T19:23:38Z",
+      "side": 1,
+      "message": "actually, it\u0027s already handled here if no_wait_for_boot is specified: https://source.corp.google.com/android/tools/tradefederation/core/src/com/android/tradefed/device/cloud/GceManager.java;l\u003d318\n\nLet\u0027s just make sure test has that extra_oxygen_arg.",
+      "parentUuid": "fc50aef8_14b6174a",
+      "revId": "2fbdf1b45851855eb179658e44e99a3aee73e909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3b8df9b_626f6dd9",
