@@ -21,6 +21,7 @@ cc_library_host_static {
     name: "libcvd_acloud",
     srcs: [
         "converter.cpp",
+        "converter_parser.cpp",
         "config.cpp",
     ],
     static_libs: [
