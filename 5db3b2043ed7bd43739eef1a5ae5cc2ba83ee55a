@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66d1010b_9c29ce6a",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-05-03T21:18:17Z",
+      "side": 1,
+      "message": "we intend to use it with adb port forwarding from the local host:\n`adb forward tcp:7300 vsock:2:7300`",
+      "parentUuid": "c857f2dd_703db4b5",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ffe4122_e5c9e1f3",
         "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
         "patchSetId": 1
@@ -42,6 +66,29 @@
         "startChar": 53,
         "endLine": 121,
         "endChar": 62
+      },
+      "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56998b12_47db9b10",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-05-03T21:18:17Z",
+      "side": 1,
+      "message": "I don\u0027t think netsim is opening the test port, you do not need to bring this change from the original CL.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 65
       },
       "revId": "5db3b2043ed7bd43739eef1a5ae5cc2ba83ee55a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
