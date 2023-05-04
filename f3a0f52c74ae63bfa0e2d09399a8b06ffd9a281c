@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd8f424_27c1c0d4",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T23:34:22Z",
+      "side": 1,
+      "message": "Should this be `futures.bootloader.get()`? The block above is waiting on `futures.initramfs_img`.",
+      "range": {
+        "startLine": 454,
+        "startChar": 22,
+        "endLine": 454,
+        "endChar": 35
+      },
+      "revId": "f3a0f52c74ae63bfa0e2d09399a8b06ffd9a281c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8d36ed_eb6426e7",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T23:34:22Z",
+      "side": 1,
+      "message": "Discussed in person as well, but this likely will not parallelize that effectively as the `CurlClient` instance is wrapped by a big mutex so it would need multiple instances of `CurlClient`, either managed directly by the caller here or with pooling behind the `HttpClient` interface.\n\nThe fanciest approach would be to redesign `CurlClient` around the [curl multi interface](https://curl.se/libcurl/c/libcurl-multi.html), rather than the `curl_easy` interface, though that would be out of scope by multiple levels away from this change.",
+      "range": {
+        "startLine": 481,
+        "startChar": 47,
+        "endLine": 481,
+        "endChar": 69
+      },
+      "revId": "f3a0f52c74ae63bfa0e2d09399a8b06ffd9a281c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc848e90_404aae00",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T23:34:22Z",
+      "side": 1,
+      "message": "Just to confirm - none of the lambdas defined above will live beyond this function, right?",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 616,
+        "endChar": 75
+      },
+      "revId": "f3a0f52c74ae63bfa0e2d09399a8b06ffd9a281c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

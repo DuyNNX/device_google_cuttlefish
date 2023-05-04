@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5992f515_1986bedb",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T23:34:22Z",
+      "side": 1,
+      "message": "Interesting, I didn\u0027t know about the lambda interaction. Thanks for the explanation!",
+      "parentUuid": "91ae05a6_7e7f91c3",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 13
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb93fe7_4f059c47",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "The resulting file gets an `AddFilesToConfig` call after the renaming happens.  Unless I am misunderstanding what you mean?",
       "parentUuid": "4e783de0_82cb87d7",
+      "range": {
+        "startLine": 563,
+        "startChar": 53,
+        "endLine": 563,
+        "endChar": 75
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9068ad_a9dc692a",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T23:34:22Z",
+      "side": 1,
+      "message": "Ah I lost track of the renaming, my mistake.",
+      "parentUuid": "06bc8a5a_84ff1940",
       "range": {
         "startLine": 563,
         "startChar": 53,
