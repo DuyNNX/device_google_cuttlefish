@@ -22,6 +22,30 @@
       },
       "revId": "5dd8a6ddb9a951c14efa6e87d048da2a6e8f3371",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5668b10_497ed594",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T20:20:07Z",
+      "side": 1,
+      "message": "Good catch. I actually want both at `VERBOSE` - this will fail on Debian so it\u0027s overly noisy to report this error. It\u0027s mostly relevant for Ubuntu.",
+      "parentUuid": "e1d4b375_8cf10b54",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "5dd8a6ddb9a951c14efa6e87d048da2a6e8f3371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
