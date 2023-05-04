@@ -33,6 +33,29 @@
       "message": "The error is unrelated to this change. Try a presubmit again",
       "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0696173d_d4b24c0d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T23:40:59Z",
+      "side": 1,
+      "message": "It looks like this is quietly disabled below on line 1421 when `enable_host_uwb\u003d\u003dfalse`. Can it instead be an explicit failure to have `enable_host_uwb\u003d\u003dfalse` and `enable_pica\u003d\u003dtrue`?\n\ni.e.\n```\nif (FLAGS_enable_pica) {\n  CF_EXPECT(enable_host_uwb, \"UWB is a prerequisite for pica\");\n}\n```",
+      "range": {
+        "startLine": 168,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
