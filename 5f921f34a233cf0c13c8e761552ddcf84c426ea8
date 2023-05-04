@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f54fe2_707d87e0",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-04T17:29:46Z",
+      "side": 1,
+      "message": "nit: is it ok to use host_package_build_source_empty here for consistency , or it is not set yet ?",
+      "range": {
+        "startLine": 738,
+        "startChar": 16,
+        "endLine": 738,
+        "endChar": 65
+      },
+      "revId": "5f921f34a233cf0c13c8e761552ddcf84c426ea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede1a09d_40e01fa7",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-04T17:29:46Z",
+      "side": 0,
+      "message": "nit: it seems these logs are removed , unless it is no longer necessary",
+      "range": {
+        "startLine": 653,
+        "startChar": 6,
+        "endLine": 656,
+        "endChar": 7
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
