@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7899122_b44d5d80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-04T22:17:18Z",
+      "side": 1,
+      "message": "Thanks, that is great to know!  I was avoiding it because I did not want to start digging around in `assemble_cvd`.\n\nI actually ended up making same changes due to the comment about `AddFilesToConfig` and overriding order, so we no longer need the mutex, but this is good knowledge to have for the future.",
+      "parentUuid": "2b106dc8_332cc671",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5767db5_d28fbba8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-03T09:43:14Z",
       "side": 1,
       "message": "This is a c++17 feature ([compiler explorer](https://godbolt.org/z/faEPba4hW), [cppreference](https://en.cppreference.com/w/cpp/language/structured_binding))\n\nIt\u0027s even used further down in this file:\n```\n          const auto [system_id, system_target] \u003d\n              GetBuildIdAndTarget(builds.system.value());\n```",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 13
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ae05a6_7e7f91c3",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-04T22:17:18Z",
+      "side": 1,
+      "message": "The C++20 part of the feature is capturing structured bindings in a lambda.  Apparently they were initially only \"bindings\" and not technically \"variables\".\n\nhttps://godbolt.org/z/PYd4Y3PbG\n\nhttps://stackoverflow.com/questions/46114214/lambda-implicit-capture-fails-with-variable-declared-from-structured-binding\n\nReading the above Stack Overflow answer and comments makes this seem like a `clang` issue, but the cppreference page says it is only disallowed until C++20 (near the bottom, just above the \"Example\" section)\nhttps://en.cppreference.com/w/cpp/language/structured_binding\n\n\nAll that said... I actually ended up making some changes where we no longer need to capture these variables, so it is back to normal.  See the comment about `AddFilesToConfig` and overriding order.",
+      "parentUuid": "e5767db5_d28fbba8",
       "range": {
         "startLine": 389,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5097bd2e_2eed020b",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-04T22:17:18Z",
+      "side": 1,
+      "message": "The `host_package` build will always be present (whether set by the flag or defaulting to the `default_build`).\n\nI refactored `GetBuildsFromSources`and the `Builds` struct so the `host_package` field is no longer a `std::optional`.",
+      "parentUuid": "4eb93fe7_4f059c47",
+      "range": {
+        "startLine": 401,
+        "startChar": 32,
+        "endLine": 401,
+        "endChar": 39
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898123a4_4bb89ff5",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "741f487a_fd6f6d9a",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-04T22:17:18Z",
+      "side": 1,
+      "message": "I completely agree.  This comment, and the one about changing `std::future` return non-`void` values to potentially allow the caller to change when to wait, led me to update a fair amount of the logic.  \n\nThe best way I saw to avoid the non-deterministic order was to remove the `AddFilesToConfig` calls from the lambdas.  The result was that I needed to capture each of the `std::future` instances since we handle the return values in a few different ways.  It is a bit more boilerplate with the `DownloadFutures` struct than the previous `vector` we iterated through, but it does add the option for more fine-grained control and also re-introduces deterministic behavior around adding files to the `FetcherConfig`.",
+      "parentUuid": "898123a4_4bb89ff5",
+      "range": {
+        "startLine": 417,
+        "startChar": 14,
+        "endLine": 417,
+        "endChar": 30
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e783de0_82cb87d7",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-03T19:31:46Z",
       "side": 1,
       "message": "Not related to this CL, but should this download be accounted for with `AddFilesToConfig`?",
+      "range": {
+        "startLine": 563,
+        "startChar": 53,
+        "endLine": 563,
+        "endChar": 75
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bc8a5a_84ff1940",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-04T22:17:18Z",
+      "side": 1,
+      "message": "The resulting file gets an `AddFilesToConfig` call after the renaming happens.  Unless I am misunderstanding what you mean?",
+      "parentUuid": "4e783de0_82cb87d7",
       "range": {
         "startLine": 563,
         "startChar": 53,
@@ -153,6 +273,30 @@
       "side": 1,
       "message": "Though this would also make the memory management more complicated, as any local variables that are held by reference in the anonymous functions could go out of scope before the anonymous functions actually finish running.",
       "parentUuid": "ca373dd2_6f593f33",
+      "range": {
+        "startLine": 570,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 3
+      },
+      "revId": "15e2878f8b5f590d04363f9c269ff5f08cfb879a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ce25b8_1ce7fb65",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-04T22:17:18Z",
+      "side": 1,
+      "message": "See the comment around the non-deterministic ordering `AddFilesToConfig` call, but the short version is the code now captures the `std::future` instances and (in most cases) does retrieve values from them.  \n\nI imagine in some future version of `fetch_cvd` where it implements the ideas in go/cf-manual-fetch there will have to be a better model and data structures around handling the flow of data between parallel calls.  For now this should be good enough to avoid performance regressions, at least.",
+      "parentUuid": "e0587dcc_d820353b",
       "range": {
         "startLine": 570,
         "startChar": 2,
