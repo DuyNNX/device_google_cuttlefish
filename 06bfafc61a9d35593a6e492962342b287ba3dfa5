@@ -16,6 +16,144 @@
       "message": "need owner approval",
       "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516391d2_6d6b1955",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T22:37:23Z",
+      "side": 1,
+      "message": "Can this use multi-catch?\n\nSee go/java-practices/exceptions#catch_exception",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ab0f5a_71024a7e",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T22:37:23Z",
+      "side": 1,
+      "message": "Can this use multi-catch?\n\nSee go/java-practices/exceptions#catch_exception",
+      "range": {
+        "startLine": 108,
+        "startChar": 21,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab118e0_dbb2022b",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T22:37:23Z",
+      "side": 1,
+      "message": "Rather than getting into floating point division for the test success condition, what do you think of writing `mMaxErrorRate` as an integer `mMaxErrorCount`? Right now with 100 trials this could just as easily be written as `nMaxErrorCount \u003d 2` and `numErrors.get() \u003e nMaxErrorCount`.\n\nThe floating point division is probably fine for logging though.\n\nSee go/java-practices/floating-point",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8950e89_f9823e70",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T22:37:23Z",
+      "side": 1,
+      "message": "Can this throw a more specific type?\n\nSee go/java-practices/exceptions#appropriate_type",
+      "range": {
+        "startLine": 128,
+        "startChar": 46,
+        "endLine": 128,
+        "endChar": 55
+      },
+      "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c513c7f_80fcb8be",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T22:37:23Z",
+      "side": 1,
+      "message": "Should this inner exception be propagated out for error reporting?\n\nSee go/java-practices/exceptions#chaining",
+      "range": {
+        "startLine": 183,
+        "startChar": 49,
+        "endLine": 183,
+        "endChar": 53
+      },
+      "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fd6aa7_33aa79c5",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-04T22:37:23Z",
+      "side": 1,
+      "message": "`InterruptedException` usually requires special handling.\n\nSee go/java-practices/interruption#interruptedexception",
+      "range": {
+        "startLine": 203,
+        "startChar": 29,
+        "endLine": 203,
+        "endChar": 49
+      },
+      "revId": "06bfafc61a9d35593a6e492962342b287ba3dfa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
