@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6d4829_b507f55a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2023-05-04T21:07:29Z",
+      "side": 1,
+      "message": "Zeuthen is the right owner here. Deferring to him for +2.",
+      "revId": "149b4a6b31310ba6dda5d9c04b3e545f19755657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
