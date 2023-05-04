@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e00848a5_9daa78c2",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-04T18:00:42Z",
+      "side": 1,
+      "message": "nit: these logs are removed after this line:\n\n LOG(INFO) \u003c\u003c \"Adding img-zip files for default build\";\n      for (auto\u0026 file : image_files) {\n        LOG(INFO) \u003c\u003c file;\n      }",
+      "range": {
+        "startLine": 619,
+        "startChar": 4,
+        "endLine": 621,
+        "endChar": 72
+      },
+      "revId": "5f921f34a233cf0c13c8e761552ddcf84c426ea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68f54fe2_707d87e0",
         "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
         "patchSetId": 6
