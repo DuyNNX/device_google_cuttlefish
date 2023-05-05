@@ -32,6 +32,7 @@ cc_binary_host {
         "libprotobuf-cpp-full",
     ],
     static_libs: [
+        "libabsl",
         "libc++fs",
         "libcuttlefish_host_config",
         "libcuttlefish_vm_manager",
