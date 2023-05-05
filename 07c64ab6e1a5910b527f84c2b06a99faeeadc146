@@ -104,6 +104,30 @@
       },
       "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9137a642_33f1be40",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-05T00:54:37Z",
+      "side": 1,
+      "message": "You can achieve that by messing with flag defaults, something like\n```\nDEFINE_bool(enable_pica, false, ...);\nDEFINE_bool(enable_host_uwb, false, ...);\n...\nif (FLAGS_enable_uwb) {\n  SetCommandLineOptionWithMode(\"enable_pica\", true, SET_FLAGS_DEFAULT);\n}\nif (FLAGS_enable_pica) {\n  SetCommandLineOptionWithMode(\"enable_uwb\", true, SET_FLAGS_DEFAULT);\n}\nif (FLAGS_enable_pica) {\n  CF_EXPECT(FLAGS_enable_host_uwb, \"UWB is a prerequisite for pica\");\n}\n```\n\nThis gives the behavior of\n\n- `launch_cvd` - uwb\u003dfalse, pica\u003dfalse\n- `launch_cvd --enable_host_uwb` - uwb\u003dtrue, pica\u003dtrue\n- `launch_cvd --enable_pica` - uwb\u003dtrue, pica\u003dtrue\n- `launch_cvd --enable_pica\u003dfalse --enable_host_uwb\u003dtrue` - uwb\u003dtrue, pica\u003dfalse\n- `launch_cvd --enable_pica\u003dtrue --enable_host_uwb\u003dfalse` - error",
+      "parentUuid": "bd1f5100_8048a8b0",
+      "range": {
+        "startLine": 168,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
