@@ -80,6 +80,30 @@
       },
       "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1f5100_8048a8b0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-05-05T00:46:25Z",
+      "side": 1,
+      "message": "After taking a step back, I\u0027d like this to be the intended behavior. I\u0027d like pica to be enabled by default when enabling the uwb, for example:\n```\nlaunch_cvd -enable_host_uwb # will launch uwb and pica\n```\n\n```\nlaunch_cvd -enable_host_uwb -enable_pica\u003dfalse # will launch uwb without pica ( need to run pica or any other emulator manually)\n```\n\nIf I add:\n```\nif (FLAGS_enable_pica) {\n  CF_EXPECT(enable_host_uwb, \"UWB is a prerequisite for pica\");\n}\n```\n\nthen when doing `launch_cvd` it will not boot because the condition will be true",
+      "parentUuid": "710698d0_f0197a3a",
+      "range": {
+        "startLine": 168,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
