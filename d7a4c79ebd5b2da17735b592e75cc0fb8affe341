@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d3965a_4ad73c29",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-05T21:24:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `host/commands/run_cvd/validate.h` or so?",
+      "revId": "d7a4c79ebd5b2da17735b592e75cc0fb8affe341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
