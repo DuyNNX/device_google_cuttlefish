@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8037239e_1a79749a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-05-05T17:12:07Z",
+      "side": 1,
+      "message": "Needs a CP to udc-dev-plus-aosp first: ag/23060370",
+      "revId": "f5aa0448bddb4020202cac113d92bd2388ba63e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
