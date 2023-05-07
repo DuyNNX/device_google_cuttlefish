@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08761de8_0f001d22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-07T15:29:11Z",
+      "side": 1,
+      "message": "Can you quantify the improvement in the commit message so we have the context preserved for posterity?",
+      "revId": "4fd3b886923775d4df163bd45c750d9aaae71421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
