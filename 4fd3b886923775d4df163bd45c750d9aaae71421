@@ -16,6 +16,24 @@
       "message": "Can you quantify the improvement in the commit message so we have the context preserved for posterity?",
       "revId": "4fd3b886923775d4df163bd45c750d9aaae71421",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b40673_4b3cbd38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-05-08T21:23:59Z",
+      "side": 1,
+      "message": "Now it\u0027s needed to fix a bug, b/244388821, I think it\u0027s ok.",
+      "parentUuid": "08761de8_0f001d22",
+      "revId": "4fd3b886923775d4df163bd45c750d9aaae71421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
