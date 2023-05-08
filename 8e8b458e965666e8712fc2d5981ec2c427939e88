@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11a79f0_35ceb5c2",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-08T19:16:16Z",
+      "side": 1,
+      "message": "Mention that the vbmetas are regenerated in this function in the name maybe?",
+      "range": {
+        "startLine": 516,
+        "startChar": 14,
+        "endLine": 516,
+        "endChar": 34
+      },
+      "revId": "8e8b458e965666e8712fc2d5981ec2c427939e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee83e97_b98f3e1a",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-08T19:16:16Z",
+      "side": 1,
+      "message": "Can you rename this to account for the fact it repacks both system_dlkm and vendor_dlkm? And also mention that the vbmetas are regenerated in this function in the name maybe?",
+      "range": {
+        "startLine": 643,
+        "startChar": 13,
+        "endLine": 643,
+        "endChar": 29
+      },
+      "revId": "8e8b458e965666e8712fc2d5981ec2c427939e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8506c1_6bd97547",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-08T19:16:16Z",
+      "side": 1,
+      "message": "Can\u0027t find any mention of SetDifference elsewhere in this file or it\u0027s header. What\u0027s it for?",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 1
+      },
+      "revId": "8e8b458e965666e8712fc2d5981ec2c427939e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537cdf89_7212129e",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-08T19:16:16Z",
+      "side": 1,
+      "message": "Can\u0027t this be done by comparing the output of FileRead for each File? like this usage here https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d539",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 1
+      },
+      "revId": "8e8b458e965666e8712fc2d5981ec2c427939e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
