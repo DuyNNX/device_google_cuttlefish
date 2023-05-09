@@ -90,19 +90,19 @@ QEMU:
   No QEMU-specific vm arguments yet
 )";
 
-class CvdCrosVmCommandHandler : public CvdServerHandler {
+class CvdVmControlCommandHandler : public CvdServerHandler {
  public:
-  INJECT(CvdCrosVmCommandHandler(InstanceManager& instance_manager,
-                                 SubprocessWaiter& subprocess_waiter))
+  INJECT(CvdVmControlCommandHandler(InstanceManager& instance_manager,
+                                    SubprocessWaiter& subprocess_waiter))
       : instance_manager_{instance_manager},
         subprocess_waiter_(subprocess_waiter),
-        crosvm_operations_{{"suspend", kSuspendResume},
-                           {"resume", kSuspendResume},
-                           {"snapshot", kSnapshot}} {}
+        vm_operations_{{"suspend", kSuspendResume},
+                       {"resume", kSuspendResume},
+                       {"snapshot", kSnapshot}} {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const {
     auto invocation = ParseInvocation(request.Message());
-    return Contains(crosvm_operations_, invocation.command);
+    return Contains(vm_operations_, invocation.command);
   }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
@@ -114,9 +114,10 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
     cvd_common::Envs envs =
         cvd_common::ConvertToEnvs(request.Message().command_request().env());
 
-    auto [crosvm_op, subcmd_args] = ParseInvocation(request.Message());
+    auto [vm_op, subcmd_args] = ParseInvocation(request.Message());
     /*
      * crosvm suspend/resume/snapshot support --help only. Not --helpxml, etc.
+     * Not sure with QEMU but let's be consistent with crosvm
      *
      * Otherwise, IsHelpSubcmd() should be used here instead.
      */
@@ -126,12 +127,22 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
     bool is_help = help_parse_result.ok() && (*help_parse_result);
 
     if (is_help) {
-      auto help_response = CF_EXPECT(HandleHelp(request.Err(), crosvm_op));
+      auto help_response = CF_EXPECT(HandleHelp(request.Err(), vm_op));
       interrupt_lock.unlock();
       return help_response;
     }
+    /*
+     * TODO(kwstephenkim): Support QEMU
+     *
+     * We should add a field that indicates the vm type in the instance
+     * database. Then, we should check the field here to set/unset is_crosvm.
+     */
+    const bool is_crosvm = true;
+    CF_EXPECT(is_crosvm == true, "QEMU is not yet supported");
+
+    // here are codes for crosvm
     Command command =
-        CF_EXPECT(NonHelpCommand(request, uid, crosvm_op, subcmd_args, envs));
+        CF_EXPECT(CrosvmCommand(request, uid, vm_op, subcmd_args, envs));
     SubprocessOptions options;
     CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
     interrupt_lock.unlock();
@@ -148,8 +159,8 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
   }
   cvd_common::Args CmdList() const override {
     cvd_common::Args cmd_list;
-    cmd_list.reserve(crosvm_operations_.size());
-    for (const auto& [op, _] : crosvm_operations_) {
+    cmd_list.reserve(vm_operations_.size());
+    for (const auto& [op, _] : vm_operations_) {
       cmd_list.push_back(op);
     }
     return cmd_list;
@@ -157,10 +168,9 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
 
  private:
   Result<cvd::Response> HandleHelp(const SharedFD& client_stderr,
-                                   const std::string& crosvm_op) {
-    CF_EXPECT(Contains(crosvm_operations_, crosvm_op));
-    std::string help_message =
-        ConcatToString(crosvm_operations_.at(crosvm_op), "\n");
+                                   const std::string& vm_op) {
+    CF_EXPECT(Contains(vm_operations_, vm_op));
+    std::string help_message = ConcatToString(vm_operations_.at(vm_op), "\n");
     CF_EXPECT(WriteAll(client_stderr, help_message) == help_message.size(),
               "Failed to write the help message");
     cvd::Response response;
@@ -169,10 +179,10 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
     return response;
   }
 
-  Result<Command> NonHelpCommand(const RequestWithStdio& request,
-                                 const uid_t uid, const std::string& crosvm_op,
-                                 const cvd_common::Args& subcmd_args,
-                                 const cvd_common::Envs& envs) {
+  Result<Command> CrosvmCommand(const RequestWithStdio& request,
+                                const uid_t uid, const std::string& crosvm_op,
+                                const cvd_common::Args& subcmd_args,
+                                const cvd_common::Envs& envs) {
     const auto& selector_opts =
         request.Message().command_request().selector_opts();
     const auto selector_args = cvd_common::ConvertToArgs(selector_opts.args());
@@ -208,13 +218,13 @@ class CvdCrosVmCommandHandler : public CvdServerHandler {
   SubprocessWaiter& subprocess_waiter_;
   std::mutex interruptible_;
   bool interrupted_ = false;
-  std::unordered_map<std::string, const char*> crosvm_operations_;
+  std::unordered_map<std::string, const char*> vm_operations_;
 };
 
 fruit::Component<fruit::Required<InstanceManager, SubprocessWaiter>>
-CvdCrosVmComponent() {
+CvdVmControlComponent() {
   return fruit::createComponent()
-      .addMultibinding<CvdServerHandler, CvdCrosVmCommandHandler>();
+      .addMultibinding<CvdServerHandler, CvdVmControlCommandHandler>();
 }
 
 }  // namespace cuttlefish

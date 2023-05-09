@@ -115,7 +115,6 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(CvdAcloudComponent)
       .install(CvdCmdlistComponent)
       .install(CommandSequenceExecutorComponent)
-      .install(CvdCrosVmComponent)
       .install(cvdCommandComponent)
       .install(CvdDevicePowerComponent)
       .install(CvdDisplayComponent)
@@ -128,6 +127,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(cvdShutdownComponent)
       .install(CvdStartCommandComponent)
       .install(cvdVersionComponent)
+      .install(CvdVmControlComponent)
       .install(DemoMultiVdComponent)
       .install(LoadConfigsComponent);
 }
