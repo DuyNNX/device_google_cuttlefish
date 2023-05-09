@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d1c5b9_3a098b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-09T14:29:28Z",
+      "side": 1,
+      "message": "@jaeman@google.com IIRC, you tried HCI line discipline approach before, was there any error at the moment?",
+      "revId": "603efbf4b56d76ac65deca106c54a57514e5634c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
