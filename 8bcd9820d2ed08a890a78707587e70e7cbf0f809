@@ -16,6 +16,23 @@
       "message": "Tested in reference to latest QEMU branch:\n\nhttps://gitlab.freedesktop.org/gurchetansingh/qemu-gfxstream/-/commits/qemu-gfxstream-3",
       "revId": "8bcd9820d2ed08a890a78707587e70e7cbf0f809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e10b60_96eb6316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-05-10T15:56:08Z",
+      "side": 1,
+      "message": "breaks Cuttlefish graphics tests for some reasoning, investigating..",
+      "revId": "8bcd9820d2ed08a890a78707587e70e7cbf0f809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
