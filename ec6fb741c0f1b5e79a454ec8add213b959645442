@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b597bf_a8b655d7",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-10T22:25:10Z",
+      "side": 1,
+      "message": "`PR_SCHED_CORE` is in [`uapi/linux/prctl.h`](https://cs.android.com/android/platform/superproject/+/master:external/kernel-headers/original/uapi/linux/prctl.h;l\u003d265;drc\u003d25dc33888fee133f4110448815269a39aea01507) but is missing from the [musl](https://cs.android.com/android/platform/superproject/+/master:external/musl/include/sys/prctl.h;drc\u003daa3bab6ce48d4e210ba3a86fed62e589df789ff4) and [glibc](https://cs.android.com/android/platform/superproject/+/master:prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/include/x86_64-linux-gnu/sys/prctl.h;l\u003d22;drc\u003d33581f7b65a5545e9ad836bab9495e95a59c63bf) `sys/prctl.h`. Is there another place to get this from, or should we continue to rely on `#ifndef`ing everything?\n\nThough the glibc one seems to get `linux/prctl.h` from [libcap](https://cs.android.com/android/platform/superproject/+/refs/heads/master:external/libcap/libcap/include/uapi/linux/prctl.h;l\u003d1;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) for some reason if the cs.android.com cross references are correct.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "ec6fb741c0f1b5e79a454ec8add213b959645442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
