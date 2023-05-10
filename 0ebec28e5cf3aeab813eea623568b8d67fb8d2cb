@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fe306c_c06ded4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-10T20:56:45Z",
+      "side": 1,
+      "message": "Qemu should already have snapshot feature, but cuttlefish doesn\u0027t support it yet. The snapshot command/interface in Qemu is different than Crosvm and I think that part of code has to be added/re-written for Qemu.\n\nAnd the cuttlefish process snapshot could be re-used/shared between Crosvm and Qemu.",
+      "revId": "0ebec28e5cf3aeab813eea623568b8d67fb8d2cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
