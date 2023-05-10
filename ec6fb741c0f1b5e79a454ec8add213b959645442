@@ -22,6 +22,30 @@
       },
       "revId": "ec6fb741c0f1b5e79a454ec8add213b959645442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1328a463_e26434e1",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-05-10T22:59:45Z",
+      "side": 1,
+      "message": "I think the `#ifdef` is fine until the userspace headers catch up.",
+      "parentUuid": "40b597bf_a8b655d7",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "ec6fb741c0f1b5e79a454ec8add213b959645442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
