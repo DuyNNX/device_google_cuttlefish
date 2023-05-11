@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b736bc_5c96d09b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T23:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace373d9_8dab2ec2",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "091d736e_7ab0af54",
@@ -261,6 +279,24 @@
       "side": 1,
       "message": "This is the directory for device_fetch_artifacts_dir , I\u0027ll need to rename it to avoid confusion and I\u0027ll update the comment",
       "parentUuid": "a2763cba_3493ed33",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41782ecf_9bd597cb",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T23:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13267128_4026de1c",
       "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
