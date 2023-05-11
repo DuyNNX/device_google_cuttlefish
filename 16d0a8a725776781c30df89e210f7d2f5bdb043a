@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47172967_35bcb3ad",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T22:01:25Z",
+      "side": 1,
+      "message": "If the directory is to store the artifacts, could we name it as `host_artifacts_dir` or so?",
+      "parentUuid": "ff7a7496_d4698672",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21ab1c73_e268b9c1",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "I used these flag for local debugging , If you see they\u0027re not helpful for end user they can be removed .\nBut I\u0027m wondering about the best way to keep detailed logs in the code without adding and removing them every time you need more info",
       "parentUuid": "a08a93c4_cd3e6f7a",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280c2826_dc1adca9",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T22:01:25Z",
+      "side": 1,
+      "message": "Here are what Cody said:\n```\nso if you start the cvd server with the environment variable ANDROID_LOG_TAGS\u003d*:vit should do everything as verbose\ndescription of that variable here\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:system/libbase/include/android-base/logging.h;l\u003d142;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176\nand implementation here\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:system/libbase/logging.cpp;l\u003d359;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176\n```\n\nThe server logger is:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/logger.h",
+      "parentUuid": "7aba0d02_fd850366",
       "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
