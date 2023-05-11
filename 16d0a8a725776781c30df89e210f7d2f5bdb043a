@@ -142,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d5a353_3d1f5fed",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T23:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253c2767_0e992ed3",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e027b816_73c4c02c",
@@ -244,6 +262,24 @@
       "side": 1,
       "message": "Here are what Cody said:\n```\nso if you start the cvd server with the environment variable ANDROID_LOG_TAGS\u003d*:vit should do everything as verbose\ndescription of that variable here\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:system/libbase/include/android-base/logging.h;l\u003d142;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176\nand implementation here\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:system/libbase/logging.cpp;l\u003d359;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176\n```\n\nThe server logger is:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/logger.h",
       "parentUuid": "7aba0d02_fd850366",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cce7b2_e0c8b9bd",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T23:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280c2826_dc1adca9",
       "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
