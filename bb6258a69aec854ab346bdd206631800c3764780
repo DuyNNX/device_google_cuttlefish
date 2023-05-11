@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de1d4fd_1b3e3521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T17:46:57Z",
+      "side": 1,
+      "message": "This CL is replaced with \nhttps://googleplex-android-review.git.corp.google.com/c/device/google/cuttlefish/+/23175240\n\nsince it reference internal branches  due to compatibility limitation issue",
+      "revId": "bb6258a69aec854ab346bdd206631800c3764780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
