@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff7a7496_d4698672",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:28:48Z",
+      "side": 1,
+      "message": "this directory is intended to hold the fetch_cvd artifacts for each instance and will be used as input parameter for system_image_dir flag later",
+      "parentUuid": "091d736e_7ab0af54",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21ab1c73_e268b9c1",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-11T20:47:23Z",
       "side": 1,
       "message": "As we\u0027ve decide to make `cvd server` per-user, I guess client_uid could be replaced with `getuid()`",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253c2767_0e992ed3",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:28:48Z",
+      "side": 1,
+      "message": "glad you brought that out , I had a TODO about this part in lne 288\nI\u0027ll update the code to follow this recommendation",
+      "parentUuid": "21ab1c73_e268b9c1",
       "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3a93f52_20f051e8",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:28:48Z",
+      "side": 1,
+      "message": "It should be renamed to instance_index , I\u0027m simply using the instance index in the devices array .",
+      "parentUuid": "e027b816_73c4c02c",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a08a93c4_cd3e6f7a",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aba0d02_fd850366",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:28:48Z",
+      "side": 1,
+      "message": "I used these flag for local debugging , If you see they\u0027re not helpful for end user they can be removed .\nBut I\u0027m wondering about the best way to keep detailed logs in the code without adding and removing them every time you need more info",
+      "parentUuid": "a08a93c4_cd3e6f7a",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2763cba_3493ed33",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
@@ -99,6 +171,24 @@
       "writtenOn": "2023-05-11T20:47:23Z",
       "side": 1,
       "message": "Is this home directory for runtime files or images? If for runtime files, why would we need `num_devices` directories at the moment where we use `--system_image_dir` with one `launcher` command? If for `images`, I guess, line 307 could be more clarified.",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13267128_4026de1c",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:28:48Z",
+      "side": 1,
+      "message": "This is the directory for device_fetch_artifacts_dir , I\u0027ll need to rename it to avoid confusion and I\u0027ll update the comment",
+      "parentUuid": "a2763cba_3493ed33",
       "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
