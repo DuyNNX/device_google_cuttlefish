@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8fe42f_ee572a6c",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T23:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47172967_35bcb3ad",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21ab1c73_e268b9c1",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "It should be renamed to instance_index , I\u0027m simply using the instance index in the devices array .",
       "parentUuid": "e027b816_73c4c02c",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f87d2df_627b8b74",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T23:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a93f52_20f051e8",
       "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
