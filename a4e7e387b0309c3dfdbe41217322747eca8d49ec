@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8efcf4_5c3dd719",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T22:28:10Z",
+      "side": 1,
+      "message": "We don\u0027t need `cvd acloud translator --opt-out` here as we use `acloud-dev`. `acloud` is an alias (symbolic link) to `cvd`. `cvd` sees the `argv[0]` and see if it is `acloud` or not.\n\nHowever, `acloud-dev` is, I think, an actual python script that does not go through `cvd`.",
+      "revId": "a4e7e387b0309c3dfdbe41217322747eca8d49ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
