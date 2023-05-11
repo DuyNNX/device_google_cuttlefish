@@ -16,6 +16,24 @@
       "message": "I guess either `launch_home` or `home_dir` is not necessary.",
       "revId": "44b5a2cd9be28616b7ac0c6757914756a1b01f05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566905a8_6f72b6bc",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:21:10Z",
+      "side": 1,
+      "message": "I think home_dir name is bit confusing , I should rename it to device_fetch_dir .",
+      "parentUuid": "cf011b25_9764662d",
+      "revId": "44b5a2cd9be28616b7ac0c6757914756a1b01f05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
