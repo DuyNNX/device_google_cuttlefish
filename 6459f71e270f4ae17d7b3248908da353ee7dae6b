@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d81fcc6_581da5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-11T06:26:41Z",
+      "side": 1,
+      "message": "This change is to deliver instance_name information to openwrt instance. It\u0027s used for changing the directory of `/www/cgi-bin/*`, `/www/luci-static/*` and `/www/index.html`.",
+      "revId": "6459f71e270f4ae17d7b3248908da353ee7dae6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
