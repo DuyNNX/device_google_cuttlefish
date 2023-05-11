@@ -16,6 +16,24 @@
       "message": "No new builds for this feature",
       "revId": "c4b6318bbfa7304707c2d8647e39ad3bc9c7c64b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af994969_ea94d918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-05-11T17:17:43Z",
+      "side": 1,
+      "message": "Could you elaborate on why? The 16K variant would require a kernel compiled with 16K page size, so we can\u0027t really bring up 16K support on cuttlefish without creating a new build target.",
+      "parentUuid": "9302c1c5_d4fb4705",
+      "revId": "c4b6318bbfa7304707c2d8647e39ad3bc9c7c64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
