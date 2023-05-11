@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45e93dc_3a26e665",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-11T23:54:11Z",
+      "side": 1,
+      "message": "Some of the comments in this file seem a bit redundant.\n\nConsidering only the following line,\n```\nstd::string GenerateParentDirectory(const uid_t uid) {\n```\nIs the comment providing any additional information, other than being the other described in English rather than C++?\n```\n// Generates a parent directory path using the given UID.\n```\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Comments)\n\n\u003e while comments are very important, the best code is self-documenting.\n\nSimilar [applies](https://google.github.io/styleguide/cppguide.html#Implementation_Comments) for comments like\n```\n  // Returns the resulting string.\n  return home_dir;\n```\n\u003e In your implementation you should have comments in tricky, non-obvious, interesting, or important parts of your code.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "1b787d45e56836f7e7cb4481f3ff101c48ef2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301079a2_fd1ea5b2",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-11T23:54:11Z",
+      "side": 1,
+      "message": "Please use `int64_t` rather than `long long`, here and in `GenerateHomeDirectoryName`.\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Integer_Types):\n\n\u003e The standard library header `\u003ccstdint\u003e` defines types like `int16_t`, `uint32_t`, `int64_t`, etc. You should always use those in preference to `short`, `unsigned long long` and the like, when you need a guarantee on the size of an integer. Of the built-in integer types, only `int` should be used. When appropriate, you are welcome to use standard type aliases like `size_t` and `ptrdiff_t`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 71,
+        "endLine": 58,
+        "endChar": 80
+      },
+      "revId": "1b787d45e56836f7e7cb4481f3ff101c48ef2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555e3e87_61385a14",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-11T23:54:11Z",
+      "side": 1,
+      "message": "This could be\n```\nint num_devices \u003d cvd_flags.fetch_cvd_flags.instances.size();\nCF_EXPECT_GT(num_devices, 0, \"No instances to load\");\n```\n[Other sample uses](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/display/main.cpp;l\u003d160;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176)",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 5
+      },
+      "revId": "1b787d45e56836f7e7cb4481f3ff101c48ef2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
