@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c294dd3_d456e75c",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T22:02:39Z",
+      "side": 1,
+      "message": "As we discussed, please make symbolic link from this value to the cvd-server-created home directory.",
+      "parentUuid": "924e4204_c542ff5b",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4748bbda_4ee312cd",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
