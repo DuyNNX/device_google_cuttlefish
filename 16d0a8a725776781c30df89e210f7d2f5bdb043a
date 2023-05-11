@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace373d9_8dab2ec2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:47:23Z",
+      "side": 1,
+      "message": "I think commit message is too long.",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ab1c73_e268b9c1",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:47:23Z",
+      "side": 1,
+      "message": "As we\u0027ve decide to make `cvd server` per-user, I guess client_uid could be replaced with `getuid()`",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e027b816_73c4c02c",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:47:23Z",
+      "side": 1,
+      "message": "`instance_num` might be a bit confusing; I guess this doesn\u0027t look like the instance number unique across the system, mapped to the vsock cid.",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08a93c4_cd3e6f7a",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:47:23Z",
+      "side": 1,
+      "message": "Most `LOG(INFO)` here and below may be too verbose for `INFO`. I am not 100% sure if this would be shown up in the `stderr` of the client.",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2763cba_3493ed33",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:47:23Z",
+      "side": 1,
+      "message": "Is this home directory for runtime files or images? If for runtime files, why would we need `num_devices` directories at the moment where we use `--system_image_dir` with one `launcher` command? If for `images`, I guess, line 307 could be more clarified.",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
