@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aef3eba_d906cf4b",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-11T23:57:07Z",
+      "side": 1,
+      "message": "nit: `TODO(moelsherif)`\n\n[Style guide entry](https://google.github.io/styleguide/cppguide.html#TODO_Comments)",
+      "range": {
+        "startLine": 308,
+        "startChar": 11,
+        "endLine": 308,
+        "endChar": 15
+      },
+      "revId": "3c55824405b46b81d83e2c05262cd53bb035a684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
