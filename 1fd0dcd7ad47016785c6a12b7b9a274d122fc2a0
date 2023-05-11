@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2535125d_0a27590f",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-11T23:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a31be6_febf5a3b",
+      "range": {
+        "startLine": 73,
+        "startChar": 45,
+        "endLine": 73,
+        "endChar": 77
+      },
+      "revId": "1fd0dcd7ad47016785c6a12b7b9a274d122fc2a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13d9ff2f_11c460ea",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-11T07:18:29Z",
       "side": 1,
       "message": "How about changing these lines to\n\n```\nArrayList\u003cString\u003e fullCommand \u003d new ArrayList\u003cString\u003e();\nfullCommand.add(runner.getHostBinaryPath(CVD_ENV_BINARY_BASENAME));\nfullCommand.add(\"cvd-1\");\n...\nfullCommand.add(...);\nfullCommand.addAll(Arrays.asList(command))\n```\n\nTo show directly how command line is built.",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "1fd0dcd7ad47016785c6a12b7b9a274d122fc2a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebff1915_d17c6218",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-11T23:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d9ff2f_11c460ea",
       "range": {
         "startLine": 102,
         "startChar": 8,
