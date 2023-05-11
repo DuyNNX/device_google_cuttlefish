@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "091d736e_7ab0af54",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:49:28Z",
+      "side": 1,
+      "message": "Where do you intend to use this directory? The image files (and host tools), the runtime files, or both? \n\n`HOME` has been generally used for runtime files (even though in many scenarios, we use it also for the tools and image files). It\u0027s not clear to me that if this is also for the runtime files. I don\u0027t see a reason that `cvd load` should maintain the runtime directory, either.",
+      "revId": "16d0a8a725776781c30df89e210f7d2f5bdb043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21ab1c73_e268b9c1",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
