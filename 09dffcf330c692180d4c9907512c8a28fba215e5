@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e135144_3ca25a53",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:51:08Z",
+      "side": 1,
+      "message": "Can we leave this to `cvd server`?",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4748bbda_4ee312cd",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:51:08Z",
+      "side": 1,
+      "message": "What\u0027s the intention of making the environment variable\u0027s value empty as opposed to simply unsetting it?",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
