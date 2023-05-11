@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf011b25_9764662d",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-11T20:50:29Z",
+      "side": 1,
+      "message": "I guess either `launch_home` or `home_dir` is not necessary.",
+      "revId": "44b5a2cd9be28616b7ac0c6757914756a1b01f05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
