@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "924e4204_c542ff5b",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:20:10Z",
+      "side": 1,
+      "message": "I\u0027m assuming you mean the HOME flag.\nwhat will be the default location if cvd load didn\u0027t assign the HOME value ?\nI was trying to assure seamless experience for the user when it comes to debugging for each cvd load launch",
+      "parentUuid": "4e135144_3ca25a53",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4748bbda_4ee312cd",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-11T20:51:08Z",
       "side": 1,
       "message": "What\u0027s the intention of making the environment variable\u0027s value empty as opposed to simply unsetting it?",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f62634_fe16575b",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-11T21:20:10Z",
+      "side": 1,
+      "message": "I had a discussion yesterday with cody about the proper environment flags assignment, he recommended setting this one to empty value.\nplease correct me schuffelen@google.com if I misunderstood this part",
+      "parentUuid": "4748bbda_4ee312cd",
       "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
