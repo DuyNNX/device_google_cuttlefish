@@ -943,8 +943,11 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_wmediumd_config(FLAGS_wmediumd_config);
 
   // netsim flags allow all radios or selecting a specific radio
-  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt;
-  bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
+  // NOTE: For testing purpose. --netsim_bt=false is set for every Cuttlefish
+  // invocation within Oxygen in b/256161931. Ignore the flag to run
+  // v2/pandora-prod-team/{avatar,pts-bot} on Cuttlefish with netsim enabled.
+  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt || true;
+  bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt || true;
 
   // crosvm should create fifos for Bluetooth
   tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth || is_bt_netsim);
