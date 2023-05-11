@@ -52,6 +52,24 @@
       "parentUuid": "af994969_ea94d918",
       "revId": "c4b6318bbfa7304707c2d8647e39ad3bc9c7c64b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfecae3_25cd8879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-05-11T17:51:17Z",
+      "side": 1,
+      "message": "Agree that this duplicates a significant chunk of work. Though it\u0027s not \"just a boot.img\". We would also need to produce a vendor_boot.img which contains a ramdisk, vendor_dlkm.img and system_dlkm.img. We could potentially use the --kernel_path and --initramfs_path option, which will correctly repack all of the mentioned images. But we still need 16K kernel image and ramdisk image though. Maybe add a separate target that only builds the kernel and ramdisk?",
+      "parentUuid": "f1640f97_67d20e94",
+      "revId": "c4b6318bbfa7304707c2d8647e39ad3bc9c7c64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
