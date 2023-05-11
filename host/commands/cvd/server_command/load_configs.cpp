@@ -40,6 +40,43 @@ namespace cuttlefish {
 
 namespace {
 
+// Generates a parent directory path using the given UID.
+std::string GenerateParentDirectory() {
+  const uid_t uid = getuid();
+  // Prefix for the parent directory.
+  constexpr char kParentDirPrefix[] = "/tmp/cvd/";
+  std::stringstream ss;
+
+  // Constructs the full directory path.
+  ss << kParentDirPrefix << uid << "/";
+
+  // Returns the directory path as a string.
+  return ss.str();
+}
+
+// Generates a device directory name using the given client UID, time, and
+// instance number.
+std::string GenerateHostArtifactsDirectoryName(long long time,
+                                        int instance_index) {
+  // Concatenates the string using GenerateParentDirectory and std::to_string.
+  std::string host_artifacts_dir = GenerateParentDirectory() +
+                         std::to_string(time) + "_" +
+                         std::to_string(instance_index) + "/";
+
+  // Returns the resulting string.
+  return host_artifacts_dir;
+}
+
+// Generates a home directory name using the given client UID and time .
+std::string GenerateHomeDirectoryName(long long time) {
+  // Concatenates the string using GenerateParentDirectory and std::to_string.
+  std::string home_dir =
+      GenerateParentDirectory() + std::to_string(time) + "_home/";
+
+  // Returns the resulting string.
+  return home_dir;
+}
+
 using DemoCommandSequence = std::vector<RequestWithStdio>;
 
 }  // namespace
@@ -239,8 +276,44 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto cvd_flags =
         CF_EXPECT(ParseCvdConfigs(json_configs), "parsing json configs failed");
 
+    // return if the length of fetch_cvd_flags.instances is 0
+    int num_devices = cvd_flags.fetch_cvd_flags.instances.size();
+    if (num_devices == 0) {
+      LOG(ERROR) << "No instances to load";
+      return {};
+    }
+
     std::vector<cvd::Request> req_protos;
 
+    const auto& client_env = request.Message().command_request().env();
+
+    auto time = std::chrono::system_clock::now().time_since_epoch().count();
+    // set the home directory for each device
+    for (int instance_index = 0; instance_index < num_devices; instance_index++) {
+      cvd_flags.fetch_cvd_flags.instances[instance_index].host_artifacts_dir =
+          GenerateHostArtifactsDirectoryName(time, instance_index);
+      LOG(INFO) << "Home directory for device " << instance_index << " is "
+                << cvd_flags.fetch_cvd_flags.instances[instance_index].host_artifacts_dir;
+    }
+
+    for (const auto& device : cvd_flags.fetch_cvd_flags.instances) {
+      auto& mkdir_cmd = *req_protos.emplace_back().mutable_command_request();
+      *mkdir_cmd.mutable_env() = client_env;
+      mkdir_cmd.add_args("cvd");
+      mkdir_cmd.add_args("mkdir");
+      mkdir_cmd.add_args("-p");
+      mkdir_cmd.add_args(device.host_artifacts_dir);
+    }
+    // Create the launch home directory
+    std::string launch_home_dir = GenerateHomeDirectoryName(time);
+    auto& mkdir_cmd = *req_protos.emplace_back().mutable_command_request();
+    *mkdir_cmd.mutable_env() = client_env;
+    mkdir_cmd.add_args("cvd");
+    mkdir_cmd.add_args("mkdir");
+    mkdir_cmd.add_args("-p");
+    mkdir_cmd.add_args(launch_home_dir);
+
+    // Handle the launch command
     auto& launch_cmd = *req_protos.emplace_back().mutable_command_request();
     launch_cmd.set_working_directory(
         request.Message().command_request().working_directory());
