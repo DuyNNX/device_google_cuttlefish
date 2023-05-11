@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9302c1c5_d4fb4705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-05-11T16:08:21Z",
+      "side": 1,
+      "message": "No new builds for this feature",
+      "revId": "c4b6318bbfa7304707c2d8647e39ad3bc9c7c64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
