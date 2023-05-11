@@ -129,6 +129,13 @@ sudo chroot /mnt/image /usr/bin/apt install -y libvulkan1 -t bullseye-backports
 # use the EGL API on GCE instances without a GPU.
 sudo chroot /mnt/image /usr/bin/apt install -y libwayland-server0 -t bullseye-backports
 
+sudo chroot /mnt/image bash -c '/usr/bin/cat <<EOF > /etc/security/limits.d/increased_cuttlefish_nofile_limits.conf
+# Cuttlefish with GPU passthrough will use additional file descriptors on the host
+# for Gralloc buffers.
+* hard nofile 8192
+* soft nofile 8192
+EOF'
+
 # Clean up the builder's version of resolv.conf
 sudo rm /mnt/image/etc/resolv.conf
 
