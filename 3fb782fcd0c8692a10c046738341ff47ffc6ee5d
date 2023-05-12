@@ -22,6 +22,30 @@
       },
       "revId": "3fb782fcd0c8692a10c046738341ff47ffc6ee5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9aba76_3b8ffb6e",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-12T21:31:17Z",
+      "side": 1,
+      "message": "Thank you for the code review!\n\nIf any, I guess we perhaps look into somewhere here:\n\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:system/libbase/\n\nI could not find one.",
+      "parentUuid": "449e29c7_6bb7504b",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 26
+      },
+      "revId": "3fb782fcd0c8692a10c046738341ff47ffc6ee5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
