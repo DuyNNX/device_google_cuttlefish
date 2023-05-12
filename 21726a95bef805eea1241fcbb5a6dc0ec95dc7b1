@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bffeb01_ced14cb7",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-12T19:12:22Z",
+      "side": 1,
+      "message": "nit: \n\nThis could be:\n\n```\nstd::vector\u003cstd::string\u003e tokens{\"--system_image_dir\u003d\"};\nstd::transform(configs.begin(), configs.end(), std::back_inserter(tokens),\n    [](const FetchCvdDeviceConfigs\u0026 config) {\n        return config.host_artifactcs_dir;\n    });\nreturn android::base::Join(tokens, \",\");\n```",
+      "revId": "21726a95bef805eea1241fcbb5a6dc0ec95dc7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
