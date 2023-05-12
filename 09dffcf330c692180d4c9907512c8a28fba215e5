@@ -105,6 +105,24 @@
       "parentUuid": "4748bbda_4ee312cd",
       "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f445789d_95797500",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-12T00:04:15Z",
+      "side": 1,
+      "message": "If I said \"empty string\" that was a mistake, unset seems better. In the place that [`ANDROID_PRODUCT_OUT` is used](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d686;drc\u003d368b44aaa300475a9162961fb4e8a77b41e0991a) it relies on [`StringFromEnv`](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/common/libs/utils/environment.cpp;l\u003d32;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) which uses [`getenv`](https://man7.org/linux/man-pages/man3/getenv.3.html), which does make a distinction between unset and empty string values. In this case we want `StringFromEnv` to use the fallback, so we want `getenv` to return `NULL`, so it should be unset.",
+      "parentUuid": "f0f62634_fe16575b",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
