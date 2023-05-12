@@ -141,6 +141,24 @@
       "parentUuid": "f445789d_95797500",
       "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55aea238_534e0efa",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-12T01:28:00Z",
+      "side": 1,
+      "message": "At patchset 4 it\u0027s now not unset, it\u0027s inherited from the parent. The map is initially defined as\n```\n*launch_cmd.mutable_env() \u003d client_env;\n```\nTo unset it from this state, it needs `erase(key)`.",
+      "parentUuid": "3a5daeb0_1eb2ca87",
+      "revId": "09dffcf330c692180d4c9907512c8a28fba215e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
