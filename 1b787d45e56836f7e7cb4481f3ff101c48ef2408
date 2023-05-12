@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "265d4d42_bb3991aa",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-12T00:29:33Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "b45e93dc_3a26e665",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "1b787d45e56836f7e7cb4481f3ff101c48ef2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "301079a2_fd1ea5b2",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8479f286_8c4f6f78",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-12T00:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "301079a2_fd1ea5b2",
+      "range": {
+        "startLine": 58,
+        "startChar": 71,
+        "endLine": 58,
+        "endChar": 80
+      },
+      "revId": "1b787d45e56836f7e7cb4481f3ff101c48ef2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "555e3e87_61385a14",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-11T23:54:11Z",
       "side": 1,
       "message": "This could be\n```\nint num_devices \u003d cvd_flags.fetch_cvd_flags.instances.size();\nCF_EXPECT_GT(num_devices, 0, \"No instances to load\");\n```\n[Other sample uses](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/display/main.cpp;l\u003d160;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176)",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 5
+      },
+      "revId": "1b787d45e56836f7e7cb4481f3ff101c48ef2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ceeb274_95cb41b6",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-12T00:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "555e3e87_61385a14",
       "range": {
         "startLine": 278,
         "startChar": 4,
