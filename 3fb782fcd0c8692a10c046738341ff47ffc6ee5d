@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449e29c7_6bb7504b",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-05-12T21:19:07Z",
+      "side": 1,
+      "message": "I was curious of the android project has something like boost::bimap ( where you\u0027ve bidirectional map instead of reversing repeated tables !!\n\nAs discussed in person , this feature seems not part of android libs and neither boost integration",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 26
+      },
+      "revId": "3fb782fcd0c8692a10c046738341ff47ffc6ee5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
