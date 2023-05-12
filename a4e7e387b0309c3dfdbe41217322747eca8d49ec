@@ -34,6 +34,24 @@
       "parentUuid": "4c8efcf4_5c3dd719",
       "revId": "a4e7e387b0309c3dfdbe41217322747eca8d49ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1c5cad_802cd080",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-05-12T02:34:23Z",
+      "side": 1,
+      "message": "Acloud calls `cvd start`. Letting it call `launch_cvd` is better, but we cannot because cvd server can\u0027t manage launch_cvd instances.",
+      "parentUuid": "d3bf466a_48b6d60e",
+      "revId": "a4e7e387b0309c3dfdbe41217322747eca8d49ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

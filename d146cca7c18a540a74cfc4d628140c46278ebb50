@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c4f351_e14fac53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-05-12T02:34:23Z",
+      "side": 1,
+      "message": "link",
+      "range": {
+        "startLine": 7,
+        "startChar": 97,
+        "endLine": 7,
+        "endChar": 101
+      },
+      "revId": "d146cca7c18a540a74cfc4d628140c46278ebb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
