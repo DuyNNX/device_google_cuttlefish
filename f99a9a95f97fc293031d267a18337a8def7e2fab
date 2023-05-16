@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17660f92_1334659c",
+        "filename": "host/commands/assemble_cvd/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-16T02:51:10Z",
+      "side": 1,
+      "message": "Can we swap lines 28 and 29?",
+      "revId": "f99a9a95f97fc293031d267a18337a8def7e2fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
