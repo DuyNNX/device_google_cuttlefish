@@ -16,6 +16,24 @@
       "message": "Can we swap lines 28 and 29?",
       "revId": "f99a9a95f97fc293031d267a18337a8def7e2fab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441f0fff_634c27a4",
+        "filename": "host/commands/assemble_cvd/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-16T06:23:50Z",
+      "side": 1,
+      "message": "Thanks, fixed in aosp/2580872.",
+      "parentUuid": "17660f92_1334659c",
+      "revId": "f99a9a95f97fc293031d267a18337a8def7e2fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
