@@ -22,6 +22,7 @@
 #include <cstring>
 #include <functional>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -31,9 +32,43 @@
 #include <vector>
 
 #include <android-base/logging.h>
+#include <android-base/parsebool.h>
 #include <android-base/strings.h>
 
+#include "common/libs/utils/result.h"
+
 namespace cuttlefish {
+namespace {
+
+template <typename T>
+std::string VectorToString(const std::vector<T>& value,
+                           std::function<std::string(T)> converter) {
+  std::stringstream ss;
+  for (int i = 0; i < value.size(); ++i) {
+    if (i != 0) {
+      ss << ",";
+    }
+    ss << converter(value[i]);
+  }
+  return ss.str();
+}
+
+// android::base::Split will return a result of length 1 with a value of empty
+// string if given an empty string.
+// This version allows detecting the difference between a string with any value
+// and a string with no value.
+// (ie "" -> result.size() == 0, "test" -> result.size() == 1)
+std::vector<std::string> EmptyAwareSplit(const std::string& str,
+                                         const std::string& delimiters) {
+  std::vector<std::string> result;
+  if (str.empty()) {
+    return result;
+  } else {
+    return android::base::Split(str, delimiters);
+  }
+}
+
+}  // namespace
 
 std::ostream& operator<<(std::ostream& out, const FlagAlias& alias) {
   switch (alias.mode) {
@@ -130,6 +165,16 @@ static bool LikelyFlag(const std::string& next_arg) {
 
 std::string BoolToString(bool val) {
   return val ? "true" : "false";
+}
+
+Result<bool> ParseBool(const std::string& value, const std::string& name) {
+  auto result = android::base::ParseBool(value);
+  CF_EXPECT(result != android::base::ParseBoolResult::kError,
+            "Failed to parse value \"" << value << "\" for " << name);
+  if (result == android::base::ParseBoolResult::kTrue) {
+    return true;
+  }
+  return false;
 }
 
 Flag::FlagProcessResult Flag::Process(
@@ -523,10 +568,56 @@ Flag GflagsCompatFlag(const std::string& name, int32_t& value) {
 
 Flag GflagsCompatFlag(const std::string& name, bool& value) {
   return GflagsCompatBoolFlagBase(name)
-      .Getter([&value]() { return value ? "true" : "false"; })
+      .Getter([&value]() { return BoolToString(value); })
       .Setter([name, &value](const FlagMatch& match) {
         return GflagsCompatBoolFlagSetter(name, value, match);
       });
 };
+
+Flag GflagsCompatFlag(const std::string& name,
+                      std::vector<std::string>& value) {
+  return GflagsCompatFlag(name)
+      .Getter([&value]() {
+        std::function<std::string(std::string)> identity = [](std::string x) {
+          return x;
+        };
+        return VectorToString<std::string>(value, identity);
+      })
+      .Setter([&name, &value](const FlagMatch& match) {
+        std::vector<std::string> str_vals = EmptyAwareSplit(match.value, ",");
+        if (str_vals.empty()) {
+          LOG(ERROR) << "No values given for flag \"" << name << "\"";
+          return false;
+        }
+        value = std::move(str_vals);
+        return true;
+      });
+}
+
+Flag GflagsCompatFlag(const std::string& name, std::vector<bool>& value,
+                      const bool default_value) {
+  return GflagsCompatFlag(name)
+      .Getter([&value]() { return VectorToString<bool>(value, BoolToString); })
+      .Setter([&name, &value, &default_value](const FlagMatch& match) {
+        std::vector<std::string> str_vals = EmptyAwareSplit(match.value, ",");
+        if (str_vals.empty()) {
+          LOG(ERROR) << "No values given for flag \"" << name << "\"";
+          return false;
+        }
+        value = std::vector<bool>(str_vals.size());
+        for (int i = 0; i < str_vals.size(); ++i) {
+          if (str_vals[i].empty()) {
+            value[i] = default_value;
+          }
+          Result<bool> result = ParseBool(str_vals[i], name);
+          if (!result.ok()) {
+            LOG(ERROR) << result.error().Message();
+            return false;
+          }
+          value[i] = result.value();
+        }
+        return true;
+      });
+}
 
 }  // namespace cuttlefish
