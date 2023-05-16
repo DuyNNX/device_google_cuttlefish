@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <sys/mount.h>
 #include <sys/prctl.h>
 
 #include <fstream>
@@ -24,6 +25,18 @@
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <gflags/gflags.h>
+#include <perfetto/base/task_runner.h>
+#include <perfetto/ext/tracing/core/consumer.h>
+#include <perfetto/trace/track_event/process_descriptor.gen.h>
+#include <perfetto/tracing.h>
+#include <protos/perfetto/config/interceptor_config.gen.h>
+#include <protos/perfetto/config/sys_stats/sys_stats_config.gen.h>
+#include "common/libs/utils/contains.h"
+#include "perfetto/config/ftrace/ftrace_config.gen.h"
+#include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/unix_task_runner.h"
+#include "perfetto/ext/tracing/core/trace_packet.h"
+#include "perfetto/ext/tracing/ipc/consumer_ipc_client.h"
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -32,6 +45,7 @@
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/start/filesystem_explorer.h"
 #include "host/commands/start/flag_forwarder.h"
+#include "host/commands/start/trace_categories.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/fetcher_config.h"
 #include "host/libs/config/host_tools_version.h"
@@ -74,6 +88,9 @@ DEFINE_bool(share_sched_core, CF_DEFAULTS_SHARE_SCHED_CORE,
             "Enable sharing cores between Cuttlefish processes.");
 DEFINE_bool(track_host_tools_crc, CF_DEFAULTS_TRACK_HOST_TOOLS_CRC,
             "Track changes to host executables");
+DEFINE_string(
+    trace, CF_DEFAULTS_TRACE,
+    "Produce perfetto trace. Can include \"host\", \"mount\", and/or \"sudo\"");
 
 namespace {
 
@@ -129,8 +146,11 @@ cuttlefish::Subprocess StartAssembler(cuttlefish::SharedFD assembler_stdin,
 }
 
 cuttlefish::Subprocess StartRunner(cuttlefish::SharedFD runner_stdin,
-                            const std::vector<std::string>& argv) {
+                                   const std::vector<std::string>& argv,
+                                   int instance_num) {
   cuttlefish::Command run_cmd(kRunnerBin);
+  run_cmd.AddEnvironmentVariable(cuttlefish::kCuttlefishInstanceEnvVarName,
+                                 std::to_string(instance_num));
   for (const auto& arg : argv) {
     run_cmd.AddParameter(arg);
   }
@@ -322,6 +342,32 @@ bool OverrideBoolArg(std::vector<std::string>& args) {
   return overrided;
 }
 
+class PerfettoConsumer : public perfetto::Consumer {
+ public:
+  void OnConnect() override { LOG(ERROR) << __PRETTY_FUNCTION__; }
+  void OnDisconnect() override { LOG(ERROR) << __PRETTY_FUNCTION__; }
+  void OnTracingDisabled(const std::string&) override {
+    LOG(ERROR) << __PRETTY_FUNCTION__;
+  }
+  void OnTraceData(std::vector<perfetto::TracePacket> data,
+                   bool more) override {
+    LOG(ERROR) << __PRETTY_FUNCTION__ << "/" << data.size() << "/" << more;
+  }
+  void OnDetach(bool) override { LOG(ERROR) << __PRETTY_FUNCTION__; }
+  void OnAttach(bool, const perfetto::TraceConfig&) override {
+    LOG(ERROR) << __PRETTY_FUNCTION__;
+  }
+  void OnTraceStats(bool, const perfetto::TraceStats&) override {
+    LOG(ERROR) << __PRETTY_FUNCTION__;
+  }
+  void OnObservableEvents(const perfetto::ObservableEvents&) override {
+    LOG(ERROR) << __PRETTY_FUNCTION__;
+  }
+  void OnSessionCloned(const OnSessionClonedArgs&) override {
+    LOG(ERROR) << __PRETTY_FUNCTION__;
+  }
+};
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -342,6 +388,99 @@ int main(int argc, char** argv) {
 
   if (FLAGS_share_sched_core) {
     ShareSchedCore();
+  }
+
+  std::vector<std::string> trace_opts = android::base::Split(FLAGS_trace, ",");
+  std::unique_ptr<PerfettoConsumer> perfetto_consumer;
+  std::thread task_runner_thread;
+  std::unique_ptr<perfetto::base::UnixTaskRunner> perfetto_task_runner;
+  std::unique_ptr<perfetto::TracingService::ConsumerEndpoint> perfetto_endpoint;
+  std::unique_ptr<cuttlefish::Subprocess> traced;
+  std::unique_ptr<cuttlefish::Subprocess> traced_probes;
+  if (cuttlefish::Contains(trace_opts, "host")) {
+    traced = std::make_unique<cuttlefish::Subprocess>(
+        cuttlefish::Command(cuttlefish::HostBinaryPath("traced")).Start());
+
+    cuttlefish::WaitForUnixSocket("/tmp/perfetto-consumer", 5);
+    cuttlefish::WaitForUnixSocket("/tmp/perfetto-producer", 5);
+
+    if (cuttlefish::Contains(trace_opts, "mount")) {
+      mount("tracefs", "/sys/kernel/tracing", "tracefs", 0, nullptr);
+    }
+
+    if (cuttlefish::Contains(trace_opts, "sudo")) {
+      cuttlefish::Command traced_probes_cmd("/usr/bin/sudo");
+      traced_probes_cmd.AddParameter(
+          cuttlefish::HostBinaryPath("traced_probes"));
+      traced_probes =
+          std::make_unique<cuttlefish::Subprocess>(traced_probes_cmd.Start());
+    } else {
+      cuttlefish::Command traced_probes_cmd(
+          cuttlefish::HostBinaryPath("traced_probes"));
+      traced_probes =
+          std::make_unique<cuttlefish::Subprocess>(traced_probes_cmd.Start());
+    }
+
+    perfetto_consumer.reset(new PerfettoConsumer());
+    perfetto_task_runner.reset(new perfetto::base::UnixTaskRunner());
+    perfetto_endpoint = perfetto::ConsumerIPCClient::Connect(
+        "/tmp/perfetto-consumer", perfetto_consumer.get(),
+        perfetto_task_runner.get());
+    CHECK(perfetto_endpoint.get())
+        << "perfetto::ConsumerIPCClient::Connect failed";
+    task_runner_thread =
+        std::thread([&perfetto_task_runner]() { perfetto_task_runner->Run(); });
+
+    perfetto::TracingInitArgs args;
+    // args.backends |= perfetto::kInProcessBackend;
+    args.backends |= perfetto::kSystemBackend;
+    perfetto::Tracing::Initialize(args);
+    perfetto::TrackEvent::Register();
+    // perfetto::ConsoleInterceptor::Register();
+    // perfetto::SysStatsDataSource::Register();
+
+    // track_event_cfg.add_enabled_categories("cf");
+    perfetto::TraceConfig cfg;
+    cfg.set_write_into_file(true);
+    cfg.set_file_write_period_ms(100);
+    // cfg.set_output_path("/usr/local/google/home/schuffelen/cf.perfetto-trace");
+    cfg.add_buffers()->set_size_kb(102400);  // Record up to 100 MiB.
+    auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+    ds_cfg->set_name("track_event");
+    auto* cpu_config = cfg.add_data_sources()->mutable_config();
+    cpu_config->set_name("linux.sys_stats");
+    perfetto::protos::gen::SysStatsConfig sys_cfg;
+    sys_cfg.set_vmstat_period_ms(10);
+    cpu_config->set_sys_stats_config_raw(sys_cfg.SerializeAsString());
+
+    auto* ftrace_config = cfg.add_data_sources()->mutable_config();
+    ftrace_config->set_name("linux.ftrace");
+    perfetto::protos::gen::FtraceConfig inner_ftrace_config;
+    inner_ftrace_config.add_ftrace_events("sched/sched_switch");
+    inner_ftrace_config.add_ftrace_events("power/suspend_resume");
+    inner_ftrace_config.add_ftrace_events("sched/sched_wakeup");
+    inner_ftrace_config.add_ftrace_events("sched/sched_wakeup_new");
+    inner_ftrace_config.add_ftrace_events("sched/sched_waking");
+    inner_ftrace_config.add_ftrace_events("sched/sched_process_exit");
+    inner_ftrace_config.add_ftrace_events("sched/sched_process_free");
+    inner_ftrace_config.add_ftrace_events("task/task_newtask");
+    inner_ftrace_config.add_ftrace_events("task/task_rename");
+    inner_ftrace_config.add_ftrace_events("kvm/kvm_entry");
+    inner_ftrace_config.add_ftrace_events("kvm/kvm_exit");
+    inner_ftrace_config.add_ftrace_events("kvm/kvm_guest_fault");
+    ftrace_config->set_ftrace_config_raw(
+        inner_ftrace_config.SerializeAsString());
+
+    // ds_cfg->mutable_interceptor_config()->set_name("console");
+    perfetto::base::ScopedFile fd(
+        open("cf.perfetto-trace", O_CREAT | O_TRUNC | O_RDWR, 0644));
+    CHECK(fd.get() > -1) << "Failed to open output file: " << strerror(errno);
+    perfetto_endpoint->EnableTracing(cfg, std::move(fd));
+
+    perfetto::ProcessTrack process_track = perfetto::ProcessTrack::Current();
+    perfetto::protos::gen::TrackDescriptor desc = process_track.Serialize();
+    desc.mutable_process()->set_process_name("Example");
+    perfetto::TrackEvent::SetTrackDescriptor(process_track, desc);
   }
 
   forwarder.UpdateFlagDefaults();
@@ -405,6 +544,8 @@ int main(int argc, char** argv) {
   setenv("ANDROID_ROOT", cuttlefish::DefaultHostArtifactsPath("").c_str(), /* overwrite */ 0);
 #endif
 
+  TRACE_EVENT_BEGIN("cf", "assemble_cvd");
+
   // SharedFDs are std::move-d in to avoid dangling references.
   // Removing the std::move will probably make run_cvd hang as its stdin never closes.
   auto assemble_proc =
@@ -430,33 +571,56 @@ int main(int argc, char** argv) {
     LOG(DEBUG) << "assemble_cvd exited successfully.";
   }
 
-  std::vector<cuttlefish::Subprocess> runners;
+  TRACE_EVENT_END("cf");
+
+  std::atomic_bool run_cvd_failure = false;
+  std::vector<std::thread> waiting_threads;
   for (const auto& instance_num : *instance_nums) {
-    cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
-    cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
-    std::string instance_num_str = std::to_string(instance_num);
-    setenv(cuttlefish::kCuttlefishInstanceEnvVarName, instance_num_str.c_str(),
-           /* overwrite */ 1);
+    waiting_threads.emplace_back([instance_num, &assembler_output,
+                                  &run_cvd_failure, &forwarder]() {
+      TRACE_EVENT("cf", "run_cvd");
+      cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
+      cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
+      std::string instance_num_str = std::to_string(instance_num);
 
-    auto run_proc = StartRunner(std::move(runner_stdin_out),
-                                forwarder.ArgvForSubprocess(kRunnerBin));
-    runners.push_back(std::move(run_proc));
-    if (cuttlefish::WriteAll(runner_stdin_in, assembler_output) < 0) {
-      int error_num = errno;
-      LOG(ERROR) << "Could not write to run_cvd: " << strerror(error_num);
-      return -1;
-    }
+      auto run_proc =
+          StartRunner(std::move(runner_stdin_out),
+                      forwarder.ArgvForSubprocess(kRunnerBin), instance_num);
+      if (cuttlefish::WriteAll(runner_stdin_in, assembler_output) < 0) {
+        int error_num = errno;
+        LOG(ERROR) << "Could not write to run_cvd: " << strerror(error_num);
+        run_cvd_failure = true;
+        return;
+      }
+      runner_stdin_in->Close();
+      auto run_ret = run_proc.Wait();
+      if (run_ret != 0) {
+        run_cvd_failure = true;
+        LOG(ERROR) << "run_cvd returned " << run_ret;
+      } else {
+        LOG(DEBUG) << "run_cvd exited successfully.";
+      }
+    });
+  }
+  for (auto& thread : waiting_threads) {
+    thread.join();
   }
 
-  bool run_cvd_failure = false;
-  for (auto& run_proc : runners) {
-    auto run_ret = run_proc.Wait();
-    if (run_ret != 0) {
-      run_cvd_failure = true;
-      LOG(ERROR) << "run_cvd returned " << run_ret;
-    } else {
-      LOG(DEBUG) << "run_cvd exited successfully.";
+  if (perfetto_endpoint) {
+    perfetto_endpoint->DisableTracing();
+  }
+  if (perfetto_task_runner) {
+    perfetto_task_runner->Quit();
+    if (task_runner_thread.joinable()) {
+      task_runner_thread.join();
     }
   }
+  if (traced_probes) {
+    traced_probes->Stop();
+  }
+  if (traced) {
+    traced->Stop();
+  }
+
   return run_cvd_failure ? -1 : 0;
 }

@@ -24,6 +24,7 @@ cc_binary {
         "filesystem_explorer.cc",
         "flag_forwarder.cc",
         "main.cc",
+        "trace_categories.cpp",
     ],
     shared_libs: [
         "libext2_blkid",
@@ -40,6 +41,7 @@ cc_binary {
         "libcuttlefish_host_config",
         "libcuttlefish_vm_manager",
         "libgflags",
+        "libperfetto_client_experimental", // libperfetto isn't vendor_available
     ],
     required: [
         "assemble_cvd",
