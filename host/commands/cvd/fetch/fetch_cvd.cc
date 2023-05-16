@@ -30,6 +30,7 @@
 #include <vector>
 
 #include <android-base/logging.h>
+#include <android-base/parsebool.h>
 #include <android-base/strings.h>
 #include <curl/curl.h>
 #include <gflags/gflags.h>
@@ -70,6 +71,8 @@ const std::string USAGE_MESSAGE =
     "\"build_id\" - build \"build_id\" for \"aosp_cf_x86_phone-userdebug\"\n";
 const mode_t RWX_ALL_MODE = S_IRWXU | S_IRWXG | S_IRWXO;
 const bool OVERRIDE_ENTRIES = true;
+const bool DOWNLOAD_IMG_ZIP_DEFAULT = true;
+const bool DOWNLOAD_TARGET_FILES_ZIP_DEFAULT = false;
 
 struct BuildApiFlags {
   std::string api_key = "";
@@ -84,20 +87,33 @@ struct BuildApiFlags {
 #endif
 };
 
+struct FlagVectorInputs {
+  std::vector<std::string> default_build;
+  std::vector<std::string> system_build;
+  std::vector<std::string> kernel_build;
+  std::vector<std::string> boot_build;
+  std::vector<std::string> bootloader_build;
+  std::vector<std::string> otatools_build;
+  std::vector<std::string> host_package_build;
+  std::vector<std::string> boot_artifact;
+  std::vector<bool> download_img_zip;
+  std::vector<bool> download_target_files_zip;
+};
+
 struct BuildSourceFlags {
-  std::string default_build = DEFAULT_BRANCH + "/" + DEFAULT_BUILD_TARGET;
-  std::string system_build = "";
-  std::string kernel_build = "";
-  std::string boot_build = "";
-  std::string bootloader_build = "";
-  std::string otatools_build = "";
-  std::string host_package_build = "";
+  std::string default_build;
+  std::string system_build;
+  std::string kernel_build;
+  std::string boot_build;
+  std::string bootloader_build;
+  std::string otatools_build;
+  std::string host_package_build;
 };
 
 struct DownloadFlags {
-  std::string boot_artifact = "";
-  bool download_img_zip = true;
-  bool download_target_files_zip = false;
+  std::string boot_artifact;
+  bool download_img_zip;
+  bool download_target_files_zip;
 };
 
 struct FetchFlags {
@@ -128,8 +144,7 @@ struct TargetDirectories {
 
 std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
                                  BuildApiFlags& build_api_flags,
-                                 BuildSourceFlags& build_source_flags,
-                                 DownloadFlags& download_flags,
+                                 FlagVectorInputs& flag_vector_inputs,
                                  int& retry_period, std::string& directory) {
   std::vector<Flag> flags;
   flags.emplace_back(
@@ -156,37 +171,40 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
           .Help("Use an out-of-process mechanism to resolve DNS queries"));
 
   flags.emplace_back(
-      GflagsCompatFlag("default_build", build_source_flags.default_build)
+      GflagsCompatFlag("default_build", flag_vector_inputs.default_build)
           .Help("source for the cuttlefish build to use (vendor.img + host)"));
   flags.emplace_back(
-      GflagsCompatFlag("system_build", build_source_flags.system_build)
+      GflagsCompatFlag("system_build", flag_vector_inputs.system_build)
           .Help("source for system.img and product.img"));
   flags.emplace_back(
-      GflagsCompatFlag("kernel_build", build_source_flags.kernel_build)
+      GflagsCompatFlag("kernel_build", flag_vector_inputs.kernel_build)
           .Help("source for the kernel or gki target"));
   flags.emplace_back(
-      GflagsCompatFlag("boot_build", build_source_flags.boot_build)
+      GflagsCompatFlag("boot_build", flag_vector_inputs.boot_build)
           .Help("source for the boot or gki target"));
   flags.emplace_back(
-      GflagsCompatFlag("bootloader_build", build_source_flags.bootloader_build)
+      GflagsCompatFlag("bootloader_build", flag_vector_inputs.bootloader_build)
           .Help("source for the bootloader target"));
   flags.emplace_back(
-      GflagsCompatFlag("otatools_build", build_source_flags.otatools_build)
+      GflagsCompatFlag("otatools_build", flag_vector_inputs.otatools_build)
           .Help("source for the host ota tools"));
   flags.emplace_back(GflagsCompatFlag("host_package_build",
-                                      build_source_flags.host_package_build)
+                                      flag_vector_inputs.host_package_build)
                          .Help("source for the host cvd tools"));
 
   flags.emplace_back(
-      GflagsCompatFlag("boot_artifact", download_flags.boot_artifact)
+      GflagsCompatFlag("boot_artifact", flag_vector_inputs.boot_artifact)
           .Help("name of the boot image in boot_build"));
-  flags.emplace_back(
-      GflagsCompatFlag("download_img_zip", download_flags.download_img_zip)
-          .Help("Whether to fetch the -img-*.zip file."));
+  flags.emplace_back(GflagsCompatFlag("download_img_zip",
+                                      flag_vector_inputs.download_img_zip,
+                                      DOWNLOAD_IMG_ZIP_DEFAULT)
+                         .Help("Whether to fetch the -img-*.zip file."));
   flags.emplace_back(
       GflagsCompatFlag("download_target_files_zip",
-                       download_flags.download_target_files_zip)
+                       flag_vector_inputs.download_target_files_zip,
+                       DOWNLOAD_TARGET_FILES_ZIP_DEFAULT)
           .Help("Whether to fetch the -target_files-*.zip file."));
+
   flags.emplace_back(HelpFlag(flags, USAGE_MESSAGE));
   flags.emplace_back(
       HelpXmlFlag(flags, std::cout, fetch_flags.helpxml, USAGE_MESSAGE));
@@ -195,17 +213,91 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
   return flags;
 }
 
+Result<int> GetNumBuilds(const FlagVectorInputs& inputs) {
+  // lambda needed to share logic between different vector types in inputs
+  auto do_work = [](const auto vector,
+                    std::optional<int>& num_builds) -> Result<void> {
+    if (num_builds.has_value()) {
+      // an empty input vector means the flag was not passed
+      CF_EXPECT(vector.empty() || vector.size() == num_builds.value());
+    } else {
+      if (!vector.empty()) {
+        num_builds = vector.size();
+      }
+    }
+    return {};
+  };
+
+  std::optional<int> num_builds;
+  for (const auto& vector :
+       {inputs.default_build, inputs.system_build, inputs.kernel_build,
+        inputs.boot_build, inputs.bootloader_build, inputs.otatools_build,
+        inputs.host_package_build, inputs.boot_artifact}) {
+    CF_EXPECT(do_work(vector, num_builds));
+  }
+  for (const auto& vector :
+       {inputs.download_img_zip, inputs.download_target_files_zip}) {
+    CF_EXPECT(do_work(vector, num_builds));
+  }
+  // if no flags had a value there is 1 all-default build
+  return num_builds.value_or(1);
+}
+
+template <typename T>
+std::optional<T> ConditionallyAccess(const std::vector<T>& vector,
+                                     const int i) {
+  if (i < vector.size()) {
+    return vector[i];
+  } else {
+    return std::nullopt;
+  }
+}
+
+Result<std::vector<std::tuple<BuildSourceFlags, DownloadFlags, int>>>
+MapToBuildTargetFlags(const FlagVectorInputs& inputs, const int num_builds) {
+  auto result =
+      std::vector<std::tuple<BuildSourceFlags, DownloadFlags, int>>(num_builds);
+  for (int i = 0; i < result.size(); ++i) {
+    auto build_source = BuildSourceFlags{
+        .default_build =
+            ConditionallyAccess(inputs.default_build, i)
+                .value_or(DEFAULT_BRANCH + "/" + DEFAULT_BUILD_TARGET),
+        .system_build =
+            ConditionallyAccess(inputs.system_build, i).value_or(""),
+        .kernel_build =
+            ConditionallyAccess(inputs.kernel_build, i).value_or(""),
+        .boot_build = ConditionallyAccess(inputs.boot_build, i).value_or(""),
+        .bootloader_build =
+            ConditionallyAccess(inputs.bootloader_build, i).value_or(""),
+        .otatools_build =
+            ConditionallyAccess(inputs.otatools_build, i).value_or(""),
+        .host_package_build =
+            ConditionallyAccess(inputs.host_package_build, i).value_or(""),
+    };
+    auto download = DownloadFlags{
+        .boot_artifact =
+            ConditionallyAccess(inputs.boot_artifact, i).value_or(""),
+        .download_img_zip = ConditionallyAccess(inputs.download_img_zip, i)
+                                .value_or(DOWNLOAD_IMG_ZIP_DEFAULT),
+        .download_target_files_zip =
+            ConditionallyAccess(inputs.download_target_files_zip, i)
+                .value_or(DOWNLOAD_TARGET_FILES_ZIP_DEFAULT),
+    };
+    result[i] = {build_source, download, i};
+  }
+  return result;
+}
+
 Result<FetchFlags> GetFlagValues(int argc, char** argv) {
   FetchFlags fetch_flags;
   BuildApiFlags build_api_flags;
-  BuildSourceFlags build_source_flags;
-  DownloadFlags download_flags;
+  FlagVectorInputs flag_vector_inputs;
   int retry_period = DEFAULT_RETRY_PERIOD;
   std::string directory = "";
 
   std::vector<Flag> flags =
-      GetFlagsVector(fetch_flags, build_api_flags, build_source_flags,
-                     download_flags, retry_period, directory);
+      GetFlagsVector(fetch_flags, build_api_flags, flag_vector_inputs,
+                     retry_period, directory);
   std::vector<std::string> args = ArgsToVec(argc - 1, argv + 1);
   CF_EXPECT(ParseFlags(flags, args), "Could not process command line flags.");
 
@@ -222,9 +314,9 @@ Result<FetchFlags> GetFlagValues(int argc, char** argv) {
   }
 
   fetch_flags.build_api_flags = build_api_flags;
-  int i = 1;
-  fetch_flags.build_target_flags.emplace_back(build_source_flags,
-                                              download_flags, i);
+  const int num_builds = CF_EXPECT(GetNumBuilds(flag_vector_inputs));
+  fetch_flags.build_target_flags =
+      CF_EXPECT(MapToBuildTargetFlags(flag_vector_inputs, num_builds));
   return {fetch_flags};
 }
 
