@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c690883_d03b3c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-16T05:29:20Z",
+      "side": 1,
+      "message": "This change is strongly related to https://github.com/google/android-cuttlefish/pull/278. This change delivers several info from CF config to WebUI, and github PR creates the reverse proxy to open openwrt luci interface.",
+      "revId": "97e230798b91714843413b3d3543074e8fb6704b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
