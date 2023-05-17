@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "365ab1c1_4296797f",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-17T21:42:38Z",
+      "side": 1,
+      "message": "Done.  I also lifted the `android::base::Join` implementation with the addition of a `\u003c\u003c std::boolalpha` to the stream.",
+      "parentUuid": "bc9ea7a9_3814dd16",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc38d00_37f69fc2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-17T03:42:47Z",
       "side": 1,
       "message": "Can this use [`android::base::Join`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d98;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?",
+      "range": {
+        "startLine": 585,
+        "startChar": 15,
+        "endLine": 585,
+        "endChar": 60
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0c5361_b7c4c9a1",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-17T21:42:38Z",
+      "side": 1,
+      "message": "Yep!\n\nI need to survey `android::base` a bit more when it comes to these sort of generic utilities.",
+      "parentUuid": "6bc38d00_37f69fc2",
       "range": {
         "startLine": 585,
         "startChar": 15,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1761ae_76306fee",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-17T21:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6e86f0_ab35f610",
+      "range": {
+        "startLine": 588,
+        "startChar": 44,
+        "endLine": 588,
+        "endChar": 78
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9baf22_fde4735b",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-17T03:42:47Z",
       "side": 1,
       "message": "Optional: might be a bit simpler as\n```\nvalue.clear();\nfor (const auto\u0026 str_val : str_vals) {\n  // something involving value.push_back(...)\n}\n```\nwithout the array indexing.",
+      "range": {
+        "startLine": 608,
+        "startChar": 8,
+        "endLine": 608,
+        "endChar": 51
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d782021_2a5cd6da",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-17T21:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9baf22_fde4735b",
       "range": {
         "startLine": 608,
         "startChar": 8,
