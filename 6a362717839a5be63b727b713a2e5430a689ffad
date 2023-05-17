@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9615bd95_34a8abc4",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-17T22:38:02Z",
+      "side": 1,
+      "message": "Can this use [`unlink`](https://man7.org/linux/man-pages/man2/unlink.2.html) rather than `/bin/rm`?\n```\nif (unlink(image_path.c_str()) !\u003d 0) {\n  PLOG(FATAL) \u003c\u003c \"Unable to delete original sparse image\";\n}\n```\nSaves a dependency on an external executable and is more concise.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "6a362717839a5be63b727b713a2e5430a689ffad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
