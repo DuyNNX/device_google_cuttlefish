@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65eaed4e_4e412d17",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T22:10:32Z",
+      "side": 1,
+      "message": "In my desktop computer, the `repo info \u003e output.txt` took 29 seconds. The user won\u0027t be able to interrupt this command for 29 seconds as well.",
+      "parentUuid": "7082a259_76a3f5b8",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13369528_d0578cd0",
         "filename": "host/commands/cvd/acloud/converter.cpp",
         "patchSetId": 5
