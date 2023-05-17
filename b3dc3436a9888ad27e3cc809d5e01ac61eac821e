@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99917584_09e7cc7a",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T16:00:30Z",
+      "side": 1,
+      "message": "Do we still need this? I guess as we delete quite a bunch of codes, the headers that provided functions for the deleted functions should be double-checked. (If you already did so, please ignore my comment)",
+      "revId": "b3dc3436a9888ad27e3cc809d5e01ac61eac821e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb24bea_02a00afe",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T16:00:30Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "b3dc3436a9888ad27e3cc809d5e01ac61eac821e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
