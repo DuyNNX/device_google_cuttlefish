@@ -175,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662af724_2f618120",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-17T22:17:36Z",
+      "side": 1,
+      "message": "It\u0027s repo info platform/tools/acloud.\nrepo info (without platform/tools/acloud) will go through all projects which will take very very long time, I guess more than minutes.\n\nBut you specify the project name platform/tools/acloud, then it will take 1 second around. And what we want is just \"Manifest revision\" which is the same in all projects. We could just query 1 project and it is enought.",
+      "parentUuid": "65eaed4e_4e412d17",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13369528_d0578cd0",
