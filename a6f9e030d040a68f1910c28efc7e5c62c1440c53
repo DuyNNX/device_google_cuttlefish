@@ -16,6 +16,24 @@
       "message": "Couple of questions here regarding Netsim by default for Bluetooth.\n\n* How do you forward the rootcanal HCI tcp port from the guest to the host ? For both remote and local instance.\n\n* Is this platform agnostic ? We had some issue recently to forward the rootcanal HCI/Test port for remote Android TV instance, here is the CL that fixed it: aosp/2540834\n\nIdeally your change should be tested by running `pts-bot` and `avatar` for\n\n* Mobile remote and local instance\n\n* TV remote and local instance",
       "revId": "a6f9e030d040a68f1910c28efc7e5c62c1440c53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bef2f8_e2256ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-05-17T15:19:39Z",
+      "side": 1,
+      "message": "Discussed offline. thanks!",
+      "parentUuid": "441781f3_f7e50be1",
+      "revId": "a6f9e030d040a68f1910c28efc7e5c62c1440c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
