@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a592a2f1_08980f7b",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:39:00Z",
+      "side": 1,
+      "message": "`getcwd` in the server process is not credible. Please use the value sent from the client.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66992503_917cc8b1",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:39:00Z",
+      "side": 1,
+      "message": "`acloud` python is always part of the Android tree but `cvd` may be not. In the future, `cvd` might be even released in a .deb package separate from all the host tools. Not sure if we can assume that we always have `ANDROID_BUILD_TOP`.\n\nIf not, I guess this simply fails. That\u0027s, in my opinion, too much. I think we should have a fallback logic if `cvd` is a standalone binary and isolated from all the other image files and tools.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13369528_d0578cd0",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:39:00Z",
+      "side": 1,
+      "message": "Please leave `TODO(weihsu@):` comments so this can be replaced with `SubprocessWaiter` APIs.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804199ab_bdc51b9c",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:39:00Z",
+      "side": 1,
+      "message": "Does it take any `stdin`? I guess not. Then `\u0026repo_input` isn\u0027t necessary. The same goes for `git remote`.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
