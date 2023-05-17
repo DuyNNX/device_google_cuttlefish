@@ -16,6 +16,98 @@
       "message": "Discovered there are tests for the `flag_parser` code.  I should add tests for these changes.",
       "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9ea7a9_3814dd16",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-17T03:42:47Z",
+      "side": 1,
+      "message": "Optional: it would also be possible to get the desired behavior here for booleans specifically with [`std::boolalpha`](https://en.cppreference.com/w/cpp/io/manip/boolalpha) if you wanted to make this function more specific to booleans, considering [`android::base::Join`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d98;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) is also available.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc38d00_37f69fc2",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-17T03:42:47Z",
+      "side": 1,
+      "message": "Can this use [`android::base::Join`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d98;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?",
+      "range": {
+        "startLine": 585,
+        "startChar": 15,
+        "endLine": 585,
+        "endChar": 60
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6e86f0_ab35f610",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-17T03:42:47Z",
+      "side": 1,
+      "message": "Considering both callers of `EmptyAwareSplit` check whether the returned `std::vector` is empty anyway, could they instead be written as\n```\nif (match.value.empty()) {\n  LOG(ERROR) \u003c\u003c \"No values given for flag \\\"\" \u003c\u003c name \u003c\u003c \"\\\"\";\n  return false;\n}\nstd::vector\u003cstd::string\u003e str_vals \u003d android::base::Split(match.value, \",\");\n```\nthen there doesn\u0027t need to be an `EmptyAwareSplit`.",
+      "range": {
+        "startLine": 588,
+        "startChar": 44,
+        "endLine": 588,
+        "endChar": 78
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9baf22_fde4735b",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-17T03:42:47Z",
+      "side": 1,
+      "message": "Optional: might be a bit simpler as\n```\nvalue.clear();\nfor (const auto\u0026 str_val : str_vals) {\n  // something involving value.push_back(...)\n}\n```\nwithout the array indexing.",
+      "range": {
+        "startLine": 608,
+        "startChar": 8,
+        "endLine": 608,
+        "endChar": 51
+      },
+      "revId": "83bdc5287c71a8a839e4196617550830f58580e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
