@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e118bb4_4bd75084",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:47:17Z",
+      "side": 1,
+      "message": "This changes the current working directory of the entire cvd server process. It shouldn\u0027t.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63d50d0_096270aa",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:47:17Z",
+      "side": 1,
+      "message": "Why don\u0027t we separate/modularize most of the new code into a separate private method/member function?",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13369528_d0578cd0",
         "filename": "host/commands/cvd/acloud/converter.cpp",
         "patchSetId": 5
@@ -65,6 +99,40 @@
       "writtenOn": "2023-05-17T21:39:00Z",
       "side": 1,
       "message": "Does it take any `stdin`? I guess not. Then `\u0026repo_input` isn\u0027t necessary. The same goes for `git remote`.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0707ee75_a671e904",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:47:17Z",
+      "side": 1,
+      "message": "Likewise, `chdir` call here changes the current working directory of the server process.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b871af_12f9bc30",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:47:17Z",
+      "side": 1,
+      "message": "Perhaps, `Manifest branch line is not found` or something like that?",
       "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
