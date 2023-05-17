@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f92b0e_c1e461bb",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-17T02:41:32Z",
+      "side": 1,
+      "message": "Let me explain about the relationship between CF and openwrt instance in detail.\n\nOpenwrt is for providing virtualized wifi AP for CF instances. One openwrt instance may serve wifi AP for several CF instances. For example, when user executes `cvd start -instance_nums\u003d2,3` then we get 2 CF instances(cvd-2, cvd-3), and one openwrt instance binded with cvd-2.\nhttps://source.corp.google.com/aosp-master/device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1426-1462",
+      "parentUuid": "7ee8cd27_bd5e39eb",
+      "revId": "dfa84549f9d30ff39e15e8883056b6fd530c801c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c70f803_3bb74452",
         "filename": "host/frontend/webrtc/main.cpp",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-16T17:16:27Z",
       "side": 1,
       "message": "can this be a constant instead of a literal?",
+      "range": {
+        "startLine": 213,
+        "startChar": 66,
+        "endLine": 213,
+        "endChar": 76
+      },
+      "revId": "dfa84549f9d30ff39e15e8883056b6fd530c801c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacdc9b7_1469088e",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-17T02:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c70f803_3bb74452",
       "range": {
         "startLine": 213,
         "startChar": 66,
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-16T17:16:27Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please don\u0027t use std::stoi* functions. Exceptions are disabled by default on Android and your code will abort. Consider atoi() if -1 is suitable for reporting errors, \u003candroid-base/parseint.h\u003e for C++, or the strtol()/scanf() family otherwi...\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease don\u0027t use std::stoi* functions. Exceptions are disabled by default on Android and your code will abort. Consider atoi() if -1 is suitable for reporting errors, \u003candroid-base/parseint.h\u003e for C++, or the strtol()/scanf() family otherwise.",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "dfa84549f9d30ff39e15e8883056b6fd530c801c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8278fd19_47d47f93",
+        "filename": "host/libs/config/openwrt_args.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-05-17T02:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13252d9f_82fdd177",
       "range": {
         "startLine": 32,
         "startChar": 21,
