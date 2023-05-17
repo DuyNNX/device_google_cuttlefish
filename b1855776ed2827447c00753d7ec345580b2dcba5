@@ -124,6 +124,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7082a259_76a3f5b8",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T22:07:09Z",
+      "side": 1,
+      "message": "This seems to take a long time. However, the wanted line shows up pretty early. We shouldn\u0027t wait until `repo info` is done.",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13369528_d0578cd0",
         "filename": "host/commands/cvd/acloud/converter.cpp",
         "patchSetId": 5
