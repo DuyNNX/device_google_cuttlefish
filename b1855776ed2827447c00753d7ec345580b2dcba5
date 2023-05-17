@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a18afd8d_a62de53b",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-17T21:52:53Z",
+      "side": 1,
+      "message": "As mentioned above, `chdir` shouldn\u0027t be used. However, if `cuttlefish_source` does not exist, that make the `cvd acloud` operation fail. Wondering if that\u0027s expected? I guess that might be too much.",
+      "parentUuid": "3e118bb4_4bd75084",
+      "revId": "b1855776ed2827447c00753d7ec345580b2dcba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f63d50d0_096270aa",
         "filename": "host/commands/cvd/acloud/converter.cpp",
         "patchSetId": 5
