@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09bb72b_ed5f5d53",
+        "filename": "common/libs/utils/flag_parser_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-18T23:05:56Z",
+      "side": 1,
+      "message": "Can the \"simpler\" passing cases also get `ASSERT_EQ` validation on what `value` is, for this and the `BoolVectorFlag` test?",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "c0bf6292521fcff44a30f0a00c18210d52941664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
