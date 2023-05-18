@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596b6499_1da79fc6",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-18T22:41:40Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s more readable this way:\n```\n[](const auto\u0026 vector, size_t\u0026 size) -\u003eResult\u003c\u003e {\n    if (vector.empty()) {\n        // empty means flag not provided\n        return {};\n    }\n    if (size \u003d\u003d 0) {\n        size \u003d vector.size();\n        return {};\n    }\n    CF_EXPECT(vector.size() \u003d\u003d size, \"the message\");\n    return {};\n}\n```\nTo be clear, I don\u0027t mind the use of `optional`, it\u0027s the order of operations that I found hard to keep track of.",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 4
+      },
+      "revId": "63380fea9ecbd960a660c7de2ab762800b51bbeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759c77c3_f838159c",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-18T22:41:40Z",
+      "side": 1,
+      "message": "nit: a single loop could be used if the sizes are put into the `initializer_list` instead of the vectors.",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "63380fea9ecbd960a660c7de2ab762800b51bbeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
