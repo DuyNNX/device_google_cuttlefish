@@ -31,6 +31,8 @@ sudo apt-get update
 
 # Stuff we need to get build support
 
+# Installing `ubuntu-dev-tools` pulls in `pbuilder` which complains about a missing mirror.
+echo "pbuilder pbuilder/mirrorsite string https://deb.debian.org/debian" | sudo debconf-set-selections
 sudo apt install -y debhelper ubuntu-dev-tools equivs "${extra_packages[@]}"
 
 # Resize
