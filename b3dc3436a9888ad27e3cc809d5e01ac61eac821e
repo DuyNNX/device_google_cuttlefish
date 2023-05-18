@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f13cb3_edc21277",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-18T23:25:34Z",
+      "side": 1,
+      "message": "Good point, I had not checked.\n\nI\u0027ve modified the includes to satisfy [`iwyu_tool`](https://github.com/include-what-you-use/include-what-you-use/blob/master/README.md).\n```\niwyu_tool -p . device/google/cuttlefish/common/libs/utils/network.{h,cpp} -- -Xiwyu --mapping_file\u003ddevice/google/cuttlefish/iwyu.imp -Xiwyu --no_fwd_decls\n```",
+      "parentUuid": "99917584_09e7cc7a",
+      "revId": "b3dc3436a9888ad27e3cc809d5e01ac61eac821e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb24bea_02a00afe",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-17T16:00:30Z",
       "side": 1,
       "message": "Is this still needed?",
+      "revId": "b3dc3436a9888ad27e3cc809d5e01ac61eac821e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568a39d4_6f2c6677",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-18T23:25:34Z",
+      "side": 1,
+      "message": "IWYU claims it is, \"for `operator\u003c\u003c`, `basic_ostream`\"\n\nIt might try to include it with every use of `\u003c\u003c` into an `ostream`, not sure.",
+      "parentUuid": "3eb24bea_02a00afe",
       "revId": "b3dc3436a9888ad27e3cc809d5e01ac61eac821e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
