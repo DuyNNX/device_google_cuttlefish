@@ -102,6 +102,9 @@ sudo chroot /mnt/image /usr/bin/apt install -t bullseye-backports -y linux-image
 sudo chroot /mnt/image /usr/bin/apt install -y --only-upgrade qemu-system-x86 -t bullseye-backports
 sudo chroot /mnt/image /usr/bin/apt install -y --only-upgrade qemu-system-arm -t bullseye-backports
 
+# install QEMU for riscv64 from most recent backport
+sudo chroot /mnt/image /usr/bin/apt install -t bullseye-backports -y qemu-system-misc
+
 # Install GPU driver dependencies
 sudo cp install_nvidia.sh /mnt/image/
 sudo chroot /mnt/image /usr/bin/bash install_nvidia.sh
