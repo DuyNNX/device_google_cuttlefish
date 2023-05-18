@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df0ff4db_d24d79fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-18T18:27:49Z",
+      "side": 1,
+      "message": "If I understand correctly, the rust keymint wire protocol is different than the c++ keymint wire protocol. Should probably mention that somewhere in the source.",
+      "parentUuid": "36c4108b_23b8c662",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "55143ae48c45c190a1a912afa76bf384225e7d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca1bff92_32c99956",
         "filename": "host/commands/run_cvd/launch/secure_env.cpp",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-18T15:25:13Z",
       "side": 1,
       "message": "This should probably be a range compare.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "55143ae48c45c190a1a912afa76bf384225e7d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94057af2_4d2ff384",
+        "filename": "host/commands/run_cvd/launch/secure_env.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-18T18:27:49Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ca1bff92_32c99956",
       "range": {
         "startLine": 53,
         "startChar": 8,
