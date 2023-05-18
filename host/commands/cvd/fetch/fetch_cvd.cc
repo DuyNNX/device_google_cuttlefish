@@ -117,6 +117,7 @@ struct DownloadFlags {
 
 struct FetchFlags {
   std::string target_directory = "";
+  std::vector<std::string> target_subdirectory;
   bool keep_downloaded_archives = false;
   bool helpxml = false;
   BuildApiFlags build_api_flags;
@@ -155,6 +156,12 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
   flags.emplace_back(GflagsCompatFlag("keep_downloaded_archives",
                                       fetch_flags.keep_downloaded_archives)
                          .Help("Keep downloaded zip/tar."));
+  flags.emplace_back(
+      GflagsCompatFlag("target_subdirectory", fetch_flags.target_subdirectory)
+          .Help("Target subdirectory to fetch files into.  Specifically aimed "
+                "at organizing builds when there are multiple fetches. "
+                "**Note**: directory separator automatically prepended, only "
+                "give the subdirectory name."));
 
   flags.emplace_back(GflagsCompatFlag("api_key", build_api_flags.api_key)
                          .Help("API key ofr the Android Build API"));
@@ -209,7 +216,8 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
   return flags;
 }
 
-Result<int> GetNumBuilds(const VectorFlags& flags) {
+Result<int> GetNumBuilds(const VectorFlags& flags,
+                         const std::vector<std::string> subdirectory_flag) {
   // shares logic between different vector types in flags
   auto verify_lengths_and_get_size =
       [](const auto& vector, std::optional<int>& num_builds) -> Result<void> {
@@ -228,7 +236,7 @@ Result<int> GetNumBuilds(const VectorFlags& flags) {
   for (const auto& vector :
        {flags.default_build, flags.system_build, flags.kernel_build,
         flags.boot_build, flags.bootloader_build, flags.otatools_build,
-        flags.host_package_build, flags.boot_artifact}) {
+        flags.host_package_build, flags.boot_artifact, subdirectory_flag}) {
     CF_EXPECT(verify_lengths_and_get_size(vector, num_builds));
   }
   for (const auto& vector :
@@ -309,7 +317,8 @@ Result<FetchFlags> GetFlagValues(int argc, char** argv) {
   }
 
   fetch_flags.build_api_flags = build_api_flags;
-  const int num_builds = CF_EXPECT(GetNumBuilds(vector_flags));
+  const int num_builds =
+      CF_EXPECT(GetNumBuilds(vector_flags, fetch_flags.target_subdirectory));
   fetch_flags.build_target_flags =
       CF_EXPECT(MapToBuildTargetFlags(vector_flags, num_builds));
   return {fetch_flags};
@@ -705,7 +714,8 @@ Result<void> FetchCvdMain(int argc, char** argv) {
   setenv("ANDROID_ROOT", "/", /* overwrite */ 0);
 #endif
   const std::string fetch_root_directory = AbsolutePath(flags.target_directory);
-  const bool add_subdirectory = flags.build_target_flags.size() > 1;
+  const bool add_subdirectory =
+      flags.build_target_flags.size() > 1 || !flags.target_subdirectory.empty();
 
   curl_global_init(CURL_GLOBAL_DEFAULT);
   {
@@ -715,7 +725,9 @@ Result<void> FetchCvdMain(int argc, char** argv) {
          flags.build_target_flags) {
       std::string build_directory = fetch_root_directory;
       if (add_subdirectory) {
-        build_directory += "/build_" + std::to_string(index);
+        build_directory += "/" + AccessOrDefault<std::string>(
+                                     flags.target_subdirectory, index,
+                                     "build_" + std::to_string(index));
       }
       const TargetDirectories target_directories =
           CF_EXPECT(CreateDirectories(build_directory));
