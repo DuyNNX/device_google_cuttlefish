@@ -1219,7 +1219,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       LOG(FATAL) << "Invalid gpu_mode: " << gpu_mode;
     }
     if (gpu_mode == kGpuModeAuto) {
-      if (ShouldEnableAcceleratedRendering(graphics_availability)) {
+      // TODO (280826461) Android T Cuttlefish is currently not compatible
+      // with accelerated graphics. rammuthiah@ to debug and resolve.
+      if (guest_configs[instance_index].android_version_number == "13.0.0") {
+        LOG(INFO) << "GPU auto mode: detected guest of version T at index "
+                  << instance_index
+                  << ". Accelerated rendering support is not compatible, "
+                     "enabling --gpu_mode=guest_swiftshader.";
+        gpu_mode = kGpuModeGuestSwiftshader;
+      } else if (ShouldEnableAcceleratedRendering(graphics_availability)) {
         LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
             "rendering support.";
         if (vm_manager_vec[0] == QemuManager::name()) {
