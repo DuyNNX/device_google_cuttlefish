@@ -50,8 +50,12 @@ class SecureEnvironment : public CommandSource, public KernelLogPipeConsumer {
     const auto& secure_hals = config_.secure_hals();
     bool secure_keymint = secure_hals.count(SecureHal::Keymint) > 0;
 #ifdef CUTTLEFISH_KEYMINT_RUST
-    command.AddParameter("-keymint_impl=",
-                         secure_keymint ? "rust-tpm" : "rust-software");
+    if (instance_.guest_android_version() != "13.0.0") {
+      command.AddParameter("-keymint_impl=",
+                           secure_keymint ? "rust-tpm" : "rust-software");
+    } else {
+      command.AddParameter("-keymint_impl=", secure_keymint ? "tpm" : "software");
+    }
 #else
     command.AddParameter("-keymint_impl=", secure_keymint ? "tpm" : "software");
 #endif
