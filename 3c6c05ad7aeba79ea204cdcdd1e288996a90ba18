@@ -16,6 +16,23 @@
       "message": "Cody, are you a Dr. No here? (b/268114158 implies you might be...)\n\nThe bug that triggered the cherry-pick is b/262820622, btw.",
       "revId": "3c6c05ad7aeba79ea204cdcdd1e288996a90ba18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b61817f_5bc22bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-05-19T05:22:17Z",
+      "side": 1,
+      "message": "Odd, Gerrit lost the extra reviewer I added for Dr.No -- trying again...",
+      "revId": "3c6c05ad7aeba79ea204cdcdd1e288996a90ba18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
