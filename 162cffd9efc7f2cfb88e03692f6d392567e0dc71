@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0436a2_f44778db",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-19T13:11:11Z",
+      "side": 1,
+      "message": "Can you gate this off something like `TARGET_KERNEL_ARCH \u003d\u003d aarch64`?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "162cffd9efc7f2cfb88e03692f6d392567e0dc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
