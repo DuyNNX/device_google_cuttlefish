@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ccfced3_4512ecf5",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-19T21:58:49Z",
+      "side": 1,
+      "message": "my comment was about avoiding nested `if`s, so this would be closer to what I suggested:\n```\nif (flag_size \u003d\u003d 0) {\n    continue;\n}\nif (number_of_builds.has_value()) {\n    CF_EXPECT(...)\n}\nnumber_of_builds \u003d flag_size\n```",
+      "parentUuid": "338c51bc_9a5530bd",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 4
+      },
+      "revId": "63380fea9ecbd960a660c7de2ab762800b51bbeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "759c77c3_f838159c",
         "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
         "patchSetId": 7
