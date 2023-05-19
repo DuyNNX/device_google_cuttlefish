@@ -22,6 +22,30 @@
       },
       "revId": "c0bf6292521fcff44a30f0a00c18210d52941664",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a99ef1_0355f16b",
+        "filename": "common/libs/utils/flag_parser_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-19T21:34:34Z",
+      "side": 1,
+      "message": "Good idea, I actually caught a small bug in the boolean vector case for `--myflag\u003dtrue,bar`.  The value before the failure ended up in the result vector.\n\nThanks for the thorough review!",
+      "parentUuid": "f09bb72b_ed5f5d53",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "c0bf6292521fcff44a30f0a00c18210d52941664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
