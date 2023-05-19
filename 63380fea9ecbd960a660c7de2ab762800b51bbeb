@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338c51bc_9a5530bd",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-19T21:31:41Z",
+      "side": 1,
+      "message": "I had to adjust your example slightly, since I took the other suggestion and no longer needed the lambda to share between the two loops.  I do match the operation order you gave, so hopefully this is still more readable.  Let me know if this version is better, I am happy to adjust once more for clarity.",
+      "parentUuid": "596b6499_1da79fc6",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 4
+      },
+      "revId": "63380fea9ecbd960a660c7de2ab762800b51bbeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759c77c3_f838159c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-18T22:41:40Z",
       "side": 1,
       "message": "nit: a single loop could be used if the sizes are put into the `initializer_list` instead of the vectors.",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "63380fea9ecbd960a660c7de2ab762800b51bbeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58383f8a_18227339",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-19T21:31:41Z",
+      "side": 1,
+      "message": "Thanks for the idea!",
+      "parentUuid": "759c77c3_f838159c",
       "range": {
         "startLine": 227,
         "startChar": 2,
