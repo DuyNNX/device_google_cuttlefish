@@ -1354,7 +1354,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     persistent_disk &= !protected_vm_vec[instance_index];
     persistent_disk &= vm_manager_vec[0] != Gem5Manager::name();
     if (persistent_disk) {
-      auto path = const_instance.PerInstancePath("persistent_composite.img");
+      auto path =
+          const_instance.PerInstancePath("persistent_composite_overlay.img");
       virtual_disk_paths.push_back(path);
     }
 
