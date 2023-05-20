@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cc7590_6faf1791",
+        "filename": "host/commands/assemble_cvd/disk/factory_reset_protected.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-20T00:07:22Z",
+      "side": 1,
+      "message": "nit: should be the first header mentioned, before `#include \u003cstring\u003e`\n\n[Style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "d0f96ba41b8de25fff1f68591ac843fae6857290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
