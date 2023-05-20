@@ -22,6 +22,30 @@
       },
       "revId": "0ffa0912524ab7c9f43fcbdd53196722ce4162f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c658be_f0cb5207",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-20T01:56:02Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! Done.",
+      "parentUuid": "ef3b38c5_6ddf59bf",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "0ffa0912524ab7c9f43fcbdd53196722ce4162f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
