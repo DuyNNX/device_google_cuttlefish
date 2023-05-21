@@ -24,7 +24,7 @@ GrpcSocketCreator::GrpcSocketCreator(
 std::string GrpcSocketCreator::CreateGrpcSocket(
     const std::string& process_name) {
   auto name_with_ext = process_name + ".sock";
-  auto socket_path = instance_.PerInstanceGrpcSocketPath(name_with_ext);
+  auto socket_path = instance_.PerInstanceRunGrpcSocketPath(name_with_ext);
 
   return socket_path;
 }
