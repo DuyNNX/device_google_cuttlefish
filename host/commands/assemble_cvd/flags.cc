@@ -1136,7 +1136,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       instance.set_serial_number(FLAGS_serial_number + std::to_string(num));
     }
 
-    instance.set_grpc_socket_path(const_instance.PerInstanceGrpcSocketPath(""));
+    instance.set_grpc_socket_path(
+        const_instance.PerInstanceRunGrpcSocketPath(""));
 
     // call this before all stuff that has vsock server: e.g. touchpad, keyboard, etc
     const auto vsock_guest_cid = vsock_guest_cid_vec[instance_index] + num - GetInstance();
@@ -1416,9 +1417,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     if (start_wmediumd) {
       // TODO(b/199020470) move this to the directory for shared resources
       auto vhost_user_socket_path =
-          const_instance.PerInstanceInternalPath("vhost_user_mac80211");
+          const_instance.PerInstanceRunInternalPath("vhost_user_mac80211");
       auto wmediumd_api_socket_path =
-          const_instance.PerInstanceInternalPath("wmediumd_api_server");
+          const_instance.PerInstanceRunInternalPath("wmediumd_api_server");
 
       tmp_config_obj.set_vhost_user_mac80211_hwsim(vhost_user_socket_path);
       tmp_config_obj.set_wmediumd_api_server_socket(wmediumd_api_socket_path);
