@@ -102,6 +102,11 @@ class CuttlefishConfig {
   std::string assembly_dir() const;
   std::string AssemblyPath(const std::string&) const;
 
+  std::string run_dir() const;
+
+  std::string run_instances_dir() const;
+  std::string RunInstancesPath(const std::string&) const;
+
   std::string vm_manager() const;
   void set_vm_manager(const std::string& name);
 
@@ -320,12 +325,19 @@ class CuttlefishConfig {
     // directory..
     std::string PerInstancePath(const char* file_name) const;
     std::string PerInstanceInternalPath(const char* file_name) const;
+    std::string PerInstanceRunPath(const char* file_name) const;
+    std::string PerInstanceRunInternalPath(const char* file_name) const;
     std::string PerInstanceLogPath(const std::string& file_name) const;
-    std::string PerInstanceGrpcSocketPath(const std::string& socket_name) const;
+    std::string PerInstanceRunGrpcSocketPath(
+        const std::string& socket_name) const;
 
     std::string instance_dir() const;
 
     std::string instance_internal_dir() const;
+
+    std::string run_instance_dir() const;
+
+    std::string run_instance_internal_dir() const;
 
     std::string touch_socket_path(int screen_idx) const;
     std::string keyboard_socket_path() const;
