@@ -569,6 +569,19 @@ std::string CuttlefishConfig::AssemblyPath(
   return AbsolutePath(assembly_dir() + "/" + file_name);
 }
 
+std::string CuttlefishConfig::run_dir() const {
+  return AbsolutePath("/run/cuttlefish");
+}
+
+std::string CuttlefishConfig::run_instances_dir() const {
+  return run_dir() + "/instances";
+}
+
+std::string CuttlefishConfig::RunInstancesPath(
+    const std::string& file_name) const {
+  return AbsolutePath(run_instances_dir() + "/" + file_name);
+}
+
 CuttlefishConfig::MutableInstanceSpecific CuttlefishConfig::ForInstance(int num) {
   return MutableInstanceSpecific(this, std::to_string(num));
 }
