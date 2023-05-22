@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a011ec99_d131bb97",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-05-22T21:15:27Z",
+      "side": 1,
+      "message": "Jumping in to say that `EnsureDirectoryExists` [recursively calls itself](https://source.corp.google.com/android-internal/device/google/cuttlefish/common/libs/utils/files.cpp;l\u003d101?q\u003dpackage:android-internal$%20file:device%2Fgoogle%2Fcuttlefish%20%22EnsureDirectoryExists%22) on parent directories until it finds one that exists.  So you only ever need one call to create a series of nested directories",
+      "parentUuid": "f438cd6b_d91b33b4",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52448b59_61e3bfa2",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 5
