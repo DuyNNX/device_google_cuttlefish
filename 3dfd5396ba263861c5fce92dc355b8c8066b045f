@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d0203a6_5ac06df1",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T19:51:46Z",
+      "side": 1,
+      "message": "I realized this comment somewhat conflates two different flows. The CL is making a change to specifically affect the QEMU flow, but I believe introducing an overlay disk here will adversely affect the crosvm flow. The \"writes fall through\" statement is incorrect in the context of the QEMU flow, as the combined disk is manually built out of the components with no indirection. That means that regenerating the raw combined disk in QEMU too often is actually a pre-existing issue as the bootconfig is already recreated all the time, but the way this CL is written it now brings the same problem to the crosvm flow as well.",
+      "parentUuid": "81a183a5_ca7c662a",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f75c49a_20adc889",
         "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
         "patchSetId": 2
