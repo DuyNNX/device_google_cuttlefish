@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9823c142_94732d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T20:05:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f438cd6b_d91b33b4",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T20:05:27Z",
+      "side": 1,
+      "message": "This also needs to make sure `/run/cuttlefish` exists before making sure `/run/cuttlefish/instances` exists.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52448b59_61e3bfa2",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T20:05:27Z",
+      "side": 1,
+      "message": "Do these need to be members of `CuttlefishConfig` if they don\u0027t interact with any of the `CuttlefishConfig` state? Can they be standalone functions?",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 0
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10997004_aa0890d0",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T20:05:27Z",
+      "side": 1,
+      "message": "`stop_cvd` should [also be made aware of this directory](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/stop/main.cc;l\u003d61;drc\u003d8fdbcbe75f69f8d2b619d5c62ef8f2290740e56d) for finding straggler processes that need to be shut down.",
+      "range": {
+        "startLine": 615,
+        "startChar": 4,
+        "endLine": 615,
+        "endChar": 50
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc4a8bc_bdf6ad36",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T20:05:27Z",
+      "side": 1,
+      "message": "I realize this already an issue with `PerInstancePath` and `PerInstanceInternalPath` which these sometimes replace, but would it be possible / convenient to accept `const std::string\u0026` arguments here?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 72
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
