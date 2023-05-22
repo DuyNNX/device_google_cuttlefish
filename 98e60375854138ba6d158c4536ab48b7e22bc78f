@@ -22,6 +22,30 @@
       },
       "revId": "98e60375854138ba6d158c4536ab48b7e22bc78f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b4174d_1f8155af",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-05-22T23:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d733ba72_f019f759",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 53
+      },
+      "revId": "98e60375854138ba6d158c4536ab48b7e22bc78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
