@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a183a5_ca7c662a",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T19:37:31Z",
+      "side": 1,
+      "message": "In practice does this always end up rebuilding the overlay? It looks to me like the [bootconfig input](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk/generate_persistent_bootconfig.cpp;l\u003d79;drc\u003d79f74a9a72bb485ed7b8bd4b158083b655c32c4a) is rewritten on every launch.\n\nAlways rebuilding this overlay means that any `launch_cvd` / `stop_cvd` / `launch_cvd` sequences will lose writes made to all the partitions on this disk. I\u0027m not sure about whether the other partitions on here get any interesting writes, but the [factory reset protection](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc;l\u003d50;drc\u003dd9324f3ce8d472c94b999e5533e66a6e3a6805f5) partition was intended to be somewhat resilient to device resets. `frp` is currently untouched even by `powerwash_cvd` because writes fall through the composite disk to the underlying image - not sure if that\u0027s required behavior at the moment but this would introduce a behavioral change.\n\nUnclear if this partition is still currently working as intended though (b/239426207), but to avoid regressing further it would be helpful to make sure the data stored in it is at least somewhat resilient.",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f75c49a_20adc889",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T19:37:31Z",
+      "side": 1,
+      "message": "Left over from debugging?",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 71
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb3bfe6_d0cda4a2",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-22T19:37:31Z",
+      "side": 1,
+      "message": "This logic was not very intuitive to begin with, but I\u0027m not a fan of adding logic based on substring matching.\n\nWhat do you think of rewriting this `format` check to be based on whether the `instance.virtual_disk_paths()[i]` entry is equal to `instance.sdcard_path()` and only using `format\u003draw` in that case? It\u0027s a bit messy but also expresses how this works in practice.",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 5
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
