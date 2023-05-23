@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "735630d9_892a465f",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-23T04:36:13Z",
+      "side": 1,
+      "message": "/run/cuttlefish is created in operator.init.. can we assume that the path always exists? or does it also depend on debian package version?",
+      "parentUuid": "9c3a0cbc_ae579f54",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52448b59_61e3bfa2",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 5
