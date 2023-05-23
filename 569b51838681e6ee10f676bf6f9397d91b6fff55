@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5be2db28_c763c07b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-23T17:34:57Z",
+      "side": 1,
+      "message": "depends on debian package version, but also it\u0027s created by `cuttlefish-user` and `cuttlefish-orchestration`, not by `cuttlefish-base`. If we\u0027re going to use that directory from the device then the creation of this directory must occur in `cuttlefish-base`. Which means this feature would depend on the latest version.\n\nAs a remainder: `cuttlefish-base` contains the bare minimum needed to run cuttlefish, while the other two have the QoL stuff that make it easier to interact with the devices (namely the signaling server).",
+      "parentUuid": "735630d9_892a465f",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52448b59_61e3bfa2",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 5
