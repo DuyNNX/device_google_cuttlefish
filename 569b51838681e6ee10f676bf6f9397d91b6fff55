@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c3a0cbc_ae579f54",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-23T03:49:03Z",
+      "side": 1,
+      "message": "It actually calls EnsureDirectoryExists with parent parent directory `/run/cuttlefish`. But it fails with error when `/run/cuttlefish` does not exists because creating directory under `/run` requires root privilege. I\u0027m not sure it is OK to leave as it is or change parent directory to other directory like `/tmp/cuttlefish`.",
+      "parentUuid": "a011ec99_d131bb97",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52448b59_61e3bfa2",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 5
@@ -78,6 +102,30 @@
       "writtenOn": "2023-05-22T20:05:27Z",
       "side": 1,
       "message": "Do these need to be members of `CuttlefishConfig` if they don\u0027t interact with any of the `CuttlefishConfig` state? Can they be standalone functions?",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 0
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9a32ac_a9b20a08",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-23T03:49:03Z",
+      "side": 1,
+      "message": "Merged run_dir() into run_instances_dir() because it is not used anywhere except run_instances_dir().",
+      "parentUuid": "52448b59_61e3bfa2",
       "range": {
         "startLine": 572,
         "startChar": 0,
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4630a755_c0abdc2d",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-23T03:49:03Z",
+      "side": 1,
+      "message": "Added this directory to stop_cvd\u0027s instance directory too.",
+      "parentUuid": "10997004_aa0890d0",
+      "range": {
+        "startLine": 615,
+        "startChar": 4,
+        "endLine": 615,
+        "endChar": 50
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc4a8bc_bdf6ad36",
@@ -124,6 +196,30 @@
       "writtenOn": "2023-05-22T20:05:27Z",
       "side": 1,
       "message": "I realize this already an issue with `PerInstancePath` and `PerInstanceInternalPath` which these sometimes replace, but would it be possible / convenient to accept `const std::string\u0026` arguments here?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 72
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8ad457_53031d4e",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-23T03:49:03Z",
+      "side": 1,
+      "message": "Changed const char* to const std::string\u0026 and also applied it to PerInstancePath() and PerInstanceInternalPath().",
+      "parentUuid": "8cc4a8bc_bdf6ad36",
       "range": {
         "startLine": 328,
         "startChar": 0,
