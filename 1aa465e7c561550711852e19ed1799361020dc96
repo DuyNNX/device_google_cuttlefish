@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f48555f_5fe5525e",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-23T00:49:03Z",
+      "side": 1,
+      "message": "This style is used by [Keymint](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/security/keymaster_channel.h;l\u003d32;drc\u003d8ab116a9976ef89dc644855db6243c1ace2355dd) and [Gatekeeper](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/security/gatekeeper_channel.h;l\u003d32;drc\u003d8ab116a9976ef89dc644855db6243c1ace2355dd) but [ConfirmationUI](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/common/libs/security/confui_sign.h;l\u003d31;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) has a different structure that is also based on unix sockets rather than fifos, though I\u0027m not sure that that is relevant to this either way.\n\nThe CL description\n\n\u003e Currently all secure_env apps reimplement their own RPC basic architecture. Introduce a common one to reuse across them.\n\nimplies that ConfirmationUI is in scope as well. Is this intended to be \"keymint, gatekeeper, and oemlock but not confirmationui\", or is the plan to impose a similar `RawMessage` style protocol on ConfirmationUI as well?",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
