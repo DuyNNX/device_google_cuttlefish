@@ -16,6 +16,24 @@
       "message": "This style is used by [Keymint](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/security/keymaster_channel.h;l\u003d32;drc\u003d8ab116a9976ef89dc644855db6243c1ace2355dd) and [Gatekeeper](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/security/gatekeeper_channel.h;l\u003d32;drc\u003d8ab116a9976ef89dc644855db6243c1ace2355dd) but [ConfirmationUI](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/common/libs/security/confui_sign.h;l\u003d31;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176) has a different structure that is also based on unix sockets rather than fifos, though I\u0027m not sure that that is relevant to this either way.\n\nThe CL description\n\n\u003e Currently all secure_env apps reimplement their own RPC basic architecture. Introduce a common one to reuse across them.\n\nimplies that ConfirmationUI is in scope as well. Is this intended to be \"keymint, gatekeeper, and oemlock but not confirmationui\", or is the plan to impose a similar `RawMessage` style protocol on ConfirmationUI as well?",
       "revId": "1aa465e7c561550711852e19ed1799361020dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fb1e00_0333dc0a",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-23T15:01:03Z",
+      "side": 1,
+      "message": "Good note, I haven\u0027t checked ConfirmationUI transport implementation before your comment. After checking it out, it seems to me that regardless the fact that ConfirmationUI is slightly more complicated, it still can reuse the common transport.\n\nSo I assume in ideal world all our secure_env should reuse the same low-level transport approach. Bug to track it: b/283964546\n\nWhat do you think?",
+      "parentUuid": "1f48555f_5fe5525e",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
