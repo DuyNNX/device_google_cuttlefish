@@ -88,6 +88,24 @@
       "parentUuid": "a5c53254_bfa19526",
       "revId": "1aa465e7c561550711852e19ed1799361020dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885dedec_1aa95a90",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:10:03Z",
+      "side": 1,
+      "message": "The first sounds more reasonable for me as well, so I was going to initiate confirmation UI session from u-boot. Thanks for bringing it though, I will try to double check what is correct way in this case.",
+      "parentUuid": "76d1ae47_8b7f40ab",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
