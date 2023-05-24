@@ -34,6 +34,24 @@
       "parentUuid": "1f48555f_5fe5525e",
       "revId": "1aa465e7c561550711852e19ed1799361020dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2579ad0d_84ccb386",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:23:22Z",
+      "side": 1,
+      "message": "Works for me, but interested in Steve\u0027s opinion on this.",
+      "parentUuid": "16fb1e00_0333dc0a",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

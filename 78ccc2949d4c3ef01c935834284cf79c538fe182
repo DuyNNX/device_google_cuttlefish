@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e83c31_ccbf0e90",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:23:22Z",
+      "side": 1,
+      "message": "Does this need to be part of the public API, if `Channel` is only returning these but never accepting them as arguments?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "78ccc2949d4c3ef01c935834284cf79c538fe182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d994a4a_debec67e",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:23:22Z",
+      "side": 1,
+      "message": "While we\u0027re here standardizing this protocol, would it be a good time to use `Result` for all these methods that can potentially fail?",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "78ccc2949d4c3ef01c935834284cf79c538fe182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df0b983_23f225a5",
+        "filename": "common/libs/security/channel_sharedfd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:23:22Z",
+      "side": 1,
+      "message": "This should be the first include in the file, following the [Style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "78ccc2949d4c3ef01c935834284cf79c538fe182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd19b5f7_925101b4",
+        "filename": "common/libs/security/channel_sharedfd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:23:22Z",
+      "side": 1,
+      "message": "Does this need an `#include` for `SharedFD`?",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "78ccc2949d4c3ef01c935834284cf79c538fe182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
