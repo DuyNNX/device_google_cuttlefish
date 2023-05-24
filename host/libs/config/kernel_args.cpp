@@ -105,6 +105,7 @@ std::vector<std::string> KernelCommandLineFromConfig(
   std::vector<std::string> kernel_cmdline;
   AppendVector(&kernel_cmdline, VmManagerKernelCmdline(config, instance));
   AppendVector(&kernel_cmdline, config.extra_kernel_cmdline());
+  LOG(INFO) << "Kernel cmdline: " << android::base::Join(kernel_cmdline, ", ");
   return kernel_cmdline;
 }
 

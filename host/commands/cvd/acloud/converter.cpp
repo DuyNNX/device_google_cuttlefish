@@ -33,13 +33,11 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
-#include "common/libs/utils/users.h"
 #include "cvd_server.pb.h"
 #include "host/commands/cvd/acloud/config.h"
 #include "host/commands/cvd/acloud/create_converter_parser.h"
-#include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/common_utils.h"
-#include "host/commands/cvd/instance_lock.h"  // TempDir()
+#include "host/commands/cvd/lock_file.h"
 #include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_client.h"
@@ -156,7 +154,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
               return true;
             }));
 
-    bool local_image;
+    bool local_image{};
     std::optional<std::string> local_image_path;
     flags.emplace_back(
         Flag()
@@ -362,6 +360,17 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
               return true;
             }));
 
+    bool use_16k = false;
+    flags.emplace_back(Flag()
+                           .Alias({FlagAliasMode::kFlagExact, "--16k"})
+                           .Alias({FlagAliasMode::kFlagExact, "--16K"})
+                           .Alias({FlagAliasMode::kFlagExact, "--use_16k"})
+                           .Alias({FlagAliasMode::kFlagExact, "--use_16K"})
+                           .Setter([&use_16k](const FlagMatch&) {
+                             use_16k = true;
+                             return true;
+                           }));
+
     std::optional<std::string> pet_name;
     Flag pet_name_gflag = GflagsCompatFlag("pet-name");
     flags.emplace_back(
@@ -399,6 +408,15 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
     }
     AcloudConfig acloud_config =
         CF_EXPECT(LoadAcloudConfig(user_config_path, uid));
+
+    if (use_16k) {
+      CF_EXPECT(!(kernel_branch || kernel_build_target || kernel_build_id),
+                "--16k flag is incompatible with --kernel-* flags");
+      CF_EXPECT(!(local_kernel_image),
+                "--16k flag is incompatible with --local-kernel-image or "
+                "--local-boot-image flags");
+      LOG(INFO) << "Attempting to launch 16k variant of cuttlefish";
+    }
 
     if (local_image) {
       CF_EXPECT(!(system_branch || system_build_target || system_build_id),
@@ -601,7 +619,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
 
     if (local_kernel_image) {
       // kernel image has 1st priority than boot image
-      struct stat statbuf;
+      struct stat statbuf {};
       std::string local_boot_image = "";
       std::string vendor_boot_image = "";
       std::string kernel_image = "";
@@ -688,6 +706,9 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
       start_command.mutable_selector_opts()->add_args(group_name_arg);
       start_command.mutable_selector_opts()->add_args(instance_name_arg);
     }
+    if (use_16k) {
+      start_command.add_args("--use_16k");
+    }
 
     auto& start_env = *start_command.mutable_env();
     if (local_image) {
@@ -753,7 +774,7 @@ class ConvertAcloudCreateCommandImpl : public ConvertAcloudCreateCommand {
  private:
   std::string fetch_cvd_args_file_;
   std::string fetch_command_str_;
-  bool verbose_;
+  bool verbose_{};
 };
 
 fruit::Component<ConvertAcloudCreateCommand>

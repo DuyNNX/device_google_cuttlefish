@@ -41,7 +41,6 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
-#include "common/libs/utils/subprocess.h"
 #include "host/libs/config/fetcher_config.h"
 #include "host/libs/web/build_api.h"
 #include "host/libs/web/credential_source.h"
@@ -97,6 +96,7 @@ struct BuildSourceFlags {
 struct DownloadFlags {
   std::string boot_artifact = "";
   bool download_img_zip = true;
+  bool download_16k = false;
   bool download_target_files_zip = false;
 };
 
@@ -183,6 +183,9 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
   flags.emplace_back(
       GflagsCompatFlag("download_img_zip", download_flags.download_img_zip)
           .Help("Whether to fetch the -img-*.zip file."));
+  flags.emplace_back(
+      GflagsCompatFlag("download_16k", download_flags.download_16k)
+          .Help("Whether to fetch the kernel_16k/ramdisk_16k.img file."));
   flags.emplace_back(
       GflagsCompatFlag("download_target_files_zip",
                        download_flags.download_target_files_zip)
@@ -443,6 +446,18 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       CF_EXPECT(config.AddFilesToConfig(FileSource::DEFAULT_BUILD,
                                         default_build_id, default_build_target,
                                         image_files, target_directories.root));
+    }
+    if (flags.download_flags.download_16k) {
+      const auto kernel_16k = CF_EXPECT(build_api.DownloadFile(
+          builds.default_build, target_directories.root, "kernel_16k"));
+      CF_EXPECT(config.AddFilesToConfig(
+          FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
+          {kernel_16k}, target_directories.root, OVERRIDE_ENTRIES));
+      const auto ramdisk_16k = CF_EXPECT(build_api.DownloadFile(
+          builds.default_build, target_directories.root, "ramdisk_16k.img"));
+      CF_EXPECT(config.AddFilesToConfig(
+          FileSource::DEFAULT_BUILD, default_build_id, default_build_target,
+          {ramdisk_16k}, target_directories.root, OVERRIDE_ENTRIES));
     }
     if (builds.system.has_value() ||
         flags.download_flags.download_target_files_zip) {

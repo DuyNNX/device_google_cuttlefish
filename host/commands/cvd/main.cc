@@ -81,7 +81,7 @@ Result<void> RunServer(const RunServerParam& params) {
   std::unique_ptr<ServerLogger::ScopedLogger> scoped_logger;
   if (params.carryover_stderr_fd->IsOpen()) {
     scoped_logger = std::make_unique<ServerLogger::ScopedLogger>(
-        std::move(server_logger->LogThreadToFd(params.carryover_stderr_fd)));
+        server_logger->LogThreadToFd(params.carryover_stderr_fd));
   }
   if (params.memory_carryover_fd && !(*params.memory_carryover_fd)->IsOpen()) {
     LOG(ERROR) << "Memory carryover file is supposed to be open but is not.";
