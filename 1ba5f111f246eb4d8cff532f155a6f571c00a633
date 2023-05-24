@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0de58f9_6c741a42",
+        "filename": "common/libs/security/oemlock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T18:22:31Z",
+      "side": 1,
+      "message": "It introduced couple of static_casts, but I agree it\u0027s a good idea",
+      "parentUuid": "821f7a97_400187c7",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "747f4a71_d8b7d601",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-24T00:31:40Z",
       "side": 1,
       "message": "nit: `host/commands/secure_env/oemlock_responder.h` should be the first include, see the [Style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d55327_22fc50ba",
+        "filename": "host/commands/secure_env/oemlock_responder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T18:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "747f4a71_d8b7d601",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bddaaf7_d8c4d1eb",
+        "filename": "host/commands/secure_env/oemlock_responder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T18:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18ff4fc_14dfb224",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b1c3ec_0b029ada",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-05-24T00:31:40Z",
       "side": 1,
       "message": "nit: trailing comma, so the next change will also be one line",
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33c19b4_187c3710",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T18:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b1c3ec_0b029ada",
       "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c1235ef_3ea02491",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T18:22:31Z",
+      "side": 1,
+      "message": "Updated, could you please take a look?",
+      "parentUuid": "994a9b3d_e1b05e5f",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3c85680_0219a28e",
         "filename": "tests/hal/hal_implementation_test.cpp",
         "patchSetId": 2
@@ -123,6 +237,30 @@
       "writtenOn": "2023-05-24T00:31:40Z",
       "side": 1,
       "message": "Should maybe reference b/282160400 here as well?",
+      "range": {
+        "startLine": 108,
+        "startChar": 62,
+        "endLine": 108,
+        "endChar": 73
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18184b9_ad521225",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T18:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c85680_0219a28e",
       "range": {
         "startLine": 108,
         "startChar": 62,
