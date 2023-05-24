@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf00e9ef_fc745157",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-24T00:12:12Z",
+      "side": 1,
+      "message": "If so, how about checking existence of `/run/cuttlefish` and if it does not exists, trying to use `/tmp/cuttlefish` as run_instances_dir? And move creating `/run/cuttlefish` to `cuttlefish-base`.",
+      "parentUuid": "5be2db28_c763c07b",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52448b59_61e3bfa2",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 5
