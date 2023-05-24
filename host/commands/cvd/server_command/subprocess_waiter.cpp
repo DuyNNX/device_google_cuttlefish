@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "common/libs/fs/shared_buf.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
 
 namespace cuttlefish {
@@ -68,6 +69,84 @@ Result<void> SubprocessWaiter::Interrupt() {
         return CF_ERR("Unknown stop result: " << (uint64_t)stop_result);
     }
   }
+  return {};
+}
+
+Result<void> SubprocessWaiter::RunWithManagedStdioInterruptable(
+    Command&& cmd_tmp, StdErrOut &std_err_out,
+    const std::string* stdin_str, SubprocessOptions options) {
+  std::thread stdin_thread, stdout_thread, stderr_thread;
+  std::vector<std::thread*> threads_({&stdin_thread, &stdout_thread, &stderr_thread});
+  Command cmd = std::move(cmd_tmp);
+  bool io_error = false;
+  if (stdin_str != nullptr) {
+    SharedFD pipe_read, pipe_write;
+    CF_EXPECT(SharedFD::Pipe(&pipe_read, &pipe_write),
+              "Could not create a pipe to write the stdin of \""
+              << cmd.GetShortName() << "\"");
+
+    cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, pipe_read);
+    stdin_thread = std::thread([pipe_write, stdin_str, &io_error]() {
+      int written = WriteAll(pipe_write, *stdin_str);
+      if (written < 0) {
+        io_error = true;
+        LOG(ERROR) << "Error in writing stdin to process";
+      }
+    });
+  }
+  if (std_err_out.redirect_stdout == true) {
+    SharedFD pipe_read, pipe_write;
+    std_err_out.stdout_str = new std::string();
+    CF_EXPECT(SharedFD::Pipe(&pipe_read, &pipe_write),
+              "Could not create a pipe to read the stdout of \""
+              << cmd.GetShortName() << "\"");
+
+    cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, pipe_write);
+    stdout_thread = std::thread([pipe_read, &std_err_out, &io_error]() {
+      int read = ReadAll(pipe_read, std_err_out.stdout_str);
+      if (read < 0) {
+        io_error = true;
+        LOG(ERROR) << "Error in reading stdout from process";
+      }
+    });
+  }
+  if (std_err_out.redirect_stderr == true) {
+    SharedFD pipe_read, pipe_write;
+    std_err_out.stderr_str = new std::string();
+    CF_EXPECT(SharedFD::Pipe(&pipe_read, &pipe_write),
+              "Could not create a pipe to read the stderr of \""
+                << cmd.GetShortName() << "\"");
+
+    cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, pipe_write);
+    stderr_thread = std::thread([pipe_read, &std_err_out, &io_error]() {
+      int read = ReadAll(pipe_read, std_err_out.stderr_str);
+      if (read < 0) {
+        io_error = true;
+        LOG(ERROR) << "Error in reading stderr from process";
+      }
+    });
+  }
+
+  // lower half
+  auto subprocess = cmd.Start(options);
+  CF_EXPECT(subprocess.Started());
+
+  auto cmd_short_name = cmd.GetShortName();
+  CF_EXPECT(this->Setup(std::move(subprocess)));
+  {
+    // Force the destructor to run by moving it into a smaller scope.
+    // This is necessary to close the write end of the pipe.
+    Command forceDelete = std::move(cmd);
+  }
+
+  CF_EXPECT(this->Wait());
+  for (auto& thread : threads_) {
+    if (thread->joinable()) {
+      thread->join();
+    }
+  }
+  CF_EXPECT(!io_error,
+            "IO error communicating with " << cmd_short_name);
   return {};
 }
 

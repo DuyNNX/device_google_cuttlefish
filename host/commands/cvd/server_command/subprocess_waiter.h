@@ -26,6 +26,13 @@
 
 namespace cuttlefish {
 
+struct StdErrOut {
+  bool redirect_stderr = false;
+  bool redirect_stdout = false;
+  std::string* stdout_str;
+  std::string* stderr_str;
+};
+
 class SubprocessWaiter {
  public:
   INJECT(SubprocessWaiter()) {}
@@ -33,6 +40,11 @@ class SubprocessWaiter {
   Result<void> Setup(Subprocess subprocess);
   Result<siginfo_t> Wait();
   Result<void> Interrupt();
+
+  Result<void> RunWithManagedStdioInterruptable(
+      Command&& cmd_tmp, StdErrOut &std_err_out,
+      const std::string* stdin_str,
+      SubprocessOptions options = SubprocessOptions());
 
  private:
   std::optional<Subprocess> subprocess_;
