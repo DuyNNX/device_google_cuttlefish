@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25adc52_53a7b773",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:18:21Z",
+      "side": 1,
+      "message": "nit: first include, as `guest/hals/oemlock/remote/remote_oemlock.cpp`\n\nSee the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9097966_37e460b3",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:18:21Z",
+      "side": 1,
+      "message": "Removing the name from the parameter in the definition here avoids getting the warning. Something like\n\n```c++\n::ndk::ScopedAStatus OemLock::setOemUnlockAllowedByCarrier(\n  bool in_allowed,\n  const std::vector\u003cuint8_t\u003e\u0026,\n  OemLockSecureStatus *_aidl_return) {\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a0a13e_73dde99d",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:18:21Z",
+      "side": 1,
+      "message": "This is automatically deleted when there is an alternative constructor: [Sample](https://godbolt.org/z/Krs44zTrh), go/cpp11codelab#deleted_functions",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4f8fdb_956a3491",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:18:21Z",
+      "side": 1,
+      "message": "Since this is assumed by the implementation to be non-null, can it be a reference?\n\nSee https://abseil.io/tips/116#one-step-further-one-less-comment-storing-a-reference / go/totw/116#one-step-further-one-less-comment-storing-a-reference",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762a49d4_e5308e84",
+        "filename": "guest/hals/oemlock/remote/service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:18:21Z",
+      "side": 1,
+      "message": "nit: `guest/hals/oemlock/remote/remote_oemlock.h`",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
