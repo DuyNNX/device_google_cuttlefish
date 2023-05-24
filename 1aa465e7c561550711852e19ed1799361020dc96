@@ -52,6 +52,24 @@
       "parentUuid": "16fb1e00_0333dc0a",
       "revId": "1aa465e7c561550711852e19ed1799361020dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c53254_bfa19526",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-24T18:53:59Z",
+      "side": 1,
+      "message": "I am okay with this change. I guess the communication between confirmation UI host and guest might be more complicated and harder to change. I think the scope is, however, about the message format between the `ConfirmationUI` host service (i.e. TEE component) and `Keymint`/`GateKeeper`. I believe the current protocols there are replaceable.",
+      "parentUuid": "2579ad0d_84ccb386",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
