@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2484ec_220a4663",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d25adc52_53a7b773",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9097966_37e460b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-24T01:18:21Z",
       "side": 1,
       "message": "Removing the name from the parameter in the definition here avoids getting the warning. Something like\n\n```c++\n::ndk::ScopedAStatus OemLock::setOemUnlockAllowedByCarrier(\n  bool in_allowed,\n  const std::vector\u003cuint8_t\u003e\u0026,\n  OemLockSecureStatus *_aidl_return) {\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a337827d_5882fb2d",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9097966_37e460b3",
       "range": {
         "startLine": 36,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c0c5d7_a9055101",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74a0a13e_73dde99d",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d4f8fdb_956a3491",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a94256_7d69bc4a",
+        "filename": "guest/hals/oemlock/remote/remote_oemlock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4f8fdb_956a3491",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762a49d4_e5308e84",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-24T01:18:21Z",
       "side": 1,
       "message": "nit: `guest/hals/oemlock/remote/remote_oemlock.h`",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "b303783fae77cd95c757b2ed4b427012746c2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8bc970_5d7116df",
+        "filename": "guest/hals/oemlock/remote/service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762a49d4_e5308e84",
       "range": {
         "startLine": 24,
         "startChar": 9,
