@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e71d54_e75ed2c8",
+        "filename": "host/commands/secure_env/oemlock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a74204_7380534d",
+      "range": {
+        "startLine": 31,
+        "startChar": 15,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "b442ab6487fe3b66106edb7bf04beab96096c855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f12ace9_ae4d5174",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-23T00:47:41Z",
       "side": 1,
       "message": "nit: `host/commands/secure_env/soft_oemlock.h`",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "b442ab6487fe3b66106edb7bf04beab96096c855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285b8aa1_60ad26a5",
+        "filename": "host/commands/secure_env/soft_oemlock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T19:23:51Z",
+      "side": 1,
+      "message": "Changed to `host/commands/secure_env/oemlock.h`",
+      "parentUuid": "5f12ace9_ae4d5174",
       "range": {
         "startLine": 22,
         "startChar": 0,
