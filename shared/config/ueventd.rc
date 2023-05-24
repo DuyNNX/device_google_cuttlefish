@@ -15,7 +15,7 @@
 # seriallogging
 /dev/hvc2 0660 system logd
 
-# keymaster
+# keymaster / C++
 /dev/hvc3 0666 system system
 
 # gatekeeper
@@ -37,6 +37,9 @@
 
 # uwb
 /dev/hvc9 0660 uwb uwb
+
+# keymint / Rust
+/dev/hvc10 0666 system system
 
 # Factory Reset Protection
 /dev/block/by-name/frp 0660 system system
