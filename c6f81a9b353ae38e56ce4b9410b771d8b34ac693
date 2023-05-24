@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b684d4b_18a7ee57",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-24T14:18:43Z",
+      "side": 1,
+      "message": "I think we should add symlink for legacy behavior. and update multi vd document as well.",
+      "range": {
+        "startLine": 1418,
+        "startChar": 11,
+        "endLine": 1418,
+        "endChar": 33
+      },
+      "revId": "c6f81a9b353ae38e56ce4b9410b771d8b34ac693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb1bf18_a4619c9b",
+        "filename": "host/commands/cvd/server_command/vm_control.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-24T14:18:43Z",
+      "side": 1,
+      "message": "instances_uds_dir() instead? because it could be either /run or /tmp",
+      "range": {
+        "startLine": 288,
+        "startChar": 24,
+        "endLine": 288,
+        "endChar": 29
+      },
+      "revId": "c6f81a9b353ae38e56ce4b9410b771d8b34ac693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632d307b_907a326b",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-24T14:18:43Z",
+      "side": 1,
+      "message": "add comment for this",
+      "range": {
+        "startLine": 575,
+        "startChar": 4,
+        "endLine": 575,
+        "endChar": 10
+      },
+      "revId": "c6f81a9b353ae38e56ce4b9410b771d8b34ac693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
