@@ -28,9 +28,16 @@
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/server_client.h"
+#include "host/commands/cvd/server_command/subprocess_waiter.h"
 #include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
+
+Result<int> RunWithManagedStdioInterruptable(
+    SubprocessWaiter& waiter,
+    Command&& cmd_tmp, const std::string* stdin_str,
+    std::string* stdout_str, std::string* stderr_str,
+    SubprocessOptions options = SubprocessOptions());
 
 struct CommandInvocation {
   std::string command;
