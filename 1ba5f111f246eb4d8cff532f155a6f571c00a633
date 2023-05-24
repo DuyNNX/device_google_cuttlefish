@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821f7a97_400187c7",
+        "filename": "common/libs/security/oemlock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:31:40Z",
+      "side": 1,
+      "message": "Can this use an [`enum class`](https://abseil.io/tips/86)?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747f4a71_d8b7d601",
+        "filename": "host/commands/secure_env/oemlock_responder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:31:40Z",
+      "side": 1,
+      "message": "nit: `host/commands/secure_env/oemlock_responder.h` should be the first include, see the [Style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18ff4fc_14dfb224",
+        "filename": "host/commands/secure_env/oemlock_responder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:31:40Z",
+      "side": 1,
+      "message": "Since these are assumed by the implementation to be non-null, can they be references?\n\nSee https://abseil.io/tips/116#one-step-further-one-less-comment-storing-a-reference / go/totw/116#one-step-further-one-less-comment-storing-a-reference",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b1c3ec_0b029ada",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:31:40Z",
+      "side": 1,
+      "message": "nit: trailing comma, so the next change will also be one line",
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994a9b3d_e1b05e5f",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:31:40Z",
+      "side": 1,
+      "message": "Please update `genfs_contexts` here to [increment the decimal and hexadecimal arguments to `cf_pci_block_device` calls](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2530008/2/shared/sepolicy/vendor/genfs_contexts). Introducing a new console changes the block device pci ids, as long as b/218364216 is outstanding.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c85680_0219a28e",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T00:31:40Z",
+      "side": 1,
+      "message": "Should maybe reference b/282160400 here as well?",
+      "range": {
+        "startLine": 108,
+        "startChar": 62,
+        "endLine": 108,
+        "endChar": 73
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
