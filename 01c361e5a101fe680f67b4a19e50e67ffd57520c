@@ -46,6 +46,30 @@
       },
       "revId": "01c361e5a101fe680f67b4a19e50e67ffd57520c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf1aa1a_7e51ddb0",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-24T08:26:06Z",
+      "side": 1,
+      "message": "Changed name like PerInstanceUdsPath, PerInstanceInternalUdsPath to show its functionality more clearly. Also added comment for the function.",
+      "parentUuid": "a98d9513_65e5debb",
+      "range": {
+        "startLine": 329,
+        "startChar": 16,
+        "endLine": 329,
+        "endChar": 42
+      },
+      "revId": "01c361e5a101fe680f67b4a19e50e67ffd57520c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

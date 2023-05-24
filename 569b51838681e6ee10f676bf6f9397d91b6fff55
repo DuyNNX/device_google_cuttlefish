@@ -161,6 +161,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8226018_660a9f1c",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-24T08:26:06Z",
+      "side": 1,
+      "message": "Changed code to use `/run/cuttlefish/instances` default but fallback to `/tmp/cuttlefish/instances` when `/run/cuttlefish` does not exists.\n\nAt the file host/libs/config/cuttlefish_config.cpp:572-578",
+      "parentUuid": "cf00e9ef_fc745157",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52448b59_61e3bfa2",
