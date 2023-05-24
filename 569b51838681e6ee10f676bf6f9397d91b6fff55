@@ -185,6 +185,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bcf18c_73f1f059",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-24T17:16:19Z",
+      "side": 1,
+      "message": "I\u0027m ok with using `/tmp/cuttlefish` as a fallback as long as it\u0027s discoverable by the user. For example `${HOME}/cuttlefish/instances` could be a symlink to `/tmp/cuttlefish/instances`.",
+      "parentUuid": "e8226018_660a9f1c",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52448b59_61e3bfa2",
