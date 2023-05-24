@@ -124,6 +124,24 @@
       "parentUuid": "885dedec_1aa95a90",
       "revId": "1aa465e7c561550711852e19ed1799361020dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2275d4e1_2515cb8d",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-24T22:53:06Z",
+      "side": 1,
+      "message": "Yes, everything you mentioned is correct\n\n\u003e Also, the codes in the u-boot would be unlikely called once the kernel and all the Android init services are up.\n\nThis one never happens\n\n\u003e I assume that it already starts before u-boot otherwise we wouldn\u0027t see boot logo if any?\n\nThis is something I\u0027m going to figure out, not sure about it now",
+      "parentUuid": "7af03646_f165db64",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
