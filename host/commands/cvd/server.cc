@@ -376,10 +376,15 @@ static Result<std::string> Verbosity(const RequestWithStdio& request,
   auto verbosity_opt =
       CF_EXPECT(verbosity_flag->FilterFlag<std::string>(selector_args));
   auto ret_val = verbosity_opt.value_or(default_val);
-  if (!EncodeVerbosity(ret_val).ok()) {
-    // this could happen with old version'ed clients
-    return "";
+  if (ret_val.empty()) {
+    const auto severity_in_string =
+        CF_EXPECT(VerbosityToString(android::base::GetMinimumLogSeverity()));
+    LOG(DEBUG) << "Verbosity level is not given, so using the default value: "
+               << severity_in_string << " is used";
+    return severity_in_string;
   }
+  CF_EXPECT(EncodeVerbosity(ret_val).ok(),
+            "Invalid verbosity level : \"" << ret_val << "\"");
   return ret_val;
 }
 
@@ -456,7 +461,8 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
     auto log_severity = CF_EXPECT(EncodeVerbosity(verbosity));
     server_logger_.SetSeverity(log_severity);
   } else {
-    LOG(ERROR) << "Valid and new verbosity level was not given";
+    LOG(INFO) << "Default verbosity level is \"\", setting it to \"INFO\"";
+    server_logger_.SetSeverity(android::base::INFO);
   }
 
   fruit::Injector<> injector(RequestComponent, this);
