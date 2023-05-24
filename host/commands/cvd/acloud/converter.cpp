@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <fstream>
 #include <optional>
+#include <regex>
 #include <vector>
 
 #include <android-base/file.h>
@@ -77,19 +78,6 @@ Result<std::vector<std::string>> BashTokenize(const std::string& str) {
   CF_EXPECT(ret == 0,
             "printf fail \"" << stdout_str << "\", \"" << stderr_str << "\"");
   return android::base::Split(stdout_str, "\n");
-}
-
-Result<void> RunBinTrue(SubprocessWaiter& waiter,
-                        std::unique_lock<std::mutex>& interrupt_lock,
-                        bool& lock_released) {
-  lock_released = false;
-  Command command("/usr/bin/true");
-  auto subprocess = command.Start();
-  CF_EXPECT(waiter.Setup(std::move(subprocess)));
-  interrupt_lock.unlock();
-  lock_released = true;
-  CF_EXPECT(waiter.Wait());
-  return {};
 }
 
 }  // namespace
@@ -430,22 +418,73 @@ Result<ConvertedAcloudCreateCommand> ConvertAcloudCreate(
       auto& mkdir_env = *mkdir_command.mutable_env();
       mkdir_env[kAndroidHostOut] = host_artifacts_path->second;
     }
+    // used for default branch and target when there is no input
+    std::string default_branch_str = "git_";
+    std::string default_build_target_str;
     if (branch || build_id || build_target) {
       auto target = build_target ? *build_target : "";
       auto build = build_id.value_or(branch.value_or("aosp-master"));
       host_dir += (build + target);
     } else {
-      host_dir += "aosp-master";
-    }
-    // TODO(weihsu): if we fetch default ID such as aosp-master,
-    // cvd fetch will fetch the latest release. There is a potential
-    // issue that two different fetch with same default ID may
-    // download different releases.
-    // Eventually, we should match python acloud behavior to translate
-    // default ID (aosp-master) to real ID to solve this issue.
+      // get the default build branch and target from repo info and git remote
+      const auto& cur_path =
+          request.Message().command_request().working_directory();
 
-    // placeholder to be replaced with git remote and repo info
-    CF_EXPECT(RunBinTrue(waiter, interrupt_lock, lock_released));
+      auto cuttlefish_source = StringFromEnv("ANDROID_BUILD_TOP", "") + "/tools/acloud";
+      CF_EXPECT(chdir(cuttlefish_source.c_str()) == 0,
+                "Unable to change dir to $ANDROID_BUILD_TOP: " << cuttlefish_source);
+
+      Command repo_cmd("repo");
+      repo_cmd.AddParameter("info");
+      repo_cmd.AddParameter("platform/tools/acloud");
+      std::string repo_output;
+      lock_released = false;
+      auto repo_ret = CF_EXPECT(RunWithManagedStdioInterruptable(
+          waiter, std::move(repo_cmd), nullptr, &repo_output, nullptr));
+      CF_EXPECT(repo_ret == 0,
+                "repo info platform/tools/acloud returned " << repo_ret);
+
+      Command git_cmd("git");
+      git_cmd.AddParameter("remote");
+      std::string git_output;
+      auto git_ret = CF_EXPECT(RunWithManagedStdioInterruptable(
+          waiter, std::move(git_cmd), nullptr, &git_output, nullptr));
+      interrupt_lock.unlock();
+      lock_released = true;
+
+      git_output.erase(std::remove(git_output.begin(), git_output.end(), '\n'),
+                      git_output.cend());
+      CF_EXPECT(git_ret == 0,
+                "git remote returned " << git_ret);
+      CF_EXPECT(chdir(cur_path.c_str()) == 0,
+                "Unable to change dir back to: " << cur_path);
+
+      static const std::regex repo_rgx("^Manifest branch: (.+)");
+      std::smatch repo_matched;
+      CHECK(std::regex_search(repo_output, repo_matched, repo_rgx))
+          << "Manifest branch line is not found from: " << repo_output;
+      // master or ...
+      std::string repo_matched_str = repo_matched[1].str();
+      if (git_output == "aosp") {
+        default_branch_str = "aosp-";
+        default_build_target_str = "aosp_";
+      }
+      default_branch_str += repo_matched_str;
+
+      // AVD_TYPES_MAPPING default is cf
+      // _DEFAULT_BUILD_BITNESS default is x86_64
+      // flavor default is phone
+      // _DEFAULT_BUILD_TYPE default is userdebug
+      default_build_target_str += "cf_x86_64_phone-userdebug";
+
+      host_dir += (default_branch_str + default_build_target_str);
+    }
+    // TODO(weihsu): The default branch and target value are the
+    // same as python acloud now. The only TODO item is default ID.
+    // Python acloud use Android build api to query build info,
+    // including the latest valid build ID. CVD acloud should follow
+    // the same method by using Android build api to get build ID,
+    // but it is not easy in C++.
 
     cvd::Request& fetch_request = request_protos.emplace_back();
     auto& fetch_command = *fetch_request.mutable_command_request();
@@ -453,13 +492,16 @@ Result<ConvertedAcloudCreateCommand> ConvertAcloudCreate(
     fetch_command.add_args("fetch");
     fetch_command.add_args("--directory");
     fetch_command.add_args(host_dir);
+    fetch_command.add_args("--default_build");
+    fetch_command_str += "--default_build=";
     if (branch || build_id || build_target) {
-      fetch_command.add_args("--default_build");
-      fetch_command_str += "--default_build=";
       auto target = build_target ? "/" + *build_target : "";
       auto build = build_id.value_or(branch.value_or("aosp-master"));
       fetch_command.add_args(build + target);
       fetch_command_str += (build + target);
+    } else {
+      fetch_command.add_args(default_branch_str + "/" + default_build_target_str);
+      fetch_command_str += (default_branch_str + "/" + default_build_target_str);
     }
     if (system_branch || system_build_id || system_build_target) {
       fetch_command.add_args("--system_build");

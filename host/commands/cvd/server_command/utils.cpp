@@ -27,6 +27,90 @@
 
 namespace cuttlefish {
 
+Result<int> RunWithManagedStdioInterruptable(
+    SubprocessWaiter& waiter,
+    Command&& cmd_tmp, const std::string* stdin_str, std::string* stdout_str,
+    std::string* stderr_str, SubprocessOptions options) {
+  std::thread stdin_thread, stdout_thread, stderr_thread;
+  std::vector<std::thread*> threads_({&stdin_thread, &stdout_thread, &stderr_thread});
+  Command cmd = std::move(cmd_tmp);
+  bool io_error = false;
+  if (stdin_str != nullptr) {
+    SharedFD pipe_read, pipe_write;
+    if (!SharedFD::Pipe(&pipe_read, &pipe_write)) {
+      LOG(ERROR) << "Could not create a pipe to write the stdin of \""
+                << cmd.GetShortName() << "\"";
+      return -1;
+    }
+    cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, pipe_read);
+    stdin_thread = std::thread([pipe_write, stdin_str, &io_error]() {
+      int written = WriteAll(pipe_write, *stdin_str);
+      if (written < 0) {
+        io_error = true;
+        LOG(ERROR) << "Error in writing stdin to process";
+      }
+    });
+  }
+  if (stdout_str != nullptr) {
+    SharedFD pipe_read, pipe_write;
+    if (!SharedFD::Pipe(&pipe_read, &pipe_write)) {
+      LOG(ERROR) << "Could not create a pipe to read the stdout of \""
+                << cmd.GetShortName() << "\"";
+      return -1;
+    }
+    cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, pipe_write);
+    stdout_thread = std::thread([pipe_read, stdout_str, &io_error]() {
+      int read = ReadAll(pipe_read, stdout_str);
+      if (read < 0) {
+        io_error = true;
+        LOG(ERROR) << "Error in reading stdout from process";
+      }
+    });
+  }
+  if (stderr_str != nullptr) {
+    SharedFD pipe_read, pipe_write;
+    if (!SharedFD::Pipe(&pipe_read, &pipe_write)) {
+      LOG(ERROR) << "Could not create a pipe to read the stderr of \""
+                << cmd.GetShortName() << "\"";
+      return -1;
+    }
+    cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, pipe_write);
+    stderr_thread = std::thread([pipe_read, stderr_str, &io_error]() {
+      int read = ReadAll(pipe_read, stderr_str);
+      if (read < 0) {
+        io_error = true;
+        LOG(ERROR) << "Error in reading stderr from process";
+      }
+    });
+  }
+
+  // lower half
+  auto subprocess = cmd.Start(options);
+  if (!subprocess.Started()) {
+    return -1;
+  }
+  auto cmd_short_name = cmd.GetShortName();
+  CF_EXPECT(waiter.Setup(std::move(subprocess)));
+  {
+    // Force the destructor to run by moving it into a smaller scope.
+    // This is necessary to close the write end of the pipe.
+    Command forceDelete = std::move(cmd);
+  }
+
+  CF_EXPECT(waiter.Wait());
+  for (auto& thread : threads_) {
+    if (thread->joinable()) {
+      thread->join();
+    }
+  }
+  if (io_error) {
+    LOG(ERROR) << "IO error communicating with " << cmd_short_name;
+    return -1;
+  }
+  return 0;
+}
+
+
 CommandInvocation ParseInvocation(const cvd::Request& request) {
   CommandInvocation invocation;
   if (request.contents_case() != cvd::Request::ContentsCase::kCommandRequest) {
