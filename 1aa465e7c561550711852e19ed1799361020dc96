@@ -70,6 +70,24 @@
       "parentUuid": "2579ad0d_84ccb386",
       "revId": "1aa465e7c561550711852e19ed1799361020dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d1ae47_8b7f40ab",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-24T18:56:32Z",
+      "side": 1,
+      "message": "One thing came into my mind is if OEM lock uses confirmation UI, would it pass through the confirmation UI GUEST HAL, or initiate confirmation UI session by direct communication with Confirmation UI host service? I assume that the former is the case. Please correct me if I am wrong.",
+      "parentUuid": "a5c53254_bfa19526",
+      "revId": "1aa465e7c561550711852e19ed1799361020dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
