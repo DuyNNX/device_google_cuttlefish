@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4779742f_cdb3ec5b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-25T11:51:28Z",
+      "side": 1,
+      "message": "Updated `host/commands/assemble_cvd/assemble_cvd.cc` to created symbol link for `vhost_user_mac80211` at `~/cuttlefish/instances/cvd-1/internal/`",
+      "parentUuid": "efce2ef1_8be924d8",
+      "range": {
+        "startLine": 1418,
+        "startChar": 11,
+        "endLine": 1418,
+        "endChar": 33
+      },
+      "revId": "c6f81a9b353ae38e56ce4b9410b771d8b34ac693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb1bf18_a4619c9b",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "022b93b5_837ce84f",
+        "filename": "host/commands/cvd/server_command/vm_control.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-25T11:51:28Z",
+      "side": 1,
+      "message": "Because instance specific config can\u0027t be used here, added logic to select between `/run/cuttlefish` and `/tmp/cuttlefish`.",
+      "parentUuid": "7cb1bf18_a4619c9b",
+      "range": {
+        "startLine": 288,
+        "startChar": 24,
+        "endLine": 288,
+        "endChar": 29
+      },
+      "revId": "c6f81a9b353ae38e56ce4b9410b771d8b34ac693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632d307b_907a326b",
@@ -84,6 +132,30 @@
       "writtenOn": "2023-05-24T14:18:43Z",
       "side": 1,
       "message": "add comment for this",
+      "range": {
+        "startLine": 575,
+        "startChar": 4,
+        "endLine": 575,
+        "endChar": 10
+      },
+      "revId": "c6f81a9b353ae38e56ce4b9410b771d8b34ac693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bef0257_7cb0accb",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-25T11:51:28Z",
+      "side": 1,
+      "message": "Added comment about the fallback.",
+      "parentUuid": "632d307b_907a326b",
       "range": {
         "startLine": 575,
         "startChar": 4,
