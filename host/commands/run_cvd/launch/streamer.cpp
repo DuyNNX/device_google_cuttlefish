@@ -103,6 +103,12 @@ class StreamerSockets : public virtual SetupFeature {
         cmd.AppendToLastParameter(",", touch_servers_[i]);
       }
     }
+    if (!rotary_servers_.empty()) {
+      cmd.AddParameter("-rotary_fds=", rotary_servers_[0]);
+      for (int i = 1; i < rotary_servers_.size(); ++i) {
+        cmd.AppendToLastParameter(",", rotary_servers_[i]);
+      }
+    }
     cmd.AddParameter("-keyboard_fd=", keyboard_server_);
     cmd.AddParameter("-frame_server_fd=", frames_server_);
     if (instance_.enable_audio()) {
@@ -132,6 +138,11 @@ class StreamerSockets : public virtual SetupFeature {
                        : CreateUnixInputServer(instance_.touch_socket_path(i));
       CF_EXPECT(touch_socket->IsOpen(), touch_socket->StrError());
       touch_servers_.emplace_back(std::move(touch_socket));
+
+      SharedFD rotary_socket =
+          CreateUnixInputServer(instance_.rotary_socket_path(i));
+      CF_EXPECT(rotary_socket->IsOpen(), rotary_socket->StrError());
+      rotary_servers_.emplace_back(std::move(rotary_socket));
     }
     keyboard_server_ =
         use_vsockets ? SharedFD::VsockServer(instance_.keyboard_server_port(),
@@ -175,6 +186,7 @@ class StreamerSockets : public virtual SetupFeature {
   const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
   std::vector<SharedFD> touch_servers_;
+  std::vector<SharedFD> rotary_servers_;
   SharedFD keyboard_server_;
   SharedFD frames_server_;
   SharedFD audio_server_;
