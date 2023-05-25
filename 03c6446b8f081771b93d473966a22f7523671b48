@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0092a9a_587d1150",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-25T23:05:04Z",
+      "side": 1,
+      "message": "FYI:\n\nvirtio-input devices have to declare the type of events they send.\n\nThe touch device in crosvm doesn\u0027t declare `EV_REL` + `REL_WHEEL` IIRC, so this is going to be dropped by the virtio-input driver in the guest.",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "03c6446b8f081771b93d473966a22f7523671b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
