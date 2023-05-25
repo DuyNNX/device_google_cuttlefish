@@ -45,6 +45,8 @@
 
 DEFINE_string(touch_fds, "",
               "A list of fds to listen on for touch connections.");
+DEFINE_string(rotary_fds, "",
+              "A list of fds to listen on for rotary connections.");
 DEFINE_int32(keyboard_fd, -1, "An fd to listen on for keyboard connections.");
 DEFINE_int32(switches_fd, -1, "An fd to listen on for switch connections.");
 DEFINE_int32(frame_server_fd, -1, "An fd to listen on for frame updates");
@@ -131,6 +133,13 @@ int main(int argc, char** argv) {
         cuttlefish::SharedFD::Dup(touch_fd);
     close(touch_fd);
   }
+  counter = 0;
+  for (const auto& rotary_fd_str : android::base::Split(FLAGS_rotary_fds, ",")) {
+    auto rotary_fd = std::stoi(rotary_fd_str);
+    input_sockets.rotary_servers["display_" + std::to_string(counter++)] =
+        cuttlefish::SharedFD::Dup(rotary_fd);
+    close(rotary_fd);
+  }
   input_sockets.keyboard_server = cuttlefish::SharedFD::Dup(FLAGS_keyboard_fd);
   input_sockets.switches_server = cuttlefish::SharedFD::Dup(FLAGS_switches_fd);
   auto control_socket = cuttlefish::SharedFD::Dup(FLAGS_command_fd);
@@ -146,6 +155,10 @@ int main(int argc, char** argv) {
     input_sockets.touch_clients[touch_entry.first] =
         cuttlefish::SharedFD::Accept(*touch_entry.second);
   }
+  for (const auto& rotary_entry : input_sockets.rotary_servers) {
+    input_sockets.rotary_clients[rotary_entry.first] =
+        cuttlefish::SharedFD::Accept(*rotary_entry.second);
+  }
   input_sockets.keyboard_client =
       cuttlefish::SharedFD::Accept(*input_sockets.keyboard_server);
   input_sockets.switches_client =
@@ -159,6 +172,17 @@ int main(int argc, char** argv) {
       for (;;) {
         input_sockets.touch_clients[label] =
             cuttlefish::SharedFD::Accept(*input_sockets.touch_servers[label]);
+      }
+    });
+  }
+  std::vector<std::thread> rotary_accepters;
+  rotary_accepters.reserve(input_sockets.rotary_servers.size());
+  for (const auto& rotary : input_sockets.rotary_servers) {
+    auto label = rotary.first;
+    rotary_accepters.emplace_back([label, &input_sockets]() {
+      for (;;) {
+        input_sockets.rotary_clients[label] =
+            cuttlefish::SharedFD::Accept(*input_sockets.rotary_servers[label]);
       }
     });
   }
