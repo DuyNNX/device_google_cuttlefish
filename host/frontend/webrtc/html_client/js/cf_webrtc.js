@@ -280,6 +280,14 @@ class DeviceConnection {
     this.#sendJsonInput({type: 'keyboard', keycode: code, event_type: type});
   }
 
+  sendWheelEvent(pixels, display_label) {
+    this.#sendJsonInput({
+      type: 'wheel',
+      pixels: pixels,
+      display_label: display_label
+    });
+  }
+
   disconnect() {
     this.#pc.close();
   }
