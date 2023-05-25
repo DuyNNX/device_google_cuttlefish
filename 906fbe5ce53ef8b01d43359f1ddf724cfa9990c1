@@ -22,6 +22,30 @@
       },
       "revId": "906fbe5ce53ef8b01d43359f1ddf724cfa9990c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061dfb33_78b76e3e",
+        "filename": "host/commands/secure_env/oemlock_responder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-05-25T23:23:46Z",
+      "side": 1,
+      "message": "Getting \"non-const reference cannot bind to bit-field \u0027command\u0027\"",
+      "parentUuid": "dad495b4_77422658",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "906fbe5ce53ef8b01d43359f1ddf724cfa9990c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
