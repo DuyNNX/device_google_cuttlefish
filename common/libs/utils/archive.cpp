@@ -16,6 +16,7 @@
 
 #include "common/libs/utils/archive.h"
 
+#include <fcntl.h>
 #include <unistd.h>
 
 #include <string>
@@ -25,6 +26,7 @@
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
@@ -91,8 +93,9 @@ bool Archive::ExtractFiles(const std::vector<std::string>& to_extract,
   for (const auto& extract : to_extract) {
     bsdtar_cmd.AddParameter(extract);
   }
+  // TODO CJR:  or O_RDWR?
   bsdtar_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut,
-                           Subprocess::StdIOChannel::kStdErr);
+                           SharedFD::Open("/dev/null", O_WRONLY));
   auto bsdtar_ret = bsdtar_cmd.Start().Wait();
   if (bsdtar_ret != 0) {
     LOG(ERROR) << "bsdtar extraction on \"" << file_ << "\" returned "

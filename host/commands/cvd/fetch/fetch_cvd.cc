@@ -42,6 +42,7 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/fetcher_config.h"
 #include "host/libs/web/build_api.h"
 #include "host/libs/web/credential_source.h"
@@ -72,6 +73,7 @@ const mode_t RWX_ALL_MODE = S_IRWXU | S_IRWXG | S_IRWXO;
 const bool OVERRIDE_ENTRIES = true;
 const bool DOWNLOAD_IMG_ZIP_DEFAULT = true;
 const bool DOWNLOAD_TARGET_FILES_ZIP_DEFAULT = false;
+const std::string LOG_NAME = "fetch.log";
 
 struct BuildApiFlags {
   std::string api_key = "";
@@ -473,9 +475,8 @@ Result<void> SaveConfig(FetcherConfig& config,
   config.SaveToFile(fetcher_path);
 
   for (const auto& file : config.get_cvd_files()) {
-    std::cout << target_directory << "/" << file.second.file_path << "\n";
+    LOG(VERBOSE) << target_directory << "/" << file.second.file_path << "\n";
   }
-  std::cout << std::flush;
   return {};
 }
 
@@ -510,7 +511,7 @@ Result<void> Fetch(BuildApi& build_api, const Builds& builds,
         keep_downloaded_archives));
     LOG(INFO) << "Adding img-zip files for default build";
     for (auto& file : image_files) {
-      LOG(INFO) << file;
+      LOG(VERBOSE) << file;
     }
     CF_EXPECT(config.AddFilesToConfig(FileSource::DEFAULT_BUILD,
                                       default_build_id, default_build_target,
@@ -700,18 +701,22 @@ Result<void> Fetch(BuildApi& build_api, const Builds& builds,
 }  // namespace
 
 Result<void> FetchCvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  android::base::InitLogging(argv);
   const FetchFlags flags = CF_EXPECT(GetFlagValues(argc, argv));
+  const std::string fetch_root_directory = AbsolutePath(flags.target_directory);
+  CF_EXPECT(EnsureDirectoryExists(fetch_root_directory, RWX_ALL_MODE));
+  // TODO CJR: add bool flag for logging to console
+  // TODO CJR: allow setting verbosity level
+  android::base::SetLogger(LogToFiles({fetch_root_directory + "/" + LOG_NAME}));
 
 #ifdef __BIONIC__
   // TODO(schuffelen): Find a better way to deal with tzdata
   setenv("ANDROID_TZDATA_ROOT", "/", /* overwrite */ 0);
   setenv("ANDROID_ROOT", "/", /* overwrite */ 0);
 #endif
-  const std::string fetch_root_directory = AbsolutePath(flags.target_directory);
+
   const bool add_subdirectory =
       flags.build_target_flags.size() > 1 || !flags.target_subdirectory.empty();
-
   curl_global_init(CURL_GLOBAL_DEFAULT);
   {
     BuildApi build_api = CF_EXPECT(GetBuildApi(flags.build_api_flags));
@@ -723,6 +728,7 @@ Result<void> FetchCvdMain(int argc, char** argv) {
         build_directory += "/" + AccessOrDefault<std::string>(
                                      flags.target_subdirectory, index,
                                      "build_" + std::to_string(index));
+        LOG(INFO) << "\nLogging for fetch to " << build_directory << "\n";
       }
       const TargetDirectories target_directories =
           CF_EXPECT(CreateDirectories(build_directory));

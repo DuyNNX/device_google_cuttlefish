@@ -242,7 +242,10 @@ class CurlClient : public HttpClient {
     curl_easy_setopt(curl_, CURLOPT_WRITEDATA, &callback);
     char error_buf[CURL_ERROR_SIZE];
     curl_easy_setopt(curl_, CURLOPT_ERRORBUFFER, error_buf);
-    curl_easy_setopt(curl_, CURLOPT_VERBOSE, 1L);
+    // TODO CJR:  b/284213006 will probably modify this
+    // TLDR:  verbose flag only, CURL_DEBUGFUNCTION and censor the 
+    // value in the Authorization header
+    curl_easy_setopt(curl_, CURLOPT_VERBOSE, 0L);
     CURLcode res = curl_easy_perform(curl_);
     CF_EXPECT(res == CURLE_OK,
               "curl_easy_perform() failed. "
