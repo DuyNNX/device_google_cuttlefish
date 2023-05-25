@@ -867,6 +867,18 @@ class DeviceControlApp {
       }
     }
 
+    function onWheel(e) {
+      e.preventDefault();
+      // Vertical wheel pixel events only
+      if (e.deltaMode == WheelEvent.DOM_DELTA_PIXEL && e.deltaY != 0.0) {
+        $this.#deviceConnection.sendWheelEvent(parseInt(e.deltaY, 10), 0);
+                                               // FIXME: scope to video ?
+                                               //e.target.deviceDisplay.id);
+      }
+    }
+    // FIXME: scope to video ?
+    window.addEventListener('wheel', onWheel, { passive: false });
+
     if (window.PointerEvent) {
       displayDeviceVideo.addEventListener('pointerdown', onStartDrag);
       displayDeviceVideo.addEventListener('pointermove', onContinueDrag);

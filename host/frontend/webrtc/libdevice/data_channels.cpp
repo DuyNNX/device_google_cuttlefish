@@ -153,6 +153,18 @@ class InputChannelHandler : public DataChannelHandler {
       auto down = evt["event_type"].asString() == std::string("keydown");
       auto code = DomKeyCodeToLinux(evt["keycode"].asString());
       observer()->OnKeyboardEvent(code, down);
+    } else if (event_type == "wheel") {
+       auto result =
+          ValidateJsonObject(evt, "wheel",
+                             {{"pixels", Json::ValueType::stringValue},
+                              {"display_label", Json::ValueType::stringValue}});
+       if (!result.ok()) {
+         LOG(ERROR) << result.error().Trace();
+         return;
+       }
+       auto pixels = evt["pixels"].asInt();
+       auto display_label = evt["display_label"].asString();
+       observer()->OnWheelEvent(display_label, pixels);
     } else {
       LOG(ERROR) << "Unrecognized event type: " << event_type;
       return;
