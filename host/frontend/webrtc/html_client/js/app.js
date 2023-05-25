@@ -867,6 +867,14 @@ class DeviceControlApp {
       }
     }
 
+    function onWheel(e) {
+      // Vertical wheel pixel events only
+      if (e.deltaMode == WheelEvent.DOM_DELTA_PIXEL && e.deltaY != 0.0) {
+        this.#deviceConnection.sendWheelEvent(parseInt(e.deltaY, 10),
+                                              e.target.deviceDisplay.id);
+      }
+    }
+
     if (window.PointerEvent) {
       displayDeviceVideo.addEventListener('pointerdown', onStartDrag);
       displayDeviceVideo.addEventListener('pointermove', onContinueDrag);
@@ -879,6 +887,8 @@ class DeviceControlApp {
       displayDeviceVideo.addEventListener('mousedown', onStartDrag);
       displayDeviceVideo.addEventListener('mousemove', onContinueDrag);
       displayDeviceVideo.addEventListener('mouseup', onEndDrag);
+    } else if (window.WheelEvent) {
+      displayDeviceVideo.addEventListener('wheel', onWheel);
     }
   }
 

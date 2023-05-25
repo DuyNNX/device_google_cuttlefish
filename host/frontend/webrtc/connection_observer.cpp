@@ -235,6 +235,20 @@ class ConnectionObserverImpl
                          buffer->size());
   }
 
+  void OnWheelEvent(const std::string &display_label, int pixels) {
+    auto buffer = GetEventBuffer();
+    if (!buffer) {
+      LOG(ERROR) << "Failed to allocate event buffer";
+      return;
+    }
+    buffer->AddEvent(EV_REL, REL_WHEEL, pixels);
+    buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
+    // FIXME: Send using a different input device, so we can label with idc as a rotary wheel
+    cuttlefish::WriteAll(input_sockets_.GetTouchClientByLabel(display_label),
+                         reinterpret_cast<const char *>(buffer->data()),
+                         buffer->size());
+  }
+
   void OnSwitchEvent(uint16_t code, bool state) {
     auto buffer = GetEventBuffer();
     if (!buffer) {
