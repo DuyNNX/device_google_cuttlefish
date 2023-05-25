@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad495b4_77422658",
+        "filename": "host/commands/secure_env/oemlock_responder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-25T20:57:20Z",
+      "side": 1,
+      "message": "Isn\u0027t `request-\u003ecommand` already a `uint32_t`? Or is this dealing with some weird bitfield stuff? Though cppreference [writes](https://en.cppreference.com/w/cpp/language/bit_field)\n\n\u003e There are no bit-field prvalues: lvalue-to-rvalue conversion always produces an object of the underlying type of the bit-field.",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "906fbe5ce53ef8b01d43359f1ddf724cfa9990c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

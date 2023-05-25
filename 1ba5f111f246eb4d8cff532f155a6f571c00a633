@@ -224,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c419edb2_35aa043c",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-25T20:57:20Z",
+      "side": 1,
+      "message": "Thanks, that looks right.",
+      "parentUuid": "4c1235ef_3ea02491",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "1ba5f111f246eb4d8cff532f155a6f571c00a633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c85680_0219a28e",
