@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c11e16b_bd0568b4",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-25T18:22:20Z",
+      "side": 1,
+      "message": "I understood the first comment. I guess, however, that I am a bit confused. I understood that the behavior shall change: currently, the whatever written in `frp` during the first instance\u0027s lifetime should remain on the new instance that happens to share the same `HOME` directory. As a consumer, I do factory-reset fairly often. I guess that might not be completely identical to how a factory reset works. At least, we can make this change `QEMU-specific`. \n\nFor `QEMU`, I guess we do not have many clients. One of the clients we have believes that `QEMU` as of now is too slow. They want to use restoration from a clean snapshot. I am not sure if speed is a top priority when it comes to `QEMU`.\n\nHowever, I guess alternatively, we could offer `--enable_snapshot` flags to `assemble_cvd`. When enabled and when the `vm_manager` is `QEMU`, only then we could create the overlay for per-instance image. \n\nWhat\u0027d be your thoughts?",
+      "parentUuid": "1d0203a6_5ac06df1",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f75c49a_20adc889",
         "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "writtenOn": "2023-05-22T19:37:31Z",
       "side": 1,
       "message": "This logic was not very intuitive to begin with, but I\u0027m not a fan of adding logic based on substring matching.\n\nWhat do you think of rewriting this `format` check to be based on whether the `instance.virtual_disk_paths()[i]` entry is equal to `instance.sdcard_path()` and only using `format\u003draw` in that case? It\u0027s a bit messy but also expresses how this works in practice.",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 5
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb798e1_74e216d9",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-25T18:22:20Z",
+      "side": 1,
+      "message": "Thank you for the code reviews and comments! Will do this.",
+      "parentUuid": "ceb3bfe6_d0cda4a2",
       "range": {
         "startLine": 578,
         "startChar": 0,
