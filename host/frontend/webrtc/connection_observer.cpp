@@ -160,7 +160,7 @@ class ConnectionObserverImpl
     buffer->AddEvent(EV_ABS, ABS_Y, y);
     buffer->AddEvent(EV_KEY, BTN_TOUCH, down);
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
-    cuttlefish::WriteAll(input_sockets_.GetTouchClientByLabel(display_label),
+    cuttlefish::WriteAll(input_sockets_.GetRotaryClientByLabel(display_label),
                          reinterpret_cast<const char *>(buffer->data()),
                          buffer->size());
   }
@@ -231,6 +231,19 @@ class ConnectionObserverImpl
     buffer->AddEvent(EV_KEY, code, down);
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
     cuttlefish::WriteAll(input_sockets_.keyboard_client,
+                         reinterpret_cast<const char *>(buffer->data()),
+                         buffer->size());
+  }
+
+  void OnWheelEvent(const std::string &display_label, int pixels) {
+    auto buffer = GetEventBuffer();
+    if (!buffer) {
+      LOG(ERROR) << "Failed to allocate event buffer";
+      return;
+    }
+    buffer->AddEvent(EV_REL, REL_WHEEL, pixels);
+    buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
+    cuttlefish::WriteAll(input_sockets_.GetTouchClientByLabel(display_label),
                          reinterpret_cast<const char *>(buffer->data()),
                          buffer->size());
   }
