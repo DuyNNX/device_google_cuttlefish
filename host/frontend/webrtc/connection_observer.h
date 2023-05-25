@@ -33,10 +33,16 @@ struct InputSockets {
     return touch_clients[label];
   }
 
+  SharedFD GetRotaryClientByLabel(const std::string& label) {
+    return rotary_clients[label];
+  }
+
   // TODO (b/186773052): Finding strings in a map for every input event may
   // introduce unwanted latency.
   std::map<std::string, SharedFD> touch_servers;
   std::map<std::string, SharedFD> touch_clients;
+  std::map<std::string, SharedFD> rotary_servers;
+  std::map<std::string, SharedFD> rotary_clients;
   SharedFD keyboard_server;
   SharedFD keyboard_client;
   SharedFD switches_server;
