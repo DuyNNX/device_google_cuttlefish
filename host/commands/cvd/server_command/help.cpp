@@ -88,6 +88,10 @@ class CvdHelpHandler : public CvdServerHandler {
       return CF_ERR("Interrupted");
     }
 
+    LOG(DEBUG) << "Help debug";
+    LOG(INFO) << "Help info";
+    LOG(ERROR) << "Help error";
+
     cvd::Response response;
     response.mutable_command_response();  // Sets oneof member
     response.mutable_status()->set_code(cvd::Status::OK);

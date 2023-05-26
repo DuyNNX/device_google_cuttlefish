@@ -583,6 +583,10 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   }
   CF_EXPECT(CanHandle(request));
 
+  LOG(DEBUG) << "Start debug";
+  LOG(INFO) << "Start info";
+  LOG(ERROR) << "Start error";
+
   cvd::Response response;
   response.mutable_command_response();
 
