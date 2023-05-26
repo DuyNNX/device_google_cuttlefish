@@ -209,6 +209,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eda6c2c_e33cbac5",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-05-26T05:03:40Z",
+      "side": 1,
+      "message": "Changed to use `/tmp/cuttlefish/` instead of `/run/cuttlefish/` because avd_boot_test for AOSP was failed with a permission error while creating `/run/cuttlefish/cvd-xx`.",
+      "parentUuid": "74bcf18c_73f1f059",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "569b51838681e6ee10f676bf6f9397d91b6fff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52448b59_61e3bfa2",
