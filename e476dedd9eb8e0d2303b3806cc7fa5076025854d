@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0339029_2a9e03d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-29T22:59:00Z",
+      "side": 1,
+      "message": "Going forward - can you put your linter derived modifications in a separate patch from the code change under review?",
+      "revId": "e476dedd9eb8e0d2303b3806cc7fa5076025854d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
