@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "497ef209_e6a815a6",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-30T21:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c5a9711_8132f47d",
+      "range": {
+        "startLine": 845,
+        "startChar": 44,
+        "endLine": 845,
+        "endChar": 66
+      },
+      "revId": "744270d279d1bcd22c5be508ca8007c733dda0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d2ff6d_5667a44c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-30T20:54:51Z",
       "side": 1,
       "message": "this should be `Json::ValueType::intValue`",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 69
+      },
+      "revId": "744270d279d1bcd22c5be508ca8007c733dda0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1911bc95_933cb1c8",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-30T21:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d2ff6d_5667a44c",
       "range": {
         "startLine": 159,
         "startChar": 58,
