@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b2635e_46152078",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-30T21:23:39Z",
+      "side": 1,
+      "message": "I\u0027ll mark this as `Resolved` for further code reviews.",
+      "parentUuid": "6c11e16b_bd0568b4",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f75c49a_20adc889",
@@ -85,6 +109,30 @@
       "writtenOn": "2023-05-22T19:37:31Z",
       "side": 1,
       "message": "Left over from debugging?",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 71
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d1ec30_f059d7cd",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-30T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f75c49a_20adc889",
       "range": {
         "startLine": 152,
         "startChar": 0,
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "Thank you for the code reviews and comments! Will do this.",
       "parentUuid": "ceb3bfe6_d0cda4a2",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 5
+      },
+      "revId": "3dfd5396ba263861c5fce92dc355b8c8066b045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2939d44b_180156e9",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-30T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb798e1_74e216d9",
       "range": {
         "startLine": 578,
         "startChar": 0,
