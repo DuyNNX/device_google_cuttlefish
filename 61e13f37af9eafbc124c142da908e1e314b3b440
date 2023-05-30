@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d713c4b_8c7e24e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-05-30T08:13:27Z",
+      "side": 1,
+      "message": "and how about creating directory for RRO. such as shared/foldable/rro_overlay/CfFoldableFrameworkRRO?",
+      "revId": "61e13f37af9eafbc124c142da908e1e314b3b440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "551c4ef6_271012d6",
