@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5a9711_8132f47d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-30T20:54:51Z",
+      "side": 1,
+      "message": "This conversion to `int` should happen in the `DeviceConnection#sendWheelEvent` method.\nThat class is the one that knows what format the device expects on events stream and avoids repeating the conversion if it\u0027s called from different places in the code.\nAlso, please add a comment explaining the `parseInt` converts double to `int` for the non-JS experts among us.",
+      "range": {
+        "startLine": 845,
+        "startChar": 44,
+        "endLine": 845,
+        "endChar": 66
+      },
+      "revId": "744270d279d1bcd22c5be508ca8007c733dda0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d2ff6d_5667a44c",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-05-30T20:54:51Z",
+      "side": 1,
+      "message": "this should be `Json::ValueType::intValue`",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 69
+      },
+      "revId": "744270d279d1bcd22c5be508ca8007c733dda0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
