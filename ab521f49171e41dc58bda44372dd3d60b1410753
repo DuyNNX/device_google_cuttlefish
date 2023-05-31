@@ -46,6 +46,30 @@
       },
       "revId": "ab521f49171e41dc58bda44372dd3d60b1410753",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b800ac_1c0e805c",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-05-31T06:24:08Z",
+      "side": 1,
+      "message": "I\u0027ve attempted to make the equivalent change, but I\u0027m not sure I understand what it affects or how, so please could you check it? Thanks.",
+      "parentUuid": "1e57c056_0861cca8",
+      "range": {
+        "startLine": 465,
+        "startChar": 2,
+        "endLine": 465,
+        "endChar": 47
+      },
+      "revId": "ab521f49171e41dc58bda44372dd3d60b1410753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
