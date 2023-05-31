@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f408a423_b3dac696",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-31T19:06:56Z",
+      "side": 1,
+      "message": "nit - you can remove the is.",
+      "range": {
+        "startLine": 312,
+        "startChar": 42,
+        "endLine": 312,
+        "endChar": 44
+      },
+      "revId": "d5ce6603aaf3f147ea9d78653a62143104bbde40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
