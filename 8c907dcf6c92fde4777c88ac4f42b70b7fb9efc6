@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc50b0f9_f42f2898",
+        "filename": "host/commands/secure_env/secure_env_linux_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-31T01:14:44Z",
+      "side": 1,
+      "message": "nit: `/dev/hvc11` now?",
+      "range": {
+        "startLine": 252,
+        "startChar": 71,
+        "endLine": 252,
+        "endChar": 76
+      },
+      "revId": "8c907dcf6c92fde4777c88ac4f42b70b7fb9efc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
