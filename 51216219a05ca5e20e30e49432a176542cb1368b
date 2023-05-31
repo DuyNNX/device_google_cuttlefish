@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f8ee94_53eb46fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-31T20:11:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f27acfb_ff104291",
+      "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ea23386_83a3852e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-31T17:00:06Z",
       "side": 1,
       "message": "Not only the permission of the file but also the permission of the directory matters. \n\nAlso, when `chmod` failed -- could be because it is owned by others --, perhaps it\u0027s worthy giving a `LOG(DEBUG)` or `LOG(VERBOSE)` line.",
+      "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df7841f_60f684bf",
+        "filename": "host/commands/cvd/lock_file.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-05-31T20:11:02Z",
+      "side": 1,
+      "message": "By default, cvd acloud created these directories with permission 755 already. I could do it again in the code to make sure and force it as 755 without depending on default permission which may change case by case.\n\n4.0K drwxr-xr-x  3 weihsu                 primarygroup 4.0K May 31 11:15 acloud_image_artifacts/\n4.0K drwxr-xr-x  3 weihsu                 primarygroup 4.0K May 31 11:16 700096/\n4.0K drwxr-xr-x  2 weihsu                 primarygroup 4.0K May 31 11:16 acloud_cvd_temp/\n\nweihsu@weihsu:/tmp$ ll -lstrh /tmp/700096/\ntotal 64K\n4.0K drwxr-xr-x  3 weihsu primarygroup 4.0K May 31 11:16 ./\n4.0K drwxr-xr-x  3 weihsu primarygroup 4.0K May 31 11:16 cvd_1/\n 56K drwxrwxrwt 40 root   root          52K May 31 11:38 ../\n\nweihsu@weihsu:/tmp$ ll -lstrh /tmp/700096/cvd_1/\ntotal 16K\n4.0K drwxr-xr-x 3 weihsu primarygroup 4.0K May 31 11:16 ../\n   0 lrwxrwxrwx 1 weihsu primarygroup   39 May 31 11:16 host_bins -\u003e /tmp/acloud_image_artifacts/aosp-master/\n   0 lrwxrwxrwx 1 weihsu primarygroup   44 May 31 11:16 cuttlefish_runtime.1 -\u003e /tmp/700096/cvd_1/cuttlefish/instances/cvd-1/\n   0 lrwxrwxrwx 1 weihsu primarygroup   44 May 31 11:16 cuttlefish_runtime -\u003e /tmp/700096/cvd_1/cuttlefish/instances/cvd-1/\n4.0K lrwxrwxrwx 1 weihsu primarygroup   60 May 31 11:16 .cuttlefish_config.json -\u003e /tmp/700096/cvd_1/cuttlefish/assembly/cuttlefish_config.json\n   0 lrwxrwxrwx 1 weihsu primarygroup   37 May 31 11:16 cuttlefish_assembly -\u003e /tmp/700096/cvd_1/cuttlefish/assembly/\n4.0K drwxr-xr-x 4 weihsu primarygroup 4.0K May 31 11:16 cuttlefish/\n4.0K drwxr-xr-x 3 weihsu primarygroup 4.0K May 31 11:16 ./",
+      "parentUuid": "8ea23386_83a3852e",
       "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
