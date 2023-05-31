@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea23386_83a3852e",
+        "filename": "host/commands/cvd/lock_file.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-31T17:00:06Z",
+      "side": 1,
+      "message": "Not only the permission of the file but also the permission of the directory matters. \n\nAlso, when `chmod` failed -- could be because it is owned by others --, perhaps it\u0027s worthy giving a `LOG(DEBUG)` or `LOG(VERBOSE)` line.",
+      "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
