@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f27acfb_ff104291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-31T17:06:50Z",
+      "side": 1,
+      "message": "https://g3doc.corp.google.com/company/teams/android/developing/change/commit-change.md?cl\u003dhead#headline\n\nIt looks like it is recommended that the headline of the commit message is up to 60 characters.",
+      "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ea23386_83a3852e",
         "filename": "host/commands/cvd/lock_file.cpp",
         "patchSetId": 2
