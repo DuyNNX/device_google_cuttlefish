@@ -22,6 +22,30 @@
       },
       "revId": "8c907dcf6c92fde4777c88ac4f42b70b7fb9efc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757d82f1_524bc788",
+        "filename": "host/commands/secure_env/secure_env_linux_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-05-31T06:24:41Z",
+      "side": 1,
+      "message": "Yep, I missed that one, thanks for spotting.",
+      "parentUuid": "cc50b0f9_f42f2898",
+      "range": {
+        "startLine": 252,
+        "startChar": 71,
+        "endLine": 252,
+        "endChar": 76
+      },
+      "revId": "8c907dcf6c92fde4777c88ac4f42b70b7fb9efc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
