@@ -69,6 +69,24 @@
       "parentUuid": "8ea23386_83a3852e",
       "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43afdd2_a245b95b",
+        "filename": "host/commands/cvd/lock_file.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-05-31T20:12:15Z",
+      "side": 1,
+      "message": "I believe the default comes from the system administrator\u0027s configuration. The default value in our code is used to do mask operation with those configurations. We should enforce the permission.",
+      "parentUuid": "9df7841f_60f684bf",
+      "revId": "51216219a05ca5e20e30e49432a176542cb1368b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
