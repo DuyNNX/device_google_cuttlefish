@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5676c62e_4aa2ca42",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-05-31T13:54:21Z",
+      "side": 1,
+      "message": "You\u0027ll also need to add a line here like so\n```\ngenfscon sysfs /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:20/wakeup u:object_r:sysfs_wakeup:s0\n```\n\nper https://r.android.com/2607767.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 102
+      },
+      "revId": "04b00ea8ce73e8ec22eee22bf38d26c30fade702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
