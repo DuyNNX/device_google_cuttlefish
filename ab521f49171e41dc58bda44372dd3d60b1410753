@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c6f36c_b08936f7",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-31T01:08:38Z",
+      "side": 1,
+      "message": "Please update `genfs_contexts` as well to account for [shifting PCI ids](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2600665/4/shared/sepolicy/vendor/genfs_contexts).",
+      "range": {
+        "startLine": 465,
+        "startChar": 2,
+        "endLine": 465,
+        "endChar": 47
+      },
+      "revId": "ab521f49171e41dc58bda44372dd3d60b1410753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
