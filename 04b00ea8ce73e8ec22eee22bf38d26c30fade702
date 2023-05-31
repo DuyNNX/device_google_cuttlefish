@@ -22,6 +22,30 @@
       },
       "revId": "04b00ea8ce73e8ec22eee22bf38d26c30fade702",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d2baf5_0ff1a5e8",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-05-31T14:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5676c62e_4aa2ca42",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 102
+      },
+      "revId": "04b00ea8ce73e8ec22eee22bf38d26c30fade702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
