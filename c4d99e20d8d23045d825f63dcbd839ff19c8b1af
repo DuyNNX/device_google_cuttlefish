@@ -22,6 +22,30 @@
       },
       "revId": "c4d99e20d8d23045d825f63dcbd839ff19c8b1af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabd2fb2_124a6657",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-06-01T00:31:48Z",
+      "side": 1,
+      "message": "I chose to ignore Android SC and SCv2 (12.0.0 and 12.1.0) for the time being since we explicitly have no plans to support them at this point in time.\n\nNumeric comparison doesn\u0027t make sense since the version string contains three numbers (https://cs.android.com/android/platform/superproject/+/master:system/tools/mkbootimg/include/bootimg/bootimg.h;l\u003d93) of form A.B.C for OS major, OS minor, and patch number. And additionally I\u0027d have to figure out how to hardcode the max version this host package boots to which I haven\u0027t thought through yet.\n\nI also plan to revert this bit of code once I have removed HCTR2 from the Android 13 kernel and updated the kernel on the corresponding Android 13 branches.",
+      "parentUuid": "8490e016_8285a232",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 57
+      },
+      "revId": "c4d99e20d8d23045d825f63dcbd839ff19c8b1af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
