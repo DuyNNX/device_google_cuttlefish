@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f61e8e_97f6e385",
+        "filename": "host/commands/cvd/lock_file.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-01T02:57:17Z",
+      "side": 1,
+      "message": "OK! I mis-understand your previous comments. So, instead of stop/abort the execution, you want to just print error message and keep the program going. I will fix that.",
+      "parentUuid": "132fba34_1bce0a82",
+      "revId": "2d21cebafc1856302cc21d588da5d4f147b5bde9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fb3ed3b_6e6a3da8",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-31T20:14:02Z",
       "side": 1,
       "message": "This will abort the entire operation when the user did not own the directory. We should not return `CF_ERR` but just print some helpful debug messages using `LOG(DEBUG)` or `LOG(VERBOSE)`.",
+      "revId": "2d21cebafc1856302cc21d588da5d4f147b5bde9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5d86dd_9f832f5c",
+        "filename": "host/commands/cvd/lock_file.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-01T02:57:17Z",
+      "side": 1,
+      "message": "OK! I mis-understand your previous comments. So, instead of stop/abort the execution, you want to just print error message and keep the program going. I will fix that.",
+      "parentUuid": "9fb3ed3b_6e6a3da8",
       "revId": "2d21cebafc1856302cc21d588da5d4f147b5bde9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
