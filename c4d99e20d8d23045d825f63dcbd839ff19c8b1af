@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8490e016_8285a232",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-06-01T00:22:35Z",
+      "side": 1,
+      "message": "Is it really correct to skip 12?\n\nShould this perhaps use a numeric comparison?",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 57
+      },
+      "revId": "c4d99e20d8d23045d825f63dcbd839ff19c8b1af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
