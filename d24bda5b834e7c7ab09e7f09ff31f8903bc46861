@@ -16,6 +16,23 @@
       "message": "I like it, much better than having the duplicate of `android::base::Join` code here!",
       "revId": "d24bda5b834e7c7ab09e7f09ff31f8903bc46861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87866c4_a989336a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-01T22:04:56Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "d24bda5b834e7c7ab09e7f09ff31f8903bc46861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
