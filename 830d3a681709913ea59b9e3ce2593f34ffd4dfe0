@@ -34,6 +34,29 @@
       "parentUuid": "be9ddad0_8cb8c164",
       "revId": "830d3a681709913ea59b9e3ce2593f34ffd4dfe0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37585001_aacc01cc",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-06-01T00:26:32Z",
+      "side": 1,
+      "message": "spaces",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 1
+      },
+      "revId": "830d3a681709913ea59b9e3ce2593f34ffd4dfe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
