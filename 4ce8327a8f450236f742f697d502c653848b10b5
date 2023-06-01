@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5706cc13_e3648fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-06-01T21:25:00Z",
+      "side": 1,
+      "message": "`device.mk` runs before `core/product/base_system.mk` in `cf_x86_64_phone` and after it in `aosp_cf_x86_64_phone`. So we can\u0027t use the handy HIDL_SUPPORT_SERVICES since it\u0027s empty in `cf_x86_64_phone`.",
+      "revId": "4ce8327a8f450236f742f697d502c653848b10b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
