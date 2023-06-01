@@ -7,5 +7,6 @@
 	"memory_mb" : 256,
 	"start_gnss_proxy": false,
 	"start_webrtc": false,
-	"use_sdcard" : false
+	"use_sdcard" : false,
+	"virtio_mac80211_hwsim" : false
 }

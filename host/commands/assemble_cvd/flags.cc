@@ -409,6 +409,15 @@ DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
             "Capture disk writes an overlay. This is a "
             "prerequisite for powerwash_cvd or multiple instances.");
 
+// The flag should be used only by Minidroid
+DEFINE_bool(virtio_mac80211_hwsim,
+#ifdef ENFORCE_MAC80211_HWSIM
+            true,
+#else
+            false,
+#endif
+            "Enforce the virtio mac80211 hwsim");
+
 DEFINE_vec(modem_simulator_count,
            std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_COUNT),
            "Modem simulator count corresponding to maximum sim number");
@@ -896,11 +905,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
 
-#ifdef ENFORCE_MAC80211_HWSIM
-  tmp_config_obj.set_virtio_mac80211_hwsim(true);
-#else
-  tmp_config_obj.set_virtio_mac80211_hwsim(false);
-#endif
+  tmp_config_obj.set_virtio_mac80211_hwsim(FLAGS_virtio_mac80211_hwsim);
 
   tmp_config_obj.set_vhost_user_mac80211_hwsim(FLAGS_vhost_user_mac80211_hwsim);
 
