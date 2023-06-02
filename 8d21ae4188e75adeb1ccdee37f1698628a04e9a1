@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc8de97_e2764ad8",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-02T22:14:20Z",
+      "side": 1,
+      "message": "The API, as an example could look like:\n```\nstruct Output {\n  int ret_code_;\n  std::optional\u003cstd::string\u003e stdout_, stderr_;\n};\n```\n\nWe can allocate two local `std::string` variables instead of asking the caller to provide the buffer. Then, we could return the two local variables in the `Output` struct object or so.",
+      "parentUuid": "75b7f6e1_46a1709b",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d37846a_3f074f49",
@@ -106,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98aed98a_4c7a0de8",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-02T22:14:20Z",
+      "side": 1,
+      "message": "I think you should do here what `Setup()` does. The call to this new function should firstly get the mutex of the `SubprocessWaiter` and check if it\u0027s already interrupted and if there\u0027s already a running subprocess. If so, it must fail. If not, it should set the `subprocess_` field to the new subprocess so that the following `Setup()` call fails.",
+      "parentUuid": "10c49250_64f2a218",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a29b9a54_a7d41777",
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "If I move this API into SubprocessWaiter class as a member function, then I don\u0027t need to pass a callback function, nor a waiter object reference/pointer.",
       "parentUuid": "a29b9a54_a7d41777",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb62522a_4f481e1d",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-02T22:14:20Z",
+      "side": 1,
+      "message": "I think you will still need the callback function. The mutex that is being released is not the mutex within the `SubprocessWaiter`. It is a mutex from the server handlers that may call the `SubprocessWaiter`.",
+      "parentUuid": "420d119a_00de5366",
       "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
