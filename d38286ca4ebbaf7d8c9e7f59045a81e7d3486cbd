@@ -16,6 +16,24 @@
       "message": "Internal: ag/23495612",
       "revId": "d38286ca4ebbaf7d8c9e7f59045a81e7d3486cbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24b4cfd_fa7f9d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-02T06:20:31Z",
+      "side": 1,
+      "message": "Submitted",
+      "parentUuid": "11a22d2b_4a9c9696",
+      "revId": "d38286ca4ebbaf7d8c9e7f59045a81e7d3486cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
