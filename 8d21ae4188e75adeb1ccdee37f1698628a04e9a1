@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "778e1a90_55ce942d",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-02T21:36:04Z",
+      "side": 1,
+      "message": "To return int is for backward compatible purpose so that when we replace this API functions with old function, we will have fewer code change.\n\nI will change this to return empty.",
+      "parentUuid": "fa32383b_c4bf1ae2",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4783f7e0_f5c61149",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-26T22:09:40Z",
       "side": 1,
       "message": "Firstly, don\u0027t think this should be a global function that takes `SubprocessWaiter\u0026`. It could be perhaps a member function of the class.\n\nSecondly, even though the list of arguments are currently matching the `RunWithManagedStdio`, could we make it return a struct that includes the return code and the two optional `std::string`s for `stdout` and `stderr`? In that way, the caller doesn\u0027t have to allocate the buffer. \n\nIn place of two raw pointers of `std::string` type, we could pass:\n```\nstruct StdErrOut {\n  bool redirect_stderr \u003d false;\n  bool redirect_stdout \u003d false;\n};\n```\n\nOr, something like that.",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b7f6e1_46a1709b",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-02T21:36:04Z",
+      "side": 1,
+      "message": "I will move this API function into SubprocessWaiter class, therefore, we don\u0027t need to pass the entire waiter as input parameter. Instead, we could use this function as waiter member function and access other waiter\u0027s member functions/variables.\n\nThe \"struct StdErrOut\" should be an input parameter instead of the return value. Because this API function needs both redirect_stderr and redirect_stdout to tell if it needs redirect (original code is checking the nullptr). However, I agree with that we could return the redirected stderr/stdout through this struct.",
+      "parentUuid": "4783f7e0_f5c61149",
       "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c49250_64f2a218",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-02T21:36:04Z",
+      "side": 1,
+      "message": "I think it is compatible with Setup(). This is the SubprocessWaiter Setup() code which just move subprocess into SubprocessWaiter class as a member variable.\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/subprocess_waiter.cpp;l\u003d21-28.\n\nAnd in the original RunWithManagedStdio() function, it has exactly same code as this CL. It creates subprocess, call Wait() first, and then join threads.\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.cpp;l\u003d466-480\n\nTherefore, I think it is OK and compatible to use Setup() here and move subprocess into SubprocessWaiter.",
+      "parentUuid": "3d37846a_3f074f49",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a29b9a54_a7d41777",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-26T22:09:40Z",
       "side": 1,
       "message": "I don\u0027t think this method should take `SubprocessWaiter\u0026`. It could just be a member function of the `SubprocessWaiter`? \n\nOften, I guess we have a mutex that belongs to the caller that should be unlocked here. I am not sure what\u0027s the best practice (perhaps, please add Cody as a reviewer). \n\nMy preference is to pass a callback function like:\n```\nstd::unique_lock lock(mutex_);\n// omitted\nbool released_inside \u003d false;\n\nauto cb \u003d [\u0026released_inside, \u0026lock]() {\n lock.unlock();\n released_inside \u003d true;\n}\n\nwaiter.RunWithManagedStdio(cb, std::move(cmd_tmp), ...);\n```",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420d119a_00de5366",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-02T21:36:04Z",
+      "side": 1,
+      "message": "If I move this API into SubprocessWaiter class as a member function, then I don\u0027t need to pass a callback function, nor a waiter object reference/pointer.",
+      "parentUuid": "a29b9a54_a7d41777",
       "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
