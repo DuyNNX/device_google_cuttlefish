@@ -490,6 +490,8 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
         ":shared:type=fs");
   }
 
+  crosvm_cmd.Cmd().AddParameter("--per_vm_core_scheduling=false");
+
   // This needs to be the last parameter
   crosvm_cmd.Cmd().AddParameter("--bios=", instance.bootloader());
 
