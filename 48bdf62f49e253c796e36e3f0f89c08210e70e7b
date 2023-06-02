@@ -22,6 +22,30 @@
       },
       "revId": "48bdf62f49e253c796e36e3f0f89c08210e70e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7daafaab_664104eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-02T04:47:44Z",
+      "side": 1,
+      "message": "Thanks, I think 2610654 comes from aosp/2610654.",
+      "parentUuid": "cc82da3b_eec9442b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "48bdf62f49e253c796e36e3f0f89c08210e70e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
