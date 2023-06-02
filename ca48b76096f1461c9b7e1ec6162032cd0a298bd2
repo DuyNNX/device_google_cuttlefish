@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0820a4dd_99e9b6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-06-02T08:32:51Z",
+      "side": 1,
+      "message": "can you create a directory for this RRO because we might need more RRO packages for that.",
+      "revId": "ca48b76096f1461c9b7e1ec6162032cd0a298bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
