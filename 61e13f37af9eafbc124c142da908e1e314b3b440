@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec88204b_f605970b",
+        "filename": "shared/foldable/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-06-02T08:17:18Z",
+      "side": 1,
+      "message": "Seems like auto-add-overlay is somehow added from https://source.corp.google.com/android-internal/build/soong/java/aar.go;l\u003d498;bpv\u003d0;bpt\u003d1;rcl\u003deeae447b7baf32568765801cb304d72dadfcd739 , but just added to make it sure.",
+      "parentUuid": "551c4ef6_271012d6",
+      "revId": "61e13f37af9eafbc124c142da908e1e314b3b440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1652a6_e197f702",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-05-30T08:11:26Z",
       "side": 1,
       "message": "it should be \"0\" for consistency. https://source.corp.google.com/android-internal/build/make/core/generate_enforce_rro.mk;l\u003d21?q\u003drro%20f:build\u0026sq\u003dpackage:%5Eandroid-internal$",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "61e13f37af9eafbc124c142da908e1e314b3b440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4491c2bb_2fd61722",
+        "filename": "shared/foldable/AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-06-02T08:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1652a6_e197f702",
       "range": {
         "startLine": 9,
         "startChar": 14,
