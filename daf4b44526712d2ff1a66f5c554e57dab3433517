@@ -16,6 +16,23 @@
       "message": "Hi @Enrico , could you please help to review this change?",
       "revId": "daf4b44526712d2ff1a66f5c554e57dab3433517",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e0aa04_c0942afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2023-06-05T16:00:26Z",
+      "side": 1,
+      "message": "@Hao, does this LGTM to you?",
+      "revId": "daf4b44526712d2ff1a66f5c554e57dab3433517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
