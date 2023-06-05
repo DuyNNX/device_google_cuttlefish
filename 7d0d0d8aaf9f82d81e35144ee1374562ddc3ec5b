@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde621f5_1e4b1955",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-05T23:29:04Z",
+      "side": 1,
+      "message": "Rather than immediately making this a tri-state of true/false/unspecified, can we keep it a boolean and default to `true` to make the behavior a bit more predictable?\n\nIn the spirit of [reducing user choices](https://www.joelonsoftware.com/2000/04/12/choices/), does the user really care what the default of `crosvm` is? This is our opportunity to set our own default of `true` for phones and `false` for minidroid.",
+      "range": {
+        "startLine": 419,
+        "startChar": 12,
+        "endLine": 419,
+        "endChar": 61
+      },
+      "revId": "7d0d0d8aaf9f82d81e35144ee1374562ddc3ec5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
