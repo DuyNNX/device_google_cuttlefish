@@ -1371,7 +1371,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     sdcard &= use_sdcard_vec[instance_index];
     sdcard &= !protected_vm_vec[instance_index];
     if (sdcard) {
-      virtual_disk_paths.push_back(const_instance.sdcard_path());
+      const bool is_vm_qemu_cli = (tmp_config_obj.vm_manager() == "qemu_cli");
+      virtual_disk_paths.push_back((is_vm_qemu_cli
+                                        ? const_instance.sdcard_overlay_path()
+                                        : const_instance.sdcard_path()));
     }
 
     instance.set_virtual_disk_paths(virtual_disk_paths);
