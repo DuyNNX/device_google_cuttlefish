@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeaece5a_aa988e03",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-05T23:38:21Z",
+      "side": 1,
+      "message": "I thought the openwrt instance was going disabled for minidroid? Is it also going to get snapshotted?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "4c7d6830c28c960f1e89c318f9b568156661c0a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
