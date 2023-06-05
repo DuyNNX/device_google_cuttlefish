@@ -28,5 +28,20 @@ void MessageDestroyer::operator()(RawMessage* ptr) {
   std::free(ptr);
 }
 
+/**
+ * Allocates memory for a RawMessage carrying a message of size
+ * `payload_size`.
+ */
+Result<ManagedMessage> CreateMessage(uint32_t command, size_t payload_size) {
+  const auto bytes_to_allocate = sizeof(RawMessage) + payload_size;
+  auto memory = std::malloc(bytes_to_allocate);
+  CF_EXPECT(memory != nullptr,
+            "Cannot allocate " << bytes_to_allocate << " bytes for secure_env RPC message");
+  auto message = reinterpret_cast<RawMessage*>(memory);
+  message->command = command;
+  message->payload_size = payload_size;
+  return ManagedMessage(message);
+}
+
 }  // namespace secure_env
 }  // namespace cuttlefish

@@ -20,35 +20,16 @@
 
 namespace cuttlefish {
 namespace secure_env {
-namespace {
-
-/**
- * Allocates memory for a RawMessage carrying a message of size
- * `payload_size`.
- */
-Result<ManagedMessage> CreateMessage(uint32_t command, bool is_response, size_t payload_size) {
-  const auto bytes_to_allocate = sizeof(RawMessage) + payload_size;
-  auto memory = std::malloc(bytes_to_allocate);
-  CF_EXPECT(memory != nullptr,
-            "Cannot allocate " << bytes_to_allocate << " bytes for secure_env RPC message");
-  auto message = reinterpret_cast<RawMessage*>(memory);
-  message->command = command;
-  message->is_response = is_response;
-  message->payload_size = payload_size;
-  return ManagedMessage(message);
-}
-
-}
 
 SharedFdChannel::SharedFdChannel(SharedFD input, SharedFD output)
     : input_(std::move(input)), output_(std::move(output)) {}
 
-Result<void> SharedFdChannel::SendRequest(uint32_t command, void* message, size_t message_size) {
-  return SendMessage(command, false, message, message_size);
+Result<void> SharedFdChannel::SendRequest(ManagedMessage& message) {
+  return SendMessage(message, false);
 }
 
-Result<void> SharedFdChannel::SendResponse(uint32_t command, void* message, size_t message_size) {
-  return SendMessage(command, true, message, message_size);
+Result<void> SharedFdChannel::SendResponse(ManagedMessage& message) {
+  return SendMessage(message, true);
 }
 
 Result<ManagedMessage> SharedFdChannel::ReceiveMessage() {
@@ -59,8 +40,8 @@ Result<ManagedMessage> SharedFdChannel::ReceiveMessage() {
             "Could not read message: " << input_->StrError());
   LOG(DEBUG) << "Received message with id: " << message_header.command;
 
-  auto message = CF_EXPECT(CreateMessage(message_header.command, message_header.is_response,
-                                         message_header.payload_size));
+  auto message = CF_EXPECT(CreateMessage(message_header.command, message_header.payload_size));
+  message->is_response = message_header.is_response;
   auto message_bytes = reinterpret_cast<char*>(message->payload);
   read = ReadExact(input_, message_bytes, message->payload_size);
   CF_EXPECT(read == message->payload_size,
@@ -69,14 +50,12 @@ Result<ManagedMessage> SharedFdChannel::ReceiveMessage() {
   return message;
 }
 
-Result<void> SharedFdChannel::SendMessage(uint32_t command, bool response,
-                                          void* message, size_t message_size) {
-  auto to_send = CF_EXPECT(CreateMessage(command, response, message_size));
-  memcpy(to_send->payload, message, message_size);
-  auto write_size = sizeof(RawMessage) + message_size;
-  auto to_send_bytes = reinterpret_cast<const char*>(to_send.get());
-  auto written = WriteAll(output_, to_send_bytes, write_size);
-  CF_EXPECT(written != -1,
+Result<void> SharedFdChannel::SendMessage(ManagedMessage& message, bool response) {
+  message->is_response = response;
+  auto write_size = sizeof(RawMessage) + message->payload_size;
+  auto message_bytes = reinterpret_cast<const char*>(message.get());
+  auto written = WriteAll(output_, message_bytes, write_size);
+  CF_EXPECT(written == write_size,
             "Could not write message: " << output_->StrError());
   return {};
 }
