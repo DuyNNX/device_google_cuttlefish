@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d5e756_7c9d8647",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "The effectively-mutex, or `unique_lock` should come from their caller. So should the callback function. One example is here:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/acloud_command.cpp;l\u003d60",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95b9e3a_704e505e",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "If we can\u0027t find `cuttlefish_source`, this will terminate abnormally, which we don\u0027t want. It might break a few tests.",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2dcd0fb_df127716",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "Please make these stuff as a separate function for better readability.",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180d5537_1c800159",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "The caller releases the lock, depending on the boolean value:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/acloud_command.cpp;l\u003d68",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01334d34_a841ffda",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "nit: \n```\nif (param.stdin_) {\n```",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4146c0a0_11f34a93",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "```\nif (param.redirect_stdout_) {\n```\n\nSame for line 112.",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfbacb5_4b130785",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-05T23:46:32Z",
+      "side": 1,
+      "message": "The callback should be called before `Wait()`. Perhaps, this should go to line 139",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
