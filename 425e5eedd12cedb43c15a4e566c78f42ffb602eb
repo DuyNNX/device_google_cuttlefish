@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89fefce_7bea53e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-05T09:37:54Z",
+      "side": 1,
+      "message": "Though this change is ready, I\u0027ll wait for Julien\u0027s comment during the night before submitting.",
+      "revId": "425e5eedd12cedb43c15a4e566c78f42ffb602eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
