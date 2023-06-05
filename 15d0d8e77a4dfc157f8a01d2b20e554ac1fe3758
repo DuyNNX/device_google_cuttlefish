@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69e6558_0f0fb66f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-05T02:16:35Z",
+      "side": 1,
+      "message": "ABTD Test Result : https://android-build.googleplex.com/builds/abtd/run/L02000000961045991",
+      "revId": "15d0d8e77a4dfc157f8a01d2b20e554ac1fe3758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
