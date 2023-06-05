@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40463cf_4f8fd922",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-05T22:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4c7c06_62cea8db",
+      "revId": "56400b861819391d58731d115fbbcedc29bf7701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "625571fd_3a336d3e",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e2041b_192e538e",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-05T22:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "625571fd_3a336d3e",
+      "revId": "56400b861819391d58731d115fbbcedc29bf7701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58af8261_2b774ad5",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-03T00:51:20Z",
       "side": 1,
       "message": "```\nstruct RunWithManagedIoParam {\n  Command cmd_;\n  const bool redirect_stdout_ \u003d false;\n  const bool redirect_stderr_ \u003d false;\n  const SubprocessOptions options_ \u003d SubprocessOptions();\n  std::functional\u003cResult\u003cvoid\u003e(void)\u003e callback_;\n};\n\nstruct RunOutput { // a better name please\n  std::string stdout_;\n  std::string stderr_;\n};\n\nResult\u003cRunOutput\u003e RunWithManagedStdio(RunWithManagedIoParam\u0026 param) {\n  RunOutput output;\n  ...\n\n  return output;\n}\n```\n\nI would suggest something like that. The buffer doesn\u0027t have to be allocated by the caller. You can allocate in the the function and return it, I think.\n\nThe callback function is optional but some cases mandate it.",
+      "revId": "56400b861819391d58731d115fbbcedc29bf7701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa79843_f9304e1d",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-05T22:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58af8261_2b774ad5",
       "revId": "56400b861819391d58731d115fbbcedc29bf7701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

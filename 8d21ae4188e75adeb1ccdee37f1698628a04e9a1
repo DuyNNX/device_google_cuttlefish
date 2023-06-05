@@ -193,6 +193,24 @@
       "parentUuid": "420d119a_00de5366",
       "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e999565d_3e988e02",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-05T22:58:28Z",
+      "side": 1,
+      "message": "Added one more lock (lock_inside) and release (released_inside).",
+      "parentUuid": "cb62522a_4f481e1d",
+      "revId": "8d21ae4188e75adeb1ccdee37f1698628a04e9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
