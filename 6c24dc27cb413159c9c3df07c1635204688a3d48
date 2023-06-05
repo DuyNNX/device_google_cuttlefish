@@ -33,6 +33,23 @@
       "message": "Cmd delete json file",
       "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d1cda6_5ea5a60b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011825
+      },
+      "writtenOn": "2023-06-05T20:39:17Z",
+      "side": 1,
+      "message": "\u003ddele.json\u0027file",
+      "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
