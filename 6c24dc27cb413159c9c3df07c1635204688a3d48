@@ -50,6 +50,77 @@
       "message": "\u003ddele.json\u0027file",
       "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22033762_42ceb868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011825
+      },
+      "writtenOn": "2023-06-05T20:51:04Z",
+      "side": 1,
+      "message": ", \u0027,\u0027, \u0027,\u0027 delete\u0027.\nJson\u0027",
+      "parentUuid": "ae0cb2c1_498d4429",
+      "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4479ec2f_a8e6dd6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011825
+      },
+      "writtenOn": "2023-06-05T20:51:04Z",
+      "side": 1,
+      "message": "Cmd delete Jason ıd",
+      "parentUuid": "74d1cda6_5ea5a60b",
+      "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7295d931_0dfcea8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011825
+      },
+      "writtenOn": "2023-06-05T20:51:04Z",
+      "side": 1,
+      "message": "🇹🇷🕌🕋.\u0027",
+      "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71670c94_50fa71dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011825
+      },
+      "writtenOn": "2023-06-05T20:51:04Z",
+      "side": 1,
+      "message": "Delete Jason file\nNew ıd12130097508🇹🇷🕌🕋",
+      "parentUuid": "8a432578_2cad12e7",
+      "revId": "6c24dc27cb413159c9c3df07c1635204688a3d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
