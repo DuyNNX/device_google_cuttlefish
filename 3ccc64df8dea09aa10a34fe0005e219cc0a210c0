@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8d4337_ffe989fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-06T17:45:24Z",
+      "side": 1,
+      "message": "Actually, it\u0027s disabled here:\n https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2616291/1/host/commands/assemble_cvd/flags.cc#1437",
+      "parentUuid": "6e7b3334_9bbd6f88",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "3ccc64df8dea09aa10a34fe0005e219cc0a210c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7371cf8e_36245385",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-06T07:19:54Z",
       "side": 1,
       "message": "Should this be checking `config_.enable_wifi()`?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "3ccc64df8dea09aa10a34fe0005e219cc0a210c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cadc1ad_53a49c5e",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-06T17:45:24Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2616291/1/host/commands/assemble_cvd/flags.cc#1437\n\nThat was checked above using `FLAGS_enable_wifi`",
+      "parentUuid": "7371cf8e_36245385",
       "range": {
         "startLine": 130,
         "startChar": 2,
