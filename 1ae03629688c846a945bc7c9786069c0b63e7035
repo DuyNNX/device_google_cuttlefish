@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b02034_ae3bcd89",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-06T21:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cede2b9_a908c386",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "1ae03629688c846a945bc7c9786069c0b63e7035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53f3d013_367b316e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-06T20:47:05Z",
       "side": 1,
       "message": "nit: let\u0027s adds a brief description about this implementation.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 27
+      },
+      "revId": "1ae03629688c846a945bc7c9786069c0b63e7035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc34140b_a84020a8",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-06T21:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f3d013_367b316e",
       "range": {
         "startLine": 127,
         "startChar": 0,
