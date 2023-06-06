@@ -56,6 +56,7 @@ using ManagedMessage = std::unique_ptr<RawMessage, MessageDestroyer>;
  * Allocates memory for a RawMessage carrying a message of size
  * `payload_size`.
  */
+Result<ManagedMessage> CreateMessage(uint32_t command, bool is_response, size_t payload_size);
 Result<ManagedMessage> CreateMessage(uint32_t command, size_t payload_size);
 
 /*
