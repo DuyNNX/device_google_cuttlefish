@@ -1,5 +1,10 @@
+<<<<<<< PATCH SET (024e4d Revert "Add atrace denial to bug_map")
+init init capability b/199386018
+init logcat_exec file b/216584034
+=======
 atrace debugfs_tracing_debug file b/230656878
 init sysfs_devices_block file b/225071527
+>>>>>>> BASE      (c5c0cf Merge "Revert "Make sdcard.img overlay"")
 init system_lib_file dir b/133444385
 init system_lib_file file b/133444385
 kernel kernel capability b/179966921
