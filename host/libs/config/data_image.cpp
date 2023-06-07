@@ -234,9 +234,6 @@ class InitializeDataImageImpl : public InitializeDataImage {
       }
       return DataImageAction::kCreateImage;
     }
-    if (instance_.data_policy() == kDataPolicyUseExisting) {
-      return DataImageAction::kNoAction;
-    }
     auto current_fs_type = GetFsType(instance_.data_image());
     if (current_fs_type != instance_.userdata_format()) {
       CF_EXPECT(instance_.data_policy() != kDataPolicyResizeUpTo,
@@ -244,6 +241,9 @@ class InitializeDataImageImpl : public InitializeDataImage {
                     << kDataPolicyResizeUpTo << " (\"" << current_fs_type
                     << "\" != \"" << instance_.userdata_format() << "\")");
       return DataImageAction::kCreateImage;
+    }
+    if (instance_.data_policy() == kDataPolicyUseExisting) {
+      return DataImageAction::kNoAction;
     }
     if (instance_.data_policy() == kDataPolicyResizeUpTo) {
       return DataImageAction::kResizeImage;
@@ -258,11 +258,15 @@ class InitializeDataImageImpl : public InitializeDataImage {
         return {};
       case DataImageAction::kCreateImage: {
         RemoveFile(instance_.new_data_image());
-        CF_EXPECT(instance_.blank_data_image_mb() != 0,
+        auto image_size_mb = instance_.blank_data_image_mb();
+        if (image_size_mb == 0) {
+          image_size_mb = FileSize(instance_.data_image()) >> 20;
+        }
+        CF_EXPECT(image_size_mb != 0,
                   "Expected `-blank_data_image_mb` to be set for "
-                  "image creation.");
+                  "image creation if the input image doesn't exist.");
         CF_EXPECT(CreateBlankImage(instance_.new_data_image(),
-                                   instance_.blank_data_image_mb(),
+                                   image_size_mb,
                                    instance_.userdata_format()),
                   "Failed to create a blank image at \""
                       << instance_.new_data_image() << "\" with size "
