@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75252670_c3509235",
+        "filename": "common/libs/security/channel_sharedfd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-07T18:23:05Z",
+      "side": 1,
+      "message": "Since `ManagedMessage` is a `std::unique_ptr`, it seems more appropriate to have this either accept a `const RawMessage\u0026` or a bare `ManagedMessage` rather than a `ManagedMessage\u0026`.\n\nSee go/cpp-primer#prefer-to-pass-and-return-unique-ptr-values-not-pointers-or-references-to-unique-ptr\n\n\u003e In general, if you find yourself wanting to use a pointer or reference to a `unique_ptr`, you\u0027re probably not transferring ownership, so you should usually just pass a raw pointer or reference to the underlying object, and keep `unique_ptr` out of it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "42a5e2daa680682a84f09e97ac2c19724fd7016f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
