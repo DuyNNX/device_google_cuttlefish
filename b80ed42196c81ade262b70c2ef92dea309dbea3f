@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59a6452_ebd06c2c",
+        "filename": "host/commands/openwrt_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-07T05:33:21Z",
+      "side": 1,
+      "message": "Oh, I see. I changed `auto` into `const auto\u0026`",
+      "parentUuid": "7e6b58b1_e50c733d",
+      "range": {
+        "startLine": 137,
+        "startChar": 15,
+        "endLine": 137,
+        "endChar": 39
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4ad9df8_deef5fb0",
@@ -83,6 +107,30 @@
       "writtenOn": "2023-06-07T03:49:56Z",
       "side": 1,
       "message": "is it necessary even though we use http apparently?",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 59
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4ccc61_ee05bd1c",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-07T05:33:21Z",
+      "side": 1,
+      "message": "Do you mean without using curl_easy_setopt? I set the url with `http` already, but it haven\u0027t worked without such options.",
+      "parentUuid": "10f70f9e_ac1657ea",
       "range": {
         "startLine": 246,
         "startChar": 4,
