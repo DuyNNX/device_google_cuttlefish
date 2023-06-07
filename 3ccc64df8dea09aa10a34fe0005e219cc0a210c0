@@ -93,6 +93,30 @@
       },
       "revId": "3ccc64df8dea09aa10a34fe0005e219cc0a210c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cd1b50_69add593",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-07T18:34:19Z",
+      "side": 1,
+      "message": "The code referenced in `flags.cc:1437` line calls [`CuttlefishConfig::set_vhost_user_mac80211_hwsim`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d389;drc\u003d15f03048d1ad3ef9e897f07d886adcfc5ef91d1a), [`CuttlefishConfig::set_wmediumd_api_server_socket`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d397;drc\u003d15f03048d1ad3ef9e897f07d886adcfc5ef91d1a), and [`CuttlefishConfig::InstanceSpecific::set_start_wmediumd`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config_instance.cpp;l\u003d1372;drc\u003dc5c0cfa7c7e2e36babecf452d502e758874d0390). It\u0027s disabling `wmediumd`.\n\nHow does that relate to this check, involving [`CuttlefishConfig::InstanceSpecific::ap_boot_flow`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config_instance.cpp;l\u003d1406;drc\u003dc5c0cfa7c7e2e36babecf452d502e758874d0390), and [`CuttlefishConfig::vm_manager`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d141;drc\u003d15f03048d1ad3ef9e897f07d886adcfc5ef91d1a) for OpenWRT?",
+      "parentUuid": "8cadc1ad_53a49c5e",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "3ccc64df8dea09aa10a34fe0005e219cc0a210c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
