@@ -46,6 +46,30 @@
       },
       "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a27bc78_bc74532b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-07T23:07:32Z",
+      "side": 1,
+      "message": "1. this time we are only copying userdata.img if there\u0027s a resize request, as opposed to always\n2. Copy() function has been adapted to efficiently copy sparse files. For a 6GB userdata.img, usually only the first few blocks contain data, so actual space usage of a copy will be very small.",
+      "parentUuid": "0ff5306a_612bdc93",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
