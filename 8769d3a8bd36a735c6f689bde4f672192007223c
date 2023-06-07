@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8200b6e5_51fd6fd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-07T22:34:26Z",
+      "side": 1,
+      "message": "IIRC [the last time we tried this](aosp/2280827) we ran into [disk usage issues on CI](b/256809998) - is there a way to validate that resizing isn\u0027t happening anywhere critical?",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
