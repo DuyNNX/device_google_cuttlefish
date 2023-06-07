@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232f6de5_39033416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-07T17:00:27Z",
+      "side": 1,
+      "message": "There was a bug at the last touch. Sorry. When `sdcard` is disabled, it should not add `sdcard` to the virtual disks. It did, and it did add a wrong `sdcard.img` (not the new `sdcard_overlay.img`) for `QEMU`. \n\nThe CL was reverted, and fixed it.",
+      "revId": "2aad95bb154ce91324810555c99e3d5df0dbeb37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
