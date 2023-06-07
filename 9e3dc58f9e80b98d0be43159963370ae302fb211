@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e058d6_92829131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-06-07T22:07:29Z",
+      "side": 1,
+      "message": "How about just \"use_pmem\" and then we can later disable it for QEMU as well w/ minidroid?",
+      "revId": "9e3dc58f9e80b98d0be43159963370ae302fb211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
