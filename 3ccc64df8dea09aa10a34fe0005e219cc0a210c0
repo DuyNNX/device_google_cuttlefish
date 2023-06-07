@@ -117,6 +117,30 @@
       },
       "revId": "3ccc64df8dea09aa10a34fe0005e219cc0a210c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc45fcc4_520b1f33",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-07T18:46:35Z",
+      "side": 1,
+      "message": "Thanks for pointing this out over chat. Sorry, I [did not look down far enough](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1459;drc\u003dc5c0cfa7c7e2e36babecf452d502e758874d0390).",
+      "parentUuid": "88cd1b50_69add593",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "3ccc64df8dea09aa10a34fe0005e219cc0a210c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
