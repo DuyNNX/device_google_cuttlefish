@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8f2c99_f798b2c0",
+        "filename": "host/commands/openwrt_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-06-07T03:49:56Z",
+      "side": 1,
+      "message": "LuciRpc always re-login with default auth info, if so, why do we need LuciAuth?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 67
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6b58b1_e50c733d",
+        "filename": "host/commands/openwrt_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-06-07T03:49:56Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Build Warnings: loop variable is copied but only used as const reference; consider making it a const reference [performance-for-range-copy]\n\n\u003e | Analyzer | Finding Category | Owner |\n\u003e | :-- | :-- | :-- |\n\u003e | \"BuildWarnings\" | _BuildWarnings_ | farivar@google.com |\n\u003e\n\u003e | Description |\n\u003e | :-- |\n\u003e | Reports warnings that originate from build.log in the build artifacts. |\n\n    loop variable is copied but only used as const reference; consider making it a const reference [performance-for-range-copy]\n        for (auto value : repeated_field) {\n                  ^\n             const  \u0026amp;\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P57918795/targets/aosp_arm64-userdebug_tidy, but may also be present on other builds.",
+      "range": {
+        "startLine": 137,
+        "startChar": 15,
+        "endLine": 137,
+        "endChar": 39
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ad9df8_deef5fb0",
+        "filename": "host/commands/openwrt_control_server/openwrt_control.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-06-07T03:49:56Z",
+      "side": 1,
+      "message": "why does it have only one field? doesn\u0027t it have id or error?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f70f9e_ac1657ea",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-06-07T03:49:56Z",
+      "side": 1,
+      "message": "is it necessary even though we use http apparently?",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 59
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
