@@ -34,6 +34,24 @@
       "parentUuid": "0896d1e4_00c147a1",
       "revId": "4ecf4364acaf43d3d24e9dc000a43c56678cfbf9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fce33d_cfefd8e1",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-08T22:58:06Z",
+      "side": 1,
+      "message": "But I still think that fully disabling it should be also allowed",
+      "parentUuid": "e23fdafe_fcaf1cc7",
+      "revId": "4ecf4364acaf43d3d24e9dc000a43c56678cfbf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
