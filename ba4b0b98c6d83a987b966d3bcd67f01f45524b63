@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf7d8f4_386b37df",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-06-08T22:45:05Z",
+      "side": 1,
+      "message": "the two functions merged together for simplicity.",
+      "parentUuid": "8adc436a_d96f5b7e",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "ba4b0b98c6d83a987b966d3bcd67f01f45524b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af8624a_fe87213d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T18:21:36Z",
       "side": 1,
       "message": "This function should return `Result\u003cvoid\u003e` to match its parent. Then the code would be self explanatory and not need the comments:\n```\nCF_EXPECT(!prefix.emtpy(), \"Empty prefix is invalid\");\nCF_EXPECT(prefix.find(\u0027.\u0027) !\u003d std::string::npos, \"Prefix must be dot separated\");\nCF_EXPECT(prefix[0] !\u003d \u0027.\u0027, \"...\");\nCF_EXPECT(prefix.find(\"..\" \u003d\u003d std::string::npos, \"...\");\nCF_EXPECT(prefix.back() !\u003d \u0027.\u0027, \"...\");\nreturn {};\n```\nAlso, `prefix[0] !\u003d \u0027.\u0027` is more efficient than `prefix.find(\u0027.\u0027) !\u003d 0` when prefix doesn\u0027t start with \u0027.\u0027.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 19
+      },
+      "revId": "ba4b0b98c6d83a987b966d3bcd67f01f45524b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca50ee5_0a1423d4",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-06-08T22:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af8624a_fe87213d",
       "range": {
         "startLine": 224,
         "startChar": 4,
@@ -70,6 +118,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07313427_3433de14",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-06-08T22:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfa5304_2437a0e5",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 14
+      },
+      "revId": "ba4b0b98c6d83a987b966d3bcd67f01f45524b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f101bb_b5f14be2",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-06-08T22:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfa5304_2437a0e5",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 14
+      },
+      "revId": "ba4b0b98c6d83a987b966d3bcd67f01f45524b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be7886a0_136097b3",
@@ -83,6 +179,54 @@
       "writtenOn": "2023-06-08T18:21:36Z",
       "side": 1,
       "message": "nit: This name is a mouthful. `ValidateArgFormat` would be good enough, then if the code isn\u0027t clear enough comments could be added to the implementation. The other reason to not name the function like this is that if tomorrow we decide to validate something else (like no numbers in the arg) then the name would have to change again.",
+      "range": {
+        "startLine": 240,
+        "startChar": 16,
+        "endLine": 240,
+        "endChar": 52
+      },
+      "revId": "ba4b0b98c6d83a987b966d3bcd67f01f45524b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb79f64_a9c2310a",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-06-08T22:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be7886a0_136097b3",
+      "range": {
+        "startLine": 240,
+        "startChar": 16,
+        "endLine": 240,
+        "endChar": 52
+      },
+      "revId": "ba4b0b98c6d83a987b966d3bcd67f01f45524b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49daaaa5_535a8b41",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-06-08T22:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be7886a0_136097b3",
       "range": {
         "startLine": 240,
         "startChar": 16,
