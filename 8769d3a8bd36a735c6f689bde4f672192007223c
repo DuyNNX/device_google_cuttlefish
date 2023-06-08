@@ -70,6 +70,30 @@
       },
       "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61012d1_18653908",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-08T19:19:30Z",
+      "side": 1,
+      "message": "Since aosp/2442140 , userdata images in cuttlefish are converted to android sparse images. I checked the file sizes in my local build, userdata.img is only ~3MB. So copying should be fine.",
+      "parentUuid": "6a27bc78_bc74532b",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
