@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4058834_aebbc6a2",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "removed lock_inside and released_inside vars. Created call back function to execute caller\u0027s locks.",
+      "parentUuid": "e7d5e756_7c9d8647",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95b9e3a_704e505e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-05T23:46:32Z",
       "side": 1,
       "message": "If we can\u0027t find `cuttlefish_source`, this will terminate abnormally, which we don\u0027t want. It might break a few tests.",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a84fb0c_acd1cb4f",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "changed to log(error) and don\u0027t give working path to command object if this path is not available.",
+      "parentUuid": "a95b9e3a_704e505e",
       "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f064ac_31bca128",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2dcd0fb_df127716",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180d5537_1c800159",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-05T23:46:32Z",
       "side": 1,
       "message": "The caller releases the lock, depending on the boolean value:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/acloud_command.cpp;l\u003d68",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b6f085_724cc681",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "removed lock_inside and released_inside vars. Created call back function to execute caller\u0027s locks.",
+      "parentUuid": "180d5537_1c800159",
       "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128a9006_9876f458",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01334d34_a841ffda",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4146c0a0_11f34a93",
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da60ab9c_de37e730",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4146c0a0_11f34a93",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bfbacb5_4b130785",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-06-05T23:46:32Z",
       "side": 1,
       "message": "The callback should be called before `Wait()`. Perhaps, this should go to line 139",
+      "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6f6b62_7b771f82",
+        "filename": "host/commands/cvd/server_command/subprocess_waiter.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-08T20:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfbacb5_4b130785",
       "revId": "78ddbeaa7dd5a1df620588916358999de37f2536",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
