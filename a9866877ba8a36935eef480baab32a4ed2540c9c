@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3777926_da56eb42",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-08T20:36:54Z",
+      "side": 1,
+      "message": "Can these be `const RawMessage\u0026`s? It shouldn\u0027t be required to mutate a message to send it.",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "a9866877ba8a36935eef480baab32a4ed2540c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
