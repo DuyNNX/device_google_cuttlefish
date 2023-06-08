@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb475bc7_099a6a11",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-08T22:22:20Z",
+      "side": 1,
+      "message": "I think this is already included in `cuttlefish_config.h`",
+      "revId": "e00382be20f4d45083e99ceaded5ff30cf02f1e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d2b733_85cee3c2",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-08T22:22:20Z",
+      "side": 1,
+      "message": "nit:\n\nPlease note that I am not familiar with this, so feel free to ignore this comment. If ever there is possibility that we would have more than 3 cases, could we consider `switch-case` for a slightly better readability?",
+      "revId": "e00382be20f4d45083e99ceaded5ff30cf02f1e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
