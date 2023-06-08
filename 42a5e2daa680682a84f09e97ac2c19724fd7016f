@@ -22,6 +22,30 @@
       },
       "revId": "42a5e2daa680682a84f09e97ac2c19724fd7016f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b3de1a_d837aeaa",
+        "filename": "common/libs/security/channel_sharedfd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-08T18:14:21Z",
+      "side": 1,
+      "message": "Thanks Cody for pointing this out. I do remember you mentioned the same thing before on my previous CL, so sorry about that.",
+      "parentUuid": "75252670_c3509235",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "42a5e2daa680682a84f09e97ac2c19724fd7016f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
