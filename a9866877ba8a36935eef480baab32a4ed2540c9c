@@ -22,6 +22,30 @@
       },
       "revId": "a9866877ba8a36935eef480baab32a4ed2540c9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bdda6a_b4c0760d",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-08T20:41:42Z",
+      "side": 1,
+      "message": "We mutate it: insure the proper request/response flag is set",
+      "parentUuid": "c3777926_da56eb42",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "a9866877ba8a36935eef480baab32a4ed2540c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
