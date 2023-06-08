@@ -235,13 +235,10 @@ class LoadConfigsCommand : public CvdServerHandler {
            HasValidDotSeparatedPrefix(str);
   }
 
-  bool ValidateArgsFormat(const std::vector<std::string>& strings) {
+  Result<bool> ValidateArgsFormat(const std::vector<std::string>& strings) {
     for (const auto& str : strings) {
-      if (!hasEqualsWithValidDotSeparatedPrefix(str)) {
-        LOG(ERROR) << "Invalid  argument format. " << str
-                   << " Please use arg=value";
-        return false;
-      }
+      CF_EXPECT(hasEqualsWithValidDotSeparatedPrefix(str),
+                "Invalid  argument format. " << str << " Please use arg=value");
     }
     return true;
   }
@@ -252,35 +249,38 @@ class LoadConfigsCommand : public CvdServerHandler {
 
     std::vector<Flag> flags;
     flags.emplace_back(GflagsCompatFlag("help", help));
-    std::string config_path;
-    flags.emplace_back(GflagsCompatFlag("config_path", config_path));
 
     auto args = ParseInvocation(request.Message()).arguments;
     CF_EXPECT(ParseFlags(flags, args));
+    CF_EXPECT(args.size() > 0,
+              "No arguments provided to cvd load command, please provide at "
+              "least one argument (help or path to json file)");
 
-    Json::Value json_configs;
     if (help) {
       std::stringstream help_msg_stream;
       help_msg_stream << "Usage: cvd " << kLoadSubCmd << std::endl;
       const auto help_msg = help_msg_stream.str();
       CF_EXPECT(WriteAll(request.Out(), help_msg) == help_msg.size());
       return {};
-    } else {
-      json_configs =
-          CF_EXPECT(ParseJsonFile(config_path), "parsing input file failed");
+    }
 
-      if (args.size() > 0) {
-        for (auto& single_arg : args) {
-          LOG(INFO) << "Filtered args " << single_arg;
-        }
-        // Validate all arguments follow specific pattern
-        if (!ValidateArgsFormat(args)) {
-          return {};
-        }
-        // Convert all arguments to json tree
-        auto args_tree = ParseArgsToJson(args);
-        MergeTwoJsonObjs(json_configs, args_tree);
-      }
+    // Extract the config_path from the arguments
+    std::string config_path = args.front();
+    Json::Value json_configs =
+        CF_EXPECT(ParseJsonFile(config_path), "parsing input file failed");
+
+    // remove the config_path from the arguments
+    args.erase(args.begin());
+
+    // Handle the rest of the arguments (Overrides)
+    if (args.size() > 0) {
+      // Validate all arguments follow specific pattern
+      CF_EXPECT(ValidateArgsFormat(args),
+                "override parameters are not in the correct format");
+
+      // Convert all arguments to json tree
+      auto args_tree = ParseArgsToJson(args);
+      MergeTwoJsonObjs(json_configs, args_tree);
     }
 
     auto cvd_flags =
