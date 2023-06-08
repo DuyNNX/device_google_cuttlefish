@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0896d1e4_00c147a1",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-08T22:25:48Z",
+      "side": 1,
+      "message": "I assume you can override LOCAL_OEMLOCK_PRODUCT_PACKAGE to use default mock implementation (how it use to be before we introduced CF OemLock HAL).\n\n```\nLOCAL_OEMLOCK_PRODUCT_PACKAGE :\u003d android.hardware.oemlock-service.example\n```\n\nCurrently I\u0027m making some local experiments to confirm that.",
+      "revId": "4ecf4364acaf43d3d24e9dc000a43c56678cfbf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
