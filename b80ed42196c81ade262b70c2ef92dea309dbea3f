@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0210e97c_61f1a2f3",
+        "filename": "host/commands/openwrt_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-08T06:27:49Z",
+      "side": 1,
+      "message": "Removed LuciRpcAuth.",
+      "parentUuid": "ad8f2c99_f798b2c0",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 67
+      },
+      "revId": "b80ed42196c81ade262b70c2ef92dea309dbea3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6b58b1_e50c733d",
