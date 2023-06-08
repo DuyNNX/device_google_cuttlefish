@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5106ba_9206d69f",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-08T23:26:39Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 219,
+        "startChar": 15,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "7d1cbe3d0b9157d03b74ed79b7959c7cf184f803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
