@@ -94,6 +94,30 @@
       },
       "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8259a15_2400c43d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-08T19:25:44Z",
+      "side": 1,
+      "message": "For #1, i\u0027m asking if we know how often these resize requests occur in practice. \"almost always\" or \"barely ever\" would make a huge difference.",
+      "parentUuid": "6a27bc78_bc74532b",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "8769d3a8bd36a735c6f689bde4f672192007223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
