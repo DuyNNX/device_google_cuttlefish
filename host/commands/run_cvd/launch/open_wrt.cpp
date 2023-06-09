@@ -41,8 +41,11 @@ class OpenWrt : public CommandSource {
  public:
   INJECT(OpenWrt(const CuttlefishConfig& config,
                  const CuttlefishConfig::InstanceSpecific& instance,
-                 LogTeeCreator& log_tee))
-      : config_(config), instance_(instance), log_tee_(log_tee) {}
+                 LogTeeCreator& log_tee, WmediumdServer& wmediumd_server))
+      : config_(config),
+        instance_(instance),
+        log_tee_(log_tee),
+        wmediumd_server_(wmediumd_server) {}
 
   // CommandSource
   Result<std::vector<MonitorCommand>> Commands() override {
@@ -98,6 +101,7 @@ class OpenWrt : public CommandSource {
     commands.emplace_back(
         std::move(log_tee_.CreateLogTee(ap_cmd.Cmd(), "openwrt")));
     commands.emplace_back(std::move(ap_cmd.Cmd()));
+
     return commands;
   }
 
@@ -109,21 +113,24 @@ class OpenWrt : public CommandSource {
   }
 
  private:
-  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
+  std::unordered_set<SetupFeature*> Dependencies() const override {
+    return {&wmediumd_server_};
+  }
   bool Setup() override { return true; }
 
   const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
   LogTeeCreator& log_tee_;
+  WmediumdServer& wmediumd_server_;
 
   static constexpr int kOpenwrtVmResetExitCode = 32;
 };
 
 }  // namespace
 
-fruit::Component<
-    fruit::Required<const CuttlefishConfig,
-                    const CuttlefishConfig::InstanceSpecific, LogTeeCreator>>
+fruit::Component<fruit::Required<const CuttlefishConfig,
+                                 const CuttlefishConfig::InstanceSpecific,
+                                 LogTeeCreator, WmediumdServer>>
 OpenWrtComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, OpenWrt>()
