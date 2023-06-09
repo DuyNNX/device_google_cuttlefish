@@ -17,21 +17,28 @@
 
 #pragma once
 
+#include <fruit/fruit.h>
+
+#include "host/commands/secure_env/oemlock/oemlock.h"
+#include "host/commands/secure_env/storage/storage.h"
+
 namespace cuttlefish {
 namespace oemlock {
 
-/**
- * OEMLock TPM server interface
- *
- * Inspired by OemLock HAL interface:
- * https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/oemlock/aidl/default/Android.bp
-*/
-class OemLock {
+class OemLockImpl : public OemLock {
  public:
-  virtual bool IsOemUnlockAllowedByCarrier() const = 0;
-  virtual bool IsOemUnlockAllowedByDevice() const = 0;
-  virtual void SetOemUnlockAllowedByCarrier(bool allowed) = 0;
-  virtual void SetOemUnlockAllowedByDevice(bool allowed) = 0;
+  INJECT(OemLockImpl(secure_env::Storage& storage));
+
+  Result<bool> IsOemUnlockAllowedByCarrier() const override;
+  Result<bool> IsOemUnlockAllowedByDevice() const override;
+  Result<bool> IsOemUnlockAllowed() const override;
+  Result<bool> IsOemLocked() const override;
+  Result<void> SetOemUnlockAllowedByCarrier(bool) override;
+  Result<void> SetOemUnlockAllowedByDevice(bool) override;
+  Result<void> SetOemLocked(bool) override;
+
+ private:
+  secure_env::Storage& storage_;
 };
 
 } // namespace oemlock
