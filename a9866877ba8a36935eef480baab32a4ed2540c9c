@@ -46,6 +46,30 @@
       },
       "revId": "a9866877ba8a36935eef480baab32a4ed2540c9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6665f8a_2772b3d0",
+        "filename": "common/libs/security/channel.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-09T11:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97bdda6a_b4c0760d",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "a9866877ba8a36935eef480baab32a4ed2540c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
