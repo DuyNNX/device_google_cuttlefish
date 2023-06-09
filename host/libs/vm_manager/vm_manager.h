@@ -90,6 +90,10 @@ class VmManager {
       const CuttlefishConfig& config) = 0;
 };
 
+// Class for tagging that the CommandSource is a dependency command for the
+// VmManager.
+class VmmDependencyCommand : public virtual CommandSource {};
+
 fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>,
                  VmManager>
