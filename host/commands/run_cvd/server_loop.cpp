@@ -76,7 +76,24 @@ class ServerLoopImpl : public ServerLoop,
     process_monitor_properties.RestartSubprocesses(
         instance_.restart_subprocesses());
 
-    for (auto& command_source : command_sources_) {
+    std::vector<CommandSource*> ordered_commands;
+    auto add_command_source =
+        [&ordered_commands](SetupFeature* command) -> bool {
+      // Parameter `command` is always CommandSource* because the value is from
+      // command_sources_
+      ordered_commands.push_back(
+          static_cast<CommandSource*>(static_cast<void*>(command)));
+      return true;
+    };
+
+    // Order commands using dependency
+    CF_EXPECT(Feature<SetupFeature>::TopologicalVisit(
+                  std::unordered_set<SetupFeature*>(
+                      std::begin(command_sources_), std::end(command_sources_)),
+                  add_command_source, true),
+              "Dependency issue found with CommandSources");
+
+    for (auto& command_source : ordered_commands) {
       if (command_source->Enabled()) {
         auto commands = CF_EXPECT(command_source->Commands());
         process_monitor_properties.AddCommands(std::move(commands));

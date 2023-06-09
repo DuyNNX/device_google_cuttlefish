@@ -36,7 +36,8 @@ class Feature {
 
   static Result<void> TopologicalVisit(
       const std::unordered_set<Subclass*>& features,
-      const std::function<bool(Subclass*)>& callback);
+      const std::function<bool(Subclass*)>& callback,
+      bool allow_missing = false);
 
  private:
   virtual std::unordered_set<Subclass*> Dependencies() const = 0;
@@ -78,20 +79,29 @@ class FlagFeature : public Feature<FlagFeature> {
 template <typename Subclass>
 Result<void> Feature<Subclass>::TopologicalVisit(
     const std::unordered_set<Subclass*>& features,
-    const std::function<bool(Subclass*)>& callback) {
+    const std::function<bool(Subclass*)>& callback, bool allow_missing) {
   enum class Status { UNVISITED, VISITING, VISITED };
   std::unordered_map<Subclass*, Status> features_status;
   for (const auto& feature : features) {
     features_status[feature] = Status::UNVISITED;
   }
   std::function<Result<void>(Subclass*)> visit;
-  visit = [&callback, &features_status,
-           &visit](Subclass* feature) -> Result<void> {
-    CF_EXPECT(features_status.count(feature) > 0,
-              "Dependency edge to "
-                  << feature->Name() << " but it is not part of the feature "
-                  << "graph. This feature is either disabled or not correctly "
-                  << "registered.");
+  visit = [&callback, &features_status, &visit,
+           &allow_missing](Subclass* feature) -> Result<void> {
+    if (features_status.count(feature) <= 0) {
+      // There are some cases that dependencies are missing like Topological
+      // sorting CommandSources, but some CommandSource depends on SetupFeature
+      if (allow_missing == true) {
+        return {};
+      }
+
+      return CF_ERR(
+          "Dependency edge to "
+          << feature->Name() << " but it is not part of the feature "
+          << "graph. This feature is either disabled or not correctly "
+          << "registered.");
+    }
+
     if (features_status[feature] == Status::VISITED) {
       return {};
     }
