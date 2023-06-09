@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b1c892_65c6e5ad",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-09T19:28:08Z",
+      "side": 1,
+      "message": "created b/286570346",
+      "parentUuid": "8783c5ab_29416aa3",
+      "revId": "cc78b5d8aa9165dd3e7635d187c8589cbd0e2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89f7ef4e_481d1c78",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-08T20:58:00Z",
       "side": 1,
       "message": "Could we make this function `static` or place this inside `namespace {}`?",
+      "revId": "cc78b5d8aa9165dd3e7635d187c8589cbd0e2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97edb536_720353f5",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-09T19:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f7ef4e_481d1c78",
       "revId": "cc78b5d8aa9165dd3e7635d187c8589cbd0e2273",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1217a0_e9a2b4eb",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-09T19:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4248dc_fbe59c00",
+      "revId": "cc78b5d8aa9165dd3e7635d187c8589cbd0e2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9cf4ddf_8e038a2c",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-08T20:58:00Z",
       "side": 1,
       "message": "nit: \n\nWhat about this?\n```\nstd::optional\u003cBranchBuildTargetInfo\u003e given_branch_target_info;\n```\n\nThen, I guess, in line 508, we don\u0027t have to duplicate the check but could do:\n```\nif (given_branch_target_info) {\n```",
+      "revId": "cc78b5d8aa9165dd3e7635d187c8589cbd0e2273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2667cb95_f675236e",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-09T19:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9cf4ddf_8e038a2c",
       "revId": "cc78b5d8aa9165dd3e7635d187c8589cbd0e2273",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
