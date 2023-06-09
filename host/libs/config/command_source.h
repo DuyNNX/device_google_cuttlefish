@@ -29,9 +29,16 @@ namespace cuttlefish {
 struct MonitorCommand {
   Command command;
   bool is_critical;
+  std::function<Result<void>()> wait_available;
 
-  MonitorCommand(Command command, bool is_critical = false)
-      : command(std::move(command)), is_critical(is_critical) {}
+  MonitorCommand(
+      Command command, bool is_critical = false,
+      std::function<Result<void>()> wait_available = []() -> Result<void> {
+        return {};
+      })
+      : command(std::move(command)),
+        is_critical(is_critical),
+        wait_available(wait_available) {}
 };
 
 class CommandSource : public virtual SetupFeature {

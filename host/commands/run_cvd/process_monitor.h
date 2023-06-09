@@ -32,8 +32,13 @@ struct MonitorEntry {
   std::unique_ptr<Subprocess> proc;
   bool is_critical;
 
-  MonitorEntry(Command command, bool is_critical)
-      : cmd(new Command(std::move(command))), is_critical(is_critical) {}
+  std::function<Result<void>()> wait_available;
+
+  MonitorEntry(Command command, bool is_critical,
+               std::function<Result<void>()> wait_available)
+      : cmd(new Command(std::move(command))),
+        is_critical(is_critical),
+        wait_available(std::move(wait_available)) {}
 };
 
 // Launches and keeps track of subprocesses, decides response if they
