@@ -29,6 +29,7 @@
 #include "common/libs/utils/result.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/inject.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/gem5_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
@@ -72,7 +73,7 @@ ConfigureMultipleBootDevices(const std::string& pci_path, int pci_offset,
   return {{{"androidboot.boot_devices", boot_devices_prop_val}}};
 }
 
-class VmmCommands : public CommandSource {
+class VmmCommands : public CommandSource, public LateInjected {
  public:
   INJECT(VmmCommands(const CuttlefishConfig& config, VmManager& vmm))
       : config_(config), vmm_(vmm) {}
@@ -86,12 +87,24 @@ class VmmCommands : public CommandSource {
   std::string Name() const override { return "VirtualMachineManager"; }
   bool Enabled() const override { return true; }
 
+  // LateInjected
+  Result<void> LateInject(fruit::Injector<>& injector) override {
+    auto dependencies = injector.getMultibindings<VmmDependencyCommand>();
+
+    dependencies_.insert(std::begin(dependencies), std::end(dependencies));
+
+    return {};
+  }
+
  private:
-  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
+  std::unordered_set<SetupFeature*> Dependencies() const override {
+    return dependencies_;
+  }
   bool Setup() override { return true; }
 
   const CuttlefishConfig& config_;
   VmManager& vmm_;
+  std::unordered_set<SetupFeature*> dependencies_;
 };
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
@@ -107,6 +120,7 @@ VmManagerComponent() {
         return vmm.release();  // fruit takes ownership of raw pointers
       })
       .addMultibinding<CommandSource, VmmCommands>()
+      .addMultibinding<LateInjected, VmmCommands>()
       .addMultibinding<SetupFeature, VmmCommands>();
 }
 
