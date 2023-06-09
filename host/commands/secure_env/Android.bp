@@ -79,6 +79,8 @@ common_libsecure_srcs = [
         "keymaster_responder.cpp",
         "oemlock_responder.cpp",
         "primary_key_builder.cpp",
+        "storage/insecure_json_storage.cpp",
+        "storage/storage.cpp",
         "tpm_attestation_record.cpp",
         "tpm_auth.cpp",
         "tpm_commands.cpp",
