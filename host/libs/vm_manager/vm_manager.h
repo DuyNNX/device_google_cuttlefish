@@ -90,6 +90,8 @@ class VmManager {
       const CuttlefishConfig& config) = 0;
 };
 
+class VmmDependencyCommand : public virtual CommandSource {};
+
 fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>,
                  VmManager>

@@ -84,6 +84,7 @@ Result<void> StartSubprocesses(std::vector<MonitorEntry>& entries) {
     auto options = SubprocessOptions().InGroup(true);
     monitored.proc.reset(new Subprocess(monitored.cmd->Start(options)));
     CF_EXPECT(monitored.proc->Started(), "Failed to start subprocess");
+    CF_EXPECT(monitored.wait_available(), "Failed to wait available");
   }
   return {};
 }
@@ -187,7 +188,8 @@ ProcessMonitor::Properties ProcessMonitor::Properties::RestartSubprocesses(
 
 ProcessMonitor::Properties& ProcessMonitor::Properties::AddCommand(
     MonitorCommand cmd) & {
-  entries_.emplace_back(std::move(cmd.command), cmd.is_critical);
+  entries_.emplace_back(std::move(cmd.command), cmd.is_critical,
+                        cmd.wait_available);
   return *this;
 }
 
