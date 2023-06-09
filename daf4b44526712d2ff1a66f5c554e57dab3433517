@@ -33,6 +33,23 @@
       "message": "@Hao, does this LGTM to you?",
       "revId": "daf4b44526712d2ff1a66f5c554e57dab3433517",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce014c3d_d7f3a3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569496
+      },
+      "writtenOn": "2023-06-09T18:20:53Z",
+      "side": 1,
+      "message": "@changyeon Adding the EVS owner for comments.",
+      "revId": "daf4b44526712d2ff1a66f5c554e57dab3433517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
