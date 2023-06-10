@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84377487_df964290",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:47:30Z",
+      "side": 1,
+      "message": "Can this be a bit more informative in case more stuff ends up in the file in the future?",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23814c6a_222b9061",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:47:30Z",
+      "side": 1,
+      "message": "nit: can this use curly brackets?",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6405dd_5f18110a",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:47:30Z",
+      "side": 1,
+      "message": "FYI that this will work, but `CF_EXPECT` tries to stringify its first argument to put in the error message, which can get messy if the first argument already contains a macro expansion.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 72
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d546423_fe31a5da",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:47:30Z",
+      "side": 1,
+      "message": "nit: If this method is intended to be represented in the error stack traces, there has to be a `CF_EXPECT` at this level as well. `CF_EXPECT` is only able to build the stack trace by collecting `__PRETTY_FUNCTION__` at every level, but it needs to be actually invoked at each level to do that.\n\ni.e. this should be\n```\nreturn CF_EXPECT(ReadFlag(storage_, kAllowedByCarrierBit));\n```\n\nSame for some of the other methods here.",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f05f50_428cb3fc",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:47:30Z",
+      "side": 1,
+      "message": "nit: the motivation for a lot of the `*Impl` classes was to move code / includes from the header files to the c++ source files. Since this is still adding a header file, it seems a bit redundant to have both the `OemLockImpl` and `OemLock` classes?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
