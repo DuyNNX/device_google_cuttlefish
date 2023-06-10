@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c781a704_826d366e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:30:24Z",
+      "side": 1,
+      "message": "When will this be true? There is a TPM simulator compiled into the `secure_env` executable.",
+      "range": {
+        "startLine": 11,
+        "startChar": 36,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54548f88_94e03b96",
+        "filename": "host/commands/secure_env/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:30:24Z",
+      "side": 1,
+      "message": "nit: `transport`",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd09516e_1719cbe1",
+        "filename": "host/commands/secure_env/storage/insecure_json_storage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:30:24Z",
+      "side": 1,
+      "message": "nit: could be something like\n\n```\nstd::string json_str;\nCF_EXPECT(android::base::ReadFileToString(path, \u0026content));\nreturn CF_EXPECT(ParseJson(json_str));\n```\n- [`ReadFileToString`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d82;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)\n- [`ParseJson`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/json.h;l\u003d26;drc\u003d12cc9be145f39b8b959478e1af03e28a0ef42165)",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd119bb_b30ea40f",
+        "filename": "host/commands/secure_env/storage/insecure_json_storage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:30:24Z",
+      "side": 1,
+      "message": "There\u0027s also [`android::base::WriteStringToFile`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d85;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d).",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795889e1_326a605b",
+        "filename": "host/commands/secure_env/storage/insecure_json_storage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-10T01:30:24Z",
+      "side": 1,
+      "message": "nit: redundant prefix, already in the `cuttlefish` namespace",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
