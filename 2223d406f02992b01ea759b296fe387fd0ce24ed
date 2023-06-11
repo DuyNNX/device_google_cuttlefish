@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59646d00_7eadf70f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T18:57:23Z",
+      "side": 1,
+      "message": "Not sure about it, but according to my understanding of the [source code](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/secure_env/secure_env_linux_main.cpp;l\u003d132), our TEE applications may be used in 2 modes: as a software ones (mock) or TPM ones (using HW TPM or TPM emulator). Do you think my understanding is correct?",
+      "parentUuid": "c781a704_826d366e",
+      "range": {
+        "startLine": 11,
+        "startChar": 36,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54548f88_94e03b96",
         "filename": "host/commands/secure_env/Android.bp",
         "patchSetId": 11
