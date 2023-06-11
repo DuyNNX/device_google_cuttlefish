@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52885b77_44ec4575",
+        "filename": "host/commands/secure_env/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T17:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54548f88_94e03b96",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd09516e_1719cbe1",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-06-10T01:30:24Z",
       "side": 1,
       "message": "nit: could be something like\n\n```\nstd::string json_str;\nCF_EXPECT(android::base::ReadFileToString(path, \u0026content));\nreturn CF_EXPECT(ParseJson(json_str));\n```\n- [`ReadFileToString`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d82;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)\n- [`ParseJson`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/json.h;l\u003d26;drc\u003d12cc9be145f39b8b959478e1af03e28a0ef42165)",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f6ae83_9b29cc75",
+        "filename": "host/commands/secure_env/storage/insecure_json_storage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T17:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd09516e_1719cbe1",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90410096_f34cfe5e",
+        "filename": "host/commands/secure_env/storage/insecure_json_storage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T17:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd119bb_b30ea40f",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795889e1_326a605b",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-06-10T01:30:24Z",
       "side": 1,
       "message": "nit: redundant prefix, already in the `cuttlefish` namespace",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "2223d406f02992b01ea759b296fe387fd0ce24ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559d4bc8_e5e23f23",
+        "filename": "host/commands/secure_env/storage/insecure_json_storage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T17:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795889e1_326a605b",
       "range": {
         "startLine": 67,
         "startChar": 12,
