@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948adc93_e24863c3",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-11T21:36:29Z",
+      "side": 1,
+      "message": "Not any objection just a question: what\u0027s the difference between `PLOG(ERROR)` and `LOG(ERROR)`? If it were `LOG(ERROR)`, I assume that the changed code would. be sort of equivalent.",
+      "revId": "a95dafd092c87f120e1723ed251a87f8e6db05dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
