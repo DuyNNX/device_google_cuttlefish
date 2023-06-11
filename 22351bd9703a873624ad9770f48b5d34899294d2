@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17f1c52_986522c5",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T18:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84377487_df964290",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23814c6a_222b9061",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-10T01:47:30Z",
       "side": 1,
       "message": "nit: can this use curly brackets?",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0fc859e_a375df3b",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T18:05:08Z",
+      "side": 1,
+      "message": "Sorry, not sure I got you here. Isn\u0027t this the curly brackets already?",
+      "parentUuid": "23814c6a_222b9061",
       "range": {
         "startLine": 37,
         "startChar": 24,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c6b6b7_5128ac82",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T18:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d546423_fe31a5da",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f05f50_428cb3fc",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-06-10T01:47:30Z",
       "side": 1,
       "message": "nit: the motivation for a lot of the `*Impl` classes was to move code / includes from the header files to the c++ source files. Since this is still adding a header file, it seems a bit redundant to have both the `OemLockImpl` and `OemLock` classes?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e16e39_ed6a05bb",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-11T18:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f05f50_428cb3fc",
       "range": {
         "startLine": 28,
         "startChar": 0,
