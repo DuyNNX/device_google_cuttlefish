@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687155e0_6fecdb76",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-11T21:56:01Z",
+      "side": 1,
+      "message": "Haven\u0027t taken a deep look so I might be incorrect. However, the assumption is when `Convert()` is called, the caller already acquired the lock. If this lock was released, it should have been conditional so we should check the condition. If it wasn\u0027t released, `Convert()` should not acquire the same lock here again.",
+      "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680c02cf_d857306e",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-11T21:56:01Z",
+      "side": 1,
+      "message": "Same as line 749",
+      "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
