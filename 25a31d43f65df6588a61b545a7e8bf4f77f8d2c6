@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbdf681_af6640a2",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-12T16:42:31Z",
+      "side": 1,
+      "message": "1. We need to acquire lock because this Convert() has many shell/bin executions, and each execution needs both lock and unlock.\n\n2. I already added the bool released checking inside callback function. These are the source code:\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/cvd/server_command/acloud_command.cpp;l\u003d66-79",
+      "parentUuid": "687155e0_6fecdb76",
+      "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "680c02cf_d857306e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-11T21:56:01Z",
       "side": 1,
       "message": "Same as line 749",
+      "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3654ca28_893cc7ea",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-12T16:42:31Z",
+      "side": 1,
+      "message": "1. We need to acquire lock because this Convert() has many shell/bin executions, and each execution needs both lock and unlock.\n\n2. I already added the bool released checking inside callback function. These are the source code:\nhttps://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/cvd/server_command/acloud_command.cpp;l\u003d66-79",
+      "parentUuid": "680c02cf_d857306e",
       "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
