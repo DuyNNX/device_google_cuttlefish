@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63b69340_1a8dd152",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-12T22:42:35Z",
+      "side": 1,
+      "message": "`state` is still kind of generic, can it be `oemlock_state`?\n\nI\u0027m mostly asking to apply the practices around variable naming to this key as well: go/tott/663",
+      "parentUuid": "c17f1c52_986522c5",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23814c6a_222b9061",
         "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Sorry, not sure I got you here. Isn\u0027t this the curly brackets already?",
       "parentUuid": "23814c6a_222b9061",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cab5da_a1a89e68",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-12T22:42:35Z",
+      "side": 1,
+      "message": "I mean writing it as\n```\nif (storage.Exists()) { return {}; }\n```\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Formatting_Looping_Branching) allows the version without braces, but still gives a preference for using braces.\n\nOut of historical interest, the preference for braces was introduced there in cl/341595277, but personally I hold the opinion that always using brackets is safer. [More debate on this](https://dwheeler.com/essays/apple-goto-fail.html) if you\u0027re interested.",
+      "parentUuid": "e0fc859e_a375df3b",
       "range": {
         "startLine": 37,
         "startChar": 24,
