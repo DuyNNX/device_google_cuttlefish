@@ -16,6 +16,24 @@
       "message": "Not any objection just a question: what\u0027s the difference between `PLOG(ERROR)` and `LOG(ERROR)`? If it were `LOG(ERROR)`, I assume that the changed code would. be sort of equivalent.",
       "revId": "a95dafd092c87f120e1723ed251a87f8e6db05dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed89ca0_4fce8024",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-12T22:18:12Z",
+      "side": 1,
+      "message": "The difference between `PLOG` and `LOG` is that `PLOG` appends `strerror(errno)`.\n\n- [Documentation](https://cs.android.com/android/platform/superproject/+/master:prebuilts/vndk/v30/arm/include/system/core/base/include/android-base/logging.h;l\u003d31;drc\u003d12b7e738e5cd89b6e3b47aa13ba14d152d0e4ca4)\n- [Source](https://cs.android.com/android/platform/superproject/+/master:system/libbase/logging.cpp;l\u003d486;drc\u003d247ed7e146c6dd8796f779cc0ab3e2ec0850c116)",
+      "parentUuid": "948adc93_e24863c3",
+      "revId": "a95dafd092c87f120e1723ed251a87f8e6db05dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
