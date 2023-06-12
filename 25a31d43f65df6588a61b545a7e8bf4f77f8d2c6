@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c892cc93_f9dc0abb",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-12T17:25:49Z",
+      "side": 1,
+      "message": "What I was talking about was the first lock. I didn\u0027t see that the `callback_lock` also check if the lock is acquired or not. \n\nI guess this looks good. But.. anyway this design might not be able to be so clearly readable, and thus I think comments on the `Convert()` callsites as well as the `Convert()` declaration in the header would be appreciated.",
+      "parentUuid": "bbbdf681_af6640a2",
+      "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "680c02cf_d857306e",
         "filename": "host/commands/cvd/acloud/converter.cpp",
         "patchSetId": 2
