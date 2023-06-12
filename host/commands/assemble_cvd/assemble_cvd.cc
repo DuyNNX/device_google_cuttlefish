@@ -420,10 +420,7 @@ Result<int> AssembleCvdMain(int argc, char** argv) {
       GflagsCompatFlag("helpxml", helpxml),
   };
   for (const auto& help_flag : help_flags) {
-    if (!help_flag.Parse(args)) {
-      LOG(ERROR) << "Failed to process help flag.";
-      return 1;
-    }
+    CF_EXPECT(help_flag.Parse(args), "Failed to process help flag");
   }
 
   fruit::Injector<> injector(FlagsComponent);
