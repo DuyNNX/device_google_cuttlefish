@@ -16,6 +16,23 @@
       "message": "Internal: ag/23647081",
       "revId": "ed059255d8d4c30b51cb3693bbdd1727ca8b8041",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8658b40_30335369",
+        "filename": "host/commands/run_cvd/launch/pica.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-12T20:37:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t wee add `ResultSetup`? Is it intended?",
+      "revId": "ed059255d8d4c30b51cb3693bbdd1727ca8b8041",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
