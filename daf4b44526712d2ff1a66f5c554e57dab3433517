@@ -67,6 +67,24 @@
       "message": "Thank you for submitting a change. We fixed this issue in our internal repository but it seems not pushed yet to AOSP. We will check their current status and update AOSP accordingly. Thanks!",
       "revId": "daf4b44526712d2ff1a66f5c554e57dab3433517",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9533a82_376f9396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576997
+      },
+      "writtenOn": "2023-06-12T01:39:46Z",
+      "side": 1,
+      "message": "Got it, thanks!",
+      "parentUuid": "667689d7_05346ac6",
+      "revId": "daf4b44526712d2ff1a66f5c554e57dab3433517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
