@@ -202,7 +202,8 @@ QemuManager::ConfigureBootDevices(int num_disks, bool have_gpu) {
     case Arch::Arm:
       return {{{"androidboot.boot_devices", "3f000000.pcie"}}};
     case Arch::Arm64:
-      return {{{"androidboot.boot_devices", "4010000000.pcie"}}};
+      // "51712" is the virtual block device ID on Xen.
+      return {{{"androidboot.boot_devices", "4010000000.pcie 51712"}}};
     case Arch::RiscV64:
       return {{{"androidboot.boot_devices", "soc/30000000.pci"}}};
     case Arch::X86:
