@@ -16,6 +16,24 @@
       "message": "I guess we we change these two, all `ParseFlags` calls should change. I am not sure if they are all covered:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/flag.h;l\u003d93?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser_test.cpp?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nActually, they were on the first page of the search.\n\nHere\u0027s the second page:\n\nhttps://cs.android.com/search?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d11\n\nHere\u0027s the third page of search:\n\nhttps://cs.android.com/search?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d21",
       "revId": "4367cf8dbcf3a4f37be63ee47b0b8c0fc30b5311",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df483fd_77f24d40",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-13T04:14:02Z",
+      "side": 1,
+      "message": "`CF_EXPECT` handles both [`bool`s](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/result.h;l\u003d198;drc\u003df860c2dab7bab3ef06f559e95b621e4931715e78) and [`Result`s](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/result.h;l\u003d211;drc\u003df860c2dab7bab3ef06f559e95b621e4931715e78), partially to make this kind of migration easier. Any `CF_EXPECT(ParseFlags(...))` call is compatible with both `ParseFlags` returning a `bool` or a `Result`.\n\nThe only callers that actually look wrong at a glance to me are in [`start.cpp`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/start.cpp;l\u003d317;drc\u003de5555b25b4efd6511aaeb34a6504f850330bb748), [`utils.cpp`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d202;drc\u003d577ee9fe38cfafa685506e2c18a33723bf1cb021), and [`creation_analyzer.cpp`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/selector/creation_analyzer.cpp;l\u003d252;drc\u003ddf3cc7a290803150ac9383c53eb1fd5d4a3a3955) which ignore the return value, but these have the same behavior with the old and new implementations.",
+      "parentUuid": "370a49e7_fb395dac",
+      "revId": "4367cf8dbcf3a4f37be63ee47b0b8c0fc30b5311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
