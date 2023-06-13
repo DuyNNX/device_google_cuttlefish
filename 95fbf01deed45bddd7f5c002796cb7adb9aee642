@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f986cb_fc3690d9",
+        "filename": "host/commands/cvd/doc/all_handlers.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-13T21:55:40Z",
+      "side": 1,
+      "message": "NIT:  When I looked at the locally generated images it was hard for me to see the source of one of these lines due to the large number of nodes.\n\nI tried fiddling with the [weight](https://graphviz.org/docs/attrs/weight/), [ranksep](https://graphviz.org/docs/attrs/ranksep/), and [nodesep](https://graphviz.org/docs/attrs/nodesep/) [attributes](https://graphviz.org/doc/info/attrs.html) to help and did not have much luck within a handful of combinations.  Another [solution](https://stackoverflow.com/questions/11134946/distribute-nodes-on-the-same-rank-of-a-wide-graph-to-different-lines) I saw was using the [unflatten](https://www.graphviz.org/pdf/unflatten.1.pdf) utility to preprocess the file and spread the nodes out.  \n\nI felt that worked pretty well at preventing so much edge overlap, but of course that is subjective.  I generated a handful of outputs if you want me to share, but my personal choice would be `unflatten -l 2 -f all_handlers.dot | dot -Tsvg all_handlers.svg`\n\nFeel free to leave it as is, since this is all a bit subjective.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "95fbf01deed45bddd7f5c002796cb7adb9aee642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
