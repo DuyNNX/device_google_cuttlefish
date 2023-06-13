@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370a49e7_fb395dac",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-13T04:07:30Z",
+      "side": 1,
+      "message": "I guess we we change these two, all `ParseFlags` calls should change. I am not sure if they are all covered:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/flag.h;l\u003d93?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser_test.cpp?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nActually, they were on the first page of the search.\n\nHere\u0027s the second page:\n\nhttps://cs.android.com/search?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d11\n\nHere\u0027s the third page of search:\n\nhttps://cs.android.com/search?q\u003dParseFlags\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d21",
+      "revId": "4367cf8dbcf3a4f37be63ee47b0b8c0fc30b5311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
