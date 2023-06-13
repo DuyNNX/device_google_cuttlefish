@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c961be70_4abebc5b",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-13T21:27:40Z",
+      "side": 1,
+      "message": "Done.\n\nThe Convert() declaration in the header already has comments, I add more comments to explain the input parameters to provide locking functions for interrupt support;",
+      "parentUuid": "c892cc93_f9dc0abb",
+      "revId": "25a31d43f65df6588a61b545a7e8bf4f77f8d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "680c02cf_d857306e",
