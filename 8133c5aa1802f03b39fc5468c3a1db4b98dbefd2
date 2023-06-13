@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e367afe0_87a2b38d",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-13T04:10:27Z",
+      "side": 1,
+      "message": "After this CL, I don\u0027t see anything that returns non-zero value now. Could this be `Result\u003cvoid\u003e` and could we change the caller accordingly?",
+      "revId": "8133c5aa1802f03b39fc5468c3a1db4b98dbefd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
