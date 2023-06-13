@@ -68,10 +68,19 @@ cc_binary {
         "libcuttlefish_host_config_fastboot",
         "libcuttlefish_metrics",
         "libcuttlefish_msg_queue",
+	"libcuttlefish_run_cvd_proto",
         "libcuttlefish_utils",
         "libcuttlefish_vm_manager",
         "libgflags",
     ],
+    target: {
+        android: {
+	    shared_libs: ["libprotobuf-cpp-full"],
+	},
+        host: {
+	    static_libs: ["libprotobuf-cpp-full"],
+	},
+    },
     defaults: [
         "cuttlefish_host",
         "cuttlefish_libicuuc",
