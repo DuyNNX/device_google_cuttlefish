@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc79156_ee915eb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-13T04:17:45Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "1bd8102d0da38c8635d7736fd888e09ab2c798ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12d1aba_a670f425",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-06-13T04:02:05Z",
       "side": 1,
       "message": "It looks okay to me. Just as a (redundant) reminder, I guess `CHECK` was killing the process, and this one returns `CF_ERR`. Just wanted to double-check this is an intended change.",
+      "revId": "1bd8102d0da38c8635d7736fd888e09ab2c798ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f631d3_048141e8",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-13T04:17:45Z",
+      "side": 1,
+      "message": "Yeah, that is intended.",
+      "parentUuid": "f12d1aba_a670f425",
       "revId": "1bd8102d0da38c8635d7736fd888e09ab2c798ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
