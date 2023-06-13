@@ -28,6 +28,12 @@
 #include "host/libs/config/feature.h"
 #include "host/libs/vm_manager/gem5_manager.h"
 
+DECLARE_string(super_image);
+DECLARE_string(vbmeta_vendor_dlkm_image);
+DECLARE_string(vbmeta_system_dlkm_image);
+DECLARE_string(boot_image);
+DECLARE_string(vendor_boot_image);
+
 namespace cuttlefish {
 
 using vm_manager::Gem5Manager;
@@ -115,16 +121,6 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
       LOG(ERROR) << "Failed to repack super image with new system dlkm image.";
       return false;
     }
-    SetCommandLineOptionWithMode("super_image", new_super_img.c_str(),
-                                 google::FlagSettingMode::SET_FLAGS_DEFAULT);
-    SetCommandLineOptionWithMode(
-        "vbmeta_vendor_dlkm_image",
-        instance_.new_vbmeta_vendor_dlkm_image().c_str(),
-        google::FlagSettingMode::SET_FLAGS_DEFAULT);
-    SetCommandLineOptionWithMode(
-        "vbmeta_system_dlkm_image",
-        instance_.new_vbmeta_system_dlkm_image().c_str(),
-        google::FlagSettingMode::SET_FLAGS_DEFAULT);
     return true;
   }
   bool Setup() override {
@@ -148,6 +144,7 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
     // large to be repacked. Skip repack of boot.img on Gem5, as we need to be
     // able to extract the ramdisk.img in a later stage and so this step must
     // not fail (..and the repacked kernel wouldn't be used anyway).
+    std::string updated_paths = instance_.boot_image();
     if (instance_.kernel_path().size() &&
         config_.vm_manager() != Gem5Manager::name()) {
       const std::string new_boot_image_path = instance_.new_boot_image();
@@ -158,10 +155,16 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
         LOG(ERROR) << "Failed to regenerate the boot image with the new kernel";
         return false;
       }
-      SetCommandLineOptionWithMode("boot_image", new_boot_image_path.c_str(),
-                                   google::FlagSettingMode::SET_FLAGS_DEFAULT);
+      updated_paths = new_boot_image_path;
     }
+    if (FLAGS_boot_image != "") {
+      updated_paths = FLAGS_boot_image + "," + updated_paths;
+    }
+    SetCommandLineOptionWithMode("boot_image", updated_paths.c_str(),
+                                 google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
+    bool repack_super_and_vbmeta_done = false;
+    updated_paths = instance_.vendor_boot_image();
     if (instance_.kernel_path().size() || instance_.initramfs_path().size()) {
       const std::string new_vendor_boot_image_path =
           instance_.new_vendor_boot_image();
@@ -181,6 +184,7 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
                                   system_dlkm_build_dir, ramdisk_repacked)) {
           return false;
         }
+        repack_super_and_vbmeta_done = true;
         bool success = RepackVendorBootImage(
             ramdisk_repacked, instance_.vendor_boot_image(),
             new_vendor_boot_image_path, config_.assembly_dir(),
@@ -201,11 +205,45 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
             return false;
           }
         }
-        SetCommandLineOptionWithMode(
-            "vendor_boot_image", new_vendor_boot_image_path.c_str(),
-            google::FlagSettingMode::SET_FLAGS_DEFAULT);
+        updated_paths = new_vendor_boot_image_path;
       }
     }
+    if (FLAGS_vendor_boot_image != "") {
+      updated_paths = FLAGS_vendor_boot_image + "," + updated_paths;
+    }
+    SetCommandLineOptionWithMode("vendor_boot_image", updated_paths.c_str(),
+                                 google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+    std::string updated_super_img_paths = instance_.super_image();
+    std::string updated_vbmeta_vendor_dlkm_image_paths = instance_.vbmeta_vendor_dlkm_image();
+    std::string updated_vbmeta_system_dlkm_image_paths = instance_.vbmeta_system_dlkm_image();
+    if(repack_super_and_vbmeta_done) {
+      updated_super_img_paths = instance_.new_super_image();
+      updated_vbmeta_vendor_dlkm_image_paths = instance_.new_vbmeta_vendor_dlkm_image();
+      updated_vbmeta_system_dlkm_image_paths = instance_.new_vbmeta_system_dlkm_image();
+    }
+    if (FLAGS_super_image != "") {
+      updated_super_img_paths = FLAGS_super_image + "," + updated_super_img_paths;
+    }
+    SetCommandLineOptionWithMode("super_image", updated_super_img_paths.c_str(),
+                                 google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+    if (FLAGS_vbmeta_vendor_dlkm_image != "") {
+      updated_vbmeta_vendor_dlkm_image_paths = FLAGS_vbmeta_vendor_dlkm_image +
+                                               "," + updated_vbmeta_vendor_dlkm_image_paths;
+    }
+    SetCommandLineOptionWithMode(
+        "vbmeta_vendor_dlkm_image", updated_vbmeta_vendor_dlkm_image_paths.c_str(),
+        google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+    if (FLAGS_vbmeta_system_dlkm_image != "") {
+      updated_vbmeta_system_dlkm_image_paths = FLAGS_vbmeta_system_dlkm_image +
+                                               "," + updated_vbmeta_system_dlkm_image_paths;
+    }
+    SetCommandLineOptionWithMode(
+        "vbmeta_system_dlkm_image", updated_vbmeta_system_dlkm_image_paths.c_str(),
+        google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
     return true;
   }
 
