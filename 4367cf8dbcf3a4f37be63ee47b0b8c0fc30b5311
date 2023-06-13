@@ -52,6 +52,24 @@
       "parentUuid": "370a49e7_fb395dac",
       "revId": "4367cf8dbcf3a4f37be63ee47b0b8c0fc30b5311",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb320e89_5d0239c2",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-13T04:19:17Z",
+      "side": 1,
+      "message": "Sorry, while you were writing the comment above, I was also writing this comment. It\u0027s answered by the comment above.",
+      "parentUuid": "59454956_11fbce7e",
+      "revId": "4367cf8dbcf3a4f37be63ee47b0b8c0fc30b5311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
