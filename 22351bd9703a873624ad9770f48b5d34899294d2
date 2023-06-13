@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4579777_577e5e8b",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-13T13:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b69340_1a8dd152",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23814c6a_222b9061",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "I mean writing it as\n```\nif (storage.Exists()) { return {}; }\n```\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Formatting_Looping_Branching) allows the version without braces, but still gives a preference for using braces.\n\nOut of historical interest, the preference for braces was introduced there in cl/341595277, but personally I hold the opinion that always using brackets is safer. [More debate on this](https://dwheeler.com/essays/apple-goto-fail.html) if you\u0027re interested.",
       "parentUuid": "e0fc859e_a375df3b",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "22351bd9703a873624ad9770f48b5d34899294d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd8ae8a_9ee4e00f",
+        "filename": "host/commands/secure_env/oemlock/oemlock_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-13T13:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cab5da_a1a89e68",
       "range": {
         "startLine": 37,
         "startChar": 24,
