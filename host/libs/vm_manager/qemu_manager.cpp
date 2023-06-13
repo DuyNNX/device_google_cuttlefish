@@ -200,7 +200,8 @@ QemuManager::ConfigureBootDevices(
 #ifdef __APPLE__
       return {{{"androidboot.boot_devices", "3f000000.pcie"}}};
 #else
-      return {{{"androidboot.boot_devices", "4010000000.pcie"}}};
+      // "51712" is the virtual block device ID on Xen.
+      return {{{"androidboot.boot_devices", "4010000000.pcie 51712"}}};
 #endif
     case Arch::RiscV64:
       return {{{"androidboot.boot_devices", "soc/30000000.pci"}}};
