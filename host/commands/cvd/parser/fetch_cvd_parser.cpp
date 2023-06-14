@@ -16,27 +16,28 @@
 
 #include "host/commands/cvd/parser/fetch_cvd_parser.h"
 
+#include <stdio.h>
+
+#include <fstream>
+#include <numeric>
+#include <string>
+#include <vector>
+
 #include <android-base/file.h>
 #include <gflags/gflags.h>
-
-#include <stdio.h>
-#include <fstream>
-#include <string>
 
 #include "host/commands/cvd/parser/cf_configs_common.h"
 
 namespace cuttlefish {
 
+namespace {
+
 #define EMPTY_CREDENTIAL ""
-#define EMPTY_DEFAULT_BUILD ""
-#define EMPTY_SYSTEM_BUILD ""
-#define EMPTY_KERNEL_BUILD ""
 
 void InitFetchInstanceConfigs(Json::Value& instances) {
-  // Handle common flags
-  InitStringConfig(instances, "disk", "default_build", EMPTY_DEFAULT_BUILD);
-  InitStringConfig(instances, "disk", "system_build", EMPTY_SYSTEM_BUILD);
-  InitStringConfig(instances, "disk", "kernel_build", EMPTY_KERNEL_BUILD);
+  InitNullConfig(instances, "disk", "default_build");
+  InitNullConfig(instances, "disk", "system_build");
+  InitNullConfig(instances, "disk", "kernel_build");
 }
 
 void InitFetchCvdConfigs(Json::Value& root) {
@@ -46,20 +47,21 @@ void InitFetchCvdConfigs(Json::Value& root) {
   InitFetchInstanceConfigs(root["instances"]);
 }
 
-FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
-  FetchCvdDeviceConfigs result;
-  result.default_build = instance["disk"]["default_build"].asString();
-  result.system_build = instance["disk"]["system_build"].asString();
-  result.kernel_build = instance["disk"]["kernel_build"].asString();
-  if (result.default_build != EMPTY_DEFAULT_BUILD ||
-      result.system_build != EMPTY_SYSTEM_BUILD ||
-      result.kernel_build != EMPTY_KERNEL_BUILD) {
-    result.use_fetch_artifact = true;
-  } else {
-    result.use_fetch_artifact = false;
-  }
+bool ShouldUseFetchArtifact(const std::vector<Json::Value>& values) {
+  return std::reduce(std::begin(values), std::end(values), false,
+                     [](const bool result, const Json::Value& value) {
+                       return result || !value.isNull();
+                     });
+}
 
-  return result;
+FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
+  return FetchCvdDeviceConfigs{
+      .default_build = instance["disk"]["default_build"].asString(),
+      .system_build = instance["disk"]["system_build"].asString(),
+      .kernel_build = instance["disk"]["kernel_build"].asString(),
+      .use_fetch_artifact = ShouldUseFetchArtifact(
+          {instance["disk"]["default_build"], instance["disk"]["system_build"],
+           instance["disk"]["kernel_build"]})};
 }
 
 FetchCvdConfigs GenerateFetchCvdFlags(const Json::Value& root) {
@@ -73,6 +75,8 @@ FetchCvdConfigs GenerateFetchCvdFlags(const Json::Value& root) {
 
   return result;
 }
+
+}  // namespace
 
 FetchCvdConfigs ParseFetchCvdConfigs(Json::Value& root) {
   InitFetchCvdConfigs(root);
