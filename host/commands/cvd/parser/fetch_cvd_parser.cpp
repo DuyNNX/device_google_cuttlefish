@@ -32,44 +32,39 @@
 namespace cuttlefish {
 namespace {
 
-#define EMPTY_CREDENTIAL ""
-#define EMPTY_DEFAULT_BUILD ""
-#define EMPTY_SYSTEM_BUILD ""
-#define EMPTY_KERNEL_BUILD ""
-
 void InitFetchInstanceConfigs(Json::Value& instances) {
-  // Handle common flags
-  InitStringConfig(instances, "disk", "default_build", EMPTY_DEFAULT_BUILD);
-  InitStringConfig(instances, "disk", "system_build", EMPTY_SYSTEM_BUILD);
-  InitStringConfig(instances, "disk", "kernel_build", EMPTY_KERNEL_BUILD);
+  InitNullGroupConfig(instances, "disk", "default_build");
+  InitNullGroupConfig(instances, "disk", "system_build");
+  InitNullGroupConfig(instances, "disk", "kernel_build");
 }
 
 void InitFetchCvdConfigs(Json::Value& root) {
-  if (!root.isMember("credential")) {
-    root["credential"] = EMPTY_CREDENTIAL;
-  }
+  InitNullConfig(root, "credential_source");
   InitFetchInstanceConfigs(root["instances"]);
 }
 
-FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
-  FetchCvdDeviceConfigs result;
-  result.default_build = instance["disk"]["default_build"].asString();
-  result.system_build = instance["disk"]["system_build"].asString();
-  result.kernel_build = instance["disk"]["kernel_build"].asString();
-  if (result.default_build != EMPTY_DEFAULT_BUILD ||
-      result.system_build != EMPTY_SYSTEM_BUILD ||
-      result.kernel_build != EMPTY_KERNEL_BUILD) {
-    result.use_fetch_artifact = true;
-  } else {
-    result.use_fetch_artifact = false;
-  }
+bool ShouldUseFetchArtifact(const std::vector<Json::Value>& values) {
+  return std::reduce(std::begin(values), std::end(values), false,
+                     [](const bool result, const Json::Value& value) {
+                       return result || !value.isNull();
+                     });
+}
 
-  return result;
+FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
+  Json::Value default_build = instance["disk"]["default_build"];
+  Json::Value system_build = instance["disk"]["system_build"];
+  Json::Value kernel_build = instance["disk"]["kernel_build"];
+  return FetchCvdDeviceConfigs{
+      .default_build = default_build.asString(),
+      .system_build = system_build.asString(),
+      .kernel_build = kernel_build.asString(),
+      .use_fetch_artifact =
+          ShouldUseFetchArtifact({default_build, system_build, kernel_build})};
 }
 
 FetchCvdConfigs GenerateFetchCvdFlags(const Json::Value& root) {
   FetchCvdConfigs result;
-  result.credential = root["credential"].asString();
+  result.credential_source = root["credential_source"].asString();
   int num_instances = root["instances"].size();
   for (unsigned int i = 0; i < num_instances; i++) {
     auto instance_config = ParseFetchInstanceConfigs(root["instances"][i]);

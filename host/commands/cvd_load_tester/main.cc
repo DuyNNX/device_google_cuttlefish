@@ -46,7 +46,7 @@ int CvdLoadParserMain(int argc, char** argv) {
     LOG(INFO) << parsed_launch_flag;
   }
 
-  LOG(INFO) << "credential = " << cvd_flags->fetch_cvd_flags.credential;
+  LOG(INFO) << "credential = " << cvd_flags->fetch_cvd_flags.credential_source;
 
   int i = 0;
   for (const auto& parsed_fetch_instance_flag :

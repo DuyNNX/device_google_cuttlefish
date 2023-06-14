@@ -32,7 +32,7 @@ struct FetchCvdDeviceConfigs {
 };
 
 struct FetchCvdConfigs {
-  std::string credential;
+  std::string credential_source;
   std::vector<FetchCvdDeviceConfigs> instances;
 };
 
