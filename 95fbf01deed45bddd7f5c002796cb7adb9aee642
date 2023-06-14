@@ -46,6 +46,30 @@
       },
       "revId": "95fbf01deed45bddd7f5c002796cb7adb9aee642",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30452919_97bbc40c",
+        "filename": "host/commands/cvd/doc/all_handlers.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-14T18:36:43Z",
+      "side": 1,
+      "message": "I agree, the edges on this version are much easier to follow and the non-arbitrary rank groupings is better than the random work done by unflatten.  Definitely the best version I have seen!  Thanks for really digging into this to make it better!\n\nI think if we did want to include the full hierarchy of commands, we would still want to have an image at this level of detail with that as a separate image or images to drill down.  Otherwise you would need a TV-sized screen to be able to take it all in 😄",
+      "parentUuid": "62b7bb82_23da9e1e",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "95fbf01deed45bddd7f5c002796cb7adb9aee642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
