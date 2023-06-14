@@ -70,6 +70,24 @@
       "parentUuid": "5f40dc2c_6f0224d5",
       "revId": "79ffe3dc50a2086ed4bc3338a62df42e22a09334",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d561e151_ef4ba49b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2023-06-14T16:53:19Z",
+      "side": 1,
+      "message": "Vas Orts, could you please elaborate the reason for your negative vote on this CL? If this can\u0027t be articulated in a reasonable timeframe, we will proceed with submitting anyway.",
+      "parentUuid": "1683aa89_0b4a1158",
+      "revId": "79ffe3dc50a2086ed4bc3338a62df42e22a09334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
