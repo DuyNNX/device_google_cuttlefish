@@ -20,6 +20,7 @@
 
 #include <fstream>
 #include <numeric>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -43,6 +44,13 @@ void InitFetchCvdConfigs(Json::Value& root) {
   InitFetchInstanceConfigs(root["instances"]);
 }
 
+std::optional<std::string> GetValue(const Json::Value& value) {
+  if (value.isNull()) {
+    return std::nullopt;
+  }
+  return value.asString();
+}
+
 bool ShouldUseFetchArtifact(const std::vector<Json::Value>& values) {
   return std::reduce(std::begin(values), std::end(values), false,
                      [](const bool result, const Json::Value& value) {
@@ -54,17 +62,17 @@ FetchCvdDeviceConfig ParseFetchInstanceConfigs(const Json::Value& instance) {
   Json::Value default_build = instance["disk"]["default_build"];
   Json::Value system_build = instance["disk"]["system_build"];
   Json::Value kernel_build = instance["disk"]["kernel_build"];
-  return FetchCvdDeviceConfig{.default_build = default_build.asString(),
-                              .system_build = system_build.asString(),
-                              .kernel_build = kernel_build.asString(),
+  return FetchCvdDeviceConfig{.default_build = GetValue(default_build),
+                              .system_build = GetValue(system_build),
+                              .kernel_build = GetValue(kernel_build),
                               .use_fetch_artifact = ShouldUseFetchArtifact(
                                   {default_build, system_build, kernel_build})};
 }
 
 FetchCvdConfig GenerateFetchCvdFlags(const Json::Value& root) {
   FetchCvdConfig result;
-  result.credential_source = root["credential_source"].asString();
-  int num_instances = root["instances"].size();
+  result.credential_source = GetValue(root["credential_source"]);
+  const int num_instances = root["instances"].size();
   for (unsigned int i = 0; i < num_instances; i++) {
     auto instance_config = ParseFetchInstanceConfigs(root["instances"][i]);
     result.instances.emplace_back(instance_config);

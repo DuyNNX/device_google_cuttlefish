@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -25,14 +26,14 @@ namespace cuttlefish {
 
 struct FetchCvdDeviceConfig {
   bool use_fetch_artifact;
-  std::string default_build;
-  std::string system_build;
-  std::string kernel_build;
+  std::optional<std::string> default_build;
+  std::optional<std::string> system_build;
+  std::optional<std::string> kernel_build;
   std::string artifacts_directory;
 };
 
 struct FetchCvdConfig {
-  std::string credential_source;
+  std::optional<std::string> credential_source;
   std::vector<FetchCvdDeviceConfig> instances;
 };
 

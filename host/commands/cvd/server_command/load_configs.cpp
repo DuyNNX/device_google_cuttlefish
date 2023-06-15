@@ -304,7 +304,20 @@ class LoadConfigsCommand : public CvdServerHandler {
         fetch_cmd.add_args("cvd");
         fetch_cmd.add_args("fetch");
         fetch_cmd.add_args("--target_directory=" + device.artifacts_directory);
-        fetch_cmd.add_args("--default_build=" + device.default_build);
+        if (cvd_flags.fetch_cvd_flags.credential_source.has_value()) {
+          fetch_cmd.add_args(
+              "--credential_source=" +
+              cvd_flags.fetch_cvd_flags.credential_source.value());
+        }
+        if (device.default_build.has_value()) {
+          fetch_cmd.add_args("--default_build=" + device.default_build.value());
+        }
+        if (device.system_build.has_value()) {
+          fetch_cmd.add_args("--system_build=" + device.system_build.value());
+        }
+        if (device.kernel_build.has_value()) {
+          fetch_cmd.add_args("--kernel_build=" + device.kernel_build.value());
+        }
       }
     }
 
