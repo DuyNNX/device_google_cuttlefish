@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb1e088_21bb359e",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T00:16:55Z",
+      "side": 1,
+      "message": "nit: Maybe a bare `std::string` with `std::move`?\n\nSee https://abseil.io/tips/117",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "44ae6613866a8b503a2d9d54a51dc55bf421a4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
