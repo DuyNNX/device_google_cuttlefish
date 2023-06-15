@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "45783da0_40c78607",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-15T17:33:27Z",
+      "side": 1,
+      "message": "Is this \"initialized\" referring to the result of `assemble_cvd` or something else?",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "055571cf826f8190ee5cfabb6682045c45c4e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9f75cee1_62b25993",
@@ -14,6 +37,52 @@
       "writtenOn": "2023-06-15T16:20:21Z",
       "side": 1,
       "message": "Let us know when the feature can be more stable. Meanwhile, we can still use it as the first attempt to recover device. If run_cvd hangs, powerwash won\u0027t be able to recover the device likely, right?",
+      "revId": "055571cf826f8190ee5cfabb6682045c45c4e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95530bf7_7e6565d8",
+        "filename": "host/commands/run_cvd/launch/kernel_log_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-15T17:33:27Z",
+      "side": 1,
+      "message": "What happens if `run_cvd` is executed by mistake and there is already another cvd running?\nWon\u0027t these `unlink`s affect the already running instance?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 29
+      },
+      "revId": "055571cf826f8190ee5cfabb6682045c45c4e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3441017_a4975738",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-15T17:33:27Z",
+      "side": 1,
+      "message": "Running `run_cvd` directly sounds like a power user thing to me. I think we can expect those users (most likely a script) to know where the config file is and run it like `run_cvd \u003cconfig/file`.",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 3
+      },
       "revId": "055571cf826f8190ee5cfabb6682045c45c4e76a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
