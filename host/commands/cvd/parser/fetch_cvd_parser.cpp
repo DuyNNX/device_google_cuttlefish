@@ -71,8 +71,9 @@ FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
 }
 
 FetchCvdConfigs GenerateFetchCvdFlags(const Json::Value& root) {
-  FetchCvdConfigs result;
-  result.credential_source = GetValue(root["credential_source"]);
+  auto result =
+      FetchCvdConfigs{.credential_source = GetValue(root["credential_source"])};
+
   const int num_instances = root["instances"].size();
   for (unsigned int i = 0; i < num_instances; i++) {
     auto instance_config = ParseFetchInstanceConfigs(root["instances"][i]);

@@ -24,12 +24,21 @@
 
 namespace cuttlefish {
 
+struct ArtifactsDirectory {
+  std::string host_directory;
+  std::string instance_subdirectory;
+
+  std::string FullHostArtifactDirectory() const {
+    return host_directory + "/" + instance_subdirectory;
+  }
+};
+
 struct FetchCvdDeviceConfigs {
   bool use_fetch_artifact;
   std::optional<std::string> default_build;
   std::optional<std::string> system_build;
   std::optional<std::string> kernel_build;
-  std::string host_artifacts_dir;
+  ArtifactsDirectory artifacts_directory;
 };
 
 struct FetchCvdConfigs {
