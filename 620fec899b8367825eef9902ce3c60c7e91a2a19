@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cea601_90be959b",
+        "filename": "host/commands/assemble_cvd/disk/kernel_ramdisk_repacker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T09:48:42Z",
+      "side": 1,
+      "message": "It should probably be an error if the user tries to set any of `boot_image`, `vendor_boot_image`, `super_image`, `vbmeta_vendor_dlkm_image`, or `vbmeta_system_dlkm_image` directly at the same time that they are passing `kernel_path` and/or `initramfs_path`, seems like that interaction could easily go wrong.",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f3a034_c02a7216",
+        "filename": "host/commands/assemble_cvd/disk/kernel_ramdisk_repacker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T09:48:42Z",
+      "side": 1,
+      "message": "Can the `vendor_image` code get its own variable like the `super_image` code has `updated_super_image_paths`? Would also help if the `boot_image` code variable was named following this convention as well.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 50
+      },
+      "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355ee6d8_5994e76e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T09:48:42Z",
+      "side": 1,
+      "message": "Is there a behavioral difference between setting these here and changing the earlier default settings in [`disk_flags.cc`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d226;drc\u003d8769d3a8bd36a735c6f689bde4f672192007223c)?",
+      "range": {
+        "startLine": 1023,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 75
+      },
+      "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
