@@ -23,6 +23,7 @@
 #include <vector>
 
 #include <android-base/parseint.h>
+#include <android-base/strings.h>
 #include <fruit/fruit.h>
 #include <json/json.h>
 
@@ -44,18 +45,11 @@ namespace {
 
 std::string GenerateSystemImageFlag(
     const std::vector<FetchCvdDeviceConfig>& configs) {
-  std::string result = "";
-
+  std::vector<std::string> paths;
   for (const auto& config : configs) {
-    result += config.artifacts_directory + ",";
+    paths.emplace_back(config.artifacts_directory.FullHostArtifactDirectory());
   }
-
-  // remove the last comma character from the final string, if it exists
-  if (!result.empty()) {
-    result.pop_back();
-  }
-
-  return "--system_image_dir=" + result;
+  return "--system_image_dir=" + android::base::Join(paths, ',');
 }
 
 std::string GenerateParentDirectory() {
@@ -70,10 +64,11 @@ std::string GenerateParentDirectory() {
   return ss.str();
 }
 
-std::string GenerateHostArtifactsDirectoryName(int64_t time,
-                                        int instance_index) {
-  return GenerateParentDirectory() + std::to_string(time) + "_" +
-         std::to_string(instance_index) + "/";
+ArtifactsDirectory GenerateHostArtifactsDirectory(int64_t time,
+                                                  int instance_index) {
+  return ArtifactsDirectory{
+      .host_directory = GenerateParentDirectory() + std::to_string(time),
+      .instance_subdirectory = std::to_string(instance_index)};
 }
 
 std::string GenerateHomeDirectoryName(int64_t time) {
@@ -290,20 +285,24 @@ class LoadConfigsCommand : public CvdServerHandler {
     // set the home directory for each device
     for (int instance_index = 0; instance_index < num_devices; instance_index++) {
       cvd_flags.fetch_cvd_flags.instances[instance_index].artifacts_directory =
-          GenerateHostArtifactsDirectoryName(time, instance_index);
+          GenerateHostArtifactsDirectory(time, instance_index);
       LOG(INFO) << "Home directory for device " << instance_index << " is "
                 << cvd_flags.fetch_cvd_flags.instances[instance_index]
-                       .artifacts_directory;
+                       .artifacts_directory.FullHostArtifactDirectory();
     }
 
     for (const auto& device : cvd_flags.fetch_cvd_flags.instances) {
       if (device.use_fetch_artifact) {
         auto& fetch_cmd = *req_protos.emplace_back().mutable_command_request();
         *fetch_cmd.mutable_env() = client_env;
-        fetch_cmd.set_working_directory(device.artifacts_directory);
+        fetch_cmd.set_working_directory(
+            device.artifacts_directory.host_directory);
         fetch_cmd.add_args("cvd");
         fetch_cmd.add_args("fetch");
-        fetch_cmd.add_args("--target_directory=" + device.artifacts_directory);
+        fetch_cmd.add_args("--target_directory=" +
+                           device.artifacts_directory.host_directory);
+        fetch_cmd.add_args("--target_subdirectory=" +
+                           device.artifacts_directory.instance_subdirectory);
         if (cvd_flags.fetch_cvd_flags.credential_source.has_value()) {
           fetch_cmd.add_args(
               "--credential_source=" +
@@ -334,7 +333,8 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto& launch_cmd = *req_protos.emplace_back().mutable_command_request();
 
     auto first_instance_dir =
-        cvd_flags.fetch_cvd_flags.instances[0].artifacts_directory;
+        cvd_flags.fetch_cvd_flags.instances[0]
+            .artifacts_directory.FullHostArtifactDirectory();
     *launch_cmd.mutable_env() = client_env;
     launch_cmd.set_working_directory(first_instance_dir);
     (*launch_cmd.mutable_env())["HOME"] = launch_home_dir;
