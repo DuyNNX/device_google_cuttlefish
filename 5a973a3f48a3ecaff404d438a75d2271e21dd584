@@ -16,6 +16,47 @@
       "message": "I\u0027m not convinced this mutex is in the right place, because it won\u0027t serialize any other TPM operations (e.g. Esys_GetRandom), but it\u0027s a start.",
       "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf1f789_ec7e3e87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T09:37:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "d5247280_7b5d4d62",
+      "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac1dd0d_dd705ee1",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T09:37:10Z",
+      "side": 1,
+      "message": "Rather than a `static`/global instance, could this instead be a member of `TpmResourceManager`? I think that\u0027ll make it easier to eventually push locking through to the right critical sections.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
