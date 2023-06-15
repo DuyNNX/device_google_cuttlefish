@@ -22,6 +22,30 @@
       },
       "revId": "44ae6613866a8b503a2d9d54a51dc55bf421a4b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e5f053_c996c4e1",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-15T00:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb1e088_21bb359e",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "44ae6613866a8b503a2d9d54a51dc55bf421a4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
