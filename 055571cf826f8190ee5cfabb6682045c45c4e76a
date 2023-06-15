@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f75cee1_62b25993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-06-15T16:20:21Z",
+      "side": 1,
+      "message": "Let us know when the feature can be more stable. Meanwhile, we can still use it as the first attempt to recover device. If run_cvd hangs, powerwash won\u0027t be able to recover the device likely, right?",
+      "revId": "055571cf826f8190ee5cfabb6682045c45c4e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
