@@ -81,6 +81,30 @@
       },
       "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4600f66_dfb88b71",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-15T19:40:22Z",
+      "side": 1,
+      "message": "Thanks. Yeah that definitely sounds like the right strategy, long-term...",
+      "parentUuid": "46eed17e_fcc969c2",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
