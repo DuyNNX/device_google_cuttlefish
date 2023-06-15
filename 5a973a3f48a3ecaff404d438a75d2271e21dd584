@@ -57,6 +57,30 @@
       },
       "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46eed17e_fcc969c2",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-06-15T16:06:02Z",
+      "side": 1,
+      "message": "I\u0027ve moved the mutex across, but doing so makes the sticking-plaster nature of this change more obvious...\n\n(A (much) bigger better change might be to change the return type of `TpmResourceManager::Esys()`, so it returns some RAII object that holds the lock and which can proxy in places that need an `ESYS_CONTEXT*`.  But that\u0027s much more extensive...)",
+      "parentUuid": "bac1dd0d_dd705ee1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "5a973a3f48a3ecaff404d438a75d2271e21dd584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
