@@ -15,6 +15,8 @@
 
 #include "tpm_hmac.h"
 
+#include <mutex>
+
 #include <android-base/logging.h>
 #include <tss2/tss2_rc.h>
 
@@ -22,6 +24,11 @@
 #include "host/commands/secure_env/tpm_resource_manager.h"
 
 namespace cuttlefish {
+
+// Mutex to serialize access to the TPM for HMAC operations, so that operations
+// on behalf of different threads (e.g. Gatekeeper, KeyMint) cannot be
+// interleaved.
+static std::mutex g_tpm_hmac_mu;
 
 /* For data large enough to fit in a single TPM2_HMAC call. */
 static UniqueEsysPtr<TPM2B_DIGEST> OneshotHmac(
@@ -154,6 +161,8 @@ UniqueEsysPtr<TPM2B_DIGEST> TpmHmac(
     const uint8_t* data,
     size_t data_size) {
   auto fn = data_size > TPM2_MAX_DIGEST_BUFFER ? SegmentedHmac : OneshotHmac;
+
+  std::lock_guard<std::mutex> with_tpm(g_tpm_hmac_mu);
   return fn(resource_manager, key_handle, auth, data, data_size);
 }
 
