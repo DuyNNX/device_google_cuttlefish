@@ -40,6 +40,7 @@ void CrosvmBuilder::ApplyProcessRestarter(const std::string& crosvm_binary,
 
 void CrosvmBuilder::AddControlSocket(const std::string& control_socket,
                                      const std::string& executable_path) {
+  unlink(control_socket.c_str());
   command_.SetStopper([executable_path, control_socket](Subprocess* proc) {
     Command stop_cmd(executable_path);
     stop_cmd.AddParameter("stop");
