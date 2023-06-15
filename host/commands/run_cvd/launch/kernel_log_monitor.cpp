@@ -88,6 +88,7 @@ class KernelLogMonitor : public CommandSource,
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   Result<void> ResultSetup() override {
     auto log_name = instance_.kernel_log_pipe_name();
+    unlink(log_name.c_str());
     CF_EXPECT(mkfifo(log_name.c_str(), 0600) == 0,
               "Unable to create named pipe at " << log_name << ": "
                                                 << strerror(errno));

@@ -152,14 +152,21 @@ fruit::Component<> runCvdComponent(
       .install(vm_manager::VmManagerComponent);
 }
 
-Result<void> StdinValid() {
-  CF_EXPECT(!isatty(0),
-            "stdin was a tty, expected to be passed the output of a"
-            " previous stage. Did you mean to run launch_cvd?");
-  CF_EXPECT(errno != EBADF,
-            "stdin was not a valid file descriptor, expected to be passed the "
-            "output of assemble_cvd. Did you mean to run launch_cvd?");
-  return {};
+Result<bool> StdinFromUser() {
+  if (isatty(0)) {
+    return true;
+  } else if (errno == EBADF) {
+    return CF_ERR("stdin was not a valid file descriptor. Misconfiguration?");
+  } else {
+    return false;
+  }
+}
+
+Result<const CuttlefishConfig*> FindConfigFallback() {
+  if (CuttlefishConfig::ConfigExists()) {
+    return CuttlefishConfig::Get();
+  }
+  return CF_ERR("Could not find config. Did you mean to run `launch_cvd`?");
 }
 
 Result<const CuttlefishConfig*> FindConfigFromStdin() {
@@ -177,7 +184,7 @@ Result<const CuttlefishConfig*> FindConfigFromStdin() {
       setenv(kCuttlefishConfigEnvVarName, file.c_str(), /* overwrite */ false);
     }
   }
-  return CF_EXPECT(CuttlefishConfig::Get());  // Null check
+  return CF_EXPECT(FindConfigFallback());
 }
 
 void ConfigureLogs(const CuttlefishConfig& config,
@@ -219,8 +226,12 @@ Result<void> RunCvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, false);
 
-  CF_EXPECT(StdinValid(), "Invalid stdin");
-  auto config = CF_EXPECT(FindConfigFromStdin());
+  const CuttlefishConfig* config = nullptr;
+  if (CF_EXPECT(StdinFromUser())) {
+    config = CF_EXPECT(FindConfigFallback());
+  } else {
+    config = CF_EXPECT(FindConfigFromStdin());
+  }
   auto instance = config->ForDefaultInstance();
 
   ConfigureLogs(*config, instance);
