@@ -87,6 +87,16 @@ class Subprocess {
   pid_t pid() const { return pid_; }
   StopperResult Stop() { return stopper_(this); }
 
+  struct SendSignalResult {
+    int ret_code_;
+    // set only if ret_code_ != 0
+    int errno_;
+  };
+  // returns CF_ERR if !started_
+  // returns the result of kill(pid_, signal) otherwise
+  Result<SendSignalResult> SendSignal(const int signal);
+  Result<SendSignalResult> SendSignalToGroup(const int signal);
+
  private:
   // Copy is disabled to avoid waiting twice for the same pid (the first wait
   // frees the pid, which allows the kernel to reuse it so we may end up waiting
