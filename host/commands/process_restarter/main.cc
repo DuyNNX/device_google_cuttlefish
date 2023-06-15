@@ -14,13 +14,16 @@
  * limitations under the License.
  */
 
+#include <signal.h>
 #include <sys/wait.h>
 
 #include <cstdlib>
+#include <cstring>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
@@ -28,6 +31,11 @@
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 
+// this is needed when we suspend the host process as we should not
+// suspend the crosvm/qemu process.
+DEFINE_bool(ignore_sigtstp, false,
+            "If the managed process is the guest vm, this"
+            "should be set as true");
 DEFINE_bool(when_dumped, false, "restart when the process crashed");
 DEFINE_bool(when_killed, false, "restart when the process was killed");
 DEFINE_bool(when_exited_with_failure, false,
@@ -58,9 +66,9 @@ static bool ShouldRestartProcess(siginfo_t const& info) {
 
 Result<int> RunProcessRestarter(const std::vector<std::string>& exec_args) {
   LOG(VERBOSE) << "process_restarter starting";
+  const std::string& exec_cmd = exec_args.front();
   siginfo_t info;
   do {
-    const std::string& exec_cmd = exec_args.front();
     LOG(VERBOSE) << "Starting monitored process " << exec_cmd;
     // The Execute() API and all APIs effectively called by it show the proper
     // error message using LOG(ERROR).
@@ -73,6 +81,11 @@ Result<int> RunProcessRestarter(const std::vector<std::string>& exec_args) {
 
 }  // namespace
 }  // namespace cuttlefish
+
+void IgnoreSignal(int sig) {
+  LOG(DEBUG) << "Signal " << strsignal(sig) << " is ignored.";
+  return;
+}
 
 int main(int argc, char** argv) {
   // these stderr logs are directed to log tee and logged at the proper level
@@ -90,6 +103,10 @@ int main(int argc, char** argv) {
   // Parse command line flags with remove_flags=true
   // so that the remainder is the command to execute.
   gflags::ParseCommandLineFlags(&argc, &argv, true);
+  if (FLAGS_ignore_sigtstp) {
+    LOG(DEBUG) << "Will ignore SIGTSTP";
+    signal(SIGTSTP, IgnoreSignal);
+  }
 
   auto result =
       cuttlefish::RunProcessRestarter(cuttlefish::ArgsToVec(argv + 1));
