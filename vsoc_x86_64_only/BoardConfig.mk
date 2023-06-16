@@ -36,4 +36,7 @@ AUDIOSERVER_MULTILIB := first
 -include device/google/cuttlefish/shared/graphics/BoardConfig.mk
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
+
+ifneq ($(BOARD_IS_AUTOMOTIVE2), true)
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+endif

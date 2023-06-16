@@ -17,6 +17,9 @@
 #
 # All components inherited here go to system image
 #
+
+BOARD_IS_AUTOMOTIVE2 := true
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_system.mk)
 
