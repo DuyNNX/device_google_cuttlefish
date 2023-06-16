@@ -309,6 +309,18 @@ Command Command::SetWorkingDirectory(SharedFD dirfd) && {
   return std::move(SetWorkingDirectory(std::move(dirfd)));
 }
 
+Command& Command::AddPrerequisite(
+    const std::function<Result<void>()>& preRequirement) & {
+  preRequirements_.push_back(preRequirement);
+  return *this;
+}
+
+Command Command::AddPrerequisite(
+    const std::function<Result<void>()>& preRequirement) && {
+  preRequirements_.push_back(preRequirement);
+  return std::move(*this);
+}
+
 Subprocess Command::Start(SubprocessOptions options) const {
   auto cmd = ToCharPointers(command_);
 
@@ -323,6 +335,16 @@ Subprocess Command::Start(SubprocessOptions options) const {
     }
 
     do_redirects(redirects_);
+
+    for (auto& preRequirement : preRequirements_) {
+      auto preRequirementResult = preRequirement();
+
+      if (!preRequirementResult.ok()) {
+        LOG(ERROR) << "Failed to check preRequirements: "
+                   << preRequirementResult.error().Message();
+      }
+    }
+
     if (options.InGroup()) {
       // This call should never fail (see SETPGID(2))
       if (setpgid(0, 0) != 0) {
