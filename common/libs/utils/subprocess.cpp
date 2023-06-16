@@ -16,6 +16,7 @@
 
 #include "common/libs/utils/subprocess.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
 #include <stdlib.h>
@@ -207,6 +208,42 @@ int Subprocess::Wait(siginfo_t* infop, int options) {
     pid_ = -1;
   }
   return retval;
+}
+
+static Result<Subprocess::SendSignalResult> SendSignalImpl(const int signal,
+                                                           const pid_t pid,
+                                                           bool to_group,
+                                                           const bool started) {
+  if (pid == -1) {
+    return Subprocess::SendSignalResult{
+        .ret_code_ = -1,
+        .errno_ = ESRCH,
+    };
+  }
+  CF_EXPECTF(started == true,
+             "The Subprocess object lost the ownership"
+             "of the process {}.",
+             pid);
+  int ret_code = 0;
+  if (to_group) {
+    ret_code = killpg(getpgid(pid), signal);
+  } else {
+    ret_code = kill(pid, signal);
+  }
+  return Subprocess::SendSignalResult{
+      .ret_code_ = ret_code,
+      .errno_ = (ret_code == 0 ? 0 : errno),
+  };
+}
+
+Result<Subprocess::SendSignalResult> Subprocess::SendSignal(const int signal) {
+  return CF_EXPECT(
+      SendSignalImpl(signal, pid_, /* to_group */ false, started_));
+}
+
+Result<Subprocess::SendSignalResult> Subprocess::SendSignalToGroup(
+    const int signal) {
+  return CF_EXPECT(SendSignalImpl(signal, pid_, /* to_group */ true, started_));
 }
 
 StopperResult KillSubprocess(Subprocess* subprocess) {
