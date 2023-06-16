@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c16877_4455c79a",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-16T19:35:02Z",
+      "side": 1,
+      "message": "Not directly related to this code, but since this is doing potentially dramatic operations on a process it would probably be safer if [`Subprocess::Wait()`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.cpp;l\u003d165;drc\u003d49514282f564c13045d9b4c8d7fd2e794ab5a0c2) would unset its own `pid_` after reaping the subprocess. That would make it more likely that `Subprocess::SendSignal[ToGroup]` doesn\u0027t accidentally message the wrong process if the pid was reused.",
+      "range": {
+        "startLine": 229,
+        "startChar": 30,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "074e09a69712795775ee06c42c9868fe79b804a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c71a4e6_2add0cf3",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-16T19:35:02Z",
+      "side": 1,
+      "message": "Looking at the way this is used in aosp/2627081, it doesn\u0027t seem like the caller really needs either `ret_code_` or `errno_`? Can this be a `Result\u003cvoid\u003e` that reports either success or a failure message in the error text derived from `strerror(errno)`?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "074e09a69712795775ee06c42c9868fe79b804a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
