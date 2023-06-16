@@ -17,6 +17,7 @@
 
 #include <chrono>
 #include <iostream>
+#include <map>
 #include <mutex>
 #include <sstream>
 #include <string>
@@ -73,6 +74,30 @@ std::string GenerateHomeDirectoryName(int64_t time) {
 }
 
 using DemoCommandSequence = std::vector<RequestWithStdio>;
+
+void AddFetchCommandArgs(cvd::CommandRequest& command,
+                         const FetchCvdConfig& config,
+                         const FetchCvdInstanceConfig& instance_config) {
+  command.set_working_directory(config.target_directory);
+  command.add_args("cvd");
+  command.add_args("fetch");
+  command.add_args("--target_directory=" + config.target_directory);
+  command.add_args("--target_subdirectory=" +
+                   instance_config.target_subdirectory);
+  if (config.credential_source.has_value()) {
+    command.add_args("--credential_source=" + config.credential_source.value());
+  }
+  if (instance_config.default_build.has_value()) {
+    command.add_args("--default_build=" +
+                     instance_config.default_build.value());
+  }
+  if (instance_config.system_build.has_value()) {
+    command.add_args("--system_build=" + instance_config.system_build.value());
+  }
+  if (instance_config.kernel_build.has_value()) {
+    command.add_args("--kernel_build=" + instance_config.kernel_build.value());
+  }
+}
 
 }  // namespace
 
@@ -293,28 +318,7 @@ class LoadConfigsCommand : public CvdServerHandler {
       if (instance.should_fetch) {
         auto& fetch_cmd = *req_protos.emplace_back().mutable_command_request();
         *fetch_cmd.mutable_env() = client_env;
-        fetch_cmd.set_working_directory(instance.target_subdirectory);
-        fetch_cmd.add_args("cvd");
-        fetch_cmd.add_args("fetch");
-        fetch_cmd.add_args("--target_directory=" +
-                           cvd_flags.fetch_cvd_flags.target_directory);
-        fetch_cmd.add_args("--target_subdirectory=" +
-                           instance.target_subdirectory);
-        if (cvd_flags.fetch_cvd_flags.credential_source.has_value()) {
-          fetch_cmd.add_args(
-              "--credential_source=" +
-              cvd_flags.fetch_cvd_flags.credential_source.value());
-        }
-        if (instance.default_build.has_value()) {
-          fetch_cmd.add_args("--default_build=" +
-                             instance.default_build.value());
-        }
-        if (instance.system_build.has_value()) {
-          fetch_cmd.add_args("--system_build=" + instance.system_build.value());
-        }
-        if (instance.kernel_build.has_value()) {
-          fetch_cmd.add_args("--kernel_build=" + instance.kernel_build.value());
-        }
+        AddFetchCommandArgs(fetch_cmd, cvd_flags.fetch_cvd_flags, instance);
       }
     }
 
