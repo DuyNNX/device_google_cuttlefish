@@ -25,9 +25,9 @@ use kmr_crypto_boring::{
 use kmr_ta::device::{
     BootloaderDone, CsrSigningAlgorithm, Implementation, TrustedPresenceUnsupported,
 };
-use kmr_ta::{HardwareInfo, KeyMintTa, RpcInfo, RpcInfoV3};
+use kmr_ta::{HardwareInfo, KeyMintTa, RpcInfo, RpcInfoV2, RpcInfoV3};
 use kmr_wire::keymint::SecurityLevel;
-use kmr_wire::rpc::MINIMUM_SUPPORTED_KEYS_IN_CSR;
+use kmr_wire::rpc::{EekCurve, MINIMUM_SUPPORTED_KEYS_IN_CSR};
 use libc::c_int;
 use log::{error, info, trace};
 use std::ffi::CString;
@@ -65,12 +65,31 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         unique_id: "Cuttlefish KeyMint TA",
     };
 
+    // Indicate what curve to use for RKP interactions.
     let rpc_sign_algo = CsrSigningAlgorithm::EdDSA;
-    let rpc_info_v3 = RpcInfoV3 {
-        author_name: "Google",
-        unique_id: "Cuttlefish KeyMint TA",
-        fused: false,
-        supported_num_of_keys_in_csr: MINIMUM_SUPPORTED_KEYS_IN_CSR,
+    // Indicate whether to force RKPv2 mode.
+    let v2_mode = false;
+
+    let rpc_info = if v2_mode {
+        RpcInfo::V2(RpcInfoV2 {
+            author_name: "Google",
+            supported_eek_curve: match rpc_sign_algo {
+                CsrSigningAlgorithm::ES256 => EekCurve::P256,
+                CsrSigningAlgorithm::ES384 => {
+                    panic!("P-384 is not a supported curve for RKPv2!")
+                }
+                CsrSigningAlgorithm::EdDSA => EekCurve::Curve25519,
+            },
+            unique_id: "Cuttlefish KeyMint TA",
+            fused: false,
+        })
+    } else {
+        RpcInfo::V3(RpcInfoV3 {
+            author_name: "Google",
+            unique_id: "Cuttlefish KeyMint TA",
+            fused: false,
+            supported_num_of_keys_in_csr: MINIMUM_SUPPORTED_KEYS_IN_CSR,
+        })
     };
 
     let mut rng = BoringRng::default();
@@ -133,7 +152,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         legacy_key: None,
         rpc,
     };
-    let mut ta = KeyMintTa::new(hw_info, RpcInfo::V3(rpc_info_v3), imp, dev);
+    let mut ta = KeyMintTa::new(hw_info, rpc_info, imp, dev);
 
     let mut buf = [0; kmr_wire::DEFAULT_MAX_SIZE];
     loop {
