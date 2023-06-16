@@ -44,14 +44,14 @@ void InitFetchInstanceConfigs(Json::Value& instances) {
 }
 
 void InitFetchCvdConfigs(Json::Value& root) {
-  if (!root.isMember("credential")) {
-    root["credential"] = EMPTY_CREDENTIAL;
+  if (!root.isMember("credential_source")) {
+    root["credential_source"] = EMPTY_CREDENTIAL;
   }
   InitFetchInstanceConfigs(root["instances"]);
 }
 
-FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
-  FetchCvdDeviceConfigs result;
+FetchCvdDeviceConfig ParseFetchInstanceConfigs(const Json::Value& instance) {
+  FetchCvdDeviceConfig result;
   result.default_build = instance["disk"]["default_build"].asString();
   result.system_build = instance["disk"]["system_build"].asString();
   result.kernel_build = instance["disk"]["kernel_build"].asString();
@@ -66,9 +66,9 @@ FetchCvdDeviceConfigs ParseFetchInstanceConfigs(const Json::Value& instance) {
   return result;
 }
 
-FetchCvdConfigs GenerateFetchCvdFlags(const Json::Value& root) {
-  FetchCvdConfigs result;
-  result.credential = root["credential"].asString();
+FetchCvdConfig GenerateFetchCvdFlags(const Json::Value& root) {
+  FetchCvdConfig result;
+  result.credential_source = root["credential_source"].asString();
   int num_instances = root["instances"].size();
   for (unsigned int i = 0; i < num_instances; i++) {
     auto instance_config = ParseFetchInstanceConfigs(root["instances"][i]);
@@ -80,7 +80,7 @@ FetchCvdConfigs GenerateFetchCvdFlags(const Json::Value& root) {
 
 }  // namespace
 
-FetchCvdConfigs ParseFetchCvdConfigs(Json::Value& root) {
+FetchCvdConfig ParseFetchCvdConfigs(Json::Value& root) {
   InitFetchCvdConfigs(root);
   return GenerateFetchCvdFlags(root);
 }

@@ -43,13 +43,11 @@ namespace cuttlefish {
 namespace {
 
 std::string GenerateSystemImageFlag(
-    const std::vector<FetchCvdDeviceConfigs>& configs) {
+    const std::vector<FetchCvdDeviceConfig>& configs) {
   std::string result = "";
 
   for (const auto& config : configs) {
-    // concatenate host_artifacts_dir parameter with a comma separator instead
-    // of a space
-    result += config.host_artifacts_dir + ",";
+    result += config.artifacts_directory + ",";
   }
 
   // remove the last comma character from the final string, if it exists
@@ -291,10 +289,11 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto time = std::chrono::system_clock::now().time_since_epoch().count();
     // set the home directory for each device
     for (int instance_index = 0; instance_index < num_devices; instance_index++) {
-      cvd_flags.fetch_cvd_flags.instances[instance_index].host_artifacts_dir =
+      cvd_flags.fetch_cvd_flags.instances[instance_index].artifacts_directory =
           GenerateHostArtifactsDirectoryName(time, instance_index);
       LOG(INFO) << "Home directory for device " << instance_index << " is "
-                << cvd_flags.fetch_cvd_flags.instances[instance_index].host_artifacts_dir;
+                << cvd_flags.fetch_cvd_flags.instances[instance_index]
+                       .artifacts_directory;
     }
 
     for (const auto& device : cvd_flags.fetch_cvd_flags.instances) {
@@ -303,16 +302,16 @@ class LoadConfigsCommand : public CvdServerHandler {
       mkdir_cmd.add_args("cvd");
       mkdir_cmd.add_args("mkdir");
       mkdir_cmd.add_args("-p");
-      mkdir_cmd.add_args(device.host_artifacts_dir);
+      mkdir_cmd.add_args(device.artifacts_directory);
 
       if (device.use_fetch_artifact) {
         // TODO(moelsherif):Separate fetch from launch command
         auto& fetch_cmd = *req_protos.emplace_back().mutable_command_request();
         *fetch_cmd.mutable_env() = client_env;
-        fetch_cmd.set_working_directory(device.host_artifacts_dir);
+        fetch_cmd.set_working_directory(device.artifacts_directory);
         fetch_cmd.add_args("cvd");
         fetch_cmd.add_args("fetch");
-        fetch_cmd.add_args("--directory=" + device.host_artifacts_dir);
+        fetch_cmd.add_args("--directory=" + device.artifacts_directory);
         fetch_cmd.add_args("-default_build=" + device.default_build);
         // TODO: other flags like system_build, kernel_build and credential
         // optionally later fetch_cmd.add_args("-credential_source=" +
@@ -332,7 +331,7 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto& launch_cmd = *req_protos.emplace_back().mutable_command_request();
 
     auto first_instance_dir =
-        cvd_flags.fetch_cvd_flags.instances[0].host_artifacts_dir;
+        cvd_flags.fetch_cvd_flags.instances[0].artifacts_directory;
     *launch_cmd.mutable_env() = client_env;
     launch_cmd.set_working_directory(first_instance_dir);
     (*launch_cmd.mutable_env())["HOME"] = launch_home_dir;
