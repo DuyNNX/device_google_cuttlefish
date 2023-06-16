@@ -36,4 +36,6 @@ AUDIOSERVER_MULTILIB := first
 -include device/google/cuttlefish/shared/graphics/BoardConfig.mk
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
--include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+
+$(call inherit-product, device/google/cuttlefish/shared/virgl/BoardConfig.mk)
+BOARD_GPU_DRIVERS := false
