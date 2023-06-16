@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7f9473a_c5af1334",
+        "filename": "host/commands/openwrt_control_server/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-16T01:02:29Z",
+      "side": 1,
+      "message": "In cpp17, the type `std::vector\u003cstd::string\u003e` couldn\u0027t be set as `constexpr`.",
+      "parentUuid": "9adbc2b1_e2c7e3b5",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 49
+      },
+      "revId": "388d5ba041ecf84d9f2dfee36764276972bd9d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd9c74ea_33a98e98",
         "filename": "host/commands/run_cvd/launch/openwrt_control_server.cpp",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-15T13:43:55Z",
       "side": 1,
       "message": "is it instance_name or webrtc name?",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "388d5ba041ecf84d9f2dfee36764276972bd9d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4ff24d_e275c794",
+        "filename": "host/commands/run_cvd/launch/openwrt_control_server.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-16T01:02:29Z",
+      "side": 1,
+      "message": "It should be webrtc name someday, but I prefer to convert it when changing URL for openwrt reverse proxy. I\u0027ll apply that in the following change.",
+      "parentUuid": "bd9c74ea_33a98e98",
       "range": {
         "startLine": 50,
         "startChar": 54,
