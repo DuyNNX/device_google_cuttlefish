@@ -135,10 +135,6 @@ Result<void> Epoll::Delete(SharedFD fd) {
   if (watched_.count(fd) == 0) {
     return CF_ERR("Watched set did not contain fd");
   }
-  int success = epoll_ctl(epoll_fd_->fd_, EPOLL_CTL_DEL, fd->fd_, nullptr);
-  if (success != 0) {
-    return CF_ERRNO("epoll_ctl: Delete failed");
-  }
   watched_.erase(fd);
   return {};
 }

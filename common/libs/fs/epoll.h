@@ -16,7 +16,9 @@
 
 #pragma once
 
+#ifndef __APPLE__
 #include <sys/epoll.h>
+#endif
 
 #include <memory>
 #include <optional>
