@@ -14,6 +14,4 @@
 # limitations under the License.
 #
 
-BOARD_GPU_DRIVERS := virgl
-
 BOARD_VENDOR_SEPOLICY_DIRS += device/google/cuttlefish/shared/virgl/sepolicy
