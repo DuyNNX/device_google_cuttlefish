@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf57198_e56bd676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-16T18:11:24Z",
+      "side": 1,
+      "message": "As a short-term solution at least, we should be able to send the instance-specific host processes a `SIGTPSP` signal. The thing is if ever the host processes created child processes, the child processes should receive the signal. I believe this is done by sending the signal to the process group that belongs to the host process.\n\nIn general, we might also want to send a signal L to a particular process.",
+      "revId": "9aa16eda121a49a297e73c2f0b404df6e8e3ff06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
