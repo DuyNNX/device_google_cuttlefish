@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import com.android.tradefed.device.cloud.RemoteAndroidVirtualDevice;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import com.android.tradefed.testtype.junit4.BaseHostJUnit4Test;
+import com.android.tradefed.log.LogUtil.CLog;
 
 import org.junit.Assert;
 import org.junit.Test;
@@ -34,6 +35,11 @@ public class GfxstreamEnabledTest extends BaseHostJUnit4Test {
     @Test
     public void testGfxstreamEnabled() throws Exception {
         if (!(getDevice() instanceof RemoteAndroidVirtualDevice)) {
+            Class c = getDevice().getClass();
+            while (c != null) {
+                CLog.e("Class is: %s", c.getName());
+                c = c.getSuperclass();
+            }
             return;
         }
 
