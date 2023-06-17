@@ -32,6 +32,13 @@ void InitFetchInstanceConfigs(Json::Value& instances) {
   InitNullGroupConfig(instances, "disk", "default_build");
   InitNullGroupConfig(instances, "disk", "system_build");
   InitNullGroupConfig(instances, "disk", "kernel_build");
+  InitNullGroupConfig(instances, "disk", "boot_build");
+  InitNullGroupConfig(instances, "disk", "bootloader_build");
+  InitNullGroupConfig(instances, "disk", "otatools_build");
+  InitNullGroupConfig(instances, "disk", "host_package_build");
+  InitNullGroupConfig(instances, "disk", "boot_artifact");
+  InitNullGroupConfig(instances, "disk", "download_img_zip");
+  InitNullGroupConfig(instances, "disk", "download_target_files_zip");
 }
 
 void InitFetchCvdConfigs(Json::Value& root) {
@@ -61,11 +68,28 @@ FetchCvdInstanceConfig ParseFetchInstanceConfigs(const Json::Value& instance) {
   Json::Value default_build = instance["disk"]["default_build"];
   Json::Value system_build = instance["disk"]["system_build"];
   Json::Value kernel_build = instance["disk"]["kernel_build"];
+  Json::Value boot_build = instance["disk"]["boot_build"];
+  Json::Value bootloader_build = instance["disk"]["bootloader_build"];
+  Json::Value otatools_build = instance["disk"]["otatools_build"];
+  Json::Value host_package_build = instance["disk"]["host_package_build"];
+  Json::Value boot_artifact = instance["disk"]["boot_artifact"];
+  Json::Value download_img_zip = instance["disk"]["download_img_zip"];
+  Json::Value download_target_files_zip =
+      instance["disk"]["download_target_files_zip"];
   return FetchCvdInstanceConfig{
       .default_build = GetValue(default_build),
       .system_build = GetValue(system_build),
       .kernel_build = GetValue(kernel_build),
-      .should_fetch = ShouldFetch({default_build, system_build, kernel_build})};
+      .boot_build = GetValue(boot_build),
+      .bootloader_build = GetValue(bootloader_build),
+      .otatools_build = GetValue(otatools_build),
+      .host_package_build = GetValue(host_package_build),
+      .boot_artifact = GetValue(boot_artifact),
+      .download_img_zip = GetValue(download_img_zip),
+      .download_target_files_zip = GetValue(download_target_files_zip),
+      .should_fetch =
+          ShouldFetch({default_build, system_build, kernel_build, boot_build,
+                       bootloader_build, otatools_build, host_package_build})};
 }
 
 FetchCvdConfig GenerateFetchCvdFlags(const Json::Value& root) {
