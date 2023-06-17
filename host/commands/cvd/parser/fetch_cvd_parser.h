@@ -25,7 +25,7 @@
 namespace cuttlefish {
 
 struct FetchCvdInstanceConfig {
-  bool should_fetch;
+  bool should_fetch = false;
   std::string target_subdirectory;
   std::optional<std::string> default_build;
   std::optional<std::string> system_build;
@@ -35,6 +35,7 @@ struct FetchCvdInstanceConfig {
 struct FetchCvdConfig {
   std::string target_directory;
   std::optional<std::string> credential_source;
+  int num_fetches = 0;
   std::vector<FetchCvdInstanceConfig> instances;
 };
 
