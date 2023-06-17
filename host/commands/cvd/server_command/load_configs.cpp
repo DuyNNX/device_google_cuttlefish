@@ -25,6 +25,7 @@
 
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
+#include <fmt/format.h>
 #include <fruit/fruit.h>
 #include <json/json.h>
 
@@ -109,8 +110,22 @@ void AddFetchCommandArgs(cvd::CommandRequest& command,
   command.add_args("cvd");
   command.add_args("fetch");
   command.add_args("--target_directory=" + config.target_directory);
+  if (config.api_key.has_value()) {
+    command.add_args("--api_key=" + config.api_key.value());
+  }
   if (config.credential_source.has_value()) {
     command.add_args("--credential_source=" + config.credential_source.value());
+  }
+  if (config.wait_retry_period.has_value()) {
+    command.add_args("--wait_retry_period=" + config.wait_retry_period.value());
+  }
+  if (config.external_dns_resolver.has_value()) {
+    command.add_args("--external_dns_resolver=" +
+                     config.external_dns_resolver.value());
+  }
+  if (config.keep_downloaded_archives.has_value()) {
+    command.add_args("--keep_downloaded_archives=" +
+                     config.keep_downloaded_archives.value());
   }
 
   command.add_args(
