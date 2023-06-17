@@ -35,6 +35,7 @@ struct FetchCvdInstanceConfig {
 struct FetchCvdConfig {
   std::string target_directory;
   std::optional<std::string> credential_source;
+  int num_fetches = 0;
   std::vector<FetchCvdInstanceConfig> instances;
 };
 

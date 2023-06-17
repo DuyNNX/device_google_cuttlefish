@@ -70,6 +70,9 @@ FetchCvdConfig GenerateFetchCvdFlags(const Json::Value& root) {
   const int num_instances = root["instances"].size();
   for (unsigned int i = 0; i < num_instances; i++) {
     auto instance_config = ParseFetchInstanceConfigs(root["instances"][i]);
+    if (instance_config.should_fetch) {
+      ++result.num_fetches;
+    }
     result.instances.emplace_back(instance_config);
   }
 
