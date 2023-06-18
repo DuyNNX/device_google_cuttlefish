@@ -103,7 +103,7 @@ Result<void> ServerLoopImpl::Run() {
         HandleActionWithNoData(launcher_action.action, client, process_monitor);
         continue;
       }
-      auto result = HandleExtended(launcher_action, client);
+      auto result = HandleExtended(launcher_action, client, process_monitor);
       if (!result.ok()) {
         LOG(ERROR) << "Failed to handle suspend request.";
         LOG(DEBUG) << result.error().Trace();
