@@ -22,8 +22,12 @@ message ExtendedLauncherAction {
   oneof actions {
     Suspend suspend = 5;
     Resume resume = 6;
+    Restore restore = 7;
   }
   string verbosity = 20;
 }
 message Suspend {}
 message Resume {}
+message Restore {
+  string snatshot_saved_dir = 1;
+}
