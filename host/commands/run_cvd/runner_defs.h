@@ -72,6 +72,7 @@ enum class ExtendedActionType : std::uint32_t {
   kUnused = 4,
   kSuspend = 5,
   kResume = 6,
+  kRestore = 7,  // restore from snapshot
   // TODO(kwstephenkim): extend the list of operations to cover snapshot
 };
 
