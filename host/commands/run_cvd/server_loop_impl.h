@@ -69,6 +69,9 @@ class ServerLoopImpl : public ServerLoop,
                                           const SharedFD& client);
   Result<void> HandleStopScreenRecording(const std::string& serialized_data,
                                          const SharedFD& client);
+  Result<void> HandleRestore(const std::string& serialized_data,
+                             const SharedFD& client,
+                             ProcessMonitor& process_monitor);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,
