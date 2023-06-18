@@ -65,6 +65,9 @@ class ServerLoopImpl : public ServerLoop,
   Result<void> HandleResume(const std::string& serialized_data,
                             const SharedFD& client,
                             ProcessMonitor& process_monitor);
+  Result<void> HandleRestore(const std::string& serialized_data,
+                             const SharedFD& client,
+                             ProcessMonitor& process_monitor);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,
