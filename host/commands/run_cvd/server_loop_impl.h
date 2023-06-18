@@ -57,11 +57,14 @@ class ServerLoopImpl : public ServerLoop,
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   Result<void> ResultSetup() override;
   Result<void> HandleExtended(const LauncherActionInfo& action_info,
-                              const SharedFD& client);
+                              const SharedFD& client,
+                              ProcessMonitor& process_monitor);
   Result<void> HandleSuspend(const std::string& serialized_data,
-                             const SharedFD& client);
+                             const SharedFD& client,
+                             ProcessMonitor& process_monitor);
   Result<void> HandleResume(const std::string& serialized_data,
-                            const SharedFD& client);
+                            const SharedFD& client,
+                            ProcessMonitor& process_monitor);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,
