@@ -46,17 +46,20 @@ ServerLoopImpl::InitializeVmToControlSockPath(
 }
 
 Result<void> ServerLoopImpl::HandleExtended(
-    const LauncherActionInfo& action_info, const SharedFD& client) {
+    const LauncherActionInfo& action_info, const SharedFD& client,
+    ProcessMonitor& process_monitor) {
   CF_EXPECT(action_info.action == LauncherAction::kExtended);
   switch (action_info.type) {
     case ExtendedActionType::kSuspend: {
       LOG(DEBUG) << "Run_cvd received suspend request.";
-      CF_EXPECT(HandleSuspend(action_info.serialized_data, client));
+      CF_EXPECT(
+          HandleSuspend(action_info.serialized_data, client, process_monitor));
       return {};
     }
     case ExtendedActionType::kResume: {
       LOG(DEBUG) << "Run_cvd received resume request.";
-      CF_EXPECT(HandleResume(action_info.serialized_data, client));
+      CF_EXPECT(
+          HandleResume(action_info.serialized_data, client, process_monitor));
       return {};
     }
     default:
@@ -122,16 +125,19 @@ Result<void> ServerLoopImpl::ResumeGuest() {
 }
 
 Result<void> ServerLoopImpl::HandleSuspend(const std::string& serialized_data,
-                                           const SharedFD& client) {
+                                           const SharedFD& client,
+                                           ProcessMonitor& process_monitor) {
   run_cvd::ExtendedLauncherAction extended_action;
   CF_EXPECT(extended_action.ParseFromString(serialized_data),
             "Failed to load ExtendedLauncherAction proto.");
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kSuspend);
+  // right order: guest -> host
   LOG(INFO) << "Suspending the guest..";
   CF_EXPECT(SuspendGuest());
   LOG(INFO) << "The guest is suspended.";
-  LOG(INFO) << "Suspend host is not yet implemented.";
+  CF_EXPECT(process_monitor.SuspendMonitoredProcesses(),
+            "Failed to suspend host processes.");
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
                "Failed to wrote the suspend response.");
@@ -139,19 +145,22 @@ Result<void> ServerLoopImpl::HandleSuspend(const std::string& serialized_data,
 }
 
 Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
-                                          const SharedFD& client) {
+                                          const SharedFD& client,
+                                          ProcessMonitor& process_monitor) {
   run_cvd::ExtendedLauncherAction extended_action;
   CF_EXPECT(extended_action.ParseFromString(serialized_data),
             "Failed to load ExtendedLauncherAction proto.");
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kResume);
+  // right order: host -> guest
+  CF_EXPECT(process_monitor.ResumeMonitoredProcesses(),
+            "Failed to resume host processes.");
   LOG(INFO) << "Resuming the guest..";
   CF_EXPECT(ResumeGuest());
   LOG(INFO) << "The guest resumed.";
-  LOG(INFO) << "Resuming host is not yet implemented.";
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
-               "Failed to wrote the suspend response.");
+               "Failed to wrote the resume response.");
   return {};
 }
 
