@@ -107,6 +107,8 @@ Result<void> ServerLoopImpl::Run() {
       if (!result.ok()) {
         LOG(ERROR) << "Failed to handle suspend request.";
         LOG(DEBUG) << result.error().Trace();
+        auto response = LauncherResponse::kError;
+        client->Write(&response, sizeof(response));
       }
       // extended operations for now are 1 time request-response exchanges.
       // thus, we will close the client FD.
