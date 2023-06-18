@@ -62,6 +62,17 @@ Result<void> ServerLoopImpl::HandleExtended(
           HandleResume(action_info.serialized_data, client, process_monitor));
       return {};
     }
+      /*
+       * TODO(kwstephenkim): add a tool that sends snapshot restore to run_cvd
+       * kPowerwash is sent by powerwash_cvd. No tool yet is sent a
+       * kRestore request to the run_cvd.
+       */
+    case ExtendedActionType::kRestore: {
+      LOG(DEBUG) << "Run_cvd received restore request.";
+      CF_EXPECT(
+          HandleRestore(action_info.serialized_data, client, process_monitor));
+      return {};
+    }
     default:
       return CF_ERR("Unsupported ExtendedActionType");
   }
@@ -161,6 +172,35 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
                "Failed to wrote the resume response.");
+  return {};
+}
+
+Result<void> ServerLoopImpl::HandleRestore(const std::string& serialized_data,
+                                           const SharedFD& client,
+                                           ProcessMonitor& process_monitor) {
+  run_cvd::ExtendedLauncherAction extended_action;
+  CF_EXPECT(extended_action.ParseFromString(serialized_data),
+            "Failed to load ExtendedLauncherAction proto.");
+  CF_EXPECT_EQ(extended_action.actions_case(),
+               run_cvd::ExtendedLauncherAction::ActionsCase::kRestore);
+
+  CF_EXPECT(process_monitor.StopMonitoredProcesses());
+
+  // TODO(kwstephenkim): double-check with schuffelen@ if this make sense
+  DeleteFifos();
+
+  // restore files: e.g. non-read-only disks
+
+  // TODO(kwstephenkim):
+  // the restarted run_cvd will send kSuccess, so whatever sent the kResume
+  // must wait for it. Besides, we should send a flag like:
+  //  --restore_from_snapshot=true to the run_cvd.
+  // run_cvd should add the flag near its main function:
+  //  DEFINE_bool("restore_from_snapshot", false, "description")
+  // Then, the value will be available as FLAGS_restore_from_snapshot,
+  // which is a global variable.
+  RestartRunCvd(client->UNMANAGED_Dup());
+
   return {};
 }
 
