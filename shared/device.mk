@@ -439,8 +439,10 @@ PRODUCT_PACKAGES += \
     android.hardware.health.storage-service.cuttlefish
 
 # Identity Credential
-PRODUCT_PACKAGES += \
-    android.hardware.identity-service.remote
+ifneq ($(PRODUCT_IS_ATV_CF),true)
+    PRODUCT_PACKAGES += \
+        android.hardware.identity-service.remote
+endif
 
 PRODUCT_PACKAGES += \
     android.hardware.input.processor-service.example
