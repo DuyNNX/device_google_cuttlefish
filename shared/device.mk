@@ -583,8 +583,14 @@ PRODUCT_PACKAGES += \
    dlkm_loader
 
 # NFC AIDL HAL
+# TODO: Enable NFC unconditionally when we're sure that it doesn't break existing tests
+ifeq ($(PRODUCT_ENFORCE_NFC),true)
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.cuttlefish
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml
+endif
 
 # CAS AIDL HAL
 PRODUCT_PACKAGES += \
