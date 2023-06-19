@@ -41,3 +41,6 @@ HOST_CROSS_2ND_ARCH :=
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+
+### Sensors
+-include device/google/cuttlefish/shared/sensors/BoardConfig.mk
