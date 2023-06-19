@@ -129,6 +129,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         // No support for converting previous implementation's keyblobs.
         legacy_key: None,
         rpc,
+        vendor_info: Some(Box::new(kmr_common::tag::PreserveVendorInfo)),
     };
     let mut ta = KeyMintTa::new(hw_info, RpcInfo::V3(rpc_info_v3), imp, dev);
 
