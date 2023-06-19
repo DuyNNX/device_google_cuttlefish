@@ -35,6 +35,9 @@ $(call inherit-product, device/google/cuttlefish/shared/telephony/device_vendor.
 $(call inherit-product, device/google/cuttlefish/shared/virgl/device_vendor.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
+# Reboot Escrow
+$(call inherit-product, device/google/cuttlefish/shared/reboot_escrow/device_vendor.mk)
+
 PRODUCT_PACKAGES += \
     cuttlefish_phone_overlay_frameworks_base_core \
     cuttlefish_go_phone_overlay_frameworks_base_core \

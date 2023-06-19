@@ -43,3 +43,6 @@ TARGET_KERNEL_ARCH := x86_64
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+
+### Reboot Escrow
+-include device/google/cuttlefish/shared/reboot_escrow/BoardConfig.mk
