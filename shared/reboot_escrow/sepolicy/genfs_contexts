@@ -1,0 +1,5 @@
+dnl Run "m4 genfs_contexts" to test
+dnl # $1 = pci prefix
+dnl # $2 = pci ID start (hex)
+dnl # $3 = virtio ID start (decimal)
+genfscon sysfs $1/0000:00:eval($2 + 3, 16, 2).0/virtio`'eval($3 + 3)`'/ndbus0 u:object_r:sysfs_devices_block:s0 # pmem0

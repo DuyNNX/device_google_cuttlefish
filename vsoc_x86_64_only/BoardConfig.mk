@@ -38,3 +38,6 @@ AUDIOSERVER_MULTILIB := first
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+
+### Reboot Escrow
+-include device/google/cuttlefish/shared/reboot_escrow/BoardConfig.mk
