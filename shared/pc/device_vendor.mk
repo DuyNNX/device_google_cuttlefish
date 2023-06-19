@@ -30,4 +30,7 @@ $(call inherit-product, device/google/cuttlefish/shared/swiftshader/device_vendo
 $(call inherit-product, device/google/cuttlefish/shared/virgl/device_vendor.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
+# GPS
+$(call inherit-product, device/google/cuttlefish/shared/gps/device_vendor.mk)
+
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/shared/pc/overlay
