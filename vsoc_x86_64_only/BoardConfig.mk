@@ -37,3 +37,6 @@ AUDIOSERVER_MULTILIB := first
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+
+### Sensors
+-include device/google/cuttlefish/shared/sensors/BoardConfig.mk
