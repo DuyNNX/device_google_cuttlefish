@@ -45,6 +45,9 @@
 # ARM serial console device
 /dev/ttyAMA[0-9]*  u:object_r:serial_device:s0
 
+# NFC
+/dev/virtual_nci u:object_r:nfc_device:s0
+
 #############################
 # data files
 /data/vendor/mediadrm(/.*)?  u:object_r:mediadrm_vendor_data_file:s0

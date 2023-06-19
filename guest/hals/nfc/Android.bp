@@ -30,6 +30,7 @@ cc_binary {
     shared_libs: [
         "libbase",
         "liblog",
+        "libnl",
         "libutils",
         "libbinder_ndk",
         "android.hardware.nfc-V1-ndk",
@@ -41,5 +42,6 @@ cc_binary {
         "main.cc",
         "Nfc.cc",
         "Cf_hal_api.cc",
+        "Cf_virtual_nci.cc",
     ],
 }

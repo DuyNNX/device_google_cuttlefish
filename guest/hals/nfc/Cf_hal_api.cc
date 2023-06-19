@@ -23,6 +23,7 @@
 #include <string.h>
 
 #include "Cf_hal_api.h"
+#include "Cf_virtual_nci.h"
 #include "hardware_nfc.h"
 
 using android::base::StringPrintf;
@@ -247,18 +248,26 @@ int Cf_hal_open(nfc_stack_callback_t* p_cback,
   }
   e_cback = p_cback;
   d_cback = p_data_cback;
+
+  if (Cf_virtual_nci_open()) {
+    goto error;
+  }
+
   if ((hal_opened || !aidl_callback_data.thread_running) &&
       (aidl_callback_thread_start() != 0)) {
-    // status failed
-    LOG(INFO) << StringPrintf("%s failed", __func__);
-    aidl_callback_post(HAL_NFC_OPEN_CPLT_EVT, HAL_NFC_STATUS_FAILED);
-    pthread_mutex_unlock(&hmutex);
-    return -1;
+    goto error;
   }
   hal_opened = true;
   aidl_callback_post(HAL_NFC_OPEN_CPLT_EVT, HAL_NFC_STATUS_OK);
   pthread_mutex_unlock(&hmutex);
   return 0;
+
+error:
+  // status failed
+  LOG(INFO) << StringPrintf("%s failed", __func__);
+  aidl_callback_post(HAL_NFC_OPEN_CPLT_EVT, HAL_NFC_STATUS_FAILED);
+  pthread_mutex_unlock(&hmutex);
+  return -1;
 }
 
 int Cf_hal_write(uint16_t data_len, const uint8_t* p_data) {
@@ -290,6 +299,7 @@ int Cf_hal_close() {
   if (!hal_opened) return -1;
   pthread_mutex_lock(&hmutex);
   hal_opened = false;
+  Cf_virtual_nci_close();
   aidl_callback_post(HAL_NFC_CLOSE_CPLT_EVT, HAL_NFC_STATUS_OK);
   if (aidl_callback_data.thread_running && aidl_callback_thread_end() != 0) {
     LOG(ERROR) << StringPrintf("%s thread end failed", __func__);
@@ -305,6 +315,7 @@ int Cf_hal_close_off() {
   if (!hal_opened) return -1;
   pthread_mutex_lock(&hmutex);
   hal_opened = false;
+  Cf_virtual_nci_close();
   aidl_callback_post(HAL_NFC_CLOSE_CPLT_EVT, HAL_NFC_STATUS_OK);
   if (aidl_callback_data.thread_running && aidl_callback_thread_end() != 0) {
     LOG(ERROR) << StringPrintf("%s thread end failed", __func__);
