@@ -30,4 +30,7 @@ $(call inherit-product, device/google/cuttlefish/shared/swiftshader/device_vendo
 $(call inherit-product, device/google/cuttlefish/shared/virgl/device_vendor.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
+# Reboot Escrow
+$(call inherit-product, device/google/cuttlefish/shared/reboot_escrow/device_vendor.mk)
+
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/shared/pc/overlay
