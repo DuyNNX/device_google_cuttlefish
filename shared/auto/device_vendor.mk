@@ -29,6 +29,9 @@ $(call inherit-product, device/google/cuttlefish/shared/telephony/device_vendor.
 $(call inherit-product, device/google/cuttlefish/shared/virgl/device_vendor.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
+# GPS
+$(call inherit-product, device/google/cuttlefish/shared/gps/device_vendor.mk)
+
 # Extend cuttlefish common sepolicy with auto-specific functionality
 BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy/vendor
 

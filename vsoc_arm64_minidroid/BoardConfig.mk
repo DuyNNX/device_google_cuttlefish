@@ -29,3 +29,4 @@ HOST_CROSS_ARCH := arm64
 HOST_CROSS_2ND_ARCH :=
 
 -include device/google/cuttlefish/shared/minidroid/BoardConfig.mk
+
