@@ -346,14 +346,18 @@ DEVICE_PACKAGE_OVERLAYS += $(LOCAL_AUDIO_DEVICE_PACKAGE_OVERLAYS)
 #
 # BiometricsFace HAL (AIDL)
 #
-PRODUCT_PACKAGES += \
-    android.hardware.biometrics.face-service.example
+ifneq ($(PRODUCT_IS_ATV_CF),true)
+    PRODUCT_PACKAGES += \
+        android.hardware.biometrics.face-service.example
+endif
 
 #
 # BiometricsFingerprint HAL (AIDL)
 #
-PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.example
+ifneq ($(PRODUCT_IS_ATV_CF),true)
+    PRODUCT_PACKAGES += \
+        android.hardware.biometrics.fingerprint-service.example
+endif
 
 #
 # Contexthub HAL
