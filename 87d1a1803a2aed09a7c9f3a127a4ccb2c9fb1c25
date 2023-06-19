@@ -22,6 +22,30 @@
       },
       "revId": "87d1a1803a2aed09a7c9f3a127a4ccb2c9fb1c25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6d74a5_08471c4d",
+        "filename": "host/commands/openwrt_control_server/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-06-19T02:26:04Z",
+      "side": 1,
+      "message": "I expect so, but I agree with it needs a logic checking if it contains a valid value or null. I\u0027ll add that.",
+      "parentUuid": "cae6b533_878ddae9",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 49
+      },
+      "revId": "87d1a1803a2aed09a7c9f3a127a4ccb2c9fb1c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
