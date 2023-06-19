@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c5720c_3daa166a",
+        "filename": "host/commands/run_cvd/launch/openwrt_control_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-06-19T02:09:16Z",
+      "side": 1,
+      "message": "If I understand correctly, launcher log is needed for getting OpenWRT IP address, in that case it maybe OK to use this. But otherwise it may need to check because launcher_log for instance-1 and instance-2 can be differ.",
+      "range": {
+        "startLine": 53,
+        "startChar": 44,
+        "endLine": 53,
+        "endChar": 76
+      },
+      "revId": "8a0a7a62610695979d5c94a22ca2580c50a56c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
