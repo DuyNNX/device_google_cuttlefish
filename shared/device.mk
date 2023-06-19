@@ -596,3 +596,9 @@ PRODUCT_COPY_FILES += \
 # Thread Network AIDL HAL
 PRODUCT_PACKAGES += \
     android.hardware.threadnetwork-service.sim
+
+# NFC
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
+
