@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d0b5c8_ec1a4769",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-19T15:06:42Z",
+      "side": 0,
+      "message": "Can this be part of the exclude file in https://r.android.com/2629173? Do we need to clean anything else up?",
+      "revId": "6f37c9f69bad1d2d1bea0e577eaaf4ac6125281a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
