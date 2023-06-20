@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aac452_d341c573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-06-20T23:47:01Z",
+      "side": 1,
+      "message": "(from previous email comments)\n\nThis one should be revised to split up face and fingerprint, and move them to their own separate fragments.\n\nFingerprint is supported by wear, go, phone, foldable, slim, but can be removed on auto, pc and tv.\n\nFace is supported by phone, go, foldable and slim and can be removed on auto, pc, tv and wear.",
+      "revId": "cfb8345e1951862a2da978a10f8af70752e6d6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
