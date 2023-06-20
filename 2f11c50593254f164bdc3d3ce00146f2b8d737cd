@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e09f67_57d458b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-06-20T23:48:45Z",
+      "side": 1,
+      "message": "Need to remove android.hardware.secure_element-service.example AIDL interface\nI\u0027m not sure we need to remove this for TV?",
+      "revId": "2f11c50593254f164bdc3d3ce00146f2b8d737cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
