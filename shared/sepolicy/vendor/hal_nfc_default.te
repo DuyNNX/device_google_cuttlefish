@@ -1,0 +1,5 @@
+# Allow creating generic netlink socket.
+allow hal_nfc_default self:netlink_generic_socket create_socket_perms_no_ioctl;
+
+# Allow NFC_CMD_DEV_UP
+allow hal_nfc_default self:capability net_admin;

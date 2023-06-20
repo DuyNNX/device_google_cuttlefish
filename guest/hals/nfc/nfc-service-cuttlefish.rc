@@ -1,4 +1,5 @@
 service nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.cuttlefish
+    capabilities NET_ADMIN
     class hal
     user nfc
     group nfc

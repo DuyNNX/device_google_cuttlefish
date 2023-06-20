@@ -17,9 +17,12 @@
 #ifndef _VENDOR_VIRTUAL_NCI_H_
 #define _VENDOR_VIRTUAL_NCI_H_
 
-typedef int nl_err_t;
+#include "Cf_nl_nfc.h"
 
 nl_err_t Cf_virtual_nci_open();
+nl_err_t Cf_virtual_nci_request_dev_up();
+nl_err_t Cf_virtual_nci_write(uint16_t data_len, const uint8_t* p_data);
+nl_err_t Cf_virtual_nci_poll_for_data(int control_fd, uint16_t* buf_len, uint8_t* p_buf);
 nl_err_t Cf_virtual_nci_close();
 
 #endif /* _VENDOR_HAL_NL_H_ */

@@ -43,5 +43,6 @@ cc_binary {
         "Nfc.cc",
         "Cf_hal_api.cc",
         "Cf_virtual_nci.cc",
+        "Cf_nl_nfc.cc",
     ],
 }
