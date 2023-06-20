@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cb8cda_ec3e4570",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-20T23:26:24Z",
+      "side": 1,
+      "message": "NIT:  I think this line is now extraneous given that the `parser.Verbosity` flag defaults to `VERBOSE` and the severity is now always set in `RunProcessRestarter`.",
+      "revId": "55798fd9287b67aa695aa6c950001f2ae5db9bf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340f1e23_3eaa5a3d",
+        "filename": "host/commands/process_restarter/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-20T23:26:24Z",
+      "side": 1,
+      "message": "Future idea, not for this CL:  \n\nI wonder if we should push this map and the lookup logic into `logging.h/cpp`, to be shared by other utilities with verbosity flags?\n\nOr another thought... maybe we just add this as a standard `Verbosity` flag into `flag_parser` for even simpler reuse?  For instance, I know I want to add verbosity levels to `fetch_cvd` and it would be great to have a way to do it that is consistent with the rest of the codebase.\n\nNot that we need a change for this CL, but I am curious about your thoughts.",
+      "revId": "55798fd9287b67aa695aa6c950001f2ae5db9bf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
