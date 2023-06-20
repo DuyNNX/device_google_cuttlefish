@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f5cd77_7e60ea55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-06-20T23:49:35Z",
+      "side": 1,
+      "message": "This one needs more investigation. I guess it is only needed on go, phone and foldable, but I\u0027ll check.",
+      "revId": "ad22afe89f2b62b1dab2145c34dd35828940ffee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
