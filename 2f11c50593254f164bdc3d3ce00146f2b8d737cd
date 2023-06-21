@@ -16,6 +16,24 @@
       "message": "Need to remove android.hardware.secure_element-service.example AIDL interface\nI\u0027m not sure we need to remove this for TV?",
       "revId": "2f11c50593254f164bdc3d3ce00146f2b8d737cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7015bf85_29ec06e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-21T12:46:36Z",
+      "side": 1,
+      "message": "We don\u0027t use embedded secure elements in TV as far as I\u0027m aware. I\u0027d like the TV CF to be as close as possible to the physical device within reason. Is there any particular reason why we\u0027d want to keep it?",
+      "parentUuid": "d1e09f67_57d458b5",
+      "revId": "2f11c50593254f164bdc3d3ce00146f2b8d737cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
