@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d87d76c_aa4c48af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-21T11:12:49Z",
+      "side": 1,
+      "message": "Commit message must be written following this:\n\n```\n\u003ctitle:required:~60 symbols\u003e\n\n\u003cbody:optional\u003e\n\nTest: \u003chow\u003e\nBug: \u003cb/n\u003e\n```\n\nDocumentation: go/commit-change#commit-message\nExample CL: aosp/2631850",
+      "revId": "639b6a65f6309581607678e560c5f21a1f4f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5dcc23_4729809e",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-21T11:12:49Z",
+      "side": 1,
+      "message": "Redundant space after `info`",
+      "revId": "639b6a65f6309581607678e560c5f21a1f4f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
