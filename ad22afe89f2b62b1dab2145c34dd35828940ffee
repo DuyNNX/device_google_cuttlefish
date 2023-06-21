@@ -16,6 +16,24 @@
       "message": "This one needs more investigation. I guess it is only needed on go, phone and foldable, but I\u0027ll check.",
       "revId": "ad22afe89f2b62b1dab2145c34dd35828940ffee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405cd469_7eb2abaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-21T13:09:52Z",
+      "side": 1,
+      "message": "Gotcha. I\u0027ve extracted for now into go and phone. Let me know where else it would need to be added.",
+      "parentUuid": "64f5cd77_7e60ea55",
+      "revId": "ad22afe89f2b62b1dab2145c34dd35828940ffee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
