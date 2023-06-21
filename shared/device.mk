@@ -351,12 +351,6 @@ PRODUCT_PACKAGES += \
     com.android.hardware.biometrics.face
 
 #
-# BiometricsFingerprint HAL (AIDL)
-#
-PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.example
-
-#
 # Contexthub HAL
 #
 LOCAL_CONTEXTHUB_PRODUCT_PACKAGE ?= \
