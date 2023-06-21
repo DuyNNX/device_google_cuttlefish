@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e6a85a_df861310",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-21T21:53:23Z",
+      "side": 1,
+      "message": "Done.\n\nI also took a look at the `ParseFetchInstanceConfigs` logic and decided I could make use of the `std::optional` instead of checking for a JSON null again within `ShouldFetch`.",
+      "parentUuid": "3df06272_21e7ad84",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "95c4dc60f9eae7d49b14758b41e582de923097f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "685616c8_8305ebd8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70d112c_3d57b7a8",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-21T21:53:23Z",
+      "side": 1,
+      "message": "Created b/288321961 per our discussion.  Going to remove the default value from that flag.",
+      "parentUuid": "685616c8_8305ebd8",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 9
+      },
+      "revId": "95c4dc60f9eae7d49b14758b41e582de923097f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "588ca205_e1c3cdb2",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-21T04:56:34Z",
       "side": 1,
       "message": "nit^2: `*instance.system_build` is a bit more concise.\n\n[Documentation](https://en.cppreference.com/w/cpp/utility/optional/operator*)",
+      "range": {
+        "startLine": 318,
+        "startChar": 49,
+        "endLine": 318,
+        "endChar": 78
+      },
+      "revId": "95c4dc60f9eae7d49b14758b41e582de923097f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a57964_3f5ca566",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-21T21:53:23Z",
+      "side": 1,
+      "message": "Done.  And since we were going for conciseness, I also removed the `.has_value()` calls.  I was originally being more verbose to make it clearer that a `std::optional` was being used to future readers, but this version is much shorter.",
+      "parentUuid": "588ca205_e1c3cdb2",
       "range": {
         "startLine": 318,
         "startChar": 49,
