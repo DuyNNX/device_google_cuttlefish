@@ -315,12 +315,15 @@ PRODUCT_COPY_FILES += $(LOCAL_AUDIO_PRODUCT_COPY_FILES)
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_AUDIO_DEVICE_PACKAGE_OVERLAYS)
 
 #
+<<<<<<< PATCH SET (f83e80 Move Fingerprint Biometrics fragment)
+=======
 # BiometricsFingerprint HAL (AIDL)
 #
 PRODUCT_PACKAGES += \
     com.android.hardware.biometrics.fingerprint.virtual
 
 #
+>>>>>>> BASE      (fc1afd Merge "Allow cuttlefish to boot on ext4 images even if f2fs )
 # Contexthub HAL
 #
 LOCAL_CONTEXTHUB_PRODUCT_PACKAGE ?= \
