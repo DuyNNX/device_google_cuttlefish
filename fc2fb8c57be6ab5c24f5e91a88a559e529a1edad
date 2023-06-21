@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1ce4b9_ecc96e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-21T00:21:21Z",
+      "side": 1,
+      "message": "The logic is fine, but is blocking the signal from reaching `crosvm` the best way to handle this?  I am legitimately asking because I do not know, I am not well-informed enough to say one way is better than another.  \n\nMy first thought is that if `crosvm` has its own suspend logic, why doesn\u0027t it capture this signal itself and then do the equivalent of `crosvm suspend` or whatever else is intended after this step?  I guess I do not understand the overall design from the `crosvm` side, unless that process also needs to respond to `SIGTSTP` \"normally\" and not always as this new suspend.  Do they have any documentation on the feature, for reference?",
+      "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedfc064_82ddef58",
+        "filename": "host/commands/process_restarter/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-21T00:21:21Z",
+      "side": 1,
+      "message": "NIT:  I get that we are mostly only using the `process_restarter` for `crosvm`, but ideally we leave it open for other processes to use without needing any changes.\n\nI would change the wording after the first sentence to something like, \"This is useful when the wrapped process has its own suspend logic.\"  Essentially just dropping the `crosvm` mention.",
+      "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
