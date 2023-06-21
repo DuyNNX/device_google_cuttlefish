@@ -105,6 +105,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
 
   Result<std::string> FindStartBin(const std::string& android_host_out);
 
+  Result<std::string> GetHypervisorInfo(const std::string& home);
+
   Result<void> SetBuildId(const uid_t uid, const std::string& group_name,
                           const std::string& home);
 
@@ -722,6 +724,9 @@ Result<void> CvdStartCommandHandler::HandleNoDaemonWorker(
       std::smatch matched;
       if (std::regex_search(line, matched, finger_pattern)) {
         std::string build_id = matched.suffix().str();
+        const auto hypervisor_info = CF_EXPECT(GetHypervisorInfo(home_dir));
+        // TODO(weihsu): insert hypervisor_info into instanceDB through
+        // InstanceDatabase function
         CF_EXPECT(instance_manager_.SetBuildId(uid, group_name, build_id));
         continue;
       }
@@ -800,11 +805,81 @@ Result<cvd::Response> CvdStartCommandHandler::HandleDaemon(
                                 *group_creation_info);
 }
 
+Result<std::string> CvdStartCommandHandler::GetHypervisorInfo(const std::string& home) {
+  // get hypervisor info
+  std::unique_lock interrupt_lock(interruptible_);
+  bool lock_released = false;
+  CF_EXPECT(!interrupted_, "Interrupted");
+  auto cb_unlock = [&lock_released, &interrupt_lock](void) -> Result<void> {
+    if (!lock_released) {
+      interrupt_lock.unlock();
+      lock_released = true;
+    }
+    return {};
+  };
+  auto cb_lock = [&lock_released, &interrupt_lock](void) -> Result<void> {
+    if (lock_released) {
+      interrupt_lock.lock();
+      lock_released = true;
+    }
+    return {};
+  };
+
+  // ex: adb -s 0.0.0.0:6520 shell getprop
+  Command cvd_cmd("cvd");
+  cvd_cmd.AddParameter("fleet");
+  RunWithManagedIoParam param_cvd {
+    .cmd_ = std::move(cvd_cmd),
+    .redirect_stdout_ = true,
+    .redirect_stderr_ = false,
+    .stdin_ = nullptr,
+    .callback_ = cb_unlock
+  };
+  RunOutput output_cvd = CF_EXPECT(subprocess_waiter_.RunWithManagedStdioInterruptable(param_cvd));
+
+  auto root = CF_EXPECT(ParseJson(output_cvd.stdout_), "Failed parsing JSON output from cvd fleet");
+  std::string adb_serial = "";
+  for (auto& each_group: root) {
+    for (auto& each_instance: each_group) {
+      if (each_instance["instance_dir"].asString().find(home) != std::string::npos) {
+        adb_serial = each_instance["adb_serial"].asString();
+        break;
+      }
+    }
+  }
+  CF_EXPECT(adb_serial != "", "Cannot find target instance from cvd fleet");
+
+  cb_lock();
+
+  Command adb_cmd("adb");
+  adb_cmd.AddParameter("-s");
+  adb_cmd.AddParameter(adb_serial);
+  adb_cmd.AddParameter("shell");
+  adb_cmd.AddParameter("getprop");
+  RunWithManagedIoParam param_adb {
+    .cmd_ = std::move(adb_cmd),
+    .redirect_stdout_ = true,
+    .redirect_stderr_ = false,
+    .stdin_ = nullptr,
+    .callback_ = cb_unlock
+  };
+  RunOutput output_adb = CF_EXPECT(subprocess_waiter_.RunWithManagedStdioInterruptable(param_adb));
+  static const std::regex adb_rgx(R"(.*ro.boot.hypervisor.version.+\[(.+)\])");
+  std::smatch adb_matched;
+  CHECK(std::regex_search(output_adb.stdout_, adb_matched, adb_rgx))
+      << "[ro.boot.hypervisor.version] line is not found from: " << output_adb.stdout_;
+  std::string adb_matched_str = adb_matched[1].str();
+  return adb_matched_str;
+}
+
 Result<void> CvdStartCommandHandler::SetBuildId(const uid_t uid,
                                                 const std::string& group_name,
                                                 const std::string& home) {
   // build id can't be found before this point
   const auto build_id = CF_EXPECT(cvd_start_impl::ExtractBuildId(home));
+  const auto hypervisor_info = CF_EXPECT(GetHypervisorInfo(home));
+  // TODO(weihsu): insert hypervisor_info into instanceDB through
+  // InstanceDatabase function
   CF_EXPECT(instance_manager_.SetBuildId(uid, group_name, build_id));
   return {};
 }
