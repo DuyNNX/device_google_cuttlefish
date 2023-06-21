@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5601b821_74274f3b",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:44:07Z",
+      "side": 1,
+      "message": "What makes it safe to unlock this here? Can\u0027t a modification to `*it` race with something else accessing `monitored`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 22
+      },
+      "revId": "6cdd4d44e27931320eca75c9c7be918c2082a0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0d7b2b_2762cf9a",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:44:07Z",
+      "side": 1,
+      "message": "Following [this advice](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2619899/comment/a7d2b733_85cee3c2/), should this be a `switch` over `message.Type()`?",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 25
+      },
+      "revId": "6cdd4d44e27931320eca75c9c7be918c2082a0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a57a9e_c6521203",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:44:07Z",
+      "side": 1,
+      "message": "Is there a downside to always sending the signal to the process group, considering every monitored process is launched with `InGroup(true)`? `process_restarter` is a case where we always know there are going to be child processes of the monitored process, but there could be other cases we don\u0027t know about.\n\nSame applies for `ResumeHostProcessesImpl` below.",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 47
+      },
+      "revId": "6cdd4d44e27931320eca75c9c7be918c2082a0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b491f0_d47fb859",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:44:07Z",
+      "side": 1,
+      "message": "What does the `kill_function` lambda add here? It\u0027s being defined and then only called once.\n\nWithout the lambda it looks like:\n```\nif (process_restart_bin \u003d\u003d prog_name) {\n  CF_EXPECT(entry.proc-\u003eSendSignal(SIGCONT));\n} else {\n  CF_EXPECT(entry.proc-\u003eSendSignalToGroup(SIGCONT));\n}\nreturn {};\n```\nwhich is about half as long.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 14
+      },
+      "revId": "6cdd4d44e27931320eca75c9c7be918c2082a0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0a3ef8_24dfbb5e",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:44:07Z",
+      "side": 1,
+      "message": "Maybe something for another CL, but it might be easier to put `ProcessMonitor` itself into this namespace than introduce all these `using` declarations.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 52
+      },
+      "revId": "6cdd4d44e27931320eca75c9c7be918c2082a0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b538c7c6_760a77d7",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:44:07Z",
+      "side": 1,
+      "message": "Maybe using a bidirectional [`socketpair`](https://man7.org/linux/man-pages/man2/socketpair.2.html) would be easier than juggling two pipes?\n\n[Sample](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch/streamer.cpp;l\u003d61;drc\u003de90e3f41f5a80b9520d371005aa4c5ed5570da5f)",
+      "range": {
+        "startLine": 350,
+        "startChar": 2,
+        "endLine": 356,
+        "endChar": 68
+      },
+      "revId": "6cdd4d44e27931320eca75c9c7be918c2082a0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
