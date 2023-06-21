@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2632dbf_65cf2d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-21T23:20:46Z",
+      "side": 1,
+      "message": "Will discuss in-chat, virtual meeting, etc, first.",
+      "revId": "89558053b8fe7d97a88255f3858e62d0c1d164d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
