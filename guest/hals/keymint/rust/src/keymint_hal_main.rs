@@ -162,9 +162,7 @@ fn inner_main() -> Result<(), HalServiceError> {
     }
 
     info!("Joining thread pool now.");
-    binder::ProcessState::join_thread_pool();
-    info!("KeyMint HAL service is terminating.");
-    Ok(())
+    binder::ProcessState::join_thread_pool()
 }
 
 /// Populate attestation ID information based on properties (where available).
