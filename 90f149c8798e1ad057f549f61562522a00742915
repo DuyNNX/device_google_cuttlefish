@@ -16,6 +16,24 @@
       "message": "This one should be resolved with a Boardconfig.mk fragment to eliminate these bits of sepolicy:\n\nvendor/file_contexts:/dev/block/pmem0  u:object_r:rebootescrow_device:s0\nvendor/genfs_contexts:genfscon sysfs $1/0000:00:eval($2 + 3, 16, 2).0/virtio`\u0027eval($3 + 3)`\u0027/ndbus0 u:object_r:sysfs_devices_block:s0 # pmem0\n\nFor now we can just include the fragment on all architectures, which still allows downstream to redefine vsoc_xxx/BoardConfig.mk.",
       "revId": "90f149c8798e1ad057f549f61562522a00742915",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69058135_88e969c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-21T12:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b0dae4_a1831505",
+      "revId": "90f149c8798e1ad057f549f61562522a00742915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
