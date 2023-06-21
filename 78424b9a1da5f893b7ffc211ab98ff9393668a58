@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b15a9b_7cfd77ed",
+        "filename": "shared/reboot_escrow/sepolicy/genfs_contexts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-21T13:23:45Z",
+      "side": 1,
+      "message": "I have no idea what these are supposed to be doing or if they can be moved to this file. \n\nCan you advise whether this can be moved?",
+      "revId": "78424b9a1da5f893b7ffc211ab98ff9393668a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
