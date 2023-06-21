@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df06272_21e7ad84",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:56:34Z",
+      "side": 1,
+      "message": "nit: this name is a bit less informative than `asString()`, what do you think of calling it `OptString` to distinguish it from other types of getters?",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "95c4dc60f9eae7d49b14758b41e582de923097f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685616c8_8305ebd8",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:56:34Z",
+      "side": 1,
+      "message": "Is this safe to consider optional with the current `fetch_cvd` implementation, which will use a [default value](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/fetch/fetch_cvd.cc;l\u003d264;drc\u003de5555b25b4efd6511aaeb34a6504f850330bb748) when there is no given `--default_build` flag?",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 9
+      },
+      "revId": "95c4dc60f9eae7d49b14758b41e582de923097f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588ca205_e1c3cdb2",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-21T04:56:34Z",
+      "side": 1,
+      "message": "nit^2: `*instance.system_build` is a bit more concise.\n\n[Documentation](https://en.cppreference.com/w/cpp/utility/optional/operator*)",
+      "range": {
+        "startLine": 318,
+        "startChar": 49,
+        "endLine": 318,
+        "endChar": 78
+      },
+      "revId": "95c4dc60f9eae7d49b14758b41e582de923097f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
