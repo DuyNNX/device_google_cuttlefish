@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "610c1c0e_549f5966",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-21T11:19:30Z",
+      "side": 1,
+      "message": "If body isn\u0027t presented we don\u0027t need to have extra",
+      "parentUuid": "7d87d76c_aa4c48af",
+      "revId": "639b6a65f6309581607678e560c5f21a1f4f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae5dcc23_4729809e",
         "filename": "host/frontend/webrtc/html_client/client.html",
         "patchSetId": 1
