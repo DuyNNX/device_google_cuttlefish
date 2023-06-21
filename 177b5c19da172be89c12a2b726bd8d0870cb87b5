@@ -16,6 +16,24 @@
       "message": "this should remove the gnss hal and the sepolicy for it",
       "revId": "177b5c19da172be89c12a2b726bd8d0870cb87b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2638f921_3f9aee60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-21T10:32:26Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve split GPS into it\u0027s own fragment with it\u0027s own device_vendor and board_config. I think this should encompass all of the GPS code except that in the .rc files. However, I\u0027m unsure if I can move the .rc code.\n\nCan you take a look and let me know if what I\u0027m doing looks right? If so, I\u0027ll do the rest of these in the same way. I think to avoid a bunch of if statement in the shared makefiles, we can just refactor everything into fragments so it\u0027s easier to slot them in/out.",
+      "parentUuid": "f90481ab_07e01e84",
+      "revId": "177b5c19da172be89c12a2b726bd8d0870cb87b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
