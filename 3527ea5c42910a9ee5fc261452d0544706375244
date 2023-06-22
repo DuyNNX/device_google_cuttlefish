@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1342fc2c_5baeb36a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-22T00:32:17Z",
+      "side": 1,
+      "message": "nit: The commit subject is good, but it would be helpful if you include a list below of what those improvements actually are. go/commit has some guidelines on how to write good commit messages.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "3527ea5c42910a9ee5fc261452d0544706375244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c777ef_632a5f5c",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-22T00:32:17Z",
+      "side": 1,
+      "message": "When we do UI changes like this, we usually take a screenshot (go/snipit IIRC) and share it alongside the cl so that the reviewer knows what it looks like after the change.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 19
+      },
+      "revId": "3527ea5c42910a9ee5fc261452d0544706375244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
