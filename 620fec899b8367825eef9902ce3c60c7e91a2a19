@@ -188,6 +188,30 @@
       },
       "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ecdcef_5d7e134c",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-22T06:31:19Z",
+      "side": 1,
+      "message": "As we discussed, currently we use instance class function to get the correct path instead of using FLAG values. Therefore, we could remove FLAG overwrite codes in step 3.",
+      "parentUuid": "c1983465_1a57b110",
+      "range": {
+        "startLine": 1023,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 75
+      },
+      "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
