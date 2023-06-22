@@ -16,6 +16,24 @@
       "message": "This one should be revised with a Boardconfig.mk fragment to eliminate these bits of sepolicy:\n\nvendor/file_contexts:/vendor/bin/cuttlefish_sensor_injection   u:object_r:cuttlefish_sensor_injection_exec:s0\nvendor/file_contexts:/vendor/bin/hw/android\\.hardware\\.sensors-service\\.example  u:object_r:hal_sensors_default_exec:s0\nvendor/file_contexts:/vendor/bin/hw/android\\.hardware\\.sensors@2\\.1-service\\.mock  u:object_r:hal_sensors_default_exec:s0\nvendor/hal_sensors.te\nvendor/dumpstate.te:allow dumpstate hal_sensors_default:binder call;\nvendor/shell.te:allow shell cuttlefish_sensor_injection_exec:file rx_file_perms;\nvendor/file.te:type sensors_hal_socket, file_type;\nvendor/cuttlefish_sensor_injection.te:\n\nFor now we can just include the fragment on all architectures, which still allows downstream to redefine vsoc_xxx/BoardConfig.mk.",
       "revId": "88083e95ec4ec7bb36bcebe218c07ce3ebc3ff9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f59a424_f79db097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-22T08:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d87776_48ea8110",
+      "revId": "88083e95ec4ec7bb36bcebe218c07ce3ebc3ff9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
