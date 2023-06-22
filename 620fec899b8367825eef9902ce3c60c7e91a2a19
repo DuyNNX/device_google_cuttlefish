@@ -164,6 +164,30 @@
       },
       "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1983465_1a57b110",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-22T01:11:29Z",
+      "side": 1,
+      "message": "The step 3 for overwriting these flags is from original source code https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk/kernel_ramdisk_repacker.cpp;l\u003d118-127\n\nI am not sure if these flags are used somewhere else.",
+      "parentUuid": "550626e1_4a9971a3",
+      "range": {
+        "startLine": 1023,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 75
+      },
+      "revId": "620fec899b8367825eef9902ce3c60c7e91a2a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
