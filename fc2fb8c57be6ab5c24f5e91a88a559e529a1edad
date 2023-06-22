@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f425055_f25efc89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-22T04:11:08Z",
+      "side": 1,
+      "message": "I agree with some/most of your points. We are actually in hurry, which I am not a fan of. \n\nThe bottom line (in the long run) is that we want to suspend the guest and then the host. For some cases, we should take a snapshot of what is suspended to use for restoration. \n\nI think the VMs should be separately suspended. They should be suspended first. And, the way a VM is suspended might be different from VM to VM. They can\u0027t be suspended by `SIGTSTP`, which wouldn\u0027t allow the correct snapshot. \n\nThus, actually, we should not send `SIGTSTP` to the `process_restarter` if it manages `crosvm`. It might be harder for `run_cvd`\u0027s process monitor to know what executable `process_restarter` internally runs. Thus, I was in hurry and decided to send `SIGTSTP` to be ignored by `process_restarter`.\n\nI guess a better approach would be `process_restarter` enrolls the signal handler if the executable is `crosvm`.\n\nI believe we have not used `SIGTSTP` anywhere else.",
+      "parentUuid": "5f1ce4b9_ecc96e90",
+      "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eedfc064_82ddef58",
         "filename": "host/commands/process_restarter/parser.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-21T00:21:21Z",
       "side": 1,
       "message": "NIT:  I get that we are mostly only using the `process_restarter` for `crosvm`, but ideally we leave it open for other processes to use without needing any changes.\n\nI would change the wording after the first sentence to something like, \"This is useful when the wrapped process has its own suspend logic.\"  Essentially just dropping the `crosvm` mention.",
+      "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd50695_9d3641f6",
+        "filename": "host/commands/process_restarter/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-22T04:11:08Z",
+      "side": 1,
+      "message": "Agreed. I think we should have `process_restarter` closer communication with `run_cvd`. Also, it\u0027s not just restarting the processes but should suspend, resume, take the host process snapshot, etc. I think the code should be part of `run_cvd` and run in forked (but not `exec`\u0027ed) environment. I just did not have that time until my vacation started.",
+      "parentUuid": "eedfc064_82ddef58",
       "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
