@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b435f798_7cc3ac96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976044
+      },
+      "writtenOn": "2023-06-23T02:29:42Z",
+      "side": 1,
+      "message": "Hi Leo,\nJust want to confirm that the device \"\"4010000000.pcie\" is back compatible with new value, right?",
+      "revId": "8611a8baaccda4e2af5271bf96bbd384e2a8c620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
