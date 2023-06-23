@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cc6404_9f510bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895890
+      },
+      "writtenOn": "2023-06-23T22:12:54Z",
+      "side": 1,
+      "message": "Cherry pick from internal to make it consistent between AOSP and internal master",
+      "revId": "f1dd4c451f4923d6df04873a568451026c047d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc170ddf_8ec15433",
