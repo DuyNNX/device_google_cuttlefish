@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aefe3f8_95c47fad",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-23T00:09:50Z",
+      "side": 1,
+      "message": "Extremely minor NIT, feel free to resolve and move on:\n\nShould we be tying this to a bug related to compiling for macOS targets?",
+      "range": {
+        "startLine": 64,
+        "startChar": 51,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "57e2d8e0d2026af1758fc1efd6a4243c75673e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
