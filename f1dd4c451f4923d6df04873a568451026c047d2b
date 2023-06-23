@@ -22,6 +22,30 @@
       },
       "revId": "f1dd4c451f4923d6df04873a568451026c047d2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537088ad_c4788c85",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-23T09:05:07Z",
+      "side": 1,
+      "message": "The LOCAL_PREFER_VENDOR_APEX flag is standard for all APEXes in Cuttlefish right now. Some devices, such as TVs, don\u0027t have the flag flipped, and flipping and validation on all devices is another, much larger bug that should be handled eventually.",
+      "parentUuid": "dc170ddf_8ec15433",
+      "range": {
+        "startLine": 448,
+        "startChar": 8,
+        "endLine": 448,
+        "endChar": 32
+      },
+      "revId": "f1dd4c451f4923d6df04873a568451026c047d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
