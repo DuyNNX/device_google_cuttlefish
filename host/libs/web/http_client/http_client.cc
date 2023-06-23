@@ -18,10 +18,13 @@
 #include <stdio.h>
 
 #include <fstream>
+#include <functional>
 #include <mutex>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <thread>
+#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
@@ -33,6 +36,68 @@
 
 namespace cuttlefish {
 namespace {
+
+constexpr std::string_view AUTH_SUBSTR = "Authorization: Bearer ";
+constexpr int AUTH_SUBSTR_LEN = AUTH_SUBSTR.size();
+constexpr std::string_view ID_SUBSTR = "client_id=";
+constexpr std::string_view SECRET_SUBSTR = "&client_secret=";
+constexpr int SECRET_SUBSTR_LEN = SECRET_SUBSTR.size();
+const int LEADING_CHARS_TO_SHOW = 6;
+
+std::string TrimWhitespace(const char* data, const size_t size) {
+  std::string converted(data, size);
+  return android::base::Trim(converted);
+}
+
+std::string ScrubOutput(const std::string& data) {
+  std::stringstream result;
+  std::vector<std::string> lines = android::base::Split(data, "\n");
+  for (const auto& line : lines) {
+    if (android::base::StartsWith(line, AUTH_SUBSTR)) {
+      result << line.substr(0, AUTH_SUBSTR_LEN + LEADING_CHARS_TO_SHOW)
+             << "...";
+    } else if (android::base::StartsWith(line, ID_SUBSTR)) {
+      const int client_secret_start = line.find(SECRET_SUBSTR);
+      const int next_param_start = line.find("&", client_secret_start);
+      result << line.substr(0, client_secret_start + SECRET_SUBSTR_LEN +
+                                   LEADING_CHARS_TO_SHOW)
+             << "..." << line.substr(next_param_start);
+    }
+  }
+  return result.str();
+}
+
+int LoggingCurlDebugFunction(CURL*, curl_infotype type, char* data, size_t size,
+                             void*) {
+  switch (type) {
+    case CURLINFO_TEXT:
+      LOG(VERBOSE) << "CURLINFO_TEXT ";
+      LOG(INFO) << TrimWhitespace(data, size);
+      break;
+    case CURLINFO_HEADER_IN:
+      LOG(VERBOSE) << "CURLINFO_HEADER_IN ";
+      LOG(DEBUG) << TrimWhitespace(data, size);
+      break;
+    case CURLINFO_HEADER_OUT:
+      LOG(VERBOSE) << "CURLINFO_HEADER_OUT ";
+      LOG(DEBUG) << ScrubOutput(TrimWhitespace(data, size));
+      break;
+    case CURLINFO_DATA_IN:
+      break;
+    case CURLINFO_DATA_OUT:
+      break;
+    case CURLINFO_SSL_DATA_IN:
+      break;
+    case CURLINFO_SSL_DATA_OUT:
+      break;
+    case CURLINFO_END:
+      break;
+    default:
+      LOG(ERROR) << "Unexpected cURL output type: " << type;
+      break;
+  }
+  return 0;
+}
 
 enum class HttpMethod {
   kGet,
@@ -74,7 +139,9 @@ Result<ManagedCurlSlist> SlistFromStrings(
 
 class CurlClient : public HttpClient {
  public:
-  CurlClient(NameResolver resolver) : resolver_(std::move(resolver)) {
+  CurlClient(NameResolver resolver, const bool use_logging_debug_function)
+      : resolver_(std::move(resolver)),
+        use_logging_debug_function_(use_logging_debug_function) {
     curl_ = curl_easy_init();
     if (!curl_) {
       LOG(ERROR) << "failed to initialize curl";
@@ -243,6 +310,10 @@ class CurlClient : public HttpClient {
     char error_buf[CURL_ERROR_SIZE];
     curl_easy_setopt(curl_, CURLOPT_ERRORBUFFER, error_buf);
     curl_easy_setopt(curl_, CURLOPT_VERBOSE, 1L);
+    // CURLOPT_VERBOSE must be set for CURLOPT_DEBUGFUNCTION be utilized
+    if (use_logging_debug_function_) {
+      curl_easy_setopt(curl_, CURLOPT_DEBUGFUNCTION, LoggingCurlDebugFunction);
+    }
     CURLcode res = curl_easy_perform(curl_);
     CF_EXPECT(res == CURLE_OK,
               "curl_easy_perform() failed. "
@@ -257,6 +328,7 @@ class CurlClient : public HttpClient {
   CURL* curl_;
   NameResolver resolver_;
   std::mutex mutex_;
+  bool use_logging_debug_function_;
 };
 
 class ServerErrorRetryClient : public HttpClient {
@@ -391,8 +463,9 @@ Result<std::vector<std::string>> GetEntDnsResolve(const std::string& host) {
 }
 
 /* static */ std::unique_ptr<HttpClient> HttpClient::CurlClient(
-    NameResolver resolver) {
-  return std::unique_ptr<HttpClient>(new class CurlClient(std::move(resolver)));
+    NameResolver resolver, bool use_logging_debug_function) {
+  return std::unique_ptr<HttpClient>(
+      new class CurlClient(std::move(resolver), use_logging_debug_function));
 }
 
 /* static */ std::unique_ptr<HttpClient> HttpClient::ServerErrorRetryClient(
