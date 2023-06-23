@@ -37,6 +37,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/result.h"
 
 using android::base::GetThreadId;
 using android::base::FATAL;
@@ -45,41 +46,63 @@ using android::base::StringPrintf;
 
 namespace cuttlefish {
 
-static LogSeverity GuessSeverity(
-    const std::string& env_var, LogSeverity default_value) {
-  using android::base::VERBOSE;
-  using android::base::DEBUG;
-  using android::base::INFO;
-  using android::base::WARNING;
-  using android::base::ERROR;
-  using android::base::FATAL_WITHOUT_ABORT;
-  using android::base::FATAL;
-  std::string env_value = StringFromEnv(env_var, "");
-  using android::base::EqualsIgnoreCase;
-  if (EqualsIgnoreCase(env_value, "VERBOSE")
-      || env_value == std::to_string((int) VERBOSE)) {
-    return VERBOSE;
-  } else if (EqualsIgnoreCase(env_value, "DEBUG")
-      || env_value == std::to_string((int) DEBUG)) {
-    return DEBUG;
-  } else if (EqualsIgnoreCase(env_value, "INFO")
-      || env_value == std::to_string((int) INFO)) {
-    return INFO;
-  } else if (EqualsIgnoreCase(env_value, "WARNING")
-      || env_value == std::to_string((int) WARNING)) {
-    return WARNING;
-  } else if (EqualsIgnoreCase(env_value, "ERROR")
-      || env_value == std::to_string((int) ERROR)) {
-    return ERROR;
-  } else if (EqualsIgnoreCase(env_value, "FATAL_WITHOUT_ABORT")
-      || env_value == std::to_string((int) FATAL_WITHOUT_ABORT)) {
-    return FATAL_WITHOUT_ABORT;
-  } else if (EqualsIgnoreCase(env_value, "FATAL")
-      || env_value == std::to_string((int) FATAL)) {
-    return FATAL;
+std::string FromSeverity(const android::base::LogSeverity severity) {
+  switch (severity) {
+    case android::base::VERBOSE:
+      return "VERBOSE";
+    case android::base::DEBUG:
+      return "DEBUG";
+    case android::base::INFO:
+      return "INFO";
+    case android::base::WARNING:
+      return "WARNING";
+    case android::base::ERROR:
+      return "ERROR";
+    case android::base::FATAL_WITHOUT_ABORT:
+      return "FATAL_WITHOUT_ABORT";
+    case android::base::FATAL:
+      return "FATAL";
+  }
+  return "Unexpected severity";
+}
+
+Result<LogSeverity> ToSeverity(const std::string& value) {
+  if (android::base::EqualsIgnoreCase(value, "VERBOSE") ||
+      value == std::to_string(static_cast<int>(android::base::VERBOSE))) {
+    return android::base::VERBOSE;
+  } else if (android::base::EqualsIgnoreCase(value, "DEBUG") ||
+             value == std::to_string(static_cast<int>(android::base::DEBUG))) {
+    return android::base::DEBUG;
+  } else if (android::base::EqualsIgnoreCase(value, "INFO") ||
+             value == std::to_string(static_cast<int>(android::base::INFO))) {
+    return android::base::INFO;
+  } else if (android::base::EqualsIgnoreCase(value, "WARNING") ||
+             value ==
+                 std::to_string(static_cast<int>(android::base::WARNING))) {
+    return android::base::WARNING;
+  } else if (android::base::EqualsIgnoreCase(value, "ERROR") ||
+             value == std::to_string(static_cast<int>(android::base::ERROR))) {
+    return android::base::ERROR;
+  } else if (android::base::EqualsIgnoreCase(value, "FATAL_WITHOUT_ABORT") ||
+             value == std::to_string(static_cast<int>(
+                          android::base::FATAL_WITHOUT_ABORT))) {
+    return android::base::FATAL_WITHOUT_ABORT;
+  } else if (android::base::EqualsIgnoreCase(value, "FATAL") ||
+             value == std::to_string(static_cast<int>(android::base::FATAL))) {
+    return android::base::FATAL;
   } else {
+    return CF_ERR("Unable to determine severity from \"" << value << "\"");
+  }
+}
+
+static LogSeverity GuessSeverity(const std::string& env_var,
+                                 LogSeverity default_value) {
+  std::string env_value = StringFromEnv(env_var, "");
+  auto severity_result = ToSeverity(env_value);
+  if (!severity_result.ok()) {
     return default_value;
   }
+  return severity_result.value();
 }
 
 LogSeverity ConsoleSeverity() {
