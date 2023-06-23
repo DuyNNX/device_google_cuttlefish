@@ -22,6 +22,30 @@
       },
       "revId": "57e2d8e0d2026af1758fc1efd6a4243c75673e19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7746a9f_42eb97e9",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-23T00:34:02Z",
+      "side": 1,
+      "message": "Pointed the `TODO` at b/285989475",
+      "parentUuid": "6aefe3f8_95c47fad",
+      "range": {
+        "startLine": 64,
+        "startChar": 51,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "57e2d8e0d2026af1758fc1efd6a4243c75673e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
