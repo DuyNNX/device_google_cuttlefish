@@ -82,7 +82,6 @@ bool Archive::ExtractFiles(const std::vector<std::string>& to_extract,
                            const std::string& target_directory) {
   Command bsdtar_cmd("/usr/bin/bsdtar");
   bsdtar_cmd.AddParameter("-x");
-  bsdtar_cmd.AddParameter("-v");
   bsdtar_cmd.AddParameter("-C");
   bsdtar_cmd.AddParameter(target_directory);
   bsdtar_cmd.AddParameter("-f");
