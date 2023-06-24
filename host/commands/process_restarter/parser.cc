@@ -17,9 +17,13 @@
 #include "host/commands/process_restarter/parser.h"
 
 #include <iostream>
-#include <unordered_map>
+#include <string>
+#include <vector>
 
-#include "common/libs/utils/contains.h"
+#include <android-base/logging.h>
+
+#include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/result.h"
 
 namespace cuttlefish {
 
@@ -37,10 +41,11 @@ static constexpr char kHelp[] = R"(
       ./process_restarter -when_dumped -- my_program --arg1 --arg2)";
 
 /*
- * TODO(chadreynolds): if the flag is not given, do not restart
+ * TODO(288166029): if the flag is not given, do not restart
  * with the exit code of -1 or 255.
  */
-Parser::Parser() : when_exited_with_code_(-1), verbosity_("VERBOSE") {}
+Parser::Parser()
+    : when_exited_with_code_(-1), verbosity_(android::base::VERBOSE) {}
 
 Result<Parser> Parser::ConsumeAndParse(std::vector<std::string>& args) {
   Parser parser;
@@ -66,21 +71,7 @@ std::int32_t Parser::WhenExitedWithCode() const {
   return when_exited_with_code_;
 }
 
-Result<android::base::LogSeverity> Parser::Verbosity() const {
-  std::unordered_map<std::string, android::base::LogSeverity>
-      verbosity_encode_tab{
-          {"VERBOSE", android::base::VERBOSE},
-          {"DEBUG", android::base::DEBUG},
-          {"INFO", android::base::INFO},
-          {"WARNING", android::base::WARNING},
-          {"ERROR", android::base::ERROR},
-          {"FATAL_WITHOUT_ABORT", android::base::FATAL_WITHOUT_ABORT},
-          {"FATAL", android::base::FATAL},
-      };
-  CF_EXPECT(Contains(verbosity_encode_tab, verbosity_),
-            "Verbosity \"" << verbosity_ << "\" is unrecognized.");
-  return verbosity_encode_tab.at(verbosity_);
-}
+android::base::LogSeverity Parser::Verbosity() const { return verbosity_; }
 
 Flag Parser::WhenDumpedFlag() {
   return GflagsCompatFlag("when_dumped", when_dumped_).Help(kWhenDumpedHelp);
@@ -100,9 +91,6 @@ Flag Parser::WhenExitedWithCodeFlag() {
       .Help(kWhenExitedWithCodeHelp);
 }
 
-Flag Parser::VerbosityFlag() {
-  return GflagsCompatFlag("verbosity", verbosity_)
-      .Help("Set the verbosity level.");
-}
+Flag Parser::VerbosityFlag() { return ::cuttlefish::VerbosityFlag(verbosity_); }
 
 }  // namespace cuttlefish
