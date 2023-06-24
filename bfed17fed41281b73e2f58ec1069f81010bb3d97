@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd01fcd_1e98d3d9",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-24T05:02:27Z",
+      "side": 1,
+      "message": "Could we do this using a map, making the `value` upper cases?",
+      "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
