@@ -16,6 +16,24 @@
       "message": "Could we do this using a map, making the `value` upper cases?",
       "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ceb51c_79e31ca6",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-24T05:07:30Z",
+      "side": 1,
+      "message": "I guess `::toupper()` might be a macro so the code here looks like an appropriate implementation to make `value` all upper cases:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/graphics_detector/graphics_detector.cpp;l\u003d34?q\u003dstd::transform\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d1",
+      "parentUuid": "ddd01fcd_1e98d3d9",
+      "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
