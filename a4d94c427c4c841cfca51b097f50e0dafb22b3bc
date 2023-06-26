@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91641390_3c5f1f98",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T21:08:14Z",
+      "side": 1,
+      "message": "I think the logic looks mostly correct to me. However, I guess this function should release the lock between lines 194 and lines 195, unconditionally. \n\nIt can return either by `CF_EXPECT` failure or `CF_ERR`, which are the same thing, or by line 196. Either case, the `interrupt_mutex_` is guaranteed to be released. Thus, I guess we don\u0027t need `lock_released` in line 261 here.",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60134f8_7497bb33",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T21:08:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. Please read my comment on line 194 for justification.",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51faa4b2_6799885f",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T21:08:14Z",
+      "side": 1,
+      "message": "If `MixSuperImage` returns `CF_ERR`, the line 285 will immediately return, and the lock would be automatically destroyed. It\u0027s not necessary to unlock. If the method returns `{}`, it should have released the lock inside -- please read the comments at line 194. \n\nThus, I believe this `if` block is not necessary.",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
