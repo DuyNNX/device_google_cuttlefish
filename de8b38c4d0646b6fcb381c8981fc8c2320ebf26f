@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18941e58_42fbbe29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-26T20:08:21Z",
+      "side": 1,
+      "message": "Most Cuttlefish processes use the environment variables [set by `launch_cvd`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/start/main.cc;l\u003d351;drc\u003d6a92a796653d23bd88c0ef3e19de3f03bc8581a1) and [used in the default internal logging](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/tee_logging.cpp;l\u003d245;drc\u003d9463926639a0fe3519b505963d218c097fc56518).\n\n`process_restarter` should probably be calling [`DefaultSubprocessLogging`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/logging.h;l\u003d22;drc\u003d2450f2ba9333116d31d39c6d5aa846ae64b8807d), unless it\u0027s intended for end-users to invoke directly.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
