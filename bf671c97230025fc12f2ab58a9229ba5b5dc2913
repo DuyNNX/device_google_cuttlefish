@@ -22,6 +22,30 @@
       },
       "revId": "bf671c97230025fc12f2ab58a9229ba5b5dc2913",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78da444a_ad9923dd",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T17:48:48Z",
+      "side": 1,
+      "message": "The latter, though I will readily admit that the way the code is currently formatted does not make that clear.\n\nIt is a hornet\u0027s nest of attempts and fallbacks where we do not know if any failures to parse stop us until we actually try to access the build API.",
+      "parentUuid": "469896b7_b6671436",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 328,
+        "endChar": 14
+      },
+      "revId": "bf671c97230025fc12f2ab58a9229ba5b5dc2913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
