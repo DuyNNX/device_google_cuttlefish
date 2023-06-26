@@ -94,6 +94,30 @@
       },
       "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6c2d5e_2ceed272",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T22:03:47Z",
+      "side": 1,
+      "message": "In short, that\u0027s the current (unintended) behavior. `cvd mkdir --verbosity\u003dVERBOSE` will set the verbosity level as `VERBOSE`, and then fails in `mkdir`. (`mkdir` doesn\u0027t have that flag).\n\n`verbosity` flags for `cvd` should be parsed as early as possible. The thing is the `cvd` parser requires the list of valid selector/driver flags subject to each server and the list of subcommands. This could be done but isn\u0027t implemented: sending back the list of selector flags to the client takes backport. \n\nThus, for now, `cvd` run `flag_parser.h` parser first to see if `--verbosity` flag is ever given anywhere. I will fix this if anyone complains in the future.",
+      "parentUuid": "2494c15e_62468b86",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
