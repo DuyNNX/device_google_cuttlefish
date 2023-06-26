@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41423449_91b127e1",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-26T22:55:46Z",
+      "side": 1,
+      "message": "nit: [std::any_of](https://en.cppreference.com/w/cpp/algorithm/all_any_none_of) seems to be a better match for this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "ac5a1cf30248b8fb56d0d81b74e99a2f317a07e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
