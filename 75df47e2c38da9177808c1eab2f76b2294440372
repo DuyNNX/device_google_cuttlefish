@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8870257e_9946d1e7",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T19:13:17Z",
+      "side": 1,
+      "message": "NIT:\n\nWe could condense this conditional using [std::optional::value_or](https://en.cppreference.com/w/cpp/utility/optional/value_or)\n```\n// if exists, add path to required_paths for MixSuperImage use\nrequired_paths +\u003d \",\" + parse_flags.local_image.path.value_or(\"\"));\n```",
+      "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c7d44f_10ef2777",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T19:13:17Z",
+      "side": 1,
+      "message": "NIT:  `is_set` has no ambiguity if this field is some non-boolean container with the boolean operator overloaded,",
+      "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8889ad5c_579d48e6",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T19:13:17Z",
+      "side": 1,
+      "message": "I just want to check my assumption here:\n\nWe can have the local_image `given` but not have a path for it?  I assume that is the case because otherwise we would only be relying on checking the existence of a value within the `std::optional`.",
+      "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
