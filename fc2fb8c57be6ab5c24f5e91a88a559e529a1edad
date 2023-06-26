@@ -87,6 +87,24 @@
       "parentUuid": "eedfc064_82ddef58",
       "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2091d227_490e5e06",
+        "filename": "host/commands/process_restarter/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T21:00:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebd50695_9d3641f6",
+      "revId": "fc2fb8c57be6ab5c24f5e91a88a559e529a1edad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
