@@ -88,6 +88,24 @@
       "parentUuid": "665a2362_fb3572bb",
       "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294ce3c5_2c02da26",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T22:36:50Z",
+      "side": 1,
+      "message": "Updated `ToSeverity` to use maps for the string and int string lookups.  Also, used your suggestion for a ToUpper implementation.",
+      "parentUuid": "b440824b_85fb05af",
+      "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
