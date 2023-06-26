@@ -502,6 +502,8 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
         ":shared:type=fs");
   }
 
+  crosvm_cmd.Cmd().AddEnvironmentVariable("VK_LOADER_DEBUG", "all");
+
   // This needs to be the last parameter
   crosvm_cmd.Cmd().AddParameter("--bios=", instance.bootloader());
 
