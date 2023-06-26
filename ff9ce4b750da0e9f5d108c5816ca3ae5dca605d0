@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82333713_c546df10",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-26T23:52:29Z",
+      "side": 0,
+      "message": "I forgot that `process_restarter` was [covered by `log_tee` for `crosvm`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;l\u003d418;drc\u003d24a1f29120e5639d940b3af26e897b8504a9a74d), does this result in any duplication of messages in the log file?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 77
+      },
+      "revId": "ff9ce4b750da0e9f5d108c5816ca3ae5dca605d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
