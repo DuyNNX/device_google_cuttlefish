@@ -22,6 +22,30 @@
       },
       "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea608693_85535aec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T21:16:50Z",
+      "side": 1,
+      "message": "I do not think `process_restarter` is ever intended to be invoked directly.  \n\nI guess this raises a larger design question.  For something (more) aimed at end-users like `fetch_cvd` do you think this approach is the right one, or should we be trying to tie everything in to using the environment variable and `Console/LogFileSeverity` values in [tee_logging](https://source.corp.google.com/h/googleplex-android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/tee_logging.cpp;drc\u003d9463926639a0fe3519b505963d218c097fc56518;l\u003d85)?",
+      "parentUuid": "18941e58_42fbbe29",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
