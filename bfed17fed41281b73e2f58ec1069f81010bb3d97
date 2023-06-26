@@ -52,6 +52,24 @@
       "parentUuid": "c8ceb51c_79e31ca6",
       "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665a2362_fb3572bb",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T20:58:37Z",
+      "side": 1,
+      "message": "I will do +2. I guess it\u0027s also okay to create another quick CL to change `if-else` to `map`/`unordered_map`/etc. I think `switch-case` looks okay, at least, to me. It might be okay. I just wasn\u0027t convinced about the repeating `if-else` statements.",
+      "parentUuid": "af0cf04b_419a75b5",
+      "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
