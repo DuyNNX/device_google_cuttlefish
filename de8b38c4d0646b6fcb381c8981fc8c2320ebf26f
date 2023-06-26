@@ -118,6 +118,30 @@
       },
       "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772cee0d_de201d85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T22:06:19Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/main.cc;l\u003d276",
+      "parentUuid": "af6c2d5e_2ceed272",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
