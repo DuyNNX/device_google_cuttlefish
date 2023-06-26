@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2f78cce_c0e572a5",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T21:11:03Z",
+      "side": 1,
+      "message": "I might be incorrect here but couldn\u0027t this be a private member function of the class that owns the `SubprocessWaiter` object?",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91641390_3c5f1f98",
         "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
         "patchSetId": 2
