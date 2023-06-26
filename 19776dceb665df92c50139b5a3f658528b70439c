@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0204d4_068d44f2",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-26T18:31:19Z",
+      "side": 1,
+      "message": "`AUTH_SUBSTR` should be only `\"Authorization:\"`, \"Bearer\" is the most commonly (probably only) used type of authorization, but we want to substitute all of them.",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97455e43_12ae803f",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-26T18:31:19Z",
+      "side": 1,
+      "message": "while unlikely, `client_secret` could be the first parameter and the `\"\u0026\"` won\u0027t be there, so it\u0027s best to not include that character.",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d5da86_456c0ce6",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-26T18:31:19Z",
+      "side": 1,
+      "message": "Use `Contains` instead of `StartsWith`. `client_id` is not necessarily the first parameter.",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc3bec4_1f1c1795",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-26T18:31:19Z",
+      "side": 1,
+      "message": "nit: This string manipulation is error prone and hard to read, consider using a regex replacement instead. You should be able to use regex groups to keep the first few characters of the client_secret.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
