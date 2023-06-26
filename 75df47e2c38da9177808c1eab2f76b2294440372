@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac2b1b9_9b4b30fb",
+        "filename": "host/commands/cvd/acloud/converter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T20:52:12Z",
+      "side": 1,
+      "message": "Thank you for the review! Done. I assume this code was written under the strong time pressure, and quite a few places to be improved.",
+      "parentUuid": "8870257e_9946d1e7",
+      "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c7d44f_10ef2777",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698e5e88_d2d45065",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T20:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c7d44f_10ef2777",
+      "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8889ad5c_579d48e6",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-26T19:13:17Z",
       "side": 1,
       "message": "I just want to check my assumption here:\n\nWe can have the local_image `given` but not have a path for it?  I assume that is the case because otherwise we would only be relying on checking the existence of a value within the `std::optional`.",
+      "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca5019d_93a6e141",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T20:52:12Z",
+      "side": 1,
+      "message": "Welcome to `acloud`! // That\u0027s my understanding. If the flag is given but the value is empty, `given` is `false`, the behavior is different than the flag is not given.",
+      "parentUuid": "8889ad5c_579d48e6",
       "revId": "75df47e2c38da9177808c1eab2f76b2294440372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
