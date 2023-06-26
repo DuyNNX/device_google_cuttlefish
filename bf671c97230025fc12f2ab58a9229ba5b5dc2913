@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469896b7_b6671436",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-06-26T16:13:14Z",
+      "side": 1,
+      "message": "This, line 336, and line 374 seem more like they should be `LOG(ERROR)`? Or does fetch cvd try several things and is a failure to parse/load service account not necessarily fatal?",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 328,
+        "endChar": 14
+      },
+      "revId": "bf671c97230025fc12f2ab58a9229ba5b5dc2913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
