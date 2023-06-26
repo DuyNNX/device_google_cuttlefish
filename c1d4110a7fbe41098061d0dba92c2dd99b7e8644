@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7247d8c1_e4856ec6",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-26T23:49:16Z",
+      "side": 1,
+      "message": "I guess this is a new logic. This could be more concise if we:\n \n 1. Try to convert `value` into `int` using `android::base::ParseInt`\n 2. If 1 was successful, `std::stoi(value)` or so to make it int\n 3. See if any value of `string_to_severity` map has the same value\n\n```\nauto itr \u003d std::find_if(string_to_severity.begin(), string_to_severity.end(),\n                        [\u0026value_in_int](const std::pair\u003cstd::string,\n                                        android::base::LogSeverity\u003e\u0026 entry) {\n                           return static_int\u003cint\u003e(entry.second) \u003d\u003d value_in_int;\n                         });\nif (itr !\u003d string_to_severity.end()) {\n\n}\n```\n\nWhat\u0027s your thoughts?",
+      "revId": "c1d4110a7fbe41098061d0dba92c2dd99b7e8644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
