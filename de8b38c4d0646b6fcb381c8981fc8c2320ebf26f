@@ -70,6 +70,30 @@
       },
       "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2494c15e_62468b86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-26T21:57:23Z",
+      "side": 1,
+      "message": "Yeah, this approach seems good for user-facing executables. Could maybe be more flexible about the name of the flag but that is something that can be changed later.\n\nIn the case of `cvd` though, it would be nice if [`cvd`\u0027s verbosity logic](https://cs.android.com/android/platform/superproject/+/refs/heads/master:device/google/cuttlefish/host/commands/cvd/server.cc;l\u003d459;drc\u003d87c06b361d377d90f71e80462606154d42ec7ac1) was aligned with the underlying executable, i.e. `cvd --verbosity\u003dVERBOSE fetch` shouldn\u0027t have different behavior than `cvd fetch --verbosity\u003dVERBOSE`.",
+      "parentUuid": "4768e063_c52af30e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
