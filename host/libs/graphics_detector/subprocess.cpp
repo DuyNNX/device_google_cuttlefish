@@ -147,6 +147,9 @@ SubprocessResult DoWithSubprocessCheck(const std::string& message,
   pid_t pid = fork();
   if (pid == 0) {
     prctl(PR_SET_NAME, "gfxDtctCanSegv");
+
+    setenv("VK_LOADER_DEBUG", "all", /*overwrite=*/1);
+
     function();
     std::exit(0);
   }
