@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26dd2851_752819ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-26T19:59:42Z",
+      "side": 1,
+      "message": "The one time I remember getting some value out of this output was that it gave a hint that the host was running out of disk space, as extracting one of the files in the middle of the image zip failed. Printing the full list of files separately doesn\u0027t reproduce that information.",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "5634d1ab147045c76507d80ae520a3eafa6afbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
