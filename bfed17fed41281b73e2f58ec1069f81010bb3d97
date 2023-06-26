@@ -34,6 +34,24 @@
       "parentUuid": "ddd01fcd_1e98d3d9",
       "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0cf04b_419a75b5",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T17:53:58Z",
+      "side": 1,
+      "message": "We definitely could use a map like you did in your `process_restarter/parser` implementation, I was mostly just trying to stick with the existing code to make it easier to review.  I\u0027ll make the update to this method and `FromSeverity`.",
+      "parentUuid": "c8ceb51c_79e31ca6",
+      "revId": "bfed17fed41281b73e2f58ec1069f81010bb3d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
