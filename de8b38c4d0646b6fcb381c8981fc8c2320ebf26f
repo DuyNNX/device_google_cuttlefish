@@ -142,6 +142,30 @@
       },
       "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df9ef53_9a7ac141",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-26T23:11:44Z",
+      "side": 1,
+      "message": "Updated aosp/2636736 to use `DefaultSubprocessLogging`, closing this thread.",
+      "parentUuid": "772cee0d_de201d85",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "de8b38c4d0646b6fcb381c8981fc8c2320ebf26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
