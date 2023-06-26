@@ -157,8 +157,9 @@ Result<void> _RewriteMiscInfo(
 /*
  * Use build_super_image to create a super image.
  */
-Result<bool> BuildSuperImage(
+Result<void> BuildSuperImage(
     const std::string& output_path, const std::string& misc_info_path,
+    SubprocessWaiter& waiter,
     const std::function<Result<std::string>(const std::string&)>& get_image) {
   std::string build_super_image_binary;
   std::string lpmake_binary;
@@ -184,14 +185,18 @@ Result<bool> BuildSuperImage(
   _RewriteMiscInfo(new_misc_info_path, misc_info_path, lpmake_binary,
                    get_image);
 
-  return Execute({
-             build_super_image_binary,
-             new_misc_info_path,
-             output_path,
-         }) == 0;
+  Command command(build_super_image_binary);
+  command.AddParameter(new_misc_info_path);
+  command.AddParameter(output_path);
+  SubprocessOptions options;
+  auto subprocess = command.Start(options);
+  CF_EXPECT(subprocess.Started());
+  CF_EXPECT(waiter.Setup(std::move(subprocess)));
+  CF_EXPECT(waiter.Wait());
+  return {};
 }
 
-Result<bool> MixSuperImage(const std::string& paths) {
+Result<void> MixSuperImage(const std::string& paths , SubprocessWaiter& waiter) {
   std::string super_image = "";
   std::string local_system_image = "";
   std::string system_image_path = "";
@@ -224,7 +229,7 @@ Result<bool> MixSuperImage(const std::string& paths) {
             "Cannot find system.img in " << local_system_image);
 
   return BuildSuperImage(
-            super_image, misc_info,
+            super_image, misc_info, waiter,
             [&image_dir,
              &system_image_path](const std::string& partition) -> Result<std::string> {
               return GetImageForPartition(
@@ -252,6 +257,9 @@ class AcloudMixSuperImageCommand : public CvdServerHandler {
   cvd_common::Args CmdList() const override { return {}; }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
+    std::unique_lock interrupt_lock(interrupt_mutex_);
+    bool lock_released = false;
+    CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CanHandle(request));
     auto invocation = ParseInvocation(request.Message());
     if (invocation.arguments.empty() || invocation.arguments.size() < 2) {
@@ -274,11 +282,24 @@ class AcloudMixSuperImageCommand : public CvdServerHandler {
       return response;
     }
 
-    CF_EXPECT(MixSuperImage(flag_paths),
+    CF_EXPECT(MixSuperImage(flag_paths , waiter_),
               "Build mixed super image failed");
+    if (!lock_released) {
+      interrupt_lock.unlock();
+    }
     return response;
   }
-  Result<void> Interrupt() override { return CF_ERR("Can't be interrupted."); }
+  Result<void> Interrupt() override {
+    std::scoped_lock interrupt_lock(interrupt_mutex_);
+    interrupted_ = true;
+    CF_EXPECT(waiter_.Interrupt());
+    return {};
+  }
+
+ private:
+  std::mutex interrupt_mutex_;
+  bool interrupted_ = false;
+  SubprocessWaiter waiter_;
 };
 
 fruit::Component<fruit::Required<>>
