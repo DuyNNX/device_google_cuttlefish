@@ -52,6 +52,24 @@
       "parentUuid": "f4243ca2_d05ebd04",
       "revId": "c1d4110a7fbe41098061d0dba92c2dd99b7e8644",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419d0a6c_f95581ca",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-27T21:42:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "484d3f33_2f1ad674",
+      "revId": "c1d4110a7fbe41098061d0dba92c2dd99b7e8644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
