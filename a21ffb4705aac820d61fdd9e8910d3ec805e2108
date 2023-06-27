@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2df43cc_ce5a78a0",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-27T21:33:21Z",
+      "side": 1,
+      "message": "nit: these two should be respectively `private` and `private` \u0026 `static`.",
+      "revId": "a21ffb4705aac820d61fdd9e8910d3ec805e2108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
