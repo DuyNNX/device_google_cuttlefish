@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9e9134_ddc1c077",
+        "filename": "host/commands/secure_env/storage/tpm_storage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-27T17:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e5a8405_2cd935b6",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "eeb02a068db5f62430af81c67f027b23a70d006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989a0dab_5bf587d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-27T01:21:46Z",
       "side": 1,
       "message": "nit: `CF_EXPECT` can also [unpack `std::optional` types](aosp/2055288), so this could be\n`auto handle \u003d CF_EXPECT(handle_optional);`\n\nIt would also be possible to use a double `CF_EXPECT`, but that would produce long error messages as the entire macro expansion of the inner `CF_EXPECT` would appear in the error message produced by the outer `CF_EXPECT`.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "eeb02a068db5f62430af81c67f027b23a70d006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1ea803_befdb4b4",
+        "filename": "host/commands/secure_env/storage/tpm_storage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-27T17:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989a0dab_5bf587d0",
       "range": {
         "startLine": 61,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aad4cf5_e92796a9",
+        "filename": "host/commands/secure_env/storage/tpm_storage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-27T17:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f54144_9831f466",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "eeb02a068db5f62430af81c67f027b23a70d006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6af798_12ba5c82",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-27T01:21:46Z",
       "side": 1,
       "message": "Should this be an error? It was an error before, and if the caller doesn\u0027t care whether `key` already exists or not, `Write` calls `Allocate` internally so that already has a convenient path.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 14
+      },
+      "revId": "eeb02a068db5f62430af81c67f027b23a70d006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bb4177_31d5eb1c",
+        "filename": "host/commands/secure_env/storage/tpm_storage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-27T17:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6af798_12ba5c82",
       "range": {
         "startLine": 182,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66522e7d_037ed303",
+        "filename": "host/commands/secure_env/storage/tpm_storage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-27T17:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c43f96_17cbf95e",
+      "range": {
+        "startLine": 232,
+        "startChar": 16,
+        "endLine": 232,
+        "endChar": 23
+      },
+      "revId": "eeb02a068db5f62430af81c67f027b23a70d006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c892e0_c6153cd2",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-27T01:21:46Z",
       "side": 1,
       "message": "Error information was being logged before but is now captured in the `Result` types. Can the public methods here print out the failure information as they convert between `Result` types and `bool`eans?",
+      "range": {
+        "startLine": 177,
+        "startChar": 67,
+        "endLine": 177,
+        "endChar": 72
+      },
+      "revId": "eeb02a068db5f62430af81c67f027b23a70d006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0150f56b_4b053535",
+        "filename": "host/commands/secure_env/tpm_gatekeeper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-06-27T17:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c892e0_c6153cd2",
       "range": {
         "startLine": 177,
         "startChar": 67,
