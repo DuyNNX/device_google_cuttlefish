@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1872b5_98c6b809",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-06-27T08:24:01Z",
+      "side": 1,
+      "message": "Do we have a better way to fix this? Having another copy of the same file doesn\u0027t look good.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 119
+      },
+      "revId": "e1f59b99ee36c55a3d73bf7a8cfd8d5c94082821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
