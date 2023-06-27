@@ -22,6 +22,30 @@
       },
       "revId": "ff9ce4b750da0e9f5d108c5816ca3ae5dca605d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edf2545_52603fa0",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-27T21:42:30Z",
+      "side": 0,
+      "message": "Looking at `launcher.log` I do not see any duplicate lines running with [the `--daemon` or not.](https://source.corp.google.com/h/googleplex-android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/logging.cpp;drc\u003d2450f2ba9333116d31d39c6d5aa846ae64b8807d;l\u003d40)\n\nI am actually surprised at that given the [redirection of `stdout/err` here.](https://source.corp.google.com/h/googleplex-android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;drc\u003da26da49311c2d10903dbd008db5910f48c28925a;l\u003d577)",
+      "parentUuid": "82333713_c546df10",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 77
+      },
+      "revId": "ff9ce4b750da0e9f5d108c5816ca3ae5dca605d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
