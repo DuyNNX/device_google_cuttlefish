@@ -15,23 +15,28 @@
  */
 
 #pragma once
+
+#include <optional>
+#include <string>
+#include <vector>
+
 #include <json/json.h>
 
 namespace cuttlefish {
 
-struct FetchCvdDeviceConfigs {
-  bool use_fetch_artifact;
-  std::string default_build;
-  std::string system_build;
-  std::string kernel_build;
-  std::string host_artifacts_dir;
+struct FetchCvdInstanceConfig {
+  bool should_fetch = false;
+  std::optional<std::string> default_build;
+  std::optional<std::string> system_build;
+  std::optional<std::string> kernel_build;
+  std::string artifacts_directory;
 };
 
-struct FetchCvdConfigs {
-  std::string credential;
-  std::vector<FetchCvdDeviceConfigs> instances;
+struct FetchCvdConfig {
+  std::optional<std::string> credential_source;
+  std::vector<FetchCvdInstanceConfig> instances;
 };
 
-FetchCvdConfigs ParseFetchCvdConfigs(Json::Value& root);
+FetchCvdConfig ParseFetchCvdConfigs(Json::Value& root);
 
 };  // namespace cuttlefish
