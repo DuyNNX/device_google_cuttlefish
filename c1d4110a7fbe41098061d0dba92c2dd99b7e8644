@@ -34,6 +34,24 @@
       "parentUuid": "7247d8c1_e4856ec6",
       "revId": "c1d4110a7fbe41098061d0dba92c2dd99b7e8644",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484d3f33_2f1ad674",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-27T21:28:03Z",
+      "side": 1,
+      "message": "Sorry that my initial comment was missing for justification for my claim. What made me leave the comment was that this version keeps two tables, which might be sort of duplicated data structure. I thought that the duplication might not be necessary.\n\nIf we remove one of the two maps here, we would need extra code, and that could be downside. \n\nIt\u0027s up to you, however. Please feel free to make a fix or mark the comments as `resolved` to submit the CL as is.",
+      "parentUuid": "f4243ca2_d05ebd04",
+      "revId": "c1d4110a7fbe41098061d0dba92c2dd99b7e8644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
