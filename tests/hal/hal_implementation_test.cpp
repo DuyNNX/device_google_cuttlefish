@@ -99,6 +99,7 @@ static const std::set<std::string> kKnownMissingHidl = {
     "android.hardware.keymaster@3.0",
     "android.hardware.keymaster@4.1", // Replaced by AIDL KeyMint, see b/111446262
     "android.hardware.light@2.0",
+    "android.hardware.light@3.0",
     "android.hardware.media.bufferpool@1.0",
     "android.hardware.media.bufferpool@2.0",
     "android.hardware.media.omx@1.0", // deprecated b/205761766
