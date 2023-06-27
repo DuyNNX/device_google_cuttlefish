@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80746c7_411968b9",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-27T20:44:00Z",
+      "side": 1,
+      "message": "This is from original python acloud code which put BuildSuperImage function outside a class. I will move these functions into the class now.",
+      "parentUuid": "c2f78cce_c0e572a5",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91641390_3c5f1f98",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-26T21:08:14Z",
       "side": 1,
       "message": "I think the logic looks mostly correct to me. However, I guess this function should release the lock between lines 194 and lines 195, unconditionally. \n\nIt can return either by `CF_EXPECT` failure or `CF_ERR`, which are the same thing, or by line 196. Either case, the `interrupt_mutex_` is guaranteed to be released. Thus, I guess we don\u0027t need `lock_released` in line 261 here.",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33c89a8_fb495865",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-27T20:44:00Z",
+      "side": 1,
+      "message": "Done. It can\u0027t pass std::unique_lock\u0026 interrupt_lock, therefore, I pass callback_unlock function instead.",
+      "parentUuid": "91641390_3c5f1f98",
       "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba564d7_550a5819",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-27T20:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a60134f8_7497bb33",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51faa4b2_6799885f",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-26T21:08:14Z",
       "side": 1,
       "message": "If `MixSuperImage` returns `CF_ERR`, the line 285 will immediately return, and the lock would be automatically destroyed. It\u0027s not necessary to unlock. If the method returns `{}`, it should have released the lock inside -- please read the comments at line 194. \n\nThus, I believe this `if` block is not necessary.",
+      "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a1ba8d_a418bede",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-27T20:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51faa4b2_6799885f",
       "revId": "a4d94c427c4c841cfca51b097f50e0dafb22b3bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
