@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1b0393_742b9956",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-28T22:44:40Z",
+      "side": 1,
+      "message": "Done, the regex should now match any authorization scheme token now",
+      "parentUuid": "0a0204d4_068d44f2",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97455e43_12ae803f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-26T18:31:19Z",
       "side": 1,
       "message": "while unlikely, `client_secret` could be the first parameter and the `\"\u0026\"` won\u0027t be there, so it\u0027s best to not include that character.",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3589f50_c88157a7",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-28T22:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97455e43_12ae803f",
       "range": {
         "startLine": 43,
         "startChar": 44,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cbb567_8fe26c52",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-28T22:44:40Z",
+      "side": 1,
+      "message": "Done.  I actually let both replacements match starting from anywhere because I stopped splitting the input on newlines, so theoretically each could be a line within a larger string.  \n\nThat is also why the ends of the regexes are pretty involved, because I am trying to capture everything after the token to drop into the substituted string.",
+      "parentUuid": "e4d5da86_456c0ce6",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc3bec4_1f1c1795",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-26T18:31:19Z",
       "side": 1,
       "message": "nit: This string manipulation is error prone and hard to read, consider using a regex replacement instead. You should be able to use regex groups to keep the first few characters of the client_secret.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd734a4_a2086136",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-28T22:44:40Z",
+      "side": 1,
+      "message": "The `Authorization: Bearer` portion is easy to test because it comes up every time.\n\nFor `client_secret` I went to `https://regex101.com`, selected \"Flavor\" `ECMAScript` (C++ default), used regex `(client_secret\u003d)(.{6})[^\\\u0026\\n]*(\\\u0026|\\n)?(.*)` (have to remove the escape slashes), and used the test string:\n```\nclient_id\u003dfoobar\u0026client_secret\u003dtesting1234\u0026other_param\u003dsomething\n\nclient_id\u003dfoobar\u0026client_secret\u003dtesting1234\n\u0026other_param\u003dsomething\n```\nand see everything but the non-leading characters of the tokens get dropped",
+      "parentUuid": "cfc3bec4_1f1c1795",
       "range": {
         "startLine": 60,
         "startChar": 6,
