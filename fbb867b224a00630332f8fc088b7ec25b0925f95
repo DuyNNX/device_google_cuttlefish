@@ -16,6 +16,24 @@
       "message": "This will also apply this flag to the `OpenWrt` `Command`, both it and the `CrosvmManager` rely on the `CrosvmBuilder`.  Are we trying to apply the same behavior to that `crosvm` instance, or should we be conditionally applying this?  \n\nThis somewhat ties into my design question on the previous CL.",
       "revId": "fbb867b224a00630332f8fc088b7ec25b0925f95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb50065_ce73f969",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-06-28T00:09:32Z",
+      "side": 1,
+      "message": "Thank you! I was aware of it, and for now, I think not suspending `OpenWrt` might be okay. The suspend operation at the moment yet doesn\u0027t have to be strict. We aren\u0027t send the `suspend` command to the `OpenWrt` crosvm instance\u0027s control socket. \n\nWhen there are multiple instances within the group sharing `OpenWrt`, I think we should not suspend it -- it\u0027s however still an open question.",
+      "parentUuid": "aaf5e0af_3b63e08b",
+      "revId": "fbb867b224a00630332f8fc088b7ec25b0925f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
