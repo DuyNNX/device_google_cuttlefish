@@ -187,6 +187,30 @@
       },
       "revId": "19776dceb665df92c50139b5a3f658528b70439c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608da9f4_793914b8",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-28T23:06:09Z",
+      "side": 1,
+      "message": "Sounds like you should add unit test for `ScrubOutput`",
+      "parentUuid": "7bd734a4_a2086136",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

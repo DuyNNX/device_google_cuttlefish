@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe1e029_7bce89c2",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-28T23:06:09Z",
+      "side": 1,
+      "message": "Use `[^\\\\n\\\\S]` instead of `.` here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 49,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "7501224ab84c3724526e9c6eda9f27a164f71ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d5ecea_6c91b28c",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-28T23:06:09Z",
+      "side": 1,
+      "message": "nit: This is simpler\n`\"Authorization: (\\\\S+) ([^\\\\n\\\\S]{6})[^\\\\n\\\\S]*\"` replaced with `\"Authorization: $1 $2...\"`\n\na similar simplification can be done with client_secret too.\n\nThe idea is that you don\u0027t need to match the entire string, not even the entire line to replace a portion of it. And \u003csomething\u003e* will match as much as it can, so no need to match the EOL behind it either.",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 71
+      },
+      "revId": "7501224ab84c3724526e9c6eda9f27a164f71ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
