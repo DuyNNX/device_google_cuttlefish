@@ -63,6 +63,8 @@ class AcloudTranslatorCommand : public CvdServerHandler {
   cvd_common::Args CmdList() const override { return {}; }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
+    std::unique_lock interrupt_lock(interrupt_mutex_);
+    CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CanHandle(request));
     auto invocation = ParseInvocation(request.Message());
     if (invocation.arguments.empty() || invocation.arguments.size() < 2) {
@@ -71,6 +73,8 @@ class AcloudTranslatorCommand : public CvdServerHandler {
 
     // cvd acloud translator --opt-out
     // cvd acloud translator --opt-in
+    // this handler doesn't execute any command, instead,
+    // it only change the opt-in/out state.
     cvd::Response response;
     response.mutable_command_response();
     bool help = false;
@@ -90,12 +94,21 @@ class AcloudTranslatorCommand : public CvdServerHandler {
     CF_EXPECT(flag_optout != flag_optin,
               "Only one of --opt-out or --opt-in should be given.");
     optout_ = flag_optout;
+    interrupt_lock.unlock();
     return response;
   }
-  Result<void> Interrupt() override { return CF_ERR("Can't be interrupted."); }
+  Result<void> Interrupt() override {
+    std::scoped_lock interrupt_lock(interrupt_mutex_);
+    interrupted_ = true;
+    CF_EXPECT(waiter_.Interrupt());
+    return {};
+  }
 
  private:
   std::atomic<bool>& optout_;
+  std::mutex interrupt_mutex_;
+  bool interrupted_ = false;
+  SubprocessWaiter waiter_;
 };
 
 fruit::Component<fruit::Required<
