@@ -16,6 +16,24 @@
       "message": "nit: these two should be respectively `private` and `private` \u0026 `static`.",
       "revId": "a21ffb4705aac820d61fdd9e8910d3ec805e2108",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a756d8_68ecfdbf",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-06-28T04:58:50Z",
+      "side": 1,
+      "message": "Changed these 2 functions to private, but they can\u0027t be static. Both functions access class member waiter_ and class function which are not allowed as static member function.",
+      "parentUuid": "b2df43cc_ce5a78a0",
+      "revId": "a21ffb4705aac820d61fdd9e8910d3ec805e2108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
