@@ -34,6 +34,24 @@
       "parentUuid": "aaf5e0af_3b63e08b",
       "revId": "fbb867b224a00630332f8fc088b7ec25b0925f95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eccfd26_00cba8c5",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-28T00:59:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0bb50065_ce73f969",
+      "revId": "fbb867b224a00630332f8fc088b7ec25b0925f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
