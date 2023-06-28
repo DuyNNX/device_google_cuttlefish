@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8291828_84c5f876",
+        "filename": "host/libs/command_util/launcher_message.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-06-28T23:44:14Z",
+      "side": 1,
+      "message": "what\u0027s the purpose of this check? all the enum values are here and if you add a new one you\u0027ll certainly want to be able to use it so you\u0027ll have to add it here. seems like an unnecessary step",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "a96853f64d905569a2359135232bd26a1035f22c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
