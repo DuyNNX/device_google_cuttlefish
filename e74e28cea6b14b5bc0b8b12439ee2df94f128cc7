@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24aa408e_1e00ac56",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-28T20:28:57Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Build Warnings: \u0027emplace_back\u0027 is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    \u0027emplace_back\u0027 is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]\n        selected.emplace_back(selector(instance));\n        ^\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P59113059/targets/aosp_arm64-userdebug_tidy, but may also be present on other builds.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "e74e28cea6b14b5bc0b8b12439ee2df94f128cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
