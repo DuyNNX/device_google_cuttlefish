@@ -22,6 +22,30 @@
       },
       "revId": "b1170bf05d318bd1abdcf88500850f65f1ffd79f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb8fc46_3da12361",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-29T23:26:25Z",
+      "side": 1,
+      "message": "The alternate implementation here is based on two file descriptors, which seems like a stretch for a single `SharedFD` to hold internally for MacOS, considering the downstream effects that would have on `select` and `poll`.\n\nWhat do you think of using the pipe-based solution here for Linux as well? It\u0027s not as nice as the eventfd solution but at least it would be better than holding two implementations side-by-side.",
+      "parentUuid": "289fa39e_cb8da498",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "b1170bf05d318bd1abdcf88500850f65f1ffd79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
