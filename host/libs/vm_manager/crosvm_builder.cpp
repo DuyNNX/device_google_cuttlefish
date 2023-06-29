@@ -16,6 +16,7 @@
 #include "host/libs/vm_manager/crosvm_builder.h"
 
 #include <android-base/logging.h>
+#include <gflags/gflags.h>
 
 #include <string>
 
@@ -24,9 +25,15 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 
+DEFINE_string(restore_path, "", "crosvm restore file path");
+
 namespace cuttlefish {
 
-CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {}
+CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {
+  if (!FLAGS_restore_path.empty()) {
+    command_.AddParameter("--restore=", FLAGS_restore_path);
+  }
+}
 
 void CrosvmBuilder::ApplyProcessRestarter(const std::string& crosvm_binary,
                                           int exit_code) {

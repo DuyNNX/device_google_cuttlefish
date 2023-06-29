@@ -32,6 +32,7 @@ enum class SnapshotCmd : int {
   kSuspend = 1,
   kResume = 2,
   kSnapshotTake = 3,
+  kRestore = 4,
 };
 
 std::ostream& operator<<(std::ostream& out, const SnapshotCmd& cmd);
