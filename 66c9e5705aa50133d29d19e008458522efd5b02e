@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6854c0c3_deb75013",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-29T23:14:25Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t notice this when reviewing aosp/2627448, but go/cf_canonical_configs [originally had these](https://docs.google.com/document/d/1jUIavuCNemNDGh8RH9prEaPlz1my1pEufWoqYOUWHpw/edit?resourcekey\u003d0-nXpUZ9NlOUhRhYsk6nl7Dw#heading\u003dh.n8ba57wdwaax) as effectively `instance[\"disk\"][\"boot\"][\"build\"]`. go/cf-respiration mentions that `fetch_cvd` flags like `--system_build` will be supported, but does not specify the actual layout in the json files for them.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 74
+      },
+      "revId": "66c9e5705aa50133d29d19e008458522efd5b02e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
