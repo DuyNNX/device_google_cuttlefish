@@ -235,6 +235,30 @@
       },
       "revId": "19776dceb665df92c50139b5a3f658528b70439c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0216c2_ca130fbd",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-29T23:50:53Z",
+      "side": 1,
+      "message": "authorization token less than 6 characters long",
+      "parentUuid": "0a30c1c9_9ef8717f",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "19776dceb665df92c50139b5a3f658528b70439c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
