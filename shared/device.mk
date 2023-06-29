@@ -658,3 +658,12 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/pci.ids:$(TARGET_COPY_OUT_VENDOR)/pci.ids
+
+# Override the Cuttlefish overlays with their .google variants.
+PRODUCT_PACKAGES += \
+     CuttlefishTetheringOverlayGoogle \
+     CuttlefishWifiOverlayGoogle \
+     TvWifiOverlayGoogle \
+     cuttlefish_overlay_connectivity_google
+
+PRODUCT_OVER
