@@ -46,6 +46,30 @@
       },
       "revId": "5634d1ab147045c76507d80ae520a3eafa6afbe5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8744e957_c15f046d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-29T23:51:43Z",
+      "side": 1,
+      "message": "New version that does not change the `bsdtar` flags.  I did put it to `DEBUG` level logging, but I am happy to change it if you think the output should show up with defaults",
+      "parentUuid": "5fe78f62_da9832ee",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "5634d1ab147045c76507d80ae520a3eafa6afbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
