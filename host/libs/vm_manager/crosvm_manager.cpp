@@ -28,6 +28,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
+#include <gflags/gflags.h>
 #include <vulkan/vulkan.h>
 
 #include "common/libs/utils/environment.h"
@@ -39,6 +40,8 @@
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/crosvm_builder.h"
 #include "host/libs/vm_manager/qemu_manager.h"
+
+DEFINE_string(restore_path, "", "crosvm restore file path");
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -161,6 +164,11 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   crosvm_cmd.Cmd().AddParameter("run");
   crosvm_cmd.AddControlSocket(GetControlSocketPath(instance, crosvm_socket),
                               instance.crosvm_binary());
+
+  if (!FLAGS_restore_path.empty()) {
+    crosvm_cmd.Cmd().AddParameter("--restore=", FLAGS_restore_path);
+  }
+
   if (!instance.smt()) {
     crosvm_cmd.Cmd().AddParameter("--no-smt");
   }

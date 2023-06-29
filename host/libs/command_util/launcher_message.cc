@@ -32,9 +32,10 @@ namespace run_cvd_msg_impl {
 
 Result<LauncherActionMessage> LauncherActionMessage::Create(
     const LauncherAction action) {
-  CF_EXPECTF(IsShortAction(action), "LauncherAction ",
-             static_cast<const char>(action),
-             " is not supported by legacy LauncherActionMessage::Create()");
+  CF_EXPECTF(IsShortAction(action),
+             "LauncherAction {} is not supported by legacy "
+             "LauncherActionMessage::Create()",
+             static_cast<const char>(action));
   auto action_message = CF_EXPECT(
       LauncherActionMessage::Create(action, ExtendedActionType::kUnused, ""));
   return action_message;
@@ -45,8 +46,10 @@ Result<LauncherActionMessage> LauncherActionMessage::Create(
     std::string serialized_data) {
   if (IsShortAction(action)) {
     const char action_char = static_cast<const char>(action);
-    CF_EXPECTF(type == ExtendedActionType::kUnused, "The type of action \"",
-               action_char, "\" should be ExtendedActionType::kUnused");
+    CF_EXPECTF(
+        type == ExtendedActionType::kUnused,
+        "The type of action \"{}\" should be ExtendedActionType::kUnused",
+        action_char);
     if (!serialized_data.empty()) {
       LOG(DEBUG) << "serialized_data is ignored when the action is \""
                  << action_char << "\"";
@@ -57,9 +60,9 @@ Result<LauncherActionMessage> LauncherActionMessage::Create(
    *
    * will be moved above when type_ is actually used.
    */
-  CF_EXPECTF(IsSupportedType(new_message.type_), "ExtendedActionType ",
-             static_cast<std::uint32_t>(new_message.type_),
-             " is not supported.");
+  CF_EXPECTF(IsSupportedType(new_message.type_),
+             "ExtendedActionType {} is not supported.",
+             static_cast<std::uint32_t>(new_message.type_));
   return new_message;
 }
 
@@ -85,6 +88,7 @@ bool LauncherActionMessage::IsSupportedType(const ExtendedActionType type) {
       ExtendedActionType::kUnused,
       ExtendedActionType::kSuspend,
       ExtendedActionType::kResume,
+      ExtendedActionType::kRestore,
   };
   return Contains(supported_action_types, type);
 }
@@ -132,8 +136,8 @@ Result<LauncherActionMessage> LauncherActionMessage::ReadFromFd(
   LauncherAction action;
   ssize_t n_bytes = 0;
   CF_EXPECTF((n_bytes = fd->Read(&action, sizeof(action))) > 0,
-             "The returned n_bytes is not ", std::to_string(sizeof(action)),
-             " but ", std::to_string(n_bytes));
+             "The returned n_bytes is not {} but {}: {}", sizeof(action),
+             n_bytes, fd->StrError());
   if (IsShortAction(action)) {
     return CF_EXPECT(LauncherActionMessage::Create(action));
   }
