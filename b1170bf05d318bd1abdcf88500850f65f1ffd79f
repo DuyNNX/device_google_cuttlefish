@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289fa39e_cb8da498",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-06-29T16:35:39Z",
+      "side": 1,
+      "message": "It would be better to encapsulate the OS differences in the `EventFdWrite` function.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "b1170bf05d318bd1abdcf88500850f65f1ffd79f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
