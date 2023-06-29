@@ -45,6 +45,54 @@
       },
       "revId": "7501224ab84c3724526e9c6eda9f27a164f71ac7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f21951_56a7fb04",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-29T23:07:09Z",
+      "side": 1,
+      "message": "`\\\\S` instead of the `[^\\\\n\\\\S]` portions",
+      "parentUuid": "a0d5ecea_6c91b28c",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 71
+      },
+      "revId": "7501224ab84c3724526e9c6eda9f27a164f71ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d5e741_a7a76dd7",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-06-29T23:07:09Z",
+      "side": 1,
+      "message": "`\\\\S` - https://en.cppreference.com/w/cpp/regex/ecmascript",
+      "parentUuid": "bbe1e029_7bce89c2",
+      "range": {
+        "startLine": 50,
+        "startChar": 49,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "7501224ab84c3724526e9c6eda9f27a164f71ac7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
