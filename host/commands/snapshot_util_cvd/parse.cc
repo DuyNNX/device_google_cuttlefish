@@ -67,7 +67,7 @@ Result<SnapshotCmd> ConvertToSnapshotCmd(const std::string& input) {
   std::unordered_map<std::string, SnapshotCmd> mapping{
       {"suspend", SnapshotCmd::kSuspend},   {"resume", SnapshotCmd::kResume},
       {"take", SnapshotCmd::kSnapshotTake}, {"unset", SnapshotCmd::kUnknown},
-      {"unknown", SnapshotCmd::kUnknown},
+      {"unknown", SnapshotCmd::kUnknown},   {"restore", SnapshotCmd::kRestore},
   };
   CF_EXPECT(Contains(mapping, input));
   return mapping.at(input);
@@ -105,6 +105,9 @@ std::ostream& operator<<(std::ostream& out, const SnapshotCmd& cmd) {
       break;
     case SnapshotCmd::kSnapshotTake:
       out << "snapshot take";
+      break;
+    case SnapshotCmd::kRestore:
+      out << "restore";
       break;
     default:
       out << "unknown";
