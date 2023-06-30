@@ -37,6 +37,7 @@ cc_library_static {
         "libcuttlefish_fs",
         "libcuttlefish_utils",
         "libfruit",
+        "libgflags",
         "libjsoncpp",
     ],
     static_libs: [
