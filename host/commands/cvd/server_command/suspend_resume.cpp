@@ -72,7 +72,7 @@ class CvdSuspendResumeCommandHandler : public CvdServerHandler {
       : instance_manager_{instance_manager},
         subprocess_waiter_(subprocess_waiter),
         host_tool_target_manager_(host_tool_target_manager),
-        cvd_suspend_resume_operations_{"suspend", "resume"} {}
+        cvd_suspend_resume_operations_{"suspend", "resume", "restore"} {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const {
     auto invocation = ParseInvocation(request.Message());
