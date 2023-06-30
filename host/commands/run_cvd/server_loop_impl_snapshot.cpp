@@ -164,6 +164,7 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kResume);
   // right order: host -> guest
+  LOG(INFO) << "Resuming the host processes..";
   CF_EXPECT(process_monitor.ResumeMonitoredProcesses(),
             "Failed to resume host processes.");
   LOG(INFO) << "Resuming the guest..";
@@ -199,7 +200,8 @@ Result<void> ServerLoopImpl::HandleRestore(const std::string& serialized_data,
   //  DEFINE_bool("restore_from_snapshot", false, "description")
   // Then, the value will be available as FLAGS_restore_from_snapshot,
   // which is a global variable.
-  RestartRunCvd(client->UNMANAGED_Dup());
+  RestartRunCvd(client->UNMANAGED_Dup(),
+                extended_action.restore().snapshot_saved_dir());
 
   return {};
 }

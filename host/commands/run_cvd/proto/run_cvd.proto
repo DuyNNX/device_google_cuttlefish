@@ -29,5 +29,5 @@ message ExtendedLauncherAction {
 message Suspend {}
 message Resume {}
 message Restore {
-  string snatshot_saved_dir = 1;
+  string snapshot_saved_dir = 1;
 }
