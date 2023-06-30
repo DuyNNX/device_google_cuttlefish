@@ -238,6 +238,8 @@ void ServerLoopImpl::DeleteFifos() {
       instance_.PerInstanceInternalPath("locationhvc_fifo_vm.out"),
       instance_.PerInstanceInternalPath("confui_fifo_vm.in"),
       instance_.PerInstanceInternalPath("confui_fifo_vm.out"),
+      instance_.PerInstanceInternalPath("nfc_fifo_vm.in"),
+      instance_.PerInstanceInternalPath("nfc_fifo_vm.out"),
   };
   for (const auto& pipe : pipes) {
     unlink(pipe.c_str());

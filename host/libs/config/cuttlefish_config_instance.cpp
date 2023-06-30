@@ -1443,6 +1443,15 @@ bool CuttlefishConfig::InstanceSpecific::start_pica() const {
   return (*Dictionary())[kStartPica].asBool();
 }
 
+static constexpr char kStartCasimir[] = "start_casimir";
+void CuttlefishConfig::MutableInstanceSpecific::set_start_casimir(
+    bool start) {
+  (*Dictionary())[kStartCasimir] = start;
+}
+bool CuttlefishConfig::InstanceSpecific::start_casimir() const {
+  return (*Dictionary())[kStartCasimir].asBool();
+}
+
 static constexpr char kStartNetsim[] = "start_netsim";
 void CuttlefishConfig::MutableInstanceSpecific::set_start_netsim(bool start) {
   (*Dictionary())[kStartNetsim] = start;

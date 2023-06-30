@@ -62,6 +62,8 @@ std::string OpenwrtControlServerBinary() {
 
 std::string PicaBinary() { return HostBinaryPath("pica"); }
 
+std::string CasimirBinary() { return HostBinaryPath("casimir"); }
+
 std::string ProcessRestarterBinary() {
   return HostBinaryPath("process_restarter");
 }

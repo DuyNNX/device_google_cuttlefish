@@ -143,6 +143,12 @@ class CuttlefishConfig {
   void set_enable_host_uwb_connector(bool enable_host_uwb);
   bool enable_host_uwb_connector() const;
 
+  void set_enable_host_nfc(bool enable_host_nfc);
+  bool enable_host_nfc() const;
+
+  void set_enable_host_nfc_connector(bool enable_host_nfc);
+  bool enable_host_nfc_connector() const;
+
   void set_enable_host_bluetooth(bool enable_host_bluetooth);
   bool enable_host_bluetooth() const;
 
@@ -232,6 +238,12 @@ class CuttlefishConfig {
 
   void set_pica_uci_port(int pica_uci_port);
   int pica_uci_port() const;
+
+  void set_casimir_nci_port(int casimir_nci_port);
+  int casimir_nci_port() const;
+
+  void set_casimir_args(const std::string& casimir_args);
+  std::vector<std::string> casimir_args() const;
 
   void set_rootcanal_args(const std::string& rootcanal_args);
   std::vector<std::string> rootcanal_args() const;
@@ -438,6 +450,9 @@ class CuttlefishConfig {
 
     // Whether this instance should start a pica instance
     bool start_pica() const;
+
+    // Whether this instance should start a casimir instance
+    bool start_casimir() const;
 
     // Whether this instance should start a netsim instance
     bool start_netsim() const;
@@ -661,6 +676,7 @@ class CuttlefishConfig {
     void set_start_wmediumd(bool start);
     void set_start_rootcanal(bool start);
     void set_start_pica(bool start);
+    void set_start_casimir(bool start);
     void set_start_netsim(bool start);
     void set_ap_boot_flow(InstanceSpecific::APBootFlow flow);
     void set_crosvm_use_balloon(const bool use_balloon);

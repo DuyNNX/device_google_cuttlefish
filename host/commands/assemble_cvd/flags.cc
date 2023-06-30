@@ -168,6 +168,15 @@ DEFINE_int32(
     "If it is greater than 0, use an existing pica instance which is "
     "launched from cuttlefish instance "
     "with pica_instance_num. Else, launch a new pica instance");
+DEFINE_bool(enable_host_nfc, CF_DEFAULTS_ENABLE_HOST_NFC,
+            "Enable Nfc emulator in the host.");
+DEFINE_int32(
+    casimir_instance_num, CF_DEFAULTS_CASIMIR_INSTANCE_NUM,
+    "If it is greater than 0, use an existing casimir instance which is "
+    "launched from cuttlefish instance with pica_instance_num."
+    " Else, launch a new casimir instance");
+DEFINE_string(casimir_args, CF_DEFAULTS_CASIMIR_ARGS,
+              "Space-separated list of casimir args. ");
 DEFINE_bool(netsim, CF_DEFAULTS_NETSIM,
             "[Experimental] Connect all radios to netsim.");
 
@@ -1110,6 +1119,17 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   LOG(DEBUG) << "pica_instance_num: " << pica_instance_num;
   LOG(DEBUG) << "launch pica: " << (FLAGS_pica_instance_num <= 0);
 
+  auto casimir_instance_num = *instance_nums.begin() - 1;
+  if (FLAGS_casimir_instance_num > 0) {
+    casimir_instance_num = FLAGS_casimir_instance_num - 1;
+  }
+  tmp_config_obj.set_enable_host_nfc(FLAGS_enable_host_nfc);
+  tmp_config_obj.set_enable_host_nfc_connector(FLAGS_enable_host_nfc);
+  tmp_config_obj.set_casimir_nci_port(7800 + casimir_instance_num);
+  tmp_config_obj.set_casimir_args(FLAGS_casimir_args);
+  LOG(DEBUG) << "casimir_instance_num: " << casimir_instance_num;
+  LOG(DEBUG) << "launch casimir: " << (FLAGS_casimir_instance_num <= 0);
+
   bool is_first_instance = true;
   int instance_index = 0;
   auto num_to_webrtc_device_id_flag_map =
@@ -1470,6 +1490,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
                                  (FLAGS_rootcanal_instance_num <= 0));
 
     instance.set_start_pica(is_first_instance);
+    instance.set_start_casimir(is_first_instance);
 
     if (!FLAGS_ap_rootfs_image.empty() && !FLAGS_ap_kernel_image.empty() && start_wmediumd) {
       // TODO(264537774): Ubuntu grub modules / grub monoliths cannot be used to boot

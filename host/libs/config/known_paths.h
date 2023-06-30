@@ -20,6 +20,7 @@
 namespace cuttlefish {
 
 std::string AdbConnectorBinary();
+std::string CasimirBinary();
 std::string ConfigServerBinary();
 std::string ConsoleForwarderBinary();
 std::string EchoServerBinary();

@@ -160,6 +160,11 @@
 #define CF_DEFAULTS_ENABLE_HOST_UWB false
 #define CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM 0
 
+// Nfc default parameters
+#define CF_DEFAULTS_ENABLE_HOST_NFC false
+#define CF_DEFAULTS_CASIMIR_INSTANCE_NUM 0
+#define CF_DEFAULTS_CASIMIR_ARGS CF_DEFAULTS_DYNAMIC_STRING
+
 // Bluetooth default parameters
 #define CF_DEFAULTS_BLUETOOTH_CONTROLLER_PROPERTIES_FILE \
   "etc/rootcanal/data/controller_properties.json"
