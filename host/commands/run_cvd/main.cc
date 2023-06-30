@@ -87,16 +87,25 @@ class InstanceLifecycle : public LateInjected {
   }
 
   Result<void> Run() {
+    LOG(ERROR) << "schuffelen da";
     for (auto& fragment : config_fragments_) {
       CF_EXPECT(config_.LoadFragment(*fragment));
     }
 
+    LOG(ERROR) << "schuffelen db";
+
     // One of the setup features can consume most output, so print this early.
     DiagnosticInformation::PrintAll(diagnostics_);
 
+    LOG(ERROR) << "schuffelen de";
+
     CF_EXPECT(SetupFeature::RunSetup(setup_features_));
 
+    LOG(ERROR) << "schuffelen df";
+
     CF_EXPECT(server_loop_.Run());
+
+    LOG(ERROR) << "schuffelen dg";
 
     return {};
   }
@@ -148,7 +157,7 @@ fruit::Component<> runCvdComponent(
       .install(NetsimServerComponent)
       .install(SecureEnvComponent)
       .install(VehicleHalServerComponent)
-      .install(launchStreamerComponent)
+      //.install(launchStreamerComponent)
       .install(serverLoopComponent)
       .install(validationComponent)
       .install(vm_manager::VmManagerComponent);
@@ -221,12 +230,18 @@ Result<void> RunCvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, false);
 
+  LOG(ERROR) << "schuffelen a";
+
   CF_EXPECT(StdinValid(), "Invalid stdin");
   auto config = CF_EXPECT(FindConfigFromStdin());
   auto instance = config->ForDefaultInstance();
 
+  LOG(ERROR) << "schuffelen b";
+
   ConfigureLogs(*config, instance);
   CF_EXPECT(ChdirIntoRuntimeDir(instance));
+
+  LOG(ERROR) << "schuffelen c";
 
   fruit::Injector<> injector(runCvdComponent, config, &instance);
 
@@ -234,11 +249,15 @@ Result<void> RunCvdMain(int argc, char** argv) {
     CF_EXPECT(late_injected->LateInject(injector));
   }
 
+  LOG(ERROR) << "schuffelen d";
+
   MetricsReceiver::LogMetricsVMStart();
 
   auto instance_bindings = injector.getMultibindings<InstanceLifecycle>();
   CF_EXPECT(instance_bindings.size() == 1);
   CF_EXPECT(instance_bindings[0]->Run());  // Should not return
+
+  LOG(ERROR) << "schuffelen e";
 
   return CF_ERR("The server loop returned, it should never happen!!");
 }

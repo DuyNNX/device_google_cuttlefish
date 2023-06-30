@@ -75,23 +75,36 @@ class ConsoleForwarder {
 
     auto pty = posix_openpt(O_RDWR | O_NOCTTY | O_NONBLOCK);
     CHECK(pty >= 0) << "Failed to open a PTY: " << strerror(errno);
+    LOG(ERROR) << "pty is " << pty;
 
-    grantpt(pty);
-    unlockpt(pty);
-
-    // Disable all echo modes on the PTY
-    struct termios termios;
-    CHECK(tcgetattr(pty, &termios) >= 0)
-        << "Failed to get terminal control: " << strerror(errno);
-
-    termios.c_lflag &= ~(ECHO | ECHOE | ECHOK | ECHONL);
-    termios.c_oflag &= ~(ONLCR);
-    CHECK(tcsetattr(pty, TCSANOW, &termios) >= 0)
-        << "Failed to set terminal control: " << strerror(errno);
+    CHECK_EQ(grantpt(pty), 0) << strerror(errno);
+    CHECK_EQ(unlockpt(pty), 0) << strerror(errno);
 
     auto pty_dev_name = ptsname(pty);
     CHECK(pty_dev_name != nullptr)
         << "Failed to obtain PTY device name: " << strerror(errno);
+
+#ifdef __APPLE__
+    int pty_attr = open(pty_dev_name, O_RDWR | O_NOCTTY);
+    CHECK(pty_attr >= 0) << "Failed to open \"" << pty_dev_name
+                         << "\": " << strerror(errno);
+#else
+    int pty_attr = pty;
+#endif
+
+    // Disable all echo modes on the PTY
+    struct termios termios;
+    CHECK(tcgetattr(pty_attr, &termios) >= 0)
+        << "Failed to get terminal control: " << strerror(errno);
+
+    termios.c_lflag &= ~(ECHO | ECHOE | ECHOK | ECHONL);
+    termios.c_oflag &= ~(ONLCR);
+    CHECK(tcsetattr(pty_attr, TCSANOW, &termios) >= 0)
+        << "Failed to set terminal control: " << strerror(errno);
+
+#ifdef __APPLE__
+    close(pty_attr);
+#endif
 
     CHECK(symlink(pty_dev_name, console_path_.c_str()) >= 0)
         << "Failed to create symlink to " << pty_dev_name << " at "
@@ -189,7 +202,7 @@ class ConsoleForwarder {
           // such a case, we will just re-create the PTY
           LOG(ERROR) << "Error reading from client fd: "
                      << client_fd->StrError();
-          client_fd->Close();
+          // client_fd->Close();
         } else {
           buf_ptr->resize(bytes_read);
           EnqueueWrite(buf_ptr, console_in_);
