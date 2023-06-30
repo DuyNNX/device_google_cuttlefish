@@ -16,6 +16,24 @@
       "message": "Internal master only has the AIDL HAL. Is it safe for us to remove the normal HAL from AOSP? This is what was causing the earlier merge conflict.",
       "revId": "4a5261c49a5fdd795c438c4bef7b7793e9a643a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023fda21_45d3c3a4",
+        "filename": "shared/device.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-06-30T17:42:44Z",
+      "side": 0,
+      "message": "btw - \u0027normal\u0027 isn\u0027t a term we usually use. HIDL is deprecated. I\u0027m not sure which \u0027the normal HAL\u0027 you are referring to actually, but anyway:\n\nBoth authsecret and weaver chunks are changed internally, and it\u0027s fine to move them to AOSP if the CL authors are okay with it. I think the merge conflict is probably actually from Weaver, and adding the extra line separated this code from the weaver comment TODO is what would allow git to consider these two changes disjoint. The authsecret change is several lines away, and shouldn\u0027t be an issue. Though, if this gets in with such an easy change, leave it be? Usually there is some resaon, and the merge conflict goes away after the next release.",
+      "parentUuid": "98d97d58_13318098",
+      "revId": "4a5261c49a5fdd795c438c4bef7b7793e9a643a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
