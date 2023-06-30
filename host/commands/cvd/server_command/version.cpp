@@ -40,6 +40,8 @@ class CvdVersionHandler : public CvdServerHandler {
   }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
+    std::unique_lock interrupt_lock(interrupt_mutex_);
+    CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CanHandle(request));
     cvd::Response response;
     auto& version = *response.mutable_version_response()->mutable_version();
@@ -48,12 +50,23 @@ class CvdVersionHandler : public CvdServerHandler {
     version.set_build(android::build::GetBuildNumber());
     version.set_crc32(FileCrc(kServerExecPath));
     response.mutable_status()->set_code(cvd::Status::OK);
+    interrupt_lock.unlock();
     return response;
   }
 
-  Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
+  Result<void> Interrupt() override {
+    std::scoped_lock interrupt_lock(interrupt_mutex_);
+    interrupted_ = true;
+    CF_EXPECT(waiter_.Interrupt());
+    return {};
+  }
 
   cvd_common::Args CmdList() const override { return {"version"}; }
+
+ private:
+  std::mutex interrupt_mutex_;
+  bool interrupted_ = false;
+  SubprocessWaiter waiter_;
 };
 
 }  // namespace
