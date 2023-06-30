@@ -33,6 +33,24 @@
       "message": "Steven, do you know why we have an interface difference between internal and AOSP? We can take it to the bug if we can\u0027t say here. Thanks.",
       "revId": "aaefb02620b35bcae15ce12e60319827bd9e2831",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b596e165_e955b0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-06-30T17:49:27Z",
+      "side": 1,
+      "message": "Many HAL teams still develop on internal branches. The authsecret HAL, causing the conflict, is one of those cases.",
+      "parentUuid": "d2b32961_1624fdcc",
+      "revId": "aaefb02620b35bcae15ce12e60319827bd9e2831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
