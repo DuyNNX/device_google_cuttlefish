@@ -52,6 +52,24 @@
       "parentUuid": "023fda21_45d3c3a4",
       "revId": "4a5261c49a5fdd795c438c4bef7b7793e9a643a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bcd40a_b2770b6e",
+        "filename": "shared/device.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-06-30T19:13:24Z",
+      "side": 0,
+      "message": "Alright, thanks both for the great responses. We\u0027ll work around it for this one and if there are further conflicts we\u0027ll have to c/p to internal.",
+      "parentUuid": "64a076cf_7403bc00",
+      "revId": "4a5261c49a5fdd795c438c4bef7b7793e9a643a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
