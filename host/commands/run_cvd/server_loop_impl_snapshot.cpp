@@ -92,7 +92,7 @@ static std::string SubtoolPath(const std::string& subtool_name) {
 static Result<void> SuspendCrosvm(const std::string& vm_sock_path) {
   const auto crosvm_bin_path = SubtoolPath("crosvm");
   std::vector<std::string> command_args{crosvm_bin_path, "suspend",
-                                        vm_sock_path};
+                                        vm_sock_path, "--full"};
   auto infop = CF_EXPECT(Execute(command_args, SubprocessOptions(), WEXITED));
   CF_EXPECT_EQ(infop.si_code, CLD_EXITED);
   CF_EXPECTF(infop.si_status == 0, "crosvm suspend returns non zero code {}",
@@ -102,11 +102,11 @@ static Result<void> SuspendCrosvm(const std::string& vm_sock_path) {
 
 static Result<void> ResumeCrosvm(const std::string& vm_sock_path) {
   const auto crosvm_bin_path = SubtoolPath("crosvm");
-  std::vector<std::string> command_args{crosvm_bin_path, "resume",
-                                        vm_sock_path};
+  std::vector<std::string> command_args{crosvm_bin_path, "resume", vm_sock_path,
+                                        "--full"};
   auto infop = CF_EXPECT(Execute(command_args, SubprocessOptions(), WEXITED));
   CF_EXPECT_EQ(infop.si_code, CLD_EXITED);
-  CF_EXPECTF(infop.si_status == 0, "crosvm suspend returns non zero code {}",
+  CF_EXPECTF(infop.si_status == 0, "crosvm resume returns non zero code {}",
              infop.si_status);
   return {};
 }
@@ -114,7 +114,7 @@ static Result<void> ResumeCrosvm(const std::string& vm_sock_path) {
 Result<void> ServerLoopImpl::SuspendGuest() {
   const auto vm_name = config_.vm_manager();
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
-             "vm_namager \"{}\" is not supported for suspend yet.", vm_name);
+             "vm_manager \"{}\" is not supported for suspend yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
   if (vm_name == vm_manager::CrosvmManager::name()) {
     return SuspendCrosvm(vm_sock_path);
@@ -126,7 +126,7 @@ Result<void> ServerLoopImpl::SuspendGuest() {
 Result<void> ServerLoopImpl::ResumeGuest() {
   const auto vm_name = config_.vm_manager();
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
-             "vm_namager \"{}\" is not supported for suspend yet.", vm_name);
+             "vm_manager \"{}\" is not supported for resume yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
   if (vm_name == vm_manager::CrosvmManager::name()) {
     return ResumeCrosvm(vm_sock_path);
@@ -164,6 +164,7 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kResume);
   // right order: host -> guest
+  LOG(INFO) << "Resuming the host processes..";
   CF_EXPECT(process_monitor.ResumeMonitoredProcesses(),
             "Failed to resume host processes.");
   LOG(INFO) << "Resuming the guest..";
@@ -199,7 +200,8 @@ Result<void> ServerLoopImpl::HandleRestore(const std::string& serialized_data,
   //  DEFINE_bool("restore_from_snapshot", false, "description")
   // Then, the value will be available as FLAGS_restore_from_snapshot,
   // which is a global variable.
-  RestartRunCvd(client->UNMANAGED_Dup());
+  RestartRunCvd(client->UNMANAGED_Dup(),
+                extended_action.restore().snapshot_saved_dir());
 
   return {};
 }
