@@ -108,6 +108,8 @@ class CvdRestartHandler : public CvdServerHandler {
      * Now, the server can start with a verbosity level. Change the code
      * accordingly.
      */
+    std::unique_lock interrupt_lock(interrupt_mutex_);
+    CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CanHandle(request));
     cvd::Response response;
     if (request.Message().has_shutdown_request()) {
@@ -173,10 +175,16 @@ class CvdRestartHandler : public CvdServerHandler {
                             .client_stderr_fd = request.Err(),
                             .in_memory_data_fd = mem_fd,
                             .verbose = parsed.verbose}));
+    interrupt_lock.unlock();
     return CF_ERR("Should be unreachable");
   }
 
-  Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
+  Result<void> Interrupt() override {
+    std::scoped_lock interrupt_lock(interrupt_mutex_);
+    interrupted_ = true;
+    CF_EXPECT(waiter_.Interrupt());
+    return {};
+  }
   cvd_common::Args CmdList() const override { return {kRestartServer}; }
   constexpr static char kRestartServer[] = "restart-server";
 
@@ -278,6 +286,9 @@ class CvdRestartHandler : public CvdServerHandler {
   FlagCollection flags_;
   CvdServer& server_;
   InstanceManager& instance_manager_;
+  std::mutex interrupt_mutex_;
+  bool interrupted_ = false;
+  SubprocessWaiter waiter_;
 };
 
 }  // namespace
