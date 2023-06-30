@@ -180,7 +180,7 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
       auto response = LauncherResponse::kSuccess;
       client->Write(&response, sizeof(response));
 
-      RestartRunCvd(client->UNMANAGED_Dup());
+      RestartRunCvd(client->UNMANAGED_Dup(), "");
       // RestartRunCvd should not return, so something went wrong.
       response = LauncherResponse::kError;
       client->Write(&response, sizeof(response));
@@ -200,7 +200,7 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
 
       auto response = LauncherResponse::kSuccess;
       client->Write(&response, sizeof(response));
-      RestartRunCvd(client->UNMANAGED_Dup());
+      RestartRunCvd(client->UNMANAGED_Dup(), "");
       // RestartRunCvd should not return, so something went wrong.
       response = LauncherResponse::kError;
       client->Write(&response, sizeof(response));
@@ -305,7 +305,8 @@ bool ServerLoopImpl::PowerwashFiles() {
   return true;
 }
 
-void ServerLoopImpl::RestartRunCvd(int notification_fd) {
+void ServerLoopImpl::RestartRunCvd(int notification_fd,
+                                   const std::string& restore_path) {
   auto config_path = config_.AssemblyPath("cuttlefish_config.json");
   auto followup_stdin = SharedFD::MemfdCreate("pseudo_stdin");
   WriteAll(followup_stdin, config_path + "\n");
@@ -313,7 +314,7 @@ void ServerLoopImpl::RestartRunCvd(int notification_fd) {
   followup_stdin->UNMANAGED_Dup2(0);
 
   auto argv_vec = gflags::GetArgvs();
-  std::unique_ptr<char*[]> argv(new char*[argv_vec.size() + 2]);
+  std::unique_ptr<char*[]> argv(new char*[argv_vec.size() + 3]);
   for (size_t i = 0; i < argv_vec.size(); i++) {
     argv[i] = argv_vec[i].data();
   }
@@ -321,7 +322,9 @@ void ServerLoopImpl::RestartRunCvd(int notification_fd) {
   std::string reboot_notification =
       "-reboot_notification_fd=" + std::to_string(notification_fd);
   argv[argv_vec.size()] = reboot_notification.data();
-  argv[argv_vec.size() + 1] = nullptr;
+  std::string restore_path_arg = "-restore_path=" + restore_path;
+  argv[argv_vec.size() + 1] = restore_path_arg.data();
+  argv[argv_vec.size() + 2] = nullptr;
 
   execv("/proc/self/exe", argv.get());
   // execve should not return, so something went wrong.
