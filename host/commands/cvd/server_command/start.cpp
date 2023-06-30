@@ -760,6 +760,9 @@ Result<cvd::Response> CvdStartCommandHandler::HandleNoDaemon(
     instance_manager_.RemoveInstanceGroup(uid, group_creation_info->home);
     interrupted = true;
   }
+  // TODO: we'll never see VIRTUAL_DEVICE_BOOT_COMPLETED on restore, so this
+  // will block forever
+  LOG(ERROR) << "FMAYLE: waiting for VIRTUAL_DEVICE_BOOT_COMPLETED";
   worker.join();
   auto final_response = ResponseFromSiginfo(infop);
   if (!final_response.has_status() ||
