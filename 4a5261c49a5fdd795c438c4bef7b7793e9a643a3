@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d97d58_13318098",
+        "filename": "shared/device.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-06-30T09:08:10Z",
+      "side": 0,
+      "message": "Internal master only has the AIDL HAL. Is it safe for us to remove the normal HAL from AOSP? This is what was causing the earlier merge conflict.",
+      "revId": "4a5261c49a5fdd795c438c4bef7b7793e9a643a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
