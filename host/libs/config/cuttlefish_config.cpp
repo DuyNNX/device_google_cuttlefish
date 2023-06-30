@@ -284,6 +284,47 @@ void CuttlefishConfig::set_pica_uci_port(int pica_uci_port) {
   (*dictionary_)[kPicaUciPort] = pica_uci_port;
 }
 
+static constexpr char kenableHostNfc[] = "enable_host_nfc";
+void CuttlefishConfig::set_enable_host_nfc(bool enable_host_nfc) {
+  (*dictionary_)[kenableHostNfc] = enable_host_nfc;
+}
+bool CuttlefishConfig::enable_host_nfc() const {
+  return (*dictionary_)[kenableHostNfc].asBool();
+}
+
+static constexpr char kenableHostNfcConnector[] = "enable_host_nfc_connector";
+void CuttlefishConfig::set_enable_host_nfc_connector(bool enable_host_nfc) {
+  (*dictionary_)[kenableHostNfcConnector] = enable_host_nfc;
+}
+
+bool CuttlefishConfig::enable_host_nfc_connector() const {
+  return (*dictionary_)[kenableHostNfcConnector].asBool();
+}
+
+static constexpr char kCasimirNciPort[] = "casimir_nci_port";
+int CuttlefishConfig::casimir_nci_port() const {
+  return (*dictionary_)[kCasimirNciPort].asInt();
+}
+void CuttlefishConfig::set_casimir_nci_port(int casimir_nci_port) {
+  (*dictionary_)[kCasimirNciPort] = casimir_nci_port;
+}
+
+static constexpr char kCasimirArgs[] = "casimir_args";
+void CuttlefishConfig::set_casimir_args(const std::string& casimir_args) {
+  Json::Value args_json_obj(Json::arrayValue);
+  for (const auto& arg : android::base::Split(casimir_args, " ")) {
+    args_json_obj.append(arg);
+  }
+  (*dictionary_)[kCasimirArgs] = args_json_obj;
+}
+std::vector<std::string> CuttlefishConfig::casimir_args() const {
+  std::vector<std::string> casimir_args;
+  for (const Json::Value& arg : (*dictionary_)[kCasimirArgs]) {
+    casimir_args.push_back(arg.asString());
+  }
+  return casimir_args;
+}
+
 static constexpr char kenableHostBluetooth[] = "enable_host_bluetooth";
 void CuttlefishConfig::set_enable_host_bluetooth(bool enable_host_bluetooth) {
   (*dictionary_)[kenableHostBluetooth] = enable_host_bluetooth;

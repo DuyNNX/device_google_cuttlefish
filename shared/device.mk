@@ -581,10 +581,6 @@ PRODUCT_SYSTEM_PROPERTIES += \
 PRODUCT_PACKAGES += \
    dlkm_loader
 
-# NFC AIDL HAL
-PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.cuttlefish
-
 # CAS AIDL HAL
 PRODUCT_PACKAGES += \
     android.hardware.cas-service.example

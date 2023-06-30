@@ -54,6 +54,7 @@ cvd_host_tools = [
     "assemble_cvd",
     "avbtool",
     "tcp_connector",
+    "casimir",
     "common_crosvm",
     "config_server",
     "console_forwarder",
