@@ -40,6 +40,8 @@ fruit::Component<OperationToBinsMap> OperationToBinsMapComponent() {
             std::vector<std::string>{"snapshot_util_cvd"};
         op_to_possible_bins_map["resume"] =
             std::vector<std::string>{"snapshot_util_cvd"};
+        op_to_possible_bins_map["restore"] =
+            std::vector<std::string>{"snapshot_util_cvd"};
         return op_to_possible_bins_map;
       });
 }
