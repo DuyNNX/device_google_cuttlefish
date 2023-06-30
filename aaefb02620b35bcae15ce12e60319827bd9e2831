@@ -16,6 +16,23 @@
       "message": "Fixed the cherry-pick conflict with an extra space. Core problem is still a diff in the files, but we can at least submit this...",
       "revId": "aaefb02620b35bcae15ce12e60319827bd9e2831",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b32961_1624fdcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-06-30T16:28:27Z",
+      "side": 1,
+      "message": "Steven, do you know why we have an interface difference between internal and AOSP? We can take it to the bug if we can\u0027t say here. Thanks.",
+      "revId": "aaefb02620b35bcae15ce12e60319827bd9e2831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
