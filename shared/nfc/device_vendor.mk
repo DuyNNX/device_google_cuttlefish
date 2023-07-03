@@ -19,4 +19,4 @@ PRODUCT_COPY_FILES += \
     system/nfc/conf/libnfc-nci.conf:$(TARGET_COPY_OUT_PRODUCT)/etc/libnfc-nci.conf
 
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.cuttlefish
+    android.hardware.nfc-service.rust
