@@ -103,6 +103,7 @@ cvd_host_tools = [
     "netsim",
     "netsimd",
     "newfs_msdos",
+    "nfc_rootcanal",
     "openwrt_control_server",
     "pica",
     "powerwash_cvd",
