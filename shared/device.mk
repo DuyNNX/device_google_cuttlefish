@@ -650,7 +650,7 @@ PRODUCT_PACKAGES += \
 
 # NFC AIDL HAL
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.cuttlefish
+    android.hardware.nfc-service.rust
 
 # CAS AIDL HAL
 PRODUCT_PACKAGES += \

@@ -43,3 +43,28 @@ cc_binary {
         "Cf_hal_api.cc",
     ],
 }
+
+rust_binary {
+    name: "android.hardware.nfc-service.rust",
+    crate_name: "nfc_default_hal",
+    relative_install_path: "hw",
+    init_rc: ["nfc-service-rust.rc"],
+    vintf_fragments: ["nfc-service-rust.xml"],
+    vendor: true,
+    rustlibs: [
+        "android.hardware.nfc-V1-rust",
+        "liblogger",
+        "liblog_rust",
+        "libbinder_rs",
+        "libbinder_tokio_rs",
+        "libtokio",
+        "libnix",
+        "libanyhow",
+    ],
+    proc_macros: [
+        "libasync_trait",
+    ],
+    srcs: [
+        "src/main.rs",
+    ],
+}
