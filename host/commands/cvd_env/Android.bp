@@ -35,6 +35,7 @@ cc_binary_host {
     ],
     static_libs: [
         "libc++fs",
+        "libcuttlefish_control_env",
         "libcuttlefish_host_config",
         "libcuttlefish_vm_manager",
         "libgflags",
@@ -44,5 +45,5 @@ cc_binary_host {
         "-Wno-unused-parameter",
     ],
     cpp_std: "c++17",
-    defaults: ["cuttlefish_host", "cuttlefish_libicuuc"],
+    defaults: ["cuttlefish_host"],
 }
