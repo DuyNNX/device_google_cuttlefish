@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc49765a_3255a419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-04T10:01:51Z",
+      "side": 1,
+      "message": "This change is just about refactoring, to use function elsewhere.",
+      "revId": "427b97c6c5f2ecb0d5ffb65c5481b0171d578333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
