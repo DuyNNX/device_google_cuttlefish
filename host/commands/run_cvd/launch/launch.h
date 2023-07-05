@@ -54,6 +54,9 @@ ConfigServerComponent();
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 ConsoleForwarderComponent();
 
+fruit::Component<fruit::Required<GrpcSocketCreator>>
+ControlEnvProxyServerComponent();
+
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific,
                                  GrpcSocketCreator>>
 GnssGrpcProxyServerComponent();
