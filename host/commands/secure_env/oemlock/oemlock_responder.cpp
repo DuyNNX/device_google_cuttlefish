@@ -25,7 +25,9 @@ OemLockResponder::OemLockResponder(secure_env::Channel& channel,
     : channel_(channel), oemlock_(oemlock) {}
 
 Result<void> OemLockResponder::ProcessMessage() {
+  LOG(DEBUG) << "Started receiving messages for oemlock";
   auto request = CF_EXPECT(channel_.ReceiveMessage(), "Could not receive message");
+  LOG(DEBUG) << "Received oemlock command: " << request->command;
 
   bool result = false;
   switch(secure_env::OemLockField(request->command)) {
@@ -73,6 +75,8 @@ Result<void> OemLockResponder::ProcessMessage() {
   auto message = CF_EXPECT(secure_env::CreateMessage(request->command, sizeof(bool)),
                            "Failed to allocate message for oemlock response");
   memcpy(message->payload, &result, sizeof(bool));
+
+  LOG(DEBUG) << "Sending oemlock response to command: " << request->command;
   CF_EXPECT(channel_.SendResponse(*message),
             "Could not answer to " << reinterpret_cast<uint32_t>(request->command) << " request");
 

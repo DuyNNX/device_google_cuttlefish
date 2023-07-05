@@ -322,6 +322,7 @@ int SecureEnvMain(int argc, char** argv) {
     while (true) {
       secure_env::SharedFdChannel channel(oemlock_in, oemlock_out);
       oemlock::OemLockResponder responder(channel, *oemlock);
+      LOG(DEBUG) << "responder.ProcessMessage().ok() for oemlock is called";
       while (responder.ProcessMessage().ok()) {
       }
     }
