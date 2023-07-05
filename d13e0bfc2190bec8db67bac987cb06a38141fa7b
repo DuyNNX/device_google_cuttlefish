@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26db0d14_91ad84ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-07-05T16:27:48Z",
+      "side": 1,
+      "message": "The problem which you mentioned is FLAGS_l is global, and it is true once it is set. I think we need to pass --l\u003dfalse as argv for the case we don\u0027t need --l to initialize it.",
+      "revId": "d13e0bfc2190bec8db67bac987cb06a38141fa7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
