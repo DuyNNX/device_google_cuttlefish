@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b597d4_c6583acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-07-05T17:28:54Z",
+      "side": 1,
+      "message": "(+cc schuffelen@ who noticed this for mac support as well)",
+      "revId": "de8a582ecd1b718aa68fc3bb76cc84f13e149e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
