@@ -131,6 +131,7 @@ fruit::Component<> runCvdComponent(
       .install(UwbConnectorComponent)
       .install(ConfigServerComponent)
       .install(ConsoleForwarderComponent)
+      .install(ControlEnvProxyServerComponent)
       .install(EchoServerComponent)
       .install(GnssGrpcProxyServerComponent)
       .install(LogcatReceiverComponent)
