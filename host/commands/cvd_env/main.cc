@@ -90,6 +90,8 @@ Result<void> CvdEnvMain(int argc, char** argv) {
             "there is no instance of which name is "
                 << receiver << ". please check instance name by cvd fleet");
 
+  // TODO(265747873): Check if argument contains ControlEnvProxyService, not to
+  // use this service by cvd env CLI.
   auto command_output = CF_EXPECT(
       HandleCmds(receiver_instance->grpc_socket_path(), cmd, args, options));
 
