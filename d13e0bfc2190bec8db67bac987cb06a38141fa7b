@@ -16,6 +16,24 @@
       "message": "The problem which you mentioned is FLAGS_l is global, and it is true once it is set. I think we need to pass --l\u003dfalse as argv for the case we don\u0027t need --l to initialize it.",
       "revId": "d13e0bfc2190bec8db67bac987cb06a38141fa7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c72063_3e1a441b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-06T01:29:33Z",
+      "side": 1,
+      "message": "Add logic appending `-l\u003dfalse` before option arguments in aosp/2648603. However, I couldn\u0027t add default values for all options since it\u0027s too many.",
+      "parentUuid": "26db0d14_91ad84ba",
+      "revId": "d13e0bfc2190bec8db67bac987cb06a38141fa7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
