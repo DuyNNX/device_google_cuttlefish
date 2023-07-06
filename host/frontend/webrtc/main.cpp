@@ -28,7 +28,6 @@
 #include "host/frontend/webrtc/client_server.h"
 #include "host/frontend/webrtc/connection_observer.h"
 #include "host/frontend/webrtc/display_handler.h"
-#include "host/libs/input_connector/socket_input_connector.h"
 #include "host/frontend/webrtc/kernel_log_events_handler.h"
 #include "host/frontend/webrtc/libdevice/camera_controller.h"
 #include "host/frontend/webrtc/libdevice/streamer.h"
@@ -39,6 +38,7 @@
 #include "host/libs/config/openwrt_args.h"
 #include "host/libs/confui/host_mode_ctrl.h"
 #include "host/libs/confui/host_server.h"
+#include "host/libs/input_connector/socket_input_connector.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
 DEFINE_string(touch_fds, "",
@@ -67,11 +67,11 @@ using cuttlefish::AudioHandler;
 using cuttlefish::CfConnectionObserverFactory;
 using cuttlefish::DisplayHandler;
 using cuttlefish::KernelLogEventsHandler;
+using cuttlefish::webrtc_streaming::RecordingManager;
+using cuttlefish::webrtc_streaming::ServerConfig;
 using cuttlefish::webrtc_streaming::Streamer;
 using cuttlefish::webrtc_streaming::StreamerConfig;
 using cuttlefish::webrtc_streaming::VideoSink;
-using cuttlefish::webrtc_streaming::ServerConfig;
-using cuttlefish::webrtc_streaming::RecordingManager;
 
 constexpr auto kOpewnrtWanIpAddressName = "wan_ipaddr";
 
@@ -122,7 +122,8 @@ int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
-  cuttlefish::SharedFD control_socket = cuttlefish::SharedFD::Dup(FLAGS_command_fd);
+  cuttlefish::SharedFD control_socket =
+      cuttlefish::SharedFD::Dup(FLAGS_command_fd);
   close(FLAGS_command_fd);
 
   cuttlefish::InputSocketsConnectorBuilder inputs_builder(

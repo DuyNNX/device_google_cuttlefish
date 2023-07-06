@@ -176,7 +176,7 @@ class Streamer::Impl : public ServerConnectionObserver,
   int registration_retries_left_ = kRegistrationRetries;
   int retry_interval_ms_ = kRetryFirstIntervalMs;
   RecordingManager* recording_manager = nullptr;
-;
+  ;
 };
 
 Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)

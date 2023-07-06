@@ -34,18 +34,16 @@ namespace cuttlefish {
 namespace webrtc_streaming {
 
 class RecordingManager {
-public:
+ public:
   RecordingManager();
 
-  void Run(
-      size_t width,
-      size_t height,
-      std::shared_ptr<webrtc::VideoTrackSourceInterface> video);
+  void Run(size_t width, size_t height,
+           std::shared_ptr<webrtc::VideoTrackSourceInterface> video);
 
   void Start();
   void Stop();
 
-private:
+ private:
   std::unique_ptr<cuttlefish::webrtc_streaming::LocalRecorder> local_recorder_;
   std::atomic_bool recording_status_;
   std::string recording_directory_;
@@ -55,5 +53,5 @@ private:
   std::shared_ptr<webrtc::VideoTrackSourceInterface> video_;
 };
 
-} // namespace webrtc_streaming
-} // namespace cuttlefish
+}  // namespace webrtc_streaming
+}  // namespace cuttlefish

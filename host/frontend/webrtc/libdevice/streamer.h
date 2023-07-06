@@ -30,9 +30,9 @@
 #include "host/frontend/webrtc/libdevice/audio_sink.h"
 #include "host/frontend/webrtc/libdevice/camera_controller.h"
 #include "host/frontend/webrtc/libdevice/connection_observer.h"
-#include "host/frontend/webrtc/libdevice/video_sink.h"
-#include "host/frontend/webrtc/libdevice/server_connection.h"
 #include "host/frontend/webrtc/libdevice/recording_manager.h"
+#include "host/frontend/webrtc/libdevice/server_connection.h"
+#include "host/frontend/webrtc/libdevice/video_sink.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {

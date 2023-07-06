@@ -15,19 +15,18 @@
  */
 #include "host/frontend/webrtc/libdevice/recording_manager.h"
 
-#include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "host/frontend/webrtc/libdevice/local_recorder.h"
 #include "host/libs/config/cuttlefish_config.h"
 
+#include <android-base/logging.h>
+#include <rtc_base/time_utils.h>
 #include <atomic>
 #include <list>
 #include <thread>
 #include <vector>
-#include <rtc_base/time_utils.h>
-#include <android-base/logging.h>
-
 
 using cuttlefish::webrtc_streaming::LocalRecorder;
 
@@ -42,9 +41,9 @@ RecordingManager::RecordingManager() {
   recording_directory_ = instance.PerInstancePath("recording/");
 }
 
-void RecordingManager::Run(size_t width,
-                           size_t height,
-                           std::shared_ptr<webrtc::VideoTrackSourceInterface> video) {
+void RecordingManager::Run(
+    size_t width, size_t height,
+    std::shared_ptr<webrtc::VideoTrackSourceInterface> video) {
   width_ = width;
   height_ = height;
   video_ = video;
@@ -60,8 +59,9 @@ void RecordingManager::Start() {
   }
 
   int recording_time = rtc::TimeMillis();
-  std::string  recording_path = recording_directory_ + "recording_" + instance_name_ + "_" +
-                                std::to_string(recording_time) + ".webm";
+  std::string recording_path = recording_directory_ + "recording_" +
+                               instance_name_ + "_" +
+                               std::to_string(recording_time) + ".webm";
   local_recorder_ = LocalRecorder::Create(recording_path);
   CHECK(local_recorder_) << "Could not create local recorder";
 
@@ -77,5 +77,5 @@ void RecordingManager::Stop() {
   local_recorder_->Stop();
 };
 
-} // namespace webrtc_streaming
-} // namespace cuttlefish
+}  // namespace webrtc_streaming
+}  // namespace cuttlefish
