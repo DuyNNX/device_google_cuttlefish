@@ -130,6 +130,8 @@ on post-fs
 
     mkdir /data/misc/authfs 0700 root root
 
+    start seriallogging
+
 on late-fs && property:ro.debuggable=1
     # Ensure that tracefs has the correct permissions.
     # This does not work correctly if it is called in post-fs.
@@ -197,3 +199,8 @@ service console /system/bin/sh
     seclabel u:r:shell:s0
     setenv HOSTNAME console
 
+service seriallogging /system/bin/logcat -b all -v threadtime -f /dev/hvc2 *:V
+    class core
+    user logd
+    group root logd
+    seclabel u:r:logpersist:s0
