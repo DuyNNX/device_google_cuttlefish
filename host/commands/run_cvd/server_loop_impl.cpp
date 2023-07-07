@@ -32,6 +32,7 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/run_cvd/launch/screen_recorder.h"
 #include "host/commands/run_cvd/process_monitor.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/command_util/util.h"
@@ -62,10 +63,12 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance)
+    const CuttlefishConfig::InstanceSpecific& instance,
+    ScreenRecorder screen_recorder)
     : config_(config),
       instance_(instance),
-      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)} {}
+      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)} ,
+      screen_recorder_(screen_recorder) {}
 
 Result<void> ServerLoopImpl::LateInject(fruit::Injector<>& injector) {
   command_sources_ = injector.getMultibindings<CommandSource>();

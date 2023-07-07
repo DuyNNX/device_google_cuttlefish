@@ -191,12 +191,17 @@ class WebRtcServer : public virtual CommandSource,
                       const CuttlefishConfig::InstanceSpecific& instance,
                       StreamerSockets& sockets,
                       KernelLogPipeProvider& log_pipe_provider,
-                      const CustomActionConfigProvider& custom_action_config))
+                      const CustomActionConfigProvider& custom_action_config,
+                      ScreenRecorder& screen_recorder))
       : config_(config),
         instance_(instance),
         sockets_(sockets),
         log_pipe_provider_(log_pipe_provider),
-        custom_action_config_(custom_action_config) {}
+        custom_action_config_(custom_action_config),
+        screen_recorder_(screen_recorder) {
+          LOG(INFO) << "This code has run.";
+          //screen_recorder_.SetupSockets();
+  }
   // DiagnosticInformation
   std::vector<std::string> Diagnostics() const override {
     if (!Enabled() ||
@@ -234,8 +239,10 @@ class WebRtcServer : public virtual CommandSource,
       commands.emplace_back(std::move(sig_proxy));
     }
 
-    auto stopper = [host_socket = std::move(host_socket_)](Subprocess* proc) {
-      struct timeval timeout;
+    //SharedFD rm_socket = screen_recorder_.GetRecordingManagerHostSocket();
+    auto stopper = [sr = &screen_recorder_ /*host_socket = recording_socket_*/](Subprocess* proc) {
+      LOG(INFO) << "Killing and calling stop recording.";
+      /*struct timeval timeout;
       timeout.tv_sec = 3;
       timeout.tv_usec = 0;
       CHECK(host_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout,
@@ -251,7 +258,9 @@ class WebRtcServer : public virtual CommandSource,
       }
       return KillSubprocess(proc) == StopperResult::kStopSuccess
                  ? StopperResult::kStopCrash
-                 : StopperResult::kStopFailure;
+                 : StopperResult::kStopFailure;*/
+      sr->StopRecording();
+      return KillSubprocess(proc);
     };
 
     Command webrtc(WebRtcBinary(), stopper);
@@ -267,7 +276,7 @@ class WebRtcServer : public virtual CommandSource,
     // issue is mitigated slightly by doing some retrying and backoff in the
     // webrtc process when connecting to the websocket, so it shouldn't be an
     // issue most of the time.
-    webrtc.AddParameter("--command_fd=", client_socket_);
+    webrtc.AddParameter("--command_fd=", screen_recorder_.GetRecordingManagerClientSocket());
     webrtc.AddParameter("-kernel_log_events_fd=", kernel_log_events_pipe_);
     webrtc.AddParameter("-client_dir=",
                         DefaultHostArtifactsPath("usr/share/webrtc/assets"));
@@ -295,9 +304,6 @@ class WebRtcServer : public virtual CommandSource,
   }
 
   Result<void> ResultSetup() override {
-    CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &client_socket_,
-                                   &host_socket_),
-              client_socket_->StrError());
     if (config_.vm_manager() == vm_manager::CrosvmManager::name()) {
       switches_server_ =
           CreateUnixInputServer(instance_.switches_socket_path());
@@ -314,9 +320,9 @@ class WebRtcServer : public virtual CommandSource,
   StreamerSockets& sockets_;
   KernelLogPipeProvider& log_pipe_provider_;
   const CustomActionConfigProvider& custom_action_config_;
+  ScreenRecorder& screen_recorder_;
   SharedFD kernel_log_events_pipe_;
   SharedFD client_socket_;
-  SharedFD host_socket_;
   SharedFD switches_server_;
 };
 
@@ -324,7 +330,7 @@ class WebRtcServer : public virtual CommandSource,
 
 fruit::Component<fruit::Required<const CuttlefishConfig, KernelLogPipeProvider,
                                  const CuttlefishConfig::InstanceSpecific,
-                                 const CustomActionConfigProvider>>
+                                 const CustomActionConfigProvider, ScreenRecorder>>
 launchStreamerComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, WebRtcServer>()
