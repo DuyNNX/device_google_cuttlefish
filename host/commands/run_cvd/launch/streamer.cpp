@@ -295,6 +295,11 @@ class WebRtcServer : public virtual CommandSource,
   }
 
   Result<void> ResultSetup() override {
+    auto record_screen_path = instance_.record_screen_socket_path();
+    host_socket_ = SharedFD::SocketLocalServer(record_screen_path.c_str(), false, SOCK_STREAM, 0666);
+    CF_EXPECTF(host_socket_->IsOpen(), "Error when opening launcher server: {}",
+               host_socket_->StrError());
+
     CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &client_socket_,
                                    &host_socket_),
               client_socket_->StrError());
