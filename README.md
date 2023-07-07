@@ -1,5 +1,7 @@
 # Cuttlefish Getting Started
 
+CL1
+
 ## Try Cuttlefish
 
 1. Make sure virtualization with KVM is available.
