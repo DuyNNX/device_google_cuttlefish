@@ -150,6 +150,16 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
       client->Write(&response, sizeof(response));
       break;
     }
+    case LauncherAction::kRecordStart: {
+      auto response = LauncherResponse::kSuccess;
+      client->Write(&response, sizeof(response));
+      break;
+    }
+    case LauncherAction::kRecordStop: {
+      auto response = LauncherResponse::kSuccess;
+      client->Write(&response, sizeof(response));
+      break;
+    }
     case LauncherAction::kPowerwash: {
       LOG(INFO) << "Received a Powerwash request from the monitor socket";
       const auto& disks = instance_.virtual_disk_paths();

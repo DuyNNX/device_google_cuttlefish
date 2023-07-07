@@ -61,6 +61,7 @@ DEFINE_bool(write_virtio_input, true,
             "Whether to send input events in virtio format.");
 DEFINE_int32(audio_server_fd, -1, "An fd to listen on for audio frames");
 DEFINE_int32(camera_streamer_fd, -1, "An fd to send client camera frames");
+DEFINE_int32(record_screen_fd, -1, "An fd to receive screen recording commands.");
 DEFINE_string(client_dir, "webrtc", "Location of the client files");
 
 using cuttlefish::AudioHandler;
@@ -124,6 +125,9 @@ int main(int argc, char** argv) {
 
   cuttlefish::SharedFD control_socket = cuttlefish::SharedFD::Dup(FLAGS_command_fd);
   close(FLAGS_command_fd);
+
+  cuttlefish::SharedFD record_screen_control_socket = cuttlefish::SharedFD::Dup(FLAGS_record_screen_fd);
+  close(FLAGS_record_screen_fd);
 
   cuttlefish::InputSocketsConnectorBuilder inputs_builder(
       FLAGS_write_virtio_input ? cuttlefish::InputEventType::Virtio
@@ -331,9 +335,6 @@ int main(int argc, char** argv) {
   streamer->Register(operator_observer);
 
   std::thread control_thread([control_socket, &recording_manager]() {
-    if (!recording_manager) {
-      return;
-    }
     std::string message = "_";
     int read_ret;
     while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {
@@ -347,6 +348,23 @@ int main(int argc, char** argv) {
       }
     }
     LOG(DEBUG) << "control socket closed";
+  });
+
+  std::thread record_screen_control_thread([record_screen_control_socket, &recording_manager]() {
+    std::string message = "_";
+    int read_ret;
+    while ((read_ret = cuttlefish::ReadExact(record_screen_control_socket, &message)) > 0) {
+      LOG(VERBOSE) << "received record screen control message: " << message;
+      if (message[0] == 'R') {
+        recording_manager->Stop();
+      } else if (message[0] == 'P') {
+        recording_manager->Stop();
+        LOG(INFO) << "Finalized screen recording.";
+        message = "Y";
+        cuttlefish::WriteAll(record_screen_control_socket, message);
+      }
+    }
+    LOG(DEBUG) << "record screen control socket closed";
   });
 
   if (audio_handler) {

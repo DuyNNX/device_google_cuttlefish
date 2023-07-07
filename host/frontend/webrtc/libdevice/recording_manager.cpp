@@ -63,11 +63,10 @@ void RecordingManager::Start() {
   std::string  recording_path = recording_directory_ + "recording_" + instance_name_ + "_" +
                                 std::to_string(recording_time) + ".webm";
   local_recorder_ = LocalRecorder::Create(recording_path);
+  LOG(INFO) << "Recording to: " << recording_path;
   CHECK(local_recorder_) << "Could not create local recorder";
 
-  LOG(INFO) << "!!!!!!! before recorder";
   local_recorder_->AddDisplay(width_, height_, video_);
-  LOG(INFO) << "!!!!!!! after recorder";
 }
 
 void RecordingManager::Stop() {

@@ -57,6 +57,8 @@ enum class LauncherAction : char {
   kExtended = 'A',  ///< expect additional information to follow
   kPowerwash = 'P',
   kRestart = 'R',
+  kRecordStop = 'O',
+  kRecordStart = 'V',
   kStatus = 'I',
   kStop = 'X',
 };

@@ -268,6 +268,7 @@ class WebRtcServer : public virtual CommandSource,
     // webrtc process when connecting to the websocket, so it shouldn't be an
     // issue most of the time.
     webrtc.AddParameter("--command_fd=", client_socket_);
+    webrtc.AddParameter("--record_screen_command_fd=", record_screen_client_socket_);
     webrtc.AddParameter("-kernel_log_events_fd=", kernel_log_events_pipe_);
     webrtc.AddParameter("-client_dir=",
                         DefaultHostArtifactsPath("usr/share/webrtc/assets"));
@@ -298,6 +299,9 @@ class WebRtcServer : public virtual CommandSource,
     CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &client_socket_,
                                    &host_socket_),
               client_socket_->StrError());
+    CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &record_screen_client_socket_,
+                                   &host_socket_),
+              record_screen_client_socket_->StrError());
     if (config_.vm_manager() == vm_manager::CrosvmManager::name()) {
       switches_server_ =
           CreateUnixInputServer(instance_.switches_socket_path());
@@ -316,6 +320,7 @@ class WebRtcServer : public virtual CommandSource,
   const CustomActionConfigProvider& custom_action_config_;
   SharedFD kernel_log_events_pipe_;
   SharedFD client_socket_;
+  SharedFD record_screen_client_socket_;
   SharedFD host_socket_;
   SharedFD switches_server_;
 };
