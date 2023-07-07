@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91cd481_2f781b65",
+        "filename": "host/commands/control_env_proxy_server/control_env_proxy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-07T03:29:10Z",
+      "side": 1,
+      "message": "@jeongik@google.com I\u0027ve just thought about your suggestion that constructing structured message, like field1 for service_name and field2 for method name.\n\nI agree with your suggestion as the final solution since it can restrict undefined behavior of the users. However, I\u0027m still worried if wrong-defined structure may cause compatibility issue.. Though it could be definitely fixed due to the trait of protobuf, but it\u0027ll cause extra code complexity because of aligning it.\n\nSo, how about keeping this RPC request as the interim solution, implementing gRPC rest api based on this RPC method, and supporting your suggestion after that?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "8cd762dfbee7335c54eb932839dadbb641e147db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
