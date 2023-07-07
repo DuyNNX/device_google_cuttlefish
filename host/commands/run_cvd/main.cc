@@ -146,6 +146,7 @@ fruit::Component<> runCvdComponent(
       .install(VehicleHalServerComponent)
       .install(WmediumdServerComponent)
       .install(launchModemComponent)
+      .install(launchScreenRecorderComponent)
       .install(launchStreamerComponent)
       .install(serverLoopComponent)
       .install(validationComponent)

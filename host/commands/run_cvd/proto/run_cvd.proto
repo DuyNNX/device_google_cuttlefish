@@ -22,8 +22,18 @@ message ExtendedLauncherAction {
   oneof actions {
     Suspend suspend = 5;
     Resume resume = 6;
+    RecordScreen record_screen = 7;
   }
   string verbosity = 20;
 }
 message Suspend {}
 message Resume {}
+message RecordScreen {
+  enum Operation {
+    UNDEFINED = 0;
+    START = 1;
+    STOP = 2;
+  }
+
+  Operation op = 1;
+}

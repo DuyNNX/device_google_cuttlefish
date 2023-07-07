@@ -37,6 +37,7 @@ cc_binary {
         "launch/echo_server.cpp",
         "launch/root_canal.cpp",
         "launch/pica.cpp",
+        "launch/screen_recorder_impl.cpp",
         "launch/secure_env.cpp",
         "launch/streamer.cpp",
         "launch/tombstone_receiver.cpp",

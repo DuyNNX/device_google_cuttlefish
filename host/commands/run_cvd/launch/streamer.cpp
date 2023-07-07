@@ -191,12 +191,14 @@ class WebRtcServer : public virtual CommandSource,
                       const CuttlefishConfig::InstanceSpecific& instance,
                       StreamerSockets& sockets,
                       KernelLogPipeProvider& log_pipe_provider,
-                      const CustomActionConfigProvider& custom_action_config))
+                      const CustomActionConfigProvider& custom_action_config,
+                      ScreenRecorder& screen_recorder))
       : config_(config),
         instance_(instance),
         sockets_(sockets),
         log_pipe_provider_(log_pipe_provider),
-        custom_action_config_(custom_action_config) {}
+        custom_action_config_(custom_action_config),
+        screen_recorder_(screen_recorder) {}
   // DiagnosticInformation
   std::vector<std::string> Diagnostics() const override {
     if (!Enabled() ||
@@ -297,7 +299,8 @@ class WebRtcServer : public virtual CommandSource,
   Result<void> ResultSetup() override {
     CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &client_socket_,
                                    &host_socket_),
-              client_socket_->StrError());
+    client_socket_->StrError());
+    screen_recorder_.SetRecordingManagerSocket(host_socket_);
     if (config_.vm_manager() == vm_manager::CrosvmManager::name()) {
       switches_server_ =
           CreateUnixInputServer(instance_.switches_socket_path());
@@ -314,6 +317,7 @@ class WebRtcServer : public virtual CommandSource,
   StreamerSockets& sockets_;
   KernelLogPipeProvider& log_pipe_provider_;
   const CustomActionConfigProvider& custom_action_config_;
+  ScreenRecorder& screen_recorder_;
   SharedFD kernel_log_events_pipe_;
   SharedFD client_socket_;
   SharedFD host_socket_;
@@ -324,7 +328,7 @@ class WebRtcServer : public virtual CommandSource,
 
 fruit::Component<fruit::Required<const CuttlefishConfig, KernelLogPipeProvider,
                                  const CuttlefishConfig::InstanceSpecific,
-                                 const CustomActionConfigProvider>>
+                                 const CustomActionConfigProvider, ScreenRecorder>>
 launchStreamerComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, WebRtcServer>()
