@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 #include "host/frontend/webrtc/libdevice/recording_manager.h"
 
 #include "common/libs/fs/shared_fd.h"
@@ -38,7 +39,7 @@ RecordingManager::RecordingManager() {
   auto cvd_config = cuttlefish::CuttlefishConfig::Get();
   auto instance = cvd_config->ForDefaultInstance();
   instance_name_ = instance.instance_name();
-  recording_status_ = instance.record_screen();
+  recording_status_ = true;// instance.record_screen();
   recording_directory_ = instance.PerInstancePath("recording/");
 }
 
@@ -63,11 +64,10 @@ void RecordingManager::Start() {
   std::string  recording_path = recording_directory_ + "recording_" + instance_name_ + "_" +
                                 std::to_string(recording_time) + ".webm";
   local_recorder_ = LocalRecorder::Create(recording_path);
+  LOG(INFO) << "Recording to: " << recording_path;
   CHECK(local_recorder_) << "Could not create local recorder";
 
-  LOG(INFO) << "!!!!!!! before recorder";
   local_recorder_->AddDisplay(width_, height_, video_);
-  LOG(INFO) << "!!!!!!! after recorder";
 }
 
 void RecordingManager::Stop() {

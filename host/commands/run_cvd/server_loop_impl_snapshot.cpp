@@ -20,6 +20,7 @@
 
 #include <android-base/file.h>
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
@@ -57,6 +58,11 @@ Result<void> ServerLoopImpl::HandleExtended(
     case ExtendedActionType::kResume: {
       LOG(DEBUG) << "Run_cvd received resume request.";
       CF_EXPECT(HandleResume(action_info.serialized_data, client));
+      return {};
+    }
+    case ExtendedActionType::kRecordScreen: {
+      LOG(DEBUG) << "Run_cvd received screen record.";
+      CF_EXPECT(HandleRecordScreen(action_info.serialized_data, client));
       return {};
     }
     default:
@@ -134,7 +140,7 @@ Result<void> ServerLoopImpl::HandleSuspend(const std::string& serialized_data,
   LOG(INFO) << "Suspend host is not yet implemented.";
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
-               "Failed to wrote the suspend response.");
+               "Failed to write the suspend response.");
   return {};
 }
 
@@ -151,9 +157,49 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   LOG(INFO) << "Resuming host is not yet implemented.";
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
-               "Failed to wrote the suspend response.");
+               "Failed to write the suspend response.");
   return {};
 }
 
+Result<void> ServerLoopImpl::RecordScreen() {
+  SharedFD command_socket = screen_recorder_.GetRecordingManagerHostSocket();
+  LOG(INFO) << "Screen recording manager socket received.";
+  CF_EXPECTF(command_socket->IsOpen(), "Error when opening launcher server: {}",
+             command_socket->StrError());
+  LOG(INFO) << "Screen recording manager socket is open.";
+  struct timeval timeout;
+  timeout.tv_sec = 3;
+  timeout.tv_usec = 0;
+  CHECK(command_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout,
+                                    sizeof(timeout)) == 0)
+          << "Could not set receive timeout";
+  WriteAll(command_socket, "C");
+  WriteAll(command_socket, "Z");
+  WriteAll(command_socket, "Y");
+  WriteAll(command_socket, "Z");
+  LOG(INFO) << "All commands send.";
+  char response[1];
+  int read_ret = command_socket->Read(response, sizeof(response));
+  LOG(INFO) << "Response is " << read_ret;
+  LOG(INFO) << "Screen commands finished.";
+  return {};
+}
+
+Result<void> ServerLoopImpl::HandleRecordScreen(const std::string& serialized_data,
+                                          const SharedFD& client) {
+  LOG(INFO) << "Handling record sccreen request.";
+  run_cvd::ExtendedLauncherAction extended_action;
+  CF_EXPECT(extended_action.ParseFromString(serialized_data),
+            "Failed to load ExtendedLauncherAction proto.");
+  CF_EXPECT_EQ(extended_action.actions_case(),
+               run_cvd::ExtendedLauncherAction::ActionsCase::kRecordScreen);
+  LOG(INFO) << "Record screen request processing.";
+  CF_EXPECT(screen_recorder_.StopRecording());
+  //CF_EXPECT(RecordScreen());
+  auto response = LauncherResponse::kSuccess;
+  CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
+               "Failed to write the screen record response.");
+  return {};
+}
 }  // namespace run_cvd_impl
 }  // namespace cuttlefish
