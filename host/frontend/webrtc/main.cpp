@@ -331,20 +331,21 @@ int main(int argc, char** argv) {
   streamer->Register(operator_observer);
 
   std::thread control_thread([control_socket, &recording_manager]() {
-    if (!recording_manager) {
-      return;
-    }
     std::string message = "_";
     int read_ret;
+    LOG(INFO) << "Ready to receive controlling commands.";
     while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {
       LOG(VERBOSE) << "received control message: " << message;
-      if (message[0] == 'C') {
+      if (message[0] == 'Z') {
+        LOG(INFO) << "Stopped recording screen.";
+        recording_manager->Stop();
+      } else if (message[0] == 'C') {
         LOG(DEBUG) << "Finalizing screen recording...";
         recording_manager->Stop();
         LOG(INFO) << "Finalized screen recording.";
-        message = "Y";
-        cuttlefish::WriteAll(control_socket, message);
       }
+      message = "Y";
+      cuttlefish::WriteAll(control_socket, message);
     }
     LOG(DEBUG) << "control socket closed";
   });
