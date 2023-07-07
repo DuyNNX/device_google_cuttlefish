@@ -59,6 +59,11 @@ Result<void> ServerLoopImpl::HandleExtended(
       CF_EXPECT(HandleResume(action_info.serialized_data, client));
       return {};
     }
+    case ExtendedActionType::kRecordScreen: {
+      LOG(DEBUG) << "Run_cvd received screen record.";
+      CF_EXPECT(HandleRecordScreen(action_info.serialized_data, client));
+      return {};
+    }
     default:
       return CF_ERR("Unsupported ExtendedActionType");
   }
@@ -134,7 +139,7 @@ Result<void> ServerLoopImpl::HandleSuspend(const std::string& serialized_data,
   LOG(INFO) << "Suspend host is not yet implemented.";
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
-               "Failed to wrote the suspend response.");
+               "Failed to write the suspend response.");
   return {};
 }
 
@@ -151,9 +156,27 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   LOG(INFO) << "Resuming host is not yet implemented.";
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
-               "Failed to wrote the suspend response.");
+               "Failed to write the suspend response.");
   return {};
 }
 
+Result<void> ServerLoopImpl::RecordScreen() {
+  return {};
+}
+
+Result<void> ServerLoopImpl::HandleRecordScreen(const std::string& serialized_data,
+                                          const SharedFD& client) {
+  LOG(INFO) << "Handling record sccreen request.";
+  run_cvd::ExtendedLauncherAction extended_action;
+  CF_EXPECT(extended_action.ParseFromString(serialized_data),
+            "Failed to load ExtendedLauncherAction proto.");
+  CF_EXPECT_EQ(extended_action.actions_case(),
+               run_cvd::ExtendedLauncherAction::ActionsCase::kRecordScreen);
+  LOG(INFO) << "Record screen request processing.";
+  auto response = LauncherResponse::kSuccess;
+  CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
+               "Failed to write the screen record response.");
+  return {};
+}
 }  // namespace run_cvd_impl
 }  // namespace cuttlefish
