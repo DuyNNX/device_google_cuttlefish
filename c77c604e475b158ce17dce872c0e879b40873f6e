@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8caa7be3_2d0f2a18",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-07T20:10:08Z",
+      "side": 1,
+      "message": "This should use ExtendedActionType instead.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 67
+      },
+      "revId": "c77c604e475b158ce17dce872c0e879b40873f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc60b14_98b8cce1",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-07T20:10:08Z",
+      "side": 1,
+      "message": "All of the changes in this file were just copied and untested/thoughtless.",
+      "range": {
+        "startLine": 302,
+        "startChar": 24,
+        "endLine": 302,
+        "endChar": 34
+      },
+      "revId": "c77c604e475b158ce17dce872c0e879b40873f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
