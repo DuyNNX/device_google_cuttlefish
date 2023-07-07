@@ -136,6 +136,8 @@ on late-fs && property:ro.debuggable=1
     chmod 0755 /sys/kernel/tracing
     chmod 0755 /sys/kernel/debug/tracing
 
+    start seriallogging
+
 on post-fs-data
     mark_post_data
 
@@ -197,3 +199,8 @@ service console /system/bin/sh
     seclabel u:r:shell:s0
     setenv HOSTNAME console
 
+service seriallogging /system/bin/logcat -b all -v threadtime -f /dev/hvc2 *:V
+    class main
+    user logd
+    group root logd
+    seclabel u:r:logpersist:s0
