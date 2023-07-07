@@ -134,7 +134,6 @@ class StreamerSockets : public virtual SetupFeature {
     }
     rotary_server_ =
         CreateUnixInputServer(instance_.rotary_socket_path());
-
     CF_EXPECT(rotary_server_->IsOpen(), rotary_server_->StrError());
     keyboard_server_ = CreateUnixInputServer(instance_.keyboard_socket_path());
     CF_EXPECT(keyboard_server_->IsOpen(), keyboard_server_->StrError());
@@ -295,6 +294,11 @@ class WebRtcServer : public virtual CommandSource,
   }
 
   Result<void> ResultSetup() override {
+    auto record_screen_path = instance_.record_screen_socket_path();
+    host_socket_ = SharedFD::SocketLocalServer(record_screen_path.c_str(), false, SOCK_STREAM, 0666);
+    CF_EXPECTF(host_socket_->IsOpen(), "Error when opening launcher server: {}",
+               host_socket_->StrError());
+
     CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &client_socket_,
                                    &host_socket_),
               client_socket_->StrError());
@@ -316,8 +320,8 @@ class WebRtcServer : public virtual CommandSource,
   const CustomActionConfigProvider& custom_action_config_;
   SharedFD kernel_log_events_pipe_;
   SharedFD client_socket_;
-  SharedFD host_socket_;
   SharedFD switches_server_;
+  SharedFD host_socket_;
 };
 
 }  // namespace

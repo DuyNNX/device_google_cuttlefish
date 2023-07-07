@@ -331,9 +331,6 @@ int main(int argc, char** argv) {
   streamer->Register(operator_observer);
 
   std::thread control_thread([control_socket, &recording_manager]() {
-    if (!recording_manager) {
-      return;
-    }
     std::string message = "_";
     int read_ret;
     while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {

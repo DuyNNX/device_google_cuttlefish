@@ -47,7 +47,7 @@ public:
 
 private:
   std::unique_ptr<cuttlefish::webrtc_streaming::LocalRecorder> local_recorder_;
-  std::atomic_bool recording_status_;
+  bool recording_status_;
   std::string recording_directory_;
   std::string instance_name_;
   size_t width_;
