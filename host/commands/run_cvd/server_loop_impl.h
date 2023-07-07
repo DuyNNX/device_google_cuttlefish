@@ -25,6 +25,7 @@
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/run_cvd/launch/screen_recorder.h"
 #include "host/commands/run_cvd/process_monitor.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/commands/run_cvd/server_loop.h"
@@ -42,7 +43,8 @@ class ServerLoopImpl : public ServerLoop,
                        public LateInjected {
  public:
   INJECT(ServerLoopImpl(const CuttlefishConfig& config,
-                        const CuttlefishConfig::InstanceSpecific& instance));
+                        const CuttlefishConfig::InstanceSpecific& instance,
+                        ScreenRecorder));
 
   Result<void> LateInject(fruit::Injector<>& injector) override;
 
@@ -62,6 +64,8 @@ class ServerLoopImpl : public ServerLoop,
                              const SharedFD& client);
   Result<void> HandleResume(const std::string& serialized_data,
                             const SharedFD& client);
+  Result<void> HandleRecordScreen(const std::string& serialized_data,
+                             const SharedFD& client);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,
@@ -85,6 +89,7 @@ class ServerLoopImpl : public ServerLoop,
   SharedFD server_;
   // mapping from the name of vm_manager to control_sock path
   std::unordered_map<std::string, std::string> vm_name_to_control_sock_;
+  ScreenRecorder screen_recorder_;
 };
 
 }  // namespace run_cvd_impl

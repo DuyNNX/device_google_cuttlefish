@@ -112,12 +112,14 @@ class InstanceLifecycle : public LateInjected {
 fruit::Component<> runCvdComponent(
     const CuttlefishConfig* config,
     const CuttlefishConfig::InstanceSpecific* instance) {
+  ScreenRecorder* recorder = new ScreenRecorder();
   return fruit::createComponent()
       .addMultibinding<DiagnosticInformation, CuttlefishEnvironment>()
       .addMultibinding<InstanceLifecycle, InstanceLifecycle>()
       .addMultibinding<LateInjected, InstanceLifecycle>()
       .bindInstance(*config)
       .bindInstance(*instance)
+      .bindInstance(*recorder)
       .install(AdbConfigComponent)
       .install(AdbConfigFragmentComponent)
       .install(FastbootConfigComponent)
@@ -146,6 +148,7 @@ fruit::Component<> runCvdComponent(
       .install(VehicleHalServerComponent)
       .install(WmediumdServerComponent)
       .install(launchModemComponent)
+      //.install(launchScreenRecorderComponent)
       .install(launchStreamerComponent)
       .install(serverLoopComponent)
       .install(validationComponent)

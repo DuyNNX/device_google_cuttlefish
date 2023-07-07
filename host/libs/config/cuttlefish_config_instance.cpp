@@ -1055,6 +1055,11 @@ std::string CuttlefishConfig::InstanceSpecific::launcher_monitor_socket_path()
   return AbsolutePath(PerInstanceUdsPath("launcher_monitor.sock"));
 }
 
+std::string CuttlefishConfig::InstanceSpecific::record_screen_socket_path()
+    const {
+  return AbsolutePath(PerInstanceUdsPath("record_screen.sock"));
+}
+
 static constexpr char kModemSimulatorPorts[] = "modem_simulator_ports";
 std::string CuttlefishConfig::InstanceSpecific::modem_simulator_ports() const {
   return (*Dictionary())[kModemSimulatorPorts].asString();
