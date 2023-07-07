@@ -50,3 +50,4 @@ SYSTEM_DLKM_SRC ?= $(KERNEL_MODULES_PATH)
 -include device/google/cuttlefish/shared/identity/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+-include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
