@@ -16,6 +16,24 @@
       "message": "After this CL, I don\u0027t see anything that returns non-zero value now. Could this be `Result\u003cvoid\u003e` and could we change the caller accordingly?",
       "revId": "8133c5aa1802f03b39fc5468c3a1db4b98dbefd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a34e7e3_14338502",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-07T22:13:01Z",
+      "side": 1,
+      "message": "There\u0027s another case below for the `--help` flag handling.\n\n```\n  if (help || help_str !\u003d \"\") {\n    LOG(WARNING) \u003c\u003c \"TODO(schuffelen): Implement `--help` for assemble_cvd.\";\n    LOG(WARNING) \u003c\u003c \"In the meantime, call `launch_cvd --help`\";\n    return 1;\n  }\n```\nI\u0027ve also replaced the call below with `std::exit(1)` to return a number instead.",
+      "parentUuid": "e367afe0_87a2b38d",
+      "revId": "8133c5aa1802f03b39fc5468c3a1db4b98dbefd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
