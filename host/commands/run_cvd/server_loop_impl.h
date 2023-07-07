@@ -62,6 +62,8 @@ class ServerLoopImpl : public ServerLoop,
                              const SharedFD& client);
   Result<void> HandleResume(const std::string& serialized_data,
                             const SharedFD& client);
+  Result<void> HandleRecordScreen(const std::string& serialized_data,
+                             const SharedFD& client);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,
@@ -75,6 +77,7 @@ class ServerLoopImpl : public ServerLoop,
                                 const std::string& output_overlay_path);
   Result<void> SuspendGuest();
   Result<void> ResumeGuest();
+  Result<void> RecordScreen();
 
   static std::unordered_map<std::string, std::string>
   InitializeVmToControlSockPath(const CuttlefishConfig::InstanceSpecific&);
