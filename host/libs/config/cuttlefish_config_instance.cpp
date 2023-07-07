@@ -777,15 +777,6 @@ void CuttlefishConfig::MutableInstanceSpecific::set_enable_bootanimation(
   (*Dictionary())[kEnableBootAnimation] = enable_bootanimation;
 }
 
-static constexpr char kRecordScreen[] = "record_screen";
-void CuttlefishConfig::MutableInstanceSpecific::set_record_screen(
-    bool record_screen) {
-  (*Dictionary())[kRecordScreen] = record_screen;
-}
-bool CuttlefishConfig::InstanceSpecific::record_screen() const {
-  return (*Dictionary())[kRecordScreen].asBool();
-}
-
 static constexpr char kGem5DebugFile[] = "gem5_debug_file";
 std::string CuttlefishConfig::InstanceSpecific::gem5_debug_file() const {
   return (*Dictionary())[kGem5DebugFile].asString();
@@ -1053,6 +1044,11 @@ std::string CuttlefishConfig::InstanceSpecific::logcat_path() const {
 std::string CuttlefishConfig::InstanceSpecific::launcher_monitor_socket_path()
     const {
   return AbsolutePath(PerInstanceUdsPath("launcher_monitor.sock"));
+}
+
+std::string CuttlefishConfig::InstanceSpecific::record_screen_socket_path()
+    const {
+  return AbsolutePath(PerInstanceUdsPath("record_screen.sock"));
 }
 
 static constexpr char kModemSimulatorPorts[] = "modem_simulator_ports";

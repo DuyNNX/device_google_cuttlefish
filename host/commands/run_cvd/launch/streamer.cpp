@@ -104,6 +104,7 @@ class StreamerSockets : public virtual SetupFeature {
       }
     }
     cmd.AddParameter("-rotary_fd=", rotary_server_);
+    cmd.AddParameter("-record_screen_fd=", record_screen_server_);
     cmd.AddParameter("-keyboard_fd=", keyboard_server_);
     cmd.AddParameter("-frame_server_fd=", frames_server_);
     if (instance_.enable_audio()) {
@@ -134,10 +135,15 @@ class StreamerSockets : public virtual SetupFeature {
     }
     rotary_server_ =
         CreateUnixInputServer(instance_.rotary_socket_path());
-
     CF_EXPECT(rotary_server_->IsOpen(), rotary_server_->StrError());
     keyboard_server_ = CreateUnixInputServer(instance_.keyboard_socket_path());
     CF_EXPECT(keyboard_server_->IsOpen(), keyboard_server_->StrError());
+
+
+    auto record_screen_path = instance_.record_screen_socket_path();
+    record_screen_server_ = SharedFD::SocketLocalServer(record_screen_path.c_str(), false, SOCK_STREAM, 0666);
+    CF_EXPECTF(record_screen_server_->IsOpen(), "Error when opening launcher server: {}",
+               record_screen_server_->StrError());
 
     frames_server_ = CreateUnixInputServer(instance_.frames_socket_path());
     CF_EXPECT(frames_server_->IsOpen(), frames_server_->StrError());
@@ -176,6 +182,7 @@ class StreamerSockets : public virtual SetupFeature {
   const CuttlefishConfig::InstanceSpecific& instance_;
   std::vector<SharedFD> touch_servers_;
   SharedFD rotary_server_;
+  SharedFD record_screen_server_;
   SharedFD keyboard_server_;
   SharedFD frames_server_;
   SharedFD audio_server_;
@@ -268,6 +275,7 @@ class WebRtcServer : public virtual CommandSource,
     // webrtc process when connecting to the websocket, so it shouldn't be an
     // issue most of the time.
     webrtc.AddParameter("--command_fd=", client_socket_);
+ //   webrtc.AddParameter("--record_screen_command_fd=", record_screen_client_socket_);
     webrtc.AddParameter("-kernel_log_events_fd=", kernel_log_events_pipe_);
     webrtc.AddParameter("-client_dir=",
                         DefaultHostArtifactsPath("usr/share/webrtc/assets"));
@@ -298,6 +306,9 @@ class WebRtcServer : public virtual CommandSource,
     CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &client_socket_,
                                    &host_socket_),
               client_socket_->StrError());
+//    CF_EXPECT(SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &record_screen_client_socket_,
+//                                   &host_socket_),
+//              record_screen_client_socket_->StrError());
     if (config_.vm_manager() == vm_manager::CrosvmManager::name()) {
       switches_server_ =
           CreateUnixInputServer(instance_.switches_socket_path());
@@ -316,6 +327,7 @@ class WebRtcServer : public virtual CommandSource,
   const CustomActionConfigProvider& custom_action_config_;
   SharedFD kernel_log_events_pipe_;
   SharedFD client_socket_;
+  //SharedFD record_screen_client_socket_;
   SharedFD host_socket_;
   SharedFD switches_server_;
 };
