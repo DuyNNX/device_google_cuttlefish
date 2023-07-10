@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7419775_41612579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-07-10T14:22:03Z",
+      "side": 1,
+      "message": "This CL is blocking https://r.android.com/2631053 due to a merge conflict from AOSP to internal. \n\nJooyung, can we merge this into AOSP?",
+      "revId": "682dd689d71a198814429038497a2262d34a2651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
