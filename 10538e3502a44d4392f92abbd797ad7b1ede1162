@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a72b467_271abc4a",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-10T21:03:37Z",
+      "side": 1,
+      "message": "It\u0027s probably fine fine because between calls it\u0027s mostly important that handles aren\u0027t used incorrectly which is managed by `ReserveSlot()`, but it doesn\u0027t hurt here to add here anyway.",
+      "parentUuid": "fcaf8054_1e90b3be",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c50a00ae_808c159f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-10T07:08:10Z",
       "side": 1,
       "message": "super-nit: is this needed? The header has to include `\u003cmutex\u003e` anyhow.",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91ed89c_c9605703",
+        "filename": "host/commands/secure_env/tpm_resource_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-10T21:03:37Z",
+      "side": 1,
+      "message": "From [the style guide](https://google.github.io/styleguide/cppguide.html#Include_What_You_Use)\n\n\u003e If a source or header file refers to a symbol defined elsewhere, the file should directly include a header file which properly intends to provide a declaration or definition of that symbol. It should not include header files for any other reason.\n\u003e\n\u003e Do not rely on transitive inclusions. This allows people to remove no-longer-needed `#include` statements from their headers without breaking clients. This also applies to related headers - `foo.cc` should include `bar.h` if it uses a symbol from it even if `foo.h` includes `bar.h`.",
+      "parentUuid": "c50a00ae_808c159f",
       "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0735a5e_85b8e51d",
+        "filename": "host/commands/secure_env/tpm_resource_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-10T21:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfdecd42_4f22ffa4",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d44702b7_40c471cd",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-07-10T07:08:10Z",
       "side": 1,
       "message": "nit: dangling comment",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9433e3_7c30d6b9",
+        "filename": "host/commands/secure_env/tpm_resource_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-10T21:03:37Z",
+      "side": 1,
+      "message": "Good catch, removed.",
+      "parentUuid": "d44702b7_40c471cd",
       "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
