@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3c07e0_111ed9ae",
+        "filename": "host/commands/cvd/server_command/version.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-10T14:07:07Z",
+      "side": 1,
+      "message": "`cvd version` doesn\u0027t take long time. Everything seems to be memory operations within the same process and thread. I think `cvd version` may not need interrupt.",
+      "revId": "0f3441fa68ac52a4daa56bb7ab163c8856a8fb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
