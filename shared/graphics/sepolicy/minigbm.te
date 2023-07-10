@@ -1,0 +1,21 @@
+# audit2allow
+
+type vendor_minigbm_debug_prop, property_type, vendor_property_type, vendor_public_property_type;
+
+allow bootanim vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow hal_graphics_allocator_default vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow hal_graphics_composer_default vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow mediaswcodec vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow platform_app vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow priv_app vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow surfaceflinger vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow system_app vendor_minigbm_debug_prop:file { getattr map open read };
+
+allow system_server vendor_minigbm_debug_prop:file { getattr map open read };
