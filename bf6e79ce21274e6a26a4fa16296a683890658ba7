@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9e6076_4424c126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031448
+      },
+      "writtenOn": "2023-07-10T18:12:39Z",
+      "side": 1,
+      "message": "Added SELinux policy changes as suggested by audit2allow tool for the minigbm upstream-main merge CL aosp/2606528.",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
