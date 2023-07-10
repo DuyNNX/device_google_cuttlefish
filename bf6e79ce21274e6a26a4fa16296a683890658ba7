@@ -51,6 +51,24 @@
       "parentUuid": "fda7513d_5e8562da",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6ce8ba_6e4b6fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031448
+      },
+      "writtenOn": "2023-07-10T18:48:08Z",
+      "side": 1,
+      "message": "That is an excellent idea Jason. I\u0027ll do that once I get approval on these SELinux policy changes, because I just copy pasted the polices as suggested by audit2allow. So they may not be accurate.",
+      "parentUuid": "6fe56154_cebbc6bd",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
