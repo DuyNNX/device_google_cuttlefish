@@ -16,6 +16,24 @@
       "message": "This predicate looks to be the wrong way round!",
       "revId": "0edd3d97d693b7a24d20b16ca84081d10a571364",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda330cd_bff30735",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-10T12:43:53Z",
+      "side": 1,
+      "message": "Ooof, good catch, thanks for pointing that out Keir!",
+      "parentUuid": "094e1d53_ebe92c22",
+      "revId": "0edd3d97d693b7a24d20b16ca84081d10a571364",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
