@@ -33,6 +33,24 @@
       "message": "Created a new minigbm.te to avoid touching multiple app specific te files.",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe56154_cebbc6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-07-10T18:26:53Z",
+      "side": 1,
+      "message": "Should these be in somewhere like `external/minigbm/cros_gralloc/sepolicy` so that these files can be shared across all the devices that use minigbm?\n\nThen `device/google/cuttlefish/shared/graphics/BoardConfig.mk` could just do \n\n```\nBOARD_VENDOR_SEPOLICY_DIRS +\u003d external/minigbm/cros_gralloc/sepolicy\n```",
+      "parentUuid": "fda7513d_5e8562da",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
