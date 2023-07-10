@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231ed415_6a7a0ab4",
+        "filename": "host/commands/cvd/server_command/acloud_translator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-10T14:09:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. The operations in the handler is only memory operations that would be completed in a reasonably short amount of time. Also the `SubprocessWaiter` isn\u0027t used as we don\u0027t fork-and-exec anything here. Thus there seems to be nothing for the `SubprocessWaiter` to interrupt.",
+      "revId": "c4e2b763fc1d15f45a79b04c17f1e62fc37b1853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
