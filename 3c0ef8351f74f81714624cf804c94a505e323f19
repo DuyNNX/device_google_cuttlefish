@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73ec3ff_3e33b333",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-10T14:04:50Z",
+      "side": 1,
+      "message": "This CL added `SubprocessWaiter`, and it is not really used. The time consuming part might be in the `server_.Exec()`, and if that\u0027s not interruptible, interrupting this handler itself might not make much sense.",
+      "revId": "3c0ef8351f74f81714624cf804c94a505e323f19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca035ffd_232c00a5",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-10T14:04:50Z",
+      "side": 1,
+      "message": "If ever the control flow reaches here -- normally it shouldn\u0027t --, there\u0027s not much between this line and line 180/179. Thus, the type of lock should be `std::lock_guard`",
+      "revId": "3c0ef8351f74f81714624cf804c94a505e323f19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
