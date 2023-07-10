@@ -340,7 +340,7 @@ DEVICE_PACKAGE_OVERLAYS += $(LOCAL_AUDIO_DEVICE_PACKAGE_OVERLAYS)
 # BiometricsFingerprint HAL (AIDL)
 #
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.example
+    com.android.hardware.biometrics.fingerprint.virtual
 
 #
 # Contexthub HAL
