@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcaf8054_1e90b3be",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-07-10T07:08:10Z",
+      "side": 1,
+      "message": "This drops and re-acquires the lock between the various `Esys_*` calls -- better/safer to have a `EsysLock locked_esys \u003d resource_manager.Esys();` local variable that\u0027s used throughout?",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50a00ae_808c159f",
+        "filename": "host/commands/secure_env/tpm_resource_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-07-10T07:08:10Z",
+      "side": 1,
+      "message": "super-nit: is this needed? The header has to include `\u003cmutex\u003e` anyhow.",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62ffe4f_aa411492",
+        "filename": "host/commands/secure_env/tpm_resource_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-07-10T07:08:10Z",
+      "side": 1,
+      "message": "Maybe move this to the header file for better chance of inlining?",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdecd42_4f22ffa4",
+        "filename": "host/commands/secure_env/tpm_resource_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-07-10T07:08:10Z",
+      "side": 1,
+      "message": "It\u0027s implied by the type name, but maybe add a comment here so it\u0027s clearer to callers that the return value holds a lock?",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44702b7_40c471cd",
+        "filename": "host/commands/secure_env/tpm_resource_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-07-10T07:08:10Z",
+      "side": 1,
+      "message": "nit: dangling comment",
+      "revId": "10538e3502a44d4392f92abbd797ad7b1ede1162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
