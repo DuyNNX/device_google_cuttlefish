@@ -104,6 +104,24 @@
       "parentUuid": "54619465_85caf298",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7741faa4_0d799de3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-11T19:02:40Z",
+      "side": 1,
+      "message": "If you aren\u0027t using the property and just need to fix the denial, I would prefer dontaudit for now and we can revisit it later.",
+      "parentUuid": "c0671600_54295f3b",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
