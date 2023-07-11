@@ -21,12 +21,15 @@
 #include <vector>
 
 #include <fruit/fruit.h>
+#include <gflags/gflags.h>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
+
+DEFINE_bool(assume_adbd_started, false, "don't wait for adbd start message in kernel log");
 
 namespace cuttlefish {
 namespace {
@@ -145,8 +148,10 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
        * instance.adb_host_port()
        *
        */
-      adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
-      adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+      if (!FLAGS_assume_adbd_started) {
+        adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
+        adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+      }
       adb_tunnel.AddParameter("--server_type=tcp");
       adb_tunnel.AddParameter("--server_fd=", tcp_server_);
       adb_tunnel.AddParameter("--client_type=vsock");
@@ -166,8 +171,10 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
        * should be therefore tcp, and the port should differ from instance to
        * instance and be equal to instance.adb_host_port()
        */
-      adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
-      adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+      if (!FLAGS_assume_adbd_started) {
+        adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
+        adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+      }
       adb_tunnel.AddParameter("--server_type=tcp");
       adb_tunnel.AddParameter("--server_fd=", tcp_server_);
       adb_tunnel.AddParameter("--client_type=vsock");
