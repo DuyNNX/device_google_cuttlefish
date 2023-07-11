@@ -254,7 +254,13 @@ class WebRtcServer : public virtual CommandSource,
                  : StopperResult::kStopFailure;
     };
 
+    // cvd 는 group 가지고 있음 --> launch cvd로 보내기 --> webrtc로 보내기
     Command webrtc(WebRtcBinary(), stopper);
+
+    // FIXME: pass group id from config or instance
+    std::string group_id = instance_.group_id();
+    webrtc.AddParameter("-group_id=", group_id);
+
     webrtc.UnsetFromEnvironment("http_proxy");
     sockets_.AppendCommandArguments(webrtc);
     if (config_.vm_manager() == vm_manager::CrosvmManager::name()) {

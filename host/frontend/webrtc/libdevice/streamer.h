@@ -42,6 +42,9 @@ class ClientHandler;
 struct StreamerConfig {
   // The id with which to register with the operator server.
   std::string device_id;
+
+  std::string group_id;
+
   // The port on which the client files are being served
   int client_files_port;
   ServerConfig operator_server;
