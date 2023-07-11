@@ -86,6 +86,24 @@
       "message": "This kind of change is messy.. the list of exceptions will grow over time. It\u0027s like gpu_access before we moved it to core sepolicy, where it can be maintained more effectively.\n\nWhat is this property and how important is it for a production Android device?",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0671600_54295f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031448
+      },
+      "writtenOn": "2023-07-11T13:32:37Z",
+      "side": 1,
+      "message": "There is a new Android properties helper routine being added upstream recently https://chromium-review.googlesource.com/c/chromiumos/platform/minigbm/+/4304961/23/drv_helpers.c. \n\n\nThat resulted in new SELinux denials being reported on CF target during pre-submit testing of upstream minigbm merge. I\u0027m not sure what was the intended or original usecase for that patch but we added a new debug property vendor.minigbm.debug to make use of it for debugging purpose https://chromium-review.googlesource.com/c/chromiumos/platform/minigbm/+/4630128",
+      "parentUuid": "54619465_85caf298",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
