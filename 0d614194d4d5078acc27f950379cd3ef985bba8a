@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fa7273_99001fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-11T22:00:25Z",
+      "side": 1,
+      "message": "This is great, the more of the codebase using `Result` to handle errors instead of `LOG` and boolean returns the better!",
+      "revId": "0d614194d4d5078acc27f950379cd3ef985bba8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
