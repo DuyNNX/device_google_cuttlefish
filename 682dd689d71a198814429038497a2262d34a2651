@@ -34,6 +34,24 @@
       "parentUuid": "c7419775_41612579",
       "revId": "682dd689d71a198814429038497a2262d34a2651",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25bfb27_851333db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-07-11T08:35:39Z",
+      "side": 1,
+      "message": "Understood. I\u0027ll split the biometrics change into internal and aosp then. Thanks!",
+      "parentUuid": "cb3056d2_fdefceb7",
+      "revId": "682dd689d71a198814429038497a2262d34a2651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
