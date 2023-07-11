@@ -45,6 +45,30 @@
       },
       "revId": "c77c604e475b158ce17dce872c0e879b40873f6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1665c6e_3cc143f1",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-11T17:17:29Z",
+      "side": 1,
+      "message": "Pretty sure this didn\u0027t work at least because of the reuse of host_socket_.",
+      "parentUuid": "9bc60b14_98b8cce1",
+      "range": {
+        "startLine": 302,
+        "startChar": 24,
+        "endLine": 302,
+        "endChar": 34
+      },
+      "revId": "c77c604e475b158ce17dce872c0e879b40873f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
