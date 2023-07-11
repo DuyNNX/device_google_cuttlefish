@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15c498f_66cd2c98",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2023-07-11T07:28:55Z",
+      "side": 1,
+      "message": "nit: add space",
+      "range": {
+        "startLine": 479,
+        "startChar": 50,
+        "endLine": 479,
+        "endChar": 51
+      },
+      "revId": "59d017f9f3b88b8c814aa971c76b9f6e5c40b907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
