@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a860ab23_0039bf82",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-11T17:55:59Z",
+      "side": 1,
+      "message": "super-nit for later across all these files: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f8835ef4d6a88bf575ea1cc6256db43157d4f7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
