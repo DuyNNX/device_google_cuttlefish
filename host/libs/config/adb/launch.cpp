@@ -21,12 +21,16 @@
 #include <vector>
 
 #include <fruit/fruit.h>
+#include <gflags/gflags.h>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
+
+DEFINE_bool(assume_adbd_started, false,
+            "don't wait for adbd start message in kernel log");
 
 namespace cuttlefish {
 namespace {
@@ -137,8 +141,14 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
       return commands;
     }
     Command adb_tunnel(SocketVsockProxyBinary());
-    adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
-    adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+    /* fmayle@ found out that when cuttlefish starts from the saved snapshot
+     * that was saved after ADBD start event, the socket_vsock_proxy must not
+     * wait for the AdbdStarted event.
+     */
+    if (!FLAGS_assume_adbd_started) {
+      adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
+      adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+    }
     adb_tunnel.AddParameter("--server_type=tcp");
     adb_tunnel.AddParameter("--server_fd=", tcp_server_);
 
@@ -161,9 +171,7 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
       adb_tunnel.AddParameter("--client_vsock_port=6520");
       adb_tunnel.AddParameter("--client_vsock_id=",
                               instance_.vsock_guest_cid());
-    }
-    if (helper_.VsockHalfTunnelEnabled()) {
-      Command adb_tunnel(SocketVsockProxyBinary());
+    } else {
       /*
        * This socket_vsock_proxy (a.k.a. sv proxy) runs on the host, and
        * cooperates with the adbd inside the guest. See this file:
