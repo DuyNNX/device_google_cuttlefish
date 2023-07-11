@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cf8385_014f1972",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-11T18:35:59Z",
+      "side": 1,
+      "message": "nit: can this not stay as `auto`?",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 22
+      },
+      "revId": "2d36b92a5b1fb57dfacead6aa38726ee014d167b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
