@@ -16,6 +16,24 @@
       "message": "This CL is blocking https://r.android.com/2631053 due to a merge conflict from AOSP to internal. \n\nJooyung, can we merge this into AOSP?",
       "revId": "682dd689d71a198814429038497a2262d34a2651",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3056d2_fdefceb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-07-11T08:05:19Z",
+      "side": 1,
+      "message": "Afaik, in AOSP, we don\u0027t have fingerprint vendor apex. \"virtual\" fingerprint HAL is not available in AOSP yet. Can you just in the internal master first?",
+      "parentUuid": "c7419775_41612579",
+      "revId": "682dd689d71a198814429038497a2262d34a2651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
