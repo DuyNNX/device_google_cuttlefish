@@ -33,6 +33,24 @@
       "message": "Internal: ag/23988580",
       "revId": "447b17f50d526f65dad8e624f5e0e7ef0552cff4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fa22fc_5ec35b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-11T01:41:52Z",
+      "side": 1,
+      "message": "Merged",
+      "parentUuid": "7960508d_2edb19ab",
+      "revId": "447b17f50d526f65dad8e624f5e0e7ef0552cff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
