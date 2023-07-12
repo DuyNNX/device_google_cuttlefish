@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3bffb2_550e4914",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-12T22:52:37Z",
+      "side": 0,
+      "message": "This one can probably be unlabeled. It should only be used by the kernel.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "af47043412e0017b57e3d01a7f3b03c7568b92e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9358e54_4d37b66e",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-12T22:52:37Z",
+      "side": 0,
+      "message": "You can probably leave this one here. It\u0027s used for the Android serial console, unrelated to logcat. I\u0027m not sure if it spawns on minidroid, or needs sepolicy, but if it does it should probably be separate.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "af47043412e0017b57e3d01a7f3b03c7568b92e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

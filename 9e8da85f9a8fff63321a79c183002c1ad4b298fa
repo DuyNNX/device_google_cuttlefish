@@ -16,6 +16,29 @@
       "message": "should we also share the seriallogging service definition in this case?",
       "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e244a651_73290a4c",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-12T22:52:37Z",
+      "side": 1,
+      "message": "\"seriallogging\" instead of \"minidroid\"?",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
