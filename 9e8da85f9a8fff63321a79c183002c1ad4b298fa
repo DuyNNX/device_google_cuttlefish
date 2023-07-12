@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "001a5b54_062dba12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-12T23:23:26Z",
+      "side": 1,
+      "message": "yep, a seriallogging.rc sgtm",
+      "parentUuid": "4c659419_b2b016e5",
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5a665fcf_c2765093",
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "is the suggestion to have a directory just for seriallogging policies? sgtm if so",
       "parentUuid": "e244a651_73290a4c",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025f9055_2189f05b",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-12T23:23:26Z",
+      "side": 1,
+      "message": "yes, assuming I\u0027m right about hvc1",
+      "parentUuid": "3dfe7a70_0d04ac81",
       "range": {
         "startLine": 20,
         "startChar": 24,
