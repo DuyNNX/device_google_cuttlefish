@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3491641_d9241c07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-12T23:00:19Z",
+      "side": 1,
+      "message": "Anyone have an opinion?\n\nI couldn\u0027t figure out how the \"seriallogging\" service in the normal CF shared/config/init.vendor.rc gets triggered, so someone will probably need to explain that to me before I could figure out how to unify them.",
+      "parentUuid": "66abc159_23167618",
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5a665fcf_c2765093",
