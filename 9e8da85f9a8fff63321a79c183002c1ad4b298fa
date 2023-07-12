@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c659419_b2b016e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-07-12T23:21:53Z",
+      "side": 1,
+      "message": "It sets \u0027class main\u0027, so it would be started when \u0027class_start main\u0027 is run, from system/core/rootdir/init.rc.\n\nClass membership doesn\u0027t always imply starting, but it does for several other classes, including \u0027hal\u0027.",
+      "parentUuid": "c3491641_d9241c07",
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5a665fcf_c2765093",
