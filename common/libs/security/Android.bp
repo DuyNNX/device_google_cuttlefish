@@ -34,7 +34,7 @@ cc_library {
         "liblog",
     ],
     target: {
-        linux: {
+        not_windows: {
             shared_libs: [
                 "libcuttlefish_fs",
             ],
@@ -44,6 +44,9 @@ cc_library {
                 "gatekeeper_channel_sharedfd.cpp",
                 "keymaster_channel_sharedfd.cpp",
             ],
+        },
+        darwin: {
+            enabled: true,
         },
         windows: {
             enabled: true,

@@ -94,6 +94,7 @@ SharedFD DupFdFlag(gflags::int32 fd) {
   return duped;
 }
 
+#ifdef __linux__
 // Re-launch this process with all the same flags it was originallys started
 // with.
 [[noreturn]] void ReExecSelf() {
@@ -124,6 +125,7 @@ std::thread StartKernelEventMonitor(SharedFD kernel_events_fd) {
     }
   });
 }
+#endif
 
 fruit::Component<fruit::Required<gatekeeper::SoftGateKeeper, TpmGatekeeper,
                                  TpmResourceManager>,
@@ -258,6 +260,7 @@ int SecureEnvMain(int argc, char** argv) {
   // will receive any traffic from the guest.
 
   // Start the Rust reference implementation of KeyMint.
+#ifdef __linux__
   LOG(INFO) << "starting Rust KeyMint TA implementation in a thread";
 
   int keymint_in = FLAGS_keymint_fd_in;
@@ -266,6 +269,7 @@ int SecureEnvMain(int argc, char** argv) {
   threads.emplace_back([rm, keymint_in, keymint_out, security_level]() {
     kmr_ta_main(keymint_in, keymint_out, security_level, rm);
   });
+#endif
 
   // Start the C++ reference implementation of KeyMint.
   LOG(INFO) << "starting C++ KeyMint implementation in a thread with FDs in="
@@ -335,7 +339,9 @@ int SecureEnvMain(int argc, char** argv) {
   });
 
   auto kernel_events_fd = DupFdFlag(FLAGS_kernel_events_fd);
+#ifdef __linux__
   threads.emplace_back(StartKernelEventMonitor(kernel_events_fd));
+#endif
 
   for (auto& t : threads) {
     t.join();
