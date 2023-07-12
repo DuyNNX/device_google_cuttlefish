@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a665fcf_c2765093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-12T22:53:36Z",
+      "side": 1,
+      "message": "There\u0027s a domain_trans() I think you need to move to vendor/whatever/init.te so it\u0027s not included in init.te, just in case there\u0027s a future where somebody doesn\u0027t want seriallogging?",
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e244a651_73290a4c",
