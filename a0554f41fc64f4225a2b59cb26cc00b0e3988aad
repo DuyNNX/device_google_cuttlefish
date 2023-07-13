@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c3f98f_223a3bae",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-13T19:41:19Z",
+      "side": 1,
+      "message": "What\u0027s different about minidroid that it has to explicitly `import /vendor/etc/init/seriallogging.rc` and `start seriallogging` but the standard `init.vendor.rc` used by other devices doesn\u0027t have it? I would expect both files would have both commands or neither.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "a0554f41fc64f4225a2b59cb26cc00b0e3988aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
