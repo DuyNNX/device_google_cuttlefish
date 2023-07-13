@@ -46,6 +46,30 @@
       },
       "revId": "a0554f41fc64f4225a2b59cb26cc00b0e3988aad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6cc612_673f2fb1",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-13T20:37:25Z",
+      "side": 1,
+      "message": "That\u0027s correct! On microdroid, they install a custom init.rc. On minidroid, we have a hacky workaround to install a custom init.minidroid.rc file, and then we have a boot property to use it, due to a limitation in the old Android.mk build system.",
+      "parentUuid": "9e2e761c_a93384f7",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "a0554f41fc64f4225a2b59cb26cc00b0e3988aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
