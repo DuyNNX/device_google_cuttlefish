@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e7f19a_99c9bb97",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-13T19:42:21Z",
+      "side": 1,
+      "message": "not powerwash.",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "a87f8761add3181094b2443fc3910bda2addcc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
