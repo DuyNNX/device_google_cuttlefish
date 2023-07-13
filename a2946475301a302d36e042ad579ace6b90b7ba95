@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5ecd3b_e7714369",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 2016330
+      },
+      "writtenOn": "2023-07-13T07:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fd28a4_27744c85",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599b66f3_f3e1a0f7",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d89314_5d787b27",
+        "filename": "host/frontend/webrtc/libdevice/streamer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2016330
+      },
+      "writtenOn": "2023-07-13T07:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599b66f3_f3e1a0f7",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaa115b1_e0de211c",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-13T01:52:35Z",
       "side": 1,
       "message": "Ditto. Could you write a comment describing `group_id` here?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 33
+      },
+      "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c363cd_0b6ab7ed",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 2016330
+      },
+      "writtenOn": "2023-07-13T07:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa115b1_e0de211c",
       "range": {
         "startLine": 423,
         "startChar": 0,
