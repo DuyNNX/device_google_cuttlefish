@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acc9326_f878d897",
+        "filename": "tests/reliability/src/com/android/cuttlefish/tests/CuttlefishReliabilityTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-07-13T20:42:34Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 152,
+        "startChar": 102,
+        "endLine": 152,
+        "endChar": 105
+      },
+      "revId": "3dc440b0df8327d42bef2a904324bfa1cf1d8d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
