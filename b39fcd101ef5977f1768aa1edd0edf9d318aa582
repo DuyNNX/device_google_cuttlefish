@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f23bd3_59cb343b",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-13T21:52:32Z",
+      "side": 1,
+      "message": "I\u0027m mixing socket types here I think. I should use `SocketLocalClient` here?",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 77
+      },
+      "revId": "b39fcd101ef5977f1768aa1edd0edf9d318aa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
