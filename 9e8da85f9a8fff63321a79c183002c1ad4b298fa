@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ecbb3c11_02070ef1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-13T17:16:47Z",
+      "side": 1,
+      "message": "Done\n\nIt doesn\u0027t seem to start automatically in minidroid when part of `class main` or `class core`. As a workaround, I\u0027m sharing the seriallogging definition, but continuing to use an explicit `start seriallogging` call in the minidroid init.",
+      "parentUuid": "001a5b54_062dba12",
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5a665fcf_c2765093",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -85,6 +103,24 @@
       "writtenOn": "2023-07-12T22:53:36Z",
       "side": 1,
       "message": "There\u0027s a domain_trans() I think you need to move to vendor/whatever/init.te so it\u0027s not included in init.te, just in case there\u0027s a future where somebody doesn\u0027t want seriallogging?",
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e9cda6_5125eb6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-13T17:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a665fcf_c2765093",
       "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +186,30 @@
       "side": 1,
       "message": "yes, assuming I\u0027m right about hvc1",
       "parentUuid": "3dfe7a70_0d04ac81",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "9e8da85f9a8fff63321a79c183002c1ad4b298fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d50396_d2b99112",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-13T17:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025f9055_2189f05b",
       "range": {
         "startLine": 20,
         "startChar": 24,

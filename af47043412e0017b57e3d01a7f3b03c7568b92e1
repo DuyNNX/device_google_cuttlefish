@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fd5756_f1aaa3de",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-13T17:16:47Z",
+      "side": 0,
+      "message": "sending as a separate CL https://r.android.com/2657135",
+      "parentUuid": "ad3bffb2_550e4914",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "af47043412e0017b57e3d01a7f3b03c7568b92e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9358e54_4d37b66e",
@@ -61,6 +85,30 @@
       "side": 0,
       "message": "There is a [`console` service](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/minidroid/init.rc;l\u003d192;drc\u003d7651e7c56175240e31482c06ba8231ec1dcc5265), but it looks like it is `disabled` and never activated.\n\n`hvc1` is used when [the bootloader and kgdb are disabled](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/cuttlefish_config_instance.cpp;l\u003d975;drc\u003d35d77c74b38e776ea66eb86a8882b2ba58b94234), which causes it to land in [`androidboot.console` / `ro.boot.console`](https://cs.android.com/android/platform/superproject/main/+/refs/heads/main:device/google/cuttlefish/host/libs/config/bootconfig_args.cpp;l\u003d52;drc\u003db4241e1830a71905ed03ea8cf9cad798f568c9b1) which is read by [`init`](https://cs.android.com/android/platform/superproject/main/+/main:system/core/init/service.cpp;l\u003d463;drc\u003d918971c69ea76c5638dd0e9c7334b69d7d628f03). `crosvm_manager.cpp` has [matching logic](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;l\u003d384;drc\u003da26da49311c2d10903dbd008db5910f48c28925a) to enable either the serial console or virtio console. This logic seems independent to whether the device is minidroid or something else.",
       "parentUuid": "f9358e54_4d37b66e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "af47043412e0017b57e3d01a7f3b03c7568b92e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b9367f_96a31eea",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-13T17:16:47Z",
+      "side": 0,
+      "message": "Thanks. Leaving it alone in this CL.",
+      "parentUuid": "984cb7ea_90bee78a",
       "range": {
         "startLine": 21,
         "startChar": 0,
