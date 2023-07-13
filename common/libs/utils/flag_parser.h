@@ -82,8 +82,6 @@ class Flag {
   Flag& Getter(std::function<std::string()>) &;
   Flag Getter(std::function<std::string()>) &&;
   /* Set the callback for matches. The callback be invoked multiple times. */
-  Flag& Setter(std::function<bool(const FlagMatch&)>) &;
-  Flag Setter(std::function<bool(const FlagMatch&)>) &&;
   Flag& Setter(std::function<Result<void>(const FlagMatch&)>) &;
   Flag Setter(std::function<Result<void>(const FlagMatch&)>) &&;
 
