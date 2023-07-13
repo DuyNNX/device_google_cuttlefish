@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "695e7db2_b1bdb405",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-13T21:59:03Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "b39fcd101ef5977f1768aa1edd0edf9d318aa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4285e24_2203dad0",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-13T21:59:03Z",
+      "side": 1,
+      "message": "This isn\u0027t needed, the message should come through run_cvd\u0027s control socket instead.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 0
+      },
+      "revId": "b39fcd101ef5977f1768aa1edd0edf9d318aa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55f23bd3_59cb343b",
         "filename": "host/commands/run_cvd/launch/streamer.cpp",
         "patchSetId": 6
@@ -19,6 +65,29 @@
         "startChar": 0,
         "endLine": 303,
         "endChar": 77
+      },
+      "revId": "b39fcd101ef5977f1768aa1edd0edf9d318aa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80fd004_341eb324",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-13T21:59:03Z",
+      "side": 1,
+      "message": "According to the design here the ScreenRecorder\u0027s api should be called, where it basically writes the start/stop commands to the socket pair.",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 43
       },
       "revId": "b39fcd101ef5977f1768aa1edd0edf9d318aa582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
