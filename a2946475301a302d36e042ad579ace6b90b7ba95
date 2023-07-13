@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d60428_59afe3d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-13T01:52:35Z",
+      "side": 1,
+      "message": "LGTM. I\u0027m okay to submit this change right after resolving comments.",
+      "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19fd28a4_27744c85",
@@ -19,6 +36,52 @@
         "startChar": 4,
         "endLine": 259,
         "endChar": 48
+      },
+      "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599b66f3_f3e1a0f7",
+        "filename": "host/frontend/webrtc/libdevice/streamer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-13T01:52:35Z",
+      "side": 1,
+      "message": "Could you add a comment describing about it?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa115b1_e0de211c",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-13T01:52:35Z",
+      "side": 1,
+      "message": "Ditto. Could you write a comment describing `group_id` here?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 33
       },
       "revId": "a2946475301a302d36e042ad579ace6b90b7ba95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
