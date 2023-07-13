@@ -22,6 +22,30 @@
       },
       "revId": "a0554f41fc64f4225a2b59cb26cc00b0e3988aad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2e761c_a93384f7",
+        "filename": "shared/minidroid/init.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-13T19:59:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure why, but I think mini and microdroid are not using some of the basic android init files. For example, they also have to do `start ueventd` explicitly, but cuttlefish does not.",
+      "parentUuid": "95c3f98f_223a3bae",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "a0554f41fc64f4225a2b59cb26cc00b0e3988aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
