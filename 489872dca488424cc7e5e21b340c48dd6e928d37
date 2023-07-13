@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f35c59_dc1ec875",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-13T22:17:47Z",
+      "side": 1,
+      "message": "this file seems to be specific to snapshots, recording should be in server_loop_impl.cpp or server_loop_impl_recording.cpp.",
+      "revId": "489872dca488424cc7e5e21b340c48dd6e928d37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
