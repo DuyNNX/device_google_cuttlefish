@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a1b9b5_2bdce4ca",
+        "filename": "host/commands/run_cvd/launch/screen_recorder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-14T22:15:27Z",
+      "side": 1,
+      "message": "Ignore these for now.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "8d4ca9631976b8248cba9c39547c0cef19b739f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
