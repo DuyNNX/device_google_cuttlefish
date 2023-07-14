@@ -140,6 +140,24 @@
       "parentUuid": "7741faa4_0d799de3",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0933eff9_63988703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-14T18:06:10Z",
+      "side": 1,
+      "message": "Probably not this one:\nallow isolated_app content_capture_service:service_manager find;\nHow did you repro it? Just open camera?\n\nThe others make sense.",
+      "parentUuid": "05d9d171_a4781a1b",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
