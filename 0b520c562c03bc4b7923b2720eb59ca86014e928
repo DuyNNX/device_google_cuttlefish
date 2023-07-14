@@ -22,6 +22,30 @@
       },
       "revId": "0b520c562c03bc4b7923b2720eb59ca86014e928",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f234f23_742c289b",
+        "filename": "host/libs/avb/avb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-14T12:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44aad223_4c9a4a63",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "0b520c562c03bc4b7923b2720eb59ca86014e928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
