@@ -50,3 +50,13 @@ impl Default for VsockServerConnection {
         Self::new()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    // Verify that we can create an uninitialized VsockServerConnection.
+    #[test]
+    fn test() {
+        let connection = ffi::create_shared_vsock_server_connection();
+        assert!(!connection.IsConnected());
+    }
+}
