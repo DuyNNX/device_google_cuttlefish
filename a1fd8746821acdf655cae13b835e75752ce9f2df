@@ -16,6 +16,24 @@
       "message": "Hey Alistair / Matthew, do you mind giving me some input here, please? See the error I pasted in the commit message.",
       "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4520a8_1672b04e",
+        "filename": "common/libs/utils/rust/vsock_connection/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-07-14T22:06:22Z",
+      "side": 1,
+      "message": "Matthew, I was able to get this to work by adding \"vendor_available: true\" to the rust libtest and all of its deps in prebuilt/rust/Android.bp (see https://paste.googleplex.com/4554493843734528?raw). \n\nWould that be acceptable? I can send a CL if yes, but I wanted to check first.",
+      "parentUuid": "1c123217_f5a01182",
+      "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
