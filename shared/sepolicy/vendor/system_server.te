@@ -1,2 +1,6 @@
 # Cuttlefish is still using the legacy wifi HAL (pre-HIDL)
 get_prop(system_server, wifi_hal_prop)
+
+# Suppress warnings for minigbm trying to read vendor.minigbm.debug
+# property as Cuttlefish doesn't configure this property.
+dontaudit system_server vendor_default_prop:file read;
