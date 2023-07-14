@@ -44,6 +44,12 @@ rust_library_rlib {
     defaults: ["libvsock_utils_rust_defaults"],
 }
 
+rust_test {
+    name: "libvsock_utils_rust_test",
+    defaults: ["libvsock_utils_rust_defaults"],
+    test_suites: ["general-tests"],
+}
+
 genrule {
     name: "libvsock_utils_rust_bridge_code",
     tools: ["cxxbridge"],
