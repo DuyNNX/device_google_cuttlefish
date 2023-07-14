@@ -28,6 +28,9 @@
     },
     {
       "name": "CtsScopedStorageDeviceOnlyTest"
+    },
+    {
+      "name": "libvsock_utils_rust_test"
     }
   ],
   "auto-presubmit": [
