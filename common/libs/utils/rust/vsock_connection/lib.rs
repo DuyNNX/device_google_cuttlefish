@@ -67,3 +67,15 @@ impl Default for VsockServerConnection {
 // SAFETY: VsockServerConnection is a pointer to an `ffi::VsockServerConnection`, which in turn only
 // contains a file descriptor and so is safe to pass between threads.
 unsafe impl Send for VsockServerConnection {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Verify that we can create an uninitialized VsockServerConnection.
+    #[test]
+    fn test() {
+        let mut connection = VsockServerConnection::new();
+        assert!(!connection.is_connected());
+    }
+}
