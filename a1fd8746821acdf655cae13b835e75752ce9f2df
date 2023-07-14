@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c123217_f5a01182",
+        "filename": "common/libs/utils/rust/vsock_connection/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-07-14T21:25:27Z",
+      "side": 1,
+      "message": "Hey Alistair / Matthew, do you mind giving me some input here, please? See the error I pasted in the commit message.",
+      "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
