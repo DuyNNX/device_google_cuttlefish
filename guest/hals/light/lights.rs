@@ -17,6 +17,7 @@
 
 use std::collections::HashMap;
 use std::sync::Mutex;
+use vsock_utils::VsockServerConnection;
 
 use log::info;
 
@@ -36,6 +37,7 @@ const NUM_DEFAULT_LIGHTS: i32 = 3;
 /// Defined so we can implement the ILights AIDL interface.
 pub struct LightsService {
     lights: Mutex<HashMap<i32, Light>>,
+    vsock_connection: Mutex<VsockServerConnection>,
 }
 
 impl Interface for LightsService {}
@@ -48,7 +50,10 @@ impl LightsService {
             lights_map.insert(hw_light.id, Light { hw_light, state: Default::default() });
         }
 
-        Self { lights: Mutex::new(lights_map) }
+        Self {
+            lights: Mutex::new(lights_map),
+            vsock_connection: Mutex::new(VsockServerConnection::new()),
+        }
     }
 }
 
@@ -64,6 +69,10 @@ impl Default for LightsService {
 impl ILights for LightsService {
     fn setLightState(&self, id: i32, state: &HwLightState) -> binder::Result<()> {
         info!("Lights setting state for id={} to color {:x}", id, state.color);
+
+        if !self.vsock_connection.lock().unwrap().is_connected() {
+            info!("Lights vsocks server is DISCONNECTED!");
+        }
 
         if let Some(light) = self.lights.lock().unwrap().get_mut(&id) {
             light.state = *state;

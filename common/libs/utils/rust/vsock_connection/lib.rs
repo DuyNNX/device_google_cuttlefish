@@ -51,6 +51,9 @@ impl Default for VsockServerConnection {
     }
 }
 
+unsafe impl Send for VsockServerConnection {}
+unsafe impl Sync for VsockServerConnection {}
+
 #[cfg(test)]
 mod tests {
     // Verify that we can create an uninitialized VsockServerConnection.
