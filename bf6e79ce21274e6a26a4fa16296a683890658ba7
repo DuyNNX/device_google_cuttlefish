@@ -158,6 +158,24 @@
       "parentUuid": "05d9d171_a4781a1b",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36d4a02_fd458507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031448
+      },
+      "writtenOn": "2023-07-15T07:37:03Z",
+      "side": 1,
+      "message": "Ahh this one, \"allow isolated_app content_capture_service:service_manager find;\", slipped away. Sorry about that. I can reproduce it by running the stock webview-browser app on aosp_cf_x86_64_phone-userdebug build target.\n\nOther two denials I see with the Camera app. I\u0027ll add them in the dontaudit policy as well.",
+      "parentUuid": "0933eff9_63988703",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
