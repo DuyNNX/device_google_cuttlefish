@@ -24,7 +24,6 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/run_cvd/launch/grpc_socket_creator.h"
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
-#include "host/commands/run_cvd/launch/wmediumd_server.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/custom_actions.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -68,7 +67,11 @@ MetricsServiceComponent();
 
 fruit::Component<fruit::Required<
     const CuttlefishConfig, const CuttlefishConfig::EnvironmentSpecific,
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+    const CuttlefishConfig::InstanceSpecific, LogTeeCreator>>
+=======
     const CuttlefishConfig::InstanceSpecific, LogTeeCreator, WmediumdServer>>
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
 OpenWrtComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
@@ -104,11 +107,14 @@ fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 VehicleHalServerComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+=======
                                  const CuttlefishConfig::EnvironmentSpecific,
                                  LogTeeCreator, GrpcSocketCreator>>
 WmediumdServerComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
                                  const CuttlefishConfig::InstanceSpecific>>
 launchModemComponent();
 
