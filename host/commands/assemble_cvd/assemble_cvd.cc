@@ -276,6 +276,18 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     CF_EXPECT(EnsureDirectoryExists(config.instances_dir()));
     CF_EXPECT(EnsureDirectoryExists(config.instances_uds_dir(), defaultMode,
                                     defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(config.environments_dir(), defaultMode,
+                                    defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(config.environments_uds_dir(), defaultMode,
+                                    defaultGroup));
+
+    auto environment =
+        const_cast<const CuttlefishConfig&>(config).ForDefaultEnvironment();
+
+    CF_EXPECT(EnsureDirectoryExists(environment.environment_dir(), defaultMode,
+                                    defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(environment.environment_uds_dir(),
+                                    defaultMode, defaultGroup));
 
     LOG(INFO) << "Path for instance UDS: " << config.instances_uds_dir();
 
