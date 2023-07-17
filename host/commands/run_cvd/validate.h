@@ -25,4 +25,6 @@ namespace cuttlefish {
 Result<void> ValidateTapDevices(const CuttlefishConfig::InstanceSpecific&);
 Result<void> ValidateHostConfiguration();
 Result<void> ValidateHostKernel();
+Result<void> ValidateEnvironmentSettled(
+    const CuttlefishConfig::EnvironmentSpecific&);
 }
