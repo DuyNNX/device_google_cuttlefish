@@ -16,6 +16,24 @@
       "message": "Is this list intended to be sorted?",
       "revId": "d3329ee02209c4d4f35f5613cfa6dca7ef75c4fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96554d4_dff39294",
+        "filename": "vsoc_riscv64/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1102053
+      },
+      "writtenOn": "2023-07-17T20:46:42Z",
+      "side": 1,
+      "message": "very likely. Thanks!",
+      "parentUuid": "0a12371b_9d6a4be1",
+      "revId": "d3329ee02209c4d4f35f5613cfa6dca7ef75c4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
