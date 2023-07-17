@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020bffbe_28bab644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-17T16:25:29Z",
+      "side": 1,
+      "message": "You probably already know this, but actually providing an external camera won\u0027t work right now on CF because crosvm doesn\u0027t support isochronous USB transfers, which uvc and other drivers require.",
+      "revId": "8ad2fc42ed57caba8896af53ee93443fcd30dcea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
