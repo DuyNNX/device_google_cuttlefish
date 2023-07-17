@@ -488,7 +488,7 @@ static void ShowLaunchCommand(const std::string& bin,
     }
   }
   ss << " " << bin << " " << args;
-  LOG(INFO) << "launcher command: " << ss.str();
+  LOG(ERROR) << "launcher command: " << ss.str();
 }
 
 static void ShowLaunchCommand(const std::string& bin,
@@ -670,12 +670,16 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     ShowLaunchCommand(command.Executable(), subcmd_args, envs);
   } else {
     ShowLaunchCommand(command.Executable(), *group_creation_info);
+    LOG(ERROR) << "aaaaa";
     CF_EXPECT(request.Message().command_request().wait_behavior() !=
               cvd::WAIT_BEHAVIOR_START);
+    LOG(ERROR) << "bbbbb";
   }
 
+  LOG(ERROR) << "ccccc";
   CF_EXPECT(FireCommand(std::move(command), /*should_wait*/ true));
   interrupt_lock.unlock();
+  LOG(ERROR) << "ddddd";
 
   if (is_help) {
     auto infop = CF_EXPECT(subprocess_waiter_.Wait());
@@ -697,7 +701,12 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     LOG(ERROR) << "AcloudCompatActions() failed"
                << " but continue as they are minor errors.";
   }
-  return PostStartExecutionActions(*group_creation_info, uid, is_daemon);
+
+  LOG(ERROR) << "eeeee";
+  auto result = PostStartExecutionActions(*group_creation_info, uid, is_daemon);
+  LOG(ERROR) << "fffff";
+
+  return result;
 }
 
 static constexpr char kCollectorFailure[] = R"(
@@ -735,13 +744,17 @@ static Result<cvd::Response> CvdResetGroup(
 Result<cvd::Response> CvdStartCommandHandler::PostStartExecutionActions(
     selector::GroupCreationInfo& group_creation_info, const uid_t uid,
     const bool is_daemonized) {
+  LOG(ERROR) << "PostStartExecutionActions";
   auto infop = CF_EXPECT(subprocess_waiter_.Wait());
+  LOG(ERROR) << "PostStartExecutionActions 2";
   if (infop.si_code != CLD_EXITED || infop.si_status != EXIT_SUCCESS) {
     if (is_daemonized) {
+      LOG(ERROR) << "PostStartExecutionActions 3";
       // run_cvd processes may be still running in background
       // the order of the following operations should be kept
       auto reset_response = CF_EXPECT(CvdResetGroup(group_creation_info));
       instance_manager_.RemoveInstanceGroup(uid, group_creation_info.home);
+      LOG(ERROR) << "PostStartExecutionActions 4";
       if (reset_response.status().code() != cvd::Status::OK) {
         return reset_response;
       }
@@ -761,8 +774,10 @@ Result<cvd::Response> CvdStartCommandHandler::PostStartExecutionActions(
     // If daemonized, reaching here means the group started successfully
     // As the destructor will release the file lock, the instance lock
     // files must be marked as used
+    LOG(ERROR) << "PostStartExecutionActions 5";
     MarkLockfilesInUse(group_creation_info);
   }
+  LOG(ERROR) << "PostStartExecutionActions 6a";
   // group_creation_info is nullopt only if is_help is false
   return FillOutNewInstanceInfo(std::move(final_response), group_creation_info);
 }
@@ -812,7 +827,9 @@ Result<void> CvdStartCommandHandler::FireCommand(Command&& command,
   if (!wait) {
     options.ExitWithParent(false);
   }
+  LOG(ERROR) << "command1";
   CF_EXPECT(subprocess_waiter_.Setup(command.Start(std::move(options))));
+  LOG(ERROR) << "command2";
   return {};
 }
 
