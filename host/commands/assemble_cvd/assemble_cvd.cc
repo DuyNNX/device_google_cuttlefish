@@ -137,6 +137,19 @@ Result<void> CreateLegacySymlinks(
     }
   }
 
+  // TODO(b/294157747) Remove hard-coded socket name when environment is able to
+  // launch without running instance.
+  std::string grpc_sockets[] = {"WmediumdServer.sock"};
+
+  for (const auto& socket_name : grpc_sockets) {
+    auto symlink_location = instance.PerInstanceGrpcSocketPath(socket_name);
+    auto socket_target = environment.PerEnvironmentGrpcSocketPath(socket_name);
+    if (symlink(socket_target.c_str(), symlink_location.c_str()) != 0) {
+      return CF_ERRNO("symlink(\"" << socket_target << ", " << symlink_location
+                                   << ") failed");
+    }
+  }
+
   std::stringstream legacy_instance_path_stream;
   legacy_instance_path_stream << FLAGS_instance_dir;
   if (gflags::GetCommandLineFlagInfoOrDie("instance_dir").is_default) {
