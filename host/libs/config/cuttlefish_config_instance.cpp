@@ -1402,14 +1402,6 @@ bool CuttlefishConfig::InstanceSpecific::start_webrtc_sig_server_proxy() const {
   return (*Dictionary())[kStartSigServerProxy].asBool();
 }
 
-static constexpr char kStartWmediumd[] = "start_wmediumd";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_wmediumd(bool start) {
-  (*Dictionary())[kStartWmediumd] = start;
-}
-bool CuttlefishConfig::InstanceSpecific::start_wmediumd() const {
-  return (*Dictionary())[kStartWmediumd].asBool();
-}
-
 static constexpr char kStartRootcanal[] = "start_rootcanal";
 void CuttlefishConfig::MutableInstanceSpecific::set_start_rootcanal(
     bool start) {
