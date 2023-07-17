@@ -179,6 +179,7 @@ class CvdBootStateMachine : public SetupFeature, public KernelLogPipeConsumer {
     CF_EXPECT(interrupt_fd_read_->IsOpen(), interrupt_fd_read_->StrError());
     CF_EXPECT(interrupt_fd_write_->IsOpen(), interrupt_fd_write_->StrError());
     fg_launcher_pipe_ = *process_leader_;
+    LOG(INFO) << "aaaaaaa " << FLAGS_reboot_notification_fd;
     if (FLAGS_reboot_notification_fd >= 0) {
       reboot_notification_ = SharedFD::Dup(FLAGS_reboot_notification_fd);
       CF_EXPECTF(reboot_notification_->IsOpen(),
