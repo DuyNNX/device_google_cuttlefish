@@ -101,6 +101,9 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
                      const android::base::LogSeverity verbosity) {
   CF_EXPECT(KillOldServer());
 
+  LOG(ERROR) << "point111";
+  system("ps -ef");
+
   cvd_common::Args all_args = ArgsToVec(argc, argv);
   CF_EXPECT(!all_args.empty());
 
@@ -114,6 +117,9 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
          .acloud_translator_optout = parsed.acloud_translator_optout,
          .restarted_in_process = parsed.restarted_in_process});
   }
+
+  LOG(ERROR) << "point222";
+  system("ps -ef");
 
   auto env = EnvpToMap(envp);
   // TODO(315772518) Re-enable once metrics send is skipped in a env
@@ -137,9 +143,16 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
     return {};
   }
 
+  LOG(ERROR) << "start aaaaa";
+
   CF_EXPECT(client.ValidateServerVersion(),
             "Unable to ensure cvd_server is running.");
   CF_EXPECT(client.HandleCommand(all_args, env, {}));
+
+  LOG(ERROR) << "start bbbbb";
+
+  LOG(ERROR) << "point333";
+  system("ps -ef");
 
   return {};
 }
