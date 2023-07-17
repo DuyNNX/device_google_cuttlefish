@@ -215,10 +215,12 @@ Result<cvd::Version> CvdClient::GetServerVersion() {
   return response->version_response().version();
 }
 
+/*
 static bool operator<(const cvd::Version& src, const cvd::Version& target) {
   return (src.major() == target.major()) ? (src.minor() < target.minor())
                                          : (src.major() < target.major());
 }
+*/
 
 static std::ostream& operator<<(std::ostream& out,
                                 const cvd::Version& version) {
@@ -231,7 +233,7 @@ Result<void> CvdClient::RestartServer(const cvd::Version& server_version) {
   reference.set_major(1);
   reference.set_minor(4);
 
-  if (server_version < reference) {
+  if (true) {
     LOG(INFO) << "server version " << server_version << " does not support "
               << "the restart-server operation, so will stop & start it.";
     CF_EXPECT(StopCvdServer(/*clear=*/false));
@@ -259,17 +261,14 @@ Result<void> CvdClient::ValidateServerVersion(const int num_retries) {
                   << server_version.minor()
                   << "). Try `cvd kill-server` or `pkill cvd_server`.");
   }
-  if (server_version.minor() < cvd::kVersionMinor) {
+  if (true) {
     std::cerr << "Minor version of cvd_server is older than latest. "
               << "Attempting to restart..." << std::endl;
     CF_EXPECT(RestartServer(server_version));
     if (num_retries > 0) {
       CF_EXPECT(ValidateServerVersion(num_retries - 1));
-      return {};
-    } else {
-      return CF_ERR("Unable to start the cvd_server with version "
-                    << cvd::kVersionMajor << "." << cvd::kVersionMinor);
     }
+    return {};
   }
   if (server_version.build() != android::build::GetBuildNumber()) {
     LOG(VERBOSE) << "cvd_server client version ("
@@ -424,7 +423,8 @@ Result<void> CvdClient::StartCvdServer() {
 
   Command command(kServerExecPath);
   command.AddParameter("-", kInternalServerFd, "=", server_fd);
-  command.Start(SubprocessOptions{}.ExitWithParent(false));
+  auto ret = command.Start(SubprocessOptions{}.ExitWithParent(false));
+  ret.Wait();
 
   // Connect to the server_fd, which waits for startup.
   CF_EXPECT(SetServer(SharedFD::SocketLocalClient(server_socket_path_,
