@@ -824,7 +824,9 @@ Result<void> CvdStartCommandHandler::FireCommand(Command&& command,
   if (!wait) {
     options.ExitWithParent(false);
   }
+  LOG(INFO) << "command1";
   CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
+  LOG(INFO) << "command2";
   return {};
 }
 

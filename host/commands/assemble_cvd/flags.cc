@@ -1188,6 +1188,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   auto env_config = const_cast<const CuttlefishConfig&>(tmp_config_obj)
                         .ForEnvironment(environment_name);
 
+  if (daemon_vec.size() != 0) {
+    mutable_env_config.set_run_as_daemon(daemon_vec[0]);
+  } else {
+    mutable_env_config.set_run_as_daemon(true);
+  }
+
   mutable_env_config.set_enable_wifi(FLAGS_enable_wifi);
 
   mutable_env_config.set_vhost_user_mac80211_hwsim(
