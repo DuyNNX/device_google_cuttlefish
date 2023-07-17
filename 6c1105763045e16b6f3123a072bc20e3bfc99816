@@ -16,6 +16,24 @@
       "message": "Hi Jesus,\n\nCuttlefish prefers to test its stack e2e whenever possible (userspace -\u003e hal -\u003e kernel -\u003e vm manager -\u003e host). I understand the state/logic in this PR is quite small and simple, however it could set a wrong precedent for future similar contributions. \n\nSuggest to first check in the VSOCK backend and then we can go ahead with this PR.",
       "revId": "6c1105763045e16b6f3123a072bc20e3bfc99816",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9299e325_c8dd3773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-07-17T18:08:50Z",
+      "side": 1,
+      "message": "Hey Sergio, to clarify, that is the end goal here. Right now Cuttlefish uses the example Lights service from Android, so this CL is making a copy of that service into Cuttlefish first so the next CLs can modify it and add the vsocks backend and a simple protocol to update the frontend.\n\nAs you can see with the WIP CL stacked on top of this one, my plan is to add a vsock server connection to this service and then have a client on the host frontend which will read the updates and reflect that on the cuttlefish UI. I\u0027m working on the server side connection at the moment.",
+      "parentUuid": "667c2a54_7c96645d",
+      "revId": "6c1105763045e16b6f3123a072bc20e3bfc99816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
