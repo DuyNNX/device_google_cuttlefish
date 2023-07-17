@@ -118,6 +118,7 @@ fruit::Component<> runCvdComponent(
       .addMultibinding<InstanceLifecycle, InstanceLifecycle>()
       .addMultibinding<LateInjected, InstanceLifecycle>()
       .bindInstance(*config)
+      .bindInstance(*environment)
       .bindInstance(*instance)
       .bindInstance(*environment)
 #ifdef __linux__
@@ -126,7 +127,6 @@ fruit::Component<> runCvdComponent(
       .install(launchStreamerComponent)
       .install(OpenWrtComponent)
       .install(TombstoneReceiverComponent)
-      .install(WmediumdServerComponent)
 #endif
       .install(AdbConfigComponent)
       .install(AdbConfigFragmentComponent)
