@@ -34,6 +34,24 @@
       "parentUuid": "020bffbe_28bab644",
       "revId": "8ad2fc42ed57caba8896af53ee93443fcd30dcea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f32de83_6f4a4c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-17T17:51:06Z",
+      "side": 1,
+      "message": "Right, it should be fine because external cameras by design are not required to always be connected, or connected at startup. So defining support for one but never providing the endpoint should be perfectly fine. If we do ever get proper support for isochronous, I\u0027ll move this feature to the shared config.",
+      "parentUuid": "9b2e2f89_294455ed",
+      "revId": "8ad2fc42ed57caba8896af53ee93443fcd30dcea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
