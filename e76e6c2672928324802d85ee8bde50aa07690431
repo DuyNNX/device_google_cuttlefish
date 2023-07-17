@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911516fd_ff28013f",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-17T14:48:52Z",
+      "side": 1,
+      "message": "https://r.android.com/2657020 - because of this change - we\u0027re updating this hash footer to start using `SHA256_RSA4096` + `etc/cvd_avb_testkey.pem` to sign this boot image. So AVB verification will succeed for repacked boot images?",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 87
+      },
+      "revId": "e76e6c2672928324802d85ee8bde50aa07690431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
