@@ -259,7 +259,7 @@ Result<void> CvdClient::ValidateServerVersion(const int num_retries) {
                   << server_version.minor()
                   << "). Try `cvd kill-server` or `pkill cvd_server`.");
   }
-  if (server_version.minor() < cvd::kVersionMinor) {
+  if (true) {
     std::cerr << "Minor version of cvd_server is older than latest. "
               << "Attempting to restart..." << std::endl;
     CF_EXPECT(RestartServer(server_version));
