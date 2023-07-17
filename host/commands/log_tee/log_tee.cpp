@@ -30,6 +30,8 @@
 
 DEFINE_string(process_name, "", "The process to credit log messages to");
 DEFINE_int32(log_fd_in, -1, "The file descriptor to read logs from.");
+DEFINE_string(env_name, "",
+              "Environment name when launching under environment.");
 
 // Crosvm formats logs starting with a local ISO 8601 timestamp and then a
 // log level (based on external/crosvm/base/src/syslog.rs).
