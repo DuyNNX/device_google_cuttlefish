@@ -140,6 +140,7 @@ cvd_host_tools = [
     "casimir",
     "snapshot_util_cvd",
     "run_cvd",
+    "run_env",
     "screen_recording_server",
     "secure_env",
     "sefcontext_compile",

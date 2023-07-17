@@ -132,7 +132,6 @@ fruit::Component<> runCvdComponent(
       .install(launchStreamerComponent)
       .install(OpenWrtComponent)
       .install(AutoCmd<TombstoneReceiver>::Component)
-      .install(WmediumdServerComponent)
 #endif
       .install(AdbConfigComponent)
       .install(AdbConfigFragmentComponent)
@@ -171,6 +170,7 @@ fruit::Component<> runCvdComponent(
       .install(AutoSetup<ValidateTapDevices>::Component)
       .install(AutoSetup<ValidateHostConfiguration>::Component)
       .install(AutoSetup<ValidateHostKernel>::Component)
+      .install(AutoSetup<ValidateEnvironmentSettled>::Component)
       .install(vm_manager::VmManagerComponent);
 }
 

@@ -70,10 +70,10 @@ std::string CuttlefishConfig::EnvironmentSpecific::PerEnvironmentGrpcSocketPath(
     const std::string& file_name) const {
   if (file_name.size() == 0) {
     // Don't append a / if file_name is empty.
-    return PerEnvironmentPath(kGrpcSocketDirName);
+    return PerEnvironmentUdsPath(kGrpcSocketDirName);
   }
   auto relative_path = (std::string(kGrpcSocketDirName) + "/") + file_name;
-  return PerEnvironmentPath(relative_path.c_str());
+  return PerEnvironmentUdsPath(relative_path.c_str());
 }
 
 std::string CuttlefishConfig::EnvironmentSpecific::control_socket_path() const {
@@ -82,6 +82,15 @@ std::string CuttlefishConfig::EnvironmentSpecific::control_socket_path() const {
 
 std::string CuttlefishConfig::EnvironmentSpecific::launcher_log_path() const {
   return AbsolutePath(PerEnvironmentLogPath("launcher.log"));
+}
+
+static constexpr char kRunAsDaemon[] = "run_as_daemon";
+bool CuttlefishConfig::EnvironmentSpecific::run_as_daemon() const {
+  return (*Dictionary())[kRunAsDaemon].asBool();
+}
+void CuttlefishConfig::MutableEnvironmentSpecific::set_run_as_daemon(
+    bool run_as_daemon) {
+  (*Dictionary())[kRunAsDaemon] = run_as_daemon;
 }
 
 static constexpr char kEnableWifi[] = "enable_wifi";
