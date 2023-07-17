@@ -111,12 +111,23 @@ class InstanceLifecycle : public LateInjected {
 
 fruit::Component<> runCvdComponent(
     const CuttlefishConfig* config,
+<<<<<<< PATCH SET (a3228d Separate environment config for wmediumd)
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+    const CuttlefishConfig::EnvironmentSpecific* environment,
     const CuttlefishConfig::InstanceSpecific* instance) {
+=======
+    const CuttlefishConfig::InstanceSpecific* instance,
+    const CuttlefishConfig::EnvironmentSpecific* environment) {
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
+=======
+    const CuttlefishConfig::InstanceSpecific* instance) {
+>>>>>>> BASE      (15fc2b Merge "Add a record_cvd binary that currently does nothing.")
   return fruit::createComponent()
       .addMultibinding<DiagnosticInformation, CuttlefishEnvironment>()
       .addMultibinding<InstanceLifecycle, InstanceLifecycle>()
       .addMultibinding<LateInjected, InstanceLifecycle>()
       .bindInstance(*config)
+      .bindInstance(*environment)
       .bindInstance(*instance)
 #ifdef __linux__
       .install(ConfigServerComponent)
@@ -124,7 +135,6 @@ fruit::Component<> runCvdComponent(
       .install(launchStreamerComponent)
       .install(OpenWrtComponent)
       .install(TombstoneReceiverComponent)
-      .install(WmediumdServerComponent)
 #endif
       .install(AdbConfigComponent)
       .install(AdbConfigFragmentComponent)
@@ -229,7 +239,15 @@ Result<void> RunCvdMain(int argc, char** argv) {
   ConfigureLogs(*config, instance);
   CF_EXPECT(ChdirIntoRuntimeDir(instance));
 
+<<<<<<< PATCH SET (a3228d Separate environment config for wmediumd)
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+  fruit::Injector<> injector(runCvdComponent, config, &environment, &instance);
+=======
+  fruit::Injector<> injector(runCvdComponent, config, &instance, &environment);
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
+=======
   fruit::Injector<> injector(runCvdComponent, config, &instance);
+>>>>>>> BASE      (15fc2b Merge "Add a record_cvd binary that currently does nothing.")
 
   for (auto& late_injected : injector.getMultibindings<LateInjected>()) {
     CF_EXPECT(late_injected->LateInject(injector));

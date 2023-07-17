@@ -1,3 +1,5 @@
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+=======
 //
 // Copyright (C) 2023 The Android Open Source Project
 //
@@ -60,3 +62,4 @@ class WmediumdServer : public vm_manager::VmmDependencyCommand {
 };
 
 }  // namespace cuttlefish
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
