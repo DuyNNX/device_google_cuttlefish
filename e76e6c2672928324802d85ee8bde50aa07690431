@@ -22,6 +22,30 @@
       },
       "revId": "e76e6c2672928324802d85ee8bde50aa07690431",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da21583_45c9a433",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-17T15:07:35Z",
+      "side": 1,
+      "message": "Yes, before that change I wasn\u0027t able to boot the device with oemlock enabled and boot.img repacked. Now it works.",
+      "parentUuid": "911516fd_ff28013f",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 87
+      },
+      "revId": "e76e6c2672928324802d85ee8bde50aa07690431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
