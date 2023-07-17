@@ -17,6 +17,7 @@
 #include "host/commands/run_cvd/boot_state_machine.h"
 
 #include <poll.h>
+#include <sys/wait.h>
 
 #include <memory>
 #include <thread>
@@ -80,6 +81,7 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     } else {
       LOG(INFO) << kBootFailedMessage;
     }
+    waitpid(pid, NULL, 0);
     std::exit(exit_code);
   } else {
     // The child returns the write end of the pipe
