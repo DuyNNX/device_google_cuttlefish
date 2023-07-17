@@ -105,6 +105,53 @@ void InjectOrientation(int rotationDeg) {
 
   endSensorInjection(sensors);
 }
+void InjectAccelerometer(double xA, double yA, double zA) {
+  auto sensors = startSensorInjection();
+  int handle = getSensorHandle(SensorType::ACCELEROMETER, sensors);
+  Event event;
+  event.sensorHandle = handle;
+  event.sensorType = SensorType::ACCELEROMETER;
+
+  Event::EventPayload::Vec3 vec3;
+  vec3.x = xA;
+  vec3.y = yA;
+  vec3.z = zA;
+  vec3.status = SensorStatus::ACCURACY_HIGH;
+  event.payload.set<Event::EventPayload::Tag::vec3>(vec3);
+  event.timestamp = android::elapsedRealtimeNano();
+  auto result = sensors->injectSensorData(event);
+  CHECK(result.isOk()) << "Unable to inject ISensors accelerometer event: "
+                       << result.getDescription();
+  LOG(INFO) << "injected accleration " << vec3.x << ' ' << vec3.y << ' '
+            << vec3.z << '\n';
+  endSensorInjection(sensors);
+}
+
+void InjectMagnetometer(double xM, double yM, double zM) {
+  auto sensors = startSensorInjection();
+  int handle = getSensorHandle(SensorType::MAGNETIC_FIELD, sensors);
+  Event event;
+  event.sensorHandle = handle;
+  event.sensorType = SensorType::MAGNETIC_FIELD;
+
+  Event::EventPayload::Vec3 vec3;
+  vec3.x = xM;
+  vec3.y = yM;
+  vec3.z = zM;
+  vec3.status = SensorStatus::ACCURACY_HIGH;
+  event.payload.set<Event::EventPayload::Tag::vec3>(vec3);
+  event.timestamp = android::elapsedRealtimeNano();
+  auto result = sensors->injectSensorData(event);
+  LOG(INFO) << "at least magnet is called " << result.getDescription();
+  CHECK(result.isOk()) << "Unable to inject ISensors magnetometer event: "
+                       << result.getDescription();
+  LOG(INFO) << "injected magnetic field " << vec3.x << ' ' << vec3.y << ' '
+            << vec3.z << '\n';
+  endSensorInjection(sensors);
+}
+// void InjectGyroscope(double xG, double yG, double zG){
+
+// }
 
 // Inject a single HINGE_ANGLE event at the given angle.
 void InjectHingeAngle(int angle) {
@@ -126,10 +173,12 @@ void InjectHingeAngle(int angle) {
 }
 
 int main(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::LogdLogger(android::base::SYSTEM));
-
-  CHECK(argc == 3)
-      << "Expected command line args 'rotate <angle>' or 'hinge_angle <value>'";
+  ::android::base::InitLogging(
+      argv, android::base::LogdLogger(android::base::SYSTEM));
+  CHECK(argc == 3 || argc == 5)
+      << "Expected command line args 'rotate <angle>', 'hinge_angle <value>, "
+         "or acclerometer/magnetometer <X> <Y> <Z>', found "
+      << argv[1] << argv[2];
 
   if (!strcmp(argv[1], "rotate")) {
     int rotationDeg;
@@ -142,6 +191,12 @@ int main(int argc, char** argv) {
         << "Hinge angle must be an integer";
     CHECK(angle >= 0 && angle <= 360) << "Bad hinge_angle value: " << argv[2];
     InjectHingeAngle(angle);
+  } else if (!strcmp(argv[1], "accelerometer")) {
+    InjectAccelerometer(std::stof(argv[2]), std::stof(argv[3]),
+                        std::stof(argv[4]));
+  } else if (!strcmp(argv[1], "magnetometer")) {
+    InjectMagnetometer(std::stof(argv[2]), std::stof(argv[3]),
+                       std::stof(argv[4]));
   } else {
     LOG(FATAL) << "Unknown arg: " << argv[1];
   }
