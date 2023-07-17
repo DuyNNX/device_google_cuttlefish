@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667c2a54_7c96645d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-07-17T17:56:54Z",
+      "side": 1,
+      "message": "Hi Jesus,\n\nCuttlefish prefers to test its stack e2e whenever possible (userspace -\u003e hal -\u003e kernel -\u003e vm manager -\u003e host). I understand the state/logic in this PR is quite small and simple, however it could set a wrong precedent for future similar contributions. \n\nSuggest to first check in the VSOCK backend and then we can go ahead with this PR.",
+      "revId": "6c1105763045e16b6f3123a072bc20e3bfc99816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
