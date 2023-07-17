@@ -34,6 +34,24 @@
       "parentUuid": "667c2a54_7c96645d",
       "revId": "6c1105763045e16b6f3123a072bc20e3bfc99816",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afaa5cc5_3d23ec0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-07-17T19:43:26Z",
+      "side": 1,
+      "message": "I see, we are already using this implementation, sound good then.",
+      "parentUuid": "9299e325_c8dd3773",
+      "revId": "6c1105763045e16b6f3123a072bc20e3bfc99816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
