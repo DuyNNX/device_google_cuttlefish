@@ -111,12 +111,14 @@ class InstanceLifecycle : public LateInjected {
 
 fruit::Component<> runCvdComponent(
     const CuttlefishConfig* config,
+    const CuttlefishConfig::EnvironmentSpecific* environment,
     const CuttlefishConfig::InstanceSpecific* instance) {
   return fruit::createComponent()
       .addMultibinding<DiagnosticInformation, CuttlefishEnvironment>()
       .addMultibinding<InstanceLifecycle, InstanceLifecycle>()
       .addMultibinding<LateInjected, InstanceLifecycle>()
       .bindInstance(*config)
+      .bindInstance(*environment)
       .bindInstance(*instance)
       .install(AdbConfigComponent)
       .install(AdbConfigFragmentComponent)
@@ -144,7 +146,6 @@ fruit::Component<> runCvdComponent(
       .install(SecureEnvComponent)
       .install(TombstoneReceiverComponent)
       .install(VehicleHalServerComponent)
-      .install(WmediumdServerComponent)
       .install(launchModemComponent)
       .install(launchStreamerComponent)
       .install(serverLoopComponent)
@@ -222,11 +223,12 @@ Result<void> RunCvdMain(int argc, char** argv) {
   CF_EXPECT(StdinValid(), "Invalid stdin");
   auto config = CF_EXPECT(FindConfigFromStdin());
   auto instance = config->ForDefaultInstance();
+  auto environment = config->ForDefaultEnvironment();
 
   ConfigureLogs(*config, instance);
   CF_EXPECT(ChdirIntoRuntimeDir(instance));
 
-  fruit::Injector<> injector(runCvdComponent, config, &instance);
+  fruit::Injector<> injector(runCvdComponent, config, &environment, &instance);
 
   for (auto& late_injected : injector.getMultibindings<LateInjected>()) {
     CF_EXPECT(late_injected->LateInject(injector));
