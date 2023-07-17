@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b400b508_10063459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-17T16:29:17Z",
+      "side": 1,
+      "message": "If you can split the other one out into a CF vendor sepolicy change, that would be appreciated. I checked internally and there are 3 other references for confidential projects that used dontaudit for this isolated_app one, so that SGTM for CF too.",
+      "revId": "ba10fc315dcab2f01bf56e58b3e608fe5beb1b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
