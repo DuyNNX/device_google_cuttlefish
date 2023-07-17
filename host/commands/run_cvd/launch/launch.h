@@ -28,7 +28,6 @@
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
 #include "host/commands/run_cvd/launch/secure_env_files.h"
 #include "host/commands/run_cvd/launch/webrtc_recorder.h"
-#include "host/commands/run_cvd/launch/wmediumd_server.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/custom_actions.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -73,7 +72,7 @@ std::optional<MonitorCommand> MetricsService(const CuttlefishConfig&);
 
 fruit::Component<fruit::Required<
     const CuttlefishConfig, const CuttlefishConfig::EnvironmentSpecific,
-    const CuttlefishConfig::InstanceSpecific, LogTeeCreator, WmediumdServer>>
+    const CuttlefishConfig::InstanceSpecific, LogTeeCreator>>
 OpenWrtComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
@@ -107,11 +106,6 @@ Result<MonitorCommand> SecureEnv(const CuttlefishConfig&,
 
 Result<MonitorCommand> TombstoneReceiver(
     const CuttlefishConfig::InstanceSpecific&);
-
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::EnvironmentSpecific,
-                                 LogTeeCreator, GrpcSocketCreator>>
-WmediumdServerComponent();
 
 Result<std::optional<MonitorCommand>> ModemSimulator(
     const CuttlefishConfig::InstanceSpecific&);
