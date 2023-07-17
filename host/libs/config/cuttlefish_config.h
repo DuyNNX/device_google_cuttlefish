@@ -871,6 +871,8 @@ class CuttlefishConfig {
     std::string control_socket_path() const;
     std::string launcher_log_path() const;
 
+    bool run_as_daemon() const;
+
     // wmediumd related configs
     bool enable_wifi() const;
     bool start_wmediumd() const;
@@ -895,6 +897,7 @@ class CuttlefishConfig {
     Json::Value* Dictionary();
 
    public:
+    void set_run_as_daemon(bool run_as_daemon);
     // wmediumd related configs
     void set_enable_wifi(const bool enable_wifi);
     void set_start_wmediumd(bool start);
