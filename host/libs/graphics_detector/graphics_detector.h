@@ -50,6 +50,10 @@ struct GraphicsAvailability {
 };
 
 bool ShouldEnableAcceleratedRendering(const GraphicsAvailability& availability);
+
+bool ShouldEnableHostSoftwareRendering(
+    const GraphicsAvailability& availability);
+
 GraphicsAvailability GetGraphicsAvailabilityWithSubprocessCheck();
 
 std::ostream& operator<<(std::ostream& out, const GraphicsAvailability& info);

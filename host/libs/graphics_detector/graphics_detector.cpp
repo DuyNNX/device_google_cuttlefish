@@ -55,6 +55,11 @@ bool ShouldEnableAcceleratedRendering(
          availability.has_discrete_gpu;
 }
 
+bool ShouldEnableHostSoftwareRendering(
+    const GraphicsAvailability& availability) {
+  return availability.has_vulkan;
+}
+
 // Runs various graphics tests inside of subprocesses first to ensure that
 // this function can complete successfully without crashing the Cuttlefish
 // launcher. Configurations such as GCE instances without a GPU but with GPU
