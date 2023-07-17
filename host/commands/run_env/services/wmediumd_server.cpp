@@ -13,9 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "wmediumd_server.h"
-
-#include "host/commands/run_cvd/launch/launch.h"
+#include "host/commands/run_env/services/wmediumd_server.h"
+#include "host/commands/run_env/services/services.h"
 
 #include <string>
 #include <unordered_set>
@@ -26,8 +25,8 @@
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
-#include "host/commands/run_cvd/launch/grpc_socket_creator.h"
-#include "host/commands/run_cvd/launch/log_tee_creator.h"
+#include "host/commands/run_env/services/env_grpc_socket_creator.h"
+#include "host/commands/run_env/services/env_log_tee_creator.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
@@ -43,13 +42,12 @@ class ValidateWmediumdService : public SetupFeature {
  public:
   INJECT(ValidateWmediumdService(
       const CuttlefishConfig& config,
-      const CuttlefishConfig::EnvironmentSpecific& environment,
-      const CuttlefishConfig::InstanceSpecific& instance))
-      : config_(config), environment_(environment), instance_(instance) {}
+      const CuttlefishConfig::EnvironmentSpecific& environment))
+      : config_(config), environment_(environment) {}
   std::string Name() const override { return "ValidateWmediumdService"; }
   bool Enabled() const override {
     return config_.enable_wifi() && config_.virtio_mac80211_hwsim() &&
-           !instance_.start_wmediumd_instance();
+           !environment_.start_wmediumd();
   }
 
  private:
@@ -67,19 +65,14 @@ class ValidateWmediumdService : public SetupFeature {
  private:
   const CuttlefishConfig& config_;
   const CuttlefishConfig::EnvironmentSpecific& environment_;
-  const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
 }  // namespace
 
 WmediumdServer::WmediumdServer(
     const CuttlefishConfig::EnvironmentSpecific& environment,
-    const CuttlefishConfig::InstanceSpecific& instance, LogTeeCreator& log_tee,
-    GrpcSocketCreator& grpc_socket)
-    : environment_(environment),
-      instance_(instance),
-      log_tee_(log_tee),
-      grpc_socket_(grpc_socket) {}
+    EnvLogTeeCreator& log_tee, EnvGrpcSocketCreator& grpc_socket)
+    : environment_(environment), log_tee_(log_tee), grpc_socket_(grpc_socket) {}
 
 Result<std::vector<MonitorCommand>> WmediumdServer::Commands() {
   Command cmd(WmediumdBinary());
@@ -97,9 +90,7 @@ Result<std::vector<MonitorCommand>> WmediumdServer::Commands() {
 
 std::string WmediumdServer::Name() const { return "WmediumdServer"; }
 
-bool WmediumdServer::Enabled() const {
-  return instance_.start_wmediumd_instance();
-}
+bool WmediumdServer::Enabled() const { return environment_.start_wmediumd(); }
 
 Result<void> WmediumdServer::WaitForAvailability() const {
   if (Enabled()) {
@@ -138,12 +129,13 @@ Result<void> WmediumdServer::ResultSetup() {
   return {};
 }
 
-fruit::Component<fruit::Required<
-    const CuttlefishConfig, const CuttlefishConfig::EnvironmentSpecific,
-    const CuttlefishConfig::InstanceSpecific, LogTeeCreator, GrpcSocketCreator>>
+fruit::Component<fruit::Required<const CuttlefishConfig,
+                                 const CuttlefishConfig::EnvironmentSpecific,
+                                 EnvLogTeeCreator, EnvGrpcSocketCreator>>
 WmediumdServerComponent() {
   return fruit::createComponent()
       .addMultibinding<vm_manager::VmmDependencyCommand, WmediumdServer>()
+      .addMultibinding<StatusCheckCommandSource, WmediumdServer>()
       .addMultibinding<CommandSource, WmediumdServer>()
       .addMultibinding<SetupFeature, WmediumdServer>()
       .addMultibinding<SetupFeature, ValidateWmediumdService>();

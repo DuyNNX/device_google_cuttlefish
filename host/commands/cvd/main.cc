@@ -137,9 +137,15 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
     return {};
   }
 
+  LOG(ERROR) << "start aaaaa";
+
   CF_EXPECT(client.ValidateServerVersion(),
             "Unable to ensure cvd_server is running.");
   CF_EXPECT(client.HandleCommand(all_args, env, {}));
+
+  LOG(ERROR) << "start bbbbb";
+
+  system("ps -ef");
 
   return {};
 }
