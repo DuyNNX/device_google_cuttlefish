@@ -1632,7 +1632,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   instance_index = 0;
   for (const auto& num : instance_nums) {
     auto instance = tmp_config_obj.ForInstance(num);
-    instance.set_enable_sandbox(enable_sandbox_vec[instance_index]);
+    instance.set_enable_sandbox(false);
     instance_index++;
   }
 
