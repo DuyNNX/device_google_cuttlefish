@@ -21,6 +21,7 @@
 #include <android-base/logging.h>
 #include <fruit/fruit.h>
 
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/network.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -77,6 +78,14 @@ Result<void> ValidateHostKernel() {
 #ifdef _GNU_SOURCE
   LOG(DEBUG) << "uts.domainname = \"" << uname_data.domainname << "\"";
 #endif
+  return {};
+}
+
+Result<void> ValidateEnvironmentSettled(
+    const CuttlefishConfig::EnvironmentSpecific& /*environment*/) {
+  sleep(10);
+  // CF_EXPECT(WaitForUnixSocket(environment.control_socket_path(), 30));
+
   return {};
 }
 
