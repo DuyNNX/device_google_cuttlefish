@@ -24,7 +24,6 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/run_cvd/launch/grpc_socket_creator.h"
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
-#include "host/commands/run_cvd/launch/wmediumd_server.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/custom_actions.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -66,9 +65,25 @@ GnssGrpcProxyServerComponent();
 fruit::Component<fruit::Required<const CuttlefishConfig>>
 MetricsServiceComponent();
 
+<<<<<<< PATCH SET (eaeccf Separate environment config for wmediumd)
+<<<<<<< PATCH SET (a3228d Separate environment config for wmediumd)
+fruit::Component<fruit::Required<
+    const CuttlefishConfig, const CuttlefishConfig::EnvironmentSpecific,
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+    const CuttlefishConfig::InstanceSpecific, LogTeeCreator>>
+=======
+    const CuttlefishConfig::InstanceSpecific, LogTeeCreator, WmediumdServer>>
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
+=======
+fruit::Component<fruit::Required<const CuttlefishConfig,
+                                 const CuttlefishConfig::InstanceSpecific,
+                                 LogTeeCreator, WmediumdServer>>
+>>>>>>> BASE      (15fc2b Merge "Add a record_cvd binary that currently does nothing.")
+=======
 fruit::Component<fruit::Required<
     const CuttlefishConfig, const CuttlefishConfig::EnvironmentSpecific,
     const CuttlefishConfig::InstanceSpecific, LogTeeCreator, WmediumdServer>>
+>>>>>>> BASE      (f60fc2 Add per environment config and change wmediumd to use it)
 OpenWrtComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
@@ -104,11 +119,22 @@ fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 VehicleHalServerComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
+<<<<<<< PATCH SET (eaeccf Separate environment config for wmediumd)
+<<<<<<< PATCH SET (a3228d Separate environment config for wmediumd)
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+=======
                                  const CuttlefishConfig::EnvironmentSpecific,
+=======
+                                 const CuttlefishConfig::InstanceSpecific,
+>>>>>>> BASE      (15fc2b Merge "Add a record_cvd binary that currently does nothing.")
+=======
+                                 const CuttlefishConfig::EnvironmentSpecific,
+>>>>>>> BASE      (f60fc2 Add per environment config and change wmediumd to use it)
                                  LogTeeCreator, GrpcSocketCreator>>
 WmediumdServerComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
                                  const CuttlefishConfig::InstanceSpecific>>
 launchModemComponent();
 

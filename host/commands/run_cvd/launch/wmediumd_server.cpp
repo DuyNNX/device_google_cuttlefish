@@ -1,3 +1,5 @@
+<<<<<<< PATCH SET (5bb7ea Separate environment config for wmediumd)
+=======
 //
 // Copyright (C) 2019 The Android Open Source Project
 //
@@ -141,3 +143,4 @@ WmediumdServerComponent() {
 }
 
 }  // namespace cuttlefish
+>>>>>>> BASE      (4bd4fb Add per environment config and change wmediumd to use it)
