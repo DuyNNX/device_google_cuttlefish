@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "402b880f_afdd86ca",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T09:46:39Z",
+      "side": 1,
+      "message": "Don\u0027t think we need to have a suffix here since the function name demonstrates we\u0027re working with accelerometer already. You can just have `x, y, z` here.",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c326fd9_7bc14d68",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T09:46:39Z",
+      "side": 1,
+      "message": "We should receive hundreds of events like this, I think having a log here is too verbose.",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bd9b73_12cf2273",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T09:46:39Z",
+      "side": 1,
+      "message": "We should receive hundreds of events like this, I think having a log here is too verbose.",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af85134_3b9a8722",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T09:46:39Z",
+      "side": 1,
+      "message": "We should receive hundreds of events like this, I think having a log here is too verbose.",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0394ac26_3f102db4",
         "filename": "guest/commands/sensor_injection/main.cpp",
         "patchSetId": 4
