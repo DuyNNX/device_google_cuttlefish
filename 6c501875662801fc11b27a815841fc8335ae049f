@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2502574b_2455945c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T19:18:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49289a3d_db6df3ac",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d2cb509_1834fff6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-18T17:56:30Z",
       "side": 1,
       "message": "For formatting is the following:\n\n```\nfor (...) {\n```\n\nMake sure you have space before `(` and after `)` everywhere.",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50319f0e_218ffa1d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T19:18:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d2cb509_1834fff6",
       "revId": "6c501875662801fc11b27a815841fc8335ae049f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd18c24_b9c47558",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T19:18:18Z",
+      "side": 1,
+      "message": "discussion continued on the other CL...",
+      "parentUuid": "4aa266cb_e240926c",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59582d01_da1f941e",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-18T17:56:30Z",
       "side": 1,
       "message": "Redundant comment?",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9ef6ca_3f810411",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T19:18:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59582d01_da1f941e",
       "revId": "6c501875662801fc11b27a815841fc8335ae049f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ed31cf5_c9870ffd",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T19:18:18Z",
+      "side": 1,
+      "message": "but then I wouldn\u0027t be able to use \u0027this\u0027, while in an inline function \u0027this\u0027 would be lost and the update wouldn\u0027t be as dynamic.",
+      "parentUuid": "43fdf369_dc499e63",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d97c317d_337cf66f",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 14
@@ -99,6 +189,24 @@
       "writtenOn": "2023-07-18T17:56:30Z",
       "side": 1,
       "message": "Formatting problem on this line and down below. Every indent must be a 2 space here.",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b072272_5ee31cb0",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T19:18:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d97c317d_337cf66f",
       "revId": "6c501875662801fc11b27a815841fc8335ae049f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
