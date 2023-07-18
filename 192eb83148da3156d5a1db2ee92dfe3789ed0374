@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0291a4eb_0b95b640",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T11:57:14Z",
+      "side": 1,
+      "message": "Make sure you use CHECK macro here to ensure error message is understandable (see hinge_angle and rotate commands arguments parsing):\n\n```\nCHECK(android::base::ParseDouble(zS, \u0026z)) \u003c\u003c \"Accelerometer x value must be a double\";\n```",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5af5b3c_82f18ad3",
         "filename": "guest/commands/sensor_injection/main.cpp",
         "patchSetId": 6
@@ -48,6 +65,23 @@
       "writtenOn": "2023-07-18T11:51:42Z",
       "side": 1,
       "message": "I think the following help string can be more informative:\n\n`or sensors \u003cacc_x\u003e \u003cacc_y\u003e \u003eacc_z\u003e \u003cmag_x\u003e \u003cmag_y\u003e \u003cmag_z\u003e`\n\nNow it\u0027s not really clear which argument is acc and which is mag",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b333d5_337b36b8",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T11:57:14Z",
+      "side": 1,
+      "message": "Sorry, my proposal about this name wasn\u0027t ideal. Let\u0027s change it to \"motion\" instead?",
       "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
