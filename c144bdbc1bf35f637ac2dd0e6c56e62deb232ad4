@@ -228,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f8c374_828106e1",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T17:38:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "679f51a2_ddd2ae41",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a47063f_aaef217a",
@@ -241,6 +259,24 @@
       "writtenOn": "2023-07-18T10:17:23Z",
       "side": 1,
       "message": "Let\u0027s use 1 string with `${variable}` following the `adbShell(string)` way from above",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e127b8_90a3c44a",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T17:38:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3a47063f_aaef217a",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -363,6 +399,24 @@
       "writtenOn": "2023-07-18T10:27:32Z",
       "side": 1,
       "message": "Let\u0027s use lambda syntax `() \u003d\u003e {}` everywhere?",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c865171_83b9f581",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T17:38:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5d40aa1_692115e6",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

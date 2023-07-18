@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6013d505_71432f9a",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T17:38:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40b80ca4_6ac5deda",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c13a07c_7cf76165",
