@@ -16,6 +16,9 @@
 
 'use strict';
 
+let prior_time = window.performance.now();
+let devicePosition3D = [0,0,0];
+
 // Set the theme as soon as possible.
 const params = new URLSearchParams(location.search);
 let theme = params.get('theme');
@@ -109,13 +112,146 @@ class DeviceDetailsUpdater {
 
   update() {
     this.#element.textContent =
-        [
-          this.#element.dataset.hardwareDetailsText,
-          this.#element.dataset.deviceStateDetailsText,
-        ].filter(e => e /*remove empty*/)
-            .join('\n');
+    [
+      this.#element.dataset.hardwareDetailsText,
+      this.#element.dataset.deviceStateDetailsText,
+    ].filter(e => e /*remove empty*/)
+    .join('\n');
   }
 }  // DeviceDetailsUpdater
+function toRadians(x){
+  const PI = 3.14159265;
+  return (x * PI / 180);
+}
+
+function rotationMatrixDotProduct(mA, mB){
+  var vec = [];
+  for(var r = 0; r < 3; r ++){
+    var tmp = [];
+    for(var c = 0; c < 3; c ++){
+      var dot = 0.0;
+      for(var i = 0; i < 3; i++){
+        dot += mA[r][i] * mB[i][c];
+      }
+      tmp.push(dot);
+    }
+    vec.push(tmp);
+  }
+  return vec;
+}
+function getRotationMatrix(xR, yR, zR){
+  xR = toRadians(-xR);
+  yR = toRadians(-yR);
+  zR = toRadians(-zR);
+  var rz = [ [Math.cos(zR), -Math.sin(zR), 0],
+  [Math.sin(zR), Math.cos(zR), 0],
+  [0, 0, 1] ];
+  var ry = [ [Math.cos(yR), 0, Math.sin(yR)],
+  [0, 1, 0],
+  [-Math.sin(yR), 0, Math.cos(yR)] ];
+  var rx = [ [1, 0, 0],
+  [0, Math.cos(xR), -Math.sin(xR)],
+  [0, Math.sin(xR), Math.cos(xR)] ];
+  var vec = rotationMatrixDotProduct(ry, rx);
+  vec = rotationMatrixDotProduct(rz, vec);
+  return vec;
+}
+function calculateAcceleration(xR, yR, zR){
+  var mGConstant = 9.80665; // meter per second^2
+  var gravityVec = [0, mGConstant, 0];
+  var vec = getRotationMatrix(xR, yR, zR);
+  var acc = [];
+  for(var i = 0; i < 3; i ++){
+    var dot = 0;
+    for(var j = 0; j < 3; j++){
+      dot += vec[i][j] * gravityVec[j];
+    }
+    acc.push(dot);
+  }
+  acc[0] = acc[0].toFixed(3);
+  acc[1] = acc[1].toFixed(3);
+  acc[2] = acc[2].toFixed(3);
+  return acc;
+}
+function calculateMagnetometer(xR, yR, zR){
+  var magnetic_field = [0, 5.9, -48.4]
+  var vec = getRotationMatrix(xR, yR, zR);
+  var mgn = [];
+  for(var i = 0; i < 3; i ++){
+    var dot = 0;
+    for(var j = 0; j < 3; j++){
+      dot += vec[i][j] * magnetic_field[j];
+    }
+    mgn.push(dot);
+  }
+  mgn[0] = mgn[0].toFixed(3);
+  mgn[1] = mgn[1].toFixed(3);
+  mgn[2] = mgn[2].toFixed(3);
+  return mgn;
+}
+function calculateGyroscope(xR, yR, zR){
+  var current_time = window.performance.now();
+  var gyro = [];
+  gyro.push(xR - devicePosition3D[0]);
+  gyro.push(yR - devicePosition3D[1]);
+  gyro.push(zR - devicePosition3D[2]);
+
+  var time_dif = (current_time - prior_time) * 0.01;
+  for(var i = 0; i < 3; i ++){
+    gyro[i] /= time_dif;
+    gyro[i] = gyro[i].toFixed(3);
+
+  }
+  devicePosition3D = [xR, yR, zR];
+  prior_time = current_time;
+  return gyro;
+}
+// Inject sensors' events on each change
+function updateSensors(){
+  var values = document.getElementsByClassName('rotation-slider-value');
+  var tmp = [];
+  for (var i = 0; i < values.length; i++) {
+    tmp[i] = values.item(i);
+  }
+  var xyz = [tmp[0].innerHTML, tmp[1].innerHTML, tmp[2].innerHTML];
+  var accel_xyz = calculateAcceleration(xyz[0], xyz[1], xyz[2]);
+  var mgn_xyz = calculateMagnetometer(xyz[0], xyz[1], xyz[2]);
+  var gyro_xyz = calculateGyroscope(xyz[0], xyz[1], xyz[2]);
+  // inject sensors with new values
+  adbShell(`/vendor/bin/cuttlefish_sensor_injection accelerometer ${accel_xyz[0]} ${accel_xyz[1]} ${accel_xyz[2]}`);
+  adbShell(`/vendor/bin/cuttlefish_sensor_injection magnetometer ${mgn_xyz[0]} ${mgn_xyz[1]} ${mgn_xyz[2]}`);
+
+  // display new sensor values after injection
+
+  let val = document.getElementById('accelerometer-value');
+  val.textContent = accel_xyz[0].toString() + ' ' + accel_xyz[1].toString() + ' ' + accel_xyz[2].toString();
+  val = document.getElementById('magnetometer-value');
+  val.textContent = mgn_xyz[0].toString() + ' ' + mgn_xyz[1].toString() + ' ' + mgn_xyz[2].toString() ;
+  setTimeout(() => {
+    val = document.getElementById('gyroscope-value');
+    console.log(gyro_xyz);
+    val.textContent =  gyro_xyz;}, 15);
+  }
+// Handle the xyz sliders, display updated values and inject sensor events.
+function rotationSlider(){
+  var slider = $('.rotation-slider'),
+  range = $('.rotation-slider-range'),
+  value = $('.rotation-slider-value');
+   
+  slider.each(function(){
+
+    value.each(function(){
+      var value = $(this).prev().attr('value');
+      $(this).html(value);
+    });
+
+   range.on('input', function(){
+      $(this).next(value).html(this.value);
+      updateSensors();
+    });
+  });
+};
+rotationSlider();
 
 // These classes provide the same interface as those from the server_connector,
 // but can't inherit from them because older versions of server_connector.js
@@ -211,6 +347,9 @@ class DeviceControlApp {
         'device-details-button', 'device-details-modal',
         'device-details-close');
     createModalButton(
+      'rotation-modal-button', 'rotation-modal',
+      'rotation-modal-close');
+    createModalButton(
         'bluetooth-modal-button', 'bluetooth-prompt', 'bluetooth-prompt-close');
     createModalButton(
         'bluetooth-prompt-wizard', 'bluetooth-wizard', 'bluetooth-wizard-close',
@@ -243,7 +382,7 @@ class DeviceControlApp {
     createModalButton(
         'location-set-cancel', 'location-prompt-modal', 'location-set-modal-close',
         'location-set-modal');
-
+    positionModal('rotation-modal-button', 'rotation-modal');
     positionModal('device-details-button', 'bluetooth-modal');
     positionModal('device-details-button', 'bluetooth-prompt');
     positionModal('device-details-button', 'bluetooth-wizard');
@@ -666,7 +805,9 @@ class DeviceControlApp {
         .setDeviceStateDetailsText(deviceStateDetailsText)
         .update();
   }
-
+  updateDevicePosition(position, name){
+    document.getElementById(name).value=position;
+  }
   #updateDeviceHardwareDetails(hardware) {
     let hardwareDetailsTextLines = [];
     Object.keys(hardware).forEach((key) => {
