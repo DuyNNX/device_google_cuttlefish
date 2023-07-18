@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaf62f33_0480f63a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:35:45Z",
+      "side": 1,
+      "message": "Let\u0027s have only 1 space here:\n\n```\nBasic version of a motion sensors UI:\n - Add rotating the device on the XYZ axes to UI.\n - Implement Accelerometer, Magnetometer, and Gyroscope sensors.\n - Rotation on the XYZ-axes triggers changes in sensor values.\n - Display sensor values with minor delays on the UI.\n - Rotation on the X-Z axis triggers change in orientation.\n```",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7ab60da_f0a393bf",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 8
