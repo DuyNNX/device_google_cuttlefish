@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a852b3_4b922f8d",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T14:03:39Z",
+      "side": 1,
+      "message": "Please add newline to create a gap between functions",
+      "revId": "7c4a0245e9a7eb925e0d6b31f60f3efe628d8325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
