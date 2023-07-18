@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f422eb3_dad8495c",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b75a638_a083a5fe",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13746d8b_bcbd6f3b",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8221ac_508e7ce5",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:59:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0291a4eb_0b95b640",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5af5b3c_82f18ad3",
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5b77a6_cb83b2b1",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:59:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5af5b3c_82f18ad3",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25b333d5_337b36b8",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-07-18T11:57:14Z",
       "side": 1,
       "message": "Sorry, my proposal about this name wasn\u0027t ideal. Let\u0027s change it to \"motion\" instead?",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002c9b4d_ffe387a9",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:59:30Z",
+      "side": 1,
+      "message": "how about \"rotation\"?",
+      "parentUuid": "25b333d5_337b36b8",
       "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
