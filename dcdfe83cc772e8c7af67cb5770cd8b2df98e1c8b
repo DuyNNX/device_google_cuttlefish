@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79f3dd1_4127510a",
+        "filename": "host/libs/control_env/grpc_service_handler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-07-18T02:16:56Z",
+      "side": 1,
+      "message": "nits: 3",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "dcdfe83cc772e8c7af67cb5770cd8b2df98e1c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
