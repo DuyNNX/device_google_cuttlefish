@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57f3d557_752eb77e",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:09:18Z",
+      "side": 1,
+      "message": "What do you think about having one command (`sensors aX aY aZ mX mY mZ gX gY gZ`) instead if these 3?\n\nSo following this way we can have 3 times less `adbShell` calls from frontend side which is kind of expensive.",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "353356c2_1a5e1db2",
         "filename": "guest/commands/sensor_injection/main.cpp",
         "patchSetId": 4
