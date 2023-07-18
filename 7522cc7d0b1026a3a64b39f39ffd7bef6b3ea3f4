@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f25199_379220cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-18T19:59:50Z",
+      "side": 1,
+      "message": "Move to minigbm as this is not CF-specific.",
+      "revId": "7522cc7d0b1026a3a64b39f39ffd7bef6b3ea3f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
