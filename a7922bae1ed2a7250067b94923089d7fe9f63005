@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c4858a_f7a338f5",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T14:01:30Z",
+      "side": 1,
+      "message": "\"rotation\" is conflicting with already existing \"rotate\". What do you think about \"motion\"?",
+      "revId": "a7922bae1ed2a7250067b94923089d7fe9f63005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
