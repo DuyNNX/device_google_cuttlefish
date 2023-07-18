@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b80ca4_6ac5deda",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "Let\u0027s avoid this change to keep the git log clean",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c13a07c_7cf76165",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "The function declaration is the following: `function name(argument) {`. The space before `{` is required.",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8607b839_f0159baf",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "r++",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e993682_f5c0b525",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "c++",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75c8fa9_be3e5e50",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "Let\u0027s define the matrixes following this codestyle:\n\n```\nvar rz \u003d [[Math.cos(zR), -Math.sin(zR), 0],\n          [Math.sin(zR), Math.cos(zR), 0],\n          [0, 0, 1]];\n```",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94a9e84_4af74705",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "Please, fix empty spacing warnings like this one.",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e1458e_4f796119",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:05:59Z",
+      "side": 1,
+      "message": "Does anyone call it?",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
