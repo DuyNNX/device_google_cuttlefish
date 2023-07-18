@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7ab60da_f0a393bf",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:32:43Z",
+      "side": 1,
+      "message": "Let\u0027s use CamelCase everywhere",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf160bb3_e9415b1f",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 8
