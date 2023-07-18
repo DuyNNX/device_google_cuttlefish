@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679f51a2_ddd2ae41",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:17:23Z",
+      "side": 1,
+      "message": "Do you need this `tmp`? I think you can use `values.item(0|1|2)` to build `xyz` vector directly.",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a47063f_aaef217a",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:17:23Z",
+      "side": 1,
+      "message": "Let\u0027s use 1 string with `${variable}` following the `adbShell(string)` way from above",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b5a7300_ffce639c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:17:23Z",
+      "side": 1,
+      "message": "Don\u0027t need to have space before `;`",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b273c7_385c2706",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:17:23Z",
+      "side": 1,
+      "message": "Redundant space before `gyro_xyz`",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8184c174_d47da415",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 8
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T10:17:23Z",
+      "side": 1,
+      "message": "Space is required: `position: sticky;`",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
