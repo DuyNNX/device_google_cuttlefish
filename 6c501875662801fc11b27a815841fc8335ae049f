@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49289a3d_db6df3ac",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T17:56:30Z",
+      "side": 1,
+      "message": "Still not the same as existing code",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2cb509_1834fff6",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T17:56:30Z",
+      "side": 1,
+      "message": "For formatting is the following:\n\n```\nfor (...) {\n```\n\nMake sure you have space before `(` and after `)` everywhere.",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa266cb_e240926c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T17:56:30Z",
+      "side": 1,
+      "message": "`cuttlefish_sensor_injection motion` due to comment from another CL?",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59582d01_da1f941e",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T17:56:30Z",
+      "side": 1,
+      "message": "Redundant comment?",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fdf369_dc499e63",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T17:56:30Z",
+      "side": 1,
+      "message": "Can we use lambda syntax here and everywhere else? `function() {` \u003d\u003e `() \u003d\u003e {`",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97c317d_337cf66f",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T17:56:30Z",
+      "side": 1,
+      "message": "Formatting problem on this line and down below. Every indent must be a 2 space here.",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
