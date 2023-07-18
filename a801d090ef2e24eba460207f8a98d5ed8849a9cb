@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06071d6d_ef118965",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T15:28:29Z",
+      "side": 1,
+      "message": "New lines between functions are required",
+      "revId": "a801d090ef2e24eba460207f8a98d5ed8849a9cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966131f3_3ec626b6",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T15:28:29Z",
+      "side": 1,
+      "message": "Can you add a comment, why do we need to have `setTimeout` here?",
+      "revId": "a801d090ef2e24eba460207f8a98d5ed8849a9cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa8c419_d5c5c6e8",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T15:28:29Z",
+      "side": 1,
+      "message": "Formatting is broken here. First this one `gyro_xyz;}` above, then `}` on this line",
+      "revId": "a801d090ef2e24eba460207f8a98d5ed8849a9cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
