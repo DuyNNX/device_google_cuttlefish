@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0394ac26_3f102db4",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T09:36:50Z",
+      "side": 1,
+      "message": "Redundant comments",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353356c2_1a5e1db2",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T09:36:50Z",
+      "side": 1,
+      "message": "Use https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parsedouble.h instead (similar to `android::base::ParseInt(...)` above)",
+      "revId": "75e84ae69b4b4dc5fb1d11fb163003d2d2574482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
