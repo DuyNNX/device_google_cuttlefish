@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1178c5d2_e0febde9",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c13a07c_7cf76165",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8607b839_f0159baf",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-18T10:05:59Z",
       "side": 1,
       "message": "r++",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7b507b_24ac5bde",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8607b839_f0159baf",
       "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dd02ac_1664bbf7",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e993682_f5c0b525",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b75c8fa9_be3e5e50",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-07-18T10:05:59Z",
       "side": 1,
       "message": "Let\u0027s define the matrixes following this codestyle:\n\n```\nvar rz \u003d [[Math.cos(zR), -Math.sin(zR), 0],\n          [Math.sin(zR), Math.cos(zR), 0],\n          [0, 0, 1]];\n```",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f377b5bb_f09a7542",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b75c8fa9_be3e5e50",
       "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35622e1f_fc3d9a51",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f94a9e84_4af74705",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e1458e_4f796119",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-07-18T10:05:59Z",
       "side": 1,
       "message": "Does anyone call it?",
+      "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0505bf55_699eec06",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3e1458e_4f796119",
       "revId": "38bea329a8dc45dc8b67fec4cb981b61b1714c0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47668ea_29447061",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eaf62f33_0480f63a",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ab60da_f0a393bf",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-18T10:32:43Z",
       "side": 1,
       "message": "Let\u0027s use CamelCase everywhere",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5db02ee_ddd1fe5e",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7ab60da_f0a393bf",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dd6ff0_59cc3e05",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf160bb3_e9415b1f",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92021a09_0f6a7922",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-18T10:27:32Z",
       "side": 1,
       "message": "What do you think about renaming it to something like this:\n\n```\nconst g \u003d 9.80665; // meter per second^2\nconst gravity \u003d [0, g, 0];\n```\n\nAnd move it above to the constant block, so every call of `calculateAcceleration` wouldn\u0027t have to do this allocation?",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32655d50_01f43a75",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "92021a09_0f6a7922",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8020902_c0faff68",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9f5e42d_2cfc367f",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0f09a69_5e41ad49",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-07-18T10:27:32Z",
       "side": 1,
       "message": "The same thing here. Can move it above as a constant vector.",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1900dce3_c9444ff3",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0f09a69_5e41ad49",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -154,6 +262,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ef8371_3374b158",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b5a7300_ffce639c",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3dc4937_be529206",
@@ -171,6 +297,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ffdab3_138ad20d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e3dc4937_be529206",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b273c7_385c2706",
@@ -184,6 +328,24 @@
       "writtenOn": "2023-07-18T10:17:23Z",
       "side": 1,
       "message": "Redundant space before `gyro_xyz`",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daae909_c66db020",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0b273c7_385c2706",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -218,6 +380,24 @@
       "writtenOn": "2023-07-18T10:17:23Z",
       "side": 1,
       "message": "Space is required: `position: sticky;`",
+      "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f3a73d_4975f2cb",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 8
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-18T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8184c174_d47da415",
       "revId": "c144bdbc1bf35f637ac2dd0e6c56e62deb232ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
