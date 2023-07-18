@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13746d8b_bcbd6f3b",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T11:51:42Z",
+      "side": 1,
+      "message": "It\u0027s better to receive `double x, double y, double z` as the arguments and do parsing in the main function instead.",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5af5b3c_82f18ad3",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-18T11:51:42Z",
+      "side": 1,
+      "message": "I think the following help string can be more informative:\n\n`or sensors \u003cacc_x\u003e \u003cacc_y\u003e \u003eacc_z\u003e \u003cmag_x\u003e \u003cmag_y\u003e \u003cmag_z\u003e`\n\nNow it\u0027s not really clear which argument is acc and which is mag",
+      "revId": "192eb83148da3156d5a1db2ee92dfe3789ed0374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
