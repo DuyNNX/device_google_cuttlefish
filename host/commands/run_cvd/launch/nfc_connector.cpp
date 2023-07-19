@@ -26,6 +26,8 @@
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/known_paths.h"
 
+constexpr const size_t kBufferSize = 1024;
+
 namespace cuttlefish {
 namespace {
 
@@ -40,6 +42,9 @@ class NfcConnector : public CommandSource {
     Command command(TcpConnectorBinary());
     command.AddParameter("-fifo_out=", fifos_[0]);
     command.AddParameter("-fifo_in=", fifos_[1]);
+    command.AddParameter("-data_port=", config_.casimir_nci_port());
+    command.AddParameter("-buffer_size=", kBufferSize);
+    command.AddParameter("-debug_print=10");
     std::vector<MonitorCommand> commands;
     commands.emplace_back(std::move(command));
     return commands;

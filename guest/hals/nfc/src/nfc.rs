@@ -23,14 +23,34 @@ use android_hardware_nfc::aidl::android::hardware::nfc::{
 };
 use binder::{DeathRecipient, IBinder, Interface, Strong};
 use log::{error, info};
+use nix::sys::termios;
+use std::fs::{File, OpenOptions};
+use std::io::{Read, Write};
+use std::os::fd::AsRawFd;
 use std::sync::{Arc, Mutex};
+use std::thread;
+
+const DEV_PATH: &str = "/dev/hvc12";
+const BUF_SIZE: usize = 1024;
+const NCI_HEADER_SIZE: usize = 3;
 
 struct NfcClient {
     callback: Strong<dyn INfcClientCallback>,
     death_recipient: DeathRecipient,
+    writer: File,
 }
 
 impl NfcClient {
+    fn send_data_callback(&self, data: &[u8]) -> binder::Result<()> {
+        match self.callback.sendData(data) {
+            Err(err) => {
+                info!("Failed to send data: {err}");
+                Err(err)
+            }
+            _ => Ok(()),
+        }
+    }
+
     fn send_event_callback(&self, event: NfcEvent, status: NfcStatus) -> binder::Result<()> {
         match self.callback.sendEvent(event, status) {
             Err(err) => {
@@ -59,6 +79,28 @@ impl NfcServiceStatus {
             }
         }
     }
+
+    fn ensure_opened_mut(&mut self) -> binder::Result<&mut NfcClient> {
+        match self {
+            NfcServiceStatus::Opened(client) => Ok(client),
+            _ => {
+                error!("NFC isn't opened");
+                Err(binder::Status::new_service_specific_error(NfcStatus::FAILED.0, None))
+            }
+        }
+    }
+
+    fn close(&mut self) -> binder::Result<()> {
+        match self {
+            NfcServiceStatus::Opened(client) => {
+                client.callback.as_binder().unlink_to_death(&mut client.death_recipient)?;
+                client.send_event_callback(NfcEvent::CLOSE_CPLT, NfcStatus::OK)?;
+                *self = NfcServiceStatus::Closed;
+                Ok(())
+            }
+            _ => Err(binder::Status::new_service_specific_error(NfcStatus::FAILED.0, None)),
+        }
+    }
 }
 
 #[derive(Default)]
@@ -74,30 +116,79 @@ pub struct NfcService {
 
 impl Interface for NfcService {}
 
+// Put file's FD into raw mode.
+fn set_fd_raw(file: &File) {
+    let fd = file.as_raw_fd();
+    let mut attrs = termios::tcgetattr(fd).expect("Failed to setup virtio-console to raw mode");
+    termios::cfmakeraw(&mut attrs);
+    termios::tcsetattr(fd, termios::SetArg::TCSANOW, &attrs)
+        .expect("Failed to set virtio-console to raw mode");
+}
+
 impl INfc for NfcService {
     fn open(&self, callback: &Strong<dyn INfcClientCallback>) -> binder::Result<()> {
         info!("open");
         let mut status = self.status.lock().unwrap();
 
-        if let NfcServiceStatus::Opened(ref mut client) = *status {
+        if let NfcServiceStatus::Opened(_) = *status {
             info!("close then open again");
-            client.callback.as_binder().unlink_to_death(&mut client.death_recipient)?;
-            *status = NfcServiceStatus::Closed;
+            status.close()?;
         }
+
+        let status_clone = self.status.clone();
+        // TODO: Quit thread when closed, instead of keeping thread running.
+        thread::spawn(move || {
+            let mut reader = OpenOptions::new()
+                .read(true)
+                .open(DEV_PATH)
+                .expect("Failed to open virtio-console device for reading");
+            set_fd_raw(&reader);
+
+            let mut buf = [0_u8; BUF_SIZE];
+            loop {
+                reader
+                    .read_exact(&mut buf[0..NCI_HEADER_SIZE])
+                    .expect("Failed to read from virtio-console device");
+                let total_packet_length = (buf[2] as usize) + NCI_HEADER_SIZE;
+                reader
+                    .read_exact(&mut buf[NCI_HEADER_SIZE..total_packet_length])
+                    .expect("Failed to read from virtio-console device");
+
+                let mut status = status_clone.lock().unwrap();
+                if let NfcServiceStatus::Opened(ref mut client) = *status {
+                    if let Err(e) = client.send_data_callback(&buf[0..total_packet_length]) {
+                        info!("Failed to send data callback. Maybe closed?: err={e:?}");
+                        // If client is disconnected, DeathRecipient will handle clean up.
+                    }
+                } else {
+                    info!("Nfc service is closed");
+                    break;
+                }
+            }
+        });
+
+        let writer = OpenOptions::new()
+            .write(true)
+            .open(DEV_PATH)
+            .expect("Failed to open virtio-console device for writing");
 
         let status_clone = self.status.clone();
         let mut death_recipient = DeathRecipient::new(move || {
             let mut status = status_clone.lock().unwrap();
             if let NfcServiceStatus::Opened(ref mut _client) = *status {
                 info!("Nfc service has died");
+                // Just set status to closed, because no need to unlink DeathRecipient nor send event callback.
                 *status = NfcServiceStatus::Closed;
             }
         });
 
         callback.as_binder().link_to_death(&mut death_recipient)?;
 
-        *status =
-            NfcServiceStatus::Opened(NfcClient { callback: callback.clone(), death_recipient });
+        *status = NfcServiceStatus::Opened(NfcClient {
+            callback: callback.clone(),
+            death_recipient,
+            writer,
+        });
         let client = status.ensure_opened()?;
         client.send_event_callback(NfcEvent::OPEN_CPLT, NfcStatus::OK)
     }
@@ -107,12 +198,7 @@ impl INfc for NfcService {
 
         let mut status = self.status.lock().unwrap();
         match *status {
-            NfcServiceStatus::Opened(ref mut client) => {
-                client.callback.as_binder().unlink_to_death(&mut client.death_recipient)?;
-                client.send_event_callback(NfcEvent::CLOSE_CPLT, NfcStatus::OK)?;
-                *status = NfcServiceStatus::Closed;
-                Ok(())
-            }
+            NfcServiceStatus::Opened(_) => status.close(),
             _ => {
                 error!("NFC isn't opened");
                 Err(binder::Status::new_service_specific_error(NfcStatus::FAILED.0, None))
@@ -167,12 +253,14 @@ impl INfc for NfcService {
         client.send_event_callback(NfcEvent::PRE_DISCOVER_CPLT, NfcStatus::OK)
     }
 
-    fn write(&self, _data: &[u8]) -> binder::Result<i32> {
+    fn write(&self, data: &[u8]) -> binder::Result<i32> {
         info!("write");
-        let status = self.status.lock().unwrap();
-        let _client = status.ensure_opened();
-        // TODO: write NCI state machine
-        Ok(0)
+        let mut status = self.status.lock().unwrap();
+        let client = status.ensure_opened_mut()?;
+
+        client.writer.write_all(data).expect("Failed to write virtio-console device");
+
+        Ok(data.len().try_into().unwrap())
     }
 
     fn setEnableVerboseLogging(&self, enable: bool) -> binder::Result<()> {

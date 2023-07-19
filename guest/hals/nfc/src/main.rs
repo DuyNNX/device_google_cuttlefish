@@ -17,7 +17,7 @@
 use android_hardware_nfc::aidl::android::hardware::nfc::INfc::{BnNfc, INfc};
 use binder::{self, BinderFeatures, ProcessState};
 use log::{error, info, LevelFilter};
-use std::panic;
+use std::{panic, process};
 
 mod nfc;
 
@@ -33,6 +33,7 @@ fn main() {
     // Redirect panic messages to logcat.
     panic::set_hook(Box::new(|panic_info| {
         error!("{}", panic_info);
+        process::exit(0); // Force panic in thread to quit.
     }));
 
     // Start binder thread pool with default number of threads pool (15)

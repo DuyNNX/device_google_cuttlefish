@@ -63,6 +63,7 @@ int main(int argc, char** argv) {
   auto guest_to_host = std::thread([&]() {
     while (true) {
       char buf[FLAGS_buffer_size];
+      memset(buf, 0, FLAGS_buffer_size);
       auto read = fifo_in->Read(buf, sizeof(buf));
       while (cuttlefish::WriteAll(sock, buf, read) == -1) {
         LOG(ERROR) << "failed to write to socket, retry.";
@@ -76,6 +77,7 @@ int main(int argc, char** argv) {
   auto host_to_guest = std::thread([&]() {
     while (true) {
       char buf[FLAGS_buffer_size];
+      memset(buf, 0, FLAGS_buffer_size);
       auto read = sock->Read(buf, sizeof(buf));
       if (read == -1) {
         LOG(ERROR) << "failed to read from socket, retry.";
