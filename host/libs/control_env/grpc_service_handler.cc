@@ -44,7 +44,7 @@ class InsecureCliCredentials final : public grpc::testing::CliCredentials {
       const override {
     return InsecureChannelCredentials();
   }
-  const grpc::string GetCredentialUsage() const override { return ""; }
+  std::string GetCredentialUsage() const override { return ""; }
 };
 
 std::vector<char*> CombineArgumentsAndOptions(
