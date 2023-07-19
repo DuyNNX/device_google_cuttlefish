@@ -16,6 +16,24 @@
       "message": "\"rotation\" is conflicting with already existing \"rotate\". What do you think about \"motion\"?",
       "revId": "a7922bae1ed2a7250067b94923089d7fe9f63005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db851b3_d663964f",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-19T09:36:01Z",
+      "side": 1,
+      "message": "wouldn\u0027t rotate eventually get removed? they do perform similar functionalities so it makes sense to have similar names no?",
+      "parentUuid": "57c4858a_f7a338f5",
+      "revId": "a7922bae1ed2a7250067b94923089d7fe9f63005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
