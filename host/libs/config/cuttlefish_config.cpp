@@ -316,6 +316,14 @@ bool CuttlefishConfig::enable_host_nfc_connector() const {
   return (*dictionary_)[kenableHostNfcConnector].asBool();
 }
 
+static constexpr char kcasimirNciPort[] = "casimir_nci_port";
+void CuttlefishConfig::set_casimir_nci_port(int port) {
+  (*dictionary_)[kcasimirNciPort] = port;
+}
+int CuttlefishConfig::casimir_nci_port() const {
+  return (*dictionary_)[kcasimirNciPort].asInt();
+}
+
 static constexpr char kenableWifi[] = "enable_wifi";
 void CuttlefishConfig::set_enable_wifi(bool enable_wifi) {
   (*dictionary_)[kenableWifi] = enable_wifi;
