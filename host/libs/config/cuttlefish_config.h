@@ -156,6 +156,9 @@ class CuttlefishConfig {
   void set_enable_host_nfc_connector(bool enable_host_nfc_connector);
   bool enable_host_nfc_connector() const;
 
+  void set_casimir_nci_port(int port);
+  int casimir_nci_port() const;
+
   void set_enable_wifi(const bool enable_wifi);
   bool enable_wifi() const;
 
