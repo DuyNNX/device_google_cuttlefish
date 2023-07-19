@@ -20,9 +20,9 @@
 #include <android-base/chrono_utils.h>
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
+#include <android-base/parsedouble.h>
 #include <android-base/parseint.h>
 #include <utils/SystemClock.h>
-#include <android-base/parsedouble.h>
 #include <aidl/android/hardware/sensors/BnSensors.h>
 
 using aidl::android::hardware::sensors::Event;
@@ -105,11 +105,9 @@ void InjectOrientation(int rotationDeg) {
 
   endSensorInjection(sensors);
 }
-void InjectAccelerometer(char* xS, char* yS, char* zS) {
-  double x, y, z;
-  android::base::ParseDouble(xS, &x);
-  android::base::ParseDouble(zS, &z);
-  android::base::ParseDouble(yS, &y);
+
+// Inject accelerometer event based on rotation in device position.
+void InjectAccelerometer(double x, double y, double z) {
   auto sensors = startSensorInjection();
   int handle = getSensorHandle(SensorType::ACCELEROMETER, sensors);
   Event event;
@@ -129,11 +127,8 @@ void InjectAccelerometer(char* xS, char* yS, char* zS) {
   endSensorInjection(sensors);
 }
 
-void InjectMagnetometer(char* xS, char* yS, char* zS) {
-  double x, y, z;
-  android::base::ParseDouble(xS, &x);
-  android::base::ParseDouble(yS, &y);
-  android::base::ParseDouble(zS, &z);
+// Inject Magnetometer event based on rotation in device position.
+void InjectMagnetometer(double x, double y, double z) {
   auto sensors = startSensorInjection();
   int handle = getSensorHandle(SensorType::MAGNETIC_FIELD, sensors);
   Event event;
@@ -177,7 +172,7 @@ int main(int argc, char** argv) {
       argv, android::base::LogdLogger(android::base::SYSTEM));
   CHECK(argc == 3 || argc == 8)
       << "Expected command line args 'rotate <angle>', 'hinge_angle <value>, "
-         "or sensors <X> <Y> <Z> <X2> <Y2> <Z2>', found "
+         "or rotation <acc_x> <acc_y> <acc_z> <mgn_x> <mgn_y> <mgn_z>', found "
       << argv[1] << argv[2];
 
   if (!strcmp(argv[1], "rotate")) {
@@ -191,9 +186,17 @@ int main(int argc, char** argv) {
         << "Hinge angle must be an integer";
     CHECK(angle >= 0 && angle <= 360) << "Bad hinge_angle value: " << argv[2];
     InjectHingeAngle(angle);
-  } else if (!strcmp(argv[1], "sensors")) {
-      InjectAccelerometer(argv[2], argv[3], argv[4]);
-      InjectMagnetometer(argv[5], argv[6], argv[7]);
+  } else if (!strcmp(argv[1], "motion")) {
+      double x, y, z;
+      CHECK(android::base::ParseDouble(argv[2], &x)) << "Accelerometer x value must be a double";
+      CHECK(android::base::ParseDouble(argv[3], &y)) << "Accelerometer x value must be a double";
+      CHECK(android::base::ParseDouble(argv[4], &z)) << "Accelerometer x value must be a double";
+      InjectAccelerometer(x, y, z);
+
+      CHECK(android::base::ParseDouble(argv[5], &x)) << "Magnetometer x value must be a double";
+      CHECK(android::base::ParseDouble(argv[6], &y)) << "Magnetometer y value must be a double";
+      CHECK(android::base::ParseDouble(argv[7], &z)) << "Magnetometer z value must be a double";
+      InjectMagnetometer(x, y, z);
   } else {
     LOG(FATAL) << "Unknown arg: " << argv[1];
   }
