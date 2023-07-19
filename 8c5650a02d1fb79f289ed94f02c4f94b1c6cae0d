@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a446810_ebddb4ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-07-19T11:34:31Z",
+      "side": 1,
+      "message": "What is this for?\n\nTitle says \u0027Update CVD service handler to new gRPC internal API\u0027, but this CL only includes a change from `grpc::string` to `std::string`. Could you help me to understand why it\u0027s necessary?\n\nJust FYI, there\u0027s other similar APIs and they aren\u0027t included in this change.\n\nhttps://source.corp.google.com/search?q\u003dGetCredentialUsage\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main\n\nand callers pass the return to `GrpcTool::CommandUsage(const grpc::string\u0026 usage)`. Am I misunderstanding?",
+      "revId": "8c5650a02d1fb79f289ed94f02c4f94b1c6cae0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
