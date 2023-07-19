@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee04048_cd18ffcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-07-19T06:50:38Z",
+      "side": 1,
+      "message": "The presubmit looks broken. Can you take a look?",
+      "revId": "c613ac16bb17f2874ed8019580ebbf88054ece6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
