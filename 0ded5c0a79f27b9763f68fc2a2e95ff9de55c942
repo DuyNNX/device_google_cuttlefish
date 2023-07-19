@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539d7a70_f2e4d972",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-19T14:15:33Z",
+      "side": 1,
+      "message": "Need to remove this since if 0 params are passed, this will fail without writing the actual message since argv may not have 1th and 2th argument.",
+      "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
