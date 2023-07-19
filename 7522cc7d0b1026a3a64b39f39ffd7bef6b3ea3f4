@@ -16,6 +16,24 @@
       "message": "Move to minigbm as this is not CF-specific.",
       "revId": "7522cc7d0b1026a3a64b39f39ffd7bef6b3ea3f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642ecec9_b1b3368c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031448
+      },
+      "writtenOn": "2023-07-19T14:43:10Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll move this \"dontaudit\" policy to minigbm as a default policy and include it in CF/.../BoardConfi.mk as Jason suggested earlier. And this minigbm debug prop users can can set the corresponding sepolicies on their device(s).",
+      "parentUuid": "51f25199_379220cd",
+      "revId": "7522cc7d0b1026a3a64b39f39ffd7bef6b3ea3f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
