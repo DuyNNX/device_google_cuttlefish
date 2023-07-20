@@ -70,6 +70,24 @@
       "parentUuid": "ec895fe8_d0f4d3cd",
       "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245ea278_346ce57d",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:43:02Z",
+      "side": 1,
+      "message": "The problem may be on the last argument, so by printing the first two we may make user think that the problem is first 2 arguments.\n\nIf we want to improve dev-ex for this tool, we should print all passed params but I would suggest to keep this out of scope for this change since the tool by itself is temporary and going to be removed.",
+      "parentUuid": "db26cd3f_4501f052",
+      "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
