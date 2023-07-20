@@ -175,6 +175,10 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--no-smt");
   }
 
+  // USB passthrough not used by CF and incompatible with crosvm suspend-resume
+  // support (as of July 2023).
+  crosvm_cmd.Cmd().AddParameter("--no-usb");
+
   crosvm_cmd.Cmd().AddParameter("--core-scheduling=false");
 
   if (instance.vhost_net()) {
