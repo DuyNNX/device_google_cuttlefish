@@ -28,26 +28,34 @@
 namespace cuttlefish {
 namespace {
 
-void InitFetchInstanceConfigs(Json::Value& instances) {
-  InitNullGroupConfig(instances, "disk", "default_build");
-  InitNullGroupConfig(instances, "disk", "system_build");
-  InitNullGroupConfig(instances, "disk", "kernel_build");
+void InitFetchInstanceConfigs(Json::Value& instance) {
+  // TODO CJR: CF_EXPECT these
+  InitConfig(instance, Json::Value::nullSingleton(), "disk", "default_build");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk", "system_build");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk", "boot_build");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk",
+             "bootloader_build");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk", "otatools_build");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk",
+             "host_package_build");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk", "boot_artifact");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk",
+             "download_img_zip");
+  InitConfig(instance, Json::Value::nullSingleton(), "disk",
+             "download_target_files_zip");
 }
 
 void InitFetchCvdConfigs(Json::Value& root) {
-  InitNullConfig(root, "api_key");
-  InitNullConfig(root, "credential_source");
-  InitNullConfig(root, "wait_retry_period");
-  InitNullConfig(root, "external_dns_resolver");
-  InitNullConfig(root, "keep_downloaded_archives");
-  InitFetchInstanceConfigs(root["instances"]);
-}
-
-std::optional<std::string> OptString(const Json::Value& value) {
-  if (value.isNull()) {
-    return std::nullopt;
+  InitConfig(root, Json::Value::nullSingleton(), "api_key");
+  InitConfig(root, Json::Value::nullSingleton(), "credential_source");
+  InitConfig(root, Json::Value::nullSingleton(), "wait_retry_period");
+  InitConfig(root, Json::Value::nullSingleton(), "external_dns_resolver");
+  InitConfig(root, Json::Value::nullSingleton(), "keep_downloaded_archives");
+  Json::Value instances = root["instances"];
+  const int size = instances.size();
+  for (int i = 0; i < size; i++) {
+    InitFetchInstanceConfigs(instances[i]);
   }
-  return value.asString();
 }
 
 bool ShouldFetch(const std::vector<std::optional<std::string>>& values) {
@@ -61,9 +69,19 @@ FetchCvdInstanceConfig ParseFetchInstanceConfigs(const Json::Value& instance) {
   auto result = FetchCvdInstanceConfig{
       .default_build = OptString(instance["disk"]["default_build"]),
       .system_build = OptString(instance["disk"]["system_build"]),
-      .kernel_build = OptString(instance["disk"]["kernel_build"])};
+      .kernel_build = OptString(instance["disk"]["kernel_build"]),
+      .boot_build = OptString(instance["disk"]["boot_build"]),
+      .bootloader_build = OptString(instance["disk"]["bootloader_build"]),
+      .otatools_build = OptString(instance["disk"]["otatools_build"]),
+      .host_package_build = OptString(instance["disk"]["host_package_build"]),
+      .boot_artifact = OptString(instance["disk"]["boot_artifact"]),
+      .download_img_zip = OptString(instance["disk"]["download_img_zip"]),
+      .download_target_files_zip =
+          OptString(instance["disk"]["download_target_files_zip"])};
   result.should_fetch = ShouldFetch(
-      {result.default_build, result.system_build, result.kernel_build});
+      {result.default_build, result.system_build, result.kernel_build,
+       result.boot_build, result.bootloader_build, result.otatools_build,
+       result.host_package_build});
   return result;
 }
 

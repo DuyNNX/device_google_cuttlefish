@@ -15,21 +15,26 @@
  */
 #include "host/commands/cvd/parser/instance/cf_boot_configs.h"
 
-#include <android-base/logging.h>
+#include <string>
+#include <vector>
+
+#include <json/json.h>
 
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/cvd/parser/cf_configs_common.h"
-#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 
 void InitBootConfigs(Json::Value& instances) {
-  InitStringConfig(instances, "boot", "extra_bootconfig_args",
-                   CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
-  InitBoolConfig(instances, "boot", "enable_bootanimation",
-                 CF_DEFAULTS_ENABLE_BOOTANIMATION);
-  InitStringConfigSubGroup(instances, "boot", "kernel", "extra_kernel_cmdline",
-                           CF_DEFAULTS_EXTRA_KERNEL_CMDLINE);
+  int size = instances.size();
+  for (int i = 0; i < size; i++) {
+    InitConfig(instances[i], CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS, "boot",
+               "extra_bootconfig_args");
+    InitConfig(instances[i], CF_DEFAULTS_ENABLE_BOOTANIMATION, "boot",
+               "enable_bootanimation");
+    InitConfig(instances[i], CF_DEFAULTS_EXTRA_KERNEL_CMDLINE, "boot", "kernel",
+               "extra_kernel_cmdline");
+  }
 }
 
 std::vector<std::string> GenerateBootFlags(const Json::Value& instances) {
@@ -38,9 +43,8 @@ std::vector<std::string> GenerateBootFlags(const Json::Value& instances) {
                                     "extra_bootconfig_args"));
   result.emplace_back(GenerateGflag(instances, "enable_bootanimation", "boot",
                                     "enable_bootanimation"));
-  result.emplace_back(GenerateGflagSubGroup(instances, "extra_kernel_cmdline",
-                                            "boot", "kernel",
-                                            "extra_kernel_cmdline"));
+  result.emplace_back(GenerateGflag(instances, "extra_kernel_cmdline", "boot",
+                                    "kernel", "extra_kernel_cmdline"));
   return result;
 }
 
