@@ -55,6 +55,7 @@ class RootCanal : public CommandSource {
     rootcanal.AddParameter("--link_port=", config_.rootcanal_link_port());
     rootcanal.AddParameter("--link_ble_port=",
                            config_.rootcanal_link_ble_port());
+    rootcanal.AddParameter("--enable_hci_sniffer");
 
     // Add parameters from passthrough option --rootcanal-args
     for (auto const& arg : config_.rootcanal_args()) {
