@@ -176,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da53365a_3acc7dda",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-20T11:44:38Z",
+      "side": 1,
+      "message": "Acknowledged via a different implementation.",
+      "parentUuid": "7ed31cf5_c9870ffd",
+      "revId": "6c501875662801fc11b27a815841fc8335ae049f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d97c317d_337cf66f",
