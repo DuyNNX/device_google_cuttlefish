@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2777b0_61a4cc93",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-20T15:27:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9efd399c_2fa7d5e0",
+      "revId": "cdf21cc4fa6eea0785c0c0632040065da47720df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cef874a_9a6d8cec",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-20T13:39:23Z",
       "side": 1,
       "message": "New line to have a gap between functions",
+      "revId": "cdf21cc4fa6eea0785c0c0632040065da47720df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd74cb09_1990bb07",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-20T15:27:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9cef874a_9a6d8cec",
       "revId": "cdf21cc4fa6eea0785c0c0632040065da47720df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "661af5a5_a6b2b922",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-20T15:27:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d95b0f22_d5c641dd",
+      "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0295f90b_4ff289dc",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5848611b_6c068faa",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-20T15:27:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0295f90b_4ff289dc",
+      "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738f84c4_8cb8ee74",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-20T13:39:23Z",
       "side": 1,
       "message": "We can have 1 loop and listener for every slider which will do both:\n\n1. Update text value\n2. Execute the listener",
+      "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578e4cbb_c7b9d126",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-20T15:27:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "738f84c4_8cb8ee74",
       "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
