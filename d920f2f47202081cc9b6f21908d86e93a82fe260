@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ab151f_b8e7bb91",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:27:52Z",
+      "side": 1,
+      "message": "rotation -\u003e motion",
+      "revId": "d920f2f47202081cc9b6f21908d86e93a82fe260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

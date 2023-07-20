@@ -34,6 +34,24 @@
       "parentUuid": "539d7a70_f2e4d972",
       "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec895fe8_d0f4d3cd",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:27:52Z",
+      "side": 1,
+      "message": "What is the purpose of printing these 2 first arguments? Why only 2 (not all passed arguments)? What do you think about printing only help string how it used to be?",
+      "parentUuid": "a164b00f_ed7e4ccd",
+      "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
