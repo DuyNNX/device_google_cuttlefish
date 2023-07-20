@@ -16,6 +16,24 @@
       "message": "Are you going to enable it on mac on the next patches? As we discussed this is really important for secure_env functionality.",
       "revId": "b37936088703093bec391531bd5ac748b04a81a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1c510e_a99170b6",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-20T03:10:04Z",
+      "side": 1,
+      "message": "Fixed in this CL.",
+      "parentUuid": "365b0122_b3ca3199",
+      "revId": "b37936088703093bec391531bd5ac748b04a81a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
