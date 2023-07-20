@@ -88,6 +88,7 @@ bool LauncherActionMessage::IsSupportedType(const ExtendedActionType type) {
       ExtendedActionType::kUnused,
       ExtendedActionType::kSuspend,
       ExtendedActionType::kResume,
+      ExtendedActionType::kRecord,
   };
   return Contains(supported_action_types, type);
 }
