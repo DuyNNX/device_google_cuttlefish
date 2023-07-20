@@ -220,7 +220,6 @@ Result<void> ProcessMonitor::SuspendHostProcessesImpl() {
       };
     }
     CF_EXPECT(kill_function());
-    return {};
   }
   using process_monitor_impl::ChildToParentResponse;
   using process_monitor_impl::ChildToParentResponseType;
@@ -257,7 +256,6 @@ Result<void> ProcessMonitor::ResumeHostProcessesImpl() {
       };
     }
     CF_EXPECT(kill_function());
-    return {};
   }
   using process_monitor_impl::ChildToParentResponse;
   using process_monitor_impl::ChildToParentResponseType;
