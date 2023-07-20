@@ -125,6 +125,30 @@ Result<void> ServerLoopImpl::ResultSetup() {
   return {};
 }
 
+Result<void> ServerLoopImpl::HandleExtended(
+    const LauncherActionInfo& action_info, const SharedFD& client) {
+  CF_EXPECT(action_info.action == LauncherAction::kExtended);
+  switch (action_info.type) {
+    case ExtendedActionType::kSuspend: {
+      LOG(DEBUG) << "Run_cvd received suspend request.";
+      CF_EXPECT(HandleSuspend(action_info.serialized_data, client));
+      return {};
+    }
+    case ExtendedActionType::kResume: {
+      LOG(DEBUG) << "Run_cvd received resume request.";
+      CF_EXPECT(HandleResume(action_info.serialized_data, client));
+      return {};
+    }
+    case ExtendedActionType::kRecord: {
+      LOG(DEBUG) << "Run_cvd received record request.";
+      CF_EXPECT(HandleRecord(action_info.serialized_data, client));
+      return {};
+    }
+    default:
+      return CF_ERR("Unsupported ExtendedActionType");
+  }
+}
+
 void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
                                             const SharedFD& client,
                                             ProcessMonitor& process_monitor) {

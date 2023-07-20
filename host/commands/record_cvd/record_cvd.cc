@@ -14,21 +14,78 @@
  * limitations under the License.
  */
 
+#include <cstdint>
+#include <cstdlib>
+
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/run_cvd/runner_defs.h"
+#include "host/libs/command_util/util.h"
+#include "host/libs/config/cuttlefish_config.h"
+#include "run_cvd.pb.h"
+
+DEFINE_int32(instance_num, cuttlefish::GetInstance(),
+             "Which instance to powerwash.");
+
+DEFINE_int32(
+    wait_for_launcher, 30,
+    "How many seconds to wait for the launcher to respond to the status "
+    "command. A value of zero means wait indefinitely.");
 
 DEFINE_string(operation, "", "Recording operation. Options are START, STOP.");
 
 namespace cuttlefish {
 namespace {
 
+Result<std::string> SerializeRecordRequest() {
+  run_cvd::ExtendedLauncherAction action_proto;
+  auto record = action_proto.mutable_record();
+  if (FLAGS_operation == "START") {
+    record->set_operation(run_cvd::Record_Operation_START);
+  } else {
+    record->set_operation(run_cvd::Record_Operation_STOP);
+  }
+  std::string serialized;
+  CF_EXPECT(action_proto.SerializeToString(&serialized),
+            "Failed to serialize Record request protobuf.");
+  return serialized;
+}
+
+struct RequestInfo {
+  std::string serialized_data;
+  ExtendedActionType extended_action_type;
+};
+Result<RequestInfo> SerializeRequest() {
+  return RequestInfo{
+      .serialized_data = CF_EXPECT(SerializeRecordRequest()),
+      .extended_action_type = ExtendedActionType::kRecord,
+  };
+}
+
 Result<void> RecordCvdMain() {
   CF_EXPECT(FLAGS_operation == "START" || FLAGS_operation == "STOP",
             "Operation flag is not START or STOP.");
 
-  LOG(INFO) << FLAGS_operation << " recording operation is unimplemented.";
+  const CuttlefishConfig* config =
+      CF_EXPECT(CuttlefishConfig::Get(), "Failed to obtain config object");
+  SharedFD monitor_socket = CF_EXPECT(
+      GetLauncherMonitor(*config, FLAGS_instance_num, FLAGS_wait_for_launcher));
+
+  auto [serialized_data, extended_type] = CF_EXPECT(SerializeRequest());
+
+  CF_EXPECT(
+      WriteLauncherActionWithData(monitor_socket, LauncherAction::kExtended,
+                                  extended_type, std::move(serialized_data)));
+
+  LauncherResponse response = CF_EXPECT(ReadLauncherResponse(monitor_socket));
+  CF_EXPECTF(response == LauncherResponse::kSuccess,
+             "Received \"{}\" response from launcher monitor for \""
+             "{}\" request.",
+             static_cast<char>(response), FLAGS_operation);
+  LOG(INFO) << FLAGS_operation << " recording was successful.";
   return {};
 }
 

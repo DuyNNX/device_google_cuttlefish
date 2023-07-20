@@ -73,6 +73,7 @@ enum class ExtendedActionType : std::uint32_t {
   kSuspend = 5,
   kResume = 6,
   // TODO(kwstephenkim): extend the list of operations to cover snapshot
+  kRecord = 7,
 };
 
 }  // namespace cuttlefish
