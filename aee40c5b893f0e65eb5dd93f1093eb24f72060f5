@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95b0f22_d5c641dd",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:39:23Z",
+      "side": 1,
+      "message": "Since we\u0027re not trying to use `slider_id_class` selector to find element by ID, let\u0027s rename it to `sliders_class`. Also the second argument is redundant here since we don\u0027t use it.",
+      "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0295f90b_4ff289dc",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:39:23Z",
+      "side": 1,
+      "message": "Can it be something like that?\n\n```\nconst sliders \u003d document.getElementsByClassName(slider_id_class + \u0027-range\u0027);\nconst values \u003d document.getElementsByClassName(slider_id_class + \u0027-value\u0027);\n```",
+      "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738f84c4_8cb8ee74",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:39:23Z",
+      "side": 1,
+      "message": "We can have 1 loop and listener for every slider which will do both:\n\n1. Update text value\n2. Execute the listener",
+      "revId": "aee40c5b893f0e65eb5dd93f1093eb24f72060f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
