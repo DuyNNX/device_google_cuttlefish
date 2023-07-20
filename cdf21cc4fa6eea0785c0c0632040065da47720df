@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9efd399c_2fa7d5e0",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-20T13:46:55Z",
+      "side": 1,
+      "message": "DOM elements potentially can be dynamic (added from JS) so trying to find them as a part of global scope is not a safe solution by itself. Can we move those 3 `getElementById` to `#onMotionChanged`?",
+      "revId": "cdf21cc4fa6eea0785c0c0632040065da47720df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cef874a_9a6d8cec",
         "filename": "host/frontend/webrtc/html_client/js/controls.js",
         "patchSetId": 22
