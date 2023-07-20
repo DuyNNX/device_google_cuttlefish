@@ -16,6 +16,15 @@
 
 'use strict';
 
+const g = 9.80665; // meter per second^2
+const gravityVec = [0, g, 0];
+const magnetic_field = [0, 5.9, -48.4];
+const acc_val = document.getElementById('accelerometer-value');
+const mgn_val  = document.getElementById('magnetometer-value');
+const gyro_val = document.getElementById('gyroscope-value');
+let priorTime = window.performance.now();
+let devicePosition3D = [0,0,0];
+
 // Set the theme as soon as possible.
 const params = new URLSearchParams(location.search);
 let theme = params.get('theme');
@@ -211,6 +220,9 @@ class DeviceControlApp {
         'device-details-button', 'device-details-modal',
         'device-details-close');
     createModalButton(
+        'rotation-modal-button', 'rotation-modal',
+        'rotation-modal-close');
+    createModalButton(
         'bluetooth-modal-button', 'bluetooth-prompt', 'bluetooth-prompt-close');
     createModalButton(
         'bluetooth-prompt-wizard', 'bluetooth-wizard', 'bluetooth-wizard-close',
@@ -243,7 +255,7 @@ class DeviceControlApp {
     createModalButton(
         'location-set-cancel', 'location-prompt-modal', 'location-set-modal-close',
         'location-set-modal');
-
+    positionModal('rotation-modal-button', 'rotation-modal');
     positionModal('device-details-button', 'bluetooth-modal');
     positionModal('device-details-button', 'bluetooth-prompt');
     positionModal('device-details-button', 'bluetooth-wizard');
@@ -272,6 +284,8 @@ class DeviceControlApp {
 
     createButtonListener('location-set-confirm', null, this.#deviceConnection,
       evt => this.#onSendLocation(this.#deviceConnection, evt));
+
+    createSliderListener('rotation-slider', this.#deviceConnection, this.#onMotionChanged);
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
@@ -421,6 +435,29 @@ class DeviceControlApp {
     let location_msg = longitude + "," +latitude + "," + altitude;
     deviceConnection.sendLocationMessage(location_msg);
   }
+  
+  // Inject sensors' events on each change.
+  #onMotionChanged() {
+    let values = document.getElementsByClassName('rotation-slider-value');
+    let xyz = [];
+    for (var i = 0; i < values.length; i++) {
+      xyz[i] = values[i].innerHTML;
+    }
+
+    // Calculate sensor values.
+    let acc_xyz = calculateAcceleration(xyz[0], xyz[1], xyz[2]);
+    let mgn_xyz = calculateMagnetometer(xyz[0], xyz[1], xyz[2]);
+    let gyro_xyz = calculateGyroscope(xyz[0], xyz[1], xyz[2]);
+
+    // Inject sensors with new values.
+    adbShell(`/vendor/bin/cuttlefish_sensor_injection motion ${acc_xyz[0]} ${acc_xyz[1]} ${acc_xyz[2]} ${mgn_xyz[0]} ${mgn_xyz[1]} ${mgn_xyz[2]}`);
+
+    // Display new sensor values after injection.
+    acc_val.textContent = `${acc_xyz[0]} ${acc_xyz[1]} ${acc_xyz[2]}`;
+    mgn_val.textContent = `${mgn_xyz[0]} ${mgn_xyz[1]} ${mgn_xyz[2]}`;
+    gyro_val.textContent = `${gyro_xyz[0]} ${gyro_xyz[1]} ${gyro_xyz[2]}`;
+  }
+
   #onImportLocationsFile(deviceConnection, evt) {
 
     function onLoad_send_kml_data(xml) {
@@ -1136,6 +1173,99 @@ window.addEventListener("load", async evt => {
   }
   document.getElementById('loader').style.display = 'none';
 });
+
+function toRadians(x) {
+  const PI = 3.14159265;
+  return (x * PI / 180);
+}
+
+function rotationMatrixDotProduct(mA, mB) {
+  var vec = [];
+  for (var r = 0; r < 3; r++) {
+    var tmp = [];
+    for(var c = 0; c < 3; c++){
+      var dot = 0.0;
+      for (var i = 0; i < 3; i++) {
+        dot += mA[r][i] * mB[i][c];
+      }
+      tmp.push(dot);
+    }
+    vec.push(tmp);
+  }
+  return vec;
+}
+
+// Calculate the rotation matrix of the pitch, yaw, and roll angles.
+function getRotationMatrix(xR, yR, zR) {
+  xR = toRadians(-xR);
+  yR = toRadians(-yR);
+  zR = toRadians(-zR);
+  var rz = [[Math.cos(zR), -Math.sin(zR), 0],
+            [Math.sin(zR), Math.cos(zR), 0],
+            [0, 0, 1]];
+  var ry = [[Math.cos(yR), 0, Math.sin(yR)],
+            [0, 1, 0],
+            [-Math.sin(yR), 0, Math.cos(yR)]];
+  var rx = [[1, 0, 0],
+            [0, Math.cos(xR), -Math.sin(xR)],
+            [0, Math.sin(xR), Math.cos(xR)]];
+  var vec = rotationMatrixDotProduct(ry, rx);
+  vec = rotationMatrixDotProduct(rz, vec);
+  return vec;
+}
+
+// Calculate new Accelerometer values of the new rotation degrees.
+function calculateAcceleration(xR, yR, zR) {
+  let rotation = getRotationMatrix(xR, yR, zR);
+  let acc = [];
+  for (var i = 0; i < 3; i ++) {
+    var dot = 0;
+    for (var j = 0; j < 3; j++) {
+      dot += rotation[i][j] * gravityVec[j];
+    }
+    acc.push(dot);
+  }
+  acc[0] = acc[0].toFixed(3);
+  acc[1] = acc[1].toFixed(3);
+  acc[2] = acc[2].toFixed(3);
+  return acc;
+}
+
+// Calculate new Magnetometer values of the new rotation degrees.
+function calculateMagnetometer(xR, yR, zR) {
+  let vec = getRotationMatrix(xR, yR, zR);
+  let mgn = [];
+  for (var i = 0; i < 3; i ++) {
+    let dot = 0;
+    for (var j = 0; j < 3; j++) {
+      dot += vec[i][j] * magnetic_field[j];
+    }
+    mgn.push(dot);
+  }
+  mgn[0] = mgn[0].toFixed(3);
+  mgn[1] = mgn[1].toFixed(3);
+  mgn[2] = mgn[2].toFixed(3);
+  return mgn;
+}
+
+// Calculate new Gyroscope values relative to the new rotation degrees.
+function calculateGyroscope(xR, yR, zR) {
+  let current_time = window.performance.now();
+  let gyro = [];
+  gyro.push(xR - devicePosition3D[0]);
+  gyro.push(yR - devicePosition3D[1]);
+  gyro.push(zR - devicePosition3D[2]);
+
+  var time_dif = (current_time - priorTime) * 0.01;
+  for (var i = 0; i < 3; i ++) {
+    gyro[i] /= time_dif;
+    gyro[i] = gyro[i].toFixed(3);
+
+  }
+  devicePosition3D = [xR, yR, zR];
+  priorTime = current_time;
+  return gyro;
+}
 
 // The formulas in this function are derived from the following facts:
 // * The video element's aspect ratio (ar) is fixed.

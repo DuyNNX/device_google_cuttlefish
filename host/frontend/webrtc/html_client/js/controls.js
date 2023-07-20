@@ -70,6 +70,29 @@ function createButtonListener(button_id_class, func,
     button.addEventListener('mousedown', listener);
   }
 }
+// Bind the update of slider value to slider input, 
+// and trigger a function to be called on input change.
+function createSliderListener(slider_id_class, deviceConnection, listener) {
+  console.log(slider_id_class);
+  let sliders = [];
+  let values = [];
+  sliders = document.getElementsByClassName(slider_id_class + '-range');
+  values = document.getElementsByClassName(slider_id_class + '-value');
+
+  for (let i = 0; i < sliders.length; i++) {
+    sliders[i].addEventListener('input',() => {
+      if(values.length > i)
+        values[i].textContent = sliders[i].value;
+    });
+  }
+
+  for (let i = 0; i < sliders.length; i++) {
+    sliders[i].addEventListener('input',() => {
+      listener();
+    });
+  }
+  return;
+}
 
 function createInputListener(input_id, func, listener) {
   input = document.getElementById(input_id);
