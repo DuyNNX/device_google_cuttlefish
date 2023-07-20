@@ -45,39 +45,6 @@ ServerLoopImpl::InitializeVmToControlSockPath(
   };
 }
 
-Result<void> ServerLoopImpl::HandleExtended(
-    const LauncherActionInfo& action_info, const SharedFD& client,
-    ProcessMonitor& process_monitor) {
-  CF_EXPECT(action_info.action == LauncherAction::kExtended);
-  switch (action_info.type) {
-    case ExtendedActionType::kSuspend: {
-      LOG(DEBUG) << "Run_cvd received suspend request.";
-      CF_EXPECT(
-          HandleSuspend(action_info.serialized_data, client, process_monitor));
-      return {};
-    }
-    case ExtendedActionType::kResume: {
-      LOG(DEBUG) << "Run_cvd received resume request.";
-      CF_EXPECT(
-          HandleResume(action_info.serialized_data, client, process_monitor));
-      return {};
-    }
-      /*
-       * TODO(kwstephenkim): add a tool that sends snapshot restore to run_cvd
-       * kPowerwash is sent by powerwash_cvd. No tool yet is sent a
-       * kRestore request to the run_cvd.
-       */
-    case ExtendedActionType::kRestore: {
-      LOG(DEBUG) << "Run_cvd received restore request.";
-      CF_EXPECT(
-          HandleRestore(action_info.serialized_data, client, process_monitor));
-      return {};
-    }
-    default:
-      return CF_ERR("Unsupported ExtendedActionType");
-  }
-}
-
 static std::string SubtoolPath(const std::string& subtool_name) {
   auto my_own_dir = android::base::GetExecutableDirectory();
   std::stringstream subtool_path_stream;
@@ -164,6 +131,7 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kResume);
   // right order: host -> guest
+  LOG(INFO) << "Resuming the host processes..";
   CF_EXPECT(process_monitor.ResumeMonitoredProcesses(),
             "Failed to resume host processes.");
   LOG(INFO) << "Resuming the guest..";
