@@ -164,6 +164,7 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kResume);
   // right order: host -> guest
+  LOG(INFO) << "Resuming the host processes..";
   CF_EXPECT(process_monitor.ResumeMonitoredProcesses(),
             "Failed to resume host processes.");
   LOG(INFO) << "Resuming the guest..";
