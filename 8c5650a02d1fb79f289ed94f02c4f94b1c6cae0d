@@ -34,6 +34,24 @@
       "parentUuid": "6a446810_ebddb4ec",
       "revId": "8c5650a02d1fb79f289ed94f02c4f94b1c6cae0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b0decb_53c0c03d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-07-20T01:10:57Z",
+      "side": 1,
+      "message": "Actually there is an API change - the return type is no longer const.",
+      "parentUuid": "a0db169c_072e1c45",
+      "revId": "8c5650a02d1fb79f289ed94f02c4f94b1c6cae0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
