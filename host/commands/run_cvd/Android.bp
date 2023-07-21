@@ -40,6 +40,7 @@ cc_binary_host {
         "launch/secure_env.cpp",
         "launch/streamer.cpp",
         "launch/vehicle_hal_server.cpp",
+        "launch/webrtc_recorder.cpp",
         "launch/netsim_server.cpp",
         "main.cc",
         "reporting.cpp",
