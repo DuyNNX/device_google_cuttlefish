@@ -359,13 +359,14 @@ int main(int argc, char** argv) {
     int read_ret;
     while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {
       LOG(VERBOSE) << "received control message: " << message;
-      if (message[0] == 'C') {
-        LOG(DEBUG) << "Finalizing screen recording...";
-        local_recorder->Stop();
-        LOG(INFO) << "Finalized screen recording.";
-        message = "Y";
-        cuttlefish::WriteAll(control_socket, message);
+      if (message[0] == 'T') {
+        LOG(INFO) << "Received command to start recording in main.cpp.";
+      } else if (message[0] == 'C') {
+        LOG(INFO) << "Received command to stop recording in main.cpp.";
       }
+      // Send feedback an indication of command received.
+      CHECK(cuttlefish::WriteAll(control_socket, "Y") == 1) << "Failed to send response: "
+                                                            << control_socket->StrError();
     }
     LOG(DEBUG) << "control socket closed";
   });
