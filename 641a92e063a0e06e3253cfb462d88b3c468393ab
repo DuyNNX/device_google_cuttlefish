@@ -16,6 +16,24 @@
       "message": "`else if` must be on the same line (the same way it\u0027s used to be). `else if` has the same indention rules as `if`.",
       "revId": "641a92e063a0e06e3253cfb462d88b3c468393ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9592a209_b2b0d57a",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T17:10:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09965c2d_ac6bd3af",
+      "revId": "641a92e063a0e06e3253cfb462d88b3c468393ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
