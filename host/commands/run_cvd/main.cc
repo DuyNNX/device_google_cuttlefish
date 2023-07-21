@@ -16,6 +16,7 @@
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
+#include <build/version.h>
 #include <fruit/fruit.h>
 #include <gflags/gflags.h>
 #include <unistd.h>
@@ -66,6 +67,7 @@ class CuttlefishEnvironment : public DiagnosticInformation {
     return {
         "Launcher log: " + instance_.launcher_log_path(),
         "Instance configuration: " + config_path,
+        "Launcher Build ID: " + android::build::GetBuildNumber(),
     };
   }
 
