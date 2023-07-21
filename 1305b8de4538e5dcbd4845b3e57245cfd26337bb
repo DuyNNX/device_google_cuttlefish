@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388f2cbf_9ce3d8d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-21T18:21:31Z",
+      "side": 1,
+      "message": "Thank you! Could you file a bug and, add the bug ID here?",
+      "revId": "1305b8de4538e5dcbd4845b3e57245cfd26337bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
