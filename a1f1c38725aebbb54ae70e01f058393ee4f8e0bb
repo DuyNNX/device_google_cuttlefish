@@ -16,6 +16,24 @@
       "message": "For the sake of tools, could you perhaps add this line in the commit message?\n\n```\nBug: N/A\n```",
       "revId": "a1f1c38725aebbb54ae70e01f058393ee4f8e0bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf484ba2_0f948dcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-21T19:51:50Z",
+      "side": 1,
+      "message": "What tools? `Bug: N/A` seems equivalent to having no bug tag.",
+      "parentUuid": "67627de4_4bcb7d91",
+      "revId": "a1f1c38725aebbb54ae70e01f058393ee4f8e0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
