@@ -160,6 +160,7 @@ fruit::Component<> runCvdComponent(
       .install(NetsimServerComponent)
       .install(SecureEnvComponent)
       .install(VehicleHalServerComponent)
+      .install(WebRtcRecorderComponent)
       .install(serverLoopComponent)
       .install(validationComponent)
       .install(vm_manager::VmManagerComponent);
