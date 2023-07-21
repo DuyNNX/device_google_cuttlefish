@@ -16,6 +16,24 @@
       "message": "Broken indention inside this function",
       "revId": "1d814c2edaa5411128cbb81dc0e72810a6e0b281",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992adb28_bcecfab0",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T17:12:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f9d0e08_e77c6b76",
+      "revId": "1d814c2edaa5411128cbb81dc0e72810a6e0b281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
