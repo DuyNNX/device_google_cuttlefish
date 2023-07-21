@@ -16,6 +16,7 @@
 
 #include "host/commands/run_cvd/server_loop_impl.h"
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/run_cvd/runner_defs.h"
@@ -34,6 +35,8 @@ Result<void> ServerLoopImpl::HandleStartScreenRecording(
       extended_action.actions_case(),
       run_cvd::ExtendedLauncherAction::ActionsCase::kStartScreenRecording);
   LOG(INFO) << "Sending the request to start screen recording.";
+  CF_EXPECT(webrtc_recorder_.SendStartRecordingCommand(),
+            "Failed to send start recording command.");
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
                "Failed to write the screen record response.");
@@ -49,6 +52,8 @@ Result<void> ServerLoopImpl::HandleStopScreenRecording(
       extended_action.actions_case(),
       run_cvd::ExtendedLauncherAction::ActionsCase::kStopScreenRecording);
   LOG(INFO) << "Sending the request to stop screen recording.";
+  CF_EXPECT(webrtc_recorder_.SendStopRecordingCommand(),
+            "Failed to send stop recording command.");
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
                "Failed to write the screen record response.");
