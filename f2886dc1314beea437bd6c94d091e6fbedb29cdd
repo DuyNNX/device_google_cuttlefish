@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba2e9f0_81dd1345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-21T19:31:52Z",
+      "side": 1,
+      "message": "This is a bit hacky as a way to log the host package version.\n\nMaybe we should embed it in a file in cvd_host-package.tar.gz and read it out from there instead?",
+      "revId": "f2886dc1314beea437bd6c94d091e6fbedb29cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
