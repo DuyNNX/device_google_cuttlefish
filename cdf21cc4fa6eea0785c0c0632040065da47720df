@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f15bf265_31928080",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-21T13:04:34Z",
+      "side": 1,
+      "message": "We can introduce common function to multiply matrix by vector to reuse the code between `calculateMagnetometer` and `calculateAcceleration`:\n\n```\nfunction multiplyMatrixByVector(matrix, vector) {\n  const rows \u003d matrix.length;\n  const columns \u003d matrix[0].length;\n\n  let result \u003d [];\n\n  for (let i \u003d 0; i \u003c rows; i++) {\n    let sum \u003d 0;\n    for (let j \u003d 0; j \u003c columns; j++) {\n      sum +\u003d matrix[i][j] * vector[j];\n    }\n    result.push(sum);\n  }\n\n  return result;\n}\n```\n\nWhat do you think?",
+      "revId": "cdf21cc4fa6eea0785c0c0632040065da47720df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cef874a_9a6d8cec",
         "filename": "host/frontend/webrtc/html_client/js/controls.js",
         "patchSetId": 22

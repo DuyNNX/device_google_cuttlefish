@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb1f407_b6182d17",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-21T13:04:34Z",
+      "side": 1,
+      "message": "Could be simplified to something like that and we can get rid of this cycle and have something like line 1245 here as well:\n\n```\ngyro[0] \u003d (gyro[0] / time_diff).toFixed(3);\ngyro[1] \u003d (gyro[1] / time_diff).toFixed(3);\ngyro[2] \u003d (gyro[2] / time_diff).toFixed(3);\n```\n\nWhat do you think?",
+      "revId": "c9b778c1b9414bf309137b05e7910ba2c80cc579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe75d2b0_c1492db0",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-21T13:04:34Z",
+      "side": 1,
+      "message": "random symbol",
+      "revId": "c9b778c1b9414bf309137b05e7910ba2c80cc579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
