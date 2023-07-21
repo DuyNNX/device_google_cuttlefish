@@ -16,6 +16,23 @@
       "message": "at least one person has used this before, so i\u0027m going to add a flag to allow people to turn it on (off by default)",
       "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c616f96_81688cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-21T19:34:50Z",
+      "side": 1,
+      "message": "Could we add `Bug: N/A` or `Bug: actual bug number` for the tools\u0027 sake? That can be done with the web interface, too, I guess.",
+      "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
