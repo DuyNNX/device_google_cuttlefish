@@ -16,6 +16,23 @@
       "message": "This is a bit hacky as a way to log the host package version.\n\nMaybe we should embed it in a file in cvd_host-package.tar.gz and read it out from there instead?",
       "revId": "f2886dc1314beea437bd6c94d091e6fbedb29cdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4de3a1d_2e8381d1",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-21T19:45:54Z",
+      "side": 1,
+      "message": "Thank you! It\u0027s not an issue caused by this CL but could we move lines from 17 through 21 to somewhere between lines 28 and 30?\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "f2886dc1314beea437bd6c94d091e6fbedb29cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
