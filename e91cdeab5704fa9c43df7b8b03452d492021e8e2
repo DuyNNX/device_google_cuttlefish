@@ -16,6 +16,24 @@
       "message": "Wrong indention on the whole block (2 redundant spaces) see indention in the lines 195 and 200. We should have the same here.",
       "revId": "e91cdeab5704fa9c43df7b8b03452d492021e8e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431a016e_449ab8f7",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T13:02:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e2f5cae_129d1f8f",
+      "revId": "e91cdeab5704fa9c43df7b8b03452d492021e8e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
