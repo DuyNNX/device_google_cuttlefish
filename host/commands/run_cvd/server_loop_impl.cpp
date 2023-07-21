@@ -62,10 +62,14 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance)
+    const CuttlefishConfig::InstanceSpecific& instance,
+    WebRtcRecorder& webrtc_recorder)
     : config_(config),
       instance_(instance),
-      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)} {}
+      webrtc_recorder_(webrtc_recorder),
+      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)} {
+  LOG(INFO) << &webrtc_recorder_;
+}
 
 Result<void> ServerLoopImpl::LateInject(fruit::Injector<>& injector) {
   command_sources_ = injector.getMultibindings<CommandSource>();
