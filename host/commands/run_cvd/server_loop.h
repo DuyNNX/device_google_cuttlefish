@@ -18,6 +18,7 @@
 
 #include <fruit/fruit.h>
 
+#include "host/commands/run_cvd/launch/webrtc_recorder.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -28,8 +29,9 @@ class ServerLoop {
   virtual Result<void> Run() = 0;
 };
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific>,
-                 ServerLoop>
+fruit::Component<
+    fruit::Required<const CuttlefishConfig,
+                    const CuttlefishConfig::InstanceSpecific, WebRtcRecorder>,
+    ServerLoop>
 serverLoopComponent();
 }
