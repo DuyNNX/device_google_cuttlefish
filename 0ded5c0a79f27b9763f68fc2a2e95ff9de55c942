@@ -88,6 +88,24 @@
       "parentUuid": "db26cd3f_4501f052",
       "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0dd4b3_4dece192",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T10:47:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "245ea278_346ce57d",
+      "revId": "0ded5c0a79f27b9763f68fc2a2e95ff9de55c942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

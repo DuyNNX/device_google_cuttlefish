@@ -16,6 +16,24 @@
       "message": "rotation -\u003e motion",
       "revId": "d920f2f47202081cc9b6f21908d86e93a82fe260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c1ba3b_db6be2c4",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T10:47:40Z",
+      "side": 1,
+      "message": "Acknowledged, fair enough okay",
+      "parentUuid": "13ab151f_b8e7bb91",
+      "revId": "d920f2f47202081cc9b6f21908d86e93a82fe260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
