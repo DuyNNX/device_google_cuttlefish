@@ -356,7 +356,8 @@ int main(int argc, char** argv) {
     std::string message = "_";
     int read_ret;
     while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {
-      LOG(VERBOSE) << "received control message: " << message;
+      // DO NOT SUBMIT: Change this back to VERBOSE.
+      LOG(INFO) << "received control message: " << message;
       if (message[0] == 'C') {
         LOG(DEBUG) << "Finalizing screen recording...";
         local_recorder->Stop();
