@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96533287_befb5fec",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-07-21T21:18:55Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a flag. As described in the doc, the binary should work as `record_cvd start` and `record_cvd stop` (as opposed to `record_cvd --operation\u003dSTART|STOP`).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 78
+      },
+      "revId": "140d394fdde1174e6bb99650da3bd032b64fe76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
