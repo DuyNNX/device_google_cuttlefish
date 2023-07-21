@@ -18,7 +18,11 @@
 
 #include <fruit/fruit.h>
 
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+#include "host/commands/run_cvd/launch/webrtc_recorder.h"
+=======
 #include "host/commands/run_cvd/launch/secure_env_files.h"
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
 #include "host/commands/run_cvd/server_loop_impl.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
@@ -30,7 +34,11 @@ ServerLoop::~ServerLoop() = default;
 
 fruit::Component<
     fruit::Required<const CuttlefishConfig,
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+                    const CuttlefishConfig::InstanceSpecific, WebRtcRecorder>,
+=======
                     const CuttlefishConfig::InstanceSpecific, SecureEnvFiles>,
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
     ServerLoop>
 serverLoopComponent() {
   using run_cvd_impl::ServerLoopImpl;

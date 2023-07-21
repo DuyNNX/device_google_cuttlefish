@@ -345,10 +345,15 @@ int main(int argc, char** argv) {
       LOG(VERBOSE) << "received control message: " << message;
       if (message[0] == 'T') {
         LOG(INFO) << "Received command to start recording in main.cpp.";
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+      } else if (message[0] == 'C') {
+        LOG(INFO) << "Received command to stop recording in main.cpp.";
+=======
         recording_manager.Start();
       } else if (message[0] == 'C') {
         LOG(INFO) << "Received command to stop recording in main.cpp.";
         recording_manager.Stop();
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
       }
       // Send feedback an indication of command received.
       CHECK(cuttlefish::WriteAll(control_socket, "Y") == 1) << "Failed to send response: "

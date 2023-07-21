@@ -27,6 +27,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/run_cvd/launch/webrtc_recorder.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/commands/run_cvd/server_loop.h"
 #include "host/libs/command_util/util.h"
@@ -45,7 +46,11 @@ class ServerLoopImpl : public ServerLoop,
  public:
   INJECT(ServerLoopImpl(const CuttlefishConfig& config,
                         const CuttlefishConfig::InstanceSpecific& instance,
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+                        WebRtcRecorder& webrtc_recorder));
+=======
                         SecureEnvFiles& secure_env_files));
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
 
   Result<void> LateInject(fruit::Injector<>& injector) override;
 
@@ -98,12 +103,16 @@ class ServerLoopImpl : public ServerLoop,
 
   const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+  WebRtcRecorder& webrtc_recorder_;
+=======
   /*
    * This is needed to get the run_cvd side socket pair connected to
    * secure_env. The socket pairs are used to send suspend/resume to
    * secure_env, and get the responses.
    */
   SecureEnvFiles& secure_env_files_;
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
   std::vector<CommandSource*> command_sources_;
   SharedFD server_;
   // mapping from the name of vm_manager to control_sock path

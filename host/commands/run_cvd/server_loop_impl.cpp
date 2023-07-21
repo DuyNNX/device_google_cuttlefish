@@ -63,10 +63,18 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance,
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+    WebRtcRecorder& webrtc_recorder)
+=======
     SecureEnvFiles& secure_env_files)
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
     : config_(config),
       instance_(instance),
+<<<<<<< PATCH SET (e737f4 Share the WebRTC recording socket between components.)
+      webrtc_recorder_(webrtc_recorder),
+=======
       secure_env_files_(secure_env_files),
+>>>>>>> BASE      (01ea64 Implement recording_manager to start/stop video recording an)
       vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
       device_status_{DeviceStatus::kUnknown} {}
 
