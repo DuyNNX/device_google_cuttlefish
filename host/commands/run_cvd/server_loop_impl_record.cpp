@@ -16,6 +16,7 @@
 
 #include "host/commands/run_cvd/server_loop_impl.h"
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/run_cvd/runner_defs.h"
@@ -35,7 +36,18 @@ Result<void> ServerLoopImpl::HandleRecord(const std::string& serialized_data,
   std::string operation =
       descriptor->FindValueByNumber(extended_action.record().operation())
           ->name();
-  LOG(INFO) << "Record screen requested: " << operation;
+  LOG(DEBUG) << "Record screen requested: " << operation;
+
+  auto host_socket = webrtc_recorder_.GetHostSocket();
+  if (extended_action.record().operation() == run_cvd::Record_Operation_START) {
+    WriteAll(host_socket, "T");
+  } else if (extended_action.record().operation() ==
+             run_cvd::Record_Operation_STOP) {
+    WriteAll(host_socket, "P");
+  } else {
+    LOG(ERROR) << "Unknown record operation: " << operation;
+  }
+
   CF_EXPECT_EQ(extended_action.actions_case(),
                run_cvd::ExtendedLauncherAction::ActionsCase::kRecord);
   auto response = LauncherResponse::kSuccess;
