@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b991e3a_fbeb955a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-21T20:06:25Z",
+      "side": 1,
+      "message": "will add a flag in a follow up",
+      "parentUuid": "d489ad4b_0d04e2fe",
+      "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c352bbcd_9d01bc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-21T20:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c616f96_81688cb7",
+      "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "546f9b52_369a2873",
@@ -66,6 +102,24 @@
       "side": 1,
       "message": "Or, feel free to add the flag, and submit the CL. Either way that works better for you.",
       "parentUuid": "546f9b52_369a2873",
+      "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee949f2_4759a44c",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-07-21T20:06:25Z",
+      "side": 1,
+      "message": "Added a TODO for now since it isn\u0027t immediately obvious to me where to put the flag and how to wire it into this code.",
+      "parentUuid": "6fdc0781_69a6176a",
       "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
