@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4336b41a_168767ef",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T16:10:47Z",
+      "side": 1,
+      "message": "Acknowledged with generic matrix multiplication and transpose functions.",
+      "parentUuid": "f15bf265_31928080",
+      "revId": "cdf21cc4fa6eea0785c0c0632040065da47720df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cef874a_9a6d8cec",

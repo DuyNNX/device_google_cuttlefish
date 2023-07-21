@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10737bca_c2dbebbd",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T16:10:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cfb1f407_b6182d17",
+      "revId": "c9b778c1b9414bf309137b05e7910ba2c80cc579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe75d2b0_c1492db0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-21T13:04:34Z",
       "side": 1,
       "message": "random symbol",
+      "revId": "c9b778c1b9414bf309137b05e7910ba2c80cc579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966089de_7b3fbf49",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-21T16:10:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe75d2b0_c1492db0",
       "revId": "c9b778c1b9414bf309137b05e7910ba2c80cc579",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
