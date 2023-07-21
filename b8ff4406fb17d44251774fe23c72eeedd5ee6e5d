@@ -33,6 +33,23 @@
       "message": "Could we add `Bug: N/A` or `Bug: actual bug number` for the tools\u0027 sake? That can be done with the web interface, too, I guess.",
       "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546f9b52_369a2873",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-21T19:35:57Z",
+      "side": 1,
+      "message": "I think adding the flag can be done in another CL. However, as a reminder, could we add a `TODO` line here? The assumption is that `usb` isn\u0027t used by another team or in presubmit test, etc, which I believe holds.",
+      "revId": "b8ff4406fb17d44251774fe23c72eeedd5ee6e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
