@@ -62,9 +62,11 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance)
+    const CuttlefishConfig::InstanceSpecific& instance,
+    WebRtcRecorder& webrtc_recorder)
     : config_(config),
       instance_(instance),
+      webrtc_recorder_(webrtc_recorder),
       vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
       device_status_{DeviceStatus::kUnknown} {}
 
@@ -380,7 +382,11 @@ void ServerLoopImpl::RestartRunCvd(int notification_fd) {
 Result<std::string> ServerLoopImpl::VmControlSocket() const {
   CF_EXPECT_EQ(config_.vm_manager(), "crosvm",
                "Other VMs but crosvm is not yet supported.");
+<<<<<<< PATCH SET (966186 Share the WebRTC recording socket between components.)
+  return instance_.PerInstanceInternalUdsPath("crosvm_control.sock");
+=======
   return instance_.CrosvmSocketPath();
+>>>>>>> BASE      (8437a5 Merge changes from topics "tetheroffload-hal-apex", "thermal)
 }
 
 }  // namespace run_cvd_impl
