@@ -117,7 +117,8 @@ class InstanceLifecycle : public LateInjected {
 fruit::Component<> runCvdComponent(
     const CuttlefishConfig* config,
     const CuttlefishConfig::EnvironmentSpecific* environment,
-    const CuttlefishConfig::InstanceSpecific* instance) {
+    const CuttlefishConfig::InstanceSpecific* instance,
+    WebRtcRecorder* webrtc_recorder) {
   return fruit::createComponent()
       .addMultibinding<DiagnosticInformation, CuttlefishEnvironment>()
       .addMultibinding<InstanceLifecycle, InstanceLifecycle>()
@@ -125,6 +126,7 @@ fruit::Component<> runCvdComponent(
       .bindInstance(*config)
       .bindInstance(*instance)
       .bindInstance(*environment)
+      .bindInstance(*webrtc_recorder)
 #ifdef __linux__
       .install(AutomotiveProxyComponent)
       .install(ConfigServerComponent)
@@ -236,11 +238,14 @@ Result<void> RunCvdMain(int argc, char** argv) {
   auto config = CF_EXPECT(FindConfigFromStdin());
   auto environment = config->ForDefaultEnvironment();
   auto instance = config->ForDefaultInstance();
+  WebRtcRecorder webrtc_recorder;
+  webrtc_recorder.InitializeSockets();
 
   ConfigureLogs(*config, instance);
   CF_EXPECT(ChdirIntoRuntimeDir(instance));
 
-  fruit::Injector<> injector(runCvdComponent, config, &environment, &instance);
+  fruit::Injector<> injector(runCvdComponent, config, &environment, &instance,
+                             &webrtc_recorder);
 
   for (auto& late_injected : injector.getMultibindings<LateInjected>()) {
     CF_EXPECT(late_injected->LateInject(injector));
