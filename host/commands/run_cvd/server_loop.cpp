@@ -19,6 +19,7 @@
 #include <fruit/fruit.h>
 
 #include "host/commands/run_cvd/launch/secure_env_files.h"
+#include "host/commands/run_cvd/launch/webrtc_recorder.h"
 #include "host/commands/run_cvd/server_loop_impl.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
@@ -28,10 +29,19 @@ namespace cuttlefish {
 
 ServerLoop::~ServerLoop() = default;
 
+<<<<<<< PATCH SET (5e8553 Share the WebRTC recording socket between components.)
+fruit::Component<
+    fruit::Required<const CuttlefishConfig,
+                    const CuttlefishConfig::InstanceSpecific,
+                    AutoSecureEnvFiles::Type, 
+                    WebRtcRecorder>,
+    ServerLoop>
+=======
 fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific,
                                  AutoSecureEnvFiles::Type>,
                  ServerLoop>
+>>>>>>> BASE      (a130bc Reduce boilerplate on creating a SetupFeature)
 serverLoopComponent() {
   using run_cvd_impl::ServerLoopImpl;
   return fruit::createComponent()

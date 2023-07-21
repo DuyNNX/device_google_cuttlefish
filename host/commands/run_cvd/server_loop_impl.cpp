@@ -63,10 +63,16 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance,
+<<<<<<< PATCH SET (5e8553 Share the WebRTC recording socket between components.)
+    AutoSecureEnvFiles::Type& secure_env_files,
+    WebRtcRecorder& webrtc_recorder)
+=======
     AutoSecureEnvFiles::Type& secure_env_files)
+>>>>>>> BASE      (a130bc Reduce boilerplate on creating a SetupFeature)
     : config_(config),
       instance_(instance),
       secure_env_files_(secure_env_files),
+      webrtc_recorder_(webrtc_recorder),
       vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
       device_status_{DeviceStatus::kUnknown} {}
 
@@ -87,7 +93,11 @@ Result<void> ServerLoopImpl::Run() {
       process_monitor_properties.AddCommands(std::move(commands));
     }
   }
+<<<<<<< PATCH SET (5e8553 Share the WebRTC recording socket between components.)
+  const auto& channel_to_secure_env = 
+=======
   const auto& channel_to_secure_env =
+>>>>>>> BASE      (a130bc Reduce boilerplate on creating a SetupFeature)
       secure_env_files_->run_cvd_to_secure_env_fd;
   ProcessMonitor process_monitor(std::move(process_monitor_properties),
                                  channel_to_secure_env);
