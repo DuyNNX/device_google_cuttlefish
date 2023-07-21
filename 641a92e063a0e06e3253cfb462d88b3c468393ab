@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09965c2d_ac6bd3af",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-21T16:10:26Z",
+      "side": 1,
+      "message": "`else if` must be on the same line (the same way it\u0027s used to be). `else if` has the same indention rules as `if`.",
+      "revId": "641a92e063a0e06e3253cfb462d88b3c468393ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
