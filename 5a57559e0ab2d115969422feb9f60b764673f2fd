@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15cab47_9d3dc708",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-24T23:33:12Z",
+      "side": 1,
+      "message": "If there is no `selector` member it looks like this will fail into using the [`nullStatic` singleton global](https://cs.android.com/android/platform/superproject/main/+/refs/heads/main:external/jsoncpp/src/lib_json/json_value.cpp;l\u003d1104;drc\u003d3d4951806618b5119ec60a12d80c026bf7ae4153) which will produce an [empty string value](https://cs.android.com/android/platform/superproject/main/+/refs/heads/main:external/jsoncpp/src/lib_json/json_value.cpp;l\u003d631;drc\u003d3d4951806618b5119ec60a12d80c026bf7ae4153). I think [early discussions](b/259156864) settled on using `unset` here, but I\u0027m not sure if that ended up being implemented for every flag.\n\nI recognize this problem was shared by the original implementation.",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "5a57559e0ab2d115969422feb9f60b764673f2fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45833ba_45b934da",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-24T23:33:12Z",
+      "side": 1,
+      "message": "Is this here specifically to save compilation time? My understanding of [`extern template`](https://en.wikipedia.org/wiki/C++11#Extern_template) is it relies on the explicit instantiations present in the C++ file, but with the template definition in the header other files would already be able to produce their own implicit specializations.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "5a57559e0ab2d115969422feb9f60b764673f2fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
