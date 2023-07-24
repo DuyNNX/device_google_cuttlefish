@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318fff21_13ce4806",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:39:25Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes much sense to use inheritance if all the implementation is on the base class.\nMy preference is to not use inheritance at all in this case, but it would also be ok to have just `GetClientSocket`, `SendStartRecordingCommand` and `SendStopRecordingCommand` as pure virtual methods of the base class and all implementation in the derived class.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82bd0ec_68ba7f75",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:39:25Z",
+      "side": 1,
+      "message": "This drops any error results and creates the object anyways.\nYou can replace all the usages of `Result` with `CHECK` and return void from `InitializeSockets` or, preferably, use `RAII` and figure out how to make fruit accept that (I have no idea how fruit works, so I can\u0027t even guarantee this is possible, but if it is it\u0027s the best approach).",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad10d6f0_9494262f",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:39:25Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be public",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
