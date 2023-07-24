@@ -106,29 +106,63 @@ Result<void> ValidateStringConfigSubGroup(
   return {};
 }
 
+template Result<void> InitConfig<bool, std::string>(Json::Value& root,
+                                                    const bool& default_value,
+                                                    const std::string& flag);
+template Result<void> InitConfig<bool, std::string, std::string>(
+    Json::Value& root, const bool& default_value, const std::string& group,
+    const std::string& flag);
+template Result<void> InitConfig<bool, std::string, std::string, std::string>(
+    Json::Value& root, const bool& default_value, const std::string& group,
+    const std::string& subgroup, const std::string& flag);
+template Result<void> InitConfig<int, std::string>(Json::Value& root,
+                                                   const int& default_value,
+                                                   const std::string& flag);
+template Result<void> InitConfig<int, std::string, std::string>(
+    Json::Value& root, const int& default_value, const std::string& group,
+    const std::string& flag);
+template Result<void> InitConfig<int, std::string, std::string, std::string>(
+    Json::Value& root, const int& default_value, const std::string& group,
+    const std::string& subgroup, const std::string& flag);
+template Result<void> InitConfig<std::string, std::string>(
+    Json::Value& root, const std::string& default_value,
+    const std::string& flag);
+template Result<void> InitConfig<std::string, std::string, std::string>(
+    Json::Value& root, const std::string& default_value,
+    const std::string& group, const std::string& flag);
+template Result<void> InitConfig<std::string, std::string, std::string,
+                                 std::string>(Json::Value& root,
+                                              const std::string& default_value,
+                                              const std::string& group,
+                                              const std::string& subgroup,
+                                              const std::string& flag);
+template Result<void> InitConfig<Json::Value, std::string>(
+    Json::Value& root, const Json::Value& default_value,
+    const std::string& flag);
+template Result<void> InitConfig<Json::Value, std::string, std::string>(
+    Json::Value& root, const Json::Value& default_value,
+    const std::string& group, const std::string& flag);
+template Result<void> InitConfig<Json::Value, std::string, std::string,
+                                 std::string>(Json::Value& root,
+                                              const Json::Value& default_value,
+                                              const std::string& group,
+                                              const std::string& subgroup,
+                                              const std::string& flag);
+
 void InitIntConfig(Json::Value& instances, const std::string& group,
                    const std::string& json_flag, int default_value) {
-  // Allocate and initialize with default values
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(json_flag))) {
-      instances[i][group][json_flag] = default_value;
-    }
+    InitConfig(instances[i], default_value, group, json_flag);
   }
 }
 
 void InitIntConfigSubGroup(Json::Value& instances, const std::string& group,
                            const std::string& subgroup,
                            const std::string& json_flag, int default_value) {
-  // Allocate and initialize with default values
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(subgroup)) ||
-        (!instances[i][group][subgroup].isMember(json_flag))) {
-      instances[i][group][subgroup][json_flag] = default_value;
-    }
+    InitConfig(instances[i], default_value, group, subgroup, json_flag);
   }
 }
 
@@ -158,13 +192,9 @@ void InitIntConfigSubGroupVector(Json::Value& instances,
 
 void InitStringConfig(Json::Value& instances, const std::string& group,
                       const std::string& json_flag, const std::string& default_value) {
-  // Allocate and initialize with default values
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(json_flag))) {
-      instances[i][group][json_flag] = default_value;
-    }
+    InitConfig(instances[i], default_value, group, json_flag);
   }
 }
 
@@ -172,26 +202,17 @@ void InitStringConfigSubGroup(Json::Value& instances, const std::string& group,
                               const std::string& subgroup,
                               const std::string& json_flag,
                               const std::string& default_value) {
-  // Allocate and initialize with default values
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(subgroup)) ||
-        (!instances[i][group][subgroup].isMember(json_flag))) {
-      instances[i][group][subgroup][json_flag] = default_value;
-    }
+    InitConfig(instances[i], default_value, group, subgroup, json_flag);
   }
 }
 
 void InitBoolConfig(Json::Value& instances, const std::string& group,
                     const std::string& json_flag, const bool default_value) {
-  // Allocate and initialize with default values
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(json_flag))) {
-      instances[i][group][json_flag] = default_value;
-    }
+    InitConfig(instances[i], default_value, group, json_flag);
   }
 }
 
@@ -199,31 +220,21 @@ void InitBoolConfigSubGroup(Json::Value& instances, const std::string& group,
                             const std::string& subgroup,
                             const std::string& json_flag,
                             const bool default_value) {
-  // Allocate and initialize with default values
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(subgroup)) ||
-        (!instances[i][group][subgroup].isMember(json_flag))) {
-      instances[i][group][subgroup][json_flag] = default_value;
-    }
+    InitConfig(instances[i], default_value, group, subgroup, json_flag);
   }
 }
 
 void InitNullConfig(Json::Value& value, const std::string& json_flag) {
-  if (!value.isMember(json_flag)) {
-    value[json_flag] = Json::Value::nullSingleton();
-  }
+  InitConfig(value, Json::Value::nullSingleton(), json_flag);
 }
 
 void InitNullGroupConfig(Json::Value& instances, const std::string& group,
                          const std::string& json_flag) {
-  int size = instances.size();
+  const int size = instances.size();
   for (int i = 0; i < size; i++) {
-    if (!instances[i].isMember(group) ||
-        (!instances[i][group].isMember(json_flag))) {
-      instances[i][group][json_flag] = Json::Value::nullSingleton();
-    }
+    InitConfig(instances[i], Json::Value::nullSingleton(), group, json_flag);
   }
 }
 
