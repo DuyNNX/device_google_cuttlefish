@@ -86,16 +86,37 @@ void InitNullConfig(Json::Value& value, const std::string& json_flag);
 void InitNullGroupConfig(Json::Value& instances, const std::string& group,
                          const std::string& json_flag);
 
+template <typename... Args>
 std::string GenerateGflag(const Json::Value& instances,
                           const std::string& gflag_name,
-                          const std::string& group,
-                          const std::string& json_flag);
+                          const Args&... selectors) {
+  std::stringstream buff;
+  buff << "--" << gflag_name << "=";
 
-std::string GenerateGflagSubGroup(const Json::Value& instances,
-                                  const std::string& gflag_name,
-                                  const std::string& group,
-                                  const std::string& subgroup,
-                                  const std::string& json_flag);
+  int size = instances.size();
+  for (int i = 0; i < size; i++) {
+    const Json::Value* traversal = &instances[i];
+    for (const auto& selector : {selectors...}) {
+      traversal = &(*traversal)[selector];
+    }
+    buff << traversal->asString();
+    if (i != size - 1) {
+      buff << ",";
+    }
+  }
+  return buff.str();
+}
+
+extern template std::string GenerateGflag<std::string>(
+    const Json::Value& instances, const std::string& gflag_name,
+    const std::string& json_flag);
+extern template std::string GenerateGflag<std::string, std::string>(
+    const Json::Value& instances, const std::string& gflag_name,
+    const std::string& group, const std::string& json_flag);
+extern template std::string GenerateGflag<std::string>(
+    const Json::Value& instances, const std::string& gflag_name,
+    const std::string& group, const std::string& subgroup,
+    const std::string& json_flag);
 
 std::vector<std::string> MergeResults(std::vector<std::string> first_list,
                                       std::vector<std::string> scond_list);

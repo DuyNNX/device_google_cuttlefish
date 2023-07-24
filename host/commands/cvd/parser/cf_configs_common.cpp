@@ -227,42 +227,17 @@ void InitNullGroupConfig(Json::Value& instances, const std::string& group,
   }
 }
 
-// TODO(b/255384531) for using variadic functions
-
-std::string GenerateGflag(const Json::Value& instances,
-                          const std::string& gflag_name,
-                          const std::string& group,
-                          const std::string& json_flag) {
-  int size = instances.size();
-  std::stringstream buff;
-  // Append Header
-  buff << "--" << gflag_name << "=";
-  // Append values
-  for (int i = 0; i < size; i++) {
-    buff << instances[i][group][json_flag].asString();
-    if (i != size - 1) {
-      buff << ",";
-    }
-  }
-  return buff.str();
-}
-
-std::string GenerateGflagSubGroup(const Json::Value& instances,
-                                  const std::string& gflag_name,
-                                  const std::string& group,
-                                  const std::string& subgroup,
-                                  const std::string& json_flag) {
-  int size = instances.size();
-  std::stringstream buff;
-  // Append Header
-  buff << "--" << gflag_name << "=";
-  // Append values
-  for (int i = 0; i < size; i++) {
-    buff << instances[i][group][subgroup][json_flag].asString();
-    if (i != size - 1){ buff << ",";}
-  }
-  return buff.str();
-}
+template std::string GenerateGflag<std::string>(const Json::Value& instances,
+                                                const std::string& gflag_name,
+                                                const std::string& json_flag);
+template std::string GenerateGflag<std::string, std::string>(
+    const Json::Value& instances, const std::string& gflag_name,
+    const std::string& group, const std::string& json_flag);
+template std::string GenerateGflag<std::string>(const Json::Value& instances,
+                                                const std::string& gflag_name,
+                                                const std::string& group,
+                                                const std::string& subgroup,
+                                                const std::string& json_flag);
 
 std::vector<std::string> MergeResults(std::vector<std::string> first_list,
                                       std::vector<std::string> scond_list) {
