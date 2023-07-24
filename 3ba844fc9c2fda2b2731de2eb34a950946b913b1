@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d637e445_a6aa5fe2",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:21:00Z",
+      "side": 1,
+      "message": "I really hope `record_cvd` doesn\u0027t \"powerwash\" any instances 😊",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162c81ab_a9235104",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:21:00Z",
+      "side": 1,
+      "message": "You need to check that `argv` actually has at least (better yet exactly) 1 element. IIRC `google::ParseCommandLineFlags` modifies `argc` to contain that value, so that would be the place to check, or pass `argc` to this function and check here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 28,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a231d4af_fbb91e49",
+        "filename": "host/commands/run_cvd/proto/run_cvd.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:21:00Z",
+      "side": 1,
+      "message": "nit: Consider having two different messages: `StartRecording` and `StopRecording`. That would follow the same patter as \"suspend\" and \"resume\".",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0520349b_a91fe038",
+        "filename": "host/commands/run_cvd/proto/run_cvd.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:21:00Z",
+      "side": 1,
+      "message": "nit: just name it `ScreenRecording` and the comment is unnecessary.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19da0252_97a3d98a",
+        "filename": "host/commands/run_cvd/proto/run_cvd.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:21:00Z",
+      "side": 1,
+      "message": "Why have undefined at all? That\u0027s just another value that needs to be checked manually and a source for errors.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18605a0_931067ad",
+        "filename": "host/commands/run_cvd/runner_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T23:21:00Z",
+      "side": 1,
+      "message": "nit: This line should be above Steve\u0027s comment.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
