@@ -33,24 +33,61 @@ namespace cuttlefish {
 Result<void> ValidateTypo(const Json::Value& root,
                           const std::map<std::string, Json::ValueType>& map);
 
-Result<void> ValidateIntConfig(
-    const Json::Value& instances, const std::string& group,
-    const std::string& json_flag,
-    std::function<Result<void>(int)> validate_config);
+template <typename T, typename... Args>
+Result<void> ValidateConfig(const Json::Value& instance,
+                            std::function<Result<void>(const T&)> validator,
+                            const Args&... selectors) {
+  constexpr int size = sizeof...(selectors);
+  CF_EXPECT(size > 0, "No keys given for initializing config");
+  int i = 0;
+  const Json::Value* traverse = &instance;
+  for (const auto& selector : {selectors...}) {
+    if (traverse->isMember(selector)) {
+      if (i == size - 1) {
+        T flag_value = (*traverse)[selector].template as<T>();
+        CF_EXPECTF(validator(flag_value), "Invalid flag value \"{}\"",
+                   flag_value);
+      }
+    } else {
+      // field does not exist, no validation needed
+      break;
+    }
+    traverse = &(*traverse)[selector];
+    ++i;
+  }
+  return {};
+}
 
-Result<void> ValidateIntConfigSubGroup(
-    const Json::Value& instances, const std::string& group,
-    const std::string& subgroup, const std::string& json_flag,
-    std::function<Result<void>(int)> validate_config);
+extern template Result<void> ValidateConfig<int, std::string>(
+    const Json::Value& root, std::function<Result<void>(const int&)> validator,
+    const std::string& flag);
+extern template Result<void> ValidateConfig<int, std::string, std::string>(
+    const Json::Value& root, std::function<Result<void>(const int&)> validator,
+    const std::string& group, const std::string& flag);
+extern template Result<void>
+ValidateConfig<int, std::string, std::string, std::string>(
+    const Json::Value& root, std::function<Result<void>(const int&)> validator,
+    const std::string& group, const std::string& subgroup,
+    const std::string& flag);
+extern template Result<void> ValidateConfig<std::string, std::string>(
+    const Json::Value& root,
+    std::function<Result<void>(const std::string&)> validator,
+    const std::string& flag);
+extern template Result<void>
+ValidateConfig<std::string, std::string, std::string>(
+    const Json::Value& root,
+    std::function<Result<void>(const std::string&)> validator,
+    const std::string& group, const std::string& flag);
+extern template Result<void>
+ValidateConfig<std::string, std::string, std::string, std::string>(
+    const Json::Value& root,
+    std::function<Result<void>(const std::string&)> validator,
+    const std::string& group, const std::string& subgroup,
+    const std::string& flag);
 
 Result<void> ValidateStringConfig(
     const Json::Value& instances, const std::string& group,
     const std::string& json_flag,
-    std::function<Result<void>(const std::string&)> validate_config);
-
-Result<void> ValidateStringConfigSubGroup(
-    const Json::Value& instances, const std::string& group,
-    const std::string& subgroup, const std::string& json_flag,
     std::function<Result<void>(const std::string&)> validate_config);
 
 template <typename T, typename... Args>
