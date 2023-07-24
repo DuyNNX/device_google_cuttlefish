@@ -378,6 +378,22 @@ bool CuttlefishConfig::enable_wifi() const {
   return (*dictionary_)[kEnableWifi].asBool();
 }
 
+static constexpr char kEnableMobileData[] = "enable_mobile_data";
+void CuttlefishConfig::set_enable_mobile_data(bool enable_mobile_data) {
+  (*dictionary_)[kEnableMobileData] = enable_mobile_data;
+}
+bool CuttlefishConfig::enable_mobile_data() const {
+  return (*dictionary_)[kEnableMobileData].asBool();
+}
+
+static constexpr char kEnableEthernet[] = "enable_ethernet";
+void CuttlefishConfig::set_enable_ethernet(bool enable_ethernet) {
+  (*dictionary_)[kEnableEthernet] = enable_ethernet;
+}
+bool CuttlefishConfig::enable_ethernet() const {
+  return (*dictionary_)[kEnableEthernet].asBool();
+}
+
 static constexpr char kNetsimRadios[] = "netsim_radios";
 
 void CuttlefishConfig::netsim_radio_enable(NetsimRadio flag) {
