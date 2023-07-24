@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faabd5c5_c839264a",
+        "filename": "common/libs/utils/flags_validator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-07-24T20:35:02Z",
+      "side": 1,
+      "message": "optional drive-by since you\u0027re touching this file: `const std::string\u0026 setupwizard_mode`",
+      "range": {
+        "startLine": 24,
+        "startChar": 54,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "e68a8e23593128ed33aeaddd4da203aaf270b859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
