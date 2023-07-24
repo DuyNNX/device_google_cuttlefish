@@ -529,8 +529,12 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   if (!gpu_capture_enabled) {
     // The ordering of tap devices is important. Make sure any change here
     // is reflected in ethprime u-boot variable
-    crosvm_cmd.AddTap(instance.mobile_tap_name(), instance.mobile_mac());
-    crosvm_cmd.AddTap(instance.ethernet_tap_name(), instance.ethernet_mac());
+    if (config.enable_mobile_data()) {
+      crosvm_cmd.AddTap(instance.mobile_tap_name(), instance.mobile_mac());
+    }
+    if (config.enable_ethernet()) {
+      crosvm_cmd.AddTap(instance.ethernet_tap_name(), instance.ethernet_mac());
+    }
 
     if (!config.virtio_mac80211_hwsim() && environment.enable_wifi()) {
       wifi_tap = crosvm_cmd.AddTap(instance.wifi_tap_name());
