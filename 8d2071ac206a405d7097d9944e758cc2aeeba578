@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f904912_e27b11af",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T22:48:35Z",
+      "side": 1,
+      "message": "nit: These seem like an unnecessary step: Either don\u0027t touch them in this cl or delete them and replace the call sites with the generic `InitConfig`.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "8d2071ac206a405d7097d9944e758cc2aeeba578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70163705_b3c14fac",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-24T22:48:35Z",
+      "side": 1,
+      "message": "This should be a compile time check.\nAnd, since this is the only way the function can fail, it should return `void` instead of `Result`.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "8d2071ac206a405d7097d9944e758cc2aeeba578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
