@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6e4b57_f587e8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-24T22:34:10Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, `libbuildversion` is already an idiomatic way to do this, and we can always revisit this later.",
+      "parentUuid": "8d163001_727bcbf2",
+      "revId": "f2886dc1314beea437bd6c94d091e6fbedb29cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4de3a1d_2e8381d1",
