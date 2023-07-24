@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ab5ec7_30761113",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-24T23:54:42Z",
+      "side": 1,
+      "message": "Using recursion would make the logic simpler at the cost of repeating the function signature. [(toy example)](https://godbolt.org/z/axaT5Ts6b)\n\n```c++\ntemplate\u003ctypename T\u003e\nResult\u003cvoid\u003e ValidateConfig(const Json::Value\u0026 instance,\n                            std::function\u003cResult\u003cvoid\u003e(const T\u0026)\u003e validator,\n                            const std::string\u0026 selector) {\n  if (instance.isMember(selector)) {\n    T flag_value \u003d instance[selector].template as\u003cT\u003e();\n    CF_EXPECTF(validator(flag_value), \"Invalid flag value \\\"{}\\\"\", flag_value);\n  }\n  return {};\n}\n\ntemplate\u003ctypename T, typename... Args\u003e\nResult\u003cvoid\u003e ValidateConfig(const Json::Value\u0026 instance,\n                            std::function\u003cResult\u003cvoid\u003e(const T\u0026)\u003e validator,\n                            const std::string\u0026 selector,\n                            const Args\u0026... rest) {\n  if (instance.isMember(selector)) {\n    CF_EXPECT(ValidateConfig(instance[selector], validator, rest...));\n  }\n  return {};\n}\n```\n\nIt would make the `extern template` stuff more painful though.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "5cf87b4d19de2b95f15cfe2900483ea916de74f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c32dacb_fa17c1ed",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-24T23:54:42Z",
+      "side": 1,
+      "message": "Is this explicit cast necessary now? The argument type was already `std::function` before and appeared to work with an implicit cast, did the variadic template do something to the inference?",
+      "range": {
+        "startLine": 219,
+        "startChar": 29,
+        "endLine": 219,
+        "endChar": 76
+      },
+      "revId": "5cf87b4d19de2b95f15cfe2900483ea916de74f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
