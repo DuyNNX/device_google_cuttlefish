@@ -149,23 +149,6 @@ template Result<void> InitConfig<Json::Value, std::string, std::string,
                                               const std::string& subgroup,
                                               const std::string& flag);
 
-void InitIntConfig(Json::Value& instances, const std::string& group,
-                   const std::string& json_flag, int default_value) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], default_value, group, json_flag);
-  }
-}
-
-void InitIntConfigSubGroup(Json::Value& instances, const std::string& group,
-                           const std::string& subgroup,
-                           const std::string& json_flag, int default_value) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], default_value, group, subgroup, json_flag);
-  }
-}
-
 void InitIntConfigSubGroupVector(Json::Value& instances,
                                  const std::string& group,
                                  const std::string& subgroup,
@@ -187,54 +170,6 @@ void InitIntConfigSubGroupVector(Json::Value& instances,
         }
       }
     }
-  }
-}
-
-void InitStringConfig(Json::Value& instances, const std::string& group,
-                      const std::string& json_flag, const std::string& default_value) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], default_value, group, json_flag);
-  }
-}
-
-void InitStringConfigSubGroup(Json::Value& instances, const std::string& group,
-                              const std::string& subgroup,
-                              const std::string& json_flag,
-                              const std::string& default_value) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], default_value, group, subgroup, json_flag);
-  }
-}
-
-void InitBoolConfig(Json::Value& instances, const std::string& group,
-                    const std::string& json_flag, const bool default_value) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], default_value, group, json_flag);
-  }
-}
-
-void InitBoolConfigSubGroup(Json::Value& instances, const std::string& group,
-                            const std::string& subgroup,
-                            const std::string& json_flag,
-                            const bool default_value) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], default_value, group, subgroup, json_flag);
-  }
-}
-
-void InitNullConfig(Json::Value& value, const std::string& json_flag) {
-  InitConfig(value, Json::Value::nullSingleton(), json_flag);
-}
-
-void InitNullGroupConfig(Json::Value& instances, const std::string& group,
-                         const std::string& json_flag) {
-  const int size = instances.size();
-  for (int i = 0; i < size; i++) {
-    InitConfig(instances[i], Json::Value::nullSingleton(), group, json_flag);
   }
 }
 

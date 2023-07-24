@@ -115,38 +115,11 @@ InitConfig<Json::Value, std::string, std::string, std::string>(
     const std::string& group, const std::string& subgroup,
     const std::string& flag);
 
-void InitIntConfig(Json::Value& instances, const std::string& group,
-                   const std::string& json_flag, int default_value);
-
-void InitIntConfigSubGroup(Json::Value& instances, const std::string& group,
-                           const std::string& subgroup,
-                           const std::string& json_flag, int default_value);
-
 void InitIntConfigSubGroupVector(Json::Value& instances,
                                  const std::string& group,
                                  const std::string& subgroup,
                                  const std::string& json_flag,
                                  int default_value);
-
-void InitStringConfig(Json::Value& instances, const std::string& group,
-                      const std::string& json_flag, const std::string& default_value);
-
-void InitStringConfigSubGroup(Json::Value& instances, const std::string& group,
-                              const std::string& subgroup, const std::string& json_flag,
-                              const std::string& default_value);
-
-void InitBoolConfig(Json::Value& instances, const std::string& group,
-                    const std::string& json_flag, const bool default_value);
-
-void InitBoolConfigSubGroup(Json::Value& instances, const std::string& group,
-                            const std::string& subgroup,
-                            const std::string& json_flag,
-                            const bool default_value);
-
-void InitNullConfig(Json::Value& value, const std::string& json_flag);
-
-void InitNullGroupConfig(Json::Value& instances, const std::string& group,
-                         const std::string& json_flag);
 
 template <typename... Args>
 std::string GenerateGflag(const Json::Value& instances,
