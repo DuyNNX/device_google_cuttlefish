@@ -101,8 +101,8 @@ std::vector<std::string> GenerateVmFlags(const Json::Value& instances) {
   if (!GENERATE_MVP_FLAGS_ONLY) {
     result.emplace_back(GenerateGflag(instances, "uuid", "vm", "uuid"));
   }
-  result.emplace_back(GenerateGflagSubGroup(instances, "enable_sandbox", "vm",
-                                            "crosvm", "enable_sandbox"));
+  result.emplace_back(GenerateGflag(instances, "enable_sandbox", "vm", "crosvm",
+                                    "enable_sandbox"));
 
   result = MergeResults(result, GenerateCustomConfigsFlags(instances));
 
