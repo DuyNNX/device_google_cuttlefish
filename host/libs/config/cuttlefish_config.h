@@ -178,6 +178,12 @@ class CuttlefishConfig {
   void set_enable_wifi(const bool enable_wifi);
   bool enable_wifi() const;
 
+  void set_enable_mobile_data(const bool enable_mobile_data);
+  bool enable_mobile_data() const;
+
+  void set_enable_ethernet(const bool enable_ethernet);
+  bool enable_ethernet() const;
+
   // Flags for the set of radios that are connected to netsim
   enum NetsimRadio {
     Bluetooth = 0b00000001,
