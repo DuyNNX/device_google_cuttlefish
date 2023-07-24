@@ -53,6 +53,68 @@ Result<void> ValidateStringConfigSubGroup(
     const std::string& subgroup, const std::string& json_flag,
     std::function<Result<void>(const std::string&)> validate_config);
 
+template <typename T, typename... Args>
+Result<void> InitConfig(Json::Value& root, const T& default_value,
+                        const Args&... selectors) {
+  constexpr int size = sizeof...(selectors);
+  CF_EXPECT(size > 0, "No keys given for initializing config");
+  int i = 0;
+  Json::Value* traverse = &root;
+  for (const auto& selector : {selectors...}) {
+    if (!traverse->isMember(selector)) {
+      if (i == size - 1) {
+        (*traverse)[selector] = default_value;
+      } else {
+        (*traverse)[selector] = Json::Value();
+      }
+    }
+    traverse = &(*traverse)[selector];
+    ++i;
+  }
+  return {};
+}
+
+extern template Result<void> InitConfig<bool, std::string>(
+    Json::Value& root, const bool& default_value, const std::string& flag);
+extern template Result<void> InitConfig<bool, std::string, std::string>(
+    Json::Value& root, const bool& default_value, const std::string& group,
+    const std::string& flag);
+extern template Result<void>
+InitConfig<bool, std::string, std::string, std::string>(
+    Json::Value& root, const bool& default_value, const std::string& group,
+    const std::string& subgroup, const std::string& flag);
+extern template Result<void> InitConfig<int, std::string>(
+    Json::Value& root, const int& default_value, const std::string& flag);
+extern template Result<void> InitConfig<int, std::string, std::string>(
+    Json::Value& root, const int& default_value, const std::string& group,
+    const std::string& flag);
+extern template Result<void>
+InitConfig<int, std::string, std::string, std::string>(
+    Json::Value& root, const int& default_value, const std::string& group,
+    const std::string& subgroup, const std::string& flag);
+extern template Result<void> InitConfig<std::string, std::string>(
+    Json::Value& root, const std::string& default_value,
+    const std::string& flag);
+extern template Result<void> InitConfig<std::string, std::string, std::string>(
+    Json::Value& root, const std::string& default_value,
+    const std::string& group, const std::string& flag);
+extern template Result<void>
+InitConfig<std::string, std::string, std::string, std::string>(
+    Json::Value& root, const std::string& default_value,
+    const std::string& group, const std::string& subgroup,
+    const std::string& flag);
+extern template Result<void> InitConfig<Json::Value, std::string>(
+    Json::Value& root, const Json::Value& default_value,
+    const std::string& flag);
+extern template Result<void> InitConfig<Json::Value, std::string, std::string>(
+    Json::Value& root, const Json::Value& default_value,
+    const std::string& group, const std::string& flag);
+extern template Result<void>
+InitConfig<Json::Value, std::string, std::string, std::string>(
+    Json::Value& root, const Json::Value& default_value,
+    const std::string& group, const std::string& subgroup,
+    const std::string& flag);
+
 void InitIntConfig(Json::Value& instances, const std::string& group,
                    const std::string& json_flag, int default_value);
 
