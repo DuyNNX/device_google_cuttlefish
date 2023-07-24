@@ -16,6 +16,7 @@
 
 #include "host/commands/cvd/parser/cf_flags_validator.h"
 
+#include <functional>
 #include <map>
 #include <string>
 #include <unordered_set>
@@ -214,10 +215,12 @@ Result<void> ValidateInstancesConfigs(const Json::Value& instances) {
       CF_EXPECT(ValidateGraphicsConfigs(instances[i]["graphics"]),
                 "ValidateGraphicsConfigs fail");
     }
-  }
-  CF_EXPECT(ValidateStringConfig(instances, "vm", "setupwizard_mode",
+    CF_EXPECT(ValidateConfig(instances[i],
+                             std::function<Result<void>(const std::string&)>(
                                  ValidateSetupWizardMode),
-            "Invalid value for setupwizard_mode flag");
+                             "vm", "setupwizard_mode"),
+              "Invalid value for setupwizard_mode flag");
+  }
 
   return {};
 }
