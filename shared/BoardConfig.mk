@@ -44,6 +44,7 @@ RAMDISK_KERNEL_MODULES := \
     vmw_vsock_virtio_transport.ko \
 
 ifeq ($(TARGET_KERNEL_ARCH),arm64)
+PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 65536
 BOARD_KERNEL_PATH_16K := kernel/prebuilts/mainline/$(TARGET_KERNEL_ARCH)/16k/kernel-mainline
 BOARD_KERNEL_MODULES_16K += $(wildcard kernel/prebuilts/mainline/$(TARGET_KERNEL_ARCH)/16k/*.ko)
 BOARD_KERNEL_MODULES_16K += $(wildcard kernel/prebuilts/common-modules/virtual-device/mainline/$(TARGET_KERNEL_ARCH)/16k/*.ko)
