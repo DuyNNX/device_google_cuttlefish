@@ -34,6 +34,24 @@
       "parentUuid": "d6330da0_1a1e3d32",
       "revId": "162290b11f0fb3e614aefe80c764e08441e40052",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba8b97c_6f842906",
+        "filename": "host/frontend/webrtc/libdevice/local_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-25T07:16:23Z",
+      "side": 1,
+      "message": "Thanks for this CL, you\u0027re correct that the intent was to lock it for the remainder of the function.",
+      "parentUuid": "a60f054e_5138fdaa",
+      "revId": "162290b11f0fb3e614aefe80c764e08441e40052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
