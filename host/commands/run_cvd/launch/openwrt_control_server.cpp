@@ -33,9 +33,11 @@ namespace {
 
 class OpenwrtControlServer : public CommandSource {
  public:
-  INJECT(OpenwrtControlServer(const CuttlefishConfig& config,
-                              GrpcSocketCreator& grpc_socket))
-      : config_(config), grpc_socket_(grpc_socket) {}
+  INJECT(OpenwrtControlServer(
+      const CuttlefishConfig& config,
+      const CuttlefishConfig::EnvironmentSpecific& environment,
+      GrpcSocketCreator& grpc_socket))
+      : config_(config), environment_(environment), grpc_socket_(grpc_socket) {}
 
   // CommandSource
   Result<std::vector<MonitorCommand>> Commands() override {
@@ -62,19 +64,22 @@ class OpenwrtControlServer : public CommandSource {
 
   // SetupFeature
   std::string Name() const override { return "OpenwrtControlServer"; }
-  bool Enabled() const override { return config_.enable_wifi(); }
+  bool Enabled() const override { return environment_.enable_wifi(); }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   Result<void> ResultSetup() override { return {}; }
 
   const CuttlefishConfig& config_;
+  const CuttlefishConfig::EnvironmentSpecific& environment_;
   GrpcSocketCreator& grpc_socket_;
 };
 
 }  // namespace
 
-fruit::Component<fruit::Required<const CuttlefishConfig, GrpcSocketCreator>>
+fruit::Component<fruit::Required<const CuttlefishConfig,
+                                 const CuttlefishConfig::EnvironmentSpecific,
+                                 GrpcSocketCreator>>
 OpenwrtControlServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, OpenwrtControlServer>()
