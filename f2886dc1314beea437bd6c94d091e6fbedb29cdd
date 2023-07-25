@@ -123,6 +123,24 @@
       "parentUuid": "6ff5c9f5_c1633355",
       "revId": "f2886dc1314beea437bd6c94d091e6fbedb29cdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fab412f_890a57ee",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-25T14:21:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c84178c_611623d7",
+      "revId": "f2886dc1314beea437bd6c94d091e6fbedb29cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
