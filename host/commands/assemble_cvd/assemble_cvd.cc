@@ -265,9 +265,10 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
         ss.str("");
       }
     }
-    CF_EXPECT(CleanPriorFiles(preserving, config.assembly_dir(),
-                              config.instance_dirs()),
-              "Failed to clean prior files");
+    CF_EXPECT(
+        CleanPriorFiles(preserving, config.assembly_dir(),
+                        config.instance_dirs(), config.environment_dirs()),
+        "Failed to clean prior files");
 
     auto defaultGroup = "cvdnetwork";
     const mode_t defaultMode = S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH;
@@ -277,6 +278,23 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     CF_EXPECT(EnsureDirectoryExists(config.instances_dir()));
     CF_EXPECT(EnsureDirectoryExists(config.instances_uds_dir(), defaultMode,
                                     defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(config.environments_dir(), defaultMode,
+                                    defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(config.environments_uds_dir(), defaultMode,
+                                    defaultGroup));
+
+    auto environment =
+        const_cast<const CuttlefishConfig&>(config).ForDefaultEnvironment();
+
+    CF_EXPECT(EnsureDirectoryExists(environment.environment_dir(), defaultMode,
+                                    defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(environment.environment_uds_dir(),
+                                    defaultMode, defaultGroup));
+    CF_EXPECT(EnsureDirectoryExists(environment.PerEnvironmentLogPath(""),
+                                    defaultMode, defaultGroup));
+    CF_EXPECT(
+        EnsureDirectoryExists(environment.PerEnvironmentGrpcSocketPath(""),
+                              defaultMode, defaultGroup));
 
     LOG(INFO) << "Path for instance UDS: " << config.instances_uds_dir();
 
