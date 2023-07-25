@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a35388_dc635ff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-07-25T12:55:18Z",
+      "side": 1,
+      "message": "Dear Alistair and Ram, could you take a look at this?",
+      "revId": "6bf1cc933e3a6c37eb3e09b8d5572b66c46ee5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
