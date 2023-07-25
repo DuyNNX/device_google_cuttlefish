@@ -14,7 +14,6 @@
 // limitations under the License.
 
 #include "host/commands/run_cvd/launch/launch.h"
-#include "host/commands/run_cvd/launch/wmediumd_server.h"
 
 #include <string>
 #include <unordered_set>
@@ -41,9 +40,11 @@ using APBootFlow = CuttlefishConfig::InstanceSpecific::APBootFlow;
 class OpenWrt : public CommandSource {
  public:
   INJECT(OpenWrt(const CuttlefishConfig& config,
+                 const CuttlefishConfig::EnvironmentSpecific& environment,
                  const CuttlefishConfig::InstanceSpecific& instance,
                  LogTeeCreator& log_tee, WmediumdServer& wmediumd_server))
       : config_(config),
+        environment_(environment),
         instance_(instance),
         log_tee_(log_tee),
         wmediumd_server_(wmediumd_server) {}
@@ -67,12 +68,12 @@ class OpenWrt : public CommandSource {
 
     ap_cmd.Cmd().AddParameter("--core-scheduling=false");
 
-    if (!config_.vhost_user_mac80211_hwsim().empty()) {
+    if (!environment_.vhost_user_mac80211_hwsim().empty()) {
       ap_cmd.Cmd().AddParameter("--vhost-user-mac80211-hwsim=",
-                                config_.vhost_user_mac80211_hwsim());
+                                environment_.vhost_user_mac80211_hwsim());
     }
     SharedFD wifi_tap;
-    if (config_.enable_wifi()) {
+    if (environment_.enable_wifi()) {
       wifi_tap = ap_cmd.AddTap(instance_.wifi_tap_name());
     }
 
@@ -148,6 +149,7 @@ class OpenWrt : public CommandSource {
   Result<void> ResultSetup() override { return {}; }
 
   const CuttlefishConfig& config_;
+  const CuttlefishConfig::EnvironmentSpecific& environment_;
   const CuttlefishConfig::InstanceSpecific& instance_;
   LogTeeCreator& log_tee_;
   WmediumdServer& wmediumd_server_;
@@ -157,9 +159,9 @@ class OpenWrt : public CommandSource {
 
 }  // namespace
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific,
-                                 LogTeeCreator, WmediumdServer>>
+fruit::Component<fruit::Required<
+    const CuttlefishConfig, const CuttlefishConfig::EnvironmentSpecific,
+    const CuttlefishConfig::InstanceSpecific, LogTeeCreator, WmediumdServer>>
 OpenWrtComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, OpenWrt>()
