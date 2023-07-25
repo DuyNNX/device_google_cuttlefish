@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ba8f322_4394e69c",
+        "filename": "host/commands/run_cvd/proto/run_cvd.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-25T00:03:16Z",
+      "side": 1,
+      "message": "Because if the field is unspecified in the binary proto data, the deserializer [will use the enum member with tag `0`](go/protodosdonts#do-include-an-unspecified-value-in-an-enum).\n\nEither way, this wouldn\u0027t be an issue with distinct `StartRecording` and `StopRecording` messages as recommended above, though that would add some more logic to the `server_loop_impl` to account for the additional messages.",
+      "parentUuid": "19da0252_97a3d98a",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "3ba844fc9c2fda2b2731de2eb34a950946b913b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d18605a0_931067ad",
         "filename": "host/commands/run_cvd/runner_defs.h",
         "patchSetId": 3
