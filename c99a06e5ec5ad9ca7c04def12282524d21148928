@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afaebc37_a8605686",
+        "filename": "host/commands/cvd/unittests/parser/fetch_cvd_parser_tests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-25T17:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a1ba35_b1f6ca57",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "c99a06e5ec5ad9ca7c04def12282524d21148928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556cdc78_2950b53c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-24T21:04:36Z",
       "side": 1,
       "message": "nit: leave empty line above to have a clear separation between the act and assert steps (go/unit-testing-practices#structure).",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "c99a06e5ec5ad9ca7c04def12282524d21148928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d151a8af_463ed49b",
+        "filename": "host/commands/cvd/unittests/parser/fetch_cvd_parser_tests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-25T17:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556cdc78_2950b53c",
       "range": {
         "startLine": 66,
         "startChar": 1,
