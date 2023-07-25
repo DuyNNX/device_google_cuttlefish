@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93dd9135_0c0fefd1",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-25T00:13:43Z",
+      "side": 1,
+      "message": "Unfortunately fruit doesn\u0027t have great support for failing constructors. The way this is resolved for most implementations is to extend `SetupFeature` and implement [`ResultSetup`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/secure_env.cpp;l\u003d80;drc\u003de357c2581bb44d4b46e6cbc6d0e1133724bb1e41) to do operations which can fail. This also hooks into dependency ordering logic, as `ResultSetup()` is run after the `ResultSetup()` of any declared `Dependencies()`. Users of `WebRtcRecorder` can list it in their `Dependencies()` to make sure their `ResultSetup()` runs afterwards. That also means installing a multibinding from `SetupFeature` to `WebRtcRecorder` or `WebRtcRecorderImpl`.",
+      "parentUuid": "b82bd0ec_68ba7f75",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad10d6f0_9494262f",
         "filename": "host/commands/run_cvd/launch/webrtc_recorder.h",
         "patchSetId": 4
