@@ -106,7 +106,8 @@ Result<void> CleanPriorFiles(const std::vector<std::string>& paths,
 
 Result<void> CleanPriorFiles(const std::set<std::string>& preserving,
                              const std::string& assembly_dir,
-                             const std::vector<std::string>& instance_dirs) {
+                             const std::vector<std::string>& instance_dirs,
+                             const std::vector<std::string>& environment_dirs) {
   std::vector<std::string> paths = {
     // Everything in the assembly directory
     assembly_dir,
@@ -116,6 +117,7 @@ Result<void> CleanPriorFiles(const std::set<std::string>& preserving,
     GetGlobalConfigFileLink(),
   };
   paths.insert(paths.end(), instance_dirs.begin(), instance_dirs.end());
+  paths.insert(paths.end(), environment_dirs.begin(), environment_dirs.end());
   using android::base::Join;
   CF_EXPECT(CleanPriorFiles(paths, preserving),
             "CleanPriorFiles("
