@@ -16,6 +16,24 @@
       "message": "Someone familiar with Cuttlefish should confirm that the mutex is supposed to be held until the end of the function. That appears to be the intent to me, but there are also places in AOSP where the intent really *is* to lock and immediately unlock the mutex. If that\u0027s what intended here, then adding a (void) cast preserves the existing behavior.",
       "revId": "162290b11f0fb3e614aefe80c764e08441e40052",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60f054e_5138fdaa",
+        "filename": "host/frontend/webrtc/libdevice/local_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-07-25T04:41:54Z",
+      "side": 1,
+      "message": "For reference, I6d43c136e80e203e726dd896913241b195e76af5 is the place where I needed to add a (void) cast so that a mutex was quietly locked and then immediately unlocked.",
+      "parentUuid": "d6330da0_1a1e3d32",
+      "revId": "162290b11f0fb3e614aefe80c764e08441e40052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
