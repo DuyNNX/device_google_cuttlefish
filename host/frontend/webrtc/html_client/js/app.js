@@ -15,6 +15,12 @@
  */
 
 'use strict';
+const g = 9.80665; // meter per second^2
+const gravityVec = [0, g, 0];
+const magnetic_field = [0, 5.9, -48.4];
+const PI = 3.14159265;
+let priorTime = window.performance.now();
+let devicePosition3D = [0,0,0];
 
 // Set the theme as soon as possible.
 const params = new URLSearchParams(location.search);
@@ -211,6 +217,9 @@ class DeviceControlApp {
         'device-details-button', 'device-details-modal',
         'device-details-close');
     createModalButton(
+        'rotation-modal-button', 'rotation-modal',
+        'rotation-modal-close');
+    createModalButton(
         'bluetooth-modal-button', 'bluetooth-prompt', 'bluetooth-prompt-close');
     createModalButton(
         'bluetooth-prompt-wizard', 'bluetooth-wizard', 'bluetooth-wizard-close',
@@ -243,7 +252,7 @@ class DeviceControlApp {
     createModalButton(
         'location-set-cancel', 'location-prompt-modal', 'location-set-modal-close',
         'location-set-modal');
-
+    positionModal('rotation-modal-button', 'rotation-modal');
     positionModal('device-details-button', 'bluetooth-modal');
     positionModal('device-details-button', 'bluetooth-prompt');
     positionModal('device-details-button', 'bluetooth-wizard');
@@ -272,6 +281,8 @@ class DeviceControlApp {
 
     createButtonListener('location-set-confirm', null, this.#deviceConnection,
       evt => this.#onSendLocation(this.#deviceConnection, evt));
+
+    createSliderListener('rotation-slider', this.#onMotionChanged);
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
@@ -421,6 +432,32 @@ class DeviceControlApp {
     let location_msg = longitude + "," +latitude + "," + altitude;
     deviceConnection.sendLocationMessage(location_msg);
   }
+
+  // Inject sensors' events on each change.
+  #onMotionChanged() {
+    const acc_val = document.getElementById('accelerometer-value');
+    const mgn_val  = document.getElementById('magnetometer-value');
+    const gyro_val = document.getElementById('gyroscope-value');
+    let values = document.getElementsByClassName('rotation-slider-value');
+    let xyz = [];
+    for (var i = 0; i < values.length; i++) {
+      xyz[i] = values[i].innerHTML;
+    }
+
+    // Calculate sensor values.
+    let acc_xyz = calculateAcceleration(xyz[0], xyz[1], xyz[2]);
+    let mgn_xyz = calculateMagnetometer(xyz[0], xyz[1], xyz[2]);
+    let gyro_xyz = calculateGyroscope(xyz[0], xyz[1], xyz[2]);
+
+    // Inject sensors with new values.
+    adbShell(`/vendor/bin/cuttlefish_sensor_injection motion ${acc_xyz[0]} ${acc_xyz[1]} ${acc_xyz[2]} ${mgn_xyz[0]} ${mgn_xyz[1]} ${mgn_xyz[2]} ${gyro_xyz[0]} ${gyro_xyz[1]} ${gyro_xyz[2]}`);
+
+    // Display new sensor values after injection.
+    acc_val.textContent = `${acc_xyz[0]} ${acc_xyz[1]} ${acc_xyz[2]}`;
+    mgn_val.textContent = `${mgn_xyz[0]} ${mgn_xyz[1]} ${mgn_xyz[2]}`;
+    gyro_val.textContent = `${gyro_xyz[0]} ${gyro_xyz[1]} ${gyro_xyz[2]}`;
+  }
+
   #onImportLocationsFile(deviceConnection, evt) {
 
     function onLoad_send_kml_data(xml) {
@@ -1136,6 +1173,178 @@ window.addEventListener("load", async evt => {
   }
   document.getElementById('loader').style.display = 'none';
 });
+
+function toRadians(x) {
+  return (x * PI / 180);
+}
+
+function determinantOfMatrix(m) {
+  // Only compute results for square matrices.
+  if(m.length != m[0].length){
+    return 0;
+  }
+  if(m.length == 2){
+    return (m[0][0] * m[1][1] - m[1][0] * m[0][1]);
+  }
+  let result = 0.0;
+  for(let i = 0; i < m.length; i++){
+    let factor = m[0][i] * (i%2?-1:1);
+    let subM = getSubmatrix(m, 0, i);
+    result += factor * determinantOfMatrix(subM);
+  }
+  return result;
+}
+
+// Get submatrix that excludes row i, column j.
+function getSubmatrix(m, i, j) {
+  let subM = [];
+  for(let k = 0; k < m.length; k++){
+    if(k == i){
+      continue;
+    }
+    let tmp = [];
+    for(let l = 0; l < m.length; l++){
+      if(l == j){
+        continue;
+      }
+      tmp.push(m[k][l]);
+    }
+    subM.push(tmp);
+  }
+  return subM;
+}
+
+function invertMatrix(m) {
+  // M ^ -1 = adj(M) / det(M)
+  // adj(M) = transpose(cofactor(M))
+  // Cij = (-1) ^ (i+j) det (Mij)
+  let det = determinantOfMatrix(m);
+  // If matrix is not invertible, return an empty matrix.
+  if(det == 0){
+    return [[]];
+  }
+  let invM = [];
+  for(let i = 0; i < m.length; i++){
+    let tmp = [];
+    for(let j = 0; j < m.length; j++){
+      tmp.push(determinantOfMatrix(getSubmatrix(m, i,j)) * (Math.pow(-1, i+j)) / det);
+    }
+    invM.push(tmp);
+  }
+  invM = transposeMatrix(invM);
+  return invM;
+}
+
+function transposeMatrix(m) {
+  var transposed_m = [];
+  for(let j = 0; j < m.at(0).length; j++){
+    let tmp = [];
+    for(let i = 0; i < m.length; i++){
+        tmp.push(m[i][j]);
+    }
+    transposed_m.push(tmp);
+  }
+  return transposed_m;
+}
+
+function matrixDotProduct(mA, mB) {
+  // If given matrices are not valid for multiplication,
+  // return an empty matrix.
+  if(mA[0].length != mB.length){
+    return [[]];
+  }
+
+  var vec = [];
+  for (var r = 0; r < mA.length; r++) {
+    var tmp = [];
+    for(var c = 0; c < mB[0].length; c++){
+      var dot = 0.0;
+      for (var i = 0; i < mA[0].length; i++) {
+        dot += mA[r][i] * mB[i][c];
+      }
+      tmp.push(dot);
+    }
+    vec.push(tmp);
+  }
+  return vec;
+}
+
+// Calculate the rotation matrix of the pitch, yaw, and roll angles.
+function getRotationMatrix(xR, yR, zR) {
+  xR = toRadians(-xR);
+  yR = toRadians(-yR);
+  zR = toRadians(-zR);
+  var rz = [[Math.cos(zR), -Math.sin(zR), 0],
+            [Math.sin(zR), Math.cos(zR), 0],
+            [0, 0, 1]];
+  var ry = [[Math.cos(yR), 0, Math.sin(yR)],
+            [0, 1, 0],
+            [-Math.sin(yR), 0, Math.cos(yR)]];
+  var rx = [[1, 0, 0],
+            [0, Math.cos(xR), -Math.sin(xR)],
+            [0, Math.sin(xR), Math.cos(xR)]];
+  var vec = matrixDotProduct(ry, rx);
+  vec = matrixDotProduct(rz, vec);
+  return vec;
+}
+
+// Calculate new Accelerometer values of the new rotation degrees.
+function calculateAcceleration(xR, yR, zR) {
+  let rotation = getRotationMatrix(xR, yR, zR);
+  let acc = transposeMatrix(matrixDotProduct(rotation, transposeMatrix([gravityVec])))[0];
+  acc[0] = acc[0].toFixed(3);
+  acc[1] = acc[1].toFixed(3);
+  acc[2] = acc[2].toFixed(3);
+  return acc;
+}
+
+// Calculate new Magnetometer values of the new rotation degrees.
+function calculateMagnetometer(xR, yR, zR) {
+  let rotation = getRotationMatrix(xR, yR, zR);
+  let mgn = transposeMatrix(matrixDotProduct(rotation, transposeMatrix([magnetic_field])))[0];
+  mgn[0] = mgn[0].toFixed(3);
+  mgn[1] = mgn[1].toFixed(3);
+  mgn[2] = mgn[2].toFixed(3);
+  return mgn;
+}
+
+// Convert rotation matrix to angular velocity numerator.
+function getAngularRotation(m){
+  let trace = 0;
+  for(let i = 0; i < m.length; i++){
+    trace += m[i][i];
+  }
+  let angle = Math.acos((trace - 1) / 2.0)
+  if(angle == 0){
+    return [0,0,0];
+  }
+  let factor = 1.0 / (2 * Math.sin(angle));
+  let axis = [m[2][1] - m[1][2],
+              m[0][2] - m[2][0],
+              m[1][0] - m[0][1] ];
+  axis = axis.map( (x) => {return (x * factor) } );
+  // Get angular velocity numerator
+  axis = axis.map( (x) => {return x * angle} );
+  return axis;
+}
+
+// Calculate new Gyroscope values relative to the new rotation degrees.
+function calculateGyroscope(xR, yR, zR) {
+  let current_time = window.performance.now();
+  let priorRotationM = getRotationMatrix(devicePosition3D[0], devicePosition3D[1], devicePosition3D[2]);
+  let currentRotationM = getRotationMatrix(xR, yR, zR);
+  let transitionMatrix = matrixDotProduct(priorRotationM, invertMatrix(currentRotationM));
+  var time_dif = (current_time - priorTime) * 1e-3;
+  if(time_dif == 0){
+    return [0.000, 0.000, 0.000];
+  }
+  let gyro = getAngularRotation(transitionMatrix);
+  gyro = gyro.map((x) => {return x / time_dif});
+  gyro = gyro.map( (x) => {return x.toFixed(3)});
+  devicePosition3D = [xR, yR, zR];
+  priorTime = current_time;
+  return gyro;
+}
 
 // The formulas in this function are derived from the following facts:
 // * The video element's aspect ratio (ar) is fixed.
