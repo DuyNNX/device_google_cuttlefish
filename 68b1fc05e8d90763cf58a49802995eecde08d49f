@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6cd6ee_5385b949",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T17:34:44Z",
+      "side": 1,
+      "message": "would it make sense to inject this value too?",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "68b1fc05e8d90763cf58a49802995eecde08d49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
