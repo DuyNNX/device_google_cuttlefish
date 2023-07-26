@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf34c7d_c19256e2",
+        "filename": "host/libs/process_monitor/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-07-26T03:58:50Z",
+      "side": 1,
+      "message": "nits: spaces",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "8dbd6ab4cf07620986f4102fc1f05a20b961db82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
