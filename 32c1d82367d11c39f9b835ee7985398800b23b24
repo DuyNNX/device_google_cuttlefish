@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "465c9223_155a522d",
+        "filename": "host/commands/legacy/common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T23:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f0a498_6afcab81",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "32c1d82367d11c39f9b835ee7985398800b23b24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a3cdb1b_57bf6139",
@@ -64,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bd461d_016d92af",
+        "filename": "host/commands/legacy/common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T23:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3cdb1b_57bf6139",
+      "revId": "32c1d82367d11c39f9b835ee7985398800b23b24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f91b8918_7ffe3c13",
@@ -77,6 +119,30 @@
       "writtenOn": "2023-07-26T22:54:26Z",
       "side": 1,
       "message": "This seems like it would be more straightforward to get out of `argv`, what\u0027s the value of pulling it out of `/proc/\u003cpid\u003e/cmdline` instead?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "32c1d82367d11c39f9b835ee7985398800b23b24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7526f6_672406d1",
+        "filename": "host/commands/legacy/common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T23:56:22Z",
+      "side": 1,
+      "message": "None, except that `ExtractProcInfo` has it for free, so passing argv would be more redundant.\n\nPassed argc and argv after moving to use android::base::GetExecutableDirectory().",
+      "parentUuid": "f91b8918_7ffe3c13",
       "range": {
         "startLine": 54,
         "startChar": 2,
