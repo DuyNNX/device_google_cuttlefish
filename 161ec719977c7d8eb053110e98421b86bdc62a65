@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6c34dc_51bfd045",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "JS has `Math.PI` with more accuracy",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255fb4dd_4535121e",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "consider moving these constants closer to where they are used.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fa70a3_c0949553",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "global constants are OK, but these are variables: definitely not ok. These seem like device state, consider whether they should be store in the app or the device connection object.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8590b27_3cfbb7ca",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "This always puts the initial device state at `[0,0,0]`. If you modify device state in one client and then open another one the state won\u0027t match.\nTake a look at how screen rotations are handled today in a way that\u0027s consistent and do the same for this feature:\nThe device state is kept device side, not client side. That state is sent to the clients on every connection and after any client triggers a state change. That way all clients see the change and show a consistent state.",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0037fdd5_c3809399",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "This entire new block of code is complicated enough that it deserves to be in its own file. It\u0027s also ok to use a library and not implement all this linear algebra yourself: mathjs is somewhat popular.",
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92464799_1214399c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "nit: The determinant for N\u003d3 only has 6 terms, it might be worth it to put the formula here as another stop condition to avoid the extra recursion.",
+      "range": {
+        "startLine": 1186,
+        "startChar": 6,
+        "endLine": 1186,
+        "endChar": 19
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc427a1_bd7668a7",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "FYI: IIRC Gaussian Elimination is a preferred method to invert a matrix. It\u0027s still something big like O(n^3) but at least doesn\u0027t create too many copies for the submatrices and avoids recursion.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1220,
+        "endChar": 33
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7313d5bb_7321d643",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-26T18:19:53Z",
+      "side": 1,
+      "message": "returning 0 based on time merits a comment explaining why",
+      "range": {
+        "startLine": 1338,
+        "startChar": 4,
+        "endLine": 1338,
+        "endChar": 27
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
