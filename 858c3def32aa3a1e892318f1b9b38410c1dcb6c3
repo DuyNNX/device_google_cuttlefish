@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54a4696_8223fec6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-26T23:03:31Z",
+      "side": 1,
+      "message": "In the future it might be safer to base this (and the `rootcanal_instance_num` logic while we\u0027re at it) with something based on the first [`vsock_guest_cid`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d360;drc\u003d1396e624785e0b5e888b919422470e8ead2648fb) but being at parity with `rootcanal_instance_num` seems reasonable for now.",
+      "range": {
+        "startLine": 1110,
+        "startChar": 2,
+        "endLine": 1110,
+        "endChar": 55
+      },
+      "revId": "858c3def32aa3a1e892318f1b9b38410c1dcb6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
