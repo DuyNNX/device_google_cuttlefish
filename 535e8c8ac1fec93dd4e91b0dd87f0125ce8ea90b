@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb8646b_21c2bd39",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Array initialization should have spaces between elements:\n\n`[0, 0, 0]`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1538bc52_6e09e8c2",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Redundant brackets. Could be just `return x * PI / 180`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3733e7e_3e33867b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "`(i % 2 ? -1 : 1)`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703b52f4_4e72ce3b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Redundant brackets around `Math.pow(-1, i+j)`. Also `i+j` should have a spaces like this: `i + j`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5803fe61_48760831",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Please make sure formatting is correct. It should be like that. Currently you\u0027re missing space before `{`\n\n`function name(argument, argument2) {`\n\nPlease make sure it\u0027s fixed across all new-added code.",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873d5884_0e7131c9",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Wrong for formatting. We should have spaces before and after brackets:\n\n`for (let i \u003d 0; i \u003c m.length; i++) {`\n\nPlease make sure it\u0027s fixed across all new-added code.",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a213c8_16c0af1c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Wrong if formatting. We should have spaces before and after condition brackets:\n\n`if (angle \u003d\u003d 0) {`\n\nPlease make sure it\u0027s fixed across all new-added code.",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798533bb_2a680a8f",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Array initialization should have spaces between elements:\n\n`[0, 0, 0]`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5edbc13_052b3e5b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Can be simplified to:\n\n\n```\nlet axis \u003d [m[2][1] - m[1][2],\n            m[0][2] - m[2][0],\n            m[1][0] - m[0][1]];\nreturn axis.map((x) \u003d\u003e x * factor * angle);\n```",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dcfbce_da11b2db",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "`return [0.0, 0.0, 0.0];` is shorter option",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1b7055_dc517c49",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T12:33:39Z",
+      "side": 1,
+      "message": "Can be simplified to:\n\n```\ndevicePosition3D \u003d [xR, yR, zR];\npriorTime \u003d current_time;\nconst gyro \u003d getAngularRotation(transitionMatrix);\nreturn gyro.map((x) \u003d\u003e (x / time_dif).toFixed(3));\n```",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
