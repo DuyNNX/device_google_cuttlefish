@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "581bd280_698cd1d6",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-26T21:45:07Z",
+      "side": 1,
+      "message": "Will be addressed on the second iteration",
+      "parentUuid": "a8590b27_3cfbb7ca",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "161ec719977c7d8eb053110e98421b86bdc62a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0037fdd5_c3809399",
