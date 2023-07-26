@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "196e2ba4_08b1f85f",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cfb8646b_21c2bd39",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1538bc52_6e09e8c2",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-26T12:33:39Z",
       "side": 1,
       "message": "Redundant brackets. Could be just `return x * PI / 180`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94851c32_dea3b321",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1538bc52_6e09e8c2",
       "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76e5053_6428bdc3",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f3733e7e_3e33867b",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "703b52f4_4e72ce3b",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-26T12:33:39Z",
       "side": 1,
       "message": "Redundant brackets around `Math.pow(-1, i+j)`. Also `i+j` should have a spaces like this: `i + j`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96f976f_b9ddcd02",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "703b52f4_4e72ce3b",
       "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bf45a7_dc3365b8",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5803fe61_48760831",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "873d5884_0e7131c9",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-07-26T12:33:39Z",
       "side": 1,
       "message": "Wrong for formatting. We should have spaces before and after brackets:\n\n`for (let i \u003d 0; i \u003c m.length; i++) {`\n\nPlease make sure it\u0027s fixed across all new-added code.",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e6461c_7cfb1bf9",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "873d5884_0e7131c9",
       "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7196b93_8894884b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "80a213c8_16c0af1c",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798533bb_2a680a8f",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-07-26T12:33:39Z",
       "side": 1,
       "message": "Array initialization should have spaces between elements:\n\n`[0, 0, 0]`",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36b5a78_bc236292",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "798533bb_2a680a8f",
       "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -154,6 +298,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "480a136a_082f2c7b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5edbc13_052b3e5b",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2dcfbce_da11b2db",
@@ -171,6 +333,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76858621_9262406f",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2dcfbce_da11b2db",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1b7055_dc517c49",
@@ -184,6 +364,24 @@
       "writtenOn": "2023-07-26T12:33:39Z",
       "side": 1,
       "message": "Can be simplified to:\n\n```\ndevicePosition3D \u003d [xR, yR, zR];\npriorTime \u003d current_time;\nconst gyro \u003d getAngularRotation(transitionMatrix);\nreturn gyro.map((x) \u003d\u003e (x / time_dif).toFixed(3));\n```",
+      "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3b2d41_df1cff7c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-26T14:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc1b7055_dc517c49",
       "revId": "535e8c8ac1fec93dd4e91b0dd87f0125ce8ea90b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
