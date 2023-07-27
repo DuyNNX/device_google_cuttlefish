@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4801d5_bdbcde63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:15:22Z",
+      "side": 1,
+      "message": "Expanded the scope of this to apply `CF_EXPECT` to all of the `InitConfig` calls to the `launch_cvd` flags as well as the `fetch_cvd` ones due to a previous CL adding `Result` wrappers around more of that logic.",
+      "revId": "5ac4681eec2eb52b44396318bca52e8e4726c103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
