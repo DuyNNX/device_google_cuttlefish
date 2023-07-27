@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f4715c_479b4baa",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:15:58Z",
+      "side": 1,
+      "message": "I squashed in the following CL into this one, so it is all in one now.",
+      "parentUuid": "1f904912_e27b11af",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "8d2071ac206a405d7097d9944e758cc2aeeba578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70163705_b3c14fac",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-24T22:48:35Z",
       "side": 1,
       "message": "This should be a compile time check.\nAnd, since this is the only way the function can fail, it should return `void` instead of `Result`.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "8d2071ac206a405d7097d9944e758cc2aeeba578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74061a8b_582a63b6",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:15:58Z",
+      "side": 1,
+      "message": "Now that I swapped to a vector of strings this is no longer able to be checked at compile time, so I left it in as a possible error case.",
+      "parentUuid": "70163705_b3c14fac",
       "range": {
         "startLine": 59,
         "startChar": 2,
