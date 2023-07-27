@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f226a2_cca7d75e",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:16:16Z",
+      "side": 1,
+      "message": "b/259156864 links to b/263800664, which is incomplete for adding `unset` handling to `disk_flags.cc`.\n\nAs we discussed yesterday, I added the check for missing values as an error.  That did require feeding the `Result` through a number of layers, sorry for all the files changed!",
+      "parentUuid": "f15cab47_9d3dc708",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "5a57559e0ab2d115969422feb9f60b764673f2fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f45833ba_45b934da",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-24T23:33:12Z",
       "side": 1,
       "message": "Is this here specifically to save compilation time? My understanding of [`extern template`](https://en.wikipedia.org/wiki/C++11#Extern_template) is it relies on the explicit instantiations present in the C++ file, but with the template definition in the header other files would already be able to produce their own implicit specializations.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "5a57559e0ab2d115969422feb9f60b764673f2fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b1ce76_dc5fe43c",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:16:16Z",
+      "side": 1,
+      "message": "Per the group discussion across CLs with Cody and Jorge, I removed the explicit instantiations due to minimal benefit and added complexity.",
+      "parentUuid": "f45833ba_45b934da",
       "range": {
         "startLine": 110,
         "startChar": 0,
