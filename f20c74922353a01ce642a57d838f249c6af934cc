@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035bd764_bbfa0155",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-27T16:19:34Z",
+      "side": 1,
+      "message": "wouldn\u0027t something similar be needed for \"stop_cvd\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
