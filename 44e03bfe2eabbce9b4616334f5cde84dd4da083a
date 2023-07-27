@@ -22,6 +22,30 @@
       },
       "revId": "44e03bfe2eabbce9b4616334f5cde84dd4da083a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb9a70b_f4325265",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-07-27T10:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1511fc4_d5cb3dab",
+      "range": {
+        "startLine": 41,
+        "startChar": 81,
+        "endLine": 41,
+        "endChar": 87
+      },
+      "revId": "44e03bfe2eabbce9b4616334f5cde84dd4da083a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
