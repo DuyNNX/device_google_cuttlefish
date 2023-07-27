@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b8e502b_6237c8ba",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:13:39Z",
+      "side": 1,
+      "message": "With swapping over to using `std::vector\u003cstd::string\u003e for the selectors, we would have to keep track of the current selector index since I am not aware of an efficient way to slice vectors in C++.\n\nHere is a quick version I whipped up:\n```c\nnamespace {\n\ntemplate \u003ctypename T\u003e\nstd::optional\u003cT\u003e ValidateConfigInternal(const Json::Value\u0026 instance,\n                            const std::vector\u003cstd::string\u003e\u0026 selectors,\n                            const int selector_index) {\n  if (instance.isMember(selectors[selector_index])) {\n    if (selector_index \u003d\u003d selectors.size() - 1) {\n      return instance[selectors[selector_index]].as\u003cT\u003e();\n    } else {\n      return ValidateConfigInternal\u003cT\u003e(\n        instance[selectors[selector_index]], selectors, selector_index + 1);\n    }\n  }\n  return std::nullopt;\n}\n\n} // namespace\n\ntemplate \u003ctypename T\u003e\nResult\u003cvoid\u003e ValidateConfigR(const Json::Value\u0026 instance,\n                            std::function\u003cResult\u003cvoid\u003e(const T\u0026)\u003e validator,\n                            const std::vector\u003cstd::string\u003e\u0026 selectors) {\n  CF_EXPECT(selectors.size() \u003e 0, \"No keys given for initializing config\");\n  auto config_entry \u003d ValidateConfigInternal(instance, validator, selectors, 0);\n  if (config_entry) {\n    CF_EXPECTF(validator(config_entry.value()), \"Invalid flag value \\\"{}\\\"\", config_entry);\n  }\n  return {};\n}\n```\n\nA little lengthier than the variadic template version, but I would be fine swapping to something like this instead of the pointer traversal logic currently in place.",
+      "parentUuid": "b3ab5ec7_30761113",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "5cf87b4d19de2b95f15cfe2900483ea916de74f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c32dacb_fa17c1ed",
         "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-24T23:54:42Z",
       "side": 1,
       "message": "Is this explicit cast necessary now? The argument type was already `std::function` before and appeared to work with an implicit cast, did the variadic template do something to the inference?",
+      "range": {
+        "startLine": 219,
+        "startChar": 29,
+        "endLine": 219,
+        "endChar": 76
+      },
+      "revId": "5cf87b4d19de2b95f15cfe2900483ea916de74f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70397fff_b903948c",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-27T17:13:39Z",
+      "side": 1,
+      "message": "The templating made it unable to match up the types, but since the template is much simpler now I was able to specify `ValidateConfig\u003cstd::string\u003e` and spare the explicit cast.",
+      "parentUuid": "7c32dacb_fa17c1ed",
       "range": {
         "startLine": 219,
         "startChar": 29,
