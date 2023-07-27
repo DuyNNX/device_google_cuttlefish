@@ -16,6 +16,24 @@
       "message": "can you share the bug number?",
       "revId": "7ac2445ec18b8c954957e7c64b5e40510c58a5d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598cdf47_9f29f62d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-27T00:34:50Z",
+      "side": 1,
+      "message": "was doing bisecting which is related to u-boot reset flow. This CL isn\u0027t a culprit",
+      "parentUuid": "07c7979d_ae245bfe",
+      "revId": "7ac2445ec18b8c954957e7c64b5e40510c58a5d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
