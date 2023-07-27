@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7203c626_c0b32356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-27T06:02:44Z",
+      "side": 1,
+      "message": "@jeongik@google.com As we discussed before, this change is disabling options, to prevent unexpected behavior.",
+      "revId": "4069d47dfdad0988d1597ec14300467046ca73d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
