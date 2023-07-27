@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1511fc4_d5cb3dab",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-07-27T05:34:23Z",
+      "side": 1,
+      "message": "This command may get the bionic directory if both exist. The bionic binaries in this branch are outdated, so I don\u0027t think it\u0027s necessary to search for them.",
+      "range": {
+        "startLine": 41,
+        "startChar": 81,
+        "endLine": 41,
+        "endChar": 87
+      },
+      "revId": "44e03bfe2eabbce9b4616334f5cde84dd4da083a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
