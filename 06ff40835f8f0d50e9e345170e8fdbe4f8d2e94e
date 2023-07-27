@@ -183,6 +183,29 @@
       },
       "revId": "06ff40835f8f0d50e9e345170e8fdbe4f8d2e94e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c4302a_b65b304c",
+        "filename": "host/libs/config/cuttlefish_config_environment.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-07-27T04:03:35Z",
+      "side": 1,
+      "message": "What does this socket exist for?",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "06ff40835f8f0d50e9e345170e8fdbe4f8d2e94e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
