@@ -46,6 +46,30 @@
       },
       "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cd80ff_b120046d",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-28T17:55:54Z",
+      "side": 1,
+      "message": "the other way SGTM too",
+      "parentUuid": "2101d0fb_e166d4b8",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
