@@ -70,6 +70,30 @@
       },
       "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df159ca_b11c0f77",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-28T19:33:27Z",
+      "side": 1,
+      "message": "Removed the `\"@random\"` processing in aosp/2680166",
+      "parentUuid": "c3cd80ff_b120046d",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
