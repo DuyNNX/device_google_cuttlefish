@@ -19,8 +19,10 @@
 #include <algorithm>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
+#include <android-base/strings.h>
 #include <json/json.h>
 
 #include "common/libs/utils/result.h"
@@ -28,6 +30,8 @@
 
 namespace cuttlefish {
 namespace {
+
+constexpr std::string_view kFetchPrefix = "@ab/";
 
 Result<void> InitFetchInstanceConfigs(Json::Value& instance) {
   CF_EXPECT(InitConfig(instance, Json::Value::nullSingleton(),
@@ -77,6 +81,18 @@ std::optional<std::string> OptString(const Json::Value& value) {
   return value.asString();
 }
 
+std::optional<std::string> BuildOptString(const Json::Value& value) {
+  if (value.isNull()) {
+    return std::nullopt;
+  }
+  std::string strVal = value.asString();
+  std::string_view result = strVal;
+  if (!android::base::ConsumePrefix(&result, kFetchPrefix)) {
+    return std::nullopt;
+  }
+  return std::string(result);
+}
+
 bool ShouldFetch(const std::vector<std::optional<std::string>>& values) {
   return std::any_of(std::begin(values), std::end(values),
                      [](const std::optional<std::string>& value) {
@@ -86,13 +102,14 @@ bool ShouldFetch(const std::vector<std::optional<std::string>>& values) {
 
 FetchCvdInstanceConfig ParseFetchInstanceConfigs(const Json::Value& instance) {
   auto result = FetchCvdInstanceConfig{
-      .default_build = OptString(instance["disk"]["default_build"]),
-      .system_build = OptString(instance["disk"]["super"]["system"]),
-      .kernel_build = OptString(instance["boot"]["kernel"]["build"]),
-      .boot_build = OptString(instance["boot"]["build"]),
-      .bootloader_build = OptString(instance["boot"]["bootloader"]["build"]),
-      .otatools_build = OptString(instance["disk"]["otatools"]),
-      .host_package_build = OptString(instance["disk"]["host_package"]),
+      .default_build = BuildOptString(instance["disk"]["default_build"]),
+      .system_build = BuildOptString(instance["disk"]["super"]["system"]),
+      .kernel_build = BuildOptString(instance["boot"]["kernel"]["build"]),
+      .boot_build = BuildOptString(instance["boot"]["build"]),
+      .bootloader_build =
+          BuildOptString(instance["boot"]["bootloader"]["build"]),
+      .otatools_build = BuildOptString(instance["disk"]["otatools"]),
+      .host_package_build = BuildOptString(instance["disk"]["host_package"]),
       .download_img_zip = OptString(instance["disk"]["download_img_zip"]),
       .download_target_files_zip =
           OptString(instance["disk"]["download_target_files_zip"])};
