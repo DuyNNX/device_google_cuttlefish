@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcb68c3_3854fe13",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-28T15:25:08Z",
+      "side": 1,
+      "message": "Not this one, yet.  Currently, the graphics configs all use different initialization logic because of the need for a vector of arguments per instance of `display` flags like `width`, `height`, etc.\n\nThat will get converted at a later date, but since we are not going to be adding many (any?) new per-instance vector flags I left it for later.",
+      "parentUuid": "b0f23d47_53c427a8",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "5ac4681eec2eb52b44396318bca52e8e4726c103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3d33cd_6e6c5927",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-28T15:08:01Z",
       "side": 1,
       "message": "not here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "5ac4681eec2eb52b44396318bca52e8e4726c103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936c3911_38ac92d4",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-28T15:25:08Z",
+      "side": 1,
+      "message": "Not currently, since it uses the helper method defined above.  I have a cleanup CL incoming where this will be aligned with the other methods.",
+      "parentUuid": "ae3d33cd_6e6c5927",
       "range": {
         "startLine": 61,
         "startChar": 4,
