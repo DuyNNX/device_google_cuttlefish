@@ -27,11 +27,11 @@
 #include "host/libs/avb/avb.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
-#include "host/libs/vm_manager/gem5_manager.h"
+#include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/mac_virt_manager.h"
+#include "host/libs/vm_manager/qemu_manager.h"
 
 namespace cuttlefish {
-
-using vm_manager::Gem5Manager;
 
 class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
  public:
@@ -120,6 +120,9 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
     return true;
   }
   Result<void> ResultSetup() override {
+    if (config_.vm_manager() == vm_manager::MacVirtManager::name()) {
+      return {};
+    }
     CF_EXPECTF(FileHasContent(instance_.boot_image()), "File not found: {}",
                instance_.boot_image());
     // The init_boot partition is be optional for testing boot.img
@@ -136,7 +139,10 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
     // large to be repacked. Skip repack of boot.img on Gem5, as we need to be
     // able to extract the ramdisk.img in a later stage and so this step must
     // not fail (..and the repacked kernel wouldn't be used anyway).
-    if (instance_.kernel_path().size() && config_.vm_manager() != Gem5Manager::name()) {
+    bool can_use_repacked_boot_img =
+        config_.vm_manager() == vm_manager::CrosvmManager::name() ||
+        config_.vm_manager() == vm_manager::QemuManager::name();
+    if (instance_.kernel_path().size() && can_use_repacked_boot_img) {
       CF_EXPECT(RepackBootImage(avb_, instance_.kernel_path(), instance_.boot_image(),
                                 instance_.new_boot_image(), instance_.instance_dir()),
                 "Failed to regenerate the boot image with the new kernel");
@@ -146,7 +152,8 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
       const std::string new_vendor_boot_image_path =
           instance_.new_vendor_boot_image();
       // Repack the vendor boot images if kernels and/or ramdisks are passed in.
-      if (instance_.initramfs_path().size()) {
+      if (instance_.initramfs_path().size() &&
+          config_.vm_manager() != vm_manager::MacVirtManager::name()) {
         const auto superimg_build_dir = instance_.instance_dir() + "/superimg";
         const auto ramdisk_repacked =
             instance_.instance_dir() + "/ramdisk_repacked";

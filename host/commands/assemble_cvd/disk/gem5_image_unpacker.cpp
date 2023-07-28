@@ -21,6 +21,7 @@
 #include "common/libs/utils/files.h"
 #include "host/commands/assemble_cvd/boot_image_utils.h"
 #include "host/libs/vm_manager/gem5_manager.h"
+#include "host/libs/vm_manager/mac_virt_manager.h"
 
 namespace cuttlefish {
 
@@ -40,8 +41,10 @@ class Gem5ImageUnpacker : public SetupFeature {
   }
 
   bool Enabled() const override {
+    // TODO(schuffelen): Rename this class to account for both vm managers
     // Everything has a bootloader except gem5, so only run this for gem5
-    return config_.vm_manager() == vm_manager::Gem5Manager::name();
+    return config_.vm_manager() == vm_manager::Gem5Manager::name() ||
+           config_.vm_manager() == vm_manager::MacVirtManager::name();
   }
 
  protected:
@@ -78,8 +81,10 @@ class Gem5ImageUnpacker : public SetupFeature {
               "Failed to extract the vendor boot image");
 
     // Assume the user specified a kernel manually which is a vmlinux
-    CF_EXPECT(
-        cuttlefish::Copy(instance_.kernel_path(), unpack_dir + "/kernel"));
+    if (!instance_.kernel_path().empty()) {
+      CF_EXPECT(
+          cuttlefish::Copy(instance_.kernel_path(), unpack_dir + "/kernel"));
+    }
 
     // Gem5 needs the bootloader binary to be a specific directory structure
     // to find it. Create a 'binaries' directory and copy it into there
@@ -88,16 +93,18 @@ class Gem5ImageUnpacker : public SetupFeature {
                     S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) == 0 ||
                   errno == EEXIST,
               "\"" << binaries_dir << "\": " << strerror(errno));
-    CF_EXPECT(cuttlefish::Copy(
-        instance_.bootloader(),
-        binaries_dir + "/" + cpp_basename(instance_.bootloader())));
+    if (!instance_.bootloader().empty()) {
+      CF_EXPECT(cuttlefish::Copy(
+          instance_.bootloader(),
+          binaries_dir + "/" + cpp_basename(instance_.bootloader())));
 
-    // Gem5 also needs the ARM version of the bootloader, even though it
-    // doesn't use it. It'll even open it to check it's a valid ELF file.
-    // Work around this by copying such a named file from the same directory
-    CF_EXPECT(
-        cuttlefish::Copy(cpp_dirname(instance_.bootloader()) + "/boot.arm",
-                         binaries_dir + "/boot.arm"));
+      // Gem5 also needs the ARM version of the bootloader, even though it
+      // doesn't use it. It'll even open it to check it's a valid ELF file.
+      // Work around this by copying such a named file from the same directory
+      CF_EXPECT(
+          cuttlefish::Copy(cpp_dirname(instance_.bootloader()) + "/boot.arm",
+                           binaries_dir + "/boot.arm"));
+    }
 
     return {};
   }

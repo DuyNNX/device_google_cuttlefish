@@ -30,7 +30,8 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/feature.h"
-#include "host/libs/vm_manager/gem5_manager.h"
+#include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/qemu_manager.h"
 
 // Taken from external/avb/avbtool.py; this define is not in the headers
 #define MAX_AVB_METADATA_SIZE 69632ul
@@ -86,12 +87,10 @@ class GeneratePersistentBootconfigImpl : public GeneratePersistentBootconfig {
                                   << bootconfig_path
                                   << "` failed:" << bootconfig_fd->StrError());
 
-    if (config_.vm_manager() == vm_manager::Gem5Manager::name()) {
-      const off_t bootconfig_size_bytes_gem5 =
-          AlignToPowerOf2(bytesWritten, PARTITION_SIZE_SHIFT);
-      CF_EXPECT(bootconfig_fd->Truncate(bootconfig_size_bytes_gem5) == 0);
-      bootconfig_fd->Close();
-    } else {
+    bool uses_bootconfig =
+        config_.vm_manager() == vm_manager::CrosvmManager::name() ||
+        config_.vm_manager() == vm_manager::QemuManager::name();
+    if (uses_bootconfig) {
       bootconfig_fd->Close();
       const off_t bootconfig_size_bytes = AlignToPowerOf2(
           MAX_AVB_METADATA_SIZE + bootconfig.size(), PARTITION_SIZE_SHIFT);
@@ -114,6 +113,11 @@ class GeneratePersistentBootconfigImpl : public GeneratePersistentBootconfig {
       CF_EXPECT(
           success == 0,
           "Unable to run append hash footer. Exited with status " << success);
+    } else {
+      const off_t bootconfig_size_bytes_empty =
+          AlignToPowerOf2(bytesWritten, PARTITION_SIZE_SHIFT);
+      CF_EXPECT(bootconfig_fd->Truncate(bootconfig_size_bytes_empty) == 0);
+      bootconfig_fd->Close();
     }
     return {};
   }

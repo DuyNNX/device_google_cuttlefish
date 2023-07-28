@@ -82,6 +82,10 @@ cc_binary {
     target: {
         darwin: {
             enabled: true,
+            required: [
+                "cvd_mac_virt",
+                "cvd_virtualization_entitlements",
+            ],
         },
         linux: {
             srcs: [

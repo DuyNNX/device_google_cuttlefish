@@ -44,6 +44,7 @@
 #include "host/libs/config/inject.h"
 #include "host/libs/config/instance_nums.h"
 #include "host/libs/vm_manager/gem5_manager.h"
+#include "host/libs/vm_manager/mac_virt_manager.h"
 
 DECLARE_string(system_image_dir);
 
@@ -660,11 +661,14 @@ class VbmetaEnforceMinimumSize : public SetupFeature {
 class BootloaderPresentCheck : public SetupFeature {
  public:
   INJECT(BootloaderPresentCheck(
+      const CuttlefishConfig& config,
       const CuttlefishConfig::InstanceSpecific& instance))
-      : instance_(instance) {}
+      : config_(config), instance_(instance) {}
 
   std::string Name() const override { return "BootloaderPresentCheck"; }
-  bool Enabled() const override { return true; }
+  bool Enabled() const override {
+    return config_.vm_manager() != vm_manager::MacVirtManager::name();
+  }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
@@ -674,6 +678,7 @@ class BootloaderPresentCheck : public SetupFeature {
     return {};
   }
 
+  const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
@@ -923,8 +928,10 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     // Repacking a boot.img changes boot_image and vendor_boot_image paths
     const CuttlefishConfig& const_config = const_cast<const CuttlefishConfig&>(config);
     const CuttlefishConfig::InstanceSpecific const_instance = const_config.ForInstance(num);
-    if (cur_kernel_path.size() &&
-        config.vm_manager() != Gem5Manager::name()) {
+    bool will_repack_kernel_image =
+        cur_kernel_path.size() && config.vm_manager() != Gem5Manager::name() &&
+        config.vm_manager() != vm_manager::MacVirtManager::name();
+    if (will_repack_kernel_image) {
       const std::string new_boot_image_path =
           const_instance.PerInstancePath("boot_repacked.img");
       // change the new flag value to corresponding instance
@@ -942,7 +949,8 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
       const std::string new_vendor_boot_image_path =
           const_instance.PerInstancePath("vendor_boot_repacked.img");
       // Repack the vendor boot images if kernels and/or ramdisks are passed in.
-      if (cur_initramfs_path.size()) {
+      if (cur_initramfs_path.size() &&
+          config.vm_manager() != vm_manager::MacVirtManager::name()) {
         // change the new flag value to corresponding instance
         instance.set_new_vendor_boot_image(new_vendor_boot_image_path.c_str());
       }
@@ -1071,7 +1079,8 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     }
     // Gem5 Simulate per-instance what the bootloader would usually do
     // Since on other devices this runs every time, just do it here every time
-    if (config.vm_manager() == Gem5Manager::name()) {
+    bool should_repack_boot_image = config.vm_manager() == Gem5Manager::name();
+    if (should_repack_boot_image) {
       RepackGem5BootImage(instance.PerInstancePath("initrd.img"),
                           instance.persistent_bootconfig_path(),
                           config.assembly_dir(), instance.initramfs_path());
