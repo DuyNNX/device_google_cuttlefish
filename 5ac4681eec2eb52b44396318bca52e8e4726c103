@@ -16,6 +16,52 @@
       "message": "Expanded the scope of this to apply `CF_EXPECT` to all of the `InitConfig` calls to the `launch_cvd` flags as well as the `fetch_cvd` ones due to a previous CL adding `Result` wrappers around more of that logic.",
       "revId": "5ac4681eec2eb52b44396318bca52e8e4726c103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f23d47_53c427a8",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-28T15:08:01Z",
+      "side": 1,
+      "message": "not this one?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "5ac4681eec2eb52b44396318bca52e8e4726c103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3d33cd_6e6c5927",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-28T15:08:01Z",
+      "side": 1,
+      "message": "not here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "5ac4681eec2eb52b44396318bca52e8e4726c103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
