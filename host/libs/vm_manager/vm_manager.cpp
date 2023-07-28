@@ -32,6 +32,7 @@
 #include "host/libs/config/inject.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/gem5_manager.h"
+#include "host/libs/vm_manager/mac_virt_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 
 namespace cuttlefish {
@@ -45,6 +46,8 @@ std::unique_ptr<VmManager> GetVmManager(const std::string& name, Arch arch) {
     vmm.reset(new Gem5Manager(arch));
   } else if (name == CrosvmManager::name()) {
     vmm.reset(new CrosvmManager());
+  } else if (name == MacVirtManager::name()) {
+    vmm.reset(new MacVirtManager());
   }
   if (!vmm) {
     LOG(ERROR) << "Invalid VM manager: " << name;

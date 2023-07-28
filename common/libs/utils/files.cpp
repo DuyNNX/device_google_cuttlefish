@@ -202,37 +202,49 @@ bool RecursivelyRemoveDirectory(const std::string& path) {
 
 namespace {
 
+#ifdef __linux__
 bool SendFile(int out_fd, int in_fd, off64_t* offset, size_t count) {
   while (count > 0) {
-#ifdef __linux__
     const auto bytes_written =
         TEMP_FAILURE_RETRY(sendfile(out_fd, in_fd, offset, count));
     if (bytes_written <= 0) {
       return false;
     }
-#elif defined(__APPLE__)
-    off_t bytes_written = count;
-    auto success = TEMP_FAILURE_RETRY(
-        sendfile(in_fd, out_fd, *offset, &bytes_written, nullptr, 0));
-    *offset += bytes_written;
-    if (success < 0 || bytes_written == 0) {
-      return false;
-    }
-#endif
     count -= bytes_written;
   }
   return true;
 }
+#endif
 
 }  // namespace
 
 bool Copy(const std::string& from, const std::string& to) {
+#ifdef __APPLE__
+  SharedFD fd_from = SharedFD::Open(from, O_RDONLY);
+  if (!fd_from->IsOpen()) {
+    LOG(ERROR) << "Failed to open \"" << from << "\": " << fd_from->StrError();
+    return false;
+  }
+  SharedFD fd_to = SharedFD::Open(to, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (!fd_to->IsOpen()) {
+    LOG(ERROR) << "Failed to open \"" << to << "\": " << fd_to->StrError();
+    return false;
+  }
+  if (!fd_to->CopyAllFrom(*fd_from)) {
+    LOG(ERROR) << "Copy from \"" << from << "\" to \"" << to << "\" failed";
+    return false;
+  }
+#else
   android::base::unique_fd fd_from(
       open(from.c_str(), O_RDONLY | O_CLOEXEC));
+  if (fd_from.get() < 0) {
+    PLOG(ERROR) << "Failed to open \"" << from << "\"";
+    return false;
+  }
   android::base::unique_fd fd_to(
       open(to.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644));
-
-  if (fd_from.get() < 0 || fd_to.get() < 0) {
+  if (fd_to.get() < 0) {
+    PLOG(ERROR) << "Failed to open \"" << to << "\"";
     return false;
   }
 
@@ -281,6 +293,7 @@ bool Copy(const std::string& from, const std::string& to) {
     }
     offset = new_offset;
   }
+#endif
   return true;
 }
 

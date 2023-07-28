@@ -24,6 +24,7 @@ cc_library {
         "crosvm_manager.cpp",
         "gem5_manager.cpp",
         "host_configuration.cpp",
+        "mac_virt_manager.cpp",
         "qemu_manager.cpp",
         "vm_manager.cpp",
     ],
@@ -51,4 +52,16 @@ cc_library {
             enabled: true,
         },
     },
+}
+
+prebuilt_etc_host {
+    name: "cvd_mac_virt",
+    filename: "cvd_mac_virt.swift",
+    src: "cvd_mac_virt.swift",
+}
+
+prebuilt_etc_host {
+    name : "cvd_virtualization_entitlements",
+    filename: "cvd_virtualization.entitlements",
+    src: "cvd_virtualization.entitlements",
 }

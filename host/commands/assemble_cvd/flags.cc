@@ -58,6 +58,7 @@
 #include "host/libs/graphics_detector/graphics_detector.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/gem5_manager.h"
+#include "host/libs/vm_manager/mac_virt_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
 #include "launch_cvd.pb.h"
@@ -66,6 +67,10 @@ using cuttlefish::DefaultHostArtifactsPath;
 using cuttlefish::HostBinaryPath;
 using cuttlefish::StringFromEnv;
 using cuttlefish::vm_manager::CrosvmManager;
+using cuttlefish::vm_manager::Gem5Manager;
+using cuttlefish::vm_manager::GetVmManager;
+using cuttlefish::vm_manager::MacVirtManager;
+using cuttlefish::vm_manager::QemuManager;
 using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 using google::FlagSettingMode::SET_FLAGS_VALUE;
 
@@ -433,10 +438,6 @@ DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
 
 namespace cuttlefish {
-using vm_manager::QemuManager;
-using vm_manager::Gem5Manager;
-using vm_manager::GetVmManager;
-
 namespace {
 
 std::pair<uint16_t, uint16_t> ParsePortRange(const std::string& flag) {
@@ -1146,7 +1147,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_crosvm_use_balloon(use_balloon_vec[instance_index]);
     instance.set_crosvm_use_rng(use_rng_vec[instance_index]);
     instance.set_use_pmem(use_pmem_vec[instance_index]);
-    instance.set_bootconfig_supported(guest_configs[instance_index].bootconfig_supported);
+    instance.set_bootconfig_supported(
+        guest_configs[instance_index].bootconfig_supported &&
+        tmp_config_obj.vm_manager() != vm_manager::MacVirtManager::name());
     instance.set_filename_encryption_mode(
       guest_configs[instance_index].hctr2_supported ? "hctr2" : "cts");
     instance.set_use_allocd(use_allocd_vec[instance_index]);
@@ -1382,6 +1385,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     os_overlay &= !protected_vm_vec[instance_index];
     // Gem5 already uses CoW wrappers around disk images
     os_overlay &= vm_manager_vec[0] != Gem5Manager::name();
+    os_overlay &= vm_manager_vec[0] != MacVirtManager::name();
     os_overlay &= FLAGS_use_overlay;
     if (os_overlay) {
       auto path = const_instance.PerInstancePath("overlay.img");
@@ -1393,6 +1397,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     bool persistent_disk = true;
     persistent_disk &= !protected_vm_vec[instance_index];
     persistent_disk &= vm_manager_vec[0] != Gem5Manager::name();
+    persistent_disk &= vm_manager_vec[0] != MacVirtManager::name();
     if (persistent_disk) {
 #ifdef __APPLE__
       const std::string persistent_composite_img_base =
@@ -1687,6 +1692,13 @@ void SetDefaultFlagsForGem5() {
   SetCommandLineOptionWithMode("cpus", "1", SET_FLAGS_DEFAULT);
 }
 
+void SetDefaultFlagsForMacVirt() {
+  SetCommandLineOptionWithMode("gpu_mode", kGpuModeGuestSwiftshader,
+                               SET_FLAGS_DEFAULT);
+
+  SetCommandLineOptionWithMode("cpus", "1", SET_FLAGS_DEFAULT);
+}
+
 void SetDefaultFlagsForOpenwrt(Arch target_arch) {
   if (target_arch == Arch::X86_64) {
     SetCommandLineOptionWithMode(
@@ -1756,10 +1768,12 @@ Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
       return CF_ERR("Gem5 only supports ARM64");
     }
     SetDefaultFlagsForGem5();
+  } else if (vm_manager_vec[0] == MacVirtManager::name()) {
+    SetDefaultFlagsForMacVirt();
   } else {
     return CF_ERR("Unknown Virtual Machine Manager: " << FLAGS_vm_manager);
   }
-  if (vm_manager_vec[0] != Gem5Manager::name()) {
+  if (vm_manager_vec[0] == CrosvmManager::name()) {
     // After SetCommandLineOptionWithMode in SetDefaultFlagsForCrosvm/Qemu,
     // default flag values changed, need recalculate name_to_default_value
     name_to_default_value = CurrentFlagsToDefaultValue();
@@ -1807,4 +1821,4 @@ std::string GetSeccompPolicyDir() {
   return DefaultHostArtifactsPath(kSeccompDir);
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
