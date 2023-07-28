@@ -19,8 +19,10 @@
 #include <algorithm>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
+#include <android-base/strings.h>
 #include <json/json.h>
 
 #include "common/libs/utils/result.h"
@@ -28,6 +30,8 @@
 
 namespace cuttlefish {
 namespace {
+
+constexpr std::string_view kFetchPrefix = "@ab";
 
 Result<void> InitFetchInstanceConfigs(Json::Value& instance) {
   CF_EXPECT(InitConfig(instance, Json::Value::nullSingleton(),
@@ -74,7 +78,12 @@ std::optional<std::string> OptString(const Json::Value& value) {
   if (value.isNull()) {
     return std::nullopt;
   }
-  return value.asString();
+  std::string strVal = value.asString();
+  std::string_view result = strVal;
+  if (!android::base::ConsumePrefix(&result, kFetchPrefix)) {
+    return std::nullopt;
+  }
+  return std::string(result);
 }
 
 bool ShouldFetch(const std::vector<std::optional<std::string>>& values) {

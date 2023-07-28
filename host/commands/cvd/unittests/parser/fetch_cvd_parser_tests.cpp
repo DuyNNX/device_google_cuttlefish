@@ -83,6 +83,7 @@ TEST(FetchCvdParserTests, SingleFetch) {
 
   EXPECT_THAT(result_config, IsOk())
       << "Parsing config failed:  " << result_config.error().Trace();
+  // TODO CJR: add steps checking values in the resulting config
 }
 
 TEST(FetchCvdParserTests, MultiFetch) {
@@ -137,6 +138,7 @@ TEST(FetchCvdParserTests, MultiFetch) {
 
   EXPECT_THAT(result_config, IsOk())
       << "Parsing config failed:  " << result_config.error().Trace();
+  // TODO CJR: add steps checking values in the resulting config
 }
 
 }  // namespace cuttlefish
