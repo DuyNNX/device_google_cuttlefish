@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f353e0a_d9484ecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-28T19:04:01Z",
+      "side": 1,
+      "message": "I guess we did not plan to support `cvd launch_cvd`. The bug this CL is trying to fix appears to be caused by this line:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d42\n\nThe line should also recognize `launch_cvd`. \n\nIf we want `stop_cvd` to be supported similarly, `stop_cvd` is also recognized by that line.",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "035bd764_bbfa0155",
         "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
         "patchSetId": 2
