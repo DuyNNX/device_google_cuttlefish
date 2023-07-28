@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d67505f0_291720cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-28T19:46:23Z",
+      "side": 1,
+      "message": "I don\u0027t believe that line is the problem? The `else` branch already does what we want, which is to treat `invocation.arguments[0]` as the \"command\". In the case where `cvd` is `invocation.arguments[0]`, we instead look to `invocation.arguments[1]` for the specific command the user is trying to run.",
+      "parentUuid": "0f353e0a_d9484ecf",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "035bd764_bbfa0155",
         "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
         "patchSetId": 2
@@ -102,6 +120,24 @@
       "writtenOn": "2023-07-28T19:02:06Z",
       "side": 1,
       "message": "The culprit is not this line. Actually, it is here:\n https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d42\n\nI fixed \u0026 tested. The line in the `utils.cpp` should also regard `launch_cvd` like `cvd`.",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cca08e7_da42ed3d",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-28T19:46:23Z",
+      "side": 1,
+      "message": "This line is still a problem. If we want `CvdStartHandler` to handle `launch_cvd` as specified by [`CvdStartCommandHandler::supported_commands_`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/start.cpp;l\u003d877;drc\u003d8fe0c4624ed60ab289df9efd1248d922e5da4557), then we need `CreationAnalyzer` [as invoked here](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/start.cpp;l\u003d422;drc\u003d8fe0c4624ed60ab289df9efd1248d922e5da4557) to also accept `launch_cvd`.",
+      "parentUuid": "6ad0dffa_c192431d",
       "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
