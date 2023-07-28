@@ -44,15 +44,16 @@ Result<void> InitFetchInstanceConfigs(Json::Value& instance) {
 }
 
 Result<void> InitFetchCvdConfigs(Json::Value& root) {
-  CF_EXPECT(InitConfig(root, Json::Value::nullSingleton(), {"api_key"}));
   CF_EXPECT(
-      InitConfig(root, Json::Value::nullSingleton(), {"credential_source"}));
-  CF_EXPECT(
-      InitConfig(root, Json::Value::nullSingleton(), {"wait_retry_period"}));
+      InitConfig(root, Json::Value::nullSingleton(), {"fetch", "api_key"}));
   CF_EXPECT(InitConfig(root, Json::Value::nullSingleton(),
-                       {"external_dns_resolver"}));
+                       {"fetch", "credential_source"}));
   CF_EXPECT(InitConfig(root, Json::Value::nullSingleton(),
-                       {"keep_downloaded_archives"}));
+                       {"fetch", "wait_retry_period"}));
+  CF_EXPECT(InitConfig(root, Json::Value::nullSingleton(),
+                       {"fetch", "external_dns_resolver"}));
+  CF_EXPECT(InitConfig(root, Json::Value::nullSingleton(),
+                       {"fetch", "keep_downloaded_archives"}));
   Json::Value& instances = root["instances"];
   const int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -88,13 +89,15 @@ FetchCvdInstanceConfig ParseFetchInstanceConfigs(const Json::Value& instance) {
   return result;
 }
 
-FetchCvdConfig GenerateFetchCvdFlags(const Json::Value& root) {
+FetchCvdConfig ParseFetchConfigs(const Json::Value& root) {
   auto result = FetchCvdConfig{
-      .api_key = OptString(root["api_key"]),
-      .credential_source = OptString(root["credential_source"]),
-      .wait_retry_period = OptString(root["wait_retry_period"]),
-      .external_dns_resolver = OptString(root["external_dns_resolver"]),
-      .keep_downloaded_archives = OptString(root["keep_downloaded_archives"])};
+      .api_key = OptString(root["fetch"]["api_key"]),
+      .credential_source = OptString(root["fetch"]["credential_source"]),
+      .wait_retry_period = OptString(root["fetch"]["wait_retry_period"]),
+      .external_dns_resolver =
+          OptString(root["fetch"]["external_dns_resolver"]),
+      .keep_downloaded_archives =
+          OptString(root["fetch"]["keep_downloaded_archives"])};
 
   const int num_instances = root["instances"].size();
   for (unsigned int i = 0; i < num_instances; i++) {
@@ -108,7 +111,7 @@ FetchCvdConfig GenerateFetchCvdFlags(const Json::Value& root) {
 
 Result<FetchCvdConfig> ParseFetchCvdConfigs(Json::Value& root) {
   CF_EXPECT(InitFetchCvdConfigs(root));
-  return {GenerateFetchCvdFlags(root)};
+  return {ParseFetchConfigs(root)};
 }
 
 }  // namespace cuttlefish

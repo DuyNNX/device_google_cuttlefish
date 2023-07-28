@@ -32,13 +32,18 @@ namespace {
 
 // json main parameters definitions
 static std::map<std::string, Json::ValueType> kConfigsKeyMap = {
+    {"netsim_bt", Json::ValueType::booleanValue},
+    {"instances", Json::ValueType::arrayValue},
+    {"fetch", Json::ValueType::objectValue},
+};
+
+static std::map<std::string, Json::ValueType> kFetchKeyMap = {
     {"api_key", Json::ValueType::stringValue},
     {"credential", Json::ValueType::stringValue},
     {"wait_retry_period", Json::ValueType::uintValue},
     {"external_dns_resolver", Json::ValueType::booleanValue},
     {"keep_downloaded_archives", Json::ValueType::booleanValue},
-    {"netsim_bt", Json::ValueType::booleanValue},
-    {"instances", Json::ValueType::arrayValue}};
+};
 
 // instance object parameters definitions
 static std::map<std::string, Json::ValueType> kInstanceKeyMap = {
@@ -228,6 +233,8 @@ Result<void> ValidateInstancesConfigs(const Json::Value& instances) {
 Result<void> ValidateCfConfigs(const Json::Value& root) {
   CF_EXPECT(ValidateTypo(root, kConfigsKeyMap),
             "Typo in config main parameters");
+  CF_EXPECT(ValidateTypo(root["fetch"], kFetchKeyMap),
+            "Typo in config fetch parameters");
   CF_EXPECT(root.isMember("instances"), "instances object is missing");
   CF_EXPECT(ValidateInstancesConfigs(root["instances"]),
             "ValidateInstancesConfigs failed");
