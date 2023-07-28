@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc9818d_0954222c",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-07-28T17:22:28Z",
+      "side": 1,
+      "message": "The `cfg[\"security\"][\"use_random_serial\"]` entry seems redundant to me since its value depends on `cfg[\"security\"][\"serial_number\"]` to be `\"@random\"`.\n\nIIUC The user can specify both values in the config, so they now have two ways of achieving the same result:\n1- put `\"@random\"` in the `serial_number` property.\n2- put `true` in the `use_random_serial` property.\n\nCan the `use_random_serial` property just be removed?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
