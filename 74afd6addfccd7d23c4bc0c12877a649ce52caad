@@ -22,6 +22,30 @@
       },
       "revId": "74afd6addfccd7d23c4bc0c12877a649ce52caad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321243ad_1b40f5c3",
+        "filename": "host/commands/cvd/unittests/parser/cf_configs_common_tests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-28T16:07:54Z",
+      "side": 1,
+      "message": "I am going to resolve this comment here and take care of it in an extra cleanup CL after this existing chain.  The follow-up CLs add tests, so I would rather do it all at once.\n\naosp/2680162",
+      "parentUuid": "6b4c35c2_9b562db7",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "74afd6addfccd7d23c4bc0c12877a649ce52caad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
