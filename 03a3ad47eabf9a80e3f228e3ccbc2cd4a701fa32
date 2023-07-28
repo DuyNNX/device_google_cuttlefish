@@ -22,6 +22,30 @@
       },
       "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2101d0fb_e166d4b8",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-07-28T17:54:35Z",
+      "side": 1,
+      "message": "Looks like we could remove it.  We would just need to [update `launch_cvd` to check `serial_number` for the sentinel `\"@random\"` string](https://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;drc\u003d858c3def32aa3a1e892318f1b9b38410c1dcb6c3;l\u003d1178).\n\nPersonally, I would go the other way and say remove the `\"@random\"` check in `serial_number` to keep everything explicit and obvious.  Unless you already know about that sentinel string because you looked at the code I am not sure how that option is going to be surfaced to a user.  The `user_random_serial` flag could be found in the help text, at least.",
+      "parentUuid": "efc9818d_0954222c",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "03a3ad47eabf9a80e3f228e3ccbc2cd4a701fa32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
