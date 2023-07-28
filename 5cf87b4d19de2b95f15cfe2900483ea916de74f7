@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "876dccfb_6635d221",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-28T01:31:00Z",
+      "side": 1,
+      "message": "Yeah the original version of this lent itself better to a recursive implementation, but with vectors you\u0027re right that it\u0027s better to iterate.",
+      "parentUuid": "6b8e502b_6237c8ba",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "5cf87b4d19de2b95f15cfe2900483ea916de74f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c32dacb_fa17c1ed",
