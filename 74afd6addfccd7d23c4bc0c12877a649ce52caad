@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4c35c2_9b562db7",
+        "filename": "host/commands/cvd/unittests/parser/cf_configs_common_tests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-28T01:27:31Z",
+      "side": 1,
+      "message": "Using [`result_matchers.h`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result_matchers.h;drc\u003d6b59c40024e0845fd7f339424d13c7783f8e30a3), this could be\n\n```c++\nEXPECT_THAT(result, IsOkAndValue(\"--cpus\u003d4\"));\n```\n\nSimilar issue for the below assertions on `result`s, the bottom one can use `IsError()`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "74afd6addfccd7d23c4bc0c12877a649ce52caad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
