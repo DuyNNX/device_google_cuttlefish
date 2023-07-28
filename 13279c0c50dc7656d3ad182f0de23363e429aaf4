@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2fa475_181f8d4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-28T10:19:35Z",
+      "side": 1,
+      "message": "The change list is now updated as per the guidelines of the latest comments, sorry for the delay.",
+      "revId": "13279c0c50dc7656d3ad182f0de23363e429aaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
