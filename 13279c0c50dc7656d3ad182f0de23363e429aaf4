@@ -16,6 +16,23 @@
       "message": "The change list is now updated as per the guidelines of the latest comments, sorry for the delay.",
       "revId": "13279c0c50dc7656d3ad182f0de23363e429aaf4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299c2fb4_6afc4ede",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 39
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-07-28T16:12:42Z",
+      "side": 1,
+      "message": "This whole block should have 2 spaces less (2 instead of 4 from `for` line)",
+      "revId": "13279c0c50dc7656d3ad182f0de23363e429aaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
