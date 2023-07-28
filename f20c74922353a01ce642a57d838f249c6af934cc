@@ -70,6 +70,23 @@
       },
       "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad0dffa_c192431d",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-28T19:02:06Z",
+      "side": 1,
+      "message": "The culprit is not this line. Actually, it is here:\n https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d42\n\nI fixed \u0026 tested. The line in the `utils.cpp` should also regard `launch_cvd` like `cvd`.",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
