@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bc3d8b_290e011f",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-07-31T21:56:06Z",
+      "side": 1,
+      "message": "This name is not intuitive for the behavior around `kFetchPrefix`, what do you think of `RemoteBuildString`?",
+      "range": {
+        "startLine": 84,
+        "startChar": 27,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "415a474e8057e1cadbd5b70c69289932ef2df2ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
