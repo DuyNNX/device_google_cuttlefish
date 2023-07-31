@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe31a1d2_2ee2f040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-07-31T16:49:13Z",
+      "side": 1,
+      "message": "Why do we need a separate lunch target for PRODUCT_PAGE_SIZE_AGNOSTIC? Why can\u0027t we just always enable this flag?",
+      "revId": "c436557baf133a72133a2ac4daca9f8da2221e5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
