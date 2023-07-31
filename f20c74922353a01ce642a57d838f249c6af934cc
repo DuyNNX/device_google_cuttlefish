@@ -140,6 +140,24 @@
       "parentUuid": "6ad0dffa_c192431d",
       "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fb46f7_1671c6c4",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-07-31T18:12:27Z",
+      "side": 1,
+      "message": "Yeah, actually, that sounds like an old tech debt to me. https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/start.cpp;l\u003d877;drc\u003d8fe0c4624ed60ab289df9efd1248d922e5da4557\n\nThe part above shouldn\u0027t include `launch_cvd`. Instead, the `cvd start` handler should also catch `launch_cvd` case and treat it as `cvd start`.",
+      "parentUuid": "3cca08e7_da42ed3d",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
