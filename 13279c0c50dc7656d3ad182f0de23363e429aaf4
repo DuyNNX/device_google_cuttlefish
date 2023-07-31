@@ -33,6 +33,24 @@
       "message": "This whole block should have 2 spaces less (2 instead of 4 from `for` line)",
       "revId": "13279c0c50dc7656d3ad182f0de23363e429aaf4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30723ea2_a9e71c99",
+        "filename": "host/frontend/webrtc/html_client/js/controls.js",
+        "patchSetId": 39
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-07-31T09:06:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "299c2fb4_6afc4ede",
+      "revId": "13279c0c50dc7656d3ad182f0de23363e429aaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
