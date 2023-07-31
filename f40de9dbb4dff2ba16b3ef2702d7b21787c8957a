@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1fca68_5cdbe617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-07-31T18:57:43Z",
+      "side": 1,
+      "message": "Approving to unblock this work but I think we should have a subsequent CL to potentially remove the sublabels (i.e. disk, build) since they aren\u0027t intuitive and we\u0027ll be stuck with them for all configs going forward.",
+      "revId": "f40de9dbb4dff2ba16b3ef2702d7b21787c8957a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
