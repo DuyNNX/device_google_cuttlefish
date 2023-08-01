@@ -125,6 +125,10 @@ static std::map<std::string, Json::ValueType> kSuperKeyMap = {
     {"system", Json::ValueType::stringValue},
 };
 
+static std::map<std::string, Json::ValueType> kStreamingKeyMap = {
+    {"device_id", Json::ValueType::stringValue},
+};
+
 Result<void> ValidateSecurityConfigs(const Json::Value& root) {
   CF_EXPECT(ValidateTypo(root, kSecurityKeyMap),
             "ValidateSecurityConfigs ValidateTypo fail");
@@ -194,6 +198,12 @@ Result<void> ValidateBootConfigs(const Json::Value& root) {
   return {};
 }
 
+Result<void> ValidateStreamingConfigs(const Json::Value& root) {
+  CF_EXPECT(ValidateTypo(root, kStreamingKeyMap),
+            "ValidateStreamingConfigs ValidateTypo fail");
+  return {};
+}
+
 Result<void> ValidateInstancesConfigs(const Json::Value& instances) {
   for (const auto& instance : instances) {
     CF_EXPECT(ValidateTypo(instance, kInstanceKeyMap),
@@ -220,6 +230,9 @@ Result<void> ValidateInstancesConfigs(const Json::Value& instances) {
     }
     if (instance.isMember("graphics")) {
       CF_EXPECT(ValidateGraphicsConfigs(instance["graphics"]));
+    }
+    if (instance.isMember("streaming")) {
+      CF_EXPECT(ValidateStreamingConfigs(instance["streaming"]));
     }
     CF_EXPECT(ValidateConfig<std::string>(instance, ValidateSetupWizardMode,
                                           {"vm", "setupwizard_mode"}),
