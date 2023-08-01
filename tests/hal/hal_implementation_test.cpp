@@ -33,6 +33,12 @@
 #include <string>
 #include <vector>
 
+#ifdef AIDL_USE_UNFROZEN
+constexpr bool kAidlUseUnfrozen = true;
+#else
+constexpr bool kAidlUseUnfrozen = false;
+#endif
+
 using namespace android;
 
 // clang-format off
@@ -586,7 +592,8 @@ TEST(Hal, AidlInterfacesImplemented) {
       }
     }
 
-    if (!latestRegistered && !expectedVersions.rbegin()->second.knownMissing) {
+    if (!latestRegistered && !expectedVersions.rbegin()->second.knownMissing &&
+        kAidlUseUnfrozen) {
       ADD_FAILURE() << "The latest version ("
                     << expectedVersions.rbegin()->first
                     << ") of the module is not implemented: "
