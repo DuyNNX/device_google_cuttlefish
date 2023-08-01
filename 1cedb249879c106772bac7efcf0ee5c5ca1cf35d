@@ -52,6 +52,24 @@
       "parentUuid": "51945466_0ea8d720",
       "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb011c8a_cd4e8bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-08-01T18:05:00Z",
+      "side": 1,
+      "message": "We use it right now to know when things need adjusting: https://android-review.git.corp.google.com/c/platform/system/libvintf/+/2683333/1/AssembleVintf.cpp, but I think the declared version being greater than the last frozen version a couple of lines later might be good enough to base the decision on.\n\nI can try it.",
+      "parentUuid": "5b83cb02_a14bd033",
+      "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
