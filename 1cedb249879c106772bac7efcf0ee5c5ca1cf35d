@@ -70,6 +70,24 @@
       "parentUuid": "5b83cb02_a14bd033",
       "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf03e61_5bde7267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-08-01T19:27:12Z",
+      "side": 1,
+      "message": "Unfortunately we also use has_development for determining if the interface should be frozen or not, so that would need to be reworked if we change this.\n\nWe can add a new field aidl metadata, but it would be the equivalent of using this flag we already have. I don\u0027t know of other use cases where having the info in aidl metadata would help.",
+      "parentUuid": "fb011c8a_cd4e8bf6",
+      "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
