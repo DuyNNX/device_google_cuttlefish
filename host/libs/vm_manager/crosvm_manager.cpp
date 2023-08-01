@@ -209,9 +209,22 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--gdb=", instance.gdb_port());
   }
 
-  const auto gpu_capture_enabled = !instance.gpu_capture_binary().empty();
-  const auto gpu_mode = instance.gpu_mode();
+  crosvm_cmd.Cmd().AddParameter("--vhost-user-gpu=", instance.PerInstanceInternalUdsPath("vhost-user-gpu-socket"));
 
+  Command crosvm_gpu_cmd("/mnt/build/chromium-crosvm/target/debug/crosvm");
+  crosvm_gpu_cmd.AddParameter("device");
+  crosvm_gpu_cmd.AddParameter("gpu");
+
+  // Why does this need JSON instead of just following the normal flags style...
+  crosvm_gpu_cmd.AddParameter("--params");
+  crosvm_gpu_cmd.AddParameter(R"param({"context-types":"gfxstream-vulkan","egl": true,"surfaceless": true,"glx": false,"gles":false,"displays":[{"mode":{"windowed":[720,1280]},"dpi":[320,320],"refresh-rate":60}]})param");
+
+  crosvm_gpu_cmd.AddParameter("--socket=", instance.PerInstanceInternalUdsPath("vhost-user-gpu-socket"));
+  crosvm_gpu_cmd.AddParameter("--wayland-sock=", instance.frames_socket_path());
+
+  const auto gpu_capture_enabled = !instance.gpu_capture_binary().empty();
+/*
+  const auto gpu_mode = instance.gpu_mode();
   const std::string gles_string =
       gpu_mode == kGpuModeGfxstreamGuestAngle ||
               gpu_mode == kGpuModeGfxstreamGuestAngleHostSwiftShader
@@ -230,18 +243,18 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
       gpu_common_string + ",egl=true,surfaceless=true,glx=false" + gles_string;
 
   if (gpu_mode == kGpuModeGuestSwiftshader) {
-    crosvm_cmd.Cmd().AddParameter("--gpu=backend=2D", gpu_common_string);
+    crosvm_gpu_cmd.AddParameter("--gpu=backend=2D", gpu_common_string);
   } else if (gpu_mode == kGpuModeDrmVirgl) {
-    crosvm_cmd.Cmd().AddParameter("--gpu=backend=virglrenderer",
-                                  gpu_common_3d_string);
+    crosvm_gpu_cmd.AddParameter("--gpu=backend=virglrenderer",
+                                gpu_common_3d_string);
   } else if (gpu_mode == kGpuModeGfxstream) {
-    crosvm_cmd.Cmd().AddParameter(
+    crosvm_gpu_cmd.AddParameter(
         "--gpu=context-types=gfxstream-gles:gfxstream-vulkan:gfxstream-"
         "composer",
         gpu_common_3d_string);
   } else if (gpu_mode == kGpuModeGfxstreamGuestAngle ||
              gpu_mode == kGpuModeGfxstreamGuestAngleHostSwiftShader) {
-    crosvm_cmd.Cmd().AddParameter(
+    crosvm_gpu_cmd.AddParameter(
         "--gpu=context-types=gfxstream-vulkan:gfxstream-composer",
         gpu_common_3d_string);
 
@@ -249,9 +262,9 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
       // See https://github.com/KhronosGroup/Vulkan-Loader.
       const std::string swiftshader_icd_json =
           HostUsrSharePath("vulkan/icd.d/vk_swiftshader_icd.json");
-      crosvm_cmd.Cmd().AddEnvironmentVariable("VK_DRIVER_FILES",
+      crosvm_gpu_cmd.AddEnvironmentVariable("VK_DRIVER_FILES",
                                               swiftshader_icd_json);
-      crosvm_cmd.Cmd().AddEnvironmentVariable("VK_ICD_FILENAMES",
+      crosvm_gpu_cmd.AddEnvironmentVariable("VK_ICD_FILENAMES",
                                               swiftshader_icd_json);
     }
   }
@@ -275,12 +288,13 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
               "refresh-rate=" + display_rr,
           },
           ",");
-      crosvm_cmd.Cmd().AddParameter("--gpu-display=", display_params);
-    }
 
-    crosvm_cmd.Cmd().AddParameter("--wayland-sock=",
-                                  instance.frames_socket_path());
+
+
+      crosvm_gpu_cmd.AddParameter("--gpu-display=", display_params);
+    }
   }
+*/
 
   // crosvm_cmd.Cmd().AddParameter("--null-audio");
   crosvm_cmd.Cmd().AddParameter("--mem=", instance.memory_mb());
@@ -585,6 +599,8 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
                                    crosvm_logs);
     commands.emplace_back(std::move(crosvm_cmd.Cmd()), true);
   }
+
+  commands.emplace_back(std::move(crosvm_gpu_cmd), true);
 
   return commands;
 }
