@@ -36,6 +36,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b30605_17d5212d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-01T18:08:16Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "d67505f0_291720cb",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92796d5d_cac7c991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-01T18:08:16Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "035bd764_bbfa0155",
@@ -156,6 +191,24 @@
       "side": 1,
       "message": "Yeah, actually, that sounds like an old tech debt to me. https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/start.cpp;l\u003d877;drc\u003d8fe0c4624ed60ab289df9efd1248d922e5da4557\n\nThe part above shouldn\u0027t include `launch_cvd`. Instead, the `cvd start` handler should also catch `launch_cvd` case and treat it as `cvd start`.",
       "parentUuid": "3cca08e7_da42ed3d",
+      "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0dc0b9_f9cc991d",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-01T18:08:16Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "f7fb46f7_1671c6c4",
       "revId": "f20c74922353a01ce642a57d838f249c6af934cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
