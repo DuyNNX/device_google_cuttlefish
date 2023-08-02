@@ -16,6 +16,24 @@
       "message": "I saw the reason for the revert as causing test breakages. And it looks there\u0027s no blockers for submitting this change, then shouldn\u0027t we submit this revert change asap?",
       "revId": "d19b661f6878bf789d928384a2560d011ee79d47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fe9572_7b309854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1693933
+      },
+      "writtenOn": "2023-08-02T01:53:40Z",
+      "side": 1,
+      "message": "The breakage is fixed by aosp/2605725. We should discard this revert now.",
+      "parentUuid": "c56436ac_617326ff",
+      "revId": "d19b661f6878bf789d928384a2560d011ee79d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
