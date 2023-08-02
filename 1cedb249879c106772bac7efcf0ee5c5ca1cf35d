@@ -106,6 +106,24 @@
       "parentUuid": "bcf03e61_5bde7267",
       "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf48b72_6035294c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-08-02T20:44:29Z",
+      "side": 1,
+      "message": "We can just skip the test on \u0027next\u0027 configurations.",
+      "parentUuid": "698fc66f_d8a83331",
+      "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
