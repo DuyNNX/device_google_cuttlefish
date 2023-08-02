@@ -88,6 +88,24 @@
       "parentUuid": "fb011c8a_cd4e8bf6",
       "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698fc66f_d8a83331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-08-02T17:54:52Z",
+      "side": 1,
+      "message": "Forcing it false does work for most of this, but we hit issues with versions in kKnownMissingAidl. In this config we hit 2 issues for some of the interfaces - [1] `N-1` is not implemented (because it\u0027s not in the missing list), and [2] `N` from the missing list cannot be found in the metadata.\n\n[1] https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:device/google/cuttlefish/tests/hal/hal_implementation_test.cpp;drc\u003da140e78daa9a94a88878c821215043429999bf7e;l\u003d484\n[2] https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:device/google/cuttlefish/tests/hal/hal_implementation_test.cpp;drc\u003da140e78daa9a94a88878c821215043429999bf7e;l\u003d563\n\nI think we will need to remove the version field in the kKnownMissingAidl constant. What that\u0027s going to do is make it easier for those teams to keep iterating on their interfaces and never adding an implementation for them. We still have the bugs and bug numbers in the file, so it\u0027s not that big of a deal, but it does take away a little bit of pressure to add an implementation to cuttlefish...",
+      "parentUuid": "bcf03e61_5bde7267",
+      "revId": "1cedb249879c106772bac7efcf0ee5c5ca1cf35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
