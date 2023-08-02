@@ -280,6 +280,18 @@ class DeviceControlApp {
     createButtonListener('location-set-confirm', null, this.#deviceConnection,
       evt => this.#onSendLocation(this.#deviceConnection, evt));
 
+    createButtonListener('left-rotation-button', null, this.#deviceConnection,
+      () => this.#setOrientation(-90));
+
+    createButtonListener('fixed-rotation-button', null, this.#deviceConnection,
+      () => this.#setOrientation(0));
+
+    createButtonListener('right-rotation-button', null, this.#deviceConnection,
+      () => this.#setOrientation(90));
+
+    createButtonListener('upside-rotation-button', null, this.#deviceConnection,
+      () => this.#setOrientation(-180));
+
     createSliderListener('rotation-slider', () => this.#onMotionChanged());
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
@@ -457,6 +469,33 @@ class DeviceControlApp {
     acc_val.textContent = `${acc_xyz[0]} ${acc_xyz[1]} ${acc_xyz[2]}`;
     mgn_val.textContent = `${mgn_xyz[0]} ${mgn_xyz[1]} ${mgn_xyz[2]}`;
     gyro_val.textContent = `${gyro_xyz[0]} ${gyro_xyz[1]} ${gyro_xyz[2]}`;
+  }
+
+  // Gradually rotate to a fixed orientation.
+  #setOrientation(z){
+    let slider_class = 'rotation-slider';
+    const sliders = document.getElementsByClassName(slider_class + '-range');
+    const values = document.getElementsByClassName(slider_class + '-value');
+    if(sliders.length != values.length && sliders.length != 3)
+      return;
+    sliders[0].value = '0';
+    values[0].textContent = '0';
+    sliders[1].value = '0';
+    values[1].textContent = '0';
+    let i = parseFloat(sliders[2].value);
+    let move=setInterval(() => {
+      if(z - i >= 1 || z - i <= -1)
+        i += ((z > i)?1:-1);
+      else
+        i = z;
+      sliders[2].value = i;
+      values[2].textContent = `${i}`;
+      this.#onMotionChanged();
+      if(i == z){
+        this.#onMotionChanged();
+        clearInterval(move);
+      }
+    }, 10);
   }
 
   #onImportLocationsFile(deviceConnection, evt) {
