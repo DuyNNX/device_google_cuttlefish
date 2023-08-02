@@ -22,6 +22,30 @@
       },
       "revId": "209bcc4037913dcfe87d56eebbebbae81003bb9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b5afc9_63784d49",
+        "filename": "host/commands/cvd/parser/instance/cf_graphics_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-02T19:17:24Z",
+      "side": 1,
+      "message": "The indices are not needed anywhere in this code, except for in `GenerateGflag`.  I was just following the previous pattern.  I made a new CL to swap everything over and take care of a few other cleanups I have been wanting to do\n\naosp/2690149",
+      "parentUuid": "a8f2738a_62b04534",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "209bcc4037913dcfe87d56eebbebbae81003bb9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
