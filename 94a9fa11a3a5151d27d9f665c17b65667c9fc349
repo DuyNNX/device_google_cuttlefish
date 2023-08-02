@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb0ebf1_4532b4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2023-08-02T08:18:43Z",
+      "side": 1,
+      "message": "For fixing mixed testing on RVC CF b/256140333",
+      "revId": "94a9fa11a3a5151d27d9f665c17b65667c9fc349",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
