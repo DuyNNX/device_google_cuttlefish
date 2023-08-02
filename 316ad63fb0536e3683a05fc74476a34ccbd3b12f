@@ -16,6 +16,24 @@
       "message": "Can you write a doc explaining how this is going to work, because this seems really special cased and unintuitive,",
       "revId": "316ad63fb0536e3683a05fc74476a34ccbd3b12f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e7ee24_25a5fb5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-02T23:57:32Z",
+      "side": 1,
+      "message": "CF always marks itself as being a \u0027new\u0027 device, and \u0027a new V device\u0027 can\u0027t exist on \u0027-next\u0027 right now, hence this CL.",
+      "parentUuid": "51cde07a_ae676337",
+      "revId": "316ad63fb0536e3683a05fc74476a34ccbd3b12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
