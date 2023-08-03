@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b3348b3_988e3417",
+        "filename": "host/commands/assemble_cvd/clean.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-03T22:06:04Z",
+      "side": 1,
+      "message": "At this point, it doesn\u0027t seem valuable to keep the distinction between `assembly_dir`, `instance_dirs`, and `environment_dirs`: the caller can just as easily put these together into a `std::vector\u003cstd::string\u003e` itself rather than this function doing it.",
+      "range": {
+        "startLine": 108,
+        "startChar": 29,
+        "endLine": 110,
+        "endChar": 80
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bd414b_ec58318c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-03T22:06:04Z",
+      "side": 1,
+      "message": "I\u0027m a bit curious here on what the plan is going to look like for environments other than \"default\" here, but it\u0027s not an urgent question.",
+      "range": {
+        "startLine": 1121,
+        "startChar": 2,
+        "endLine": 1121,
+        "endChar": 55
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38f2037e_871a450f",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 14
@@ -19,6 +65,52 @@
         "startChar": 49,
         "endLine": 1145,
         "endChar": 53
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beef9323_866b093a",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-03T22:06:04Z",
+      "side": 1,
+      "message": "Is it possible to get rid of the `InstanceSpecific` part before actually moving the `wmediumd` startup to `run_env`? If I understand this correctly each `run_cvd` process from a two-device `launch_cvd` invocation will check their `environment_`, and both `run_cvd` processes will choose to start their own `wmediumd` process.\n\nCan confirm whether this still starts a single `wmediumd` even when running with `launch_cvd --num_instances\u003d2`?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 78
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93643695_41506e2d",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-03T22:06:04Z",
+      "side": 1,
+      "message": "For `environments_uds_dir` it makes sense to keep unix domain in `/tmp` to have a smaller path length, but is `environments_dir()` being used for data files? That seems preferable to keep together with the other `cuttlefish_runtime` files.",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 52
       },
       "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
