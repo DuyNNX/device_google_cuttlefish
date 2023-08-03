@@ -16,6 +16,24 @@
       "message": "The original CL was created as a workaround for b/293325260. Now that b/293325260 is fixed with aosp/2677646, can we instead make `launch_cvd` and `stop_cvd` symlinks to `cvd` rather than introduce these new forwarding executables?",
       "revId": "e9be65ed78afec4743f3e3074ee7307825ff4013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00185b88_e75671e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-08-03T21:58:40Z",
+      "side": 1,
+      "message": "I am ok with that. If we make launch_cvd and stop_cvd symlinks to cvd, then we don\u0027t need CL.\n\nInstead of forwarding executables, I will create symlinks for launch_cvd and stop_cvd.",
+      "parentUuid": "bde5534f_f4efe753",
+      "revId": "e9be65ed78afec4743f3e3074ee7307825ff4013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
