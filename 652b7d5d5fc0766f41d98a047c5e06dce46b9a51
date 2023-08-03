@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1baf6353_7a0c8634",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-03T22:09:40Z",
+      "side": 1,
+      "message": "I see now that aosp/2660095 already moves `wmediumd` into `run_env`, but this CL doesn\u0027t look safe to submit on its own. Would be safer to keep these two commits in a topic so you don\u0027t have to restructure this CL but we also make sure it doesn\u0027t get submitted early.",
+      "parentUuid": "beef9323_866b093a",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 78
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93643695_41506e2d",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 14
