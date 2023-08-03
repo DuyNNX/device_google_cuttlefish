@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54a5363_ad15f68b",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-03T18:02:41Z",
+      "side": 1,
+      "message": "Trying to understand ids naming here. What does `fixed-rotation-button` mean?",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f0791c_115c711d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-03T18:02:41Z",
+      "side": 1,
+      "message": "Let\u0027s find better name then `i`. What about `current_z`?",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1c8111_5801a8c3",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-03T18:02:41Z",
+      "side": 1,
+      "message": "We can use Math.abs(). Also step can be calculated outside of interval to have less calculations. What do you think about something like that?\n\n```\n// Gradually transition z axis to target angle.\nlet current_z \u003d parseFloat(sliders[2].value);\nlet delta \u003d z - current_z;\nconst step \u003d delta \u003c 0 ? -0.5 : 0.5;\n\nlet move \u003d setInterval(() \u003d\u003e {\n  delta \u003d z - current_z;\n  if (Math.abs(delta) \u003e 0.5) {\n    current_z +\u003d step;\n  } else {\n    current_z \u003d z;\n  }\n\n  sliders[2].value \u003d current_z;\n  values[2].textContent \u003d `${current_z}`;\n  this.#onMotionChanged();\n\n  if (current_z \u003d\u003d z) {\n    this.#onMotionChanged();\n    clearInterval(move);\n  }\n}, 5);\n```",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919257dd_7b7a4a39",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-03T18:02:41Z",
+      "side": 1,
+      "message": "I played locally with those buttons and seems like sometimes it rotate to the previous state. I believe it\u0027s because we report too small amount of events around pivot rotation angle (like 0, 90, 180, etc). After changing step to `0.5` and interval period to 5, it feels more stable (see provided code above).\n\nWhat do you think about it?",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
