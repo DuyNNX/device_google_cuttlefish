@@ -45,6 +45,18 @@ ServerLoopImpl::InitializeVmToControlSockPath(
   };
 }
 
+std::unordered_map<std::string, std::string>
+ServerLoopImpl::InitializeOpenwrtToControlSockPath(
+    const CuttlefishConfig::InstanceSpecific& instance) {
+  return std::unordered_map<std::string, std::string>{
+      // TODO(kwstephenkim): add the following two lines to support QEMU
+      // {QemuManager::name(),
+      // instance.PerInstanceInternalUdsPath("qemu_monitor.sock")},
+      {vm_manager::CrosvmManager::name(),
+       instance.PerInstanceInternalUdsPath("ap_control.sock")},
+  };
+}
+
 static std::string SubtoolPath(const std::string& subtool_name) {
   auto my_own_dir = android::base::GetExecutableDirectory();
   std::stringstream subtool_path_stream;
@@ -56,8 +68,12 @@ static std::string SubtoolPath(const std::string& subtool_name) {
   return subtool_path;
 }
 
-static Result<void> SuspendCrosvm(const std::string& vm_sock_path) {
+static Result<void> SuspendCrosvm(const std::string& vm_sock_path,
+                                  const std::string& openwrt_sock_path) {
   const auto crosvm_bin_path = SubtoolPath("crosvm");
+  std::vector<std::string> command_args_open{crosvm_bin_path, "suspend",
+                                             openwrt_sock_path, "--full"};
+  CF_EXPECT(Execute(command_args_open, SubprocessOptions(), WEXITED));
   std::vector<std::string> command_args{crosvm_bin_path, "suspend",
                                         vm_sock_path, "--full"};
   auto infop = CF_EXPECT(Execute(command_args, SubprocessOptions(), WEXITED));
@@ -67,10 +83,31 @@ static Result<void> SuspendCrosvm(const std::string& vm_sock_path) {
   return {};
 }
 
-static Result<void> ResumeCrosvm(const std::string& vm_sock_path) {
+static Result<void> ResumeCrosvm(const std::string& vm_sock_path,
+                                 const std::string& openwrt_sock_path) {
   const auto crosvm_bin_path = SubtoolPath("crosvm");
+  std::vector<std::string> command_args_open{crosvm_bin_path, "resume",
+                                             openwrt_sock_path, "--full"};
+  CF_EXPECT(Execute(command_args_open, SubprocessOptions(), WEXITED));
   std::vector<std::string> command_args{crosvm_bin_path, "resume", vm_sock_path,
                                         "--full"};
+  auto infop = CF_EXPECT(Execute(command_args, SubprocessOptions(), WEXITED));
+  CF_EXPECT_EQ(infop.si_code, CLD_EXITED);
+  CF_EXPECTF(infop.si_status == 0, "crosvm resume returns non zero code {}",
+             infop.si_status);
+  return {};
+}
+
+static Result<void> SnapshotCrosvm(const std::string& vm_sock_path,
+                                   const std::string& openwrt_sock_path,
+                                   const std::string& snapshot_path) {
+  const auto crosvm_bin_path = SubtoolPath("crosvm");
+  std::vector<std::string> command_args_open{crosvm_bin_path, "snapshot",
+                                             "take", snapshot_path + "openwrt",
+                                             openwrt_sock_path};
+  CF_EXPECT(Execute(command_args_open, SubprocessOptions(), WEXITED));
+  std::vector<std::string> command_args{crosvm_bin_path, "snapshot", "take",
+                                        snapshot_path, vm_sock_path};
   auto infop = CF_EXPECT(Execute(command_args, SubprocessOptions(), WEXITED));
   CF_EXPECT_EQ(infop.si_code, CLD_EXITED);
   CF_EXPECTF(infop.si_status == 0, "crosvm resume returns non zero code {}",
@@ -83,8 +120,9 @@ Result<void> ServerLoopImpl::SuspendGuest() {
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
              "vm_manager \"{}\" is not supported for suspend yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  const auto& openwrt_sock_path = openwrt_name_to_control_sock_.at(vm_name);
   if (vm_name == vm_manager::CrosvmManager::name()) {
-    return SuspendCrosvm(vm_sock_path);
+    return SuspendCrosvm(vm_sock_path, openwrt_sock_path);
   } else {
     return CF_ERR("The vm_manager " + vm_name + " is not supported yet");
   }
@@ -95,8 +133,22 @@ Result<void> ServerLoopImpl::ResumeGuest() {
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
              "vm_manager \"{}\" is not supported for resume yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  const auto& openwrt_sock_path = openwrt_name_to_control_sock_.at(vm_name);
   if (vm_name == vm_manager::CrosvmManager::name()) {
-    return ResumeCrosvm(vm_sock_path);
+    return ResumeCrosvm(vm_sock_path, openwrt_sock_path);
+  } else {
+    return CF_ERR("The vm_manager " + vm_name + " is not supported yet");
+  }
+}
+
+Result<void> ServerLoopImpl::SnapshotGuest(const std::string& snapshot_path) {
+  const auto vm_name = config_.vm_manager();
+  CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
+             "vm_manager \"{}\" is not supported for resume yet.", vm_name);
+  const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  const auto& openwrt_sock_path = openwrt_name_to_control_sock_.at(vm_name);
+  if (vm_name == vm_manager::CrosvmManager::name()) {
+    return SnapshotCrosvm(vm_sock_path, openwrt_sock_path, snapshot_path);
   } else {
     return CF_ERR("The vm_manager " + vm_name + " is not supported yet");
   }
@@ -140,6 +192,21 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   auto response = LauncherResponse::kSuccess;
   CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
                "Failed to wrote the resume response.");
+  return {};
+}
+
+Result<void> ServerLoopImpl::HandleSnapshot(const std::string& serialized_data,
+                                            const SharedFD& client) {
+  run_cvd::ExtendedLauncherAction extended_action;
+  CF_EXPECT(extended_action.ParseFromString(serialized_data),
+            "Failed to load ExtendedLauncherAction proto.");
+  CF_EXPECT_EQ(extended_action.actions_case(),
+               run_cvd::ExtendedLauncherAction::ActionsCase::kSnapshot);
+  CF_EXPECT(SnapshotGuest("./snapshot"));
+  LOG(INFO) << "The guest snapshot.";
+  auto response = LauncherResponse::kSuccess;
+  CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
+               "Failed to write the snapshot response.");
   return {};
 }
 

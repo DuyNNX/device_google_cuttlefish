@@ -65,7 +65,10 @@ ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig::InstanceSpecific& instance)
     : config_(config),
       instance_(instance),
-      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)} {}
+      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
+      openwrt_name_to_control_sock_{
+          InitializeOpenwrtToControlSockPath(instance),
+      } {}
 
 Result<void> ServerLoopImpl::LateInject(fruit::Injector<>& injector) {
   command_sources_ = injector.getMultibindings<CommandSource>();
@@ -153,6 +156,11 @@ Result<void> ServerLoopImpl::HandleExtended(
     case ExtendedActionType::kStopScreenRecording: {
       LOG(DEBUG) << "Run_cvd received stop screen recording request.";
       CF_EXPECT(HandleStopScreenRecording(action_info.serialized_data, client));
+      return {};
+    }
+    case ExtendedActionType::kSnapshot: {
+      LOG(DEBUG) << "Run_cvd received snapshot request.";
+      CF_EXPECT(HandleSnapshot(action_info.serialized_data, client));
       return {};
     }
     default:

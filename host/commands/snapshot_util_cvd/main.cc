@@ -50,6 +50,15 @@ Result<std::string> SerializeResumeRequest() {
   return serialized;
 }
 
+Result<std::string> SerializeSnapshotRequest() {
+  run_cvd::ExtendedLauncherAction action_proto;
+  action_proto.mutable_snapshot();
+  std::string serialized;
+  CF_EXPECT(action_proto.SerializeToString(&serialized),
+            "Failed to serialize Snapshot Request protobuf.");
+  return serialized;
+}
+
 struct RequestInfo {
   std::string serialized_data;
   ExtendedActionType extended_action_type;
@@ -67,6 +76,13 @@ Result<RequestInfo> SerializeRequest(const SnapshotCmd subcmd) {
       return RequestInfo{
           .serialized_data = CF_EXPECT(SerializeResumeRequest()),
           .extended_action_type = ExtendedActionType::kResume,
+      };
+      break;
+    }
+    case SnapshotCmd::kSnapshot: {
+      return RequestInfo{
+          .serialized_data = CF_EXPECT(SerializeSnapshotRequest()),
+          .extended_action_type = ExtendedActionType::kSnapshot,
       };
       break;
     }

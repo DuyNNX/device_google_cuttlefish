@@ -90,6 +90,7 @@ bool LauncherActionMessage::IsSupportedType(const ExtendedActionType type) {
       ExtendedActionType::kResume,
       ExtendedActionType::kStartScreenRecording,
       ExtendedActionType::kStopScreenRecording,
+      ExtendedActionType::kSnapshot,
   };
   return Contains(supported_action_types, type);
 }

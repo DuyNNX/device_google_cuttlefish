@@ -29,7 +29,7 @@ namespace {
 
 constexpr char snapshot_cmd_help[] =
     "Command to control regarding the snapshot operations: "
-    "suspend/resume/take";
+    "suspend/resume/snapshot";
 
 constexpr char instance_num_help[] = "Which instance to suspend.";
 
@@ -66,7 +66,7 @@ Result<Parsed> Parse(int argc, char** argv) {
 Result<SnapshotCmd> ConvertToSnapshotCmd(const std::string& input) {
   std::unordered_map<std::string, SnapshotCmd> mapping{
       {"suspend", SnapshotCmd::kSuspend},   {"resume", SnapshotCmd::kResume},
-      {"take", SnapshotCmd::kSnapshotTake}, {"unset", SnapshotCmd::kUnknown},
+      {"snapshot", SnapshotCmd::kSnapshot}, {"unset", SnapshotCmd::kUnknown},
       {"unknown", SnapshotCmd::kUnknown},
   };
   CF_EXPECT(Contains(mapping, input));
@@ -103,8 +103,8 @@ std::ostream& operator<<(std::ostream& out, const SnapshotCmd& cmd) {
     case SnapshotCmd::kResume:
       out << "resume";
       break;
-    case SnapshotCmd::kSnapshotTake:
-      out << "snapshot take";
+    case SnapshotCmd::kSnapshot:
+      out << "snapshot";
       break;
     default:
       out << "unknown";

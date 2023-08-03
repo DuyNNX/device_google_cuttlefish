@@ -43,41 +43,41 @@
 
 namespace cuttlefish {
 
-static constexpr char kSnapshot[] =
-    R"(Cuttlefish Virtual Device (CVD) CLI.
-
-Take a snapshot of a cuttlefish device or
-Create/restore a cuttlefish device from a snapshot
-
-usage: cvd [selector flags] snapshot take/restore <snapshot path> [vm args]
-       cvd snapshot take/restore --help
-
-Common:
-
-  Selector Flags:
-    --group_name=<name>       The name of the instance group
-    --instance_name=<names>   The comma-separated list of the instance names
-
-  Commands:
-    take                      Take the snapshot to the <snapshot path>
-    restore                   Restore the device from <snapshot path>
-
-  Args:
-    --help                    print this message
-
-Crosvm:
-  <snapshot path>:
-    Path to the snapshot file
-
-QEMU:
-  No QEMU-specific vm arguments yet
-)";
+// static constexpr char kSnapshot[] =
+//     R"(Cuttlefish Virtual Device (CVD) CLI.
+//
+// Take a snapshot of a cuttlefish device or
+// Create/restore a cuttlefish device from a snapshot
+//
+// usage: cvd [selector flags] snapshot take/restore <snapshot path> [vm args]
+//        cvd snapshot take/restore --help
+//
+// Common:
+//
+//   Selector Flags:
+//     --group_name=<name>       The name of the instance group
+//     --instance_name=<names>   The comma-separated list of the instance names
+//
+//   Commands:
+//     take                      Take the snapshot to the <snapshot path>
+//     restore                   Restore the device from <snapshot path>
+//
+//   Args:
+//     --help                    print this message
+//
+// Crosvm:
+//   <snapshot path>:
+//     Path to the snapshot file
+//
+// QEMU:
+//   No QEMU-specific vm arguments yet
+//)";
 
 class CvdVmControlCommandHandler : public CvdServerHandler {
  public:
   INJECT(CvdVmControlCommandHandler(InstanceManager& instance_manager))
-      : instance_manager_{instance_manager},
-        vm_operations_{{"snapshot", kSnapshot}} {}
+      : instance_manager_{instance_manager} {}  //,
+  //        vm_operations_{{"snapshot", kSnapshot}} {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const {
     auto invocation = ParseInvocation(request.Message());

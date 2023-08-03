@@ -74,7 +74,8 @@ enum class ExtendedActionType : std::uint32_t {
   kResume = 6,
   kStartScreenRecording = 7,
   kStopScreenRecording = 8,
-  kRestore = 9,  // restore from snapshot
+  kRestore = 9,    // restore from snapshot
+  kSnapshot = 10,  // snapshot
   // TODO(kwstephenkim): extend the list of operations to cover snapshot
 };
 
