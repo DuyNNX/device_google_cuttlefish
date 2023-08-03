@@ -25,6 +25,7 @@ message ExtendedLauncherAction {
     StartScreenRecording start_screen_recording = 7;
     StopScreenRecording stop_screen_recording = 8;
     Restore restore = 9;
+    Snapshot snapshot = 10;
   }
   string verbosity = 20;
 }
@@ -34,4 +35,7 @@ message StartScreenRecording {}
 message StopScreenRecording {}
 message Restore {
   string snatshot_saved_dir = 1;
+}
+message Snapshot {
+  string snapshot_saved_dir = 1;
 }

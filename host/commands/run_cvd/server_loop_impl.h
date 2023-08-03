@@ -72,6 +72,8 @@ class ServerLoopImpl : public ServerLoop,
   Result<void> HandleRestore(const std::string& serialized_data,
                              const SharedFD& client,
                              ProcessMonitor& process_monitor);
+  Result<void> HandleSnapshot(const std::string& serialized_data,
+                              const SharedFD& client);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,
@@ -85,9 +87,12 @@ class ServerLoopImpl : public ServerLoop,
                                 const std::string& output_overlay_path);
   Result<void> SuspendGuest();
   Result<void> ResumeGuest();
+  Result<void> SnapshotGuest(const std::string& snapshot_path);
 
   static std::unordered_map<std::string, std::string>
   InitializeVmToControlSockPath(const CuttlefishConfig::InstanceSpecific&);
+  static std::unordered_map<std::string, std::string>
+  InitializeOpenwrtToControlSockPath(const CuttlefishConfig::InstanceSpecific&);
 
   const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
@@ -95,6 +100,7 @@ class ServerLoopImpl : public ServerLoop,
   SharedFD server_;
   // mapping from the name of vm_manager to control_sock path
   std::unordered_map<std::string, std::string> vm_name_to_control_sock_;
+  std::unordered_map<std::string, std::string> openwrt_name_to_control_sock_;
 };
 
 }  // namespace run_cvd_impl

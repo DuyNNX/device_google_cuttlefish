@@ -31,13 +31,14 @@ enum class SnapshotCmd : int {
   kUnknown = 0,
   kSuspend = 1,
   kResume = 2,
-  kSnapshotTake = 3,
+  kSnapshot = 3,
 };
 
 std::ostream& operator<<(std::ostream& out, const SnapshotCmd& cmd);
 
 struct Parsed {
   SnapshotCmd cmd;
+  std::string args;
   int instance_num;
   int wait_for_launcher;
   std::optional<android::base::LogSeverity> verbosity_level;

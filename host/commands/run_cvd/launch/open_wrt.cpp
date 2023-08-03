@@ -23,7 +23,7 @@
 
 #include <android-base/logging.h>
 #include <fruit/fruit.h>
-
+#include <gflags/gflags.h>
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/network.h"
 #include "common/libs/utils/result.h"
@@ -32,6 +32,8 @@
 #include "host/libs/config/openwrt_args.h"
 #include "host/libs/vm_manager/crosvm_builder.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
+
+DEFINE_string(restore_path_openwrt, "", "crosvm restore file path");
 
 namespace cuttlefish {
 namespace {
@@ -83,6 +85,10 @@ class OpenWrt : public CommandSource {
       ap_cmd.Cmd().AddParameter("--no-balloon");
     }
 
+    if (!FLAGS_restore_path_openwrt.empty()) {
+      ap_cmd.Cmd().AddParameter("--restore=",
+                                FLAGS_restore_path_openwrt + "openwrt");
+    }
     /* TODO(kwstephenkim): delete this code when Minidroid completely disables
      * the AP VM itself
      */

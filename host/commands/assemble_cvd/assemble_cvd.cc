@@ -226,10 +226,14 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                 << "but the base images have changed under the overlay, making the "
                 << "overlay incompatible. Wiping the overlay files.";
     } else if (FLAGS_resume && !creating_os_disk) {
-      preserving.insert("crosvm-snapshot");
-      preserving.insert("crosvm-snapshot.irqchip");
-      preserving.insert("crosvm-snapshot.mem");
-      preserving.insert("crosvm-snapshot.vcpu");
+      //      preserving.insert("snapshot");
+      //      preserving.insert("snapshot.irqchip");
+      //      preserving.insert("snapshot.mem");
+      //      preserving.insert("snapshot.vcpu");
+      //      preserving.insert("snapshotopenwrt");
+      //      preserving.insert("snapshotopenwrt.irqchip");
+      //      preserving.insert("snapshotopenwrt.mem");
+      //      preserving.insert("snapshotopenwrt.vcpu");
 
       preserving.insert("overlay.img");
       preserving.insert("ap_overlay.img");
