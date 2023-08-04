@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c54331e_cafaedd0",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-04T13:29:05Z",
+      "side": 1,
+      "message": "Meaning of \u0027initial\u0027 may vary from case to case. What do you think about `portrait-rotation-button`?",
+      "parentUuid": "9f1ceb04_7efd9c85",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08f0791c_115c711d",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 5
