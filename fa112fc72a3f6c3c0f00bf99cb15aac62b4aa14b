@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f1ceb04_7efd9c85",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-04T13:23:49Z",
+      "side": 1,
+      "message": "ah sorry about that, is this clearer?",
+      "parentUuid": "b54a5363_ad15f68b",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08f0791c_115c711d",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-03T18:02:41Z",
       "side": 1,
       "message": "Let\u0027s find better name then `i`. What about `current_z`?",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6dd2e30_4416de4c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-04T13:23:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08f0791c_115c711d",
       "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8612904e_85c543aa",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-04T13:23:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a1c8111_5801a8c3",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919257dd_7b7a4a39",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-03T18:02:41Z",
       "side": 1,
       "message": "I played locally with those buttons and seems like sometimes it rotate to the previous state. I believe it\u0027s because we report too small amount of events around pivot rotation angle (like 0, 90, 180, etc). After changing step to `0.5` and interval period to 5, it feels more stable (see provided code above).\n\nWhat do you think about it?",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19d2f2f_9793e04f",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-04T13:23:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "919257dd_7b7a4a39",
       "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
