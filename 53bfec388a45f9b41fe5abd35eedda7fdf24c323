@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd1c1be_3bbbe3a6",
+        "filename": "shared/sepolicy/vendor/bug_map",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2023-08-04T12:32:40Z",
+      "side": 1,
+      "message": "Nit: omit blank line",
+      "revId": "53bfec388a45f9b41fe5abd35eedda7fdf24c323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
