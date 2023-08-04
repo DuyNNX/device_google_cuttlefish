@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "218c33a9_75196d28",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-04T13:50:55Z",
+      "side": 1,
+      "message": "sg to me",
+      "parentUuid": "38d66ca0_ad495cdc",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08f0791c_115c711d",
