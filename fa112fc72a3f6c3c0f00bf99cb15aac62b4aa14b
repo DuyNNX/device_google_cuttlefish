@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38d66ca0_ad495cdc",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-04T13:41:07Z",
+      "side": 1,
+      "message": "what about \u0027upright-position-button\u0027?",
+      "parentUuid": "7c54331e_cafaedd0",
+      "revId": "fa112fc72a3f6c3c0f00bf99cb15aac62b4aa14b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08f0791c_115c711d",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 5
