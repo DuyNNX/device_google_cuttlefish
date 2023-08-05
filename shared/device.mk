@@ -457,6 +457,12 @@ PRODUCT_PACKAGES += \
 endif
 
 #
+# Non-secure implementation of Secretkeeper HAL for compliance.
+#
+PRODUCT_PACKAGES += \
+    android.hardware.security.secretkeeper-service.nonsecure
+
+#
 # Power and PowerStats HALs
 #
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
