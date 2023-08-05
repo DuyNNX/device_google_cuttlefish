@@ -425,6 +425,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
 #
+# Secretkeeper HAL
+#
+PRODUCT_PACKAGES += \
+    android.hardware.security.secretkeeper-service.nonsecure
+
+#
 # Power and PowerStats HALs
 #
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
