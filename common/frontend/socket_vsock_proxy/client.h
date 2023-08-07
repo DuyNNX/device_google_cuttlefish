@@ -29,13 +29,14 @@ class Client {
 
 class TcpClient : public Client {
  public:
-  TcpClient(std::string host, int port);
+  TcpClient(std::string host, int port, int timeout_seconds = 0);
   SharedFD Start() override;
   std::string Describe() const override;
 
  private:
   std::string host_;
   int port_;
+  int timeout_seconds_;
   int last_failure_reason_ = 0;
 };
 
