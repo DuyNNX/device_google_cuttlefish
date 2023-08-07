@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d5c48a_07ae0bad",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-08-07T17:14:44Z",
+      "side": 1,
+      "message": "What device has gone away to require this change?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 66
+      },
+      "revId": "f3949e4a204a30750c8b1bbe868435240bf63c01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
