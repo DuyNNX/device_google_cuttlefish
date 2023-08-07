@@ -22,6 +22,30 @@
       },
       "revId": "adb4616acbc07322238443cfa705851624891b84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2151eab_bb3bd4da",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-07T16:18:04Z",
+      "side": 1,
+      "message": "(err - or factor it into a function)",
+      "parentUuid": "305eead4_d6fd6530",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 7
+      },
+      "revId": "adb4616acbc07322238443cfa705851624891b84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
