@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eacdf86c_5c4ab513",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-07T22:09:47Z",
+      "side": 1,
+      "message": "I agree this CL isn\u0027t a good solution.\n\nI\u0027m not sure if the config is a good fit. We want bypass the \"wait for adbd started log\" step only when restoring. If a restored device gets rebooted (I think there are tests that involve reboots, so this seems practical), CF should revert back to the \"wait for adbd started log\" behavior.\n\nWhether or not we\u0027ve seen adbd start for the current boot seems more like state than configuration.",
+      "parentUuid": "8cca3f16_e622824f",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "adb4616acbc07322238443cfa705851624891b84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "305eead4_d6fd6530",
         "filename": "host/libs/config/adb/launch.cpp",
         "patchSetId": 12
