@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d58f994_27bb02cf",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-07T22:44:57Z",
+      "side": 1,
+      "message": "Can this be a [`std::chrono::seconds`](https://en.cppreference.com/w/cpp/chrono/duration)?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913f2467_8bb32600",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-07T22:44:57Z",
+      "side": 1,
+      "message": "nit: curly brackets\n\nAlso, optional: there any subset of `server-\u003eGetErrno()` values which indicate more strongly that a retry would help, to allow other types of failures to fail-faster?",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61da7210_c323312d",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-07T22:44:57Z",
+      "side": 1,
+      "message": "Would it be possible to produce at least some logs from the retrying attempts, similar to [this TcpClient logic](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/frontend/socket_vsock_proxy/client.cpp;l\u003d71;drc\u003d2450f2ba9333116d31d39c6d5aa846ae64b8807d)?\n\nProbably worth indicating that it\u0027s going to retry at the same time so future log readers know it\u0027s transient.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b553cefd_ba823d84",
+        "filename": "common/frontend/socket_vsock_proxy/server.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-07T22:44:57Z",
+      "side": 1,
+      "message": "Can this be a [`std::chrono::milliseconds`](https://en.cppreference.com/w/cpp/chrono/duration)? It ends up converted to that later internally anyway, might as well make the units obvious to the caller of the constructor.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
