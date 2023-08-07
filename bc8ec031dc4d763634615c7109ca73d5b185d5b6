@@ -34,6 +34,24 @@
       "parentUuid": "8318b2fb_1f2d8cba",
       "revId": "bc8ec031dc4d763634615c7109ca73d5b185d5b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951d9282_30ca4d99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955333
+      },
+      "writtenOn": "2023-08-07T23:31:24Z",
+      "side": 1,
+      "message": "OK. I directly use the system\u0027s mkenvimage by default. And update the commit message.",
+      "parentUuid": "7ba2d635_12ada298",
+      "revId": "bc8ec031dc4d763634615c7109ca73d5b185d5b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
