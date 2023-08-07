@@ -24,6 +24,7 @@
 #include "common/frontend/socket_vsock_proxy/client.h"
 #include "common/frontend/socket_vsock_proxy/server.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/result.h"
 #include "common/libs/utils/socket2socket_proxy.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/kernel_log_monitor/utils.h"
@@ -31,6 +32,10 @@
 #ifdef CUTTLEFISH_HOST
 #include "host/libs/config/logging.h"
 #endif // CUTTLEFISH_HOST
+
+constexpr const int TCP_SERVER_START_RETRIES_COUNT = 10;
+constexpr const int TCP_SERVER_RETRIES_DELAY_MS = 1250;
+constexpr const int TCP_CLIENT_TIMEOUT_SECONDS = 1;
 
 constexpr const char TRANSPORT_TCP[] = "tcp";
 constexpr const char TRANSPORT_VSOCK[] = "vsock";
@@ -60,7 +65,7 @@ namespace cuttlefish {
 namespace socket_proxy {
 namespace {
 
-std::unique_ptr<Server> BuildServer() {
+static std::unique_ptr<Server> BuildServer() {
   if (FLAGS_server_fd >= 0) {
     return std::make_unique<DupServer>(FLAGS_server_fd);
   }
@@ -80,7 +85,8 @@ std::unique_ptr<Server> BuildServer() {
   std::unique_ptr<Server> server = nullptr;
 
   if (FLAGS_server_type == TRANSPORT_TCP) {
-    server = std::make_unique<TcpServer>(FLAGS_server_tcp_port);
+    server = std::make_unique<TcpServer>(FLAGS_server_tcp_port, TCP_SERVER_START_RETRIES_COUNT,
+                                         TCP_SERVER_RETRIES_DELAY_MS);
   } else if (FLAGS_server_type == TRANSPORT_VSOCK) {
     server = std::make_unique<VsockServer>(FLAGS_server_vsock_port);
   } else {
@@ -90,7 +96,7 @@ std::unique_ptr<Server> BuildServer() {
   return server;
 }
 
-std::unique_ptr<Client> BuildClient() {
+static std::unique_ptr<Client> BuildClient() {
   CHECK(FLAGS_client_type == TRANSPORT_TCP || FLAGS_client_type == TRANSPORT_VSOCK)
       << "Must specify -client_type with tcp or vsock values";
 
@@ -106,7 +112,8 @@ std::unique_ptr<Client> BuildClient() {
   std::unique_ptr<Client> client = nullptr;
 
   if (FLAGS_client_type == TRANSPORT_TCP) {
-    client = std::make_unique<TcpClient>(FLAGS_client_tcp_host, FLAGS_client_tcp_port);
+    client = std::make_unique<TcpClient>(FLAGS_client_tcp_host, FLAGS_client_tcp_port,
+                                         TCP_CLIENT_TIMEOUT_SECONDS);
   } else if (FLAGS_client_type == TRANSPORT_VSOCK) {
     client = std::make_unique<VsockClient>(FLAGS_client_vsock_id, FLAGS_client_vsock_port);
   } else {
@@ -116,8 +123,9 @@ std::unique_ptr<Client> BuildClient() {
   return client;
 }
 
-void ListenEventsAndProxy(int events_fd, const monitor::Event start, const monitor::Event stop,
-                          Server& server, Client& client) {
+static Result<void> ListenEventsAndProxy(int events_fd,
+                                         const monitor::Event start, const monitor::Event stop,
+                                         Server& server, Client& client) {
   auto events = SharedFD::Dup(events_fd);
   close(events_fd);
 
@@ -137,7 +145,7 @@ void ListenEventsAndProxy(int events_fd, const monitor::Event start, const monit
         LOG(INFO) << "Start event (" << start << ") received. Starting proxy";
         LOG(INFO) << "From: " << server.Describe();
         LOG(INFO) << "To: " << client.Describe();
-        auto started_proxy = cuttlefish::ProxyAsync(server.Start(), [&client] {
+        auto started_proxy = cuttlefish::ProxyAsync(CF_EXPECT(server.Start()), [&client] {
           return client.Start();
         });
         proxy = std::move(started_proxy);
@@ -151,6 +159,29 @@ void ListenEventsAndProxy(int events_fd, const monitor::Event start, const monit
       continue;
     }
   }
+
+  return {};
+}
+
+Result<void> Proxy() {
+  auto server = socket_proxy::BuildServer();
+  auto client = socket_proxy::BuildClient();
+
+  if (FLAGS_events_fd != -1) {
+    CF_EXPECT(FLAGS_start_event_id != -1, "start_event_id is required if events_fd is provided");
+
+    const monitor::Event start_event = static_cast<monitor::Event>(FLAGS_start_event_id);
+    const monitor::Event stop_event = static_cast<monitor::Event>(FLAGS_stop_event_id);
+
+    CF_EXPECT(cuttlefish::socket_proxy::ListenEventsAndProxy(FLAGS_events_fd,
+                                                             start_event, stop_event,
+                                                             *server, *client));
+  } else {
+    LOG(DEBUG) << "Starting proxy";
+    cuttlefish::Proxy(CF_EXPECT(server->Start()), [&client] { return client->Start(); });
+  }
+
+  return {};
 }
 
 }
@@ -171,20 +202,10 @@ int main(int argc, char* argv[]) {
     android::base::SetDefaultTag("proxy_" + FLAGS_label);
   }
 
-  auto server = cuttlefish::socket_proxy::BuildServer();
-  auto client = cuttlefish::socket_proxy::BuildClient();
-
-  if (FLAGS_events_fd != -1) {
-    CHECK(FLAGS_start_event_id != -1)
-        << "start_event_id is required if events_fd is provided";
-
-    const monitor::Event start_event = static_cast<monitor::Event>(FLAGS_start_event_id);
-    const monitor::Event stop_event = static_cast<monitor::Event>(FLAGS_stop_event_id);
-
-    cuttlefish::socket_proxy::ListenEventsAndProxy(FLAGS_events_fd, start_event, stop_event,
-                                                   *server, *client);
-  } else {
-    LOG(DEBUG) << "Starting proxy";
-    cuttlefish::Proxy(server->Start(), [&client] { return client->Start(); });
+  auto result = cuttlefish::socket_proxy::Proxy();
+  if (!result.ok()) {
+    LOG(FATAL) << "Failed to proxy: " << result.error().Message();
   }
+
+  return 0;
 }
