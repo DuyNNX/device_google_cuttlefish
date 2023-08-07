@@ -64,6 +64,9 @@ cc_library {
     local_include_dirs: [
         "include",
     ],
+    export_include_dirs: [
+        "include",
+    ],
     header_libs: [
         "egl_headers",
         "gl_headers",
@@ -79,6 +82,21 @@ cc_binary_host {
     name: "detect_graphics",
     srcs: [
         "detect_graphics.cpp",
+    ],
+    static_libs: [
+        "libbase",
+        "liblog",
+        "libcuttlefish_graphics_detector",
+        "libgflags",
+    ],
+    stl: "libc++_static",
+    defaults: ["cuttlefish_host"],
+}
+
+cc_binary_host {
+    name: "graphics_detector_vk_external_memory",
+    srcs: [
+        "graphics_detector_vk_external_memory.cpp",
     ],
     static_libs: [
         "libbase",
