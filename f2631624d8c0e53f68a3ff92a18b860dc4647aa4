@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476b3f2a_db0a1538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-08-07T18:47:22Z",
+      "side": 1,
+      "message": "Verified on local cuttlefish phone target as well.",
+      "revId": "f2631624d8c0e53f68a3ff92a18b860dc4647aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
