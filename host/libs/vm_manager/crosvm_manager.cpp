@@ -254,6 +254,7 @@ Result<VhostUserDeviceCommands> BuildVhostUserGpu(
     gpu_params_json["gles"] = false;
     gpu_params_json["glx"] = false;
     gpu_params_json["surfaceless"] = true;
+    gpu_params_json["system_blob"] = true;
   }
 
   if (instance.hwcomposer() != kHwComposerNone) {
