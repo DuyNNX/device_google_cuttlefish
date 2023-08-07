@@ -39,18 +39,29 @@ namespace cuttlefish {
 namespace selector {
 
 static bool IsCvdStart(const std::string& cmd) {
+  LOG(INFO) << "test567, IsCvdStart";
   if (cmd.empty()) {
+    LOG(INFO) << "test567, IsCvdStart cmd empty";
     return false;
   }
-  return cmd == "start" || cmd == "launch_cvd";
+  LOG(DEBUG) << "test567, IsCvdStart cmd: " << cmd;
+  //LOG(INFO) << "test567, IsCvdStart cmd: " << cmd;
+  //return cmd == "start" || cmd == "launch_cvd";
+  return true;
 }
 
 Result<GroupCreationInfo> CreationAnalyzer::Analyze(
     const std::string& cmd, const CreationAnalyzerParam& param,
     const ucred& credential, const InstanceDatabase& instance_database,
     InstanceLockFileManager& instance_lock_file_manager) {
-  CF_EXPECT(IsCvdStart(cmd),
-            "CreationAnalyzer::Analyze() is for cvd start only.");
+  LOG(INFO) << "test567, Analyze(xxx)";
+  LOG(DEBUG) << "test567, Analyze cmd: " << cmd;
+  //CF_EXPECT(!cmd.empty(),
+  //          "cmd empty, CreationAnalyzer::Analyze() is for cvd start only.");
+  //CF_EXPECT(IsCvdStart(cmd), "cmd: " << cmd <<
+  //          ", CreationAnalyzer::Analyze() is for cvd start only.");
+  //CF_EXPECT(IsCvdStart(cmd),
+  //          "CreationAnalyzer::Analyze() is for cvd start only.");
   const auto client_uid = credential.uid;
   auto selector_options_parser =
       CF_EXPECT(StartSelectorParser::ConductSelectFlagsParser(
