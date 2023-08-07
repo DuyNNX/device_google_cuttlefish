@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0e9be4_5408c977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-07T16:26:39Z",
+      "side": 1,
+      "message": "note:\n- \"DO NOT MERGE\" in Android is used for auto-merger configuration to mean \"merge in this branch, but do not auto-merge further\". Prefer \"DO NOT SUBMIT\" for this meaning.\n- You might want to upload a final title as the first patchset, and then edit the commit message in a second patchset. Gerrit uses patchset 1 title as the email subject header, so even if this is changed, people will be more likely to ignore this CL",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "407d6a4c62fc834a2a2e516ecd8747f4e9dd39fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9650e57b_157406fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-07T16:26:39Z",
+      "side": 1,
+      "message": "+1 - though we may want these options, the default should be a single format/directory for all of cuttlefish including host processes",
+      "range": {
+        "startLine": 12,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "407d6a4c62fc834a2a2e516ecd8747f4e9dd39fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c44d66b_42f4505c",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-07T16:26:39Z",
+      "side": 1,
+      "message": "is this CL combining in one of Steve\u0027s CLs? If so, it should be rebased on top of that CL",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "407d6a4c62fc834a2a2e516ecd8747f4e9dd39fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353f7be0_abca3df4",
+        "filename": "host/commands/snapshot_util_cvd/parse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-07T16:26:39Z",
+      "side": 1,
+      "message": "nit: These enumerations/enumerators are re-defined several times. It may not be within the scope of this CL, but is there a reason that they are?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "407d6a4c62fc834a2a2e516ecd8747f4e9dd39fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
