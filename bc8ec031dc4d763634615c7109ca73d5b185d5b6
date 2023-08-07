@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8318b2fb_1f2d8cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-07T16:30:41Z",
+      "side": 1,
+      "message": "We deleted that tool from aosp-main. Let\u0027s use the systems by default",
+      "revId": "bc8ec031dc4d763634615c7109ca73d5b185d5b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
