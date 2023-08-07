@@ -39,9 +39,12 @@ namespace cuttlefish {
 namespace selector {
 
 static bool IsCvdStart(const std::string& cmd) {
+  LOG(INFO) << "test567, IsCvdStart";
   if (cmd.empty()) {
+    LOG(INFO) << "test567, IsCvdStart cmd empty";
     return false;
   }
+  LOG(INFO) << "test567, IsCvdStart cmd: " << cmd;
   return cmd == "start" || cmd == "launch_cvd";
 }
 
