@@ -46,6 +46,30 @@
       },
       "revId": "18643d872a505daf3992457ca2534a263c52f804",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64f9fb7_534c607e",
+        "filename": "host/commands/control_env_proxy_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-08T01:00:58Z",
+      "side": 1,
+      "message": "Here\u0027s relevant resources from the thread above:\n\n- https://g3doc.corp.google.com/company/teams/opensource/copyright.md\n- https://android.googlesource.com/platform/development/+/master/docs/copyright-templates/c.txt\n- https://g3doc.corp.google.com/company/teams/opensource/releasing/preparing.md?cl\u003dhead#include-license-file-and-source-code-headers",
+      "parentUuid": "f36ebfe6_a0b07f04",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "18643d872a505daf3992457ca2534a263c52f804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
