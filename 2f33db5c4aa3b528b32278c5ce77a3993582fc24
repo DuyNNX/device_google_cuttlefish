@@ -16,6 +16,24 @@
       "message": "looks wrong",
       "revId": "2f33db5c4aa3b528b32278c5ce77a3993582fc24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4245a20a_47c8c22f",
+        "filename": "host/commands/control_env_proxy_server/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-08T00:55:46Z",
+      "side": 1,
+      "message": "I created a new change(aosp/2696486). Thanks for mentioning :)",
+      "parentUuid": "6f917ad3_ace42966",
+      "revId": "2f33db5c4aa3b528b32278c5ce77a3993582fc24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
