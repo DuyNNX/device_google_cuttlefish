@@ -70,6 +70,30 @@
       },
       "revId": "18643d872a505daf3992457ca2534a263c52f804",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b897a4_75530cf2",
+        "filename": "host/commands/control_env_proxy_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-08T02:19:12Z",
+      "side": 1,
+      "message": "Thanks for mentioning! Especially, the second link shows how to do directly :)",
+      "parentUuid": "a64f9fb7_534c607e",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "18643d872a505daf3992457ca2534a263c52f804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
