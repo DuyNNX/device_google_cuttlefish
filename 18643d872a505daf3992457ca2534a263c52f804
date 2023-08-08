@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36ebfe6_a0b07f04",
+        "filename": "host/commands/control_env_proxy_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-08T00:56:51Z",
+      "side": 1,
+      "message": "drop this\n\nsee: https://groups.google.com/a/google.com/g/android-chatty-eng/c/MzNy5Q1Cytk/m/SGWoIIEiBQAJ",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "18643d872a505daf3992457ca2534a263c52f804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
