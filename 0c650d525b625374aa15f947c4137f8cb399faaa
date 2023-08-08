@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "003a9ac3_3aba45be",
+        "filename": "common/frontend/socket_vsock_proxy/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-08T13:03:46Z",
+      "side": 1,
+      "message": "Used `std::chrono` everywhere",
+      "parentUuid": "9d58f994_27bb02cf",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "913f2467_8bb32600",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-07T22:44:57Z",
       "side": 1,
       "message": "nit: curly brackets\n\nAlso, optional: there any subset of `server-\u003eGetErrno()` values which indicate more strongly that a retry would help, to allow other types of failures to fail-faster?",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2a175c_368e77f7",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-08T13:03:46Z",
+      "side": 1,
+      "message": "Thanks! Extended and reused existing `socketErrorIsRecoverable`",
+      "parentUuid": "913f2467_8bb32600",
       "range": {
         "startLine": 50,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32d5a98_745b6c94",
+        "filename": "common/frontend/socket_vsock_proxy/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-08T13:03:46Z",
+      "side": 1,
+      "message": "`SocketLocalServer` already produces verbose enough logs but they maybe treated as a fatal error, so added a little bit more logs with retries mentioned. Thank you!",
+      "parentUuid": "61da7210_c323312d",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b553cefd_ba823d84",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-07T22:44:57Z",
       "side": 1,
       "message": "Can this be a [`std::chrono::milliseconds`](https://en.cppreference.com/w/cpp/chrono/duration)? It ends up converted to that later internally anyway, might as well make the units obvious to the caller of the constructor.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "0c650d525b625374aa15f947c4137f8cb399faaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6259bb5c_a95ca301",
+        "filename": "common/frontend/socket_vsock_proxy/server.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-08T13:03:46Z",
+      "side": 1,
+      "message": "Used `std::chrono` everywhere",
+      "parentUuid": "b553cefd_ba823d84",
       "range": {
         "startLine": 40,
         "startChar": 2,
