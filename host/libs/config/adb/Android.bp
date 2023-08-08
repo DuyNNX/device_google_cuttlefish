@@ -29,12 +29,14 @@ cc_library {
     shared_libs: [
         "libbase",
         "libcuttlefish_fs",
-        "libcuttlefish_host_config",
         "libcuttlefish_utils",
         "libfruit",
         "libgflags",
         "libjsoncpp",
         "libz",
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
     ],
     defaults: ["cuttlefish_host"],
     target: {
