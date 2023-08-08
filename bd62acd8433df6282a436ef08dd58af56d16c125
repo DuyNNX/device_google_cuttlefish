@@ -22,6 +22,30 @@
       },
       "revId": "bd62acd8433df6282a436ef08dd58af56d16c125",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7c896d_14118765",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-08-08T23:24:32Z",
+      "side": 1,
+      "message": "Thanks! I don\u0027t know why it is tab.",
+      "parentUuid": "f16185bd_0223c122",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "bd62acd8433df6282a436ef08dd58af56d16c125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
