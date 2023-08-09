@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9e711a_60c44786",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-09T17:36:21Z",
+      "side": 1,
+      "message": "FYI: Command can be built in a single line\n```\nauto dpkg \u003d Command(\"dpkg\").AddParameter(\"-s\").AddParameter(kCvdPackageName);\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bb71a5_56f7d333",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-09T17:36:21Z",
+      "side": 1,
+      "message": "cvdr not being installed should return false, not error. In fact the function itself should return `bool`, not `Result\u003cbool\u003e`, since it\u0027s only determining whether cvdr should be used. This will simplify the code around line 113.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4855eeaa_d39324f0",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-09T17:36:21Z",
+      "side": 1,
+      "message": "This assumes that when `cvd` can\u0027t handle an acloud command it should call `cvdr` instead (when `cvdr` is available), but `cvdr` is for remote instances only and there is the possibility that `cvd` can\u0027t handle some command for local instances.\nIt seems the decision on whether to run acloud or cvdr should happen in the handling of \"try-acloud\" and the actual execution in the handling of \"acloud\".",
+      "range": {
+        "startLine": 465,
+        "startChar": 3,
+        "endLine": 472,
+        "endChar": 36
+      },
+      "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
