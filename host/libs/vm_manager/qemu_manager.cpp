@@ -139,6 +139,7 @@ QemuManager::ConfigureGraphics(
   auto gpu_mode = instance.gpu_mode();
   if (gpu_mode == kGpuModeGuestSwiftshader) {
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "true"},
         {"androidboot.cpuvulkan.version", std::to_string(VK_API_VERSION_1_2)},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", instance.hwcomposer()},
@@ -150,6 +151,7 @@ QemuManager::ConfigureGraphics(
     };
   } else if (gpu_mode == kGpuModeDrmVirgl) {
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "false"},
         {"androidboot.cpuvulkan.version", "0"},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", "ranchu"},
@@ -171,6 +173,7 @@ QemuManager::ConfigureGraphics(
         (instance.guest_android_version() == "11.0.0") ? "virtio-gpu-pipe"
                                                        : "virtio-gpu-asg";
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "false"},
         {"androidboot.cpuvulkan.version", "0"},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", instance.hwcomposer()},

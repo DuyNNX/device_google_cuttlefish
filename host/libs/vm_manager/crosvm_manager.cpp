@@ -74,6 +74,7 @@ CrosvmManager::ConfigureGraphics(
 
   if (instance.gpu_mode() == kGpuModeGuestSwiftshader) {
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "true"},
         {"androidboot.cpuvulkan.version", std::to_string(VK_API_VERSION_1_2)},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", instance.hwcomposer()},
@@ -84,6 +85,7 @@ CrosvmManager::ConfigureGraphics(
     };
   } else if (instance.gpu_mode() == kGpuModeDrmVirgl) {
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "false"},
         {"androidboot.cpuvulkan.version", "0"},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", "ranchu"},
@@ -107,6 +109,7 @@ CrosvmManager::ConfigureGraphics(
                                                        : "virtio-gpu-asg";
 
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "false"},
         {"androidboot.cpuvulkan.version", "0"},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", instance.hwcomposer()},

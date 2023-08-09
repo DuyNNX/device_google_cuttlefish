@@ -142,6 +142,7 @@ Gem5Manager::ConfigureGraphics(
   if (instance.gpu_mode() == kGpuModeGuestSwiftshader) {
     LOG(INFO) << "We are in SwiftShader mode";
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "true"},
         {"androidboot.cpuvulkan.version", std::to_string(VK_API_VERSION_1_1)},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", "ranchu"},
@@ -154,6 +155,7 @@ Gem5Manager::ConfigureGraphics(
   } else if (instance.gpu_mode() == kGpuModeGfxstream) {
     LOG(INFO) << "We are in Gfxstream mode";
     bootconfig_args = {
+        {"androidboot.cros_gralloc.software_rendering", "false"},
         {"androidboot.cpuvulkan.version", "0"},
         {"androidboot.hardware.gralloc", "minigbm"},
         {"androidboot.hardware.hwcomposer", "ranchu"},
