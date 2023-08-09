@@ -22,6 +22,30 @@
       },
       "revId": "1e40c0cb29aff4268364c60c1c14b31300df8df4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec8efce_7d819864",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-09T16:47:26Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a valid concern and I\u0027m already working on ensuring u-boot TCP server will be able to handle this type of cases. On a high level I would say that adb/fastboot SHOULD be able to filter-out some random traffic due to handshake mechs but since u-boot TCP implementation is really limited, we will need to address it and I think those changes will be useful since we can receive some random traffic for other reasons as well. In the very end, rolling back to separate ports will be a question of 1 small CL, so I think we\u0027re kind of safe here.",
+      "parentUuid": "76bd4322_d4226ab9",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "1e40c0cb29aff4268364c60c1c14b31300df8df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
