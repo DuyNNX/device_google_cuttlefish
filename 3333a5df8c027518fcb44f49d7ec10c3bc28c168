@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf4f94e_eb22f8c7",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-09T00:44:23Z",
+      "side": 1,
+      "message": "nit: this code is now within the `cuttlefish` namespace so `cuttlefish::` is redundant. Also on line 182.",
+      "range": {
+        "startLine": 177,
+        "startChar": 14,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "3333a5df8c027518fcb44f49d7ec10c3bc28c168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
