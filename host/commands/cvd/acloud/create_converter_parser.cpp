@@ -20,6 +20,7 @@
 
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
+#include <android-base/strings.h>
 
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/flag_parser.h"
@@ -150,6 +151,34 @@ Result<Tokens> ParseForCvdCreate(cvd_common::Args& arguments) {
   return result;
 }
 
+Result<Tokens> ParseForCvdrCreate(cvd_common::Args& arguments) {
+  std::vector<StringParser> string_parsers = {
+      StringParser(kFlagBranch),
+      StringParser(kFlagBuildId, "build-id"),
+      StringParser(kFlagBuildTarget, "build-target"),
+      StringParser(kFlagBootloaderBuildId, "bootloader-build-id"),
+      StringParser(kFlagBootloaderBuildTarget, "bootloader-build-target"),
+      StringParser(kFlagBootloaderBranch, "bootloader-branch"),
+      StringParser(kFlagLocalImage, true),
+  };
+
+  std::vector<Flag> parsers;
+
+  for (auto& p : string_parsers) {
+    parsers.emplace_back(p.Parser());
+  }
+
+  CF_EXPECT(ParseFlags(parsers, arguments));
+
+  auto result = Tokens{};
+  for (auto& p : string_parsers) {
+    if (p.token.has_value()) {
+      result.strings[p.orig] = p.token.value();
+    }
+  }
+  return result;
+}
+
 }  // namespace
 namespace acloud_impl {
 
@@ -194,6 +223,18 @@ Result<ConverterParsed> ParseAcloudCreateFlags(cvd_common::Args& arguments) {
               .branch = tokens.StringVal(kFlagBootloaderBranch),
           },
   };
+}
+
+Result<cvd_common::Args> GenerateCvdrCreate(cvd_common::Args& arguments) {
+  auto tokens = CF_EXPECT(ParseForCvdrCreate(arguments));
+  CF_EXPECTF(arguments.empty(), "Unrecognized arguments: '{}'",
+             fmt::join(arguments, "', '"));
+  std::vector<std::string> result;
+  for (const auto& t : tokens.strings) {
+    result.emplace_back("--" + t.first);
+    result.emplace_back(t.second);
+  }
+  return result;
 }
 
 }  // namespace acloud_impl
