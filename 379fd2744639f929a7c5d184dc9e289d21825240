@@ -116,6 +116,30 @@
       },
       "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3ab8cd_7ca6d3cb",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-09T23:01:59Z",
+      "side": 1,
+      "message": "The other downside of calling `cvdr` from the client is that there\u0027s no possibility to update the server\u0027s instance state tracking if the client bypasses the server. If the server makes the call, it could also choose to update its instance state tracking.",
+      "parentUuid": "4855eeaa_d39324f0",
+      "range": {
+        "startLine": 465,
+        "startChar": 3,
+        "endLine": 472,
+        "endChar": 36
+      },
+      "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
