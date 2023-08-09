@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bd4322_d4226ab9",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-09T01:15:48Z",
+      "side": 1,
+      "message": "Is the plan to use these messages to distinguish which port `socket_vsock_proxy` should forward data to? It seems potentially racy depending on the time delay to switch between the two protocols. Because `fastboot` comes up very fast, is it likely to have some outstanding `adb` traffic going on during a reboot that then is immediately pushed into `fastboot` when it comes up in the bootloader?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "1e40c0cb29aff4268364c60c1c14b31300df8df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
