@@ -30,6 +30,7 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/acloud/config.h"
 #include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/flag.h"
 #include "host/commands/cvd/frontline_parser.h"
@@ -52,6 +53,19 @@ Result<bool> FilterDriverHelpOptions(const FlagCollection& cvd_flags,
   auto help_flag = CF_EXPECT(cvd_flags.GetFlag("help"));
   bool is_help = CF_EXPECT(help_flag.CalculateFlag<bool>(cvd_args));
   return is_help;
+}
+
+bool CheckCvdrUse() {
+  int uid = getuid();
+  auto cfgFileRes = GetDefaultConfigFile(uid);
+  if (!cfgFileRes.ok()) {
+    return false;
+  }
+  auto configRes = LoadAcloudConfig(*cfgFileRes, uid);
+  if (!configRes.ok()) {
+    return false;
+  }
+  return (*configRes).use_cvdr;
 }
 
 [[noreturn]] void CallPythonAcloud(std::vector<std::string>& args) {
@@ -412,9 +426,10 @@ Result<void> CvdClient::CheckStatus(const cvd::Status& status,
 Result<void> CvdClient::HandleAcloud(
     const std::vector<std::string>& args,
     const std::unordered_map<std::string, std::string>& env) {
-  auto server_running = ValidateServerVersion();
-
   std::vector<std::string> args_copy{args};
+  std::unordered_map<std::string, std::string> env_copy{env};
+
+  auto server_running = ValidateServerVersion();
 
   // TODO(b/206893146): Make this decision inside the server.
   if (!server_running.ok()) {
@@ -422,15 +437,19 @@ Result<void> CvdClient::HandleAcloud(
     // no return
   }
 
+  if (CheckCvdrUse()) {
+    env_copy.insert({"USE_CVDR", ""});
+  }
+
   args_copy[0] = "try-acloud";
-  auto attempt = HandleCommand(args_copy, env, {});
+  auto attempt = HandleCommand(args_copy, env_copy, {});
   if (!attempt.ok()) {
     CallPythonAcloud(args_copy);
     // no return
   }
 
   args_copy[0] = "acloud";
-  CF_EXPECT(HandleCommand(args_copy, env, {}));
+  CF_EXPECT(HandleCommand(args_copy, env_copy, {}));
   return {};
 }
 

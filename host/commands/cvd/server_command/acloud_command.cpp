@@ -35,6 +35,21 @@
 #include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
+namespace {
+
+constexpr char kCvdrPackageName[] = "cuttlefish-cvdremote";
+
+Result<bool> CheckCvdrPackageIsInstalled() {
+  auto dpkg_cmd =
+      Command("dpkg").AddParameter("-s").AddParameter(kCvdrPackageName);
+  std::string stdout_, stderr_;
+  int ret = RunWithManagedStdio(std::move(dpkg_cmd), nullptr, &stdout_,
+                                &stderr_, SubprocessOptions());
+  return CF_EXPECT(ret == 0,
+                   "Package: `" << kCvdrPackageName << "` is not installed.");
+}
+
+}  // namespace
 
 class AcloudCommand : public CvdServerHandler {
  public:
@@ -56,65 +71,30 @@ class AcloudCommand : public CvdServerHandler {
 
   cvd_common::Args CmdList() const override { return {"acloud"}; }
 
+  /**
+   * The `acloud` command satisfies the original `acloud CLI` command using
+   * either:
+   *
+   * - `cvd` for local instance management, determined by flag
+   * `--local-instance`.
+   *
+   * - Or `cvdr` for remote instance management.
+   *
+   */
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
-    std::unique_lock interrupt_lock(interrupt_mutex_);
-    bool lock_released = false;
-    CF_EXPECT(!interrupted_, "Interrupted");
-    CF_EXPECT(CanHandle(request));
-    CF_EXPECT(IsSubOperationSupported(request));
-    // ConvertAcloudCreate may lock and unlock the lock
-    auto cb_unlock = [&lock_released, &interrupt_lock](void) -> Result<void> {
-      if (!lock_released) {
-        interrupt_lock.unlock();
-        lock_released = true;
-      }
-      return {};
-    };
-    auto cb_lock = [&lock_released, &interrupt_lock](void) -> Result<void> {
-      if (lock_released) {
-        interrupt_lock.lock();
-        lock_released = true;
-      }
-      return {};
-    };
-    // ConvertAcloudCreate converts acloud to cvd commands.
-    // The input parameters waiter_, cb_unlock, cb_lock are.used to
-    // support interrupt which have locking and unlocking functions
-    auto converted = CF_EXPECT(
-        acloud_impl::ConvertAcloudCreate(request, waiter_, cb_unlock, cb_lock));
-    if (!lock_released) {
-      interrupt_lock.unlock();
-    }
-    CF_EXPECT(executor_.Execute(converted.prep_requests, request.Err()));
-    auto start_response =
-        CF_EXPECT(executor_.ExecuteOne(converted.start_request, request.Err()));
-
-    if (!converted.fetch_command_str.empty()) {
-      // has cvd fetch command, update the fetch cvd command file
-      using android::base::WriteStringToFile;
-      CF_EXPECT(WriteStringToFile(converted.fetch_command_str,
-                                  converted.fetch_cvd_args_file),
-                true);
-    }
-
-    auto handle_response_result = HandleStartResponse(start_response);
-    if (handle_response_result.ok()) {
-      // print
-      std::optional<SharedFD> fd_opt;
-      if (converted.verbose) {
-        fd_opt = request.Err();
-      }
-      auto write_result = PrintBriefSummary(*handle_response_result, fd_opt);
-      if (!write_result.ok()) {
-        LOG(ERROR) << "Failed to write the start response report.";
-      }
+    auto args = ParseInvocation(request.Message()).arguments;
+    bool localMgmt =
+        std::find(args.begin(), args.end(), "--local-instance") != args.end();
+    if (localMgmt) {
+      return HandleLocal(request);
     } else {
-      LOG(ERROR) << "Failed to analyze the cvd start response.";
+      return HandleRemote(request);
     }
     cvd::Response response;
     response.mutable_command_response();
     return response;
   }
+
   Result<void> Interrupt() override {
     std::scoped_lock interrupt_lock(interrupt_mutex_);
     interrupted_ = true;
@@ -128,6 +108,8 @@ class AcloudCommand : public CvdServerHandler {
       const cvd::Response& start_response);
   Result<void> PrintBriefSummary(const cvd::InstanceGroupInfo& group_info,
                                  std::optional<SharedFD> stream_fd) const;
+  Result<cvd::Response> HandleLocal(const RequestWithStdio& request);
+  Result<cvd::Response> HandleRemote(const RequestWithStdio& request);
 
   CommandSequenceExecutor& executor_;
   std::mutex interrupt_mutex_;
@@ -177,6 +159,84 @@ Result<void> AcloudCommand::PrintBriefSummary(
   auto n_write = WriteAll(*stream_fd, ss.str());
   CF_EXPECT_EQ(n_write, ss.str().size());
   return {};
+}
+
+Result<cvd::Response> AcloudCommand::HandleLocal(
+    const RequestWithStdio& request) {
+  std::unique_lock interrupt_lock(interrupt_mutex_);
+  bool lock_released = false;
+  CF_EXPECT(!interrupted_, "Interrupted");
+  CF_EXPECT(CanHandle(request));
+  CF_EXPECT(IsSubOperationSupported(request));
+  // ConvertAcloudCreate may lock and unlock the lock
+  auto cb_unlock = [&lock_released, &interrupt_lock](void) -> Result<void> {
+    if (!lock_released) {
+      interrupt_lock.unlock();
+      lock_released = true;
+    }
+    return {};
+  };
+  auto cb_lock = [&lock_released, &interrupt_lock](void) -> Result<void> {
+    if (lock_released) {
+      interrupt_lock.lock();
+      lock_released = true;
+    }
+    return {};
+  };
+  // ConvertAcloudCreate converts acloud to cvd commands.
+  // The input parameters waiter_, cb_unlock, cb_lock are.used to
+  // support interrupt which have locking and unlocking functions
+  auto converted = CF_EXPECT(
+      acloud_impl::ConvertAcloudCreate(request, waiter_, cb_unlock, cb_lock));
+  if (!lock_released) {
+    interrupt_lock.unlock();
+  }
+  CF_EXPECT(executor_.Execute(converted.prep_requests, request.Err()));
+  auto start_response =
+      CF_EXPECT(executor_.ExecuteOne(converted.start_request, request.Err()));
+
+  if (!converted.fetch_command_str.empty()) {
+    // has cvd fetch command, update the fetch cvd command file
+    using android::base::WriteStringToFile;
+    CF_EXPECT(WriteStringToFile(converted.fetch_command_str,
+                                converted.fetch_cvd_args_file),
+              true);
+  }
+
+  auto handle_response_result = HandleStartResponse(start_response);
+  if (handle_response_result.ok()) {
+    // print
+    std::optional<SharedFD> fd_opt;
+    if (converted.verbose) {
+      fd_opt = request.Err();
+    }
+    auto write_result = PrintBriefSummary(*handle_response_result, fd_opt);
+    if (!write_result.ok()) {
+      LOG(ERROR) << "Failed to write the start response report.";
+    }
+  } else {
+    LOG(ERROR) << "Failed to analyze the cvd start response.";
+  }
+  cvd::Response response;
+  response.mutable_command_response();
+  return response;
+}
+
+Result<cvd::Response> AcloudCommand::HandleRemote(
+    const RequestWithStdio& request) {
+  auto args = ParseInvocation(request.Message()).arguments;
+  CF_EXPECT(CheckCvdrPackageIsInstalled());
+  Command cmd = Command("/usr/bin/cvdr");
+  for (auto a : args) {
+    cmd.AddParameter(a);
+  }
+  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, request.In());
+  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request.Out());
+  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.Err());
+  CF_EXPECT(cmd.Start().Wait() == 0);
+  cvd::Response response;
+  response.mutable_command_response();
+  return response;
 }
 
 fruit::Component<fruit::Required<CommandSequenceExecutor>>
