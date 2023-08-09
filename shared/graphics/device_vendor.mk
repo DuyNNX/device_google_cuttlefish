@@ -34,6 +34,8 @@ PRODUCT_PACKAGES += \
     libGLESv1_enc \
     libGoldfishProfiler \
 
+PRODUCT_PACKAGES += libVkLayer_vendor_demo
+
 # Gfxstream OpenGL implementation (OpenGL streamed to the host).
 PRODUCT_PACKAGES += \
     libEGL_emulation \

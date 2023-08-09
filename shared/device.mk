@@ -33,7 +33,8 @@ VENDOR_SECURITY_PATCH = $(PLATFORM_SECURITY_PATCH)
 BOOT_SECURITY_PATCH = $(PLATFORM_SECURITY_PATCH)
 
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH)
+    ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH) \
+    ro.gfx.vulkan.layers=VK_LAYER_VENDOR_demo
 
 PRODUCT_SOONG_NAMESPACES += device/generic/goldfish # for audio and wifi
 
