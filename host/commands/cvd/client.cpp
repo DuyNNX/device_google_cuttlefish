@@ -30,6 +30,7 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/acloud/config.h"
 #include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/flag.h"
 #include "host/commands/cvd/frontline_parser.h"
@@ -54,7 +55,38 @@ Result<bool> FilterDriverHelpOptions(const FlagCollection& cvd_flags,
   return is_help;
 }
 
-[[noreturn]] void CallPythonAcloud(std::vector<std::string>& args) {
+constexpr char kCvdrPackageName[] = "cuttlefish-cvdremote";
+
+bool CheckCvdrUse() {
+  auto dpkg_cmd =
+      Command("dpkg").AddParameter("-s").AddParameter(kCvdrPackageName);
+  std::string stdout_, stderr_;
+  int ret = RunWithManagedStdio(std::move(dpkg_cmd), nullptr, &stdout_,
+                                &stderr_, SubprocessOptions());
+  if (ret != 0) {
+    return false;
+  }
+  int uid = getuid();
+  auto cfgFileRes = GetDefaultConfigFile(uid);
+  if (!cfgFileRes.ok()) {
+    return false;
+  }
+  auto configRes = LoadAcloudConfig(*cfgFileRes, uid);
+  if (!configRes.ok()) {
+    return false;
+  }
+  return (*configRes).use_cvdr;
+}
+
+constexpr char kCvdrBin[] = "/usr/bin/cvdr";
+
+[[noreturn]] void CallCvdr(char** args) {
+  execv(kCvdrBin, args);
+  PLOG(FATAL) << "execv(" << kCvdrBin << ", ...) failed";
+  abort();
+}
+
+[[noreturn]] void CallPythonAcloud(char** args) {
   auto android_top = StringFromEnv("ANDROID_BUILD_TOP", "");
   if (android_top == "") {
     LOG(FATAL) << "Could not find android environment. Please run "
@@ -64,14 +96,31 @@ Result<bool> FilterDriverHelpOptions(const FlagCollection& cvd_flags,
   // TODO(b/206893146): Detect what the platform actually is.
   auto py_acloud_path =
       android_top + "/prebuilts/asuite/acloud/linux-x86/acloud";
+  execv(py_acloud_path.data(), args);
+  PLOG(FATAL) << "execv(" << py_acloud_path << ", ...) failed";
+  abort();
+}
+
+// Calls the relevant remote instance management tool: `cvdr` or `python
+// acloud`.
+//
+// `cvdr` will be used if:
+//   1. `cuttlefish-cvdremote` package is installed in the system.
+//   2. `use_cvdr` is set to true on the acloud config file.
+//
+// `python acloud` will be used otherwise.
+//
+[[noreturn]] void CallRemoteClientTool(std::vector<std::string>& args) {
   std::unique_ptr<char*[]> new_argv(new char*[args.size() + 1]);
   for (size_t i = 0; i < args.size(); i++) {
     new_argv[i] = args[i].data();
   }
   new_argv[args.size()] = nullptr;
-  execv(py_acloud_path.data(), new_argv.get());
-  PLOG(FATAL) << "execv(" << py_acloud_path << ", ...) failed";
-  abort();
+  if (CheckCvdrUse()) {
+    CallCvdr(new_argv.get());
+  } else {
+    CallPythonAcloud(new_argv.get());
+  }
 }
 
 cvd_common::Args AllArgs(const std::string& prog_path,
@@ -418,14 +467,14 @@ Result<void> CvdClient::HandleAcloud(
 
   // TODO(b/206893146): Make this decision inside the server.
   if (!server_running.ok()) {
-    CallPythonAcloud(args_copy);
+    CallRemoteClientTool(args_copy);
     // no return
   }
 
   args_copy[0] = "try-acloud";
   auto attempt = HandleCommand(args_copy, env, {});
   if (!attempt.ok()) {
-    CallPythonAcloud(args_copy);
+    CallRemoteClientTool(args_copy);
     // no return
   }
 
