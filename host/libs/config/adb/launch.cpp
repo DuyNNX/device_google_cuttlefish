@@ -129,8 +129,20 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
   // CommandSource
   Result<std::vector<MonitorCommand>> Commands() override {
     std::vector<MonitorCommand> commands;
-    if (helper_.VsockTunnelEnabled()) {
-      Command adb_tunnel(SocketVsockProxyBinary());
+    const auto vsock_tunnel_enabled = helper_.VsockTunnelEnabled();
+    const auto vsock_half_tunnel_enabled = helper_.VsockHalfTunnelEnabled();
+    CF_EXPECT(!vsock_half_tunnel_enabled || !vsock_tunnel_enabled,
+              "Up to one of vsock_tunnel or vsock_half_tunnel is allowed.");
+    if (!vsock_half_tunnel_enabled && !vsock_tunnel_enabled) {
+      return commands;
+    }
+    Command adb_tunnel(SocketVsockProxyBinary());
+    adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
+    adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+    adb_tunnel.AddParameter("--server_type=tcp");
+    adb_tunnel.AddParameter("--server_fd=", tcp_server_);
+
+    if (vsock_tunnel_enabled) {
       /**
        * This socket_vsock_proxy (a.k.a. sv proxy) runs on the host. It assumes
        * that another sv proxy runs inside the guest. see:
@@ -145,16 +157,10 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
        * instance.adb_host_port()
        *
        */
-      adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
-      adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
-      adb_tunnel.AddParameter("--stop_event_id=", monitor::Event::FastbootStarted);
-      adb_tunnel.AddParameter("--server_type=tcp");
-      adb_tunnel.AddParameter("--server_tcp_port=", instance_.adb_host_port());
       adb_tunnel.AddParameter("--client_type=vsock");
       adb_tunnel.AddParameter("--client_vsock_port=6520");
-      adb_tunnel.AddParameter("--client_vsock_id=", instance_.vsock_guest_cid());
-      adb_tunnel.AddParameter("--label=", "adb");
-      commands.emplace_back(std::move(adb_tunnel));
+      adb_tunnel.AddParameter("--client_vsock_id=",
+                              instance_.vsock_guest_cid());
     }
     if (helper_.VsockHalfTunnelEnabled()) {
       Command adb_tunnel(SocketVsockProxyBinary());
@@ -168,17 +174,14 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
        * should be therefore tcp, and the port should differ from instance to
        * instance and be equal to instance.adb_host_port()
        */
-      adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
-      adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
-      adb_tunnel.AddParameter("--stop_event_id=", monitor::Event::FastbootStarted);
-      adb_tunnel.AddParameter("--server_type=tcp");
-      adb_tunnel.AddParameter("--server_tcp_port=", instance_.adb_host_port());
       adb_tunnel.AddParameter("--client_type=vsock");
       adb_tunnel.AddParameter("--client_vsock_port=", 5555);
-      adb_tunnel.AddParameter("--client_vsock_id=", instance_.vsock_guest_cid());
-      adb_tunnel.AddParameter("--label=", "adb");
-      commands.emplace_back(std::move(adb_tunnel));
+      adb_tunnel.AddParameter("--client_vsock_id=",
+                              instance_.vsock_guest_cid());
     }
+
+    adb_tunnel.AddParameter("--label=", "adb");
+    commands.emplace_back(std::move(adb_tunnel));
     return commands;
   }
 
