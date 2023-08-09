@@ -20,26 +20,23 @@
 
 #include <fstream>
 #include <mutex>
-#include <sstream>
 
 #include "common/libs/utils/files.h"
 #include "host/commands/modem_simulator/device_config.h"
 
 namespace cuttlefish {
 
-const char* kInstances            = "instances";
-const char* kNetworkSelectionMode = "network_selection_mode";
-const char* kOperatorNumeric      = "operator_numeric";
-const char* kModemTechnoloy       = "modem_technoloy";
-const char* kPreferredNetworkMode = "preferred_network_mode";
-const char* kEmergencyMode        = "emergency_mode";
-const char* kSimType              = "sim_type";
+constexpr char kInstances[] = "instances";
+constexpr char kNetworkSelectionMode[] = "network_selection_mode";
+constexpr char kOperatorNumeric[] = "operator_numeric";
+constexpr char kModemTechnoloy[] = "modem_technoloy";
+constexpr char kPreferredNetworkMode[] = "preferred_network_mode";
+constexpr char kEmergencyMode[] = "emergency_mode";
 
-const int   kDefaultNetworkSelectionMode  = 0;     // AUTOMATIC
-const std::string kDefaultOperatorNumeric = "";
-const int   kDefaultModemTechnoloy        = 0x10;  // LTE
-const int   kDefaultPreferredNetworkMode  = 0x13;  // LTE | WCDMA | GSM
-const bool  kDefaultEmergencyMode         = false;
+constexpr int kDefaultNetworkSelectionMode = 0;     // AUTOMATIC
+constexpr int kDefaultModemTechnoloy = 0x10;        // LTE
+constexpr int kDefaultPreferredNetworkMode = 0x13;  // LTE | WCDMA | GSM
+constexpr bool kDefaultEmergencyMode = false;
 
 /**
  * Creates the (initially empty) config object and populates it with values from
