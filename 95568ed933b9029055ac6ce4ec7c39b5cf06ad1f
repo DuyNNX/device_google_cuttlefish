@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6f79cb_9f2c821d",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-09T22:17:00Z",
+      "side": 1,
+      "message": "This code is the part of work in progress, right?\n\njfyi: You can use selection staging to commit only some changes of the file: https://stackoverflow.com/a/34736732",
+      "revId": "95568ed933b9029055ac6ce4ec7c39b5cf06ad1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5bed65_d20e29d0",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-09T22:17:00Z",
+      "side": 1,
+      "message": "`else {` must be on the same line with previous `}`\nhttps://google.github.io/styleguide/cppguide.html#Formatting_Looping_Branching",
+      "revId": "95568ed933b9029055ac6ce4ec7c39b5cf06ad1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
