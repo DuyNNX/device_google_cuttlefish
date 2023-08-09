@@ -52,5 +52,8 @@ struct ConverterParsed {
 
 Result<ConverterParsed> ParseAcloudCreateFlags(cvd_common::Args& arguments);
 
+// Generates a `cvdr create` command given an `acloud create` command.
+Result<cvd_common::Args> GenerateCvdrCreate(cvd_common::Args& arguments);
+
 }  // namespace acloud_impl
 }  // namespace cuttlefish
