@@ -65,6 +65,7 @@ static constexpr auto kInputChannelLabel = "input-channel";
 static constexpr auto kAdbChannelLabel = "adb-channel";
 static constexpr auto kBluetoothChannelLabel = "bluetooth-channel";
 static constexpr auto kCameraDataChannelLabel = "camera-data-channel";
+static constexpr auto kSensorsDataChannelLabel = "sensors-channel";
 static constexpr auto kLocationDataChannelLabel = "location-channel";
 static constexpr auto kKmlLocationsDataChannelLabel = "kml-locations-channel";
 static constexpr auto kGpxLocationsDataChannelLabel = "gpx-locations-channel";
@@ -286,6 +287,16 @@ class CameraChannelHandler : public DataChannelHandler {
   std::vector<char> receive_buffer_;
 };
 
+class SensorsChannelHandler : public DataChannelHandler {
+ public:
+  void OnMessageInner(const webrtc::DataBuffer &msg) override {
+    observer()->OnSensorsMessage(msg.data.cdata(), msg.size());
+  }
+  void OnFirstMessage() override {
+    observer()->OnSensorsChannelOpen(GetBinarySender());
+  }
+};
+
 class LocationChannelHandler : public DataChannelHandler {
  public:
   void OnMessageInner(const webrtc::DataBuffer &msg) override {
@@ -423,6 +434,9 @@ void DataChannelHandlers::OnDataChannelOpen(
   } else if (label == kGpxLocationsDataChannelLabel) {
     gpx_location_.reset(new DataChannelHandlerImpl<GpxLocationChannelHandler>(
         channel, observer_));
+  } else if (label == kSensorsDataChannelLabel) {
+    sensors_.reset(new DataChannelHandlerImpl<SensorsChannelHandler>(
+      channel, observer_));
   } else {
     unknown_channels_.emplace_back(
         new DataChannelHandlerImpl<UnknownChannelHandler>(channel, observer_));
