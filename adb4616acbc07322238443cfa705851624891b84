@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb907f3_aa0e3e01",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T19:31:46Z",
+      "side": 1,
+      "message": "I\u0027ll do this in the next CL. Actually, made that CL before reading Cody\u0027s comment. Want to keep Frederick\u0027s CL as is so we can move on faster -- without asking Frederick to make the said change.",
+      "parentUuid": "eacdf86c_5c4ab513",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "adb4616acbc07322238443cfa705851624891b84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "305eead4_d6fd6530",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "(err - or factor it into a function)",
       "parentUuid": "305eead4_d6fd6530",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 7
+      },
+      "revId": "adb4616acbc07322238443cfa705851624891b84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21e04ab_6330ede0",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T19:31:46Z",
+      "side": 1,
+      "message": "This should have not been duplicated for the first place. Please see:\n https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2699995/2\n\nAs the CL that this CL is newly rebased to removed the duplication, I\u0027d mark this comments as \"Resolved.\"",
+      "parentUuid": "a2151eab_bb3bd4da",
       "range": {
         "startLine": 152,
         "startChar": 0,
