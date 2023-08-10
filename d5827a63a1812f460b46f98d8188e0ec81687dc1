@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80e249ea_c7cf9fd9",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-10T14:01:28Z",
+      "side": 1,
+      "message": "Sorry fixed links:\n\nChanges you\u0027re conflicting with: aosp/2697635\nChanges with the flag you can use to support snapshotting now: aosp/2703333",
+      "parentUuid": "8bbbd901_2669dc68",
+      "revId": "d5827a63a1812f460b46f98d8188e0ec81687dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca6734ec_a5422417",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 2
