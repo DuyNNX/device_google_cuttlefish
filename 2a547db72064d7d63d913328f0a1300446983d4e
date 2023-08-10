@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deffb92b_8837196f",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-10T00:49:09Z",
+      "side": 1,
+      "message": "Can `--client_type` and `--client_vsock_id` be removed from both this block and the `helper_.VsockHalfTunnelEnabled()` block and placed in the common area? It looks `--client_vsock_port` is the only flag that\u0027s different between the two.",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 58
+      },
+      "revId": "2a547db72064d7d63d913328f0a1300446983d4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82df02de_3beb99a0",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-10T00:49:09Z",
+      "side": 1,
+      "message": "This declaration should also be removed, since as-is the `adb_tunnel` statements below are modifying this `Command` which is thrown away at the end of the `if`.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "2a547db72064d7d63d913328f0a1300446983d4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
