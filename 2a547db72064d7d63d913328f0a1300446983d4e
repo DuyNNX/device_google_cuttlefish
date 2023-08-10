@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aef635b_71ad52a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b195b9_ea66db93",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "2a547db72064d7d63d913328f0a1300446983d4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deffb92b_8837196f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "089ac402_f350a98c",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deffb92b_8837196f",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 58
+      },
+      "revId": "2a547db72064d7d63d913328f0a1300446983d4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82df02de_3beb99a0",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-10T00:49:09Z",
       "side": 1,
       "message": "This declaration should also be removed, since as-is the `adb_tunnel` statements below are modifying this `Command` which is thrown away at the end of the `if`.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "2a547db72064d7d63d913328f0a1300446983d4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab71f58_a43ba23c",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:57Z",
+      "side": 1,
+      "message": "Thank you for the reviews!",
+      "parentUuid": "82df02de_3beb99a0",
       "range": {
         "startLine": 166,
         "startChar": 6,
