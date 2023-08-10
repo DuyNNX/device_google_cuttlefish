@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d98b54_97cf76d6",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d03411_48fa04ba",
+      "range": {
+        "startLine": 122,
+        "startChar": 26,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77262c7e_8e7e8b6c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-10T18:39:27Z",
       "side": 1,
       "message": "write",
+      "range": {
+        "startLine": 143,
+        "startChar": 26,
+        "endLine": 143,
+        "endChar": 27
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c4967c_8bb932f0",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77262c7e_8e7e8b6c",
       "range": {
         "startLine": 143,
         "startChar": 26,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8924cc7_2d62f90c",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf75198b_eefbd1ac",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b53c59d8_9e2028b7",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-08-10T18:39:27Z",
       "side": 1,
       "message": "instead of dup\u0027ing, can you just move the SharedFd?\n\n```\n    child_monitor_socket_ \u003d std::move(child_sock);\n    parent_sock-\u003eClose();\n```",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 24
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1f177d_32c35221",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53c59d8_9e2028b7",
       "range": {
         "startLine": 336,
         "startChar": 0,
@@ -140,6 +236,30 @@
       "writtenOn": "2023-08-10T18:39:27Z",
       "side": 1,
       "message": "obsolete",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757c3a44_85a2d5fc",
+        "filename": "host/libs/process_monitor/process_monitor.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-10T18:58:23Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Done",
+      "parentUuid": "2118f2e6_151bf98c",
       "range": {
         "startLine": 96,
         "startChar": 0,
