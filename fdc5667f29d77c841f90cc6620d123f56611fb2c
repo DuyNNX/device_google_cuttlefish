@@ -16,6 +16,24 @@
       "message": "To add this file we also added build configuration here:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/build/Android.bp;l\u003d167\n\nAnd here:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/html_client/Android.bp;l\u003d83\n\nAlso included it into html:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/html_client/client.html;l\u003d253",
       "revId": "fdc5667f29d77c841f90cc6620d123f56611fb2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4563dbe0_ad02cc03",
+        "filename": "host/frontend/webrtc/html_client/js/sensors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-10T09:39:00Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "155800e8_d7d977af",
+      "revId": "fdc5667f29d77c841f90cc6620d123f56611fb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
