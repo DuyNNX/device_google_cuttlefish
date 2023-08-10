@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d84f680_7595fcd3",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "no action required: i don\u0027t think we have a good reason to care about the order yet, they could be suspended concurrently if we wanted. especially since the host proceseses are being SIGSTOP\u0027d, with the current implementation, i think we don\u0027t even have a guarantee they will get scheduled by the OS at all during or after the crosvm suspend",
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d03411_48fa04ba",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "write",
+      "range": {
+        "startLine": 122,
+        "startChar": 26,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77262c7e_8e7e8b6c",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "write",
+      "range": {
+        "startLine": 143,
+        "startChar": 26,
+        "endLine": 143,
+        "endChar": 27
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf75198b_eefbd1ac",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "maybe use `continue` for consistency with the other cases",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53c59d8_9e2028b7",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "instead of dup\u0027ing, can you just move the SharedFd?\n\n```\n    child_monitor_socket_ \u003d std::move(child_sock);\n    parent_sock-\u003eClose();\n```",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 24
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5f7ef7_de9babbe",
+        "filename": "host/libs/process_monitor/process_monitor.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "not for this CL, but maybe worth starting to use mutex annotations in CF code base at some point so that the compiler can help check you don\u0027t miss a lock, e.g.\n\n```\nProperties properties_ GUARDED_BY(properties_mutex_);\n```",
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2118f2e6_151bf98c",
+        "filename": "host/libs/process_monitor/process_monitor.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "obsolete",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16873aa2_a4b42ece",
+        "filename": "host/libs/process_monitor/process_monitor.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-10T18:39:27Z",
+      "side": 1,
+      "message": "not for this CL: seems like `monitor_` and `parent_monitor_socket_` are used by the parent process and the rest are used only by the child process, is that right? maybe worth sorting them to make that obvious or even moving all the child process data into a separate type",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "5e434b7a04fd1d742388cbca58cc33deeec03faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
