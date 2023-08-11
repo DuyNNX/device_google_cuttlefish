@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f6fbdf_a8562c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-08-11T17:19:59Z",
+      "side": 1,
+      "message": "I\u0027m curious why it can\u0027t apply to arm.",
+      "revId": "b782345e4045ccf19879434d57b8a510b56f233d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
