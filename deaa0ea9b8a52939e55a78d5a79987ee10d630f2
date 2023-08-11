@@ -45,6 +45,54 @@
       },
       "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebd1996_0cff268c",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-11T20:25:33Z",
+      "side": 1,
+      "message": "[Per the styleguide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables), under the \"Common Patterns\" header:\n\n```\nMaps, sets, and other dynamic containers: if you require a static, fixed collection, such as a set to search against or a lookup table, you cannot use the dynamic containers from the standard library as a static variable, since they have non-trivial destructors. Instead, consider a simple array of trivial types, e.g., an array of arrays of ints (for a \"map from int to int\"), or an array of pairs (e.g., pairs of int and const char*). For small collections, linear search is entirely sufficient (and efficient, due to memory locality); consider using the facilities from absl/algorithm/container.h for the standard operations. If necessary, keep the collection in sorted order and use a binary search algorithm. If you do really prefer a dynamic container from the standard library, consider using a function-local static pointer, as described below .\n...\nIf all else fails, you can create an object dynamically and never delete it by using a function-local static pointer or reference (e.g., static const auto\u0026 impl \u003d *new T(args...);).\n```",
+      "parentUuid": "efe077ed_061e3075",
+      "range": {
+        "startLine": 235,
+        "startChar": 34,
+        "endLine": 235,
+        "endChar": 39
+      },
+      "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f993913c_0e0a3830",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-11T20:25:33Z",
+      "side": 1,
+      "message": "See other comment, this was done on advice of the styleguide.  The others will be changed later.",
+      "parentUuid": "ff80b3ab_729c4826",
+      "range": {
+        "startLine": 235,
+        "startChar": 21,
+        "endLine": 235,
+        "endChar": 32
+      },
+      "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
