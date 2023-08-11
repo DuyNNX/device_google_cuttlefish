@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aee17a5_d09b4c08",
+        "filename": "common/libs/utils/rust/vsock_connection/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-11T17:41:48Z",
+      "side": 1,
+      "message": "I\u0027m curious: Why mess with the unsafeness of linking with C++ instead of using `external/rust/crates/vsock`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "babe096aa7ba96cc8e76077fdb3cad665f721c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
