@@ -16,6 +16,24 @@
       "message": "I\u0027m curious why it can\u0027t apply to arm.",
       "revId": "b782345e4045ccf19879434d57b8a510b56f233d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07616e82_fde6e92b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-08-11T17:23:58Z",
+      "side": 1,
+      "message": "The arm server doesn\u0027t kill the cvd server process and it is still running/using old cvd server. And we have an issue in cvd server before.\nBut in x86_64 machines, the container/VM kill cvd server process. Therefore, every time the test starts with new cvd server process.",
+      "parentUuid": "a9f6fbdf_a8562c84",
+      "revId": "b782345e4045ccf19879434d57b8a510b56f233d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
