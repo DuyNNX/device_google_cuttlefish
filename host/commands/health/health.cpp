@@ -28,7 +28,7 @@ std::string GetControlSocketPath(const cuttlefish::CuttlefishConfig& config) {
       "crosvm_control.sock");
 }
 
-static constexpr char kUsageMessage[] =
+std::string USAGE_MESSAGE =
     "<key> [value]\n"
     "Excluding the value will enumerate the possible values to set\n"
     "\n"
@@ -74,13 +74,13 @@ int aconline() {
 }
 
 int usage() {
-  std::cout << "health " << kUsageMessage;
+  std::cout << "health " << USAGE_MESSAGE;
   return 1;
 }
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
-  gflags::SetUsageMessage(kUsageMessage);
+  gflags::SetUsageMessage(USAGE_MESSAGE);
 
   auto config = cuttlefish::CuttlefishConfig::Get();
   if (!config) {
