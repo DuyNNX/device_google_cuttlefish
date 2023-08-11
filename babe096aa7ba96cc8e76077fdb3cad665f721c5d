@@ -22,6 +22,30 @@
       },
       "revId": "babe096aa7ba96cc8e76077fdb3cad665f721c5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5dbb5d_a1f65667",
+        "filename": "common/libs/utils/rust/vsock_connection/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-11T18:04:55Z",
+      "side": 1,
+      "message": "I didn\u0027t see any examples of that crate being used on Android when I first looked and I wasn\u0027t sure how well tested it was (and this is my somewhat first contact with Rust, honestly). What we needed here in CF was simple enough that it looked like a simple binding from the C++ code (which is currently used and exercised) would be sufficient, so I just went with that.\n\nIn any case this is going away eventually as we\u0027ll change the CF Lights stack to use a virtio_console in the near future. I only learned today that this would be preferable, but we decided to finish the implementation first and do the transition later.\n\nI hope this makes sense.",
+      "parentUuid": "1aee17a5_d09b4c08",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "babe096aa7ba96cc8e76077fdb3cad665f721c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
