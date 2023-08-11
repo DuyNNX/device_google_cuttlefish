@@ -93,6 +93,30 @@
       },
       "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d56fff3_7557b8d4",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-11T23:47:38Z",
+      "side": 1,
+      "message": "From our chat conversation, this is an ugly yet workable solution for now.",
+      "parentUuid": "5ebd1996_0cff268c",
+      "range": {
+        "startLine": 235,
+        "startChar": 34,
+        "endLine": 235,
+        "endChar": 39
+      },
+      "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
