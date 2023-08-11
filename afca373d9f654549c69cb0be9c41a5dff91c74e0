@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc64aec_95a773de",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-11T16:34:37Z",
+      "side": 1,
+      "message": "Can we run some verification runs? Because I think this change cannot be a problem. Here I\u0027m just adding a flag which will be used in the next CLs, so this CL isn\u0027t changing any logic.",
+      "revId": "afca373d9f654549c69cb0be9c41a5dff91c74e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
