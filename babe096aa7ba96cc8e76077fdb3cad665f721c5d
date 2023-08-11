@@ -46,6 +46,30 @@
       },
       "revId": "babe096aa7ba96cc8e76077fdb3cad665f721c5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1384e6d2_8450a58b",
+        "filename": "common/libs/utils/rust/vsock_connection/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-11T19:10:28Z",
+      "side": 1,
+      "message": "SG\nTo be clear: using the crate is my personal preference, not the oficial recommendation (if there is one, idk). That\u0027s why I approved the cl anyways.",
+      "parentUuid": "3e5dbb5d_a1f65667",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "babe096aa7ba96cc8e76077fdb3cad665f721c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
