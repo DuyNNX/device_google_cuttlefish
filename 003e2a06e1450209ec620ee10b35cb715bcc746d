@@ -22,6 +22,30 @@
       },
       "revId": "003e2a06e1450209ec620ee10b35cb715bcc746d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f2311d_41de437f",
+        "filename": "shared/sepolicy/vendor/hal_light_cuttlefish.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-11T18:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e4e9fa_e164b93d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 121
+      },
+      "revId": "003e2a06e1450209ec620ee10b35cb715bcc746d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
