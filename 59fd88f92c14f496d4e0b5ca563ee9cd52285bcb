@@ -39,6 +39,30 @@
       },
       "revId": "59fd88f92c14f496d4e0b5ca563ee9cd52285bcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7c171b_2271786b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-11T18:56:55Z",
+      "side": 1,
+      "message": "I think even in the future if the `--resume` is `false` by default, `--snapshot_path\u003d\u003csomething\u003e` should enforce the `resume` flag to be true.\n\nI agree that if the user set `--resume\u003dfalse` and `--snapshot_path\u003d\u003csomething\u003e`, the execution should fail. In summary, I think we need both -- your suggestion and the new piece of codes.",
+      "parentUuid": "a1792083_20d0db87",
+      "range": {
+        "startLine": 454,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 3
+      },
+      "revId": "59fd88f92c14f496d4e0b5ca563ee9cd52285bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
