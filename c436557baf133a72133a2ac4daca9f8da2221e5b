@@ -16,6 +16,24 @@
       "message": "Why do we need a separate lunch target for PRODUCT_PAGE_SIZE_AGNOSTIC? Why can\u0027t we just always enable this flag?",
       "revId": "c436557baf133a72133a2ac4daca9f8da2221e5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f836e90a_3f425198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-08-11T05:56:56Z",
+      "side": 1,
+      "message": "In AOSP, we will support to types of targets:\n\n- 4k targets. (will use the macro PAGE_SIZE)\n- page size agnostic targets (will use getauxval() to get the page size)\n\nThis allows to identify and fix any possible regression when we get the page size dynamically.",
+      "parentUuid": "fe31a1d2_2ee2f040",
+      "revId": "c436557baf133a72133a2ac4daca9f8da2221e5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
