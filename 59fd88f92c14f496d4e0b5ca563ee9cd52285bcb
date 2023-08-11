@@ -87,6 +87,30 @@
       },
       "revId": "59fd88f92c14f496d4e0b5ca563ee9cd52285bcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de0a4cc_8786f131",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-11T20:03:51Z",
+      "side": 1,
+      "message": "\u003e even in the future if the `--resume` is `false` by default\n\nSounds like go/yagni ([wiki](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it)), but I\u0027ll leave it up to you.",
+      "parentUuid": "05b4c178_d3fb37e0",
+      "range": {
+        "startLine": 454,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 3
+      },
+      "revId": "59fd88f92c14f496d4e0b5ca563ee9cd52285bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
