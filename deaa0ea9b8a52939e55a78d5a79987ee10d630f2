@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe077ed_061e3075",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-11T19:06:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this variable needs to be a reference to an object on the heap. `std::map`\u0027s internals already include well-managed references to the heap as needed so it\u0027s simpler to just declare it as\n```\nstatic const std::map\u003cstd::string, Json::ValueType\u003e kMetricsMap{...};\n```",
+      "range": {
+        "startLine": 235,
+        "startChar": 34,
+        "endLine": 235,
+        "endChar": 39
+      },
+      "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff80b3ab_729c4826",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-11T19:06:15Z",
+      "side": 1,
+      "message": "This variable should be with the rest of the maps in the anonymous namespace.",
+      "range": {
+        "startLine": 235,
+        "startChar": 21,
+        "endLine": 235,
+        "endChar": 32
+      },
+      "revId": "deaa0ea9b8a52939e55a78d5a79987ee10d630f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
