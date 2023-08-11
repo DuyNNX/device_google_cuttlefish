@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e4e9fa_e164b93d",
+        "filename": "shared/sepolicy/vendor/hal_light_cuttlefish.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-08-11T17:05:25Z",
+      "side": 1,
+      "message": "public/global_macros:define(`rw_socket_perms_no_ioctl\u0027, `{ read getattr write setattr lock append bind connect getopt setopt shutdown map }\u0027)\n\npublic/global_macros:define(`create_socket_perms_no_ioctl\u0027, `{ create rw_socket_perms_no_ioctl }\u0027)\n\nPlease use \"create_socket_perms_no_ioctl listen accept\" instead.\n\nThis will grant \"setattr lock append connect setopt map\" as well, but that looks reasonable for a socket.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 121
+      },
+      "revId": "003e2a06e1450209ec620ee10b35cb715bcc746d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
