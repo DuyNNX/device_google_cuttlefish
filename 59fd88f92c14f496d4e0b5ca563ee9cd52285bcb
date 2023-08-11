@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00908872_84798fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-11T00:13:29Z",
+      "side": 1,
+      "message": "restore will be done by:\n`cvd_internal_start --snapshot_path\u003d\u003cpath to all the snapshot-files directory\u003e`\n\n`cvd snapshot restore` will be discarded for now. In the future, `cvd` will remember the command line argument, the instance ID, the runtime file location, etc, in the snapshot directory, and `cvd snapshot restore` will compose the `cvd start --snapshot_path \u003cmore argument\u003e` command from the snapshot directory/file.\n\nThis CL only adds the flag itself. As `--resume` should be always true if `snapshot` is used, the default value of the flag is overridden.",
+      "revId": "59fd88f92c14f496d4e0b5ca563ee9cd52285bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
