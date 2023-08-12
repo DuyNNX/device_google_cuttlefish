@@ -46,6 +46,30 @@
       },
       "revId": "5c074f34fa1913eac7386b511784b6dd12accc19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382f6944_e861da04",
+        "filename": "host/commands/assemble_cvd/ramdisk_modules.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-08-12T01:15:16Z",
+      "side": 0,
+      "message": "sure",
+      "parentUuid": "e9d0523e_3edd894a",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "5c074f34fa1913eac7386b511784b6dd12accc19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
