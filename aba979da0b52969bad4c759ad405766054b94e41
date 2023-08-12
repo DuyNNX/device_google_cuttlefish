@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36287c52_13ff52ca",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-12T00:11:39Z",
+      "side": 0,
+      "message": "Removed because `args` is never referenced again after it is used to grab the config path.",
+      "revId": "aba979da0b52969bad4c759ad405766054b94e41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
