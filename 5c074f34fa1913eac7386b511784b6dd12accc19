@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119c4cd1_ab96010a",
+        "filename": "host/commands/assemble_cvd/ramdisk_modules.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-08-12T00:09:55Z",
+      "side": 0,
+      "message": "Type type of this static variable is const char*[], which has trivial destructor. So, according to the link you posted,\n\n```\n Therefore, we only allow objects with static storage duration if they are trivially destructible.\n ```\n \nThis RAMDISK_MODULES is stored in a separate headers so that it can be easily parsed by other tools. @rammuthiah might remember more details.",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "5c074f34fa1913eac7386b511784b6dd12accc19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
