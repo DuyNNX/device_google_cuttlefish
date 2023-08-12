@@ -22,6 +22,30 @@
       },
       "revId": "5c074f34fa1913eac7386b511784b6dd12accc19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d0523e_3edd894a",
+        "filename": "host/commands/assemble_cvd/ramdisk_modules.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-12T01:10:37Z",
+      "side": 0,
+      "message": "```\nstatic const auto ramdisk_modules_allow_list \u003d\n      std::set\u003cstd::string\u003e(RAMDISK_MODULES.begin(), RAMDISK_MODULES.end());\n```\nin `GetRamdiskModules` is the variable with a static lifetime and a non-trivial destructor.\n\n\u003e Can easily be parsed by other tools\n\nSounds like go/yagni until those tools exist.",
+      "parentUuid": "119c4cd1_ab96010a",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "5c074f34fa1913eac7386b511784b6dd12accc19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
