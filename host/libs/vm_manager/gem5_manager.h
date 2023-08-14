@@ -52,7 +52,7 @@ class Gem5Manager : public VmManager {
   Arch arch_;
 };
 
-const std::string fs_header = R"CPP_STR_END(import argparse
+inline constexpr char kFsHeader[] = R"CPP_STR_END(import argparse
 import devices
 import os
 import shutil
@@ -68,7 +68,7 @@ from common.cores.arm import HPI
 m5.util.addToPath('../..')
 )CPP_STR_END";
 
-const std::string fs_mem_pci = R"CPP_STR_END(
+inline constexpr char kFsMemPci[] = R"CPP_STR_END(
   MemConfig.config_mem(args, root.system)
 
   pci_devices = []
@@ -99,7 +99,7 @@ const std::string fs_mem_pci = R"CPP_STR_END(
   root.system.connect()
 )CPP_STR_END";
 
-const std::string fs_kernel_cmd = R"CPP_STR_END(
+inline constexpr char kFsKernelCmd[] = R"CPP_STR_END(
   kernel_cmd = [
     "lpj=19988480",
     "norandmaps",
@@ -142,7 +142,7 @@ const std::string fs_kernel_cmd = R"CPP_STR_END(
   sys.exit(event.getCode())
 )CPP_STR_END";
 
-const std::string fs_exe_main = R"CPP_STR_END(
+inline constexpr char kFsExeMain[] = R"CPP_STR_END(
 if __name__ == "__m5_main__":
   main()
 )CPP_STR_END";

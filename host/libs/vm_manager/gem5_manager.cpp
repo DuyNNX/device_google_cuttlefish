@@ -76,7 +76,7 @@ void GenerateGem5File(const CuttlefishConfig& config,
   std::string fs_path = instance.gem5_binary_dir() +
                         "/configs/example/arm/starter_fs.py";
   std::ofstream starter_fs_ofstream(fs_path.c_str());
-  starter_fs_ofstream << fs_header << "\n";
+  starter_fs_ofstream << kFsHeader << "\n";
 
   // global vars in python
   starter_fs_ofstream << "default_disk = 'linaro-minimal-aarch64.img'\n";
@@ -101,7 +101,7 @@ void GenerateGem5File(const CuttlefishConfig& config,
   starter_fs_ofstream << "  root.system = devices.SimpleSystem(has_caches, args.mem_size, mem_mode=mem_mode, workload=ArmFsLinux(object_file=SysPaths.binary(\"" << config.assembly_dir() << "/kernel\")))\n";
 
   // mem config and pci instantiate
-  starter_fs_ofstream << fs_mem_pci;
+  starter_fs_ofstream << kFsMemPci;
 
   // system settings
   starter_fs_ofstream << "  root.system.cpu_cluster = [devices.CpuCluster(root.system, " << num_cores << ", \"" << cpu_freq << "\", \"1.0V\", " << cpu_class << ", " << l1_icache_class << ", " << l1_dcache_class << ", " << walk_cache_class << ", " << l2_Cache_class << ")]\n";
@@ -113,10 +113,10 @@ void GenerateGem5File(const CuttlefishConfig& config,
   starter_fs_ofstream << "  root_dir = \"" << StringFromEnv("HOME", ".") << "\"\n";
 
   //kernel cmd
-  starter_fs_ofstream << fs_kernel_cmd << "\n";
+  starter_fs_ofstream << kFsKernelCmd << "\n";
 
   // execute main
-  starter_fs_ofstream << fs_exe_main << "\n";
+  starter_fs_ofstream << kFsExeMain << "\n";
 }
 
 }  // namespace
