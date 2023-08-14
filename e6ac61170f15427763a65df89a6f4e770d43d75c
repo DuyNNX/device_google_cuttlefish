@@ -371,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b55390f_e99bea77",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T15:18:43Z",
+      "side": 1,
+      "message": "I think this one is more about type names. For example if you create some custom hash map implementation which behave the same way as stl\u0027s hash map, it\u0027s better to name your class `better_unordered_map` (following STL name convention) rather then `BetterUnorderedMap` (following Google name convention).\n\nHere we need to follow default Google code convention even if we use types from STL or STL like ones because the objects (acc_xyz, mgn_xyz, etc) are the part of the `SensorsSimulator` which is part of Google CF codebase.",
+      "parentUuid": "27b6ce13_55b99ae7",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a264115_64197da9",
         "filename": "host/frontend/webrtc/sensors_simulator.h",
         "patchSetId": 6
