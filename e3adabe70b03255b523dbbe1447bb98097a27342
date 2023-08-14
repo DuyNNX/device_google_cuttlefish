@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9046eeea_2a0a2ae3",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4252361e_82ce6af9",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2d48804_63fc7bc5",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678a2241_d4f09e62",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "659afdd9_b81f97ef",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34759633_42e49dff",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-08-14T16:51:42Z",
       "side": 1,
       "message": "You can make this check in the very beginning of the function to be more efficient.",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ce11a1_1539b0c9",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34759633_42e49dff",
       "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "385bd0b5_c9e63c41",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "819fe4c5_220abe40",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd6ac0a7_f9f2a3a7",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-08-14T16:51:42Z",
       "side": 1,
       "message": "Please follow constructor initializer formatting rules:\n\nhttps://google.github.io/styleguide/cppguide.html#Constructor_Initializer_Lists",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661412d6_02d3b900",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bd6ac0a7_f9f2a3a7",
       "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +210,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc99268_b1355581",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea8c9411_1960e2e9",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ce8e1f_20cf220f",
@@ -133,6 +241,24 @@
       "writtenOn": "2023-08-14T16:51:42Z",
       "side": 1,
       "message": "`std::chrono::time_point\u003cstd::chrono::high_resolution_clock\u003e` feels too long, let\u0027s use `auto` to simplify a little?",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df36cf31_98d306e4",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0ce8e1f_20cf220f",
       "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -154,6 +280,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5522ee4_3595a4f8",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0bf88534_8fd9dadf",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c833a45_835dc75a",
@@ -167,6 +311,24 @@
       "writtenOn": "2023-08-14T16:51:42Z",
       "side": 1,
       "message": "If you move argument to the next line make sure it\u0027s matched with the opened bracket. For example here it need to be:\n\n```\ngyro_xyz_ \u003d calculateGyroscope(time_dif, prior_rotation_matrix_,\n                               current_rotation_matrix_);\n```\n\nPlease make sure it\u0027s fixed everywhere on new added code on this CL.",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53e2fad_73a5759d",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T17:44:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c833a45_835dc75a",
       "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
