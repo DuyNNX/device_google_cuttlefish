@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4252361e_82ce6af9",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "We should be able to use `Eigen::AngleAxisd(...)` to build rotation matrix.\n\n```\n// Create rotation matrices for each Euler angle\nEigen::Matrix3d rx \u003d Eigen::AngleAxisd(x, Eigen::Vector3d::UnitX());\nEigen::Matrix3d ry \u003d Eigen::AngleAxisd(y, Eigen::Vector3d::UnitY());\nEigen::Matrix3d rz \u003d Eigen::AngleAxisd(z, Eigen::Vector3d::UnitZ());\n\nreturn rz * ry * rx;\n```\n\nCan you please give it a try?",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d48804_63fc7bc5",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "`time_dif` -\u003e `time_diff` and let\u0027s continue using `std::chrono::duration\u003cdouble\u003e` to keep it clear which type of time we\u0027re working with.",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659afdd9_b81f97ef",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "This type of arguments formatting:\n\n```\nstatic Eigen::Vector3d calculateGyroscope(double time_dif,\n                                          Eigen::Matrix3d prior_rotation_matrix,\n                                          Eigen::Matrix3d current_rotation_matrix)\n```\n\nis preferable over:\n\n```\nstatic Eigen::Vector3d calculateGyroscope(\n    double time_dif,\n    Eigen::Matrix3d prior_rotation_matrix,\n    Eigen::Matrix3d)\n```\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Declarations_and_Definitions\n\nCan you check and fix it everywhere on new-added code?",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34759633_42e49dff",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "You can make this check in the very beginning of the function to be more efficient.",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819fe4c5_220abe40",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "Why do we need this condition? `time_diff` shouldn\u0027t be 0 since we checked it above, so can we replace the whole cycle with something like:\n\n```\ngyro /\u003d time_diff;\n```",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6ac0a7_f9f2a3a7",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "Please follow constructor initializer formatting rules:\n\nhttps://google.github.io/styleguide/cppguide.html#Constructor_Initializer_Lists",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8c9411_1960e2e9",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "I think `prior_rotation_matrix_` is fully zeroed by default, so I guess we don\u0027t need to have that statement and can have empty constructor body like: `{}`",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ce8e1f_20cf220f",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "`std::chrono::time_point\u003cstd::chrono::high_resolution_clock\u003e` feels too long, let\u0027s use `auto` to simplify a little?",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf88534_8fd9dadf",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "don\u0027t need these brackets",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c833a45_835dc75a",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T16:51:42Z",
+      "side": 1,
+      "message": "If you move argument to the next line make sure it\u0027s matched with the opened bracket. For example here it need to be:\n\n```\ngyro_xyz_ \u003d calculateGyroscope(time_dif, prior_rotation_matrix_,\n                               current_rotation_matrix_);\n```\n\nPlease make sure it\u0027s fixed everywhere on new added code on this CL.",
+      "revId": "e3adabe70b03255b523dbbe1447bb98097a27342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
