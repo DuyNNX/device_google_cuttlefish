@@ -387,6 +387,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabc6db8_3fe616d7",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:47:53Z",
+      "side": 1,
+      "message": "Understood, thank you for clarifying.",
+      "parentUuid": "6b55390f_e99bea77",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a264115_64197da9",
