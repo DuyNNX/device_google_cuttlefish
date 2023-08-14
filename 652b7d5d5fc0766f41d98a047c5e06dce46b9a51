@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13f774bb_8ae8c355",
+        "filename": "host/commands/assemble_cvd/clean.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-14T09:34:17Z",
+      "side": 1,
+      "message": "Changed to merge multiple parameters into one std::vector\u003cstd::string\u003e.",
+      "parentUuid": "1b3348b3_988e3417",
+      "range": {
+        "startLine": 108,
+        "startChar": 29,
+        "endLine": 110,
+        "endChar": 80
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04bd414b_ec58318c",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 14
@@ -60,6 +84,30 @@
       "writtenOn": "2023-08-03T15:13:01Z",
       "side": 1,
       "message": "is it okay to make it fixed value?",
+      "range": {
+        "startLine": 1145,
+        "startChar": 49,
+        "endLine": 1145,
+        "endChar": 53
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8217b5f9_980b0b4a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-14T09:34:17Z",
+      "side": 1,
+      "message": "It seems like its okay to use fixed value because previously it represents the start number of mac_prefix increased by instance number. Possible max mac prefix is 5554 + max station number of wmediumd and this would be larger than 5554 + instance_num.",
+      "parentUuid": "38f2037e_871a450f",
       "range": {
         "startLine": 1145,
         "startChar": 49,
@@ -117,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1e0b32_ba934021",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-14T09:34:17Z",
+      "side": 1,
+      "message": "Merged two CLs into a topic.",
+      "parentUuid": "1baf6353_7a0c8634",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 78
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93643695_41506e2d",
@@ -130,6 +202,30 @@
       "writtenOn": "2023-08-03T22:06:04Z",
       "side": 1,
       "message": "For `environments_uds_dir` it makes sense to keep unix domain in `/tmp` to have a smaller path length, but is `environments_dir()` being used for data files? That seems preferable to keep together with the other `cuttlefish_runtime` files.",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 52
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c46257_bc7b890d",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-14T09:34:17Z",
+      "side": 1,
+      "message": "Environment-wide unix domain sockets like wmediumd socket(`vhost_user_mac80211`, `wmediumd_api_server`) are under environments_dir(). So I think it would be nice to place it under short path like `/tmp`.",
+      "parentUuid": "93643695_41506e2d",
       "range": {
         "startLine": 568,
         "startChar": 2,
