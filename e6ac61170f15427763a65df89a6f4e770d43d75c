@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02371243_8f66038d",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-14T12:47:18Z",
+      "side": 1,
+      "message": "Actually can we just have `return rz * ry * rx`?",
+      "parentUuid": "81adb337_f172471a",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "872feae1_21da8404",
         "filename": "host/frontend/webrtc/sensors_simulator.cpp",
         "patchSetId": 6
