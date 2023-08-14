@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe632ff_92c10f29",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59c6eb11_9d2d590e",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dea545d8_90f6b011",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35db71b2_355287cd",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dea545d8_90f6b011",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beeb90e7_b82a0523",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-14T12:45:02Z",
       "side": 1,
       "message": "1 more space to indention here to match declarations from above",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59895b3_cbcd07e0",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "beeb90e7_b82a0523",
       "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -87,6 +141,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c352b9de_ca53bb6f",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "sure, brackets added to enforce a certain order of matrix multiplication.",
+      "parentUuid": "02371243_8f66038d",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "872feae1_21da8404",
@@ -100,6 +172,24 @@
       "writtenOn": "2023-08-14T12:45:02Z",
       "side": 1,
       "message": "I guess, wrong indention here",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c02ec9_48e185af",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "872feae1_21da8404",
       "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2826e39a_d8951bff",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41ab3143_c5052a8f",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "868a07cd_9df63b7c",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-08-14T12:45:02Z",
       "side": 1,
       "message": "Let\u0027s split as for https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67401cd7_abd6bbb2",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "868a07cd_9df63b7c",
       "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -155,6 +281,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21280ee_57accf1d",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Ah nope I didn\u0027t know that\u0027s the convention, moved to cpp.",
+      "parentUuid": "27ff52cc_8be06672",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39047439_04739eb2",
@@ -168,6 +312,24 @@
       "writtenOn": "2023-08-14T12:45:02Z",
       "side": 1,
       "message": "Don\u0027t need to explicitly declare empty destructor. Compiler will generate a default one.",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404a29eb_7fcf7f0e",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39047439_04739eb2",
       "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -191,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27b6ce13_55b99ae7",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Aren\u0027t they considered as STL-like entities? STL-like since they\u0027re sort of a substitute to the STL vector.\nhttps://google.github.io/styleguide/cppguide.html#Exceptions_to_Naming_Rules",
+      "parentUuid": "629274c6_f258dff5",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a264115_64197da9",
         "filename": "host/frontend/webrtc/sensors_simulator.h",
         "patchSetId": 6
@@ -202,6 +382,24 @@
       "writtenOn": "2023-08-14T12:45:02Z",
       "side": 1,
       "message": "To make it clearer that we store some time point we can use `std::chrono::time_point` type, so then we will be able to get the precise double diff in seconds like this:\n\n```\nauto start \u003d std::chrono::high_resolution_clock::now();\n// something is going on\nauto end \u003d std::chrono::high_resolution_clock::now();\nstd::chrono::duration\u003cdouble\u003e duration \u003d end - start;\ndouble duration_seconds \u003d duration.count();\n```\n\nAlso, I have a feeling that the name \u0027timestamp\u0027 isn\u0027t giving us the information what this variable is needed for. Can we rename it to something like: `time_last_event_received_`? What do you think?",
+      "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042b9642_f6e97a8e",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-14T15:08:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5a264115_64197da9",
       "revId": "e6ac61170f15427763a65df89a6f4e770d43d75c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
