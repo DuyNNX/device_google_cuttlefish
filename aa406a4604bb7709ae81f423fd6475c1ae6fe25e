@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68aacd1_71a11575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345812
+      },
+      "writtenOn": "2023-08-14T03:26:18Z",
+      "side": 1,
+      "message": "Build failure is fixed with this revert CL.",
+      "revId": "aa406a4604bb7709ae81f423fd6475c1ae6fe25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
