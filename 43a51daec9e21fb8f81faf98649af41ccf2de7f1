@@ -16,6 +16,24 @@
       "message": "Thanks for taking a look, Andrew.\n\nWhat specifically do you believe is killing thread-safety for the underlying C++ object here? I would expect this to be Sync after https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2704719 .",
       "revId": "43a51daec9e21fb8f81faf98649af41ccf2de7f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32878814_e501ae86",
+        "filename": "common/libs/utils/rust/vsock_connection/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-08-14T19:55:11Z",
+      "side": 0,
+      "message": "`VsockServerConnection::Connect` and `VsockServerConnection::ServerShutdown` access `server_fd_` without any synchronisation.\n\nYou wrap it in a `Mutex` in `VsockServer` anyway, which is the right thing to do, and a `Mutex\u003cVsockServerConnection\u003e` is `Sync` as long as `VsockServerConnection` is `Send`.",
+      "parentUuid": "53cd2641_d5d4eafb",
+      "revId": "43a51daec9e21fb8f81faf98649af41ccf2de7f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
