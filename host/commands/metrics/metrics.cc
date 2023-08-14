@@ -70,7 +70,7 @@ int main(int argc, char** argv) {
     LOG(ERROR) << "metrics host_receiver failed to init";
     return cuttlefish::MetricsExitCodes::kMetricsError;
   }
-  LOG(INFO) << "Metrics started";
+  LOG(INFO) << "Metrics started, test567 v9";
   host_receiver.Join();
   return cuttlefish::MetricsExitCodes::kMetricsError;
 }

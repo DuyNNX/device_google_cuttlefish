@@ -50,10 +50,17 @@ MetricsHostReceiver::MetricsHostReceiver(
 MetricsHostReceiver::~MetricsHostReceiver() {}
 
 void MetricsHostReceiver::ServerLoop() {
+  LOG(INFO) << "test567, ServerLoop()";
   auto msg_queue = cuttlefish::SysVMessageQueue::Create("cuttlefish_ipc", 'a');
   if (msg_queue == NULL) {
     LOG(FATAL) << "create: failed to create cuttlefish_ipc";
   }
+
+#if defined(SYS_msgrcv)
+  LOG(INFO) << "test567, defined SYS_msgrcv";
+#else
+  LOG(INFO) << "test567, NO defined SYS_msgrcv";
+#endif
 
   struct msg_buffer msg = {0, {0}};
   while (1) {
@@ -61,16 +68,21 @@ void MetricsHostReceiver::ServerLoop() {
     if (rc == -1) {
       LOG(FATAL) << "receive: failed to receive any messages";
     }
+    long mesg_type = msg.mesg_type;
     std::string text(msg.mesg_text);
-    LOG(INFO) << "Metrics host received: " << text;
+    LOG(INFO) << "Metrics host received: " << text << ", type: " << mesg_type;
     auto hostDev = cuttlefish::CuttlefishLogEvent::CUTTLEFISH_DEVICE_TYPE_HOST;
     if (text == "VMStart") {
+      LOG(INFO) << "test567, VMStart";
       rc = Clearcut::SendVMStart(hostDev);
     } else if (text == "VMStop") {
+      LOG(INFO) << "test567, VMStop";
       rc = Clearcut::SendVMStop(hostDev);
     } else if (text == "DeviceBoot") {
+      LOG(INFO) << "test567, DeviceBoot";
       rc = Clearcut::SendDeviceBoot(hostDev);
     } else if (text == "LockScreen") {
+      LOG(INFO) << "test567, LockScreen";
       rc = Clearcut::SendLockScreen(hostDev);
     }
     if (rc != MetricsExitCodes::kSuccess) {

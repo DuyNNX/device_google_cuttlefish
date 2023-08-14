@@ -42,6 +42,7 @@ MetricsReceiver::MetricsReceiver() {}
 MetricsReceiver::~MetricsReceiver() {}
 
 void MetricsReceiver::SendHelper(const std::string &message) {
+  LOG(INFO) << "test567, metrics_receiver.cc, MetricsReceiver::SendHelper, message: " << message;
   auto msg_queue = SysVMessageQueue::Create("cuttlefish_ipc", 'a', false);
   if (msg_queue == NULL) {
     LOG(FATAL) << "Create: failed to create cuttlefish_ipc";

@@ -184,6 +184,7 @@ size_t curl_out_writer([[maybe_unused]] char* response, size_t size,
 }
 
 MetricsExitCodes postReq(std::string output, metrics::ClearcutServer server) {
+  LOG(INFO) << "test567, postReq, output: " << output;
   const char *clearcut_scheme, *clearcut_host, *clearcut_path, *clearcut_port;
   switch (server) {
     case metrics::kLocal:
@@ -229,16 +230,25 @@ MetricsExitCodes postReq(std::string output, metrics::ClearcutServer server) {
     LOG(ERROR) << "failed to set url CURLUPART_PORT";
     return cuttlefish::kMetricsError;
   }
+
+  LOG(INFO) << "test567, postReq, clearcut_scheme: " << clearcut_scheme << ", clearcut_host: " << clearcut_host << ", clearcut_path: " << clearcut_path << ", clearcut_port: " << clearcut_port;
+
   curl_global_init(CURL_GLOBAL_ALL);
   CURL* curl = curl_easy_init();
   if (curl) {
+    LOG(INFO) << "test567, curl is not null";
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, &curl_out_writer);
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
     curl_easy_setopt(curl, CURLOPT_CURLU, url);
     curl_easy_setopt(curl, CURLOPT_POSTFIELDS, output.c_str());
     CURLcode rc = curl_easy_perform(curl);
     long http_code = 0;
+
+    //LOG(INFO) << "test567, scheme: " << std::string(*curl->scheme);
+    LOG(INFO) << "test567, curl_easy_perform(, CURLE_ABORTED_BY_CALLBACK: " << CURLE_ABORTED_BY_CALLBACK << ", rc: " << rc;
+
     curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
+    LOG(INFO) << "test567, curl_easy_getinfo, CURLINFO_RESPONSE_CODE: " << CURLINFO_RESPONSE_CODE << ", http_code: " << http_code;
     if (http_code == 200 && rc != CURLE_ABORTED_BY_CALLBACK) {
       LOG(INFO) << "Metrics posted to ClearCut";
     } else {
@@ -251,6 +261,8 @@ MetricsExitCodes postReq(std::string output, metrics::ClearcutServer server) {
       return cuttlefish::kMetricsError;
     }
     curl_easy_cleanup(curl);
+  } else {
+    LOG(INFO) << "test567, curl is null";
   }
   curl_url_cleanup(url);
   curl_global_cleanup();

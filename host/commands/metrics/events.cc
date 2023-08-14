@@ -107,6 +107,7 @@ std::unique_ptr<LogRequest> buildLogRequest(
 
 int Clearcut::SendEvent(cuttlefish::CuttlefishLogEvent::DeviceType device_type,
                         cuttlefish::MetricsEvent::EventType event_type) {
+  LOG(INFO) << "test567, SendEvent";
   uint64_t now_ms = metrics::epochTimeMs();
 
   auto cfEvent = buildCFLogEvent(now_ms, device_type);
