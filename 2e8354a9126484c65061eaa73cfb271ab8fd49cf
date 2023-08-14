@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9be921d_638d29d0",
+        "filename": "common/libs/utils/rust/vsock_connection/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-08-14T12:41:06Z",
+      "side": 1,
+      "message": "How do you know that `VsockServerConnection` is actually safe to move between threads, and to use from multiple threads at once? Add a safety comment explaining each.",
+      "revId": "2e8354a9126484c65061eaa73cfb271ab8fd49cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
