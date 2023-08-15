@@ -16,6 +16,24 @@
       "message": "Not enough indention here",
       "revId": "effedf4ef7a887af8a48157a8b5db10f58251d7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dad9b53_ee173b66",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-15T13:37:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22243e8b_51adb618",
+      "revId": "effedf4ef7a887af8a48157a8b5db10f58251d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
