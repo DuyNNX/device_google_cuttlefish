@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6685546_e2a60bfe",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-15T21:59:54Z",
+      "side": 1,
+      "message": "Considering every caller uses `.value_or(\"\")`, maybe worth accepting a `std::function\u003cstd::optional\u003cstd::string\u003e(...)\u003e` instead and calling `.value_or(\"\")` here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ba031d_eac5c150",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-15T21:59:54Z",
+      "side": 1,
+      "message": "After aosp/2633743 is the distinction here relevant? `fetch_cvd` isn\u0027t supposed to do anything with no builds to download.",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 3
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e7e7f8_05cfe581",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-15T21:59:54Z",
+      "side": 1,
+      "message": "The CL description writes\n\n\u003e this vector is wrapped with a `std::optional` because there are cases where a fetch will not be necessary. We could have theoretically relied on on the `Result` or an empty vector to signal that, but this makes the case explicit and umambiguous.\n\nThere are quite a few types of outcome here:\n\n1. Failed `Result`\n2. Empty `optional`\n3. Empty `vector`\n4. Non-empty `vector`\n\nCan you please distinguish at least between what the distinction is between cases 2 and 3?\n\nI don\u0027t have a c++-specific reference, but go/java-practices/null.md#collection includes the text\n\n\u003e While Optional is often preferred to nullable, it should similarly be avoided in favor of empty collections.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef7c2fe_1e59adcc",
+        "filename": "host/commands/cvd/parser/load_configs_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-15T21:59:54Z",
+      "side": 1,
+      "message": "The CL description writes\n\n\u003e this vector is wrapped with a `std::optional` because there are cases where a fetch will not be necessary. We could have theoretically relied on on the `Result` or an empty vector to signal that, but this makes the case explicit and umambiguous.\n\nPlease include a comment here what the distinction is between \"empty vector\" and \"empty optional\".\n\nI don\u0027t have a c++-specific reference, but go/java-practices/null.md#collection includes the text\n\n\u003e While Optional is often preferred to nullable, it should similarly be avoided in favor of empty collections.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187a3549_012d7014",
+        "filename": "host/commands/cvd_load_tester/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-15T21:59:54Z",
+      "side": 1,
+      "message": "At this point with 3 `Result::ok()` checks, maybe the checks should happen once in `main()` allowing `CvdLoadParserMain` to return a `Result` and use `CF_EXPECT`.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
