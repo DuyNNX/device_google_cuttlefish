@@ -25,15 +25,16 @@
 #include <thread>
 #include <vector>
 
-#include <json/json.h>
-
 #include <android-base/logging.h>
+#include <android-base/parsedouble.h>
 #include <gflags/gflags.h>
+#include <json/json.h>
 
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_buf.h"
 #include "host/frontend/webrtc/adb_handler.h"
 #include "host/frontend/webrtc/bluetooth_handler.h"
+#include "host/frontend/webrtc/sensors_handler.h"
 #include "host/frontend/webrtc/gpx_locations_handler.h"
 #include "host/frontend/webrtc/kml_locations_handler.h"
 #include "host/frontend/webrtc/libdevice/camera_controller.h"
@@ -196,6 +197,33 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
   void OnBluetoothMessage(const uint8_t *msg, size_t size) override {
     bluetooth_handler_->handleMessage(msg, size);
   }
+
+  void OnSensorsChannelOpen(std::function<bool(const uint8_t *, size_t)>
+                                sensors_message_sender) override {
+    LOG(VERBOSE) << "Sensors channel open";
+    sensors_handler_.reset(new webrtc_streaming::SensorsHandler(sensors_message_sender));
+  }
+
+  void OnSensorsMessage(const uint8_t *msg, size_t size) override {
+    std::string msgstr(msg, msg + size);
+    std::vector<std::string> xyz = android::base::Split(msgstr, " ");
+
+    if (xyz.size() != 3) {
+      LOG(WARNING) << "Invalid rotation angles length , length = " << xyz.size();
+      return;
+    }
+
+    double x, y, z;
+    CHECK(android::base::ParseDouble(xyz.at(0), &x))
+        << "X rotation value must be a double";
+    CHECK(android::base::ParseDouble(xyz.at(1), &y))
+        << "Y rotation value must be a double";
+    CHECK(android::base::ParseDouble(xyz.at(2), &z))
+        << "Z rotation value must be a double";
+
+    sensors_handler_->HandleMessage(x, y, z);
+  }
+
   void OnLocationChannelOpen(std::function<bool(const uint8_t *, size_t)>
                                  location_message_sender) override {
     LOG(VERBOSE) << "Location channel open";
@@ -268,6 +296,7 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
   int kernel_log_subscription_id_ = -1;
   std::shared_ptr<webrtc_streaming::AdbHandler> adb_handler_;
   std::shared_ptr<webrtc_streaming::BluetoothHandler> bluetooth_handler_;
+  std::shared_ptr<webrtc_streaming::SensorsHandler> sensors_handler_;
   std::shared_ptr<webrtc_streaming::LocationHandler> location_handler_;
   std::shared_ptr<webrtc_streaming::KmlLocationsHandler> kml_locations_handler_;
   std::shared_ptr<webrtc_streaming::GpxLocationsHandler> gpx_locations_handler_;
