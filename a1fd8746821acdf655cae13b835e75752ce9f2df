@@ -124,6 +124,24 @@
       "parentUuid": "04a4014e_a8299e67",
       "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a55e90_0ac3c6bb",
+        "filename": "common/libs/utils/rust/vsock_connection/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-15T17:25:59Z",
+      "side": 1,
+      "message": "Done: https://android-review.git.corp.google.com/c/platform/prebuilts/rust/+/2710353",
+      "parentUuid": "63bfc2de_a27c3eb7",
+      "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
