@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8e54e1_9b68b806",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-15T21:41:52Z",
+      "side": 1,
+      "message": "Does one snapshot work across multiple devices in the multi-device case, or should this be a vector flag and be at the `InstanceConfig` level?",
+      "revId": "d2468f270884bd35a5c1fe7b243424313cdd2fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
