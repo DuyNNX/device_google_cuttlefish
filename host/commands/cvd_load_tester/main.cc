@@ -36,7 +36,8 @@ int CvdLoadParserMain(int argc, char** argv) {
     return 1;
   }
 
-  auto cvd_flags = cuttlefish::ParseCvdConfigs(*json_configs);
+  LoadDirectories load_directories;
+  auto cvd_flags = cuttlefish::ParseCvdConfigs(*json_configs, load_directories);
   if (!cvd_flags.ok()) {
     LOG(INFO) << "parsing json configs failed";
     return 1;
@@ -46,19 +47,20 @@ int CvdLoadParserMain(int argc, char** argv) {
     LOG(INFO) << parsed_launch_flag;
   }
 
-  LOG(INFO) << "credential_source = "
-            << cvd_flags->fetch_cvd_flags.credential_source.value_or("");
+  // TODO CJR: fix/improve this part based on the new logic
+  // LOG(INFO) << "credential_source = " <<
+  // cvd_flags->fetch_cvd_flags.credential_source.value_or("");
 
-  int i = 0;
-  for (const auto& parsed_fetch_instance_flag :
-       cvd_flags->fetch_cvd_flags.instances) {
-    LOG(INFO) << i << " -- "
-              << parsed_fetch_instance_flag.default_build.value_or("") << ","
-              << parsed_fetch_instance_flag.system_build.value_or("") << ","
-              << parsed_fetch_instance_flag.kernel_build.value_or("") << ","
-              << parsed_fetch_instance_flag.should_fetch;
-    i++;
-  }
+  // int i = 0;
+  // for (const auto& parsed_fetch_instance_flag :
+  // cvd_flags->fetch_cvd_flags.instances) {
+  //   LOG(INFO) << i << " -- "
+  //             << parsed_fetch_instance_flag.default_build.value_or("") << ","
+  //             << parsed_fetch_instance_flag.system_build.value_or("") << ","
+  //             << parsed_fetch_instance_flag.kernel_build.value_or("") << ","
+  //             << parsed_fetch_instance_flag.should_fetch;
+  //   i++;
+  // }
 
   return 0;
 }
