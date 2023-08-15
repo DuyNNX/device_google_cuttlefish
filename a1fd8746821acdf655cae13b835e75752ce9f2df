@@ -88,6 +88,24 @@
       "parentUuid": "13bf5992_d855605e",
       "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a4014e_a8299e67",
+        "filename": "common/libs/utils/rust/vsock_connection/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-15T17:15:02Z",
+      "side": 1,
+      "message": "Hey Matthew, I still got this error: https://paste.googleplex.com/6693918602166272?raw. I had to apply https://paste.googleplex.com/5093623438770176?raw to fix it.\n\nI don\u0027t see the rust_sysroot_defaults you pointed me to applied to any of these libraries, and I guess this is because these are their *.rust_toolchain variants instead of the *.rust_sysroot one?\n\nLet me know if I should send my fix out to AOSP or not, please. thanks",
+      "parentUuid": "82efbee8_a347d482",
+      "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
