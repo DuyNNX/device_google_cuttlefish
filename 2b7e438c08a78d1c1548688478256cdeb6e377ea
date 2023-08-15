@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4036679_9344bad0",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-15T22:48:17Z",
+      "side": 1,
+      "message": "This creates a new sensor handler for each connection. There should be a single sensor handler shared among all connections instead. That handler should be owned by the ConnectionObserverFactory and passed in the constructor to all observers.\n\nIn case you copied this patter from bluetooth handler: the bluetooth handler is a proxy to a different process, so it can have different objects since all of them are talking to the same process. That process acts like the single handler in that case (although I still would\u0027ve preferred bt to have a single handler here too, but that\u0027s another story 😊)",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 89
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0fdac8_b7b09073",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-15T22:48:17Z",
+      "side": 1,
+      "message": "Sending this message as a space separated list of values is somewhat risky because the message may not arrive in full and depending on where the cut happened it could be interpreted as an invalid message or simply read the wrong values if the last number is clipped. This is somewhat unlikely, especially with short messages, but not impossible: we had this issue in the control channel once.\nAlso, a space separated list of numbers is not very flexible or human friendly, so please consider using a simple JSON message like this one:\n```\n{ \"x\": 1, \"y\": 2, \"z\": 3}\n```\nIt\u0027s ok to do this in a follow up cl",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 69
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ef0cca_d1a20665",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-15T22:48:17Z",
+      "side": 1,
+      "message": "nit: This message could be reworded to include the right length:\n```\n\u003c\u003c \"Invalid rotation: Expected 3 angles, received \" \u003c\u003c xyz.size();\n```",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 81
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7928ecc6_e834ac93",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-15T22:48:17Z",
+      "side": 1,
+      "message": "How will this behave if the same adb command is sent from multiple clients?\nI imagine this is an idempotent operation, but just want to be sure.\n\nAlso, please add a TODO here to move this operation to the webrtc backend.",
+      "range": {
+        "startLine": 459,
+        "startChar": 3,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e31cae_9525e2ca",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-15T22:48:17Z",
+      "side": 1,
+      "message": "`#setOrientation` is always called with `this.#deviceConnection`. I don\u0027t see the need to add it as a parameter.",
+      "range": {
+        "startLine": 479,
+        "startChar": 18,
+        "endLine": 479,
+        "endChar": 35
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
