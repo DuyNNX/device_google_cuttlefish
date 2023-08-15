@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bc83a5_9c3563cc",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-15T13:25:34Z",
+      "side": 1,
+      "message": "Not enough indention here",
+      "revId": "3fd04d2dd7ea15b1e0d20e290af0d976c645e011",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11501221_9f0aa64f",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-15T13:25:34Z",
+      "side": 1,
+      "message": "Snake case and trailing underscore to match the naming convention",
+      "revId": "3fd04d2dd7ea15b1e0d20e290af0d976c645e011",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
