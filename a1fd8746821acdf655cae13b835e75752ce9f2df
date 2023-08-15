@@ -106,6 +106,24 @@
       "parentUuid": "82efbee8_a347d482",
       "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bfc2de_a27c3eb7",
+        "filename": "common/libs/utils/rust/vsock_connection/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-08-15T17:17:44Z",
+      "side": 1,
+      "message": "Send the patch. I\u0027m not sure why we\u0027re not using the defaults everywhere, but libtest should be vendor available.",
+      "parentUuid": "04a4014e_a8299e67",
+      "revId": "a1fd8746821acdf655cae13b835e75752ce9f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
