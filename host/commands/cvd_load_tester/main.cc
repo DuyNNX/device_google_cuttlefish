@@ -14,6 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -26,43 +27,46 @@
 DEFINE_string(config_file_path, "", "config file path for default configs");
 
 namespace cuttlefish {
+
 int CvdLoadParserMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
-  auto json_configs = cuttlefish::ParseJsonFile(FLAGS_config_file_path);
+  auto json_configs = ParseJsonFile(FLAGS_config_file_path);
   if (!json_configs.ok()) {
     LOG(INFO) << "parsing input file failed";
     return 1;
   }
-
-  auto cvd_flags = cuttlefish::ParseCvdConfigs(*json_configs);
-  if (!cvd_flags.ok()) {
-    LOG(INFO) << "parsing json configs failed";
+  auto load_directories =
+      GenerateLoadDirectories(json_configs.value()["instances"].size());
+  if (!load_directories.ok()) {
+    LOG(INFO) << "generating necesarry directories failed";
+    LOG(INFO) << load_directories.error().Trace();
     return 1;
   }
+  auto cvd_flags = ParseCvdConfigs(*json_configs, load_directories.value());
+  if (!cvd_flags.ok()) {
+    LOG(INFO) << "parsing json configs failed";
+    LOG(INFO) << cvd_flags.error().Trace();
+    return 1;
+  }
+
   LOG(INFO) << "Parsing succeeded";
-  for (auto& parsed_launch_flag : cvd_flags->launch_cvd_flags) {
-    LOG(INFO) << parsed_launch_flag;
+  LOG(INFO) << "launch flags";
+  for (auto& flag : cvd_flags->launch_cvd_flags) {
+    LOG(INFO) << flag;
   }
-
-  LOG(INFO) << "credential_source = "
-            << cvd_flags->fetch_cvd_flags.credential_source.value_or("");
-
-  int i = 0;
-  for (const auto& parsed_fetch_instance_flag :
-       cvd_flags->fetch_cvd_flags.instances) {
-    LOG(INFO) << i << " -- "
-              << parsed_fetch_instance_flag.default_build.value_or("") << ","
-              << parsed_fetch_instance_flag.system_build.value_or("") << ","
-              << parsed_fetch_instance_flag.kernel_build.value_or("") << ","
-              << parsed_fetch_instance_flag.should_fetch;
-    i++;
+  if (cvd_flags->fetch_cvd_flags) {
+    LOG(INFO) << "fetch flags";
+    for (auto& flag : *cvd_flags->fetch_cvd_flags) {
+      LOG(INFO) << flag;
+    }
   }
-
   return 0;
 }
+
 }  // namespace cuttlefish
+
 int main(int argc, char** argv) {
   return cuttlefish::CvdLoadParserMain(argc, argv);
 }
