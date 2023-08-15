@@ -36,6 +36,15 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml \
 
+ifeq ($(TARGET_USE_VSOCK_CAMERA_HAL_IMPL),true)
+PRODUCT_SOONG_NAMESPACES += device/google/cuttlefish/guest/hals/camera
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/guest/hals/camera/configs/emu_camera_external.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/emu_camera_external.json
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.camera.config=external
+PRODUCT_PACKAGES += \
+    com.google.emulated.camera.provider.cuttlefish.hal
+else
 ifeq ($(PRODUCT_IS_ATV_CF),true)
     PRODUCT_COPY_FILES += \
         hardware/google/camera/devices/EmulatedCamera/hwl/configs/emu_camera_front.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/emu_camera_front.json
@@ -45,14 +54,6 @@ else
         hardware/google/camera/devices/EmulatedCamera/hwl/configs/emu_camera_front.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/emu_camera_front.json \
         hardware/google/camera/devices/EmulatedCamera/hwl/configs/emu_camera_depth.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/emu_camera_depth.json
 endif
-
-ifeq ($(TARGET_USE_VSOCK_CAMERA_HAL_IMPL),true)
-PRODUCT_PACKAGES += \
-    android.hardware.camera.provider@2.7-external-vsock-service \
-    android.hardware.camera.provider@2.7-impl-cuttlefish
-DEVICE_MANIFEST_FILE += \
-    device/google/cuttlefish/guest/hals/camera/manifest.xml
-else
 PRODUCT_PACKAGES += com.google.emulated.camera.provider.hal
 PRODUCT_PACKAGES += com.google.emulated.camera.provider.hal.fastscenecycle
 endif

@@ -15,14 +15,19 @@
  */
 #pragma once
 #include <atomic>
+#include <array>
+#include <memory>
 #include <thread>
-#include "vsock_camera_device_3_4.h"
+#include <unordered_map>
 #include "vsock_connection.h"
 
-namespace android::hardware::camera::provider::V2_7::implementation {
+namespace android {
 
-using ::android::hardware::camera::device::V3_4::implementation::
-    VsockCameraDevice;
+struct VsockCameraServerSettings {
+  uint32_t width;
+  uint32_t height;
+  uint32_t frame_rate;
+};
 
 class VsockCameraServer {
  public:
@@ -33,23 +38,32 @@ class VsockCameraServer {
   VsockCameraServer& operator=(const VsockCameraServer&) = delete;
 
   bool isRunning() const { return is_running_.load(); }
-
   void start(unsigned int port, unsigned int cid);
   void stop();
+  void initialize();
 
   using callback_t =
       std::function<void(std::shared_ptr<cuttlefish::VsockConnection>,
-                         VsockCameraDevice::Settings)>;
+                         struct VsockCameraServerSettings)>;
   void setConnectedCallback(callback_t callback);
+  std::shared_ptr<std::vector<char>> getFrame(VsockCameraServerSettings &settings);
 
  private:
   void serverLoop(unsigned int port, unsigned int cid);
+  bool framesizeMatches(uint32_t width, uint32_t height, uint32_t size);
+  void connect(unsigned int port, unsigned int cid);
+  void updateFrame();
+  bool writeJsonEventMessage(const std::string& message);
+
   std::thread server_thread_;
   std::atomic<bool> is_running_;
   std::shared_ptr<cuttlefish::VsockServerConnection> connection_;
   std::mutex settings_mutex_;
-  VsockCameraDevice::Settings settings_;
+  std::mutex frame_mutex_;
+
+  std::shared_ptr<std::vector<char>> current_frame_;
+  VsockCameraServerSettings settings_;
   callback_t connected_callback_;
 };
 
-}  // namespace android::hardware::camera::provider::V2_7::implementation
+}
