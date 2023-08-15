@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3472642c_408cbf28",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-15T20:30:43Z",
+      "side": 1,
+      "message": "Perhaps, `\u003cvector\u003e` (line 194 in the new changes.",
+      "revId": "95a6987da77b5416187afbe97361089b1f079a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dc26b7_dec88def",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-15T20:30:43Z",
+      "side": 1,
+      "message": "Do we use this?",
+      "revId": "95a6987da77b5416187afbe97361089b1f079a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
