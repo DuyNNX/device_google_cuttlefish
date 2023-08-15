@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9be86c_878e3799",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-15T20:39:01Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "3472642c_408cbf28",
+      "revId": "95a6987da77b5416187afbe97361089b1f079a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69dc26b7_dec88def",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-15T20:30:43Z",
       "side": 1,
       "message": "Do we use this?",
+      "revId": "95a6987da77b5416187afbe97361089b1f079a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac093d5f_46b382dd",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-15T20:39:01Z",
+      "side": 1,
+      "message": "Another good catch, appreciate it!",
+      "parentUuid": "69dc26b7_dec88def",
       "revId": "95a6987da77b5416187afbe97361089b1f079a31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
