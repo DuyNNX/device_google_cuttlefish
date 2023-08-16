@@ -258,6 +258,30 @@
       },
       "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06085f82_a4fa35ae",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-16T01:47:32Z",
+      "side": 1,
+      "message": "Oh, I misunderstood the initial comment, I agree with your suggestion. I\u0027ll move data files with other `cuttlefish_runtimes` files.",
+      "parentUuid": "6dde8d8b_b69c9452",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 52
+      },
+      "revId": "652b7d5d5fc0766f41d98a047c5e06dce46b9a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
