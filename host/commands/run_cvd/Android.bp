@@ -39,6 +39,7 @@ cc_binary {
         "launch/streamer.cpp",
         "launch/vehicle_hal_server.cpp",
         "launch/netsim_server.cpp",
+        "launch/webrtc_recorder.cpp",
         "main.cc",
         "reporting.cpp",
         "server_loop.cpp",

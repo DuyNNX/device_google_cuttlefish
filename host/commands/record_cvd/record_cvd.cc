@@ -74,6 +74,7 @@ Result<void> RecordCvdMain(int argc, char* argv[]) {
       GetLauncherMonitor(*config, FLAGS_instance_num, FLAGS_wait_for_launcher));
 
   bool is_start = command == "start";
+  LOG(INFO) << "Received command in record_cvd to " + command + " recording.";
   auto request =
       CF_EXPECT(is_start ? SerializeStartScreenRecordingRequest()
                          : SerializeStopScreenRecordingRequest(),
