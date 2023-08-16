@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b8b9cf_e5c6df6b",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-16T22:24:18Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "ee88cb10_fab92792",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86ba031d_eac5c150",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "Based on our discussion, I removed the `cvd_load_tester` `main.cc` and `Android.bp` files.  I will upload the test configs from go/cvd-load-examples at some point instead of maintaining that separately.",
       "parentUuid": "187a3549_012d7014",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1822f76_19878a8a",
+        "filename": "host/commands/cvd_load_tester/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-16T22:24:18Z",
+      "side": 1,
+      "message": "Please put this in a separate change or at least mention it in the CL description.",
+      "parentUuid": "f1cf63a3_a57f1102",
       "range": {
         "startLine": 48,
         "startChar": 2,
