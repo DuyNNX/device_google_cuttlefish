@@ -16,6 +16,24 @@
       "message": "Alistair, can I get your input on the failing jobs, please? Their error log is showing:\n\n```\ntest did not report any run:\nCANNOT LINK EXECUTABLE \"/data/local/tmp/libvsock_utils_rust_test/x86_64/libvsock_utils_rust_test\": library \"libvsock_utils.so\" not found: needed by main executable\n```\n\nThe test target () does include libvsock_utils as a shared_lib dependency, and both targets are \"cuttlefish_guest_only\". Do I need to make libvsock_utils available from some other partition?",
       "revId": "c4ac4f27f788ce0953a99509cb48da8a769f56b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000ba4cb_eef4c53b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-16T20:03:33Z",
+      "side": 1,
+      "message": "Keeping this open.",
+      "parentUuid": "082db182_27bdd0f6",
+      "revId": "c4ac4f27f788ce0953a99509cb48da8a769f56b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
