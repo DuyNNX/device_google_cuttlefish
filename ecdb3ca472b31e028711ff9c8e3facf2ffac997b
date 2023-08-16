@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21db0f20_0f03e4bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-08-16T21:56:10Z",
+      "side": 1,
+      "message": "Thanks. Netsimd will throw error if a flag is passed more than once. Use `--vsock` flag instead",
+      "parentUuid": "768c5682_8d8b0190",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "ecdb3ca472b31e028711ff9c8e3facf2ffac997b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79cf220c_07303be6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96944315_ed489efd",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-08-16T21:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79cf220c_07303be6",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 151,
+        "endChar": 58
+      },
+      "revId": "ecdb3ca472b31e028711ff9c8e3facf2ffac997b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430d3984_c4c24f5b",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-16T20:47:33Z",
       "side": 1,
       "message": "[`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) will normalize the arguments somewhat, may be helpful.",
+      "range": {
+        "startLine": 337,
+        "startChar": 40,
+        "endLine": 337,
+        "endChar": 45
+      },
+      "revId": "ecdb3ca472b31e028711ff9c8e3facf2ffac997b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc157af_6ee2ecb3",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1956321
+      },
+      "writtenOn": "2023-08-16T21:56:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "430d3984_c4c24f5b",
       "range": {
         "startLine": 337,
         "startChar": 40,
