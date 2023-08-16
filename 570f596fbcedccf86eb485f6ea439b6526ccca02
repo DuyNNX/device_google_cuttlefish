@@ -16,6 +16,70 @@
       "message": "FYI @rammuthiah@google.com - there are some hacks involving the ramdisk that I\u0027m not sure are correct.",
       "revId": "570f596fbcedccf86eb485f6ea439b6526ccca02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4b0cea_794b4dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-16T12:53:25Z",
+      "side": 1,
+      "message": "By ramdisk hacks - are you referring to the boot from the unpacked kernel/ramdisk/bootconfig? Which is using the gem5 code. if so, that looks correct. You\u0027re hacking in enough of the things the cf bootloader does to start the vd without using a bootloader.",
+      "parentUuid": "f8d3760e_3a41cc31",
+      "revId": "570f596fbcedccf86eb485f6ea439b6526ccca02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6897d613_14f4b6b9",
+        "filename": "host/commands/assemble_cvd/disk/kernel_ramdisk_repacker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-16T12:53:25Z",
+      "side": 1,
+      "message": "If this guard is here, why are the subsequent checks for \"not mac\" needed?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "570f596fbcedccf86eb485f6ea439b6526ccca02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f19cd89_dd454ba5",
+        "filename": "host/libs/vm_manager/mac_virt_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-16T12:53:25Z",
+      "side": 1,
+      "message": "This is to initialize enough console devices so our sepolicy remains correct? Maybe a comment?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "570f596fbcedccf86eb485f6ea439b6526ccca02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
