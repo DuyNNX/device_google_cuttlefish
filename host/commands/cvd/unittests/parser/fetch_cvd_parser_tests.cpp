@@ -197,7 +197,8 @@ TEST(FetchCvdParserTests, MultiFetch) {
   )"""";
   Json::Value json_config = GetTestJson(raw_json);
 
-  auto result_flags = FetchCvdParserTestHelper(json_config, "/target", {"0"});
+  auto result_flags =
+      FetchCvdParserTestHelper(json_config, "/target", {"0", "1"});
   ASSERT_THAT(result_flags, IsOk())
       << "Parsing config failed:  " << result_flags.error().Trace();
   const auto optional_flags = result_flags.value();
@@ -207,7 +208,7 @@ TEST(FetchCvdParserTests, MultiFetch) {
   EXPECT_THAT(flags, Contains("--wait_retry_period=20"));
   EXPECT_THAT(flags, Contains("--keep_downloaded_archives=false"));
   EXPECT_THAT(flags, Contains("--target_directory=/target"));
-  EXPECT_THAT(flags, Contains("--target_subdirectory=0"));
+  EXPECT_THAT(flags, Contains("--target_subdirectory=0,1"));
   EXPECT_THAT(
       flags,
       Contains("--default_build=git_master/"
