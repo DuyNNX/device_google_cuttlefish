@@ -38,7 +38,9 @@ public:
                   std::shared_ptr<webrtc::VideoTrackSourceInterface> video);
 
   void Stop();
-private:
+  void Finalize();
+
+ private:
   class Display;
   class Impl;
 
