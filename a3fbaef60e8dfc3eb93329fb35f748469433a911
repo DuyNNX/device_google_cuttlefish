@@ -22,6 +22,30 @@
       },
       "revId": "a3fbaef60e8dfc3eb93329fb35f748469433a911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d10be8_ca2c1ae4",
+        "filename": "host/commands/cvd/unittests/parser/fetch_cvd_parser_tests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-16T22:06:46Z",
+      "side": 0,
+      "message": "fixed in an earlier CL, no longer relevant",
+      "parentUuid": "bdfb262f_482ff9f8",
+      "range": {
+        "startLine": 200,
+        "startChar": 71,
+        "endLine": 200,
+        "endChar": 76
+      },
+      "revId": "a3fbaef60e8dfc3eb93329fb35f748469433a911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
