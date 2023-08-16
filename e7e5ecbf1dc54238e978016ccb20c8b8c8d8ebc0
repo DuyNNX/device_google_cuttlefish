@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee88cb10_fab92792",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-16T21:59:25Z",
+      "side": 1,
+      "message": "If you are alright with it, I would prefer to maintain the status quo that already worked previously for this CL.  This code is removed in aosp/2710382.  \n\nThat CL completely removes all of the `std::optional` logic in favor of outputting every flag with a default value like the `launch_cvd` parsing does.",
+      "parentUuid": "c6685546_e2a60bfe",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86ba031d_eac5c150",
         "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-15T21:59:54Z",
       "side": 1,
       "message": "After aosp/2633743 is the distinction here relevant? `fetch_cvd` isn\u0027t supposed to do anything with no builds to download.",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 3
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88a0c1c_63f01456",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-16T21:59:25Z",
+      "side": 1,
+      "message": "As mentioned in the other comment, the distinction is not meaningful and the `std::optional` around the flag collection has been removed.",
+      "parentUuid": "86ba031d_eac5c150",
       "range": {
         "startLine": 284,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ab2fa6_96b46371",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-16T21:59:25Z",
+      "side": 1,
+      "message": "We discussed yesterday, but for posterity:\n\nThe difference between 2 and 3 would be a `cvd load` invocation that requires a `cvd fetch` sub-invocation that completely defaults.  That is an error case with the current requirements of `fetch_cvd`, and especially with upcoming changes, I removed the `std::optional` for the sake of simplicity.",
+      "parentUuid": "02e7e7f8_05cfe581",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef7c2fe_1e59adcc",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20d7e07_a343cc88",
+        "filename": "host/commands/cvd/parser/load_configs_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-16T21:59:25Z",
+      "side": 1,
+      "message": "Removed the `std::optional` instead, but I agree in the future that a comment on the struct would be a good idea!",
+      "parentUuid": "6ef7c2fe_1e59adcc",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187a3549_012d7014",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-15T21:59:54Z",
       "side": 1,
       "message": "At this point with 3 `Result::ok()` checks, maybe the checks should happen once in `main()` allowing `CvdLoadParserMain` to return a `Result` and use `CF_EXPECT`.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cf63a3_a57f1102",
+        "filename": "host/commands/cvd_load_tester/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-16T21:59:25Z",
+      "side": 1,
+      "message": "Based on our discussion, I removed the `cvd_load_tester` `main.cc` and `Android.bp` files.  I will upload the test configs from go/cvd-load-examples at some point instead of maintaining that separately.",
+      "parentUuid": "187a3549_012d7014",
       "range": {
         "startLine": 48,
         "startChar": 2,
