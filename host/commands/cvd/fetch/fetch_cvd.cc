@@ -57,7 +57,6 @@ const std::string OTA_TOOLS = "otatools.zip";
 const std::string OTA_TOOLS_DIR = "/otatools/";
 const std::string DEFAULT_DIR = "/default";
 const std::string SYSTEM_DIR = "/system";
-const int DEFAULT_RETRY_PERIOD = 20;
 const std::string USAGE_MESSAGE =
     "<flags>\n"
     "\n"
@@ -70,21 +69,13 @@ const std::string USAGE_MESSAGE =
     "\"build_id\" - build \"build_id\" for \"aosp_cf_x86_phone-userdebug\"\n";
 const mode_t RWX_ALL_MODE = S_IRWXU | S_IRWXG | S_IRWXO;
 const bool OVERRIDE_ENTRIES = true;
-const bool DOWNLOAD_IMG_ZIP_DEFAULT = true;
-const bool DOWNLOAD_TARGET_FILES_ZIP_DEFAULT = false;
 const std::string LOG_FILENAME = "fetch.log";
 
 struct BuildApiFlags {
-  std::string api_key = "";
-  std::string credential_source = "";
-  std::chrono::seconds wait_retry_period =
-      std::chrono::seconds(DEFAULT_RETRY_PERIOD);
-  bool external_dns_resolver =
-#ifdef __BIONIC__
-      true;
-#else
-      false;
-#endif
+  std::string api_key = kDefaultApiKey;
+  std::string credential_source = kDefaultCredentialSource;
+  std::chrono::seconds wait_retry_period = kDefaultWaitRetryPeriod;
+  bool external_dns_resolver = kDefaultExternalDnsResolver;
 };
 
 struct VectorFlags {
@@ -117,9 +108,9 @@ struct DownloadFlags {
 };
 
 struct FetchFlags {
-  std::string target_directory = "";
+  std::string target_directory = kDefaultTargetDirectory;
   std::vector<std::string> target_subdirectory;
-  bool keep_downloaded_archives = false;
+  bool keep_downloaded_archives = kDefaultKeepDownloadedArchives;
   android::base::LogSeverity verbosity = android::base::INFO;
   bool helpxml = false;
   BuildApiFlags build_api_flags;
@@ -204,12 +195,12 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
           .Help("name of the boot image in boot_build"));
   flags.emplace_back(GflagsCompatFlag("download_img_zip",
                                       vector_flags.download_img_zip,
-                                      DOWNLOAD_IMG_ZIP_DEFAULT)
+                                      kDefaultDownloadImgZip)
                          .Help("Whether to fetch the -img-*.zip file."));
   flags.emplace_back(
       GflagsCompatFlag("download_target_files_zip",
                        vector_flags.download_target_files_zip,
-                       DOWNLOAD_TARGET_FILES_ZIP_DEFAULT)
+                       kDefaultDownloadTargetFilesZip)
           .Help("Whether to fetch the -target_files-*.zip file."));
 
   flags.emplace_back(HelpFlag(flags, USAGE_MESSAGE));
@@ -264,26 +255,28 @@ MapToBuildTargetFlags(const VectorFlags& flags, const int num_builds) {
       num_builds);
   for (int i = 0; i < result.size(); ++i) {
     auto build_source = BuildSourceFlags{
-        .default_build =
-            AccessOrDefault<std::string>(flags.default_build, i, ""),
-        .system_build = AccessOrDefault<std::string>(flags.system_build, i, ""),
-        .kernel_build = AccessOrDefault<std::string>(flags.kernel_build, i, ""),
-        .boot_build = AccessOrDefault<std::string>(flags.boot_build, i, ""),
-        .bootloader_build =
-            AccessOrDefault<std::string>(flags.bootloader_build, i, ""),
-        .otatools_build =
-            AccessOrDefault<std::string>(flags.otatools_build, i, ""),
-        .host_package_build =
-            AccessOrDefault<std::string>(flags.host_package_build, i, ""),
+        .default_build = AccessOrDefault<std::string>(flags.default_build, i,
+                                                      kDefaultBuildString),
+        .system_build = AccessOrDefault<std::string>(flags.system_build, i,
+                                                     kDefaultBuildString),
+        .kernel_build = AccessOrDefault<std::string>(flags.kernel_build, i,
+                                                     kDefaultBuildString),
+        .boot_build = AccessOrDefault<std::string>(flags.boot_build, i,
+                                                   kDefaultBuildString),
+        .bootloader_build = AccessOrDefault<std::string>(
+            flags.bootloader_build, i, kDefaultBuildString),
+        .otatools_build = AccessOrDefault<std::string>(flags.otatools_build, i,
+                                                       kDefaultBuildString),
+        .host_package_build = AccessOrDefault<std::string>(
+            flags.host_package_build, i, kDefaultBuildString),
     };
     auto download = DownloadFlags{
         .boot_artifact =
             AccessOrDefault<std::string>(flags.boot_artifact, i, ""),
         .download_img_zip = AccessOrDefault<bool>(flags.download_img_zip, i,
-                                                  DOWNLOAD_IMG_ZIP_DEFAULT),
-        .download_target_files_zip =
-            AccessOrDefault<bool>(flags.download_target_files_zip, i,
-                                  DOWNLOAD_TARGET_FILES_ZIP_DEFAULT),
+                                                  kDefaultDownloadImgZip),
+        .download_target_files_zip = AccessOrDefault<bool>(
+            flags.download_target_files_zip, i, kDefaultDownloadTargetFilesZip),
     };
     result[i] = {build_source, download, i};
   }
@@ -294,7 +287,7 @@ Result<FetchFlags> GetFlagValues(int argc, char** argv) {
   FetchFlags fetch_flags;
   BuildApiFlags build_api_flags;
   VectorFlags vector_flags;
-  int retry_period = DEFAULT_RETRY_PERIOD;
+  int retry_period = kDefaultWaitRetryPeriod.count();
   std::string directory = "";
 
   std::vector<Flag> flags = GetFlagsVector(
