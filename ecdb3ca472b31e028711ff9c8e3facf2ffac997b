@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768c5682_8d8b0190",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-16T20:47:33Z",
+      "side": 1,
+      "message": "Does this override the `--instance_num` argument flag that is already generated?",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "ecdb3ca472b31e028711ff9c8e3facf2ffac997b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cf220c_07303be6",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-16T20:47:33Z",
+      "side": 1,
+      "message": "nit: we use this constant for flags that are set dynamically with a `SetCommandLineOptionWithMode` somewhere in `assemble_cvd`. Since that isn\u0027t happening here, an empty string is more descriptive.",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 151,
+        "endChar": 58
+      },
+      "revId": "ecdb3ca472b31e028711ff9c8e3facf2ffac997b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430d3984_c4c24f5b",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-16T20:47:33Z",
+      "side": 1,
+      "message": "[`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) will normalize the arguments somewhat, may be helpful.",
+      "range": {
+        "startLine": 337,
+        "startChar": 40,
+        "endLine": 337,
+        "endChar": 45
+      },
+      "revId": "ecdb3ca472b31e028711ff9c8e3facf2ffac997b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
