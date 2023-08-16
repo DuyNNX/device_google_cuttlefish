@@ -195,6 +195,14 @@ void LocalRecorder::Stop() {
   impl_->segment_.Finalize();
 }
 
+void LocalRecorder::Pause() {
+  for (auto& [label, display] : impl_->displays_) {
+    display->Stop();
+  }
+  std::lock_guard lock(impl_->mkv_mutex_);
+  impl_->segment_.Finalize();
+}
+
 LocalRecorder::Display::Display(LocalRecorder::Impl& impl) : impl_(impl) {
 }
 

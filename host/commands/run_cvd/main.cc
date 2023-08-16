@@ -160,6 +160,7 @@ fruit::Component<> runCvdComponent(
       .install(SecureEnvComponent)
       .install(VehicleHalServerComponent)
       .install(serverLoopComponent)
+      .install(WebRtcRecorderComponent)
       .install(validationComponent)
       .install(vm_manager::VmManagerComponent);
 }

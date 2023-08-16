@@ -1,0 +1,61 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include "host/frontend/webrtc/libdevice/local_recorder.h"
+
+#include <atomic>
+#include <memory>
+#include <string>
+
+#include "common/libs/fs/shared_fd.h"
+
+using cuttlefish::webrtc_streaming::LocalRecorder;
+
+namespace webrtc {
+class VideoTrackSourceInterface;
+}
+
+namespace cuttlefish {
+namespace webrtc_streaming {
+
+class RecordingManager {
+ public:
+  RecordingManager();
+
+  void Run(size_t width, size_t height,
+           std::shared_ptr<webrtc::VideoTrackSourceInterface> video,
+           const std::string& label);
+
+  void Start();
+  void Stop();
+  void Pause();
+
+ private:
+  std::unique_ptr<cuttlefish::webrtc_streaming::LocalRecorder> local_recorder_;
+  std::atomic_bool recording_flag_;
+  std::atomic_bool recording_status_;
+  std::string recording_directory_;
+  std::string instance_name_;
+  size_t width_;
+  size_t height_;
+  std::shared_ptr<webrtc::VideoTrackSourceInterface> video_;
+  std::string label_;
+};
+
+}  // namespace webrtc_streaming
+}  // namespace cuttlefish
