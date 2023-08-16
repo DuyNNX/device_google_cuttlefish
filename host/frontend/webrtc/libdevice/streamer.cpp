@@ -32,6 +32,7 @@
 #include <media/base/video_broadcaster.h>
 #include <pc/video_track_source.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "host/frontend/webrtc/libcommon/audio_device.h"
 #include "host/frontend/webrtc/libcommon/peer_connection_utils.h"
 #include "host/frontend/webrtc/libcommon/port_range_socket_factory.h"
@@ -177,7 +178,7 @@ class Streamer::Impl : public ServerConnectionObserver,
   std::unique_ptr<CameraStreamer> camera_streamer_;
   int registration_retries_left_ = kRegistrationRetries;
   int retry_interval_ms_ = kRetryFirstIntervalMs;
-  LocalRecorder* recorder_ = nullptr;
+  RecordingManager* recording_manager = nullptr;
 };
 
 Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
@@ -185,13 +186,14 @@ Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
 
 /* static */
 std::unique_ptr<Streamer> Streamer::Create(
-    const StreamerConfig& cfg, LocalRecorder* recorder,
+    const StreamerConfig& cfg, RecordingManager* recording_manager,
     std::shared_ptr<ConnectionObserverFactory> connection_observer_factory) {
   rtc::LogMessage::LogToDebug(rtc::LS_ERROR);
 
   std::unique_ptr<Streamer::Impl> impl(new Streamer::Impl());
   impl->config_ = cfg;
-  impl->recorder_ = recorder;
+  impl->recording_manager = recording_manager;
+  LOG(INFO) << "!!!!!!recording manager" << recording_manager;
   impl->connection_observer_factory_ = connection_observer_factory;
 
   auto network_thread_result = CreateAndStartThread("network-thread");
@@ -254,7 +256,7 @@ std::shared_ptr<VideoSink> Streamer::AddDisplay(const std::string& label,
           client->AddDisplay(video_track, label);
         }
 
-        if (impl_->recorder_) {
+        if (impl_->recording_manager) {
           rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source2 =
               source;
           auto deleter = [](webrtc::VideoTrackSourceInterface* source) {
@@ -262,7 +264,8 @@ std::shared_ptr<VideoSink> Streamer::AddDisplay(const std::string& label,
           };
           std::shared_ptr<webrtc::VideoTrackSourceInterface> source_shared(
               source2.release(), deleter);
-          impl_->recorder_->AddDisplay(label, width, height, source_shared);
+          impl_->recording_manager->Run(width, height, source_shared, label);
+          LOG(INFO) << "Recording Manager Run!!!";
         }
 
         return std::shared_ptr<VideoSink>(

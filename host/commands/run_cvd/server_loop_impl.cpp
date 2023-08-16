@@ -62,11 +62,19 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance)
+    const CuttlefishConfig::InstanceSpecific& instance,
+    WebRtcRecorder& webrtc_recorder)
     : config_(config),
       instance_(instance),
+<<<<<<< PATCH SET (de4c87 Test: locally Local demo works with record_cvd start/stop to)
+      webrtc_recorder_(webrtc_recorder),
+      vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)} {
+  LOG(INFO) << &webrtc_recorder_;
+}
+=======
       vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
       device_status_{DeviceStatus::kUnknown} {}
+>>>>>>> BASE      (4bee12 Merge "Better error formatting for Cuttlefish Result types" )
 
 Result<void> ServerLoopImpl::LateInject(fruit::Injector<>& injector) {
   command_sources_ = injector.getMultibindings<CommandSource>();

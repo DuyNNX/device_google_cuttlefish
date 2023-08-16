@@ -16,6 +16,11 @@
 
 #include "host/commands/run_cvd/server_loop_impl.h"
 
+<<<<<<< PATCH SET (de4c87 Test: locally Local demo works with record_cvd start/stop to)
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
+=======
+>>>>>>> BASE      (4bee12 Merge "Better error formatting for Cuttlefish Result types" )
 #include "common/libs/utils/result.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/command_util/util.h"
@@ -33,6 +38,14 @@ Result<void> ServerLoopImpl::HandleStartScreenRecording(
       extended_action.actions_case(),
       run_cvd::ExtendedLauncherAction::ActionsCase::kStartScreenRecording);
   LOG(INFO) << "Sending the request to start screen recording.";
+<<<<<<< PATCH SET (de4c87 Test: locally Local demo works with record_cvd start/stop to)
+  CF_EXPECT(webrtc_recorder_.SendStartRecordingCommand(),
+            "Failed to send start recording command.");
+  auto response = LauncherResponse::kSuccess;
+  CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
+               "Failed to write the screen record response.");
+=======
+>>>>>>> BASE      (4bee12 Merge "Better error formatting for Cuttlefish Result types" )
   return {};
 }
 
@@ -45,6 +58,14 @@ Result<void> ServerLoopImpl::HandleStopScreenRecording(
       extended_action.actions_case(),
       run_cvd::ExtendedLauncherAction::ActionsCase::kStopScreenRecording);
   LOG(INFO) << "Sending the request to stop screen recording.";
+<<<<<<< PATCH SET (de4c87 Test: locally Local demo works with record_cvd start/stop to)
+  CF_EXPECT(webrtc_recorder_.SendStopRecordingCommand(),
+            "Failed to send stop recording command.");
+  auto response = LauncherResponse::kSuccess;
+  CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
+               "Failed to write the screen record response.");
+=======
+>>>>>>> BASE      (4bee12 Merge "Better error formatting for Cuttlefish Result types" )
   return {};
 }
 
