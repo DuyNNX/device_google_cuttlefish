@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cerrno>
+#include <chrono>
 #include <cstdlib>
 #include <cstring>
 #include <functional>
@@ -561,6 +562,17 @@ static Flag GflagsCompatNumericFlagGeneric(const std::string& name, T& value) {
 
 Flag GflagsCompatFlag(const std::string& name, int32_t& value) {
   return GflagsCompatNumericFlagGeneric(name, value);
+}
+
+Flag GflagsCompatFlag(const std::string& name, std::chrono::seconds& value) {
+  return GflagsCompatFlag(name)
+      .Getter([&value]() { return std::to_string(value.count()); })
+      .Setter([&value](const FlagMatch& match) -> Result<void> {
+        value = std::chrono::seconds(
+            CF_EXPECTF(ParseInteger<int>(match.value),
+                       "Failed to parse \"{}\" as an integer", match.value));
+        return {};
+      });
 }
 
 Flag GflagsCompatFlag(const std::string& name, bool& value) {
