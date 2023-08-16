@@ -62,9 +62,11 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance)
+    const CuttlefishConfig::InstanceSpecific& instance,
+    WebRtcRecorder& webrtc_recorder)
     : config_(config),
       instance_(instance),
+      webrtc_recorder_(webrtc_recorder),
       vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
       device_status_{DeviceStatus::kUnknown} {}
 

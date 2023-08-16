@@ -69,11 +69,11 @@ using cuttlefish::AudioHandler;
 using cuttlefish::CfConnectionObserverFactory;
 using cuttlefish::DisplayHandler;
 using cuttlefish::KernelLogEventsHandler;
-using cuttlefish::webrtc_streaming::LocalRecorder;
+using cuttlefish::webrtc_streaming::RecordingManager;
+using cuttlefish::webrtc_streaming::ServerConfig;
 using cuttlefish::webrtc_streaming::Streamer;
 using cuttlefish::webrtc_streaming::StreamerConfig;
 using cuttlefish::webrtc_streaming::VideoSink;
-using cuttlefish::webrtc_streaming::ServerConfig;
 
 constexpr auto kOpewnrtWanIpAddressName = "wan_ipaddr";
 
@@ -213,24 +213,10 @@ int main(int argc, char** argv) {
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
       confui_virtual_input, &kernel_logs_event_handler);
 
-  // The recorder is created first, so displays added in callbacks to the
-  // Streamer can also be added to the LocalRecorder.
-  std::unique_ptr<cuttlefish::webrtc_streaming::LocalRecorder> local_recorder;
-  if (instance.record_screen()) {
-    int recording_num = 0;
-    std::string recording_path;
-    do {
-      recording_path = instance.PerInstancePath("recording/recording_");
-      recording_path += std::to_string(recording_num);
-      recording_path += ".webm";
-      recording_num++;
-    } while (cuttlefish::FileExists(recording_path));
-    local_recorder = LocalRecorder::Create(recording_path);
-    CHECK(local_recorder) << "Could not create local recorder";
-  }
+  RecordingManager* recording_manager = new RecordingManager();
 
   auto streamer =
-      Streamer::Create(streamer_config, local_recorder.get(), observer_factory);
+      Streamer::Create(streamer_config, recording_manager, observer_factory);
   CHECK(streamer) << "Could not create streamer";
 
   auto display_handler =
@@ -349,20 +335,32 @@ int main(int argc, char** argv) {
       new CfOperatorObserver());
   streamer->Register(operator_observer);
 
-  std::thread control_thread([control_socket, &local_recorder]() {
-    if (!local_recorder) {
-      return;
+  std::thread control_thread([control_socket, &recording_manager]() {
+    if (!recording_manager) {
+      LOG(INFO) << "Received command to start recording in main.cpp but no "
+                   "recording manager exist";
+      // Send a "Y" back as an indication it was received.
+      cuttlefish::WriteAll(control_socket, "Y");
     }
     std::string message = "_";
     int read_ret;
     while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {
       LOG(VERBOSE) << "received control message: " << message;
-      if (message[0] == 'C') {
-        LOG(DEBUG) << "Finalizing screen recording...";
-        local_recorder->Stop();
-        LOG(INFO) << "Finalized screen recording.";
-        message = "Y";
-        cuttlefish::WriteAll(control_socket, message);
+      if (message[0] == 'T') {
+        LOG(INFO) << "Received command to start recording in main.cpp.";
+        recording_manager->Start();
+        // Send a "Y" back as an indication it was received.
+        cuttlefish::WriteAll(control_socket, "Y");
+      } else if (message[0] == 'P') {
+        LOG(INFO) << "Received command to pause recording in main.cpp.";
+        recording_manager->Pause();
+        // Send a "Y" back as an indication it was received.
+        cuttlefish::WriteAll(control_socket, "Y");
+      } else if (message[0] == 'C') {
+        LOG(INFO) << "Received command to stop recording in main.cpp.";
+        recording_manager->Stop();
+        // Send a "Y" back as an indication it was received.
+        cuttlefish::WriteAll(control_socket, "Y");
       }
     }
     LOG(DEBUG) << "control socket closed";
