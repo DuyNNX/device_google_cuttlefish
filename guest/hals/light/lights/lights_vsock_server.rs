@@ -16,6 +16,7 @@
 //! This module provides a Vsock Server helper.
 
 use log::info;
+use serde_json::json;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -48,9 +49,15 @@ impl VsockServer {
         let is_running = self.is_server_running.clone();
         self.thread_handle = Some(thread::spawn(move || {
             while is_running.load(Ordering::SeqCst) {
-                if vsock_connection.lock().unwrap().connect(port, cid) {
+                let mut connection = vsock_connection.lock().unwrap();
+                if !connection.is_connected() && connection.connect(port, cid) {
                     info!("Lights service Vsock server connection established.");
-                    // TODO: finish this once we know the protocol
+
+                    let start_message = json!({
+                        "event": "VIRTUAL_DEVICE_START_LIGHTS_SESSION",
+                    });
+
+                    connection.write_message(&serde_json::to_string(&start_message).unwrap());
                 }
             }
         }));
@@ -60,8 +67,18 @@ impl VsockServer {
     pub fn stop(&mut self) {
         info!("Stopping vsocks server for Lights service");
 
-        self.vsock_connection.lock().unwrap().server_shutdown();
         self.is_server_running.store(false, Ordering::SeqCst);
+
+        let mut connection = self.vsock_connection.lock().unwrap();
+        if connection.is_connected() {
+            let stop_message = json!({
+                "event": "VIRTUAL_DEVICE_STOP_LIGHTS_SESSION",
+            });
+
+            connection.write_message(&serde_json::to_string(&stop_message).unwrap());
+        }
+
+        connection.server_shutdown();
 
         if self.thread_handle.is_some() {
             let handle = self.thread_handle.take().expect("Thread handle should be valid");
@@ -75,5 +92,11 @@ impl VsockServer {
 impl Default for VsockServer {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+impl Drop for VsockServer {
+    fn drop(&mut self) {
+        self.stop();
     }
 }

@@ -15,6 +15,7 @@ rust_binary {
         "android.hardware.light-V2-rust",
         "libvsock_utils_rust",
         "librustutils",
+        "libserde_json",
     ],
     srcs: [ "main.rs" ],
 }
