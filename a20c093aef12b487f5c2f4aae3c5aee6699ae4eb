@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4a5873_67825bd0",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-17T04:52:40Z",
+      "side": 1,
+      "message": "I am not sure if this version is general enough to be here; or should it go to its call site?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d3df6b_2168150d",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-17T04:52:40Z",
+      "side": 1,
+      "message": "I guess the reason we have `ParseInteger` above is that we don\u0027t know `T`, the template parameter\u0027s type. However, here, it looks like `int`. Couldn\u0027t we simply use `android::base::ParseInt`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779a5418_32193046",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-17T04:52:40Z",
+      "side": 1,
+      "message": "I guess `\u003d \"\"` seems to be redundant.",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd21ee1_f8186937",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-17T04:52:40Z",
+      "side": 1,
+      "message": "perhaps, `!directory.empty()`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf69a20_7569db44",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-17T04:52:40Z",
+      "side": 1,
+      "message": "perhaps `.empty()`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52a566e_a406fa01",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-17T04:52:40Z",
+      "side": 1,
+      "message": "perhaps `.empty()`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
