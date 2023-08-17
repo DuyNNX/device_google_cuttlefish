@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4eddd4e_15ea732a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118600
+      },
+      "writtenOn": "2023-08-17T15:50:15Z",
+      "side": 1,
+      "message": "Hi Gurchetan,\n\nWith this patch, I would like to check if this will totally disable virgl (and software emulated GPU) for the Android automotive target?",
+      "revId": "9dcc912da42a4a1564a7d3eed9e3d1ded685c035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
