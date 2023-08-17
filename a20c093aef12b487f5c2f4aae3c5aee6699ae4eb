@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d277aed9_7fd2f48e",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:30Z",
+      "side": 1,
+      "message": "Moved into `fetch_cvd.cc`.",
+      "parentUuid": "9e4a5873_67825bd0",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d3df6b_2168150d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-17T04:52:40Z",
       "side": 1,
       "message": "I guess the reason we have `ParseInteger` above is that we don\u0027t know `T`, the template parameter\u0027s type. However, here, it looks like `int`. Couldn\u0027t we simply use `android::base::ParseInt`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f93be3f_878cac8b",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:30Z",
+      "side": 1,
+      "message": "You are correct, changed.",
+      "parentUuid": "29d3df6b_2168150d",
       "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6f488c_431d9adb",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "779a5418_32193046",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd21ee1_f8186937",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-17T04:52:40Z",
       "side": 1,
       "message": "perhaps, `!directory.empty()`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcab8cae_c166bb1f",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd21ee1_f8186937",
       "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "908efc9a_c963a96c",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf69a20_7569db44",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52a566e_a406fa01",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-08-17T04:52:40Z",
       "side": 1,
       "message": "perhaps `.empty()`?",
+      "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6bad67_15a1d6f9",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52a566e_a406fa01",
       "revId": "a20c093aef12b487f5c2f4aae3c5aee6699ae4eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
