@@ -14,6 +14,7 @@
 
 //! Rust wrapper for VSockServerConnection.
 
+use cxx::let_cxx_string;
 use cxx::UniquePtr;
 
 /// This module exposes the VsockServerConnection C++ class to Rust.
@@ -28,6 +29,7 @@ mod ffi {
         fn IsConnected(self: Pin<&mut VsockServerConnection>) -> bool;
         fn Connect(self: Pin<&mut VsockServerConnection>, port: u32, cid: u32) -> bool;
         fn ServerShutdown(self: Pin<&mut VsockServerConnection>);
+        fn WriteMessage(self: Pin<&mut VsockServerConnection>, data: &CxxString) -> bool;
     }
 }
 
@@ -55,6 +57,12 @@ impl VsockServerConnection {
     /// Shutdown connection.
     pub fn server_shutdown(&mut self) {
         self.instance.pin_mut().ServerShutdown();
+    }
+
+    /// Write data.
+    pub fn write_message(&mut self, data: &str) {
+        let_cxx_string!(cxx_data = data);
+        self.instance.pin_mut().WriteMessage(&cxx_data);
     }
 }
 
