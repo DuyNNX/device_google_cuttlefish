@@ -282,6 +282,30 @@
       },
       "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018b7547_07ec2030",
+        "filename": "host/commands/cvd_load_tester/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-17T17:32:39Z",
+      "side": 1,
+      "message": "Split off into another CL",
+      "parentUuid": "b1822f76_19878a8a",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "e7e5ecbf1dc54238e978016ccb20c8b8c8d8ebc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
