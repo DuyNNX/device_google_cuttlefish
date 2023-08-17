@@ -16,6 +16,24 @@
       "message": "init_boot should also be included here. But I feel like we are hard coding these partition names in two many places. Can we instead read `META/misc_info.txt` , and use the `avb_vbmeta_system\u003d` line to determine which partitions should be on the system side?",
       "revId": "60d5244a378258a1056f05d94ef0fe082bc31f38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17393f9e_f9040666",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2023-08-17T18:16:58Z",
+      "side": 1,
+      "message": "init_boot isn\u0027t a dynamic partition so is not handled here.\n\n\u003e hardcoding ... too many places\n\nagree but I also don\u0027t have a good solution for this. fortunately the partition list doesn\u0027t change and stays the same for the past few android releases.\n\n\u003e misc_info\n\nI\u0027m not sure if this would work, but I think this isn\u0027t the intended purpose of the miscinfo avb_* properties. Using this property for unintended way might make the existing logic more fragile, by add dependency onto the misc info grammar (changes to misc info could break this piece of code unintentionally)\n\nalso when mixing with GSI build, we might not have misc_info, or have an invalid misc info.\n\nwhat we could do is factor out this code and the super image mixer in assemble_cvd, this could deduplicate the number of times we open code these special partition names",
+      "parentUuid": "118db757_0593869d",
+      "revId": "60d5244a378258a1056f05d94ef0fe082bc31f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
