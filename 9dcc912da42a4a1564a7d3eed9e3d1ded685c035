@@ -16,6 +16,24 @@
       "message": "Hi Gurchetan,\n\nWith this patch, I would like to check if this will totally disable virgl (and software emulated GPU) for the Android automotive target?",
       "revId": "9dcc912da42a4a1564a7d3eed9e3d1ded685c035",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094a6686_600565ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-08-17T16:04:04Z",
+      "side": 1,
+      "message": "Swiftshader/gfxstream GLES/gfxstream Vulkan + ANGLE should still be available on `aosp_cf_arm64_auto-userdebug`.\n\nSubsequent patches will likely deprecate gfxstream GLES and Swiftshader.  May I ask what your use case is?  You should be using the `aosp_trout_arm64` target anyways (i.e, we might deprecate `aosp_cf_arm64_auto-userdebug` due to it being redundant).\n\nhttps://ci.android.com/builds/branches/aosp-main-throttled/grid",
+      "parentUuid": "d4eddd4e_15ea732a",
+      "revId": "9dcc912da42a4a1564a7d3eed9e3d1ded685c035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
