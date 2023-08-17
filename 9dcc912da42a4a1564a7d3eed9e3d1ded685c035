@@ -52,6 +52,24 @@
       "parentUuid": "094a6686_600565ff",
       "revId": "9dcc912da42a4a1564a7d3eed9e3d1ded685c035",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0752ef15_5bdd95fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-08-17T16:38:56Z",
+      "side": 1,
+      "message": "`virtio-gpu-pci` should work still with software emulated GPU.  `aosp_trout_arm64` uses gfxstream GLES or gfxstream Vulkan only, no Swiftshader (for security reasons).  For GPU passthrough, we will provide a `virtio-gpu-rutabaga` device very soon, with ANGLE as the GLES implementation.\n\nhttps://lists.gnu.org/archive/html/qemu-devel/2023-08/msg02744.html",
+      "parentUuid": "52da838e_a4454b4c",
+      "revId": "9dcc912da42a4a1564a7d3eed9e3d1ded685c035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
