@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118db757_0593869d",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-08-17T18:02:48Z",
+      "side": 1,
+      "message": "init_boot should also be included here. But I feel like we are hard coding these partition names in two many places. Can we instead read `META/misc_info.txt` , and use the `avb_vbmeta_system\u003d` line to determine which partitions should be on the system side?",
+      "revId": "60d5244a378258a1056f05d94ef0fe082bc31f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
