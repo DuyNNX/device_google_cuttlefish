@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04352b30_bfc16876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-08-17T15:08:16Z",
+      "side": 1,
+      "message": "This should also fix the issue:\nhttps://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2715413",
+      "revId": "0a2fac7aed0e861ebc41ab9de6fdeda818838734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9b48c9_bd6eadd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-08-17T15:08:16Z",
+      "side": 1,
+      "message": "This should also fix the issue:",
+      "revId": "0a2fac7aed0e861ebc41ab9de6fdeda818838734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
