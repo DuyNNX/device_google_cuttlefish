@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359b855c_bc088e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-18T23:47:57Z",
+      "side": 1,
+      "message": "I bring this up now because in this CL the instances of a string constant like `\"default_build\"` in `fetch_cvd_parser.cpp` has gone up from 2 to 5 (or 3 to 6 if you include the `\"--default_build\"` that became a `\"default_build\"` due to use of `GenerateGflag`)\n\nYou make a good point about the [unit tests](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/unittests/parser/fetch_cvd_parser_tests.cpp;drc\u003d0fad39d0944abc66965f5e6b15bf5ed571f70dbd). I think without those I would insist on using string constants now.",
+      "parentUuid": "0c612b77_10379116",
+      "range": {
+        "startLine": 13,
+        "startChar": 63,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005d315f_1ac0f872",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I agree that we could remove the prefixes first and save some complexity in `ShouldFetch`.\n\nI am not seeing the case in the logic as-is where a device with no fetch parameters is added to `fetch_instances`.  \n\nMy understanding is if an instance has a fetch-prefixed build string, then `ShouldFetch` will return true, and at least one of the `GetFetchBuildString` calls within `RemoveNonPrefixedBuildStrings` will return a non-empty string.  Otherwise, `RemoveNonPrefixedBuildStrings` would never be called.  I guess someone could add a prefix-only string to the config in error and end up with an empty string argument.  That will either be caught in `fetch_cvd` if it is the `default_build` parameter or ignored for other parameters. The latter is unexpected behavior and we should probably enforce that the value after the fetch-prefix removal is non-empty.\n\nI do not think the case where invoking `cvd fetch` with only local filepaths in the config is acceptable.  Right now that case will error because we do not support the local filepaths, but it does fall through to `cvd start` rather make a `cvd fetch` invocation that errors then stops execution.",
       "parentUuid": "005d315f_1ac0f872",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80982615_fede6f29",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-18T23:47:57Z",
+      "side": 1,
+      "message": "Sorry you\u0027re right, it does behave correctly as written.",
+      "parentUuid": "d6bfcce0_b3242e6f",
       "range": {
         "startLine": 124,
         "startChar": 35,
