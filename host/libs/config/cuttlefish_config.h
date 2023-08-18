@@ -439,6 +439,8 @@ class CuttlefishConfig {
     // modem simulator related
     std::string modem_simulator_ports() const;
 
+    bool modem_simulator_virtio_console() const;
+
     // The device id the webrtc process should use to register with the
     // signaling server
     std::string webrtc_device_id() const;
@@ -694,6 +696,7 @@ class CuttlefishConfig {
     void set_uuid(const std::string& uuid);
     // modem simulator related
     void set_modem_simulator_ports(const std::string& modem_simulator_ports);
+    void set_modem_simulator_virtio_console(bool);
     void set_virtual_disk_paths(const std::vector<std::string>& disk_paths);
     void set_webrtc_device_id(const std::string& id);
     void set_group_id(const std::string& id);

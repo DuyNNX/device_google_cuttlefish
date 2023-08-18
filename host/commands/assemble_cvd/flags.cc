@@ -422,6 +422,10 @@ DEFINE_vec(modem_simulator_count,
            std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_COUNT),
            "Modem simulator count corresponding to maximum sim number");
 
+DEFINE_vec(modem_simulator_virtio_console,
+           std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_VIRTIO_CONSOLE),
+           "Run the modem simulator over virtio-console");
+
 DEFINE_bool(track_host_tools_crc, CF_DEFAULTS_TRACK_HOST_TOOLS_CRC,
             "Track changes to host executables");
 
@@ -1054,6 +1058,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       modem_simulator_count));
   std::vector<int> modem_simulator_sim_type_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
       modem_simulator_sim_type));
+  std::vector<bool> modem_simulator_virtio_console_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(modem_simulator_virtio_console));
   std::vector<bool> console_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(console));
   std::vector<bool> enable_audio_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_audio));
   std::vector<bool> enable_vehicle_hal_grpc_server_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
@@ -1315,6 +1321,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
                                         !enable_minimal_mode_vec[instance_index]);
     instance.set_modem_simulator_instance_number(modem_simulator_count_vec[instance_index]);
     instance.set_modem_simulator_sim_type(modem_simulator_sim_type_vec[instance_index]);
+    instance.set_modem_simulator_virtio_console(
+        modem_simulator_virtio_console_vec[instance_index]);
 
     instance.set_enable_minimal_mode(enable_minimal_mode_vec[instance_index]);
     instance.set_camera_server_port(camera_server_port_vec[instance_index]);
