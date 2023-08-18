@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21c808df_3bf6758e",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T17:41:29Z",
+      "side": 1,
+      "message": "Yes, a copy is being created indeed; I verified that. And although I fully agree that the second approach is the better and more advisable one, unfortunately, both of your suggestions cause runtime errors I can\u0027t really grasp. Even using one unique pointer and .get() to pass it to the ConnectionObserverImpl as a pointer causes the same error.\nI\u0027ll investigate this a bit more...",
+      "parentUuid": "ea08e7ae_892ec50c",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59fb9eeb_2bebe3d2",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 15
