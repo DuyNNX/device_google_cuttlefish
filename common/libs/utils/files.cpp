@@ -728,4 +728,23 @@ Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info) {
   return assemble_output.str();
 }
 
+Result<void> EnsureDirectoryExistsAllTheWay(const std::string& absolute_dir) {
+  CF_EXPECT(!absolute_dir.empty() && absolute_dir.at(0) == '/',
+            "EnsureDirectoryExistsAllTheWay() handles absolute paths only.");
+  if (absolute_dir == "/") {
+    return {};
+  }
+  std::string path_exclude_root = absolute_dir.substr(1);
+  std::vector<std::string> tokens =
+      android::base::Tokenize(path_exclude_root, "/");
+  std::string current_dir = "/";
+  for (int i = 0; i < tokens.size(); i++) {
+    current_dir.append(tokens[i]);
+    CF_EXPECT(EnsureDirectoryExists(current_dir),
+              current_dir << " does not exist and cannot be created.");
+    current_dir.append("/");
+  }
+  return {};
+}
+
 }  // namespace cuttlefish

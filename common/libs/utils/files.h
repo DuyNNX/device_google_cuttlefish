@@ -112,4 +112,8 @@ struct InputPathForm {
  */
 Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info);
 
+// given an absolute path /a/b/c/d/e, the function ensures that
+// all directories from /a through /a/b/c/d/e exist
+Result<void> EnsureDirectoryExistsAllTheWay(const std::string& absolute_dir);
+
 }  // namespace cuttlefish
