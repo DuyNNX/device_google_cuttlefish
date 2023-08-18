@@ -89,15 +89,15 @@ class NetsimServer : public CommandSource {
   // CommandSource
   Result<std::vector<MonitorCommand>> Commands() override {
     Command netsimd(NetsimdBinary());
-    netsimd.AddParameter("-s");
+    netsimd.AddParameter("-s=");
     AddDevicesParameter(netsimd);
     // Release SharedFDs, they've been duped by Command
     devices_.clear();
     // Port configuration.
-    netsimd.AddParameter("--hci_port=", config_.rootcanal_hci_port());
+    netsimd.AddParameter("--hci-port=", config_.rootcanal_hci_port());
 
     // Netsim instance number.
-    netsimd.AddParameter("--instance_num=", config_.netsim_instance_num());
+    netsimd.AddParameter("--instance=", config_.netsim_instance_num());
 
     // Add parameters from passthrough option --netsim-args.
     for (auto const& arg : config_.netsim_args()) {
@@ -135,7 +135,7 @@ class NetsimServer : public CommandSource {
   // validated during ResultSetup, contains all the SharedFDs and meta-data.
 
   void AddDevicesParameter(Command& c) {
-    c.AddParameter(R"({"devices":[)");
+    c.AppendToLastParameter(R"({"devices":[)");
     for (int i = 0; i < devices_.size(); ++i) {
       devices_[i].Append(c);
       if (devices_.size() - i > 1) {
