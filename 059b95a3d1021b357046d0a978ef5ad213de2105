@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5712b8db_320d1c4f",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-18T17:52:07Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 286,
+        "startChar": 79,
+        "endLine": 286,
+        "endChar": 80
+      },
+      "revId": "059b95a3d1021b357046d0a978ef5ad213de2105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

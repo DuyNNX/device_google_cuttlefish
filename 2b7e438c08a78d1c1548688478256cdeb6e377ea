@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dbc292c_64b49839",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-18T17:52:07Z",
+      "side": 1,
+      "message": "Multiple webrtc clients. IOW: Two different persons in different computers viewing the same cuttlefish device on their browsers.\nThe device is the same, so both webrtc clients should always show the same state, which includes sensor values and device\u0027s position.\n\nThe best way to achieve this is to store all device state in the webrtc backend (or some other host process) and not in the webrtc client. A state change can be started on one of the clients, which sends a request to the webrtc backend, webrtc backend handles the request and notifies *ALL* clients of the state change (including the one that initiated the whole thing) and then the clients show the change in state to the user. When a new client is connected, the backend needs to send the same notification of state changed to this client only as if some other client initiated the request to make sure it\u0027s consistent with the other ones.\n\nFor the sensors case (as I understand it, I may have gotten it wrong), the state is the sensor values. The webrtc client (file app.js) reacts to user input by sending a request to the webrtc backend with the (new) desired sensor values, the backend changes the sensor values in the device and notifies all clients of the change, which in turn show the new state. The one problem with the sensors case is ADB, that cannot be accessed from the backend (this problem will go away when sensors are done through virtio-console), so that part needs to be done by the client. The ideal workaround would be for the client that initiates the state change to send the ADB command at the same time as the request to the backend, but I saw in the code that not all the information is available at that point. If that ADB operation is idempotent (meaning, repeating the same operation with the same values is safe) then you could just do it from here knowing that all clients will do it. If it\u0027s not idempotent then you have to figure out a way so that only one client sends the ADB message.\n\nsorry for the long message, hopefully it\u0027s clearer now.",
+      "parentUuid": "b85224b9_c05d7e53",
+      "range": {
+        "startLine": 459,
+        "startChar": 3,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1e31cae_9525e2ca",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 14
