@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea08e7ae_892ec50c",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T14:08:03Z",
+      "side": 1,
+      "message": "I feel that here you\u0027re making copy of SensorsHandler by creating another unique_ptr. The copy is happening by automatically generated copy constructor. And then the ownership for this object is fully on ConnectionObserverImpl which is not how it suppose to be, I guess. You can verify it by creating and actual copy constructor and log something.\n\nI feel we have 2 possible ways here:\n\n1. We can pass plain C reference and store it as a class field, but in case ConnectionObserverImpl lifecycle will be larger then caller, it can be a problem.\n2. Share the ownership between ConnectionObserverImpl instances and ObserverFactory to the same SensorsHandler instance by passing the shared_ptr by copy here.\n\nI would prefer the second approach since it handing the case when provider\u0027s ownership is smaller then ConnectionObserverImpl after existing codebase is changed.",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fb9eeb_2bebe3d2",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T14:08:03Z",
+      "side": 1,
+      "message": "Can you share more, why 0 is not OK anymore?",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f3f61c_b1d8ba97",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T14:08:03Z",
+      "side": 1,
+      "message": "Redundant log, I guess",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314f1a88_3925fd18",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T14:08:03Z",
+      "side": 1,
+      "message": "isInitialized -\u003e IsInitialized\ninitializeHandler -\u003e InitializeHandler",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f2dad9_c7d80d9a",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T14:08:03Z",
+      "side": 1,
+      "message": "We can avoid having the is_init flag here because std::function has `operator bool()` overloaded, so you can check just by `if (send_to_client_)`",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
