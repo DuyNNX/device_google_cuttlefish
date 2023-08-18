@@ -56,13 +56,6 @@ Result<LauncherActionMessage> LauncherActionMessage::Create(
     }
   }
   LauncherActionMessage new_message(action, type, std::move(serialized_data));
-  /* To avoid -Wunused-private-field compilation error
-   *
-   * will be moved above when type_ is actually used.
-   */
-  CF_EXPECTF(IsSupportedType(new_message.type_),
-             "ExtendedActionType {} is not supported.",
-             static_cast<std::uint32_t>(new_message.type_));
   return new_message;
 }
 
