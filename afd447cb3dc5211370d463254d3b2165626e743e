@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c612b77_10379116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-18T22:19:23Z",
+      "side": 1,
+      "message": "I agree that typos between the multiple steps of validating, initializing, and flag generation is a real problem and potential source of error.  If we were to be thorough with the constants we would want to put them somewhere public to share them with [`cf_flags_validator.cpp`](https://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/parser/cf_flags_validator.cpp) as well.  \n\nThe reason I have avoided doing it so far is the decently thorough unit tests that are checking against the strings and that I intend to replace the duplicated string constants everywhere so there is only one source of truth.  \n\nMy eventual plan is to expand upon the concept of the `*KeyMap` variables in `cf_flags_validator.cpp` (presumably to some new custom type(s)) that includes the field names, their JSON type, the related flag name, the default value, and is it `fetch` or `launch`-related. It should also implicitly enforces the JSON structure so that even incorrect orderings in the `cf_configs_common` helper functions are ruled out.  Then we would validate, initialize, and generate flags all based on the single, constant config definition structure instead of having duplication across multiple files like we do now.  I think that will greatly simplify the amount of effort to add new flags in the future, and I also think that would remove the need for the multiple `cf_\u003csection\u003e_configs.h/cpp` files with mostly (structurally) identical functions.\n\nAll of the above aside, if you feel that introducing the constants right now is a good idea then I have no problem with that.  I would want to do it in a follow-up CL and update both the launch and fetch config lookups en masse.",
+      "parentUuid": "98e95bc8_2eecef2b",
+      "range": {
+        "startLine": 13,
+        "startChar": 63,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "005d315f_1ac0f872",
         "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-18T20:45:11Z",
       "side": 1,
       "message": "If `RemoveNonPrefixedBuildStrings` is called before `ShouldFetch`, `ShouldFetch` could be a bit simpler as it would only have to check if the properties are non-empty rather than checking if they start with a prefix.\n\nAs written here it\u0027s also still possible for a device with no fetch parameters to be added to the `fetch_instances` list if all the fetch parameters are removed by `RemoveNonPrefixedBuildStrings`. If that\u0027s acceptable anyway, could we do without `ShouldFetch` entirely?",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bfcce0_b3242e6f",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-18T22:19:23Z",
+      "side": 1,
+      "message": "I agree that we could remove the prefixes first and save some complexity in `ShouldFetch`.\n\nI am not seeing the case in the logic as-is where a device with no fetch parameters is added to `fetch_instances`.  \n\nMy understanding is if an instance has a fetch-prefixed build string, then `ShouldFetch` will return true, and at least one of the `GetFetchBuildString` calls within `RemoveNonPrefixedBuildStrings` will return a non-empty string.  Otherwise, `RemoveNonPrefixedBuildStrings` would never be called.  I guess someone could add a prefix-only string to the config in error and end up with an empty string argument.  That will either be caught in `fetch_cvd` if it is the `default_build` parameter or ignored for other parameters. The latter is unexpected behavior and we should probably enforce that the value after the fetch-prefix removal is non-empty.\n\nI do not think the case where invoking `cvd fetch` with only local filepaths in the config is acceptable.  Right now that case will error because we do not support the local filepaths, but it does fall through to `cvd start` rather make a `cvd fetch` invocation that errors then stops execution.",
+      "parentUuid": "005d315f_1ac0f872",
       "range": {
         "startLine": 124,
         "startChar": 35,
