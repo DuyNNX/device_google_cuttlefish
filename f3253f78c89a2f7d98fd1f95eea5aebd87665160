@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39d11269_c22bc616",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T18:38:31Z",
+      "side": 1,
+      "message": "I guess the problem is here since you\u0027re not updating `sensors_message_sender` inside `sensors_handler_` and then use the old one during sending the message.",
+      "revId": "f3253f78c89a2f7d98fd1f95eea5aebd87665160",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43aab35f_e64db078",
         "filename": "host/frontend/webrtc/sensors_handler.cpp",
         "patchSetId": 18
