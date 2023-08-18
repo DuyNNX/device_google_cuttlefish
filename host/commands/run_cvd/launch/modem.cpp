@@ -17,7 +17,6 @@
 
 #include <string.h>
 
-#include <sstream>
 #include <string>
 #include <unordered_set>
 #include <utility>
@@ -84,7 +83,7 @@ class ModemSimulator : public CommandSource {
     });
 
     auto sim_type = instance_.modem_simulator_sim_type();
-    cmd.AddParameter(std::string{"-sim_type="} + std::to_string(sim_type));
+    cmd.AddParameter("-sim_type=", sim_type);
     cmd.AddParameter("-server_fds=");
     bool first_socket = true;
     for (const auto& socket : sockets_) {
@@ -93,6 +92,14 @@ class ModemSimulator : public CommandSource {
       }
       cmd.AppendToLastParameter(socket);
       first_socket = false;
+    }
+
+    // TODO(schuffelen): Implement "or later" logic
+    if (instance_.guest_android_version() == "13.0.0") {
+      // Intentionally reversed from fifo_paths: "vm.in" means "vm input" which
+      // is our output.
+      cmd.AddParameter("-client_out=", fifos_[0]);
+      cmd.AddParameter("-client_in=", fifos_[1]);
     }
 
     std::vector<MonitorCommand> commands;
@@ -129,11 +136,24 @@ class ModemSimulator : public CommandSource {
               << " (try `cvd reset`, or `pkill run_cvd` and `pkill crosvm`)");
       sockets_.emplace_back(std::move(modem_sim_socket));
     }
+
+    auto fifo_paths = {
+        instance_.PerInstanceInternalPath("modem_fifo_vm.in"),
+        instance_.PerInstanceInternalPath("modem_fifo_vm.out"),
+    };
+    for (const auto& path : fifo_paths) {
+      unlink(path.c_str());
+      CF_EXPECTF(mkfifo(path.c_str(), 0660) == 0, "Could not create {}", path);
+      auto fd = SharedFD::Open(path, O_RDWR);
+      CF_EXPECTF(fd->IsOpen(), "Could not open {}: {}", path, fd->StrError());
+      fifos_.push_back(fd);
+    }
     return {};
   }
 
   const CuttlefishConfig::InstanceSpecific& instance_;
   std::vector<SharedFD> sockets_;
+  std::vector<SharedFD> fifos_;
 };
 
 fruit::Component<fruit::Required<const CuttlefishConfig,

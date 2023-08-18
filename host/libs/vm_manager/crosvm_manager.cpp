@@ -683,6 +683,11 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
       instance.PerInstanceInternalPath("keymint_fifo_vm.out"),
       instance.PerInstanceInternalPath("keymint_fifo_vm.in"));
 
+  // /dev/hvc12 = modem
+  crosvm_cmd.AddHvcReadWrite(
+      instance.PerInstanceInternalPath("modem_fifo_vm.out"),
+      instance.PerInstanceInternalPath("modem_fifo_vm.in"));
+
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
     crosvm_cmd.AddHvcSink();
   }

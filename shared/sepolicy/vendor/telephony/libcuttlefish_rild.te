@@ -1,6 +1,8 @@
 type libcuttlefish_rild, domain;
 type libcuttlefish_rild_exec, exec_type, vendor_file_type, file_type;
 
+type modem_device, file_type;
+
 init_daemon_domain(libcuttlefish_rild)
 
 hal_server_domain(libcuttlefish_rild, hal_telephony)
@@ -10,5 +12,9 @@ net_domain(libcuttlefish_rild)
 
 get_prop(libcuttlefish_rild, vendor_cuttlefish_config_server_port_prop)
 get_prop(libcuttlefish_rild, vendor_modem_simulator_ports_prop)
+get_prop(libcuttlefish_rild, vendor_modem_simulator_console_prop)
 
 allow libcuttlefish_rild self:{ socket vsock_socket } { create_socket_perms_no_ioctl getattr };
+
+allow libcuttlefish_rild device:dir r_dir_perms;
+allow libcuttlefish_rild modem_device:chr_file rw_file_perms;
