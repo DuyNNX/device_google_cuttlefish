@@ -32,6 +32,8 @@
 // there should be at least 1 valid fd
 DEFINE_string(server_fds, "", "A comma separated list of file descriptors");
 DEFINE_int32(sim_type, 1, "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
+DEFINE_int32(client_out, -1, "Client output file descriptor");
+DEFINE_int32(client_in, -1, "Client input file descriptor");
 
 namespace cuttlefish {
 namespace {
