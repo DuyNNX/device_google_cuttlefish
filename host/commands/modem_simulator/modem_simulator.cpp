@@ -94,6 +94,11 @@ void ModemSimulator::RegisterModemService() {
   modem_services_[kMiscService] = std::move(miscservice);
 }
 
+void ModemSimulator::AddFifoClient(SharedFD read, SharedFD write) {
+  CHECK(channel_monitor_.get());
+  channel_monitor_->AcceptFifo(read, write);
+}
+
 void ModemSimulator::DispatchCommand(const Client& client, std::string& command) {
   if (sms_service_) {
     if (sms_service_->IsWaitingSmsPdu()) {

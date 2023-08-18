@@ -258,7 +258,8 @@ std::unordered_set<std::string> kBoolFlags = {"guest_enforce_security",
                                               "kgdb",
                                               "start_webrtc",
                                               "smt",
-                                              "vhost_net"};
+                                              "vhost_net",
+                                              "modem_simulator_virtio_console"};
 
 struct BooleanFlag {
   bool is_bool_flag;

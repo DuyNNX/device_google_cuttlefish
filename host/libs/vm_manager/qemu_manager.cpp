@@ -584,6 +584,13 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
     add_hvc_sink();
   }
 
+  // /dev/hvc13 = modem
+  if (instance.modem_simulator_virtio_console()) {
+    add_hvc(instance.PerInstanceInternalPath("modem_fifo_vm"));
+  } else {
+    add_hvc_sink();
+  }
+
   auto disk_num = instance.virtual_disk_paths().size();
 
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
