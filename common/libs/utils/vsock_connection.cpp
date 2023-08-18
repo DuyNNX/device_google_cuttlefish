@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 The Android Open Source Project
+ * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -47,9 +47,8 @@ std::future<bool> VsockConnection::ConnectAsync(unsigned int port,
 }
 
 void VsockConnection::Disconnect() {
-  // We need to serialize all accesses to the SharedFD.
-  std::lock_guard<std::recursive_mutex> read_lock(read_mutex_);
-  std::lock_guard<std::recursive_mutex> write_lock(write_mutex_);
+  is_connected_ = false;
+  std::lock_guard<std::recursive_mutex> fd_lock(fd_mutex_);
 
   LOG(INFO) << "Disconnecting with fd status:" << fd_->StrError();
   fd_->Shutdown(SHUT_RDWR);
@@ -64,11 +63,7 @@ void VsockConnection::SetDisconnectCallback(std::function<void()> callback) {
 }
 
 bool VsockConnection::IsConnected() {
-  // We need to serialize all accesses to the SharedFD.
-  std::lock_guard<std::recursive_mutex> read_lock(read_mutex_);
-  std::lock_guard<std::recursive_mutex> write_lock(write_mutex_);
-
-  return fd_->IsOpen();
+  return is_connected_;
 }
 
 bool VsockConnection::DataAvailable() {
@@ -77,6 +72,7 @@ bool VsockConnection::DataAvailable() {
   // We need to serialize all accesses to the SharedFD.
   std::lock_guard<std::recursive_mutex> read_lock(read_mutex_);
   std::lock_guard<std::recursive_mutex> write_lock(write_mutex_);
+  std::lock_guard<std::recursive_mutex> fd_lock(fd_mutex_);
 
   read_set.Set(fd_);
   struct timeval timeout = {0, 0};
@@ -115,24 +111,22 @@ std::future<std::vector<char>> VsockConnection::ReadAsync(size_t size) {
   return std::async(std::launch::async, [this, size]() { return Read(size); });
 }
 
-// Message format is buffer size followed by buffer data
 std::vector<char> VsockConnection::ReadMessage() {
-  std::lock_guard<std::recursive_mutex> lock(read_mutex_);
-  auto size = Read();
-  if (size < 0) {
-    Disconnect();
-    return {};
-  }
-  return Read(size);
+  std::vector<char> data;
+  ReadMessage(data);
+  return data;
 }
 
+// Message format is buffer size followed by buffer data
 bool VsockConnection::ReadMessage(std::vector<char>& data) {
   std::lock_guard<std::recursive_mutex> lock(read_mutex_);
+  // Check the size of the incoming message
   auto size = Read();
   if (size < 0) {
     Disconnect();
     return false;
   }
+
   data.resize(size);
   return Read(data);
 }
@@ -207,11 +201,13 @@ bool VsockConnection::WriteStrides(const char* data, unsigned int size,
 }
 
 bool VsockClientConnection::Connect(unsigned int port, unsigned int cid) {
+  std::lock_guard<std::recursive_mutex> fd_lock(fd_mutex_);
   fd_ = SharedFD::VsockClient(cid, port, SOCK_STREAM);
   if (!fd_->IsOpen()) {
     LOG(ERROR) << "Failed to connect:" << fd_->StrError();
   }
-  return fd_->IsOpen();
+  is_connected_ = fd_->IsOpen();
+  return is_connected_;
 }
 
 VsockServerConnection::~VsockServerConnection() { ServerShutdown(); }
@@ -230,8 +226,11 @@ bool VsockServerConnection::Connect(unsigned int port, unsigned int cid) {
     server_fd_ = cuttlefish::SharedFD::VsockServer(port, SOCK_STREAM, cid);
   }
   if (server_fd_->IsOpen()) {
+    std::lock_guard<std::recursive_mutex> fd_lock(fd_mutex_);
+    Disconnect();
     fd_ = SharedFD::Accept(*server_fd_);
-    return fd_->IsOpen();
+    is_connected_ = fd_->IsOpen();
+    return is_connected_;
   } else {
     return false;
   }
