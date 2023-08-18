@@ -6265,15 +6265,22 @@ mainLoop(void *param __unused)
     at_set_on_reader_closed(onATReaderClosed);
     at_set_on_timeout(onATTimeout);
 
+    RLOGE("acs a");
+
     for (;;) {
+        RLOGE("acs b");
         fd = -1;
         while  (fd < 0) {
+            RLOGE("acs c");
             if (isInEmulator()) {
-                fd = qemu_open_modem_port();
-                RLOGD("opening qemu_modem_port %d!", fd);
+              RLOGE("acs d");
+              fd = qemu_open_modem_port();
+              RLOGD("opening qemu_modem_port %d!", fd);
             } else if (s_port > 0) {
-                fd = socket_network_client("localhost", s_port, SOCK_STREAM);
-            } else if (s_modem_simulator_port >= 0) {
+              RLOGE("acs e");
+              fd = socket_network_client("localhost", s_port, SOCK_STREAM);
+            } else if (s_modem_simulator_port != (uint32_t)-1) {
+              RLOGE("acs f");
               fd = socket(AF_VSOCK, SOCK_STREAM, 0);
               if (fd < 0) {
                  RLOGD("Can't create AF_VSOCK socket!");
@@ -6293,26 +6300,48 @@ mainLoop(void *param __unused)
                   continue;
               }
             } else if (s_device_socket) {
-                fd = socket_local_client(s_device_path,
-                                         ANDROID_SOCKET_NAMESPACE_FILESYSTEM,
-                                         SOCK_STREAM);
+              ALOGE("acs g");
+              fd = socket_local_client(s_device_path, ANDROID_SOCKET_NAMESPACE_FILESYSTEM,
+                                       SOCK_STREAM);
             } else if (s_device_path != NULL) {
-                fd = open (s_device_path, O_RDWR);
-                if ( fd >= 0 && !memcmp( s_device_path, "/dev/ttyS", 9 ) ) {
-                    /* disable echo on serial ports */
-                    struct termios  ios;
-                    tcgetattr( fd, &ios );
-                    ios.c_lflag = 0;  /* disable ECHO, ICANON, etc... */
-                    tcsetattr( fd, TCSANOW, &ios );
-                }
+              ALOGE("acs h");
+              fd = open(s_device_path, O_RDWR);
+              if (fd >= 0) {
+                  if (!memcmp(s_device_path, "/dev/ttyS", 9)) {
+                      RLOGE("using no-echo mode for tty");
+                      /* disable echo on serial ports */
+                      struct termios ios;
+                      tcgetattr(fd, &ios);
+                      ios.c_lflag = 0; /* disable ECHO, ICANON, etc... */
+                      tcsetattr(fd, TCSANOW, &ios);
+                  } else if (!memcmp(s_device_path, "/dev/hvc", 8)) {
+                      RLOGE("using raw mode for virtio-console");
+                      /* raw mode for virtio-console */
+                      struct termios terminal_settings;
+                      if (tcgetattr(fd, &terminal_settings) != 0) {
+                          RLOGE("tcgetattr failed: '%s'", strerror(errno));
+                      }
+                      cfmakeraw(&terminal_settings);
+                      if (tcsetattr(fd, TCSANOW, &terminal_settings) != 0) {
+                          RLOGE("tcsetattr failed: '%s'", strerror(errno));
+                      }
+                  } else {
+                      RLOGE("unrecognized file path");
+                  }
+              } else {
+                  RLOGE("failed to open '%s': '%s'", s_device_path, strerror(errno));
+              }
             }
+            ALOGE("acs i");
 
             if (fd < 0) {
-                perror ("opening AT interface. retrying...");
-                sleep(10);
-                /* never returns */
+              ALOGE("acs j");
+              perror("opening AT interface. retrying...");
+              sleep(10);
+              /* never returns */
             }
         }
+        ALOGE("acs k");
 
         s_closed = 0;
         ret = at_open(fd, onUnsolicited);

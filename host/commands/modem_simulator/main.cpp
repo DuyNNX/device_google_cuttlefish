@@ -32,6 +32,8 @@
 // there should be at least 1 valid fd
 DEFINE_string(server_fds, "", "A comma separated list of file descriptors");
 DEFINE_int32(sim_type, 1, "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
+DEFINE_int32(client_write, -1, "Client output file descriptor");
+DEFINE_int32(client_read, -1, "Client input file descriptor");
 
 namespace cuttlefish {
 namespace {
@@ -61,6 +63,22 @@ std::vector<SharedFD> ServerFdsFromCmdline() {
 int ModemSimulatorMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, false);
+
+  SharedFD client_read;
+  if (FLAGS_client_read != -1) {
+    client_read = SharedFD::Dup(FLAGS_client_read);
+    CHECK(client_read->IsOpen()) << client_read->StrError();
+    close(FLAGS_client_read);
+  }
+  SharedFD client_write;
+  if (FLAGS_client_write != -1) {
+    client_write = SharedFD::Dup(FLAGS_client_write);
+    CHECK(client_write->IsOpen()) << client_write->StrError();
+    close(FLAGS_client_write);
+  }
+
+  CHECK(client_read->IsOpen() == client_write->IsOpen())
+      << "client_read and client_write need to be specified together";
 
   // Modem simulator log saved in cuttlefish_runtime
   auto config = CuttlefishConfig::Get();
@@ -112,6 +130,9 @@ int ModemSimulatorMain(int argc, char** argv) {
 
     modem_id++;
   }
+
+  modem_simulators[0]->AddFifoClient(std::move(client_read),
+                                     std::move(client_write));
 
   // Monitor exit request and
   // remote call, remote sms from other cuttlefish instance

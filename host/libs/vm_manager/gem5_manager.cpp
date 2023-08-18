@@ -74,6 +74,7 @@ static constexpr char kFsMemPci[] = R"CPP_STR_END(
   pci_devices.append(PciVirtIO(vio=VirtIOConsole(device=Terminal(number=7, outfile="none"))))
   pci_devices.append(PciVirtIO(vio=VirtIOConsole(device=Terminal(number=8, outfile="none"))))
   pci_devices.append(PciVirtIO(vio=VirtIOConsole(device=Terminal(number=9, outfile="none"))))
+  pci_devices.append(PciVirtIO(vio=VirtIOConsole(device=Terminal(number=10, outfile="none"))))
 
   for each_item in args.disk_image:
     disk_image = CowDiskImage()
