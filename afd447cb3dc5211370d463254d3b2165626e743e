@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e95bc8_2eecef2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-18T20:45:11Z",
+      "side": 1,
+      "message": "The intermediate object still exists though, it\u0027s the weakly-typed `Json::Value instances_list` which takes the place of `FetchCvdConfig config`.\n\nThe main risk here is typos in the field names as there are a lot of string constants floating around. Something that would help there is introducing almost-redundant constants like\n```\nstatic constexpr char kDefaultBuild[] \u003d \"default_build\";\nstatic constexpr char kDisk[] \u003d \"disk\";\n```\nwhich would be used like\n```\nresult[kDisk][kDefaultBuild]\n```\npreventing typos like\n```\nresult[\"disk\"][\"defalt_build\"];\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 63,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005d315f_1ac0f872",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-18T20:45:11Z",
+      "side": 1,
+      "message": "If `RemoveNonPrefixedBuildStrings` is called before `ShouldFetch`, `ShouldFetch` could be a bit simpler as it would only have to check if the properties are non-empty rather than checking if they start with a prefix.\n\nAs written here it\u0027s also still possible for a device with no fetch parameters to be added to the `fetch_instances` list if all the fetch parameters are removed by `RemoveNonPrefixedBuildStrings`. If that\u0027s acceptable anyway, could we do without `ShouldFetch` entirely?",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
