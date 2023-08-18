@@ -19,6 +19,9 @@
 #include <iostream>
 #include <unordered_map>
 
+#include <android-base/parseint.h>
+#include <android-base/strings.h>
+
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
@@ -31,7 +34,8 @@ constexpr char snapshot_cmd_help[] =
     "Command to control regarding the snapshot operations: "
     "suspend/resume/snapshot_take";
 
-constexpr char instance_num_help[] = "Which instance to suspend.";
+constexpr char instance_num_help[] =
+    "Which instances to suspend. comma-separated list";
 
 constexpr char wait_for_launcher_help[] =
     "How many seconds to wait for the launcher to respond to the status "
@@ -49,8 +53,9 @@ Flag GetInt32Flag(const std::string& name, int& value_buf,
   return GflagsCompatFlag(name, value_buf).Help(help_msg);
 }
 
-Flag InstanceNumFlag(int& instance_num) {
-  return GetInt32Flag("instance_num", instance_num, instance_num_help);
+Flag InstanceNumFlag(std::string& instance_nums) {
+  return GflagsCompatFlag("instance_nums", instance_nums)
+      .Help(instance_num_help);
 }
 
 Flag WaitForLauncherFlag(int& wait_for_launcher) {
@@ -81,9 +86,25 @@ Result<SnapshotCmd> ConvertToSnapshotCmd(const std::string& input) {
   return mapping.at(input);
 }
 
+static Result<std::vector<int>> InstanceNums(
+    const std::string& instance_nums_str) {
+  std::vector<std::string> instance_num_strs =
+      android::base::Split(instance_nums_str, ",");
+  std::vector<int> instance_nums;
+  instance_nums.reserve(instance_nums_str.size());
+  for (const auto& instance_num_str : instance_num_strs) {
+    CF_EXPECT(!instance_num_str.empty(),
+              "instance number token must not be empty.");
+    int instance_num = 0;
+    CF_EXPECT(android::base::ParseInt(instance_num_str, &instance_num),
+              instance_num_str + " is not an int");
+    instance_nums.push_back(instance_num);
+  }
+  return instance_nums;
+}
+
 Result<Parsed> Parse(std::vector<std::string>& args) {
   Parsed parsed{
-      .instance_num = GetInstance(),
       .wait_for_launcher = 30,
   };
   std::vector<Flag> flags;
@@ -91,7 +112,8 @@ Result<Parsed> Parse(std::vector<std::string>& args) {
   std::string snapshot_op("unknown");
   std::string snapshot_path;
   flags.push_back(SnapshotCmdFlag(snapshot_op));
-  flags.push_back(InstanceNumFlag(parsed.instance_num));
+  std::string instance_nums_str;
+  flags.push_back(InstanceNumFlag(instance_nums_str));
   flags.push_back(WaitForLauncherFlag(parsed.wait_for_launcher));
   flags.push_back(SnapshotPathFlag(snapshot_path));
   flags.push_back(HelpFlag(flags));
@@ -100,6 +122,7 @@ Result<Parsed> Parse(std::vector<std::string>& args) {
   CF_EXPECT(ParseFlags(flags, args), "Flag parsing failed");
   parsed.cmd = CF_EXPECT(ConvertToSnapshotCmd(snapshot_op));
   parsed.snapshot_path = snapshot_path;
+  parsed.instance_nums = CF_EXPECT(InstanceNums(instance_nums_str));
   return parsed;
 }
 
