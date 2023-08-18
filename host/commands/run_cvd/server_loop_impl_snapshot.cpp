@@ -144,5 +144,28 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   return {};
 }
 
+Result<void> ServerLoopImpl::HandleSnapshotTake(
+    const std::string& serialized_data, const SharedFD& client) {
+  run_cvd::ExtendedLauncherAction extended_action;
+  CF_EXPECT(extended_action.ParseFromString(serialized_data),
+            "Failed to load ExtendedLauncherAction proto.");
+  CF_EXPECT_EQ(extended_action.actions_case(),
+               run_cvd::ExtendedLauncherAction::ActionsCase::kSnapshotTake);
+  // implement snapshot take
+  std::vector<std::string> path_to_snapshot;
+  for (const auto& path : extended_action.snapshot_take().snapshot_path()) {
+    path_to_snapshot.push_back(path);
+  }
+  LOG(DEBUG) << "MyDebug: Number of paths to snapshot : "
+             << path_to_snapshot.size();
+  CF_EXPECT_GT(path_to_snapshot.size(), 0);
+  LOG(DEBUG) << "MyDebug: Snapshot path is " << path_to_snapshot.front();
+
+  auto response = LauncherResponse::kSuccess;
+  CF_EXPECT_EQ(client->Write(&response, sizeof(response)), sizeof(response),
+               "Failed to write the resume response.");
+  return {};
+}
+
 }  // namespace run_cvd_impl
 }  // namespace cuttlefish
