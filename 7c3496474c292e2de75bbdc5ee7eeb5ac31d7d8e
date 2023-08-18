@@ -33,6 +33,24 @@
       "message": "would it be simpler to have `snapshot_util_cvd` accept \"snapshot_take\" directly instead? not a big deal though if it can be changed later",
       "revId": "7c3496474c292e2de75bbdc5ee7eeb5ac31d7d8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f910148_f6e1cfb1",
+        "filename": "host/commands/cvd/server_command/suspend_resume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-18T17:44:12Z",
+      "side": 1,
+      "message": "Thank you! Fixed, and also made the corresponding changes in the previous CL.",
+      "parentUuid": "771c02c2_cee827b6",
+      "revId": "7c3496474c292e2de75bbdc5ee7eeb5ac31d7d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
