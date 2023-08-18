@@ -70,6 +70,24 @@
       "parentUuid": "9cb0dcd2_f6d49aad",
       "revId": "60d5244a378258a1056f05d94ef0fe082bc31f38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed83135_e2ad0950",
+        "filename": "host/commands/cvd/server_command/acloud_mixsuperimage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-18T20:16:24Z",
+      "side": 1,
+      "message": "I thought `init_boot` was on the vendor side? In aosp/1882171 it\u0027s added to our other super image mixing code in this project (\u003e_\u003e) which is explicitly a list of the vendor side of things, rather than the system side which is listed here.",
+      "parentUuid": "44f4eb19_1da1ba08",
+      "revId": "60d5244a378258a1056f05d94ef0fe082bc31f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
