@@ -111,6 +111,7 @@ int main(int argc, char **argv) {
     // flat to indicate if -- parameters are present
     unsigned char hasLibArgs = 0;
     char port[PROPERTY_VALUE_MAX] = {0};
+    char console[PROPERTY_VALUE_MAX] = {0};
 
     int i;
     // ril/socket id received as -c parameter, otherwise set to 0
@@ -148,11 +149,12 @@ int main(int argc, char **argv) {
     }
 
     property_get("ro.boot.modem_simulator_ports", port, "");
-    if (strcmp(port, "") == 0) {
-      // Assume "no-ril" case.
-      goto done;
+    property_get("ro.boot.modem_simulator_console", console, "");
+    if (strcmp(port, "") == 0 && strcmp(console, "") == 0) {
+        // Assume "no-ril" case.
+        goto done;
     } else {
-      rilLibPath = "libcuttlefish-ril-2.so";
+        rilLibPath = "libcuttlefish-ril-2.so";
     }
 
     dlHandle = dlopen(rilLibPath, RTLD_NOW);
@@ -202,6 +204,9 @@ int main(int argc, char **argv) {
     if (strcmp(port, "")) {
       rilArgv[argc++] = "-m";
       rilArgv[argc++] = port;
+    } else if (strcmp(console, "")) {
+      rilArgv[argc++] = "-d";
+      rilArgv[argc++] = console;
     }
 
     // Make sure there's a reasonable argv[0]

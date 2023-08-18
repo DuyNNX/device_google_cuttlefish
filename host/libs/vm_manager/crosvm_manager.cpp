@@ -725,7 +725,6 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.AddHvcSink();
   }
 
-
   // /dev/hvc13 = sensors
   crosvm_cmd.AddHvcReadWrite(
       instance.PerInstanceInternalPath("sensors_fifo_vm.out"),
@@ -745,6 +744,15 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     auto path = instance.PerInstanceInternalPath("mcu");
     path += "/" + instance.mcu()["uart0"]["path"].asString();
     crosvm_cmd.AddHvcReadWrite(path, path);
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
+
+  // /dev/hvc16 = modem
+  if (instance.modem_simulator_virtio_console()) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("modem_fifo_vm.out"),
+        instance.PerInstanceInternalPath("modem_fifo_vm.in"));
   } else {
     crosvm_cmd.AddHvcSink();
   }

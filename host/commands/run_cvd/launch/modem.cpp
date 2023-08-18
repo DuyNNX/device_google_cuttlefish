@@ -113,6 +113,20 @@ Result<std::optional<MonitorCommand>> ModemSimulator(
     cmd.AppendToLastParameter(socket);
     first_socket = false;
   }
+  if (instance.modem_simulator_virtio_console()) {
+    auto fifo_paths = {
+        instance.PerInstanceInternalPath("modem_fifo_vm.in"),
+        instance.PerInstanceInternalPath("modem_fifo_vm.out"),
+    };
+    std::vector<SharedFD> fifos;
+    for (const auto& path : fifo_paths) {
+      fifos.emplace_back(CF_EXPECT(SharedFD::Fifo(path, 0660)));
+    }
+    // Intentionally reversed from fifo_paths: "vm.in" means "vm input" which
+    // is our output.
+    cmd.AddParameter("-preexisting_client_read=", fifos[1]);
+    cmd.AddParameter("-preexisting_client_write=", fifos[0]);
+  }
   return cmd;
 }
 

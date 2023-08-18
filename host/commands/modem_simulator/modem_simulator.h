@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include "common/libs/fs/shared_fd.h"
 #include "host/commands/modem_simulator/channel_monitor.h"
 #include "host/commands/modem_simulator/modem_service.h"
 #include "host/commands/modem_simulator/nvram_config.h"
@@ -35,6 +36,8 @@ class ModemSimulator {
   ModemSimulator& operator=(const ModemSimulator&) = delete;
 
   void Initialize(std::unique_ptr<ChannelMonitor>&& channel_monitor);
+
+  void AddFifoClient(SharedFD read, SharedFD write);
 
   void DispatchCommand(const Client& client, std::string& command);
 
