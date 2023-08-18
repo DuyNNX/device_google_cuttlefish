@@ -1067,6 +1067,17 @@ void CuttlefishConfig::MutableInstanceSpecific::set_modem_simulator_ports(
   (*Dictionary())[kModemSimulatorPorts] = modem_simulator_ports;
 }
 
+static constexpr char kModemSimulatorVirtioConsole[] =
+    "modem_simulator_virtio_console";
+bool CuttlefishConfig::InstanceSpecific::modem_simulator_virtio_console()
+    const {
+  return (*Dictionary())[kModemSimulatorVirtioConsole].asBool();
+}
+void CuttlefishConfig::MutableInstanceSpecific::
+    set_modem_simulator_virtio_console(bool virtio_console) {
+  (*Dictionary())[kModemSimulatorVirtioConsole] = virtio_console;
+}
+
 std::string CuttlefishConfig::InstanceSpecific::launcher_log_path() const {
   return AbsolutePath(PerInstanceLogPath("launcher.log"));
 }

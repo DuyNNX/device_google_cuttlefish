@@ -159,8 +159,12 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
 
   if (instance.enable_modem_simulator() &&
       instance.modem_simulator_ports() != "") {
-    bootconfig_args["androidboot.modem_simulator_ports"] =
-        instance.modem_simulator_ports();
+    if (instance.modem_simulator_virtio_console()) {
+      bootconfig_args["androidboot.modem_simulator_console"] = "/dev/hvc13";
+    } else {
+      bootconfig_args["androidboot.modem_simulator_ports"] =
+          instance.modem_simulator_ports();
+    }
   }
 
   // Once all Cuttlefish kernel versions are at least 5.15, filename encryption

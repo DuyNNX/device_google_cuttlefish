@@ -117,6 +117,16 @@ ClientId ChannelMonitor::SetRemoteClient(SharedFD client, bool is_accepted) {
   return id;
 }
 
+void ChannelMonitor::AcceptFifo(SharedFD read, SharedFD write) {
+  auto client = std::make_unique<Client>(read, write);
+  LOG(DEBUG) << "Added fifo client";
+  clients_.push_back(std::move(client));
+  if (clients_.size() == 1) {
+    modem_.OnFirstClientConnected();
+  }
+  write_pipe_->Write("NP", 2);  // Wake up select loop
+}
+
 void ChannelMonitor::AcceptIncomingConnection() {
   auto client_fd = SharedFD::Accept(*server_);
   if (!client_fd->IsOpen()) {

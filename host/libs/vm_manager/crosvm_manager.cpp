@@ -693,6 +693,11 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.AddHvcSink();
   }
 
+  // /dev/hvc13 = modem
+  crosvm_cmd.AddHvcReadWrite(
+      instance.PerInstanceInternalPath("modem_fifo_vm.out"),
+      instance.PerInstanceInternalPath("modem_fifo_vm.in"));
+
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
     crosvm_cmd.AddHvcSink();
   }

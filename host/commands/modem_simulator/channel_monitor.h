@@ -102,6 +102,8 @@ class ChannelMonitor {
   // For modem services to send unsolicited commands
   void SendUnsolicitedCommand(std::string& response);
 
+  void AcceptFifo(SharedFD read, SharedFD write);
+
  private:
   ModemSimulator& modem_;
   std::thread monitor_thread_;
