@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bb21e9_2394b825",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-18T20:48:25Z",
+      "side": 1,
+      "message": "please move this to block starting at line 230",
+      "revId": "75f50ec0076d86a288b9e22858a28d77374187ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
