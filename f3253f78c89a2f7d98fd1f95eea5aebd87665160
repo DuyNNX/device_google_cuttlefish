@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43aab35f_e64db078",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-18T18:30:30Z",
+      "side": 1,
+      "message": "You should be able to do: `return send_to_client_;` instead of `return (send_to_client_) ? 1 : 0;` since std::function has `operator bool()` is overloaded.",
+      "revId": "f3253f78c89a2f7d98fd1f95eea5aebd87665160",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
