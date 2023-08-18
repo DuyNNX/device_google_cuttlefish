@@ -36,6 +36,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <chrono>
@@ -50,11 +51,13 @@
 #include <memory>
 #include <ostream>
 #include <ratio>
+#include <stack>
 #include <string>
 #include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/macros.h>
+#include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 
 #include "common/libs/fs/shared_fd.h"
@@ -634,5 +637,95 @@ Result<void> WaitForUnixSocket(const std::string& path, int timeoutSec) {
   return CF_ERR("This shouldn't be executed");
 }
 #endif
+
+static std::vector<std::string> Reverse(std::stack<std::string>& s) {
+  std::vector<std::string> reversed;
+  while (!s.empty()) {
+    reversed.push_back(s.top());
+    s.pop();
+  }
+  std::reverse(reversed.begin(), reversed.end());
+  return reversed;
+}
+
+static std::vector<std::string> EmulateAbsolutePathImpl(
+    std::stack<std::string>& so_far, const std::vector<std::string>& tokens,
+    const size_t idx = 0) {
+  if (idx == tokens.size()) {
+    return Reverse(so_far);
+  }
+  const std::string& token = tokens.at(idx);
+  if (token == "." || token.empty()) {
+    // If token is empty, it might be //, so should be simply ignored
+    return EmulateAbsolutePathImpl(so_far, tokens, idx + 1);
+  }
+  if (token == "..") {
+    if (!so_far.empty()) {
+      // at /, ls ../../.. shows just the root. So, if too many ..s are here,
+      // we silently ignore them
+      so_far.pop();
+    }
+    return EmulateAbsolutePathImpl(so_far, tokens, idx + 1);
+  }
+  so_far.push(token);
+  return EmulateAbsolutePathImpl(so_far, tokens, idx + 1);
+}
+
+Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info) {
+  const auto& path = path_info.path_to_convert;
+  std::string working_dir;
+  if (path_info.current_working_dir) {
+    working_dir = *path_info.current_working_dir;
+  } else {
+    std::unique_ptr<char, void (*)(void*)> cwd(getcwd(nullptr, 0), &free);
+    std::string process_cwd(cwd.get());
+    working_dir = std::move(process_cwd);
+  }
+  CF_EXPECT(android::base::StartsWith(working_dir, '/'),
+            "Current working directory should be given in an absolute path.");
+
+  const std::string home_dir = path_info.home_dir
+                                   ? *path_info.home_dir
+                                   : CF_EXPECT(SystemWideUserHome());
+  CF_EXPECT(android::base::StartsWith(home_dir, '/'),
+            "Home directory should be given in an absolute path.");
+
+  if (path.empty()) {
+    LOG(ERROR) << "The requested path to convert an absolute path is empty.";
+    return "";
+  }
+  if (path == "/") {
+    return path;
+  }
+  std::vector<std::string> tokens = android::base::Tokenize(path, "/");
+  std::stack<std::string> prefix_dir_stack;
+  if (path == "~" || android::base::StartsWith(path, "~/")) {
+    // tokens == {"~", "some", "dir", "file"}
+    std::vector<std::string> home_dir_tokens =
+        android::base::Tokenize(home_dir, "/");
+    tokens.erase(tokens.begin());
+    for (const auto& home_dir_token : home_dir_tokens) {
+      prefix_dir_stack.push(home_dir_token);
+    }
+  } else if (!android::base::StartsWith(path, "/")) {
+    // path was like "a/b/c", which should be expanded to $PWD/a/b/c
+    std::vector<std::string> working_dir_tokens =
+        android::base::Tokenize(working_dir, "/");
+    for (const auto& working_dir_token : working_dir_tokens) {
+      prefix_dir_stack.push(working_dir_token);
+    }
+  }
+
+  auto result = EmulateAbsolutePathImpl(prefix_dir_stack, tokens, 0);
+  std::stringstream assemble_output;
+  assemble_output << "/";
+  if (!result.empty()) {
+    assemble_output << android::base::Join(result, "/");
+  }
+  if (path_info.follow_symlink) {
+    return AbsolutePath(assemble_output.str());
+  }
+  return assemble_output.str();
+}
 
 }  // namespace cuttlefish
