@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8765b8e_86dff629",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59fb9eeb_2bebe3d2",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5f3f61c_b1d8ba97",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-18T14:08:03Z",
       "side": 1,
       "message": "Redundant log, I guess",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ac2351_3fe7dd92",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d5f3f61c_b1d8ba97",
       "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ea6c10_af004935",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "314f1a88_3925fd18",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8f2dad9_c7d80d9a",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-08-18T14:08:03Z",
       "side": 1,
       "message": "We can avoid having the is_init flag here because std::function has `operator bool()` overloaded, so you can check just by `if (send_to_client_)`",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a02637_2b8bd1e0",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8f2dad9_c7d80d9a",
       "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

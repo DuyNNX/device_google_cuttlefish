@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c07757_18f55505",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4036679_9344bad0",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 89
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0fdac8_b7b09073",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef2803a_26d9d2cd",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Thank you for noting this, I\u0027ll be making another CL for it with the further modifications.",
+      "parentUuid": "af0fdac8_b7b09073",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 69
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ef0cca_d1a20665",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-15T22:48:17Z",
       "side": 1,
       "message": "nit: This message could be reworded to include the right length:\n```\n\u003c\u003c \"Invalid rotation: Expected 3 angles, received \" \u003c\u003c xyz.size();\n```",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 81
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b06f67b_c3b4e029",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1ef0cca_d1a20665",
       "range": {
         "startLine": 212,
         "startChar": 6,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b85224b9_c05d7e53",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "Should it be idempotent? if the clients share the same sensors handler instance then shouldn\u0027t they also have the same orientation and such? I added the necessary code to save the device\u0027s rotation state, so that the rotation angles are displayed in all clients(and after device display is turned off and on). I\u0027m not sure tbh, but this is what I understood... Also I\u0027m aware that the current implementation of device state preservation is not ideal, but I\u0027ll improve it with implementing \"constant frequency updates\" and fixing the messages\u0027 format.\nFollow up question though, perhaps I misunderstood, what do you mean by multiple clients?\nTODO added.",
+      "parentUuid": "7928ecc6_e834ac93",
+      "range": {
+        "startLine": 459,
+        "startChar": 3,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1e31cae_9525e2ca",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 14
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-15T22:48:17Z",
       "side": 1,
       "message": "`#setOrientation` is always called with `this.#deviceConnection`. I don\u0027t see the need to add it as a parameter.",
+      "range": {
+        "startLine": 479,
+        "startChar": 18,
+        "endLine": 479,
+        "endChar": 35
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0097c369_23e83de4",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-18T15:37:51Z",
+      "side": 1,
+      "message": "yea it\u0027s not, was just matching neigbouring methods... ACK",
+      "parentUuid": "c1e31cae_9525e2ca",
       "range": {
         "startLine": 479,
         "startChar": 18,
