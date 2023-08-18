@@ -16,6 +16,23 @@
       "message": "please move this to block starting at line 230",
       "revId": "75f50ec0076d86a288b9e22858a28d77374187ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43a078d_9f061124",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-18T20:53:51Z",
+      "side": 1,
+      "message": "Accept will block, so this is always true. I think we want to call disconnect before accepting, then setting is_connected \u003d false, then calling into accept.",
+      "revId": "75f50ec0076d86a288b9e22858a28d77374187ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
