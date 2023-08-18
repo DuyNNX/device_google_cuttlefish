@@ -15,6 +15,7 @@
  */
 #pragma once
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -62,6 +63,8 @@ class VsockConnection {
  protected:
   std::recursive_mutex read_mutex_;
   std::recursive_mutex write_mutex_;
+  std::recursive_mutex fd_mutex_;
+  std::atomic_bool is_connected_;
   std::function<void()> disconnect_callback_;
   SharedFD fd_;
 };
