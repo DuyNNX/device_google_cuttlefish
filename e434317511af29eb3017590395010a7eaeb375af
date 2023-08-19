@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cebc84a_fbc8a918",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T01:10:13Z",
+      "side": 1,
+      "message": "This should be `const_instance`, that\u0027s probably the cause of the build failures.",
+      "range": {
+        "startLine": 1304,
+        "startChar": 36,
+        "endLine": 1304,
+        "endChar": 44
+      },
+      "revId": "e434317511af29eb3017590395010a7eaeb375af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
