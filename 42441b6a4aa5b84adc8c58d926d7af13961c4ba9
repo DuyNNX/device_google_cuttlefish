@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af76feb6_744d78c8",
+        "filename": "host/commands/run_env/Android.bp",
+        "patchSetId": 45
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "nit: mixed tabs and spaces. Should be all spaces",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ae018b_92a970b4",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "Are these includes used? Ideally executables under `host/commands` should only depend on libraries from `host/libs` and not other executables.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074144c6_90d83c01",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "nit: `CF_EXPECT` uses `fmt::format` which will substitute `{}` substrings in the format string with the other parameters. `server_-\u003eStrError()` isn\u0027t substituted into anything here. This should be something like\n```\nCF_EXPECTF(server_-\u003eIsOpen(), Error while opening server socket: \u0027{}\u0027,\n           server_-\u003eStrError());\n```\n(more at [fmt.dev](https://fmt.dev))",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72409abb_771030cb",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "nit: This looks like mostly a placeholder for now, but FYI `Read` isn\u0027t guaranteed to fill up the data it\u0027s given.",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37e7ba3_aa14b461",
+        "filename": "host/commands/run_env/services/services.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "Since the only top-level symbols used are\n\n - `cuttlefish::CuttlefishConfig`\n - `cuttlefish::EnvLogTeeCreator`\n - `cuttlefish::EnvGrpcSocketCreator`\n - `fruit::Component`\n - `fruit::Required`\n\nthe only needed header files should be\n\n - `fruit/fruit.h`\n - `host/commands/run_env/services/env_grpc_socket_creator.h`\n - `host/commands/run_env/services/env_log_tee_creator.h`\n - `host/libs/config/cuttlefish_config.h`",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b8877b_75e3a3de",
+        "filename": "host/commands/run_env/services/wmediumd_server.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "nit: `host/commands/run_env/services/wmediumd_server.h`\n\nMaybe there should also be an include for `host/commands/run_env/services/services.h` since that\u0027s where `WmediumdServerComponent` is defined.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436bf660_ac3ec859",
+        "filename": "host/commands/run_env/services/wmediumd_server.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "This `#include` should be removed since the file is now implementing `wmedium_server.h`.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868a79da_d1764dd9",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "`kRunEnvBin` needs to be included here for `forwarder.ArgvForSubprocess(kRunEnvBin)` to work correctly later.",
+      "range": {
+        "startLine": 348,
+        "startChar": 52,
+        "endLine": 348,
+        "endChar": 53
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e86ab1_99b13ed3",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:06:16Z",
+      "side": 1,
+      "message": "This could be\n\n`fmt::format(\"env-{}\", (*instance_nums)[0])`",
+      "range": {
+        "startLine": 461,
+        "startChar": 17,
+        "endLine": 461,
+        "endChar": 74
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
