@@ -141,6 +141,30 @@
       },
       "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235f0575_fe5a931f",
+        "filename": "host/commands/cvd/parser/fetch_cvd_parser.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-08-19T03:10:48Z",
+      "side": 1,
+      "message": "- moved the `RemoveNonPrefixedBuildStrings` call before the `ShouldFetch` call\n- changed `ShouldFetch` to check for empty strings \n  - added a comment about expected order to help alleviate confusion about the meaning of the empty string in that context\n- added a check in `GetFetchBuildString` after removing the prefixes that the resulting value is non-empty\n  - which required adding `CF_EXPECT` and `Result` wrappers around a couple of returns",
+      "parentUuid": "80982615_fede6f29",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "afd447cb3dc5211370d463254d3b2165626e743e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
