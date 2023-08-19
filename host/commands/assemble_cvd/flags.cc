@@ -1301,7 +1301,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_adb_host_port(6520 + num - 1);
     instance.set_adb_ip_and_port("0.0.0.0:" + std::to_string(6520 + num - 1));
 
-    instance.set_fastboot_host_port(7520 + num - 1);
+    instance.set_fastboot_host_port(instance.adb_host_port());
 
     std::uint8_t ethernet_mac[6] = {};
     std::uint8_t mobile_mac[6] = {};
