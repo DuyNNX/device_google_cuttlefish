@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd844070_8e36149d",
+        "filename": "tests/fastboot/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:18:43Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4cab81_6128ee28",
+        "filename": "tests/fastboot/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:18:43Z",
+      "side": 1,
+      "message": "If you want this to run in CI, it needs a go/test-mapping entry (maybe in our top-level [`TEST_MAPPING`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/TEST_MAPPING;drc\u003d6adb3ee151a85f59399d343f52c2f2fad73c47dd). Alternatively it could be marked as a [unit test](http://go/a-unit-tests) but that feels wrong for something that does so many reboots.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d64ac2_e0ea8d0f",
+        "filename": "tests/fastboot/src/com/android/cuttlefish/tests/FastbootRebootTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T00:18:43Z",
+      "side": 1,
+      "message": "Were these intended as `@BeforeClass` and `@AfterClass`? As written it will run these before and after every test, making each `@Test` amount to three reboots.\n\nThe `@Before` method also seems somewhat redundant considering each test method already starts with a different kind of reboot. Is the expectation that the various other types of reboots would not be successful if it wasn\u0027t already in a fastboot state?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
