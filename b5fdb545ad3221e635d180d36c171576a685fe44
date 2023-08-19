@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1116df1d_0873948c",
+        "filename": "tests/fastboot/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-19T01:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd844070_8e36149d",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4cab81_6128ee28",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-08-19T00:18:43Z",
       "side": 1,
       "message": "Were these intended as `@BeforeClass` and `@AfterClass`? As written it will run these before and after every test, making each `@Test` amount to three reboots.\n\nThe `@Before` method also seems somewhat redundant considering each test method already starts with a different kind of reboot. Is the expectation that the various other types of reboots would not be successful if it wasn\u0027t already in a fastboot state?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1450c0ef_d846a4b4",
+        "filename": "tests/fastboot/src/com/android/cuttlefish/tests/FastbootRebootTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-19T01:29:37Z",
+      "side": 1,
+      "message": "Yes, I\u0027m agree that we can get rid of one reboot per every test which is good. We can only change `@After` to `@AfterClass` because existing `@Before` is ensuring device is in the bootloader mode. It\u0027s important because the whole point of those tests is to verity such transitions: `bootloader -\u003e \u003csomething\u003e`.\n\nWhat do you think?",
+      "parentUuid": "b9d64ac2_e0ea8d0f",
       "range": {
         "startLine": 32,
         "startChar": 0,
