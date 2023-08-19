@@ -16,6 +16,24 @@
       "message": "Redundant space?",
       "revId": "719bdeadca32499944187be2ccee05fa30ff3268",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdeab985_513db197",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T02:17:22Z",
+      "side": 1,
+      "message": "This was added by `clang-format`. The [preset for google c++](https://cs.android.com/android/platform/superproject/main/+/main:external/clang/lib/Format/Format.cpp;l\u003d592;drc\u003d4967a710c84587c654b56c828382219c3937dacb) sets [`SpacesBeforeTrailingComments `](https://clang.llvm.org/docs/ClangFormatStyleOptions.html#spacesbeforetrailingcomments) to `2`.",
+      "parentUuid": "14ae10e7_ea38b4e0",
+      "revId": "719bdeadca32499944187be2ccee05fa30ff3268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
