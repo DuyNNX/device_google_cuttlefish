@@ -16,6 +16,24 @@
       "message": "I think as `server` is a copy, `server_(std::move(server))` might make more sense.",
       "revId": "e770398ad8498b0d968de49aa18a3c02b9e8f780",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146c299c_bc25d607",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-19T02:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3338e5bb_d4aa2a1b",
+      "revId": "e770398ad8498b0d968de49aa18a3c02b9e8f780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
