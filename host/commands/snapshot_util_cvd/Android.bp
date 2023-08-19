@@ -35,6 +35,7 @@ cc_binary_host {
 	"libcuttlefish_run_cvd_proto",
         "libgflags",
 	"libprotobuf-cpp-full",
+	"libc++fs",
     ],
     defaults: ["cuttlefish_host"],
 }
