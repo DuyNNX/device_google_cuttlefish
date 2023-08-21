@@ -618,6 +618,7 @@ RIL_onRequestAck(RIL_Token t) {
 }
 extern "C" void
 RIL_onRequestComplete(RIL_Token t, RIL_Errno e, void *response, size_t responselen) {
+    // RLOGD("HEREHERE RIL_onRequestComplete");
     RequestInfo* pRI;
     int ret;
     RIL_SOCKET_ID socket_id = RIL_SOCKET_1;
@@ -667,8 +668,14 @@ RIL_onRequestComplete(RIL_Token t, RIL_Errno e, void *response, size_t responsel
         int rwlockRet = pthread_rwlock_rdlock(radioServiceRwlockPtr);
         assert(rwlockRet == 0);
 
+	// RLOGD("HEREHERE RIL_onRequestComplete");
+	// RLOGD("HEREHERE RIL_onRequestComplete response poi: %p", response);
+	// RLOGD("HEREHERE RIL_onRequestComplete response len: %d", responselen);
+
         ret = pRI->pCI->responseFunction((int) socket_id,
                 responseType, pRI->token, e, response, responselen);
+
+	// RLOGD("HEREHERE RIL_onRequestComplete after calling responseFunction");
 
         rwlockRet = pthread_rwlock_unlock(radioServiceRwlockPtr);
         assert(rwlockRet == 0);

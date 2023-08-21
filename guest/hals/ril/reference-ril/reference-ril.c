@@ -853,6 +853,12 @@ static void requestOrSendDataCallList(int cid, RIL_Token *t)
 
     RIL_Data_Call_Response_v11 *responses =
         alloca(n * sizeof(RIL_Data_Call_Response_v11));
+    RLOGD("HEREHEREHEREHEREHEREHEREHERE n: %d", n);
+    RLOGD("HEREHEREHERE n: %d", n);
+    RLOGD("HEREHEREHERE responses: %p", responses);
+    RLOGD("HEREHEREHERE responses[0]: %p", &responses[0]);
+    RLOGD("HEREHEREHERE responses[0] boolean: %b", (responses == &responses[0]));
+    RIL_onRequestComplete(*t, RIL_E_SUCCESS, &responses[0], sizeof(RIL_Data_Call_Response_v11));
 
     int i;
     for (i = 0; i < n; i++) {
@@ -1001,9 +1007,15 @@ static void requestOrSendDataCallList(int cid, RIL_Token *t)
 
     // If cid = -1, return the data call list without processing CGCONTRDP (setupDataCall)
     if (cid == -1) {
-        if (t != NULL)
+	RLOGD("HEREHERE cid == -1 true");
+        if (t != NULL) {
+
+	    RLOGD("HEREHERE RIL_onRequestComplete");
+	    RLOGD("HEREHERE responses poi:  %p", responses);
+	    RLOGD("HEREHERE responses[0] poi:  %p", &responses[0]);
             RIL_onRequestComplete(*t, RIL_E_SUCCESS, &responses[0],
                                   sizeof(RIL_Data_Call_Response_v11));
+	}
         else
             RIL_onUnsolicitedResponse(RIL_UNSOL_DATA_CALL_LIST_CHANGED, responses,
                                       n * sizeof(RIL_Data_Call_Response_v11));
@@ -2762,6 +2774,7 @@ static void putPDP(int cid) {
     if (cid < 1 || cid > MAX_PDP ) {
         return;
     }
+    RLOGD("HEREHERE %d", cid);
 
     s_PDP[cid - 1].state = PDP_IDLE;
 }

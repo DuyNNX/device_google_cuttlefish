@@ -6980,6 +6980,8 @@ int radio_1_6::setupDataCallResponse(int slotId,
 #if VDBG
     RLOGD("setupDataCallResponse: serial %d", serial);
 #endif
+    RLOGD("HEREHERE setupDataCallResponse response pointer: %p", response);
+    RLOGD("HEREHERE setupDataCallResponse response len: %d", responseLen);
     if (radioService[slotId]->mRadioResponseV1_6 != NULL) {
         ::android::hardware::radio::V1_6::RadioResponseInfo responseInfo_1_6 = {};
         populateResponseInfo_1_6(responseInfo_1_6, serial, responseType, e);
@@ -7000,6 +7002,7 @@ int radio_1_6::setupDataCallResponse(int slotId,
             result.trafficDescriptors =
                     hidl_vec<::android::hardware::radio::V1_6::TrafficDescriptor>();
         } else {
+            RLOGD("HEREHERE setupDataCallResponse 1_6");
             convertRilDataCallToHal((RIL_Data_Call_Response_v11*)response, result);
         }
 
@@ -7023,6 +7026,7 @@ int radio_1_6::setupDataCallResponse(int slotId,
             result.gateways = hidl_vec<hidl_string>();
             result.pcscf = hidl_vec<hidl_string>();
         } else {
+            RLOGD("HEREHERE setupDataCallResponse 1_5");
             convertRilDataCallToHal((RIL_Data_Call_Response_v11*)response, result);
         }
 
@@ -7046,6 +7050,7 @@ int radio_1_6::setupDataCallResponse(int slotId,
             result.gateways = hidl_vec<hidl_string>();
             result.pcscf = hidl_vec<hidl_string>();
         } else {
+            RLOGD("HEREHERE setupDataCallResponse 1_4");
             convertRilDataCallToHal((RIL_Data_Call_Response_v11 *) response, result);
         }
 
@@ -7070,6 +7075,7 @@ int radio_1_6::setupDataCallResponse(int slotId,
            result.gateways = hidl_string();
            result.pcscf = hidl_string();
         } else {
+           RLOGD("HEREHERE setupDataCallResponse Otherwise");
            convertRilDataCallToHal((RIL_Data_Call_Response_v11 *) response, result);
         }
 
@@ -7744,7 +7750,8 @@ int radio_1_6::getDataCallListResponse(int slotId, int responseType, int serial,
                                        void* response, size_t responseLen) {
 #if VDBG
     RLOGD("getDataCallListResponse: serial %d", serial);
-#endif
+#endif         
+    RLOGD("HEREHERE getDataCallListResponse");
 
     if (radioService[slotId]->mRadioResponse != NULL ||
         radioService[slotId]->mRadioResponseV1_4 != NULL ||
@@ -7769,6 +7776,8 @@ int radio_1_6::getDataCallListResponse(int slotId, int responseType, int serial,
             Return<void> retStatus;
             if (radioService[slotId]->mRadioResponseV1_6 != NULL) {
                 hidl_vec<V1_6::SetupDataCallResult> ret;
+		RLOGD("HEREHERE response poi: %p", response);
+		RLOGD("HEREHERE response len: %d", responseLen);
                 convertRilDataCallListToHal_1_6(response, responseLen, ret);
                 retStatus = radioService[slotId]->mRadioResponseV1_6->getDataCallListResponse_1_6(
                         responseInfo16, ret);
@@ -10996,12 +11005,12 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v11 *dcResponse,
     dcResult.suggestedRetryTime = dcResponse->suggestedRetryTime;
     dcResult.cid = dcResponse->cid;
     dcResult.active = dcResponse->active;
-    dcResult.type = convertCharPtrToHidlString(dcResponse->type);
-    dcResult.ifname = convertCharPtrToHidlString(dcResponse->ifname);
-    dcResult.addresses = convertCharPtrToHidlString(dcResponse->addresses);
-    dcResult.dnses = convertCharPtrToHidlString(dcResponse->dnses);
-    dcResult.gateways = convertCharPtrToHidlString(dcResponse->gateways);
-    dcResult.pcscf = convertCharPtrToHidlString(dcResponse->pcscf);
+    // dcResult.type = convertCharPtrToHidlString(dcResponse->type);
+    // dcResult.ifname = convertCharPtrToHidlString(dcResponse->ifname);
+    // dcResult.addresses = convertCharPtrToHidlString(dcResponse->addresses);
+    // dcResult.dnses = convertCharPtrToHidlString(dcResponse->dnses);
+    // dcResult.gateways = convertCharPtrToHidlString(dcResponse->gateways);
+    // dcResult.pcscf = convertCharPtrToHidlString(dcResponse->pcscf);
     dcResult.mtu = dcResponse->mtu;
 }
 
@@ -11082,6 +11091,7 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
 
 void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
                              ::android::hardware::radio::V1_6::SetupDataCallResult& dcResult) {
+    RLOGD("HEREHERE convertRilDataCallToHal V1_6");
     dcResult.cause = (::android::hardware::radio::V1_6::DataCallFailCause) dcResponse->status;
     dcResult.suggestedRetryTime = dcResponse->suggestedRetryTime;
     dcResult.cid = dcResponse->cid;
@@ -11090,16 +11100,18 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
     dcResult.ifname = convertCharPtrToHidlString(dcResponse->ifname);
 
     std::vector<::android::hardware::radio::V1_5::LinkAddress> linkAddresses;
-    std::stringstream ss(static_cast<std::string>(dcResponse->addresses));
-    std::string tok;
-    while(getline(ss, tok, ' ')) {
-        ::android::hardware::radio::V1_5::LinkAddress la;
-        la.address = hidl_string(tok);
-        la.properties = 0;
-        la.deprecationTime = INT64_MAX;  // LinkAddress.java LIFETIME_PERMANENT = Long.MAX_VALUE
-        la.expirationTime = INT64_MAX;  // --"--
-        linkAddresses.push_back(la);
-    }
+    if (dcResponse->addresses != NULL) {
+      std::stringstream ss(static_cast<std::string>(dcResponse->addresses));
+      std::string tok;
+      while(getline(ss, tok, ' ')) {
+          ::android::hardware::radio::V1_5::LinkAddress la;
+          la.address = hidl_string(tok);
+          la.properties = 0;
+          la.deprecationTime = INT64_MAX;  // LinkAddress.java LIFETIME_PERMANENT = Long.MAX_VALUE
+          la.expirationTime = INT64_MAX;  // --"--
+          linkAddresses.push_back(la);
+      }
+    } 
 
     dcResult.addresses = linkAddresses;
     dcResult.dnses = split(convertCharPtrToHidlString(dcResponse->dnses));
