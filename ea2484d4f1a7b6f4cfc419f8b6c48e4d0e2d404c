@@ -33,6 +33,24 @@
       "message": "On CF, we don\u0027t want to (and don\u0027t need to) support sending kernel dmesg and the interactive console on the same hvc (hvc0).\n\nMy guess is you are running the androidboot.console off of the kernel hvc, because you didn\u0027t implement bootconfig or didn\u0027t specify androidboot.console\u003dhvc1, as you should have. Can you confirm?\n\nCF will use legacy serial interfaces for the console as well - ttyS0 and ttyAMA0 - due to some unfixed limitations in U-Boot, but these are still not going to use hvc0.",
       "revId": "ea2484d4f1a7b6f4cfc419f8b6c48e4d0e2d404c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73304bb2_2054dac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-08-21T20:03:38Z",
+      "side": 1,
+      "message": "(unresolve)",
+      "parentUuid": "7eef12bb_b889e439",
+      "revId": "ea2484d4f1a7b6f4cfc419f8b6c48e4d0e2d404c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
