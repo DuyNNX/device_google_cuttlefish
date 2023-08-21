@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0d2412b_74247ecd",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-21T16:33:54Z",
+      "side": 1,
+      "message": "\u003e when a new client is opened(?) or is refreshed, it\u0027ll send {0,0,0}\n\nSeems like it\u0027s the main problem that need to be fixed in this case. Am I right it will send {0,0,0} because it\u0027s the initial state?\n\nSince the sensors state (including angle) is stored on webrt back-end side, what if webrtc back-end will send initial message with current coordinates on open? So the client will always expect to receive the initial state from back-end on first message.\n\nSince we have all the power over existing webrtc back-end / frontend communcation, we should keep the intentions explicit and design it to avoid such complicated to follow error margin logic.",
+      "parentUuid": "2c31dcdb_643a7f3e",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b2385e1_1b5dff3d",
         "filename": "host/frontend/webrtc/sensors_simulator.cpp",
         "patchSetId": 20
