@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a08c46_094df0cf",
+        "filename": "tests/fastboot/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-21T18:21:51Z",
+      "side": 1,
+      "message": "Currently we\u0027re only confirming we can run it on Oxygen CI, so we will bring it to the u-boot / CF CI later as a separate change",
+      "parentUuid": "2d4cab81_6128ee28",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d64ac2_e0ea8d0f",
