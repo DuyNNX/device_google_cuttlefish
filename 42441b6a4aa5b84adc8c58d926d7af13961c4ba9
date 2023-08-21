@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327cd5e2_05f4a40e",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T04:05:21Z",
+      "side": 1,
+      "message": "nit: Recommend to add `#ifdef __linux__`, since it contains linux specific implementation.\n\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d126",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 40
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58b37ff6_ee0c0629",
         "filename": "host/commands/run_env/services/env_log_tee_creator.cpp",
         "patchSetId": 45
