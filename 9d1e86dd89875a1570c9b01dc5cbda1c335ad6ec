@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a25a100_5e78ff6b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-21T13:45:33Z",
+      "side": 1,
+      "message": "Very curious about this case. Can you please share more about it? Want to avoid using valid `{0,0,0}` rotation as a special case.",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c926d0_e9cf5e29",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-21T13:45:33Z",
+      "side": 1,
+      "message": "It should be a valid orientation: 0, 0, 0. Why do we ignore this case here?",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2385e1_1b5dff3d",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-21T13:45:33Z",
+      "side": 1,
+      "message": "Redundant space after `std::chrono::duration\u003cdouble\u003e`?",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
