@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0618ead_01580678",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-21T11:30:34Z",
+      "side": 1,
+      "message": "Aha I understand, thank you so much for the thorough explanation! It is indeed idempotent yea; the prior implementation of device rotation would repeat the same operation a fixed amount of time for this purpose. Our future implementation plan also includes sending constant frequency updates and operation repetition. So yea, like you said, all clients will have the same rotation state and sensor values.",
+      "parentUuid": "9dbc292c_64b49839",
+      "range": {
+        "startLine": 459,
+        "startChar": 3,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "2b7e438c08a78d1c1548688478256cdeb6e377ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1e31cae_9525e2ca",

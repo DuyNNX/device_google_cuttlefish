@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e987d59_84c90f74",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-21T11:30:34Z",
+      "side": 1,
+      "message": "\u003e could it be that you need a collection of send_to_client_ functions instead of a single one now? When the data channel is open the send_to_client function needs to be added to that collection and when it\u0027s closed (or the observer destroyed) it needs to be removed.\nJust a wild guess, hope it helps\n\nAh yes thank you Jorge for the helpful insight! Giving your explanation about the behaviour of multiple clients as well then I understand now, much appreciated :)",
+      "parentUuid": "b5797138_ebf4058d",
+      "revId": "8e5ba5c78996828c7510b0bbe1471b3ed66a8c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59fb9eeb_2bebe3d2",
