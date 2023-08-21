@@ -164,6 +164,30 @@
       },
       "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2759b31f_9256c3b2",
+        "filename": "tests/fastboot/src/com/android/cuttlefish/tests/FastbootRebootTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-21T23:07:23Z",
+      "side": 1,
+      "message": "Following high level proper approaches like \"Given,When,Then\" is the key, but I guess some rules you mentioned may be unit test specific, so maybe not very practical for Android integration tests case. For example, `@Before` and `don\u0027t perform verifications` rule seems unrealistic, because for Android we should verify every step we\u0027re making to identify state mismatch as soon as possible and I would even say that every step should imply the internal assert verifying the step happened successfully (by the way this is exactly what happened here, so updating the CL).",
+      "parentUuid": "7ca35d13_464e31bf",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
