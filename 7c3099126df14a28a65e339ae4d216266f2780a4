@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244b659a_82281a64",
+        "filename": "guest/hals/nfc/nfc-service-cuttlefish.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-08-21T05:16:03Z",
+      "side": 1,
+      "message": "Can we use a sysprop (instead of cli arg)? (e.g. ro.vendor.nfc.dev\u003d/dev/hvc12 in .mk)\nOr, at least, can we make this a named argument? (e.g --uart-dev-path\u003d/dev/hvc12)",
+      "range": {
+        "startLine": 1,
+        "startChar": 79,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "7c3099126df14a28a65e339ae4d216266f2780a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
