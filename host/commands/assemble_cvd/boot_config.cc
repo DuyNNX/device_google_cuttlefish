@@ -100,6 +100,7 @@ size_t WriteEnvironment(const CuttlefishConfig::InstanceSpecific& instance,
     case CuttlefishConfig::InstanceSpecific::BootFlow::Android:
       WriteAndroidEnvironment(env, instance);
       break;
+    case CuttlefishConfig::InstanceSpecific::BootFlow::AndroidEfiLoader:
     case CuttlefishConfig::InstanceSpecific::BootFlow::Linux:
     case CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia:
       WriteEFIEnvironment(env, instance);
