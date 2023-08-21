@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b040e6b_d3634336",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T02:42:26Z",
+      "side": 1,
+      "message": "Don\u0027t we need tests with `cvd` command as well, like `start`, `stop`, and `clear`?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c70d48d_7156ff10",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T02:42:26Z",
+      "side": 1,
+      "message": "Is it okay to remove code waiting for wmediumd_server?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af76feb6_744d78c8",
         "filename": "host/commands/run_env/Android.bp",
         "patchSetId": 45
@@ -49,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62b15d61_e488cb36",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T02:42:26Z",
+      "side": 1,
+      "message": "How about keeping default value here?\n\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags_defaults.h",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "074144c6_90d83c01",
         "filename": "host/commands/run_env/main.cpp",
         "patchSetId": 45
@@ -88,6 +157,29 @@
         "startChar": 8,
         "endLine": 112,
         "endChar": 48
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b37ff6_ee0c0629",
+        "filename": "host/commands/run_env/services/env_log_tee_creator.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T02:42:26Z",
+      "side": 1,
+      "message": "Just out of curiosity, wouldn\u0027t we consider the case if `env_name` is empty?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 68
       },
       "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -187,6 +279,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75fa7ee2_a465d318",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T02:42:26Z",
+      "side": 1,
+      "message": "Wrapping with braces is intended?",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 3
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91e86ab1_99b13ed3",
         "filename": "host/commands/start/main.cc",
         "patchSetId": 45
@@ -203,6 +318,29 @@
         "startChar": 17,
         "endLine": 461,
         "endChar": 74
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f65b6d8_61371371",
+        "filename": "host/commands/stop/main.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-21T02:42:26Z",
+      "side": 1,
+      "message": "Just out of curiosity, do we need any actions regarding `control_socket` for env while stopping the environment?",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 19
       },
       "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
