@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7448ccc_37ff44a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2023-08-21T23:27:42Z",
+      "side": 1,
+      "message": "Hi @adelva PTAL. These packages are required for the test case to pass.",
+      "revId": "b6106c644560de082a06369a42ac0dad25fe9286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
