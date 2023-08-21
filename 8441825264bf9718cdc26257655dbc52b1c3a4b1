@@ -16,6 +16,24 @@
       "message": "@licorne@google.com PTAL",
       "revId": "8441825264bf9718cdc26257655dbc52b1c3a4b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843c7d39_99522565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881539
+      },
+      "writtenOn": "2023-08-21T05:07:32Z",
+      "side": 1,
+      "message": "Added a comment to issue https://b.corp.google.com/issues/296487624#comment9 to explain the original intention.\n\nI don\u0027t mind replacing that by a sysprop however, so feel free to make this change 😊",
+      "parentUuid": "04925f35_e3d93d08",
+      "revId": "8441825264bf9718cdc26257655dbc52b1c3a4b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
