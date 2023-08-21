@@ -24,6 +24,23 @@
 
 namespace cuttlefish {
 
+class AndroidEfiLoaderEspBuilder final {
+ public:
+  AndroidEfiLoaderEspBuilder() = delete;
+  AndroidEfiLoaderEspBuilder(std::string image_path,
+                             std::string efi_loader_path, Arch arch)
+      : image_path_(std::move(image_path)),
+        efi_loader_path_(efi_loader_path),
+        arch_(arch) {}
+
+  bool Build() const;
+
+ private:
+  const std::string image_path_;
+  const std::string efi_loader_path_;
+  Arch arch_;
+};
+
 class LinuxEspBuilder final {
  public:
   LinuxEspBuilder() = delete;

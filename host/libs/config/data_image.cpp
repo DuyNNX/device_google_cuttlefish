@@ -355,8 +355,10 @@ class InitializeEspImageImpl : public InitializeEspImage {
 
   bool EspRequiredForBootFlow() const {
     const auto flow = instance_.boot_flow();
-    return flow == CuttlefishConfig::InstanceSpecific::BootFlow::Linux ||
-        flow == CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia;
+    return flow ==
+               CuttlefishConfig::InstanceSpecific::BootFlow::AndroidEfiLoader ||
+           flow == CuttlefishConfig::InstanceSpecific::BootFlow::Linux ||
+           flow == CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia;
   }
 
   bool EspRequiredForAPBootFlow() const {
@@ -381,6 +383,12 @@ class InitializeEspImageImpl : public InitializeEspImage {
 
   bool BuildOSImage() {
     switch (instance_.boot_flow()) {
+      case CuttlefishConfig::InstanceSpecific::BootFlow::AndroidEfiLoader: {
+        auto android_efi_loader = AndroidEfiLoaderEspBuilder(
+            instance_.otheros_esp_image_path(), instance_.android_efi_loader(),
+            instance_.target_arch());
+        return android_efi_loader.Build();
+      }
       case CuttlefishConfig::InstanceSpecific::BootFlow::Linux: {
         auto linux = LinuxEspBuilder(instance_.otheros_esp_image_path());
         InitLinuxArgs(linux);
