@@ -140,6 +140,30 @@
       },
       "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca35d13_464e31bf",
+        "filename": "tests/fastboot/src/com/android/cuttlefish/tests/FastbootRebootTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-21T21:15:48Z",
+      "side": 1,
+      "message": "I\u0027m a bit uncomfortable with this, see go/unit-testing-practices#structure and go/unit-testing-practices#setUp ([public equivalent](https://martinfowler.com/bliki/GivenWhenThen.html)):\n\n\u003e **DON\u0027T**: Use `setUp` (the `@Before` method) to make calls against the class under test or perform verifications\n\nBut then if you duplicate that into each test method...\n\n\u003e **DON\u0027T**: Make additional calls to the object under test after making verifications\n\nI\u0027m not sure if these guidelines were written to take into account expensive stateful systems running next to the test, though...",
+      "parentUuid": "1450c0ef_d846a4b4",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "b5fdb545ad3221e635d180d36c171576a685fe44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
