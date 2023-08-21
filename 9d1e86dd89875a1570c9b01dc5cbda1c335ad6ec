@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3348c890_df9d8579",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-21T15:03:06Z",
+      "side": 1,
+      "message": "I can change it to 0.0001 so that it\u0027s still displayed as 0 but not ignored, it was meant to be like that in the first place ig mb...",
+      "parentUuid": "6a25a100_5e78ff6b",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c926d0_e9cf5e29",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c31dcdb_643a7f3e",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-21T15:03:06Z",
+      "side": 1,
+      "message": "when a new client is opened(?) or is refreshed, it\u0027ll send {0,0,0} that I would like to purposely ignore and update the new display with the latest preexisting rotation angles from webrtc backend. With the change mentioned in a prior comment: it\u0027ll make no difference to the display, just for internal preservation of the device state and to distinguish between initial state and any other state. \n\nWhen manually rotating the device, I reckon it\u0027s very hard to actually get it to {0,0,0} exactly with no decimals unless it\u0027s the initial state (our slider is not that smooth). I can add a separate flag for it though, just felt more expensive than avoiding it by adding a small error margin? despite ignoring {0,0,0}, you\u0027d end up with something really close to it so I suppose it\u0027s not important? idk though, just a design choice ig, easily changeable later if it\u0027s no longer needed...",
+      "parentUuid": "51c926d0_e9cf5e29",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b2385e1_1b5dff3d",
         "filename": "host/frontend/webrtc/sensors_simulator.cpp",
         "patchSetId": 20
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-21T13:45:33Z",
       "side": 1,
       "message": "Redundant space after `std::chrono::duration\u003cdouble\u003e`?",
+      "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64284d48_98c6ffbc",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-21T15:03:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b2385e1_1b5dff3d",
       "revId": "9d1e86dd89875a1570c9b01dc5cbda1c335ad6ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
