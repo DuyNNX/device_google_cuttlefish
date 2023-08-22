@@ -70,6 +70,30 @@
       },
       "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4325381c_81c54ae3",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-22T21:30:16Z",
+      "side": 1,
+      "message": "This code was actually produced by the clang formatter which I ran manually.\n```\n/path/to/aosp-main-with-phones/tools/repohooks/tools/clang-format.py --fix --clang-format /path/to/aosp-main-with-phones/prebuilts/clang/host/linux-x86/clang-stable/bin/clang-format --git-clang-format /path/to/aosp-main-with-phones/prebuilts/clang/host/linux-x86/clang-stable/bin/git-clang-format --commit HEAD --style file --extensions c,h,cc,cpp\n```\n\nWill use repo upload going forward.",
+      "parentUuid": "0e006ff9_56457693",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
