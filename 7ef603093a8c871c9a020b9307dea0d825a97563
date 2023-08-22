@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b04066_77d183a6",
+        "filename": "host/commands/run_cvd/launch/nfc_connector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-22T10:32:06Z",
+      "side": 1,
+      "message": "what happens if there is no data_port and buffer_size in tcp_connector?",
+      "revId": "7ef603093a8c871c9a020b9307dea0d825a97563",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
