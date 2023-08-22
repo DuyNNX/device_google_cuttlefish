@@ -140,6 +140,30 @@
       },
       "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709add89_e31225b5",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-22T20:46:15Z",
+      "side": 1,
+      "message": "Moved the logic for verifying and using `cvdr` into the server.",
+      "parentUuid": "fa3ab8cd_7ca6d3cb",
+      "range": {
+        "startLine": 465,
+        "startChar": 3,
+        "endLine": 472,
+        "endChar": 36
+      },
+      "revId": "379fd2744639f929a7c5d184dc9e289d21825240",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
