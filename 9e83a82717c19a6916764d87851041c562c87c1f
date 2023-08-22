@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978ad5d8_15858653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-22T16:52:18Z",
+      "side": 1,
+      "message": "Sending HOME and let the snapshot_util_cvd figure out the instance IDs based on the config file.",
+      "revId": "9e83a82717c19a6916764d87851041c562c87c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
