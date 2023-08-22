@@ -347,7 +347,8 @@ class CuttlefishConfig {
     std::string PerInstanceLogPath(const std::string& file_name) const;
 
     std::string instance_dir() const;
-
+    std::string internal_name() const;
+    std::string guest_snapshot_dir() const;
     std::string instance_internal_dir() const;
 
     // Return the Unix domain socket path with given name. Because the

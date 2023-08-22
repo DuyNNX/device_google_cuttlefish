@@ -27,6 +27,7 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/snapshot_util_cvd/parse.h"
+#include "host/commands/snapshot_util_cvd/snapshot_taker.h"
 #include "host/libs/command_util/util.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "run_cvd.pb.h"
@@ -87,6 +88,7 @@ Result<RequestInfo> SerializeRequest(const SnapshotCmd subcmd,
     case SnapshotCmd::kSnapshotTake: {
       CF_EXPECT(!snapshot_path.empty(),
                 "Snapshot operation requires snapshot_path");
+      CF_EXPECT(HandleHostGroupSnapshot(snapshot_path));
       return RequestInfo{
           .serialized_data =
               CF_EXPECT(SerializeSnapshotTakeRequest(snapshot_path)),
