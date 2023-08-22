@@ -78,14 +78,23 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
                          const std::string& original_ramdisk_path,
                          const std::string& new_ramdisk_path,
                          const std::string& build_dir) {
-  int success = 0;
   const std::string ramdisk_stage_dir = build_dir + "/" + TMP_RD_DIR;
   UnpackRamdisk(original_ramdisk_path, ramdisk_stage_dir);
 
-  success = Execute({"rm", "-rf", ramdisk_stage_dir + "/lib/modules"});
-  CHECK(success == 0) << "Could not rmdir \"lib/modules\" in TMP_RD_DIR. "
-                      << "Exited with status " << success;
+  // delete all files in lib/modules except the options file
+  Result<void> r = WalkDirectory(ramdisk_stage_dir + "/lib/modules",
+      [](const std::string& file_path) {
+    LOG(INFO) << file_path << "\n";
+    if (DirectoryExists(file_path)) {
+      CHECK(RecursivelyRemoveDirectory(file_path)) << "Couldn't delete " + file_path + " during ramdisk repack";
+    } else if (cpp_basename(file_path) != "modules.options") {
+      CHECK(RemoveFile(file_path)) << "Couldn't delete " + file_path + " during ramdisk repack";
+    }
+    return true;
+  });
+  CHECK(r.ok()) << "Couldn't delete " + ramdisk_stage_dir + "/lib/modules during repack";
 
+  int success = 0;
   const std::string stripped_ramdisk_path = build_dir + "/" + STRIPPED_RD;
   success = Execute({"/bin/bash", "-c",
                      HostBinaryPath("mkbootfs") + " " + ramdisk_stage_dir +
