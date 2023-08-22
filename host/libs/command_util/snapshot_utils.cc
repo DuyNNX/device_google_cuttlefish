@@ -81,6 +81,10 @@ Result<void> CopyDirectoryImpl(const std::string& src_dir_path,
       CF_EXPECTF(android::base::Readlink(src_path, &target),
                  "Readlink failed for {}", src_path);
       LOG(DEBUG) << "Creating link from " << dest_path << " to " << target;
+      if (FileExists(dest_path)) {
+        CF_EXPECTF(RemoveFile(dest_path), "Failed to unlink/remove file \"{}\"",
+                   dest_path);
+      }
       CF_EXPECTF(symlink(target.data(), dest_path.data()) == 0,
                  "Creating symbolic link from {} to {} failed.", dest_path,
                  target);
