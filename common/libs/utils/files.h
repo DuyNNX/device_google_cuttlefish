@@ -116,4 +116,6 @@ Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info);
 // all directories from /a through /a/b/c/d/e exist
 Result<void> EnsureDirectoryExistsAllTheWay(const std::string& absolute_dir);
 
+Result<std::string> FinalLinkTarget(const std::string& link);
+
 }  // namespace cuttlefish
