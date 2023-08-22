@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd9cb89_465dbfef",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-22T10:34:58Z",
+      "side": 1,
+      "message": "nci port should depends on instance num to avoid conflicts",
+      "range": {
+        "startLine": 997,
+        "startChar": 42,
+        "endLine": 997,
+        "endChar": 43
+      },
+      "revId": "a8b6013beae5ccfef10813616eea083ea1046b33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
