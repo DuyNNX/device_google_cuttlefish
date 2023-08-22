@@ -82,8 +82,9 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
   const std::string ramdisk_stage_dir = build_dir + "/" + TMP_RD_DIR;
   UnpackRamdisk(original_ramdisk_path, ramdisk_stage_dir);
 
-  success = Execute({"rm", "-rf", ramdisk_stage_dir + "/lib/modules"});
-  CHECK(success == 0) << "Could not rmdir \"lib/modules\" in TMP_RD_DIR. "
+  // delete all files in lib/modules except the options file
+  success = Execute({"find", ramdisk_stage_dir + "/lib/modules", "-name", "'modules.options'", "-type", "f", "-exec", "rm", "-f", "{}", "+"});
+  CHECK(success == 0) << "Could not rm modules in \"lib/modules\" in TMP_RD_DIR. "
                       << "Exited with status " << success;
 
   const std::string stripped_ramdisk_path = build_dir + "/" + STRIPPED_RD;
