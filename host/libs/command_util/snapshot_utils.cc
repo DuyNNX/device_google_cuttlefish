@@ -1,0 +1,170 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "host/libs/command_util/snapshot_utils.h"
+
+#include <unistd.h>
+
+#include <string>
+
+#include <android-base/file.h>
+#include <android-base/logging.h>
+
+#include "common/libs/utils/files.h"
+#include "common/libs/utils/result.h"
+#include "common/libs/utils/users.h"
+
+namespace cuttlefish {
+namespace {
+
+bool IsFifo(const struct stat& file_stat) {
+  return S_ISFIFO(file_stat.st_mode);
+}
+
+bool IsSocket(const struct stat& file_stat) {
+  return S_ISSOCK(file_stat.st_mode);
+}
+
+bool IsSymlink(const struct stat& file_stat) {
+  return S_ISLNK(file_stat.st_mode);
+}
+
+bool IsRegular(const struct stat& file_stat) {
+  return S_ISREG(file_stat.st_mode);
+}
+
+// assumes that src_dir_path and dest_dir_path exist and both are
+// existing directories or links to the directories. Also they are
+// different directories.
+Result<void> CopyDirectoryImpl(const std::string& src_dir_path,
+                               const std::string& dest_dir_path) {
+  // create an empty dest_dir_path with the same permission as src_dir_path
+  // and then, recursively copy the contents
+  LOG(DEBUG) << "Making sure " << dest_dir_path
+             << " exists and is effectively a directory.";
+  CF_EXPECTF(EnsureDirectoryExistsAllTheWay(dest_dir_path),
+             "Directory {} cannot to be created; it does not exist, either.",
+             dest_dir_path);
+  const auto src_contents = CF_EXPECT(DirectoryContents(src_dir_path));
+  for (const auto& src_base_path : src_contents) {
+    if (src_base_path == "." || src_base_path == "..") {
+      LOG(DEBUG) << "Skipping \"" << src_base_path << "\"";
+      continue;
+    }
+    std::string src_path = src_dir_path + "/" + src_base_path;
+    std::string dest_path = dest_dir_path + "/" + src_base_path;
+
+    LOG(DEBUG) << "Handling... " << src_path;
+
+    struct stat src_stat;
+    CF_EXPECTF(lstat(src_path.data(), &src_stat) != -1, "Failed in lstat({})",
+               src_path);
+    if (IsSymlink(src_stat)) {
+      std::string target;
+      CF_EXPECTF(android::base::Readlink(src_path, &target),
+                 "Readlink failed for {}", src_path);
+      LOG(DEBUG) << "Creating link from " << dest_path << " to " << target;
+      CF_EXPECTF(symlink(target.data(), dest_path.data()) == 0,
+                 "Creating symbolic link from {} to {} failed.", dest_path,
+                 target);
+      continue;
+    }
+
+    if (IsFifo(src_stat) || IsSocket(src_stat)) {
+      LOG(DEBUG) << "Ignoring a named pipe or socket " << src_path;
+      continue;
+    }
+
+    if (DirectoryExists(src_path)) {
+      LOG(DEBUG) << "Recursively calling CopyDirectoryImpl(" << src_path << ", "
+                 << dest_path << ")";
+      CF_EXPECT(CopyDirectoryImpl(src_path, dest_path));
+      LOG(DEBUG) << "Returned from Recursive call CopyDirectoryImpl("
+                 << src_path << ", " << dest_path << ")";
+      continue;
+    }
+
+    CF_EXPECTF(IsRegular(src_stat),
+               "File {} must be directory, link, socket, pipe or regular."
+               "{} is none of those",
+               src_path, src_path);
+
+    CF_EXPECTF(Copy(src_path, dest_path), "Copy from {} to {} failed", src_path,
+               dest_path);
+  }
+  return {};
+}
+
+}  // namespace
+
+Result<void> CopyDirectoryRecursively(const std::string& src_dir_path,
+                                      const std::string& dest_dir_path,
+                                      const bool delete_dest_dir) {
+  CF_EXPECTF(FileExists(src_dir_path),
+             "A file/directory \"{}\" does not exist.", src_dir_path);
+  const auto absolute_src_dir_path = CF_EXPECT(
+      EmulateAbsolutePath({.home_dir = CF_EXPECT(SystemWideUserHome()),
+                           .current_working_dir = CurrentDirectory(),
+                           .path_to_convert = src_dir_path,
+                           .follow_symlink = false}));
+  const auto src_final_target =
+      CF_EXPECT(FinalLinkTarget(absolute_src_dir_path));
+  CF_EXPECTF(DirectoryExists(src_final_target),
+             "\"{}\" is neither a directory nor an effective"
+             "link to the directory.",
+             src_dir_path);
+  CF_EXPECTF(EnsureDirectoryExistsAllTheWay(dest_dir_path),
+             "Failed to prepare the destination directiory {}", dest_dir_path);
+  const auto absolute_dest_dir_path = CF_EXPECT(
+      EmulateAbsolutePath({.home_dir = CF_EXPECT(SystemWideUserHome()),
+                           .current_working_dir = CurrentDirectory(),
+                           .path_to_convert = dest_dir_path,
+                           .follow_symlink = false}));
+  const auto dest_final_target =
+      CF_EXPECT(FinalLinkTarget(absolute_dest_dir_path));
+
+  // see if they are actually the same files
+  struct stat src_stat;
+  CF_EXPECTF(lstat(src_final_target.data(), &src_stat) != -1,
+             "lstat on {} failed", src_final_target);
+  struct stat dest_stat;
+  CF_EXPECTF(lstat(dest_final_target.data(), &dest_stat) != -1,
+             "lstat on {} failed", dest_final_target);
+  if (src_stat.st_ino == dest_stat.st_ino &&
+      src_stat.st_dev == dest_stat.st_dev) {
+    // they are the same files
+    return {};
+  }
+
+  auto system_wide_user_home = CF_EXPECT(SystemWideUserHome());
+  if (delete_dest_dir) {
+    CF_EXPECT_NE(dest_final_target, system_wide_user_home,
+                 "Do not use {} as a snapshot path.");
+    CF_EXPECTF(RecursivelyRemoveDirectory(dest_dir_path),
+               "Failed to delete {} completely, please manually delete it",
+               dest_dir_path);
+  }
+
+  /**
+   * On taking snapshot, we should delete dest_dir first. On Restoring,
+   * we don't delete the runtime directory, eventually. We could, however,
+   * start with deleting it.
+   */
+  CF_EXPECT(CopyDirectoryImpl(absolute_src_dir_path, absolute_dest_dir_path));
+  return {};
+}
+
+}  // namespace cuttlefish
