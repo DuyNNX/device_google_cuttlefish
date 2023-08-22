@@ -18,12 +18,16 @@
 
 #include <unistd.h>
 
+#include <cstdlib>
 #include <string>
+#include <unordered_map>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/users.h"
 
@@ -165,6 +169,56 @@ Result<void> CopyDirectoryRecursively(const std::string& src_dir_path,
    */
   CF_EXPECT(CopyDirectoryImpl(absolute_src_dir_path, absolute_dest_dir_path));
   return {};
+}
+
+Result<Json::Value> CreateMetaInfo(const CuttlefishConfig& cuttlefish_config,
+                                   const std::string& snapshot_path) {
+  Json::Value meta_info;
+  meta_info[kSnapshotPathField] = snapshot_path;
+
+  auto* cuttlefish_home_c_str = getenv("HOME");
+  CF_EXPECT(cuttlefish_home_c_str != nullptr,
+            "\"HOME\" environment variable must be set.");
+  const std::string cuttlefish_home(cuttlefish_home_c_str);
+  meta_info[kCfHomeField] = cuttlefish_home;
+
+  const auto instances = cuttlefish_config.Instances();
+  // "id" -> relative path of instance_dir from cuttlefish_home
+  //         + kGuestSnapshotField
+  // e.g. "2" -> cuttlefish/instances/cvd-2/guest_snapshot
+  std::unordered_map<std::string, std::string>
+      id_to_relative_guest_snapshot_dir;
+  for (const auto& instance : instances) {
+    const std::string instance_snapshot_dir =
+        instance.instance_dir() + "/" + kGuestSnapshotField;
+    CF_EXPECTF(
+        android::base::StartsWith(instance_snapshot_dir, cuttlefish_home),
+        "Instance Guest Snapshot Directory \"{}\""
+        "is not a subdirectory of \"{}\"",
+        instance_snapshot_dir, cuttlefish_home);
+    std::string_view sv_home_dir(cuttlefish_home);
+    std::string_view sv_relative_path(instance_snapshot_dir);
+    sv_relative_path.remove_prefix(sv_home_dir.size());
+    if (!sv_relative_path.empty() || sv_relative_path.at(0) == '/') {
+      sv_relative_path.remove_prefix(1);
+    }
+    id_to_relative_guest_snapshot_dir[instance.id()] =
+        std::string(sv_relative_path);
+  }
+
+  Json::Value snapshot_mapping;
+  // 2 -> cuttlefish/instances/cvd-2
+  // relative path to cuttlefish_home
+  for (const auto& [id_str, relative_guest_snapshot_dir] :
+       id_to_relative_guest_snapshot_dir) {
+    snapshot_mapping[id_str] = relative_guest_snapshot_dir;
+  }
+  meta_info[kGuestSnapshotField] = snapshot_mapping;
+  return meta_info;
+}
+
+std::string SnapshotMetaJsonPath(const std::string& snapshot_path) {
+  return snapshot_path + "/" + kMetaInfoJsonFileName;
 }
 
 }  // namespace cuttlefish
