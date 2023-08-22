@@ -744,8 +744,20 @@ Result<void> EnsureDirectoryExistsAllTheWay(const std::string& absolute_dir) {
   std::string current_dir = "/";
   for (int i = 0; i < tokens.size(); i++) {
     current_dir.append(tokens[i]);
-    CF_EXPECT(EnsureDirectoryExists(current_dir),
-              current_dir << " does not exist and cannot be created.");
+
+    if (!FileExists(current_dir)) {
+      CF_EXPECT(EnsureDirectoryExists(current_dir),
+                current_dir << " does not exist and cannot be created.");
+    } else {
+      // current_dir file exists. It may or may not be a link
+      auto final_target = CF_EXPECT(FinalLinkTarget(current_dir));
+      CF_EXPECTF(DirectoryExists(final_target),
+                 "The target file {} eventually linked from {} "
+                 "already exists but is not a directory.",
+                 final_target, current_dir);
+      // as current_dir is an existing directory or link to such
+      // we can move on to the next without creating directory again
+    }
     current_dir.append("/");
   }
   return {};
