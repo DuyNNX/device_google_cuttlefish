@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a862643_dd3acc33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-22T19:08:05Z",
+      "side": 1,
+      "message": "Sorry for the nit, I couldn\u0027t resist 😊",
+      "revId": "1d65e46429b926d28cbb0e4a3fb759a1d68ffce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e50dd1_48804430",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-22T19:08:05Z",
+      "side": 1,
+      "message": "nit: This is probably more readable:\n```\n// In anonymous namespace\nstd::string Serialize(const Eigen::Vector3d\u0026 v) {\n    static constexpr int X \u003d 0, Y \u003d 1, Z \u003d 2;\n    std::stringstream s;\n    s \u003c\u003c v[X) \u003c\u003c \" \" \u003c\u003c v[Y] \u003c\u003c \" \" \u003c\u003c v[Z];\n    return s.str();\n}\nstd::string SensorsSimulator::GetSensorsData() {\n    std::stringstream s;\n    s \u003c\u003c Serialize(xyz_) \u003c\u003c \" \" \u003c\u003c Serialize(acc_xyz_) \u003c\u003c \" \" \u003c\u003c Serialize(mgn_xyz_) \u003c\u003c \" \" \u003c\u003c Serialize(gyro_xyz_);\n    return s.str();\n}\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "1d65e46429b926d28cbb0e4a3fb759a1d68ffce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
