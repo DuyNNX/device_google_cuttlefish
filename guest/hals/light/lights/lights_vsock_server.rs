@@ -16,11 +16,27 @@
 //! This module provides a Vsock Server helper.
 
 use log::info;
+use serde::Serialize;
 use serde_json::json;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use vsock_utils::VsockServerConnection;
+
+/// Serializable Light information.
+#[derive(Serialize)]
+pub struct SerializableLight {
+    id: u32,
+    color: u32,
+    light_type: u8,
+    // Should be expanded as needed by improvements to the client.
+}
+
+impl SerializableLight {
+    pub fn new(id: u32, color: u32, light_type: u8) -> Self {
+        Self { id, color, light_type }
+    }
+}
 
 /// Vsock server helper.
 pub struct VsockServer {
@@ -86,6 +102,21 @@ impl VsockServer {
                 handle.join().expect("Could not join thread");
             }
         }
+    }
+
+    pub fn send_lights_state(&self, lights: Vec<SerializableLight>) {
+        let mut connection = self.vsock_connection.lock().unwrap();
+        if !connection.is_connected() {
+            info!("Lights service failed sending lights state to client. No connection.");
+            return;
+        }
+
+        let json = json!({
+            "event": "VIRTUAL_DEVICE_LIGHTS_UPDATE",
+            "lights": lights,
+        });
+
+        connection.write_message(&serde_json::to_string(&json).unwrap());
     }
 }
 
