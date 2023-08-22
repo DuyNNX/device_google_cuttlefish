@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e4353f0_b7426c73",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-22T15:11:50Z",
+      "side": 1,
+      "message": "Seems like `OnSensorsFirstMessage` is called only when we receive initial event from front-end, but as I remember this is not something we discussed as expected behaviour. Can you please share more about that. What do you think about sending the initial message inside `OnSensorsChannelOpen` right after setting the sender?",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e2c5b4e_68622110",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 22
@@ -14,6 +31,23 @@
       "writtenOn": "2023-08-22T15:02:00Z",
       "side": 1,
       "message": "We don\u0027t need this sending anymore, right?",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220e95d8_e2f18b74",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-22T15:11:50Z",
+      "side": 1,
+      "message": "Can you please share why do we need this method being overrided?",
       "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
