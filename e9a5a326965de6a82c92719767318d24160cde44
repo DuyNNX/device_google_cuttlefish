@@ -16,6 +16,24 @@
       "message": "ptal",
       "revId": "e9a5a326965de6a82c92719767318d24160cde44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c745c886_4e3a2503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-08-22T14:04:36Z",
+      "side": 1,
+      "message": "Presubmit is showing\n\n```\nAbort message: \u0027couldn\u0027t find an OpenGL ES implementation, make sure you set ro.hardware.egl or ro.board.platform\u0027\n```\n\nwhich looks relevant.",
+      "parentUuid": "e33b78a4_cd4b6fc2",
+      "revId": "e9a5a326965de6a82c92719767318d24160cde44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
