@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2c5b4e_68622110",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-22T15:02:00Z",
+      "side": 1,
+      "message": "We don\u0027t need this sending anymore, right?",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
