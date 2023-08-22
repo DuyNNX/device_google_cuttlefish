@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9bc76bf_6ae81c3c",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-22T16:29:21Z",
+      "side": 1,
+      "message": "\u003e What do you think about sending the initial message inside OnSensorsChannelOpen right after setting the sender?\n\nThis does not provide the level of synchronisation we need, as backend needs to know when adb channel is ready due to its dependency on it. What I\u0027m doing is sending an initialization message(the first message, {0, 0, 0}) from frontend after adb channel is connected, and then backend sends the initial state to frontend. This can be easily changed if the adb dependency is resolved at some point...(when we have our own sensors interface ig?).",
+      "parentUuid": "0e4353f0_b7426c73",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e2c5b4e_68622110",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 22
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5cdcc2c_f4ff2059",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-22T16:29:21Z",
+      "side": 1,
+      "message": "We need it for initialization: letting backend know when to send the initial device\u0027s state, particularly after adb is connected.",
+      "parentUuid": "0e2c5b4e_68622110",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "220e95d8_e2f18b74",
         "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
         "patchSetId": 22
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-22T15:11:50Z",
       "side": 1,
       "message": "Can you please share why do we need this method being overrided?",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b972348_6f8f0f6d",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-22T16:29:21Z",
+      "side": 1,
+      "message": "The default implementation of this function reacts differently on first message by performing an extra function call. I override it to specify that for the first message, you only do that extra function call(in this case, sending the backend device\u0027s state) without the normal message reaction(updating the device\u0027s state).",
+      "parentUuid": "220e95d8_e2f18b74",
       "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
