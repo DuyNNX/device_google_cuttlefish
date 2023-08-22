@@ -22,6 +22,30 @@
       },
       "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679b198a_6af8ab30",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-22T15:44:59Z",
+      "side": 1,
+      "message": "I\u0027ll take care of that on a follow up change. Just trying to land this for now.",
+      "parentUuid": "f8efc3fa_17c547cb",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
