@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8efc3fa_17c547cb",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-08-22T15:41:08Z",
+      "side": 1,
+      "message": "I feel like we should use the same formatter to prevent back and forth changes like this... Maybe add a .clang_format file?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
