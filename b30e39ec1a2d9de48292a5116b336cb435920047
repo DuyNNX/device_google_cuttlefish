@@ -46,6 +46,30 @@
       },
       "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e006ff9_56457693",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-22T17:55:24Z",
+      "side": 1,
+      "message": "There is a [`.clang-format`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/.clang-format;drc\u003dd0261f6359c82100847f70da2ae9d6ed5d81848f) file in `device/google/cuttlefish`, which is configured to be [used with `repo`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/PREUPLOAD.cfg;l\u003d2;drc\u003daaaee73c1e58cdb233b7886e44bfe6cfcf0ac984).",
+      "parentUuid": "679b198a_6af8ab30",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "b30e39ec1a2d9de48292a5116b336cb435920047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
