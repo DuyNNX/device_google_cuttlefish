@@ -55,6 +55,7 @@
 #include <string>
 #include <vector>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/macros.h>
 #include <android-base/strings.h>
@@ -704,6 +705,7 @@ Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info) {
     std::vector<std::string> home_dir_tokens =
         android::base::Tokenize(home_dir, "/");
     tokens.erase(tokens.begin());
+    CF_EXPECT(!Contains(home_dir_tokens, "~"), "~ must have been resolved.");
     for (const auto& home_dir_token : home_dir_tokens) {
       prefix_dir_stack.push(home_dir_token);
     }
@@ -715,6 +717,8 @@ Result<std::string> EmulateAbsolutePath(const InputPathForm& path_info) {
       prefix_dir_stack.push(working_dir_token);
     }
   }
+
+  CF_EXPECT(!Contains(tokens, "~"), "~ must not be in the middle of the path.");
 
   auto result = EmulateAbsolutePathImpl(prefix_dir_stack, tokens, 0);
   std::stringstream assemble_output;
@@ -745,6 +749,41 @@ Result<void> EnsureDirectoryExistsAllTheWay(const std::string& absolute_dir) {
     current_dir.append("/");
   }
   return {};
+}
+
+Result<std::string> FinalLinkTargetImpl(const std::string& link,
+                                        std::vector<std::string>& visited) {
+  CF_EXPECTF(!Contains(visited, link),
+             "Symbolic link chain started at {} has a cycle that includes {}",
+             visited.front(), link);
+  visited.push_back(link);
+  std::string target;
+  if (!android::base::Readlink(link, &target)) {
+    return link;
+  }
+
+  if (!target.empty() && target.at(0) == '/') {
+    return CF_EXPECT(FinalLinkTargetImpl(target, visited));
+  }
+
+  const auto absolute_target_path = CF_EXPECT(EmulateAbsolutePath(
+      {.home_dir = CF_EXPECT(SystemWideUserHome()),
+       // current working dir should be based on the link's current directory
+       .current_working_dir = android::base::Dirname(link),
+       .path_to_convert = target,
+       .follow_symlink = false}));
+  return CF_EXPECT(FinalLinkTargetImpl(absolute_target_path, visited));
+}
+
+Result<std::string> FinalLinkTarget(const std::string& link) {
+  CF_EXPECT(!link.empty(), "link is empty, and it is invalid.");
+  std::vector<std::string> visited;
+  const auto absolute_path = CF_EXPECT(
+      EmulateAbsolutePath({.home_dir = CF_EXPECT(SystemWideUserHome()),
+                           .current_working_dir = CurrentDirectory(),
+                           .path_to_convert = link,
+                           .follow_symlink = false}));
+  return CF_EXPECT(FinalLinkTargetImpl(absolute_path, visited));
 }
 
 }  // namespace cuttlefish
