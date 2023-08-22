@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8f94c7_979e1e9e",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-22T16:50:29Z",
+      "side": 1,
+      "message": "Update: workaround found by dmitrii, so now following the initial plan.",
+      "parentUuid": "b9bc76bf_6ae81c3c",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2c5b4e_68622110",
@@ -71,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc53742_fbd77ef6",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-22T16:50:29Z",
+      "side": 1,
+      "message": "Update: now we don\u0027t.",
+      "parentUuid": "a5cdcc2c_f4ff2059",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "220e95d8_e2f18b74",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "The default implementation of this function reacts differently on first message by performing an extra function call. I override it to specify that for the first message, you only do that extra function call(in this case, sending the backend device\u0027s state) without the normal message reaction(updating the device\u0027s state).",
       "parentUuid": "220e95d8_e2f18b74",
+      "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928b6215_e6f74a6d",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 2014326
+      },
+      "writtenOn": "2023-08-22T16:50:29Z",
+      "side": 1,
+      "message": "Update: now we don\u0027t need it.",
+      "parentUuid": "9b972348_6f8f0f6d",
       "revId": "76eb5eaa3e7a2848dba9d7899fed3de6a06e4068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
