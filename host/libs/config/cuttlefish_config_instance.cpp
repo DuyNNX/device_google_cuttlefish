@@ -81,6 +81,14 @@ std::string CuttlefishConfig::InstanceSpecific::instance_dir() const {
   return config_->InstancesPath(IdToName(id_));
 }
 
+std::string CuttlefishConfig::InstanceSpecific::guest_snapshot_dir() const {
+  return instance_dir() + "/snapshot";
+}
+
+std::string CuttlefishConfig::InstanceSpecific::internal_name() const {
+  return IdToName(id_);
+}
+
 std::string CuttlefishConfig::InstanceSpecific::instance_internal_dir() const {
   return PerInstancePath(kInternalDirName);
 }
