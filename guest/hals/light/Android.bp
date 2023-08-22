@@ -16,6 +16,7 @@ rust_binary {
         "libvsock_utils_rust",
         "librustutils",
         "libserde_json",
+        "libserde",
     ],
     srcs: [ "main.rs" ],
 }
