@@ -20,7 +20,7 @@ use serde::Serialize;
 use serde_json::json;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::thread;
+use std::{thread, time};
 use vsock_utils::VsockServerConnection;
 
 /// Serializable Light information.
@@ -74,6 +74,10 @@ impl VsockServer {
                     });
 
                     connection.write_message(&serde_json::to_string(&start_message).unwrap());
+                } else if connection.is_connected() {
+                    // If we connected, drop the lock and sleep for some seconds.
+                    drop(connection);
+                    thread::sleep(time::Duration::from_secs(10));
                 }
             }
         }));
