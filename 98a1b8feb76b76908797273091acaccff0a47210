@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd8d0b7_342d404f",
+        "filename": "guest/hals/nfc/src/nfc.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-22T10:28:48Z",
+      "side": 1,
+      "message": "should we close and re-open instead of just using previous opened one?\n\nand if we need it, don\u0027t we need to send CLOSE_CPLT in this case?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "98a1b8feb76b76908797273091acaccff0a47210",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
