@@ -22,6 +22,30 @@
       },
       "revId": "98a1b8feb76b76908797273091acaccff0a47210",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8ef694_f26d51b3",
+        "filename": "guest/hals/nfc/src/nfc.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-22T11:49:29Z",
+      "side": 1,
+      "message": "I don\u0027t know the details about it -- I just follow the previous Cf_hal_api.cc implementation which is written by NFC team member.\n\nIf this cause any error, then I\u0027ll handle it as separate bug -- however, AFAIK, CTS passes so there may not be a huge issue. What do you think?",
+      "parentUuid": "1bd8d0b7_342d404f",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "98a1b8feb76b76908797273091acaccff0a47210",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
