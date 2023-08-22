@@ -22,6 +22,30 @@
       },
       "revId": "7c3099126df14a28a65e339ae4d216266f2780a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300515b4_ea94f3c4",
+        "filename": "guest/hals/nfc/nfc-service-cuttlefish.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-22T02:16:40Z",
+      "side": 1,
+      "message": "Picked later.",
+      "parentUuid": "244b659a_82281a64",
+      "range": {
+        "startLine": 1,
+        "startChar": 79,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "7c3099126df14a28a65e339ae4d216266f2780a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
