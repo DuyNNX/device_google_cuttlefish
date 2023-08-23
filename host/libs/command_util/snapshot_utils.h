@@ -18,7 +18,9 @@
 
 #include <string>
 
+#include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 
@@ -29,5 +31,15 @@ namespace cuttlefish {
 Result<void> CopyDirectoryRecursively(const std::string& src_dir_path,
                                       const std::string& dest_dir_path,
                                       const bool delete_dest_dir = false);
+
+Result<Json::Value> CreateMetaInfo(const CuttlefishConfig& config,
+                                   const std::string& snapshot_path);
+
+std::string SnapshotMetaJsonPath(const std::string& snapshot_path);
+
+inline constexpr const char kMetaInfoJsonFileName[] = "snapshot_meta_info.json";
+inline constexpr const char kGuestSnapshotField[] = "guest_snapshot";
+inline constexpr const char kSnapshotPathField[] = "snapshot_path";
+inline constexpr const char kCfHomeField[] = "HOME";
 
 }  // namespace cuttlefish
