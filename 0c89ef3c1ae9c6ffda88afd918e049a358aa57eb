@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2addd83_588a3764",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-08-23T16:50:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this sleep instead be a wait on a channel or a watch or something? I haven\u0027t reviewed the rest of your code to find where the vsock connection is handled, but I\u0027d assume you get an alert somehow when something closes.",
+      "revId": "0c89ef3c1ae9c6ffda88afd918e049a358aa57eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
