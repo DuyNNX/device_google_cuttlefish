@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4084d504_c43533ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T03:38:56Z",
+      "side": 1,
+      "message": "There\u0027s no prior mention of `b`. Is this statement intended to be\n\n\u003e When we effectively do `mkdir -p /a/L/c/d,` L might be link to L2, which is link to a directory **b**. For example, **b** does not exist. Then, we should create c and d under b.\n\n?",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "9abc487faced02e69bd75ffb0d2408a2c34eb7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abf95e5_752b8b0c",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T03:38:56Z",
+      "side": 1,
+      "message": "The CL description talks about creating extra directories, but the only additional behavior I see here is to print a better error message when one of the path elements is a broken symlink or a symlink to a file. Was this intended to resolve the broken symlink problem by creating directories matching the destination of the broken symlink?",
+      "range": {
+        "startLine": 754,
+        "startChar": 6,
+        "endLine": 756,
+        "endChar": 58
+      },
+      "revId": "9abc487faced02e69bd75ffb0d2408a2c34eb7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
