@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee6bd45_80a93ade",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T00:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e480bb_080fcea7",
+      "range": {
+        "startLine": 261,
+        "startChar": 11,
+        "endLine": 261,
+        "endChar": 16
+      },
+      "revId": "c6ad26b38b9c987d89853d8f86feb98ae4b9f50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd938fea_9ff3d074",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-08-22T23:04:49Z",
       "side": 1,
       "message": "Where does `\"webrtc_device_id\"` come from? I don\u0027t see it mentioned in any previous version of `cvd_internal_status`, i.e. aosp/1952242, aosp/1955110, aosp/2060700, aosp/2176723, or aosp/2262414, aosp/2385581, or aosp/2470987.\n\nThe closest I see is\n```\n  std::string device_name \u003d instance_config.webrtc_device_id();\n  if (device_name.empty()) {\n    device_name \u003d instance_config.instance_name();\n  }\n  device_info[\"instance_name\"] \u003d device_name;\n```\nfrom aosp/2385581, but this doesn\u0027t use `\"webrtc_device_id\"` as a JSON key, it\u0027s instead the name of a c++ function.\n\nIs this future-proofing for aosp/2721975?",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "revId": "c6ad26b38b9c987d89853d8f86feb98ae4b9f50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b154edd_d28906e7",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T00:36:34Z",
+      "side": 1,
+      "message": "yes, future proofing",
+      "parentUuid": "bd938fea_9ff3d074",
       "range": {
         "startLine": 266,
         "startChar": 8,
