@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e0e7af_fd96cb0a",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-23T21:42:22Z",
+      "side": 1,
+      "message": "nit: should this be `DEFAULTS` to match the pattern?",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "a933f8a6d2a141beac83d401a1baa6d7e9d512c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
