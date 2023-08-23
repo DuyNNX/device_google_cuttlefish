@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a9d6e1_b55b639a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-23T21:57:59Z",
+      "side": 1,
+      "message": "I\u0027ll revert this once I come up with and submit a proper solution that includes the missing kernel modules for riscv.",
+      "revId": "41a730a9cb8b4c3243fca4c8d2154c8b5275eced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
