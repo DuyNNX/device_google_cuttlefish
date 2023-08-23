@@ -22,6 +22,30 @@
       },
       "revId": "4a040394c362d25c9ee0e059670be1ec45d0b7d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86cff7e_278f6aa5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-23T11:46:32Z",
+      "side": 1,
+      "message": "Talked offline and decided to launch casimir for every single instance.",
+      "parentUuid": "d8e079c4_06a8cd7d",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 68
+      },
+      "revId": "4a040394c362d25c9ee0e059670be1ec45d0b7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
