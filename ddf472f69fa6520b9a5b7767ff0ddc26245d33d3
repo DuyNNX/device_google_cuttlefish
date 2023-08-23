@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19012c96_f16b3f01",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Thank you for the reviews!",
+      "parentUuid": "04ea936d_6bcd9d33",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 1
+      },
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ee7d766_2eaf09c0",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "483bbb64_28061200",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ee7d766_2eaf09c0",
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89507ae7_f364a339",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-23T02:45:56Z",
       "side": 1,
       "message": "If this used a `std::vector` (or `std::deque` as `std::stack` uses internally by default) instead of a `std::stack` it would still have `push_back` and `pop_back` but wouldn\u0027t need the `Reverse` implementation to read the members back in the correct order. It would be possible to iterate through the collection normally to get the members or combine them with `fmt::join` as mentioned below.",
+      "range": {
+        "startLine": 652,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 27
+      },
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee43c20_a75edbc8",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89507ae7_f364a339",
       "range": {
         "startLine": 652,
         "startChar": 4,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91c224d_7d0aaaf3",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8363c6cf_b747f6fc",
+      "range": {
+        "startLine": 671,
+        "startChar": 9,
+        "endLine": 671,
+        "endChar": 32
+      },
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48169498_89c5893b",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-08-23T02:45:56Z",
       "side": 1,
       "message": "This can use [`WorkingDirectory()`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/files.h;l\u003d66;drc\u003d50ee053f9a855d5bca0c3984ca851875f871a997) which is already defined in this file.",
+      "range": {
+        "startLine": 680,
+        "startChar": 4,
+        "endLine": 682,
+        "endChar": 41
+      },
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ef290b_df98b39d",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48169498_89c5893b",
       "range": {
         "startLine": 680,
         "startChar": 4,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c20a59_bb7da241",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0681b952_f4d2a170",
+      "range": {
+        "startLine": 705,
+        "startChar": 32,
+        "endLine": 705,
+        "endChar": 40
+      },
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027cc6e6_5de424d4",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-08-23T02:45:56Z",
       "side": 1,
       "message": "This can use `fmt::format(\"/{}\", fmt::join(result, \"/\"))`\n\nSee [`fmt::join`](https://fmt.dev/latest/api.html#_CPPv4I0EN3fmt4joinE9join_viewIN6detail10iterator_tI5RangeEEN6detail10sentinel_tI5RangeEEERR5Range11string_view)",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 724,
+        "endChar": 3
+      },
+      "revId": "ddf472f69fa6520b9a5b7767ff0ddc26245d33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e062c415_da11de23",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027cc6e6_5de424d4",
       "range": {
         "startLine": 720,
         "startChar": 2,
