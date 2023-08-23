@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990bbc93_27018eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "I added comments as I went through a few days ago, but haven\u0027t revisited them. I think the separation of logic between local_record.h/.cpp and recording_manager.h/.cpp could be a bit cleaner and there is some redundant code that points towards needing to be cleaned up.",
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5968d0_9c3f958f",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "nit: Another thing you could do here is print `argv`, which will contain the initial command and all arguments. This won\u0027t compile, but something like \"Received command: \" \u003c\u003c \u003cargv contents\u003e.\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 78
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e73f140_0156bd98",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "super-nit: You can also do \u003c\u003c instead of +, and I think that\u0027s the normal convention.",
+      "range": {
+        "startLine": 77,
+        "startChar": 52,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452862b4_e9d9be45",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "It would be easier if you patched on top of my CL because the changes will be isolated and the future merge conflicts will be easier to resolve.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2975de6_9bc51a1e",
+        "filename": "host/frontend/webrtc/libdevice/local_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "Could this line be moved after `impl_-\u003esegment_.Finalize()` in theory? If so, then maybe it should be moved to a separate method e.g. `ClearDisplays()`, assuming this part of the change is necessary (still reviewing and seeing).",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30cba9a0_710089a6",
+        "filename": "host/frontend/webrtc/libdevice/local_recorder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "TODO: Revisit terminology. `Pause` seems unclear and may be confusing with snapshotting terms. I think the terminology they use with displays might be more appropriate (`Start`, `Stop`, and `Finalize`).",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d81b7f_d1e5ae83",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "nit: Remove at the end.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 62
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0291bcb_dbafd6a7",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2023-08-23T19:46:31Z",
+      "side": 1,
+      "message": "nit: Remove at the end.",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 50
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
