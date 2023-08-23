@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e079c4_06a8cd7d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-23T11:23:34Z",
+      "side": 1,
+      "message": "does casimir handle more than 1 instance?",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 68
+      },
+      "revId": "4a040394c362d25c9ee0e059670be1ec45d0b7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
