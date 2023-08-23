@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c829bd_215ae4f4",
+        "filename": "common/libs/utils/files.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T02:48:55Z",
+      "side": 1,
+      "message": "[`EnsureDirectoryExists`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/files.cpp;l\u003d113;drc\u003d50ee053f9a855d5bca0c3984ca851875f871a997) above already creates parent directories, as of aosp/2313062.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 77
+      },
+      "revId": "624cf3a53658f55df01e63504c49b915a62b720f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
