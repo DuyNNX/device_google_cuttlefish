@@ -175,6 +175,24 @@ Result<void> CopyDirectoryRecursively(const std::string& src_dir_path,
   return {};
 }
 
+Result<std::string> InstanceGuestSnapshotPath(const Json::Value& meta_json,
+                                              const std::string& instance_id) {
+  CF_EXPECTF(meta_json.isMember(kSnapshotPathField),
+             "The given json is missing : {}", kSnapshotPathField);
+  const std::string snapshot_path = meta_json[kSnapshotPathField].asString();
+
+  CF_EXPECTF(meta_json.isMember(kGuestSnapshotField),
+             "The given json is missing {}", kGuestSnapshotField);
+
+  const Json::Value& id_to_guest_snapshot_dir = meta_json[kGuestSnapshotField];
+  CF_EXPECTF(id_to_guest_snapshot_dir.isMember(instance_id),
+             "Instance ID {} is missing in the json.", instance_id);
+  const auto snapshot_path_direct_parent =
+      snapshot_path + "/" + id_to_guest_snapshot_dir[instance_id].asString();
+  LOG(DEBUG) << "Returning snapshot path : " << snapshot_path_direct_parent;
+  return snapshot_path_direct_parent;
+}
+
 Result<Json::Value> CreateMetaInfo(const CuttlefishConfig& cuttlefish_config,
                                    const std::string& snapshot_path) {
   Json::Value meta_info;
