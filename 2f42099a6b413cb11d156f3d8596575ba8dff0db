@@ -16,6 +16,24 @@
       "message": "This seems like it should be squashed with the patch that knows how to wait for the connection to go away? No reason to have an intermediate state where we effectively use a spinner.",
       "revId": "2f42099a6b413cb11d156f3d8596575ba8dff0db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2ee4b7_1c729ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-08-23T17:15:04Z",
+      "side": 1,
+      "message": "Done in v3, thanks.",
+      "parentUuid": "6b674785_cb6a1b01",
+      "revId": "2f42099a6b413cb11d156f3d8596575ba8dff0db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
