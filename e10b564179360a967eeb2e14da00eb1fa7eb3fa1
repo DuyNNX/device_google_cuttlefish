@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98ad018c_c29dc158",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T18:33:12Z",
+      "side": 1,
+      "message": "Agreed, and I would expand it a little more: The client shouldn\u0027t know what `cvdr` is. It should just ask the server if it can handle an `acloud` command via `try-acloud` and then send the actual command if the server says yes.",
+      "parentUuid": "c19fdfbc_f78be357",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 3
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "632217a4_3d9c3b39",
         "filename": "host/commands/cvd/server_command/acloud_command.cpp",
         "patchSetId": 6
@@ -59,6 +83,76 @@
         "startChar": 0,
         "endLine": 42,
         "endChar": 12
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503381a7_bc4520b8",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T18:33:12Z",
+      "side": 1,
+      "message": "Does it have to be a result? Is it an error in this function to not have the package installed? I think it should just return `bool`, that boolean can later be turned into a result in the calling function where not having `cvdr` could be an error.",
+      "parentUuid": "632217a4_3d9c3b39",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a21b784_ba71c922",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T18:33:12Z",
+      "side": 1,
+      "message": "Checking that the package is installed might not be the best option, I can think of these two scenarios:\n1. The package is installed, but the user changed their system somehow and the binary is not where you expect it.\n2. The user built `cvdr` locally and added it to the PATH variable, but they don\u0027t have the package installed.\n\nAll the server wants is to execute `cvdr` so it should just check that it can find it, not that the package is installed.\n\nThe main reason I\u0027m flagging this is because when we integrate `cvd` and `cvdr`, at least at first, `cvd` will be calling `cvdr`, but the host isn\u0027t always going to be debian (think MacOs or Arch Linux)",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 78
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0061d75f_ad9aec83",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T18:33:12Z",
+      "side": 1,
+      "message": "snake_case for C++: `local_mgmt`",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 18
       },
       "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -123,6 +217,30 @@
       "writtenOn": "2023-08-23T04:23:05Z",
       "side": 1,
       "message": "Is `cvdr` going to implement full command line parsing like\n```\ncvdr acloud create --build_id 123 --build_target xyz \n```\n?\n\nA lot of the argument parsing is already implemented in [`ConvertAcloudCreate`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/acloud/converter.cpp;l\u003d160;drc\u003d81a6145a9d7c2aff1383fd3e0eefe248c24f28d4). I can see how that\u0027s drifted to specifically supporting local execution, but it still feels a bit redundant.",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 24
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd57dea_2e2af935",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-23T18:33:12Z",
+      "side": 1,
+      "message": "`cvdr` should definitely not have an `acloud` subcommand, the code in cvd needs to parse the acloud cli and construct a valid `cvdr` command.",
+      "parentUuid": "10ad8f00_c65fb17d",
       "range": {
         "startLine": 231,
         "startChar": 4,
