@@ -16,6 +16,24 @@
       "message": "what happens if there is no data_port and buffer_size in tcp_connector?",
       "revId": "7ef603093a8c871c9a020b9307dea0d825a97563",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681d3fcf_72233be7",
+        "filename": "host/commands/run_cvd/launch/nfc_connector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-23T08:00:04Z",
+      "side": 1,
+      "message": "Fixed. Technically no crash, but would loop endless for opening invalid port.",
+      "parentUuid": "81b04066_77d183a6",
+      "revId": "7ef603093a8c871c9a020b9307dea0d825a97563",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
