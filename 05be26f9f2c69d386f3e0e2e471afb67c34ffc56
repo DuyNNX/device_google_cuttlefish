@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afbd8e9_fc23bb98",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-23T17:22:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa01827_bdd1a6a9",
+      "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00251efe_09986dec",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abf26a6_65a35496",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-23T17:22:00Z",
+      "side": 1,
+      "message": "Done. Renamed all `otheros_esp_image_path` to `esp_image_path`",
+      "parentUuid": "00251efe_09986dec",
+      "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cc13bba_e4f7b456",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-23T14:01:46Z",
       "side": 1,
       "message": "What do you think about moving efi_loader_path and arch from constructor to Builder methods to match the builder pattern we have for Linux/Fuchsia here?",
+      "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c74e38_5445690b",
+        "filename": "host/libs/config/esp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-23T17:22:00Z",
+      "side": 1,
+      "message": "Done. Made `efi_loader_path` and `arch` setters as builder methods.",
+      "parentUuid": "5cc13bba_e4f7b456",
       "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
