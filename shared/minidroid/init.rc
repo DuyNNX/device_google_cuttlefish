@@ -80,6 +80,7 @@ on init && property:ro.boot.microdroid.debuggable=1
     mount tracefs tracefs /sys/kernel/tracing gid=3012
 
 on init && property:ro.boot.adb.enabled=1
+    write /dev/kmsg "test567, device/google/cuttlefish/shared/minidroid/init.rc start adbd"
     start adbd
 
 # Mount filesystems and start core system services.
