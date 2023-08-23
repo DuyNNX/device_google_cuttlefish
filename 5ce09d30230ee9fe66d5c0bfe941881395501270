@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2933a7b_857eab69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T18:42:37Z",
+      "side": 1,
+      "message": "This addresses the `adbd` issues in the minidroid.",
+      "revId": "5ce09d30230ee9fe66d5c0bfe941881395501270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
