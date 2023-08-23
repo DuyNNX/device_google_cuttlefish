@@ -22,6 +22,30 @@
       },
       "revId": "624cf3a53658f55df01e63504c49b915a62b720f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f810db8_9150a000",
+        "filename": "common/libs/utils/files.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-23T09:22:54Z",
+      "side": 1,
+      "message": "Changed to use it. The difference was `EnsureDirectoryExists`:\n\n 1. did not consider a node is a effectively-symbolic-link to a directory\n 2. did not consider if a node is an existing, non-directory file\n\nThese are fixed in `EnsureDirectoryExists`",
+      "parentUuid": "19c829bd_215ae4f4",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 77
+      },
+      "revId": "624cf3a53658f55df01e63504c49b915a62b720f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
