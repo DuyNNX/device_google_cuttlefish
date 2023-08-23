@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa01827_bdd1a6a9",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-23T14:01:46Z",
+      "side": 1,
+      "message": "Please use mixed case here: https://google.github.io/styleguide/cppguide.html#Function_Names",
+      "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00251efe_09986dec",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-23T14:01:46Z",
+      "side": 1,
+      "message": "Since `otheros_esp_image_path` isn\u0027t specific to otheros flow anymore, let\u0027s rename it to `esp_image_path`?",
+      "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc13bba_e4f7b456",
+        "filename": "host/libs/config/esp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-08-23T14:01:46Z",
+      "side": 1,
+      "message": "What do you think about moving efi_loader_path and arch from constructor to Builder methods to match the builder pattern we have for Linux/Fuchsia here?",
+      "revId": "05be26f9f2c69d386f3e0e2e471afb67c34ffc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
