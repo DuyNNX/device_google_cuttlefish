@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e6c833_f2d5bff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "nd pa",
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19fdfbc_f78be357",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "The server already has code to use the config file, can it read the config file itself for this information rather than relying on the client to do it?",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 3
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632217a4_3d9c3b39",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "Can this be a `Result\u003cvoid\u003e`? it will always be a value `Result` of `true` or an error `Result`, it doesn\u0027t look like a `false` value `Result` is possible.\n\nThe end would look like\n```\nCF_EXPECTF(ret \u003d\u003d 0, \"Package \u0027{}\u0027 is not installed\", kCvdrPackageName));\nreturn {};\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868759dc_32a30d3e",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "nit: `Contains(args, \"--local-instance\")`\n\nSee [`contains.h`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/contains.h;l\u003d26;drc\u003d15f4a39075d633472b5ec843e3c11ed5f3224895)",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 78
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcab96f_fde38616",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "This isn\u0027t the right place for this check: `--local-instance` distinguishes local and remote flows for `acloud create`, but this flag doesn\u0027t exist for other `acloud` commands like `delete`: there is no `acloud delete --local-instance`.\n\nThere are two places I would recommend putting a check like this:\n\nOne option is to go closer to [`ConvertAcloudCreate`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/acloud/converter.cpp;l\u003d160;drc\u003d81a6145a9d7c2aff1383fd3e0eefe248c24f28d4). This hooks into the existing implementations for `cvd try-acloud create` and `cvd acloud create`, which lines up with the `acloud` symlink.\n\nAnother option is to go a separate path at the top level and create two new `CvdServerHandler`s, with implementations like\n\n```\nclass AcloudTryRemoteCreate : public CvdServerHandler {\n  ...\n  Result\u003cbool\u003e CanHandle(const RequestWithStdio\u0026 request) const override {\n    auto invocation \u003d ParseInvocation(request.Message());\n    return invocation.command \u003d\u003d \"try-acloud\"\n      \u0026\u0026 invocation.arguments.size() \u003e\u003d 2\n      \u0026\u0026 invocation.arguments[0] \u003d\u003d \"create\"\n      \u0026\u0026 !Contains(invocation.arguments, \"--local-instance\");\n  }\n  ...\n};\n\n\nclass AcloudRemoteCreate : public CvdServerHandler {\n  ...\n  Result\u003cbool\u003e CanHandle(const RequestWithStdio\u0026 request) const override {\n    auto invocation \u003d ParseInvocation(request.Message());\n    return invocation.command \u003d\u003d \"acloud\"\n      \u0026\u0026 invocation.arguments.size() \u003e\u003d 2\n      \u0026\u0026 invocation.arguments[0] \u003d\u003d \"create\"\n      \u0026\u0026 !Contains(invocation.arguments, \"--local-instance\");\n  }\n  ...\n};\n```\n\n`AcloudCommand::CanHandle` will have to be updated though to specifically exclude this case. The current implementation (before this CL) kind of works against the original intention of the top-level command dispatch by claiming an overly broad command area...",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ad8f00_c65fb17d",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "Is `cvdr` going to implement full command line parsing like\n```\ncvdr acloud create --build_id 123 --build_target xyz \n```\n?\n\nA lot of the argument parsing is already implemented in [`ConvertAcloudCreate`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/acloud/converter.cpp;l\u003d160;drc\u003d81a6145a9d7c2aff1383fd3e0eefe248c24f28d4). I can see how that\u0027s drifted to specifically supporting local execution, but it still feels a bit redundant.",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 24
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5c8797_2177ae01",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-23T04:23:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t interact well with the `AcloudCommand::Interrupt()` implementation. The idea for `CvdServerHandler` subclasses is it should be possible to tell them to stop executing by invoking `Interrupt()` on another thread - that\u0027s what the `cb_lock` and `cb_unlock` stuff above is partially managing. When the implementation is about to get into some slow IO / waiting for stuff to complete, it should set up to be interrupted and release the interrupt lock so that `Interrupt()` works correctly. The lock is mostly there to prevent `Interrupt()` calls from being dropped when they come too early.\n\nThis should use [`SubprocessWaiter`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/subprocess_waiter.h;l\u003d48;drc\u003d397dd78fcdcfed36ee62302e2b90712e2d784364) rather than calling `Wait()` directly to allow `Interrupt()` to actually interrupt a thread stuck in this function. Conveniently there is already a `waiter_` instance inside `AcloudCommand`.",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 37
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
