@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a1af79_8182851a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-24T01:10:34Z",
+      "side": 1,
+      "message": "Could you add test for `cvd stop` as well since this change modifies `host/commands/stop/main.cc`?",
+      "parentUuid": "b35770d0_66255875",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c70d48d_7156ff10",
         "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
         "patchSetId": 45
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Waiting for wmediumd_server is moved to EnvironmentLauncher::Run()\u0027s WaitForAvailability loop and run_cvd\u0027s  wait for environment\u0027s control socket which is created when WaitForAvailability is finished.",
       "parentUuid": "1c70d48d_7156ff10",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fa4164_cd943bbb",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-24T01:10:34Z",
+      "side": 1,
+      "message": "QQ",
+      "parentUuid": "66197175_23418ba2",
       "range": {
         "startLine": 57,
         "startChar": 0,
