@@ -324,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "269db845_519e418f",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T21:07:27Z",
+      "side": 1,
+      "message": "I see, split the `HandleLocal` logic, if the command can be built using `ConvertAcloudCreate` it would use the local `cvd`, otherwise it would use `cvdr`.",
+      "parentUuid": "adcab96f_fde38616",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ad8f00_c65fb17d",
