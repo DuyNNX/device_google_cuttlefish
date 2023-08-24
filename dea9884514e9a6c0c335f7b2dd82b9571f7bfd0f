@@ -22,6 +22,30 @@
       },
       "revId": "dea9884514e9a6c0c335f7b2dd82b9571f7bfd0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2a38e2_cd5fccc7",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-24T17:48:01Z",
+      "side": 1,
+      "message": "Thank you! I will file a separate bug (with P2), and will refactor this one accordingly.",
+      "parentUuid": "760f3fc7_79324ffc",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "dea9884514e9a6c0c335f7b2dd82b9571f7bfd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
