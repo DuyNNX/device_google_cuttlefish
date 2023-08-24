@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4992b6_0b377612",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "98ad018c_c29dc158",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 3
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632217a4_3d9c3b39",
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0def83_92a958a0",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "Done. Returned bool and used the `CF_EXPECT` in the caller routine.",
+      "parentUuid": "503381a7_bc4520b8",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a21b784_ba71c922",
@@ -125,6 +173,30 @@
       "writtenOn": "2023-08-23T18:33:12Z",
       "side": 1,
       "message": "Checking that the package is installed might not be the best option, I can think of these two scenarios:\n1. The package is installed, but the user changed their system somehow and the binary is not where you expect it.\n2. The user built `cvdr` locally and added it to the PATH variable, but they don\u0027t have the package installed.\n\nAll the server wants is to execute `cvdr` so it should just check that it can find it, not that the package is installed.\n\nThe main reason I\u0027m flagging this is because when we integrate `cvd` and `cvdr`, at least at first, `cvd` will be calling `cvdr`, but the host isn\u0027t always going to be debian (think MacOs or Arch Linux)",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 78
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed630f5_97371723",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "Done. Checking for `cvdr` only.",
+      "parentUuid": "8a21b784_ba71c922",
       "range": {
         "startLine": 43,
         "startChar": 2,
@@ -158,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "019db060_e44fda0e",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0061d75f_ad9aec83",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "868759dc_32a30d3e",
@@ -171,6 +267,30 @@
       "writtenOn": "2023-08-23T04:23:05Z",
       "side": 1,
       "message": "nit: `Contains(args, \"--local-instance\")`\n\nSee [`contains.h`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/contains.h;l\u003d26;drc\u003d15f4a39075d633472b5ec843e3c11ed5f3224895)",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 78
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85155535_bc3c452c",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868759dc_32a30d3e",
       "range": {
         "startLine": 87,
         "startChar": 8,
@@ -251,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4414518_9ed24932",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "I\u0027ll defer argument parsing to a follow up CL aiming to reuse [ConvertAcloudCreate](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/acloud/converter.cpp;l\u003d160;drc\u003d81a6145a9d7c2aff1383fd3e0eefe248c24f28d4) as much as possible.\n\nI didn\u0027t understand the `acloud` subcommand example? Right now `acloud create` translates to `cvdr create` https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d42-49;drc\u003d98dbaf240603001e3aa1607766a97845ef6f7592.",
+      "parentUuid": "fcd57dea_2e2af935",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 24
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5c8797_2177ae01",
@@ -264,6 +408,30 @@
       "writtenOn": "2023-08-23T04:23:05Z",
       "side": 1,
       "message": "This doesn\u0027t interact well with the `AcloudCommand::Interrupt()` implementation. The idea for `CvdServerHandler` subclasses is it should be possible to tell them to stop executing by invoking `Interrupt()` on another thread - that\u0027s what the `cb_lock` and `cb_unlock` stuff above is partially managing. When the implementation is about to get into some slow IO / waiting for stuff to complete, it should set up to be interrupted and release the interrupt lock so that `Interrupt()` works correctly. The lock is mostly there to prevent `Interrupt()` calls from being dropped when they come too early.\n\nThis should use [`SubprocessWaiter`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/subprocess_waiter.h;l\u003d48;drc\u003d397dd78fcdcfed36ee62302e2b90712e2d784364) rather than calling `Wait()` directly to allow `Interrupt()` to actually interrupt a thread stuck in this function. Conveniently there is already a `waiter_` instance inside `AcloudCommand`.",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 37
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb73faa_42b4fa4a",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-24T17:22:41Z",
+      "side": 1,
+      "message": "Done. Good call, that explains why `cvdr` messages never stop showing in the standard output. Used the `SubprocessWaiter` API. PTAL",
+      "parentUuid": "aa5c8797_2177ae01",
       "range": {
         "startLine": 236,
         "startChar": 2,
