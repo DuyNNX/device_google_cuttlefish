@@ -287,17 +287,27 @@ class CameraChannelHandler : public DataChannelHandler {
   std::vector<char> receive_buffer_;
 };
 
+// TODO(b/297361564)
 class SensorsChannelHandler : public DataChannelHandler {
  public:
   void OnStateChangeInner(webrtc::DataChannelInterface::DataState state) override {
-    if (state == webrtc::DataChannelInterface::kOpen) {
-      observer()->OnSensorsChannelOpen(GetBinarySender());
+    if (state == webrtc::DataChannelInterface::kClosed) {
+      observer()->OnSensorsChannelClosed();
     }
   }
 
   void OnMessageInner(const webrtc::DataBuffer &msg) override {
+    if (!first_msg_received_) {
+      first_msg_received_ = true;
+      return;
+    }
     observer()->OnSensorsMessage(msg.data.cdata(), msg.size());
   }
+
+  void OnFirstMessage() override { observer()->OnSensorsChannelOpen(GetBinarySender()); }
+
+ private:
+  bool first_msg_received_ = false;
 };
 
 class LocationChannelHandler : public DataChannelHandler {
