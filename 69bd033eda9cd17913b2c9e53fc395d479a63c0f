@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185ed840_6f1e4438",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-24T19:00:27Z",
+      "side": 1,
+      "message": "`#onMotionChanged` should be able to access `this.#deviceConnection`, no need to pass it by parameter.",
+      "range": {
+        "startLine": 886,
+        "startChar": 25,
+        "endLine": 886,
+        "endChar": 48
+      },
+      "revId": "69bd033eda9cd17913b2c9e53fc395d479a63c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
