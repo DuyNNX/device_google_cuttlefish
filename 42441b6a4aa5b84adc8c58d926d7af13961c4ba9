@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde3bdfd_47374bc6",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-08-24T01:11:01Z",
+      "side": 1,
+      "message": "Sorry for miswriting comment.",
+      "parentUuid": "77fa4164_cd943bbb",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af76feb6_744d78c8",
