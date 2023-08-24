@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ceb3d069_78abf57f",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-24T20:09:38Z",
+      "side": 1,
+      "message": "Instead of copying to the `HOME` directory, can we say \"you must call `cvd snapshot` with `--output_dir\u003d/path/to/directory/that/will/be/created`\"? Or whatever you want to call the flag. It might be overly verbose initially but the semantics/behavior should be clear.",
+      "parentUuid": "4409ee12_52bb4f3f",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1480c43a_1958891e",
         "filename": "host/libs/command_util/snapshot_utils.h",
         "patchSetId": 7
