@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "025e0e4e_169d8e05",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-24T17:58:50Z",
+      "side": 1,
+      "message": "this might do bad things if the directory has symlinks to parts of itself. then the snapshot won\u0027t actually have copies of everything",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4b38cd5_598f820f",
         "filename": "host/libs/command_util/snapshot_utils.cc",
         "patchSetId": 7
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "Thank you for the reviews!\n\nThe function at the moment is intended to copy (cuttlefish) `HOME` directory to a snpashot folder, and vice versa. Thus, there might be a good chance for the destination to be the user\u0027s `HOME`. \n\nThis function will be used to copy from the snapshot directory to the cuttlefish `HOME` directory; in this case, I guess we still copy even if the destination exists. Alternatively, we enumerate the files and subdirectories that must be overwritten. It might be a bit complicated given that we are rushing to implement snapshot features in this quarter.",
       "parentUuid": "c4b38cd5_598f820f",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4409ee12_52bb4f3f",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-24T17:58:50Z",
+      "side": 1,
+      "message": "+1 to requiring the dir to not exist. If we are rushing, that is all the more reason to keep it simple.\n\nIf it is annoying for users to delete dirs, maybe we can add a feature later that hides paths entirely, something like `cvd snapshot --id\u003dfoo1` and then CF creates a \"foo1\" dir in a standard place where it feels safer to delete it automatically.",
+      "parentUuid": "b4f44244_9995e706",
       "range": {
         "startLine": 139,
         "startChar": 4,
