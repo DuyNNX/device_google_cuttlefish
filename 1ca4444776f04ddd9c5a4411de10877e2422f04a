@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1d89db_a59d2b5f",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-24T21:01:02Z",
+      "side": 1,
+      "message": "nit: use a `const \u0026` so that the recursive calls don\u0027t have to copy the function",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "1ca4444776f04ddd9c5a4411de10877e2422f04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
