@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90340717_edd26006",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-24T19:08:51Z",
+      "side": 1,
+      "message": "no need to pass `--full` here (it will fail with an error like \"unknown cmdline argument\")",
+      "revId": "0cb556e5d807b5e37515c9776c4ceba6450d368d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
