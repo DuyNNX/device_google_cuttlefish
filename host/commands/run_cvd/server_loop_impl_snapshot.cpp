@@ -170,13 +170,8 @@ Result<void> ServerLoopImpl::TakeGuestSnapshot(const std::string& vm_manager,
                                                const std::string& json_path) {
   // common code across vm_manager
   CF_EXPECTF(FileExists(json_path), "{} must exist but does not.", json_path);
-  SharedFD json_fd = SharedFD::Open(json_path, O_RDONLY);
-  CF_EXPECTF(json_fd->IsOpen(), "Failed to open {}", json_path);
-  std::string json_contents;
-  CF_EXPECT_GE(ReadAll(json_fd, &json_contents), 0,
-               std::string("Failed to read from ") + json_path);
-  Json::Value meta_json = CF_EXPECTF(
-      ParseJson(json_contents), "Failed to parse json: \n{}", json_contents);
+  const Json::Value meta_json = CF_EXPECT(
+      LoadFromFile(json_path), "Failed to load json from " + json_path);
   CF_EXPECTF(vm_manager == "crosvm",
              "{}, which is not crosvm, is not yet supported.", vm_manager);
   CF_EXPECT(TakeCrosvmGuestSnapshot(meta_json),
