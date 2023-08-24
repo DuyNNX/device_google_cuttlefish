@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b38cd5_598f820f",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-24T03:26:13Z",
+      "side": 1,
+      "message": "Checking against the home directory is nice but also seems overly specific.\n\nWhat do you think instead of having `CopyDirectoryRecursively` always fail if `dest_dir_path` already exists? It doesn\u0027t seem related to a function called `CopyDirectoryRecursively` to evaluate whether it\u0027s safe to delete a previous directory. The caller could invoke `RecursivelyRemoveDirectory` itself, but it seems reasonable to initially impose the constraint on users to always create new directories for snapshots, as we can always develop better heuristics later for when it\u0027s safe to delete things.",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1480c43a_1958891e",
+        "filename": "host/libs/command_util/snapshot_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-24T03:26:13Z",
+      "side": 1,
+      "message": "There\u0027s no predicate function argument, what is this referring to?",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
