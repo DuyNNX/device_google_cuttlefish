@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd73a73b_cbc12746",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-24T19:01:53Z",
+      "side": 1,
+      "message": "Thank you! Actually, I was fixing here. It should\u0027ve been `FileExist(dest_path, false)`. \n\nThe intended behavior is not copying the target of the link; we assume that the target (i.e. file or dir) will have been copied separately when we handle directories or non-symlink files.",
+      "parentUuid": "025e0e4e_169d8e05",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b38cd5_598f820f",
