@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7ad9830_d8ea35a5",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-24T03:41:31Z",
+      "side": 1,
+      "message": "Sorry I should have mentioned: to read larger data, we have functions like [`ReadExactBinary`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d91;drc\u003dd3a648eee2ba4e6d999d7b10a68192f7105d6dfb). The only thing to know is that this code should check if the return value is less than `sizeof(command)`, because that means the other side of the stream has closed.\n\nSeparate from that I have [opinions](b/286427118) on what the protocol should be for commands so that it is future-proof, but as long as this is a placeholder it shouldn\u0027t hold up this CL.",
+      "parentUuid": "8eed4b52_82d3b557",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "327cd5e2_05f4a40e",
         "filename": "host/commands/run_env/main.cpp",
         "patchSetId": 45
@@ -721,6 +745,30 @@
       "side": 1,
       "message": "Yes it\u0027s intended for releasing env_stdin_out pipe which causes flushing output buffer.",
       "parentUuid": "75fa7ee2_a465d318",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 3
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73300a6a_9ffe1f84",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-24T03:41:31Z",
+      "side": 1,
+      "message": "Pedantic nit: \"flushing a buffer\" usually refers to taking data stored in process memory (like [`std::flush`](https://en.cppreference.com/w/cpp/io/manip/flush) clearing the in-object buffer of a `std::ostream`) and writing it to an output channel. Data is sometimes stored in these buffers to delay IO, because IO is expensive. `SharedFD` has no process-memory buffer, the methods on it immediately invoke system calls to put data into kernel memory for IO.\n\nWhat happens here is that closing the write side of the pipe will cause the read side to go into an end-of-file / EOF state in the other process. The other process detects this EOF state and knows that there is no more input coming, so it can stop reading and move on in execution.",
+      "parentUuid": "6e2dceb5_3b7fd435",
       "range": {
         "startLine": 455,
         "startChar": 0,
