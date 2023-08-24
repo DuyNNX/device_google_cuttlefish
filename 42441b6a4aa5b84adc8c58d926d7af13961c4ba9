@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e833cb_c72be0ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-24T08:58:54Z",
+      "side": 1,
+      "message": "Added test comments for cvd stop.",
+      "parentUuid": "80a1af79_8182851a",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c70d48d_7156ff10",
@@ -416,6 +440,30 @@
       "side": 1,
       "message": "Sorry I should have mentioned: to read larger data, we have functions like [`ReadExactBinary`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d91;drc\u003dd3a648eee2ba4e6d999d7b10a68192f7105d6dfb). The only thing to know is that this code should check if the return value is less than `sizeof(command)`, because that means the other side of the stream has closed.\n\nSeparate from that I have [opinions](b/286427118) on what the protocol should be for commands so that it is future-proof, but as long as this is a placeholder it shouldn\u0027t hold up this CL.",
       "parentUuid": "8eed4b52_82d3b557",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "42441b6a4aa5b84adc8c58d926d7af13961c4ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0397f4d2_ab1eae25",
+        "filename": "host/commands/run_env/main.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-24T08:58:54Z",
+      "side": 1,
+      "message": "No problem! Changed to use ReadExactBinary.\n\nAnd thank you for the information about protocol, I\u0027ll check the bug.",
+      "parentUuid": "e7ad9830_d8ea35a5",
       "range": {
         "startLine": 111,
         "startChar": 8,
