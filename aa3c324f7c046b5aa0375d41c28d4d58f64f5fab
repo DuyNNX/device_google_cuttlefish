@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ff64e4_507f91c2",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-25T17:57:10Z",
+      "side": 1,
+      "message": "```\nbool DirectoryExists(const std::string\u0026 path, bool follow_symlinks \u003d true);\n```\n\nthis is the default, so if you saw an issue, maybe there is something missing in `DirectoryExists`\u0027s implementation",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "revId": "aa3c324f7c046b5aa0375d41c28d4d58f64f5fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
