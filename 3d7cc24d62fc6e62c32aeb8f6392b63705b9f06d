@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9d6f11_08adb2cb",
+        "filename": "host/commands/cvd/selector/selector_common_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-25T18:10:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether it\u0027s here, but we should add what it\u0027s explained in the CL description somewhere.\n\nHere, it would be good to highlight why duplicated strings are allowed though.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 84
+      },
+      "revId": "3d7cc24d62fc6e62c32aeb8f6392b63705b9f06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
