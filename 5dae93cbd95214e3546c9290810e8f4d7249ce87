@@ -68,6 +68,30 @@
       },
       "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2071c4cf_7831d5a5",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-25T20:42:31Z",
+      "side": 1,
+      "message": "What I\u0027m not sure about here is whether [`ModemSimulator::OnFirstClientConnected`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/modem_simulator.cpp;l\u003d122;drc\u003df5dff995c4939ffe9e41d709cca3b198435a55de) will do something strange if it\u0027s called too early.\n\nIf we call it before `modem_simulator-\u003eInitialize` we won\u0027t have most of the services inside `ModemSimulator` yet. If we call it after `Initialize`, we\u0027ve already given up our `std::unique_ptr` so we have to keep a regular pointer to the `ChannelMonitor` around to use after the `std::unique_ptr` is gone. It assumes the `ModemSimulator` doesn\u0027t immediately destroy the `ChannelMonitor` internally, but I could see it being less awkward than the new public methods.",
+      "parentUuid": "889bd582_fbd14ad2",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 62
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
