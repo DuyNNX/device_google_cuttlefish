@@ -16,6 +16,23 @@
       "message": "I\u0027m not seeing any avc denied message locally, but test is failing on TH. I\u0027ll investigate bit more on this.",
       "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0325e5c4_39337671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-25T21:35:17Z",
+      "side": 1,
+      "message": "I don\u0027t know why, but presubmit fails while I\u0027m not seeing any avc denial locally and ABTD test runs success.\n\nhttps://android-build.googleplex.com/builds/abtd/run/L80100000962768506\n\n\nDo you have an idea about this?",
+      "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
