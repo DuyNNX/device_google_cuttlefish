@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97a2c76_07edc89e",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-25T18:00:18Z",
+      "side": 1,
+      "message": "nit: `AddFifoClient` instead?",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27130efb_730687ec",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-25T18:00:18Z",
+      "side": 1,
+      "message": "As the RIL and modem simulator follows a client/server setup, found using the term `client` alone confusing.\n\nWondering whether `fifo_client_write` and `fifo_client_read` could be used here instead?  Let\u0027s also add documentation similar to `server_fds`. I think it would be relevant to highlight that RIL clients could connect either way.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889bd582_fbd14ad2",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-25T18:00:18Z",
+      "side": 1,
+      "message": "wondering whether we could add the fifo client directly to the `channel_monitor` instead of through the modem_simulator instance. We could add it in the loop above.\n\n```\nif modem_id \u003d\u003d 0 {\n  channel_monitor.AddFifoClient(...);\n}\n```\n\nlet\u0027s add a note highlighting, only the first modem simulator would have a fifo client.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 62
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
