@@ -33,6 +33,52 @@
       "message": "I don\u0027t know why, but presubmit fails while I\u0027m not seeing any avc denial locally and ABTD test runs success.\n\nhttps://android-build.googleplex.com/builds/abtd/run/L80100000962768506\n\n\nDo you have an idea about this?",
       "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef829e5_70f3d24c",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-25T23:59:47Z",
+      "side": 1,
+      "message": "Based on the error message this should be 15 rather than 16. That also matches the increase in the hex number, 0xe -\u003e 0x10 goes with 13 -\u003e 15.",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a0667a_e0ebaf50",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-25T23:59:47Z",
+      "side": 1,
+      "message": "Maybe these should also increase by 2? I don\u0027t think we have good coverage for what all these values are supposed to be.",
+      "range": {
+        "startLine": 88,
+        "startChar": 60,
+        "endLine": 88,
+        "endChar": 68
+      },
+      "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
