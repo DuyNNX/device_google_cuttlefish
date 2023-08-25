@@ -16,6 +16,24 @@
       "message": "All the way up to this CL, we now have a working cuttlefish host commands for snapshot taking, suspend, resume, and starting cuttlefish by restoring a snapshot. There have been code reviews to be addressed. Those will be worked on.",
       "revId": "ad93dba210f4392d8f0a7fbb55d51455079c5cbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e52c00d_bdc30825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-08-25T17:57:52Z",
+      "side": 1,
+      "message": "Awesome, thank you!",
+      "parentUuid": "c0b148ee_0626319d",
+      "revId": "ad93dba210f4392d8f0a7fbb55d51455079c5cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
