@@ -42,6 +42,8 @@ RAMDISK_KERNEL_MODULES := \
     virtio_pci.ko \
     virtio-rng.ko \
     vmw_vsock_virtio_transport.ko \
+    vmw_vsock_virtio_transport_common.ko \
+    vsock.ko \
 
 ifeq ($(TARGET_KERNEL_ARCH),arm64)
 BOARD_KERNEL_PATH_16K := kernel/prebuilts/mainline/$(TARGET_KERNEL_ARCH)/16k/kernel-mainline
