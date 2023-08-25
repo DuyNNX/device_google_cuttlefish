@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa497cd4_e3f25d56",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-25T08:59:29Z",
+      "side": 1,
+      "message": "I double checked virtio ID start with real device -- found this number by checking `vd[a-c]` and `pmem[0-1]` under the directory above.",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "3013c8a70a6ec009d1286b33e1c196bc864c1947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
