@@ -22,6 +22,30 @@
       },
       "revId": "1ca4444776f04ddd9c5a4411de10877e2422f04a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8869427c_745535eb",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-28T22:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1d89db_a59d2b5f",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "1ca4444776f04ddd9c5a4411de10877e2422f04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
