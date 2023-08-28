@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699b6f61_a2dbe3ad",
+        "filename": "host/libs/command_util/snapshot_utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-28T22:24:22Z",
+      "side": 1,
+      "message": "nit: maybe safer to default this to `true`?",
+      "range": {
+        "startLine": 31,
+        "startChar": 73,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "d9931a586557971b9dc2fc6b89da530104bdf009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
