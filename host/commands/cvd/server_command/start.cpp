@@ -349,7 +349,7 @@ CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
   if (check_flag("base_instance_num").ok()) {
     new_args.emplace_back("--base_instance_num=" + std::to_string(min));
   }
-  new_envs[kCuttlefishInstanceEnvVarName] = std::to_string(min);
+  //new_envs[kCuttlefishInstanceEnvVarName] = std::to_string(min);
   return UpdatedArgsAndEnvs{.args = std::move(new_args),
                             .envs = std::move(new_envs)};
 }
@@ -422,12 +422,28 @@ CvdStartCommandHandler::GetGroupCreationInfo(
       CF_EXPECT(instance_manager_.Analyze(subcmd, analyzer_param, cred));
   auto final_group_creation_info =
       CF_EXPECT(UpdateArgsAndEnvs(std::move(group_creation_info), start_bin));
+
+  std::vector<std::string> args;
+  for (const auto& each_arg : final_group_creation_info.args) {
+    //--base_instance_num=1 --webrtc_device_id=cvd-1 --group_id=cvd
+    LOG(INFO) << "test567, start.cpp final_group_creation_info.args: " << each_arg;
+    if (each_arg != "--webrtc_device_id=cvd-1" && each_arg != "--base_instance_num=1" && each_arg != "--group_id=cvd") {
+      args.push_back(each_arg);
+    }
+  }
+  final_group_creation_info.args = args;
+
   return final_group_creation_info;
 }
 
 Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
     selector::GroupCreationInfo&& old_group_info,
     const std::string& start_bin) {
+
+  for (auto i : old_group_info.envs) {
+    LOG(INFO) << "test567, start.cpp UpdateArgsAndEnvs old_group_info envss: " << i.first << "   " << i.second;
+  }
+
   selector::GroupCreationInfo group_creation_info = std::move(old_group_info);
   // update instance related-flags, envs
   const auto& instances = group_creation_info.instances;
@@ -449,17 +465,17 @@ Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
   }
 
   group_creation_info.envs["HOME"] = group_creation_info.home;
-  group_creation_info.envs[kAndroidHostOut] =
-      group_creation_info.host_artifacts_path;
-  group_creation_info.envs[kAndroidProductOut] =
-      group_creation_info.product_out_path;
+  //group_creation_info.envs[kAndroidHostOut] =
+  //    group_creation_info.host_artifacts_path;
+  //group_creation_info.envs[kAndroidProductOut] =
+  //    group_creation_info.product_out_path;
   /* b/253644566
    *
    * Old branches used kAndroidSoongHostOut instead of kAndroidHostOut
    */
-  group_creation_info.envs[kAndroidSoongHostOut] =
-      group_creation_info.host_artifacts_path;
-  group_creation_info.envs[kCvdMarkEnv] = "true";
+  //group_creation_info.envs[kAndroidSoongHostOut] =
+  //    group_creation_info.host_artifacts_path;
+  //group_creation_info.envs[kCvdMarkEnv] = "true";
   return group_creation_info;
 }
 
@@ -638,6 +654,9 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   if (!is_help) {
     group_creation_info = CF_EXPECT(
         GetGroupCreationInfo(bin, subcmd, subcmd_args, envs, request));
+    if (Contains(group_creation_info->envs, "ANDROID_HOST_OUT")) {
+      group_creation_info->envs.erase("ANDROID_HOST_OUT");
+    }
     CF_EXPECT(UpdateInstanceDatabase(uid, *group_creation_info));
     response = CF_EXPECT(
         FillOutNewInstanceInfo(std::move(response), *group_creation_info));
@@ -655,9 +674,15 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
         "group_creation_info should be nullopt only when --help is given.");
   }
 
+  for (const auto& each_arg : subcmd_args) {
+    LOG(INFO) << "test567, start.cpp each_arg: " << each_arg;
+  }
+
   if (is_help) {
+    LOG(INFO) << "test567, start.cpp is_help true";
     ShowLaunchCommand(command.Executable(), subcmd_args, envs);
   } else {
+    LOG(INFO) << "test567, start.cpp is_help false";
     ShowLaunchCommand(command.Executable(), *group_creation_info);
     CF_EXPECT(request.Message().command_request().wait_behavior() !=
               cvd::WAIT_BEHAVIOR_START);
