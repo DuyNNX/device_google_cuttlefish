@@ -16,6 +16,23 @@
       "message": "Hi, can you please review this change? Vote was reset while rebasing.",
       "revId": "dc26a3b60f0d5227ce9070439f19ba97cfb2de93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36aefdf4_87ff21a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-28T06:12:48Z",
+      "side": 1,
+      "message": "Gently ping.\n\nCan you please review this change?",
+      "revId": "dc26a3b60f0d5227ce9070439f19ba97cfb2de93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
