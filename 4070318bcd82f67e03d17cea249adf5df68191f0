@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdd30c4_021792a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-28T22:09:45Z",
+      "side": 1,
+      "message": "Adding APIs to read json from file. We could use `std::fstream \u003e\u003e Json::Value`. However, it looked to me like we prefer using `SharedFD` for file operations in general. Thus, I added a version to read `Json::Value` from `SharedFD`.\n\nRestoring from a snapshot would require reading a `Json::Value` from a `.json` file.",
+      "revId": "4070318bcd82f67e03d17cea249adf5df68191f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
