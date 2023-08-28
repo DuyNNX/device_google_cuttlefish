@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aafd181_0bee9c2a",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-28T21:05:22Z",
+      "side": 1,
+      "message": "The CL has changed to, optionally, refuse the copy request when the destination directory already exists (i.e. in case of `snapshot_take`). It is optional as we use the same function to copy from snapshot to the cuttlefish home/runtime. In that case, we should still overwrite files, provided that cuttlefish runtime/home exists.",
+      "parentUuid": "ceb3d069_78abf57f",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "55814ceab62388923b6f9a2ff2634a283a32b02f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1480c43a_1958891e",
