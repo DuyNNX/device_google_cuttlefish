@@ -16,6 +16,24 @@
       "message": "I wonder why did this become non-`static`. Also, I guess the naming convention might not be consistent with the Google C++ guide as a function name starts with a lower case, I think.",
       "revId": "86d92dd4d1ef21f0127a2f4d312d4b06af4a12c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110add0d_87a7f627",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T17:42:37Z",
+      "side": 1,
+      "message": "It became non-`static` because `is_valid` is now a private member of `Client`, so the `if (iter-\u003eget()-\u003eis_valid) { ... }` code needs to be in scope of `ChannelMonitor` which is now a `friend class` of `Client`.",
+      "parentUuid": "eedf5069_f3655512",
+      "revId": "86d92dd4d1ef21f0127a2f4d312d4b06af4a12c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
