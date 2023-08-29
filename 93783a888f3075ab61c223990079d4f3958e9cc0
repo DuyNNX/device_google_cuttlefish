@@ -16,6 +16,24 @@
       "message": "This might also need to revert aosp/2674696.",
       "revId": "93783a888f3075ab61c223990079d4f3958e9cc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78616cdb_618cb315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-08-29T12:17:03Z",
+      "side": 1,
+      "message": "I tried, but that fails. For some reason it only allowed me to revert 1 CL in the topic. It seems that this is fine. I ended up with a duplicate of the revert, so I\u0027ll close this one.",
+      "parentUuid": "c155d75c_345e6ab2",
+      "revId": "93783a888f3075ab61c223990079d4f3958e9cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
