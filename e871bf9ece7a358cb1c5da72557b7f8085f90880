@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7f6911_8cc03ce5",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-29T13:40:37Z",
+      "side": 1,
+      "message": "Can you rename this value to something like boot_image_info? or boot_img_avb_metadata? And all references to it? Or maybe use a macro or const for it since it\u0027s a repeated value?",
+      "range": {
+        "startLine": 169,
+        "startChar": 52,
+        "endLine": 169,
+        "endChar": 63
+      },
+      "revId": "e871bf9ece7a358cb1c5da72557b7f8085f90880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b605ab8_4568e3a4",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-29T13:40:37Z",
+      "side": 1,
+      "message": "same here - boot_image_info or boot_img_avb_metadata?",
+      "range": {
+        "startLine": 479,
+        "startChar": 58,
+        "endLine": 479,
+        "endChar": 69
+      },
+      "revId": "e871bf9ece7a358cb1c5da72557b7f8085f90880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
