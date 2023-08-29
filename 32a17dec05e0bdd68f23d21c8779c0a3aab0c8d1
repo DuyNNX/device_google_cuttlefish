@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98790211_e7e5c8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-08-29T11:03:17Z",
+      "side": 1,
+      "message": "Culprit confirmation in https://buganizer.corp.google.com/issues/297990111#comment8.",
+      "revId": "32a17dec05e0bdd68f23d21c8779c0a3aab0c8d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
