@@ -96,7 +96,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
       const std::string& artifacts_path, const std::string& start_bin);
 
   static Result<std::vector<std::string>> UpdateWebrtcDeviceId(
-      std::vector<std::string>&& args, const std::string& group_name,
+      std::vector<std::string>&& args, bool has_group_id_flag,
+      const std::string& group_name,
       const std::vector<selector::PerInstanceInfo>& per_instance_info);
 
   Result<selector::GroupCreationInfo> UpdateArgsAndEnvs(
@@ -358,7 +359,8 @@ CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
  * Adds --webrtc_device_id when necessary to cmd_args_
  */
 Result<std::vector<std::string>> CvdStartCommandHandler::UpdateWebrtcDeviceId(
-    std::vector<std::string>&& args, const std::string& group_name,
+    std::vector<std::string>&& args, bool has_group_id_flag,
+    const std::string& group_name,
     const std::vector<selector::PerInstanceInfo>& per_instance_info) {
   std::vector<std::string> new_args{std::move(args)};
   // consume webrtc_device_id
@@ -380,7 +382,9 @@ Result<std::vector<std::string>> CvdStartCommandHandler::UpdateWebrtcDeviceId(
   // take --webrtc_device_id flag away
   new_args.emplace_back("--webrtc_device_id=" +
                         android::base::Join(device_name_list, ","));
-  new_args.emplace_back("--group_id=" + group_name);
+  if (has_group_id_flag) {
+    new_args.emplace_back("--group_id=" + group_name);
+  }
   return new_args;
 }
 
@@ -443,9 +447,16 @@ Result<selector::GroupCreationInfo> CvdStartCommandHandler::UpdateArgsAndEnvs(
        .op = "start",
        .flag_name = "webrtc_device_id"});
   if (webrtc_device_id_flag.ok()) {
+    auto has_group_id_flag =
+        host_tool_target_manager_
+            .ReadFlag(
+                {.artifacts_path = group_creation_info.host_artifacts_path,
+                 .op = "start",
+                 .flag_name = "group_id"})
+            .ok();
     group_creation_info.args = CF_EXPECT(UpdateWebrtcDeviceId(
-        std::move(group_creation_info.args), group_creation_info.group_name,
-        group_creation_info.instances));
+        std::move(group_creation_info.args), has_group_id_flag,
+        group_creation_info.group_name, group_creation_info.instances));
   }
 
   group_creation_info.envs["HOME"] = group_creation_info.home;
