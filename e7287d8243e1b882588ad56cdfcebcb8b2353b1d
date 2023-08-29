@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acf5f3a_1cd0204a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965265
+      },
+      "writtenOn": "2023-08-29T00:12:00Z",
+      "side": 1,
+      "message": "Thanks.  Used to caps.",
+      "revId": "e7287d8243e1b882588ad56cdfcebcb8b2353b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
