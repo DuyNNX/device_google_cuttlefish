@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883d9bfa_f0a41ac6",
+        "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:42:34Z",
+      "side": 1,
+      "message": "Can this use [`cuttlefish::StringFromEnv`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/environment.h;l\u003d30;drc\u003d704698e9f6d4be13e220d8e483f3c49b14dbcf7d)?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "e86d4353b5f529ae804d8a8aae526b1bdda88cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb1edb9_54c67df7",
+        "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:42:34Z",
+      "side": 1,
+      "message": "Can this use [`android::base::WriteStringToFile`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/file.h;l\u003d85;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 73
+      },
+      "revId": "e86d4353b5f529ae804d8a8aae526b1bdda88cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1599b5e_882b4681",
+        "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:42:34Z",
+      "side": 1,
+      "message": "nit: unfinished comment? under what?",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "e86d4353b5f529ae804d8a8aae526b1bdda88cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c585717e_2957f24c",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:42:34Z",
+      "side": 1,
+      "message": "Can this use [`cuttlefish::StringFromEnv`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/environment.h;l\u003d30;drc\u003d704698e9f6d4be13e220d8e483f3c49b14dbcf7d)?",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 58
+      },
+      "revId": "e86d4353b5f529ae804d8a8aae526b1bdda88cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017f5aab_78bacc93",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:42:34Z",
+      "side": 1,
+      "message": "Can this use [`android::base::ConsumePrefix`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d132;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?\n\ni.e.\n```\nstd::string_view sv_relative_path(instance_snapshot_dir);\nCF_EXPECTF(android::base::ConsumePrefix(\u0026sv_relative_path, cuttlefish_home), ...);\n```\n\nThis relies on [`std::string::operator std::string_view`](https://en.cppreference.com/w/cpp/string/basic_string/operator_basic_string_view) to do an automatic conversion for the second argument. The use of [`android::base::StartsWith`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d118;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) above is based on the same principle, as that function also accepts `std::string_view` arguments.",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 5
+      },
+      "revId": "e86d4353b5f529ae804d8a8aae526b1bdda88cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092f057d_188413dd",
+        "filename": "host/libs/command_util/snapshot_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:42:34Z",
+      "side": 1,
+      "message": "nit: unnecessary include? There\u0027s no use of `cuttlefish::ParseJson`, `cuttlefish::GetValue`, or `cuttlefish::GetArrayValues` in this header file.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "e86d4353b5f529ae804d8a8aae526b1bdda88cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
