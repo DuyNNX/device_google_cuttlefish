@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f40a4f5_6f29c852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T17:15:24Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e97a2c76_07edc89e",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2adeb0_9b04fdcc",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T17:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97a2c76_07edc89e",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27130efb_730687ec",
@@ -37,6 +78,30 @@
       "writtenOn": "2023-08-25T18:00:18Z",
       "side": 1,
       "message": "As the RIL and modem simulator follows a client/server setup, found using the term `client` alone confusing.\n\nWondering whether `fifo_client_write` and `fifo_client_read` could be used here instead?  Let\u0027s also add documentation similar to `server_fds`. I think it would be relevant to highlight that RIL clients could connect either way.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627797ea_34db406d",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T17:15:24Z",
+      "side": 1,
+      "message": "`fifo` distinguishes where the file descriptor comes from, but it doesn\u0027t seem relevant to `modem_simulator`, it only needs to know that it\u0027s a client that is already connected, and isn\u0027t a connection it can re-establish easily. I changed the name to \"preexisting\", what do you think? The principle this is trying to follow is \"describe APIs by their behavior, not on who their callers are.\"",
+      "parentUuid": "27130efb_730687ec",
       "range": {
         "startLine": 35,
         "startChar": 0,
