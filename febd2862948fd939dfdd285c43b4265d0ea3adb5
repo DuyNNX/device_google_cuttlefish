@@ -22,6 +22,30 @@
       },
       "revId": "febd2862948fd939dfdd285c43b4265d0ea3adb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a490ac2e_b6ef439a",
+        "filename": "host/commands/snapshot_util_cvd/parse.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-29T20:51:08Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Changed one line to actually use the flag.",
+      "parentUuid": "6ccbf044_c6a725d0",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "febd2862948fd939dfdd285c43b4265d0ea3adb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
