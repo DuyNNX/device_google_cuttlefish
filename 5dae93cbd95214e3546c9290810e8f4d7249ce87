@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ce86db_a7cc81cc",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-08-29T21:25:39Z",
+      "side": 1,
+      "message": "I understand. Why not `connected_client` instead? \n\nWhat do you think of adding the `_fs` suffix to these flags to be consistent with `server_fds`. If you think `_fs` is redundant let\u0027s keep it as is.",
+      "parentUuid": "627797ea_34db406d",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "5dae93cbd95214e3546c9290810e8f4d7249ce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "889bd582_fbd14ad2",
