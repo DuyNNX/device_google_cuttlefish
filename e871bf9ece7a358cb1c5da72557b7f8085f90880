@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "556d470f_65201591",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2025155
+      },
+      "writtenOn": "2023-08-29T14:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66ae353_b2e4f535",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "e871bf9ece7a358cb1c5da72557b7f8085f90880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db7f6911_8cc03ce5",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb9cb35_06a518cd",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2025155
+      },
+      "writtenOn": "2023-08-29T14:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7f6911_8cc03ce5",
+      "range": {
+        "startLine": 169,
+        "startChar": 52,
+        "endLine": 169,
+        "endChar": 63
+      },
+      "revId": "e871bf9ece7a358cb1c5da72557b7f8085f90880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b605ab8_4568e3a4",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-29T13:40:37Z",
       "side": 1,
       "message": "same here - boot_image_info or boot_img_avb_metadata?",
+      "range": {
+        "startLine": 479,
+        "startChar": 58,
+        "endLine": 479,
+        "endChar": 69
+      },
+      "revId": "e871bf9ece7a358cb1c5da72557b7f8085f90880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad6c454_4d2a35be",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 2025155
+      },
+      "writtenOn": "2023-08-29T14:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b605ab8_4568e3a4",
       "range": {
         "startLine": 479,
         "startChar": 58,
