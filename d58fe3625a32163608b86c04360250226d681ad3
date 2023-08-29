@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbca9e7_803275cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-29T17:21:45Z",
+      "side": 1,
+      "message": "I guess if we say \"make it check if the --group_id flag exists,\" it might be clearer. To me, I was thinking this check is about checking the given `group_id` is already in the `Instance/GroupDatabase`.",
+      "revId": "d58fe3625a32163608b86c04360250226d681ad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121dae17_6402d928",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-29T17:21:45Z",
+      "side": 1,
+      "message": "Why would this be logic part of `webrtc_device_id` flag calculation logic? I think they may need to be separated? \n\nAlso, what\u0027s group id? Is it the group name passed to the environment/group launch? What do you think of passing the `group_id` always; however, start the `env/group` on a separate flag?",
+      "revId": "d58fe3625a32163608b86c04360250226d681ad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
