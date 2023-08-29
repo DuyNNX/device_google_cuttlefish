@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c66ae353_b2e4f535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-29T13:42:56Z",
+      "side": 1,
+      "message": "Can you update the commit message per this set of guidelines?\n\nhttps://cbea.ms/git-commit/ It will be more readable when commits are read in bulk while viewing `git log`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "e871bf9ece7a358cb1c5da72557b7f8085f90880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db7f6911_8cc03ce5",
         "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
         "patchSetId": 2
