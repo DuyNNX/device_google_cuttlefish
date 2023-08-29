@@ -421,6 +421,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a62f38f4_522cea9e",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T03:54:15Z",
+      "side": 1,
+      "message": "As written here though it tries to forward every non `--local-instance` call to `cvdr create` command, which implies at the moment that `cvd create` is intended to handle the flags provided to `acloud create`.",
+      "parentUuid": "d4414518_9ed24932",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 24
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa5c8797_2177ae01",
         "filename": "host/commands/cvd/server_command/acloud_command.cpp",
         "patchSetId": 6
