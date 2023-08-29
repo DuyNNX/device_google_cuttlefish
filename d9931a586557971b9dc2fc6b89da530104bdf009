@@ -22,6 +22,30 @@
       },
       "revId": "d9931a586557971b9dc2fc6b89da530104bdf009",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5dfc31d_ea0b1f47",
+        "filename": "host/libs/command_util/snapshot_utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-29T06:00:10Z",
+      "side": 1,
+      "message": "Thank you for the reviews! It makse sense to me. However, I\u0027ll change this in a separate CL after this CL chain landed.",
+      "parentUuid": "699b6f61_a2dbe3ad",
+      "range": {
+        "startLine": 31,
+        "startChar": 73,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "d9931a586557971b9dc2fc6b89da530104bdf009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
