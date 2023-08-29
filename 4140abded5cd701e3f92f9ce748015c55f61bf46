@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "945551b9_f5804d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b7606d_edfa5bc0",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-08-29T17:53:11Z",
       "side": 1,
       "message": "Does `std::move(result)` always return `false`?",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc00bad_d2ffe0ad",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Yes it returns a failed `Result`, but `CF_EXPECT` is a shortcut to creating the stack trace structure. The previous code renders the existing stack data structure and stuffs it into a string message in a new stack data structure.",
+      "parentUuid": "78b7606d_edfa5bc0",
       "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -35,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9967fdb_2b716348",
+        "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Yes it returns a failed `Result`, but `CF_EXPECT` is a shortcut to creating the stack trace structure. The previous code renders the existing stack data structure and stuffs it into a string message in a new stack data structure.",
+      "parentUuid": "9c9c7cb4_5ad9345a",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47f7990a_639c5b34",
@@ -48,6 +101,24 @@
       "writtenOn": "2023-08-29T17:53:11Z",
       "side": 1,
       "message": "Perhaps, redundant whitespace?",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420482e4_36da5d97",
+        "filename": "host/commands/secure_env/oemlock/oemlock.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "This was added by `clang-format`. The [preset for google c++](https://cs.android.com/android/platform/superproject/main/+/main:external/clang/lib/Format/Format.cpp;l\u003d592;drc\u003d4967a710c84587c654b56c828382219c3937dacb) sets [`SpacesBeforeTrailingComments `](https://clang.llvm.org/docs/ClangFormatStyleOptions.html#spacesbeforetrailingcomments) to `2`.",
+      "parentUuid": "47f7990a_639c5b34",
       "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd0589e_aae0b351",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e37e35_de5cf7ab",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce8cbbc_ea763c9f",
@@ -82,6 +171,24 @@
       "writtenOn": "2023-08-29T17:53:11Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `LOG(ERROR)`? Otherwise, on `ERROR`, nothing will print, I guess.",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cefc6d_59f5282d",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce8cbbc_ea763c9f",
       "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +210,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2650cf6a_b4894508",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d73286_638a135e",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec6ae5b_5f3111b4",
@@ -116,6 +241,24 @@
       "writtenOn": "2023-08-29T17:53:11Z",
       "side": 1,
       "message": "Hmm.. I see codes like this here and there, and how they are converted looks different. Here, we have both lines. In another examples, we have `LOG(ERROR)` only. Then, in other examples, we have `LOG(DEBUG)` only. This one might be okay to have `LOG(ERROR)` only?",
+      "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3ed5d0_633059fc",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-08-29T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec6ae5b_5f3111b4",
       "revId": "4140abded5cd701e3f92f9ce748015c55f61bf46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
