@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe19700_9d35634b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-30T00:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bbca9e7_803275cd",
+      "revId": "d58fe3625a32163608b86c04360250226d681ad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "121dae17_6402d928",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-29T17:21:45Z",
       "side": 1,
       "message": "Why would this be logic part of `webrtc_device_id` flag calculation logic? I think they may need to be separated? \n\nAlso, what\u0027s group id? Is it the group name passed to the environment/group launch? What do you think of passing the `group_id` always; however, start the `env/group` on a separate flag?",
+      "revId": "d58fe3625a32163608b86c04360250226d681ad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8fb51aa_eaf26b2e",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-30T00:15:20Z",
+      "side": 1,
+      "message": "I extracted the logic outside webrtc parts, thanks!\n\ngroup_id wasn\u0027t consumed in cvd start phase before. we made it pass group_id to launch_cvd as well for per-group web ui (https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2652748)",
+      "parentUuid": "121dae17_6402d928",
       "revId": "d58fe3625a32163608b86c04360250226d681ad3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
