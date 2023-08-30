@@ -34,6 +34,24 @@
       "parentUuid": "c1918d7f_9283299f",
       "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eea2969_1432023e",
+        "filename": "host/commands/cvd/server_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-30T21:21:26Z",
+      "side": 1,
+      "message": "Thank you! I see. Yeah, that\u0027s correct. To me, it\u0027s more like a bug fix. I don\u0027t think it might be necessary to bump a new minor version on each bug fix. However, it\u0027s been a while that we did not bump to the new version, so maybe, a set of bug fixes would justify the minor version bump. I think I do not have a strong opinion for this one.\n\nI\u0027ll +1 for now, and would like to see what others think.",
+      "parentUuid": "1c28d1da_69184340",
+      "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
