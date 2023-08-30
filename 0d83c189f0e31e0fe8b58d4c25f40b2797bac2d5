@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76baecd_501b175f",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-30T04:31:35Z",
+      "side": 1,
+      "message": "Change to add two `cf_pci_block_device()` for supporting various `gpu_mode`.",
+      "parentUuid": "5ef829e5_70f3d24c",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a0667a_e0ebaf50",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-08-25T23:59:47Z",
       "side": 1,
       "message": "Maybe these should also increase by 2? I don\u0027t think we have good coverage for what all these values are supposed to be.",
+      "range": {
+        "startLine": 88,
+        "startChar": 60,
+        "endLine": 88,
+        "endChar": 68
+      },
+      "revId": "0d83c189f0e31e0fe8b58d4c25f40b2797bac2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd8989b_91f520be",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-08-30T04:31:35Z",
+      "side": 1,
+      "message": "I checked this value from our ARM server.",
+      "parentUuid": "e7a0667a_e0ebaf50",
       "range": {
         "startLine": 88,
         "startChar": 60,
