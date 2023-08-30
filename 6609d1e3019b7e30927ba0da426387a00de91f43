@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1918d7f_9283299f",
+        "filename": "host/commands/cvd/server_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-30T16:28:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. `--group_id`, if I understand it correctly, appears to be a flag to one of the subtools not to the `cvd` itself. Whether the flag goes through or not relies on the subtool in `ANDROID_HOST_OUT` or so. I believe `cvd` version is separate from the version of host tools if any.",
+      "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
