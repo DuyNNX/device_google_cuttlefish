@@ -33,6 +33,24 @@
       "message": "Per discussion with @astronomix@gmail.com and @fmayle@google.com, we decide to require the users to delete the folder where the snapshot files would go into. I think, between lines 46 and 47, we would need `rm -fr ./snapshot`.\n\nAnother caveat I could think of for now is that the snapshot directory should be outside the cuttlefish runtime directory. Thus, I guess somewhere like `$HOME/snapshots/my_snapshot` would be safer.",
       "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c61085_5adbbd82",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-31T15:56:55Z",
+      "side": 1,
+      "message": "Say, the cuttlefish home in this example is `.`; it is where we populate all cuttlefish-related files at runtime: e.g. `cuttlefish_config.json`, symbolic links, `cuttlefish` directory that has `assembly` and `runtime`, etc, etc. The snapshot directory is where the guest AND host files are saved for the snapshot. \n\nIdeally, we should copy all interesting subdirectories and files in the cuttlefish home to the snapshot directory. In other words, we should have an exhaustive list of files and subdirectories to be copied. At the moment, however, we copy the entire cuttlefish home directory to the snapshot directory -- to save, I guess, a hundred lines of code + testing efforts. Sorry about that.\n\nThus, the snapshot directory should be outside the cuttlefish home directory at the moment.",
+      "parentUuid": "ec43100d_68245c0e",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
