@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a9e685_f02db5f5",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-31T23:05:30Z",
+      "side": 1,
+      "message": "The fact that this is atomic suggests that you expect this to be called from multiple threads. In which case just using atomic isn\u0027t enough:\n\nFor example: If two threads cakk `Start()` at the same time and execute the same instructions at the same time, both will read status here, see that it\u0027s `false`, do the thing with the local recorder below and set status to `true`.\n\nIf you want to protect against concurrent execution you\u0027ll have to use a mutex here. Alternatively, if the code below this line is guaranteed to never fail, you could use a [compare and swap operation](https://en.wikipedia.org/wiki/Compare-and-swap) to guarantee only one thread sees the `false` value here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a017adfc_c7ecd2c4",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-31T23:05:30Z",
+      "side": 1,
+      "message": "This should be named `recording`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da60acb_c4489777",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-31T23:05:30Z",
+      "side": 1,
+      "message": "`AddDisplay` may be called multiple times per streamer, but the recording manager doesn\u0027t look like it expects `Run(..)` to be called multiple times.\n\nI suggest you rename `Run` as `AddDisplay` or `AddSource` and don\u0027t call `Start()` from it. To start automatically based on the recording flag, just call `Start()` from the `main` function after the streamer has been completely initialized.",
+      "range": {
+        "startLine": 266,
+        "startChar": 10,
+        "endLine": 266,
+        "endChar": 77
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abee9bf_5328f6d2",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-31T23:05:30Z",
+      "side": 1,
+      "message": "Don\u0027t use a raw pointer, Looks like a `std::unique_ptr` would be good choice here.\n\nTo share this between the streamer and the control thread below, you can still pass `ptr.get()` to the `Streamer` create function. Even better, since this can\u0027t be `nullptr` make `Streamer::Create` receive a reference to it.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 19
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00703751_b73b9899",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-31T23:05:30Z",
+      "side": 1,
+      "message": "Maybe send \"N\" instead, since recording isn\u0027t possible even though the request was received.\n\nActually, you could just get rid of this check entirely since the recording manager is created unconditionally on line 216.",
+      "range": {
+        "startLine": 343,
+        "startChar": 43,
+        "endLine": 343,
+        "endChar": 46
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35deef0f_a9b5a6e0",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-08-31T23:05:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand the difference (from the user\u0027s point of view) between `Stop` and `Finalize`. When would the user/client send the `Finalize` command?",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 358,
+        "endChar": 7
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
