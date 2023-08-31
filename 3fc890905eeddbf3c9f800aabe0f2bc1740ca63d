@@ -51,6 +51,23 @@
       "parentUuid": "ec43100d_68245c0e",
       "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e47519_c7b3e66a",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-31T15:58:00Z",
+      "side": 1,
+      "message": "For the same reason, I\u0027d say we need `rm -fr ./snapshot`, and would be better if we find `snapshot` directory somewhere outside `.`.",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
