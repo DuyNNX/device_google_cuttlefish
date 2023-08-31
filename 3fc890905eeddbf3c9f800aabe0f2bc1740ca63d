@@ -16,6 +16,23 @@
       "message": "Can I get an early review on this?\nI believe should cover the basic tests for snapshot/restore",
       "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec43100d_68245c0e",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-31T15:49:00Z",
+      "side": 1,
+      "message": "Per discussion with @astronomix@gmail.com and @fmayle@google.com, we decide to require the users to delete the folder where the snapshot files would go into. I think, between lines 46 and 47, we would need `rm -fr ./snapshot`.\n\nAnother caveat I could think of for now is that the snapshot directory should be outside the cuttlefish runtime directory. Thus, I guess somewhere like `$HOME/snapshots/my_snapshot` would be safer.",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
