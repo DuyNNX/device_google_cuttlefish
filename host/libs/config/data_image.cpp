@@ -229,6 +229,14 @@ class InitializeDataImageImpl : public InitializeDataImage {
                 "Changing the fs format is incompatible with -data_policy="
                     << kDataPolicyResizeUpTo << " (\"" << current_fs_type
                     << "\" != \"" << instance_.userdata_format() << "\")");
+<<<<<<< HEAD   (0b377e Snap for 10708247 from 6adfc860ddc2e4084d02afd314dcdd4207f1a)
+=======
+      if (instance_.data_policy() == kDataPolicyUseExisting) {
+        LOG(INFO) << "Userdata format changed, wiping userdata image "
+                  << instance_.new_data_image();
+        return DataImageAction::kWipeImage;
+      }
+>>>>>>> BRANCH (a119dc Merge "Update genfs_contexts for NFC HAL" into main)
       return DataImageAction::kCreateImage;
     }
     if (instance_.data_policy() == kDataPolicyResizeUpTo) {
