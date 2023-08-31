@@ -595,4 +595,7 @@ ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
 PRODUCT_PACKAGES += \
     com.android.hardware.threadnetwork \
     ot-cli-ftd
+
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/shared/config/threadnetwork_hal.conf:$(TARGET_COPY_OUT_VENDOR)/etc/threadnetwork/threadnetwork_hal.conf
 endif # RELEASE_AIDL_USE_UNFROZEN
