@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1af216f_a1fa1428",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-08-31T16:02:09Z",
+      "side": 1,
+      "message": "Thank you for the testing codes! I am not certain about the current status of this integration tests in general. Did it run okay? I believe @schuffelen@google.com might be the best contact regarding this matter. \n\nI\u0027ll +1 so other reviewers also could review the CL.",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec43100d_68245c0e",
         "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
         "patchSetId": 1
