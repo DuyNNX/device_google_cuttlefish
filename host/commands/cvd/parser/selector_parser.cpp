@@ -23,11 +23,23 @@
 #include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/parser/cf_configs_common.h"
+#include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
 
 Result<std::vector<std::string>> ParseSelectorConfigs(Json::Value& root) {
-  return {{CF_EXPECT(GenerateGflag(root["instances"], "instance_name", {"name"}))}};
+  if (!root.isMember("common") || !root["common"].isMember("group_id")) {
+    return {
+        {CF_EXPECT(GenerateGflag(root["instances"], "instance_name", {"name"})),
+         std::string("--") + selector::SelectorFlags::kDisableDefaultGroup}};
+  }
+
+  std::string group_id =
+      CF_EXPECT(GetValue<std::string>(root, {"common", "group_id"}));
+
+  return {
+      {CF_EXPECT(GenerateGflag(root["instances"], "instance_name", {"name"})),
+       GenerateGflag("group_name", {group_id})}};
 }
 
 }  // namespace cuttlefish
