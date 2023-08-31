@@ -185,12 +185,15 @@ void LocalRecorder::AddDisplay(
   impl_->displays_[label] = std::move(display);
 }
 
+void LocalRecorder::Finalize() {
+  LocalRecorder::Stop();
+  impl_->displays_.clear();
+}
+
 void LocalRecorder::Stop() {
   for (auto& [label, display] : impl_->displays_) {
     display->Stop();
   }
-  impl_->displays_.clear();
-
   std::lock_guard lock(impl_->mkv_mutex_);
   impl_->segment_.Finalize();
 }
