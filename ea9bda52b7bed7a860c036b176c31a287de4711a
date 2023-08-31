@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a52d42_c290f8af",
+        "filename": "host/commands/cvd/parser/selector_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-31T09:19:48Z",
+      "side": 1,
+      "message": "extract as a local variable.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 79
+      },
+      "revId": "ea9bda52b7bed7a860c036b176c31a287de4711a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33255729_d75ef3ff",
+        "filename": "host/commands/cvd/parser/selector_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-08-31T09:19:48Z",
+      "side": 1,
+      "message": "GenerateGflag(root[\"common\"], \"group_name\", {\"group_id\"}) instead of extracting group_id?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "ea9bda52b7bed7a860c036b176c31a287de4711a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
