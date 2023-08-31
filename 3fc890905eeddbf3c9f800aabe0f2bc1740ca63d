@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e39d72ea_e20c7b27",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-08-31T16:27:35Z",
+      "side": 1,
+      "message": "I initially did not run it, as it is expected to fail. Mainly wanted early feedback on the test and if I missed anything. Thank you!\n\nI commented out the `restore` part of the test and ran the test, they fail currently and I\u0027m debugging them.\n\nThank you for the review Steve!",
+      "parentUuid": "f1af216f_a1fa1428",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec43100d_68245c0e",
         "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0eb945ef_a347e404",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-08-31T16:27:35Z",
+      "side": 1,
+      "message": "Ack - Thank you Steve for the explanation!\nI believe however that it\u0027s fine to delete the snapshot after line 49 instead of 46/47?\n\nIt could be added twice to be thorough, however making sure the snapshot is deleted at the end of the test should be sufficient.",
+      "parentUuid": "d7c61085_5adbbd82",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07e47519_c7b3e66a",
         "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
         "patchSetId": 1
@@ -83,6 +119,24 @@
       "writtenOn": "2023-08-31T15:58:00Z",
       "side": 1,
       "message": "For the same reason, I\u0027d say we need `rm -fr ./snapshot`, and would be better if we find `snapshot` directory somewhere outside `.`.",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2c433b_da872f94",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-08-31T16:27:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "07e47519_c7b3e66a",
       "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
