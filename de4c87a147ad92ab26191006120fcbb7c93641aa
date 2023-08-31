@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa91790_c067dfe3",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Sorry, this info is only for local debugging, will be removed.",
+      "parentUuid": "bd5968d0_9c3f958f",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 78
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1818c6af_9ddc410e",
+        "filename": "host/commands/record_cvd/record_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e73f140_0156bd98",
+      "range": {
+        "startLine": 77,
+        "startChar": 52,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452862b4_e9d9be45",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-23T19:46:31Z",
       "side": 1,
       "message": "It would be easier if you patched on top of my CL because the changes will be isolated and the future merge conflicts will be easier to resolve.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d0c0b5_c5e6e54f",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Yes,will removed all the changes which belong to your CL.",
+      "parentUuid": "452862b4_e9d9be45",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239da74e_81622113",
+        "filename": "host/frontend/webrtc/libdevice/local_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2975de6_9bc51a1e",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30cba9a0_710089a6",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-08-23T19:46:31Z",
       "side": 1,
       "message": "TODO: Revisit terminology. `Pause` seems unclear and may be confusing with snapshotting terms. I think the terminology they use with displays might be more appropriate (`Start`, `Stop`, and `Finalize`).",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0b5cad_c676355f",
+        "filename": "host/frontend/webrtc/libdevice/local_recorder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30cba9a0_710089a6",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c618fbfe_6b111e2e",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d81b7f_d1e5ae83",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 62
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0291bcb_dbafd6a7",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-08-23T19:46:31Z",
       "side": 1,
       "message": "nit: Remove at the end.",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 50
+      },
+      "revId": "de4c87a147ad92ab26191006120fcbb7c93641aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c01a549_f818ebbe",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0291bcb_dbafd6a7",
       "range": {
         "startLine": 268,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a189ac_b2073386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-08-31T05:26:55Z",
+      "side": 1,
+      "message": "Thank you for all comments. Will re-send another CL with rebase and address all comments.",
+      "revId": "70acd3d8c4dab5a21f5f9d74073af453f9aed9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
