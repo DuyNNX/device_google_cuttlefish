@@ -52,6 +52,24 @@
       "parentUuid": "1c28d1da_69184340",
       "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456159fe_922d71d9",
+        "filename": "host/commands/cvd/server_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-08-31T04:23:41Z",
+      "side": 1,
+      "message": "As Steve mentioned, it\u0027s been a while that version hasn\u0027t bumped up. And a set of patches might justify bumping the version up. And the cvd server needs to be restarted to fix the problem with HostToolTarget. If there is no other way than bumping up the version to restart the cvd server. I think this might be needed.",
+      "parentUuid": "7eea2969_1432023e",
+      "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
