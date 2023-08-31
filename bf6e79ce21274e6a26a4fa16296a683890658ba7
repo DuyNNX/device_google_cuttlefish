@@ -176,6 +176,24 @@
       "parentUuid": "0933eff9_63988703",
       "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e0706d_3f6f96e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2023-08-31T15:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6ce8ba_6e4b6fa0",
+      "revId": "bf6e79ce21274e6a26a4fa16296a683890658ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
