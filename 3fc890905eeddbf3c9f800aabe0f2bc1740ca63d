@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157696a2_d49b4455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-08-31T01:00:05Z",
+      "side": 1,
+      "message": "Can I get an early review on this?\nI believe should cover the basic tests for snapshot/restore",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
