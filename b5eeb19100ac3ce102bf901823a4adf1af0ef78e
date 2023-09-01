@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd7634c_814648e4",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2016330
+      },
+      "writtenOn": "2023-09-01T14:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f74276_bd9e2fca",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "b5eeb19100ac3ce102bf901823a4adf1af0ef78e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a1e66d_7524384c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-31T17:13:46Z",
       "side": 1,
       "message": "Add a `HasValue(...)` function in `common/libs/utils/json.h` and use it here",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "b5eeb19100ac3ce102bf901823a4adf1af0ef78e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af93462_f826c32c",
+        "filename": "host/commands/cvd/parser/selector_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2016330
+      },
+      "writtenOn": "2023-09-01T14:59:24Z",
+      "side": 1,
+      "message": "I refactored with HasValue but it seems build fails with weird duplicate symbol error. I am trying to clean out and build again.",
+      "parentUuid": "65a1e66d_7524384c",
       "range": {
         "startLine": 33,
         "startChar": 0,
