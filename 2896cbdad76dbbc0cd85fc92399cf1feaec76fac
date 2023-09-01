@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9057f02a_187c5a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-09-01T14:42:43Z",
+      "side": 1,
+      "message": "https://android-build.corp.google.com/build_explorer/artifacts_list/P62042310/aosp_cf_riscv64_phone-trunk_staging-userdebug/latest/ is an example aosp_cf_riscv64_phone-userdebug build with this CL showing the extra `cvd-host_package-x86_64.tar.gz` package being built.  Note this also affects the aosp_cf_arm64_phone-userdebug build, although it could be modified to use a flag set in the aosp_cf_riscv64_phone-userdebug BoardConfig.mk to control the extra package if that is preferred.",
+      "revId": "2896cbdad76dbbc0cd85fc92399cf1feaec76fac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
