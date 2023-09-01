@@ -93,6 +93,30 @@
       },
       "revId": "b5eeb19100ac3ce102bf901823a4adf1af0ef78e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0afe4a_cc0b3147",
+        "filename": "host/commands/cvd/parser/selector_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-01T18:14:15Z",
+      "side": 1,
+      "message": "try marking `HasValue` as `inline`",
+      "parentUuid": "5af93462_f826c32c",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "b5eeb19100ac3ce102bf901823a4adf1af0ef78e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
