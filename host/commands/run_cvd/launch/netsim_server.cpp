@@ -99,6 +99,15 @@ class NetsimServer : public CommandSource {
     // Netsim instance number.
     netsimd.AddParameter("--instance_num=", config_.netsim_instance_num());
 
+    // Netsim can forward packets to another netsim daemon that was launched
+    // from cuttlefish with a different instance_num.
+    if (config_.netsim_connector_instance_num() !=
+        config_.netsim_instance_num()) {
+      // if our instance_num is not the target, then inform netsim to forward
+      netsimd.AddParameter("--connector_instance_num=",
+                           config_.netsim_connector_instance_num());
+    }
+
     // Add parameters from passthrough option --netsim-args.
     for (auto const& arg : config_.netsim_args()) {
       netsimd.AddParameter(arg);
