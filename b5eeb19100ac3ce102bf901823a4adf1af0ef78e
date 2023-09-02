@@ -117,6 +117,30 @@
       },
       "revId": "b5eeb19100ac3ce102bf901823a4adf1af0ef78e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771c2b1e_e23535e0",
+        "filename": "host/commands/cvd/parser/selector_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2016330
+      },
+      "writtenOn": "2023-09-02T02:16:36Z",
+      "side": 1,
+      "message": "Thanks a lot! Fixed build error :)",
+      "parentUuid": "be0afe4a_cc0b3147",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "b5eeb19100ac3ce102bf901823a4adf1af0ef78e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
