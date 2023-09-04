@@ -34,6 +34,24 @@
       "parentUuid": "403668ea_8e74f345",
       "revId": "10e87b336a1e46e5d44fb83826eba16bbf1ded2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adf6288_530ffbe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-09-04T01:26:37Z",
+      "side": 1,
+      "message": "Sorry for late response, due to the merge conflict I couldn\u0027t run ABTD test with `v2/cloud-android-devs/cuttlefish_wmediumd_control_test`. LGTM if ABTD test passes.\n\nhttps://android-build.googleplex.com/builds/abtd/run/L91300000962898331",
+      "parentUuid": "733390dd_619d104e",
+      "revId": "10e87b336a1e46e5d44fb83826eba16bbf1ded2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
