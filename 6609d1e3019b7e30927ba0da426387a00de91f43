@@ -70,6 +70,24 @@
       "parentUuid": "7eea2969_1432023e",
       "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcb860e_7a1b6a61",
+        "filename": "host/commands/cvd/server_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-09-04T05:41:46Z",
+      "side": 1,
+      "message": "resolved.",
+      "parentUuid": "456159fe_922d71d9",
+      "revId": "6609d1e3019b7e30927ba0da426387a00de91f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
