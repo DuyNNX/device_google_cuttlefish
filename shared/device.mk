@@ -261,6 +261,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     hwservicemanager \
     android.hidl.allocator@1.0-service
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += $(TARGET_COPY_OUT_SYSTEM)/bin/hwservicemanager
 
 #
 # Weaver aidl HAL
