@@ -135,6 +135,7 @@ fruit::Component<> runCvdComponent(
 #endif
       .install(AdbConfigComponent)
       .install(AdbConfigFragmentComponent)
+      .install(AutomotiveProxyComponent)
       .install(FastbootConfigComponent)
       .install(FastbootConfigFragmentComponent)
       .install(bootStateMachineComponent)

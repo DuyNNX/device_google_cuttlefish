@@ -40,6 +40,10 @@ UwbConnectorComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
+AutomotiveProxyComponent();
+
+fruit::Component<fruit::Required<const CuttlefishConfig,
+                                 const CuttlefishConfig::InstanceSpecific>>
 BluetoothConnectorComponent();
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
