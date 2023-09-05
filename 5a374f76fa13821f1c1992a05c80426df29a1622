@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c041914a_b407672f",
+        "filename": "host/commands/cvd/unittests/server/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-05T23:10:25Z",
+      "side": 1,
+      "message": "bpfmt -w Android.bp",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c7d8e7_d330c1a7",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-05T23:10:25Z",
+      "side": 1,
+      "message": "nit: maybe use TEST_F or another function for setup/cleanup repeated 3 times?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 80
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797278d5_0f54a40b",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-05T23:10:25Z",
+      "side": 1,
+      "message": "is this deleting things in the user\u0027s real home directory? Can we make the tests work on directories in tmp or similar?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
