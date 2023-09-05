@@ -16,6 +16,24 @@
       "message": "@zhanglongxia@google.com Why this is not in the APEX package?",
       "revId": "5f3f20225d18bc9f9ff7a39dd596532053e0690d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4abca82_363efb25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1693933
+      },
+      "writtenOn": "2023-09-05T02:52:17Z",
+      "side": 1,
+      "message": "I think we can have a google-specific apex for all Thread-related binaries and configuration files, just similar to Wi-Fi ext HAL: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:vendor/google/interfaces/wifi_ext/apex/Android.bp;l\u003d24?q\u003dapex%20file:Android.bp\u0026ss\u003dh%2Fgoogleplex-android%2Fplatform%2Fsuperproject%2Fmain%2F%2B%2Frefs%2Fheads%2Fmain:vendor%2F. \n\n\"\"\"\nYou can use the APEX file format to package and install lower-level Android OS modules. It allows independent building and installation of components like native services and libraries, HAL implementations, firmware, config files, etc.\n\"\"\"\n\nThis is what vendor APEX should be useful for, I don\u0027t see why Thread HAL config file is excluded here",
+      "parentUuid": "80ecd5d1_403f4973",
+      "revId": "5f3f20225d18bc9f9ff7a39dd596532053e0690d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
