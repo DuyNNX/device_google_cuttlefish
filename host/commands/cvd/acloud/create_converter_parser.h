@@ -25,6 +25,14 @@
 namespace cuttlefish {
 namespace acloud_impl {
 
+static constexpr char kFlagConfig[] = "config";
+static constexpr char kFlagBuildId[] = "build_id";
+static constexpr char kFlagBuildTarget[] = "build_target";
+static constexpr char kFlagConfigFile[] = "config_file";
+static constexpr char kFlagBootloaderBuildId[] = "bootloader_build_id";
+static constexpr char kFlagBootloaderBuildTarget[] = "bootloader_build_target";
+static constexpr char kFlagBootloaderBranch[] = "bootloader_branch";
+
 struct ConverterParsed {
   struct LocalInstance {
     bool is_set;

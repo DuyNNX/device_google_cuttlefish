@@ -21,6 +21,7 @@
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 
+#include "common/libs/utils/contains.h"
 #include "common/libs/utils/flag_parser.h"
 #include "host/commands/cvd/acloud/converter_parser_common.h"
 
@@ -76,15 +77,51 @@ static Flag LocalImageFlag(bool& local_image_given,
       });
 }
 
+struct AliasToken {
+  AliasToken(std::string id, std::string alias) : id(id), alias(alias) {}
+  std::string id;
+  std::string alias;
+  std::optional<std::string> value;
+
+  Result<Flag> Parser() { return AcloudCompatFlag({id, alias}, value); }
+};
+
+Result<std::unordered_map<std::string, std::string>> ParseCreate(
+    cvd_common::Args& arguments) {
+  // Alias tokens
+  std::vector<AliasToken> token = {
+      AliasToken(kFlagConfig, "flavor"),
+      AliasToken(kFlagBuildId, "build-id"),
+      AliasToken(kFlagBuildTarget, "build-target"),
+      AliasToken(kFlagConfigFile, "config-file"),
+      AliasToken(kFlagBootloaderBuildId, "bootloader-build-id"),
+      AliasToken(kFlagBootloaderBuildTarget, "bootloader-build-target"),
+      AliasToken(kFlagBootloaderBranch, "bootloader-branch"),
+  };
+  std::vector<Flag> parsers;
+  for (auto t : token) {
+    parsers.emplace_back(CF_EXPECT(t.Parser()));
+  }
+
+  CF_EXPECT(ParseFlags(parsers, arguments));
+
+  std::unordered_map<std::string, std::string> result;
+  for (auto t : token) {
+    if (t.value.has_value()) {
+      result[t.id] = t.value.value();
+    }
+  }
+  return {};
+}
+
 Result<ConverterParsed> ParseAcloudCreateFlags(cvd_common::Args& arguments) {
+  auto tokens_map = CF_EXPECT(ParseCreate(arguments));
+
   std::vector<Flag> flags;
 
   bool local_instance_set = false;
   std::optional<int> local_instance;
   flags.emplace_back(LocalInstanceFlag(local_instance_set, local_instance));
-
-  std::optional<std::string> flavor;
-  flags.emplace_back(CF_EXPECT(AcloudCompatFlag({"config", "flavor"}, flavor)));
 
   std::optional<std::string> local_kernel_image;
   flags.emplace_back(CF_EXPECT(AcloudCompatFlag(
@@ -108,47 +145,26 @@ Result<ConverterParsed> ParseAcloudCreateFlags(cvd_common::Args& arguments) {
   std::optional<std::string> local_image_path;
   flags.emplace_back(LocalImageFlag(local_image_given, local_image_path));
 
-  std::optional<std::string> build_id;
-  flags.emplace_back(
-      CF_EXPECT(AcloudCompatFlag({"build-id", "build_id"}, build_id)));
-
-  std::optional<std::string> build_target;
-  flags.emplace_back(CF_EXPECT(
-      AcloudCompatFlag({"build-target", "build_target"}, build_target)));
-
-  std::optional<std::string> config_file;
-  flags.emplace_back(
-      CF_EXPECT(AcloudCompatFlag({"config-file", "config_file"}, config_file)));
-
-  std::optional<std::string> bootloader_build_id;
-  flags.emplace_back(CF_EXPECT(AcloudCompatFlag(
-      {"bootloader-build-id", "bootloader_build_id"}, bootloader_build_id)));
-  std::optional<std::string> bootloader_build_target;
-  flags.emplace_back(CF_EXPECT(
-      AcloudCompatFlag({"bootloader-build-target", "bootloader_build_target"},
-                       bootloader_build_target)));
-  std::optional<std::string> bootloader_branch;
-  flags.emplace_back(CF_EXPECT(AcloudCompatFlag(
-      {"bootloader-branch", "bootloader_branch"}, bootloader_build_target)));
-
   CF_EXPECT(ParseFlags(flags, arguments));
+
   return ConverterParsed{
       .local_instance = {.is_set = local_instance_set, .id = local_instance},
-      .flavor = flavor,
+      .flavor =
+          Contains(tokens_map, kFlagConfig) ? tokens_map[kFlagConfig] : "",
       .local_kernel_image = local_kernel_image,
       .image_download_dir = image_download_dir,
       .local_system_image = local_system_image,
       .verbose = verbose,
       .branch = branch,
       .local_image = {.given = local_image_given, .path = local_image_path},
-      .build_id = build_id,
-      .build_target = build_target,
-      .config_file = config_file,
+      // .build_id = build_id,
+      // .build_target = build_target,
+      // .config_file = config_file,
       .bootloader =
           {
-              .build_id = bootloader_build_id,
-              .build_target = bootloader_build_target,
-              .branch = bootloader_branch,
+              // .build_id = bootloader_build_id,
+              // .build_target = bootloader_build_target,
+              // .branch = bootloader_branch,
           },
   };
 }
