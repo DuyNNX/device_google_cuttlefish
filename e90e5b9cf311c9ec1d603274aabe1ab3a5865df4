@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d5ab0d_8d3ca08a",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-05T22:23:29Z",
+      "side": 1,
+      "message": "sensors seem unrelated to confUI, shouldn\u0027t be on this function.",
+      "range": {
+        "startLine": 160,
+        "startChar": 64,
+        "endLine": 162,
+        "endChar": 65
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99810ea3_b3f2ee08",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-05T22:23:29Z",
+      "side": 1,
+      "message": "nit: we should probably call these variables `\u003csomething\u003e_guest_to_host_fd_` instead of `\u003csomething\u003e_out_fd_`. You don\u0027t need to rename those already here, but only the ones you\u0027re adding.",
+      "range": {
+        "startLine": 192,
+        "startChar": 29,
+        "endLine": 192,
+        "endChar": 45
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1620f06_e15849cd",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-05T22:23:29Z",
+      "side": 1,
+      "message": "FYI: b/299177051",
+      "range": {
+        "startLine": 292,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 63
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
