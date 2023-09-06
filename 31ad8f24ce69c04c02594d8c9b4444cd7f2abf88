@@ -16,6 +16,236 @@
       "message": "Hi Jorge, thank you so much for your review. \n\nI learned a lot from your comments and I\u0027m sorry about the late reply since it took me time to learn ptr, thread, and mutex etc. in C++.",
       "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b2f2c2_ad41c5a3",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "use `VERBOSE` here",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3cfd1b_339b92c9",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "I think this should be `WARNING` or `ERROR`",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c1994e_dda4ec22",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "VERBOSE",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1603c1_2f8af212",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "VERBOSE",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b6aef7_66e50963",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "nit: mutexes protect data, not code. This mutex protects against concurrent accesses to the instance members from both `Start` and `Stop`. You could just delete this comment.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f576275c_e4466b2f",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "copying an atomic (as is done in the return of the function) is rarely needed. Here you can use regular `bool` instead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cbefc0_180ecb12",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "positive booleans are preferred for variable and function names. In this case, name the function `IsInitialized` and check it with `!IsInitialized()`.",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13182366_251af96a",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "This variable is never read, is that expected?\nAlso, it seems this is going to be set in the constructor and never changed, so it should be `const bool` instead of atomic.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60dedcf_57073c2c",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "All accesses to this variable are now protected by the mutex, so it can be regular `bool` instead of atomic.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016edbcf_6f2228f2",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "You don\u0027t need the thread to wait until the recorder is initialized. `streamer-\u003eAddDisplay(...)` is called when the display handler is created, in line 222, so at this point it\u0027s guaranteed to be initialized. Just call `Start()` if `instance.record_screen()`.\n\nFYI: busy looping is not the right way to wait for resources to become available.",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -281,6 +281,30 @@
       },
       "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f14675_4685b480",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-06T18:19:32Z",
+      "side": 1,
+      "message": "Sounds like `stop_cvd` should just send `STOP` as well since finalize and stop do practically the same. Removing the displays from the recorder will happen anyways when everything else is stopped by `stop_cvd`.",
+      "parentUuid": "773f7c34_7f88ee78",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 358,
+        "endChar": 7
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
