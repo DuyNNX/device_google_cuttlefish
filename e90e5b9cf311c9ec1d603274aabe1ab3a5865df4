@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bc91a8_c3db1e86",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-09-06T20:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae70089_19d77f2f",
+      "range": {
+        "startLine": 160,
+        "startChar": 64,
+        "endLine": 162,
+        "endChar": 65
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99810ea3_b3f2ee08",
