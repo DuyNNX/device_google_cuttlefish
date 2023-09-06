@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94ff0420_30103979",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-06T16:05:28Z",
+      "side": 1,
+      "message": "To be safe, could we use `GTEST_SKIP` if `HOME` isn\u0027t set up?",
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95c7d8e7_d330c1a7",
         "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
         "patchSetId": 5
@@ -37,6 +54,30 @@
       "writtenOn": "2023-09-05T23:10:25Z",
       "side": 1,
       "message": "nit: maybe use TEST_F or another function for setup/cleanup repeated 3 times?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 80
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21da3f67_00ea7a21",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-06T16:05:28Z",
+      "side": 1,
+      "message": "+1. I guess, perhaps, when the testing code you @khei@google.com referred was written in hurry at the time.",
+      "parentUuid": "95c7d8e7_d330c1a7",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -66,6 +107,23 @@
         "endLine": 77,
         "endChar": 72
       },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34d8795_ae68a957",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-06T16:05:28Z",
+      "side": 1,
+      "message": "`snapshot_path` I believe. Thank you for the testing codes, and sorry for the delay in landing the last CL.",
       "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
