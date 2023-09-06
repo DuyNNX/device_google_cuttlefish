@@ -13,20 +13,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <android-base/logging.h>
-#include <android-base/strings.h>
-#include <fruit/fruit.h>
-#include <gflags/gflags.h>
-#include <string>
-
-#include "common/libs/utils/flag_parser.h"
-#include "common/libs/utils/tee_logging.h"
 #include "host/commands/metrics/events.h"
+#include "common/libs/utils/flag_parser.h"
 #include "host/commands/metrics/metrics_defs.h"
 #include "host/commands/metrics/proto/cf_metrics_proto.h"
 #include "host/commands/metrics/utils.h"
-#include "host/libs/config/config_flag.h"
-#include "host/libs/config/feature.h"
 #include "shared/api_level.h"
 
 using cuttlefish::MetricsExitCodes;
