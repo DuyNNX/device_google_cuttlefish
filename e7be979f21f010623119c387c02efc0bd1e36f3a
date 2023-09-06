@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff65fe3_8ad674ae",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "Thank you so much. Add a ```mutex_``` in private and ```lock``` it at both ```Start()``` and ```Stop()``` function to protect against concurrent execution.",
+      "parentUuid": "d1a9e685_f02db5f5",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a017adfc_c7ecd2c4",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-31T23:05:30Z",
       "side": 1,
       "message": "This should be named `recording`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092156e6_a38c158a",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a017adfc_c7ecd2c4",
       "range": {
         "startLine": 51,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6183ba_3b6ccb2d",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "Got it, thanks. Create a new thread in main to start recording with the flag",
+      "parentUuid": "7da60acb_c4489777",
+      "range": {
+        "startLine": 266,
+        "startChar": 10,
+        "endLine": 266,
+        "endChar": 77
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8abee9bf_5328f6d2",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-31T23:05:30Z",
       "side": 1,
       "message": "Don\u0027t use a raw pointer, Looks like a `std::unique_ptr` would be good choice here.\n\nTo share this between the streamer and the control thread below, you can still pass `ptr.get()` to the `Streamer` create function. Even better, since this can\u0027t be `nullptr` make `Streamer::Create` receive a reference to it.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 19
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b101cc86_48d371a7",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8abee9bf_5328f6d2",
       "range": {
         "startLine": 216,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a79aa71_62295cbb",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "Got it, remove this check.",
+      "parentUuid": "00703751_b73b9899",
+      "range": {
+        "startLine": 343,
+        "startChar": 43,
+        "endLine": 343,
+        "endChar": 46
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35deef0f_a9b5a6e0",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-08-31T23:05:30Z",
       "side": 1,
       "message": "I don\u0027t understand the difference (from the user\u0027s point of view) between `Stop` and `Finalize`. When would the user/client send the `Finalize` command?",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 358,
+        "endChar": 7
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773f7c34_7f88ee78",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "record_cvd stop witll send STOP command and stop_cvd will send FINALIZE command.",
+      "parentUuid": "35deef0f_a9b5a6e0",
       "range": {
         "startLine": 352,
         "startChar": 5,

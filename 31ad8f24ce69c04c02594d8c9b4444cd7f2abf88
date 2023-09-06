@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb640fba_7a314e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-06T10:23:15Z",
+      "side": 1,
+      "message": "Hi Jorge, thank you so much for your review. \n\nI learned a lot from your comments and I\u0027m sorry about the late reply since it took me time to learn ptr, thread, and mutex etc. in C++.",
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
