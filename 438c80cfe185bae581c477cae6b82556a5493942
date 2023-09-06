@@ -16,6 +16,23 @@
       "message": "LGTM. Thanks for fixing this!",
       "revId": "438c80cfe185bae581c477cae6b82556a5493942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825ba3cb_2258c63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-06T16:07:16Z",
+      "side": 1,
+      "message": "Tossing to someone that would make much better reviewer in this topic. Note that @adelva@google.com is, as I believe it, on a long vacation.",
+      "revId": "438c80cfe185bae581c477cae6b82556a5493942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
