@@ -34,6 +34,24 @@
       "parentUuid": "ce92dc43_4174b303",
       "revId": "88a2bc5f29a9c10673bb95d06630515060dba248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10dfe27_5212542a",
+        "filename": "vsoc_riscv64/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-09-06T18:57:41Z",
+      "side": 1,
+      "message": "I meant include `HOST_CROSS_2ND_ARCH :\u003d`, not `TARGET_DYNAMIC_64_32_MEDIASERVER :\u003d true`",
+      "parentUuid": "9d1bfe4e_61103341",
+      "revId": "88a2bc5f29a9c10673bb95d06630515060dba248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
