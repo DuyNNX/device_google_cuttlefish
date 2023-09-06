@@ -70,6 +70,24 @@
       "parentUuid": "b10dfe27_5212542a",
       "revId": "88a2bc5f29a9c10673bb95d06630515060dba248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd3cf53_6c61f249",
+        "filename": "vsoc_riscv64/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-09-06T20:33:37Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "8024cfd7_797309e1",
+      "revId": "88a2bc5f29a9c10673bb95d06630515060dba248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
