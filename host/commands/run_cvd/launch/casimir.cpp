@@ -53,7 +53,9 @@ class Casimir : public CommandSource {
     command.AddParameter("--nci-port");
     command.AddParameter(config_.casimir_nci_port());
     for (auto const& arg : config_.casimir_args()) {
-      command.AddParameter(arg);
+      if (!arg.empty()) {
+        command.AddParameter(arg);
+      }
     }
 
     std::vector<MonitorCommand> commands;
