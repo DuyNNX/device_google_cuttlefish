@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a3b067_4c43b754",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-09-06T14:56:49Z",
+      "side": 1,
+      "message": "Thanks! Renamed the method to keep vconsole related logic together",
+      "parentUuid": "f3d5ab0d_8d3ca08a",
+      "range": {
+        "startLine": 160,
+        "startChar": 64,
+        "endLine": 162,
+        "endChar": 65
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99810ea3_b3f2ee08",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32fcb7e9_bf8cfa76",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-09-06T14:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99810ea3_b3f2ee08",
+      "range": {
+        "startLine": 192,
+        "startChar": 29,
+        "endLine": 192,
+        "endChar": 45
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d1620f06_e15849cd",
         "filename": "host/commands/run_cvd/server_loop_impl.cpp",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-05T22:23:29Z",
       "side": 1,
       "message": "FYI: b/299177051",
+      "range": {
+        "startLine": 292,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 63
+      },
+      "revId": "e90e5b9cf311c9ec1d603274aabe1ab3a5865df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebb028e_d8d89b6d",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-09-06T14:56:49Z",
+      "side": 1,
+      "message": "Good one",
+      "parentUuid": "d1620f06_e15849cd",
       "range": {
         "startLine": 292,
         "startChar": 6,
