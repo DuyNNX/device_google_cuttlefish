@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce92dc43_4174b303",
+        "filename": "vsoc_riscv64/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-09-06T18:51:01Z",
+      "side": 1,
+      "message": "Might as well put this into the conditional too for consistency",
+      "revId": "88a2bc5f29a9c10673bb95d06630515060dba248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
