@@ -36,6 +36,7 @@ cc_binary {
         "libbinder_ndk",
         "libcuttlefish_fs",
         "libcuttlefish_security",
+        "libcuttlefish_transport",
     ],
 
     vintf_fragments: ["android.hardware.oemlock-service.remote.xml"],
