@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99567579_d3f96800",
+        "filename": "vsoc_arm64_pgagnostic/phone/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2023-09-07T00:39:45Z",
+      "side": 1,
+      "message": "Can we add the default product name `PRODUCT_NAME` and `PRODUCT_PAGE_SIZE_AGNOSTIC :\u003d true` here and we can remove `aosp_cf_pgagnostic.mk` for now. Later we can re-add it if more variants are needed.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "380f031e0c476f7909c24f7e5e2c56611ba78b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
