@@ -16,17 +16,19 @@
 //! This module provides a Vsock Server helper.
 
 use log::info;
+use serde_json::json;
+use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::sync::Arc;
 use std::thread;
-use vsock::VsockListener;
+use vsock::{VsockListener, VsockStream};
 
 /// Vsock server helper.
 pub struct VsockServer {
     is_server_running: Arc<AtomicBool>,
     thread_handle: Option<thread::JoinHandle<()>>,
-    connection_thread_sender: Option<mpsc::Sender<bool>>,
+    connection_thread_sender: Option<mpsc::Sender<Vec<u8>>>,
 }
 
 impl VsockServer {
@@ -38,6 +40,22 @@ impl VsockServer {
         }
     }
 
+    /// Send the buffer length and then the buffer over a socket.
+    fn send_buffer_with_length(mut connection: &VsockStream, buffer: Vec<u8>) -> bool {
+        let vec_size = buffer.len() as u32;
+        let Ok(_) = connection.write_all(&vec_size.to_le_bytes()) else {
+            info!("Failed to send buffer length over socket");
+            return false;
+        };
+
+        let Ok(_) = connection.write_all(buffer.as_slice()) else {
+            info!("Failed to send buffer over socket");
+            return false;
+        };
+
+        true
+    }
+
     /// Spawns a thread to start accepting connections from clients.
     pub fn start(&mut self, port: u32, cid: u32) {
         self.stop();
@@ -46,18 +64,30 @@ impl VsockServer {
         self.is_server_running.store(true, Ordering::SeqCst);
 
         let is_running = self.is_server_running.clone();
-        let (sender, receiver) = mpsc::channel::<bool>();
+        let (sender, receiver) = mpsc::channel::<Vec<u8>>();
         self.thread_handle = Some(thread::spawn(move || {
             let server = VsockListener::bind_with_cid_port(cid, port).expect("bind failed");
 
             while is_running.load(Ordering::SeqCst) {
-                let (mut _connection, _addr) = server.accept().expect("accept failed");
+                let (connection, _addr) = server.accept().expect("accept failed");
                 info!("Lights service vsock server connection established.");
 
-                // Block until we receive a message to send on the socket.
-                let _ = receiver.recv().expect("Unable to read from channel");
+                // Connection established, send the start session message.
+                // If this fails it's because the connection dropped so we need
+                // to start accepting connections from clients again.
+                let start_message = json!({
+                    "event": "VIRTUAL_DEVICE_START_LIGHTS_SESSION",
+                });
+                let mut json_as_vec = serde_json::to_vec(&start_message).unwrap();
 
-                // TODO: finish client-server protocol implementation
+                // Send the start message and while the connection is valid continue to
+                // receive messages from the channel and send them.
+                while Self::send_buffer_with_length(&connection, json_as_vec)
+                    && is_running.load(Ordering::SeqCst)
+                {
+                    // Block until we receive a new message to send on the socket.
+                    json_as_vec = receiver.recv().expect("Unable to read from channel");
+                }
             }
         }));
 
@@ -70,12 +100,16 @@ impl VsockServer {
 
         self.is_server_running.store(false, Ordering::SeqCst);
 
-        // Send a dummy message on the channel to unblock the recv() call.
+        // Send the stop message on the channel. This will also unblock the recv() call.
         if self.connection_thread_sender.is_some() {
+            let stop_message = json!({
+                "event": "VIRTUAL_DEVICE_STOP_LIGHTS_SESSION",
+            });
+
             self.connection_thread_sender
                 .as_ref()
                 .unwrap()
-                .send(false)
+                .send(serde_json::to_vec(&stop_message).unwrap())
                 .expect("Unable to send on channel");
         }
 
@@ -91,5 +125,11 @@ impl VsockServer {
 impl Default for VsockServer {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+impl Drop for VsockServer {
+    fn drop(&mut self) {
+        self.stop();
     }
 }
