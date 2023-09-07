@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3bfcff_a596dc95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2023-09-07T16:39:24Z",
+      "side": 1,
+      "message": "Can we delete now the target in `vsoc_arm64_only/phone/aosp_cf_pgagnostic.mk`?",
+      "revId": "a6818e338b2381a2b3751d7b43d563bb06f0eb0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
