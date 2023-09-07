@@ -16,6 +16,23 @@
       "message": "Running pre-submit again. Errors seem to be largely unrelated to the changes.",
       "revId": "7fc620c6c590aee419005b400f72c5d885a84fb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7fa5e3_d72a1cc4",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-07T20:04:28Z",
+      "side": 1,
+      "message": "FYI: that CL is merged now",
+      "revId": "7fc620c6c590aee419005b400f72c5d885a84fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
