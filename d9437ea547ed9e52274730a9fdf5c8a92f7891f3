@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5af11618_004595f7",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-09-07T23:01:01Z",
+      "side": 1,
+      "message": "If you truly needed the send to evaluate before `is_running.load()`, you could do this:\n\nhttps://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003df893c4ae934e6ae8ce852bf30115f3b6\n\nBut what I was thinking of in your case was\n\n```\nwhile is_running.load(Ordering::SeqCst) {\n  Self::send_buffer_with_length(\u0026connection, json_as_vec)?;\n  json_as_vec \u003d receiver.recv().expect(\"Unable to read from channel\");\n}\n```\n\nThe use of `?` will cause the function to early-return if the send didn\u0027t work, rather than just relying on the loop breaking to return.",
+      "parentUuid": "3b014180_d78ef101",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "587873df_a9482433",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 3
