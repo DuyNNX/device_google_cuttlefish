@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89251eb7_e3f10103",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-07T20:28:09Z",
+      "side": 1,
+      "message": "nit: maybe inline the args\n\n```\n  auto cmd_start_2 \u003d CmdRunner::Run(\n    cvd_common::Args{\n        \"cvd\", \"start\",\n        \"--report_anonymous_usage_stats\u003dyes\", \"--daemon\",\n        \"--snapshot_path\u003d/tmp/snapshots/snapshot\"},\n    envs);\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 54
+      },
+      "revId": "c8f4e91a1aec5abf842320027cacc19c349465ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
