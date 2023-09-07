@@ -234,6 +234,24 @@
       "parentUuid": "b34d8795_ae68a957",
       "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572857e7_6cb976e1",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-07T01:27:09Z",
+      "side": 1,
+      "message": "Sorry, it was my bad, and the CL\u0027s commit message was incorrect. Fixed it. The flag is `--snapshot_path` just like it is in the `snapshot_take` operation.",
+      "parentUuid": "99e8553f_806ebefe",
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
