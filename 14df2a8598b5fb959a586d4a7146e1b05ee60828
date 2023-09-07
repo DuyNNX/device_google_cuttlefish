@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2644e74_d36cbc28",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-09-07T07:19:24Z",
+      "side": 1,
+      "message": "img_dir\u003d${ANDROID_PRODUCT_OUT:-$PWD} ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 77
+      },
+      "revId": "14df2a8598b5fb959a586d4a7146e1b05ee60828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fc868f_cefe817d",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-09-07T07:19:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 111
+      },
+      "revId": "14df2a8598b5fb959a586d4a7146e1b05ee60828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
