@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19eff88_c48ef3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "My interpretation of [the styleguide section on function comments](go/cstyle#Function_Comments) is that we should leave off the \"docstring\"-style comments when the functionality is simple and clear from the name of the function.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b83b57_d6372bb1",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "We should remove these section labeling comments before merging this in.\n\nThe comment on line 31 makes sense for adding context, but these details are apparent from the code based on the names.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadc28e2_4cf4c95f",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "If we used the [`std::chrono` durations](https://en.cppreference.com/w/cpp/header/chrono) then the units become obvious no matter the parameter/variable names, and no comment needed.  I think the clarity and unit conversion enforcement is worth it even if we have to do some conversion later to interact with other types.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5ace1b_a47b43c0",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "NIT: I have not tested this, but I think we could expand the anonymous namespace to include the non-`Clearcut` functions that are only used internally in this file?  Then we avoid polluting the global namespace.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dbaab5_184e4f3b",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "Copy of above comment - We should remove these section labeling comments before merging this in.\n\nThe comment on line 31 makes sense for adding context, but these details are apparent from the code.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19161cf_074d56a1",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "We should remove this comment before merging.\n\nThis should be clear from the name and the type names, and we already have the comment on line 52 that adds context where it is useful when reading the code.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce37dff_00b2e7dd",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "NIT: should be `BuildCfLogEvent` per [the styleguide](go/cstyle#General_Naming_Rules).  See the next to last paragraph from that section.",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e9b323_3d555f5c",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "To avoid needing the clarifying comment, we should rename this to something like `AddCfMetricsEventToLog`\n\nWe already have the comment on line 73 that adds some context where it is needed, we do not need this one.  If we generated docs from docstrings I would say this is fine, but I do not believe we do that right now.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f61c3f_908970b9",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "The information in this comment is already provided by the function name and the comment on line 95.  We should remove it.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c0b36e_1964b7a5",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d78eb4_18aa5a08",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337eb909_16245d05",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4ef569_e74077aa",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faa3178_fe71f8d0",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-07T18:46:34Z",
+      "side": 1,
+      "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
