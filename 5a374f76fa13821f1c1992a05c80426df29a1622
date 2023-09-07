@@ -252,6 +252,24 @@
       "parentUuid": "99e8553f_806ebefe",
       "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff5bbd1_732b6931",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572857e7_6cb976e1",
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
