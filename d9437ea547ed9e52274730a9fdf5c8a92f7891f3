@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abd62a5_b92baa73",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-07T22:51:36Z",
+      "side": 1,
+      "message": "Done in v4",
+      "parentUuid": "36b5270d_e6e31a09",
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec7073ec_9a47ffc8",
@@ -67,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b014180_d78ef101",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-07T22:51:36Z",
+      "side": 1,
+      "message": "Matthew, how can I make this work with anyhow::Result\u003c()\u003e being the return type from send_buffer_with_length() now? I keep getting an incompatible type error:\n\nerror[E0308]: `?` operator has incompatible types\n  --\u003e device/google/cuttlefish/guest/hals/light/lights/lights_vsock_server.rs:83:23\n   |\n83 |                 while Self::send_buffer_with_length(\u0026connection, json_as_vec)?\n   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`\n   |\n   \u003d note: `?` operator cannot convert from `()` to `bool`",
+      "parentUuid": "27f5debb_6b332a1b",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "587873df_a9482433",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 3
@@ -78,6 +120,24 @@
       "writtenOn": "2023-09-07T18:01:45Z",
       "side": 1,
       "message": "If you do the above, you could use a ? + .context here, and instead of panicking (which on device will *abort* the process), the error message you described would end up in the thread handle.",
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def8448e_168dc932",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-07T22:51:36Z",
+      "side": 1,
+      "message": "Done in v4",
+      "parentUuid": "587873df_a9482433",
       "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
