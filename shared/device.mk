@@ -190,6 +190,9 @@ LOCAL_DEVICE_FCM_MANIFEST_FILE ?= device/google/cuttlefish/shared/config/previou
 endif
 DEVICE_MANIFEST_FILE += $(LOCAL_DEVICE_FCM_MANIFEST_FILE)
 
+ODM_MANIFEST_SKUS := noaudio
+ODM_MANIFEST_NOAUDIO_FILES := $(LOCAL_PATH)/config/noaudio.xml
+
 #
 # General files
 #
