@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b273dc79_357a6f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-09-07T12:03:43Z",
+      "side": 1,
+      "message": "Presubmit errors are unrelated to code under test - they\u0027ve been broken since Sept 6, 2023 2 PM PST.",
+      "revId": "b46521894eeb7e63d2c74ef73323cde60802872b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
