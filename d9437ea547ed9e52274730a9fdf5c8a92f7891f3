@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b5270d_e6e31a09",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-09-07T18:01:45Z",
+      "side": 1,
+      "message": "Consider -\u003e anyhow::Result\u003c()\u003e and using `.context()` rather than `info!()`",
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7073ec_9a47ffc8",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-09-07T18:01:45Z",
+      "side": 1,
+      "message": "Here you\u0027d just add a ? if you took my suggestion earlier. Any error state would then be available in the thread handle you saved.",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587873df_a9482433",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-09-07T18:01:45Z",
+      "side": 1,
+      "message": "If you do the above, you could use a ? + .context here, and instead of panicking (which on device will *abort* the process), the error message you described would end up in the thread handle.",
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
