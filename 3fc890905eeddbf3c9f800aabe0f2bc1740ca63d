@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3a611d_baaf5d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157696a2_d49b4455",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1af216f_a1fa1428",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I initially did not run it, as it is expected to fail. Mainly wanted early feedback on the test and if I missed anything. Thank you!\n\nI commented out the `restore` part of the test and ran the test, they fail currently and I\u0027m debugging them.\n\nThank you for the review Steve!",
       "parentUuid": "f1af216f_a1fa1428",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0477a52e_bde23a4d",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39d72ea_e20c7b27",
       "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Ack - Thank you Steve for the explanation!\nI believe however that it\u0027s fine to delete the snapshot after line 49 instead of 46/47?\n\nIt could be added twice to be thorough, however making sure the snapshot is deleted at the end of the test should be sufficient.",
       "parentUuid": "d7c61085_5adbbd82",
+      "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5a6edb_a3f55b59",
+        "filename": "tests/integration/com/android/cuttlefish/test/SnapshotTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb945ef_a347e404",
       "revId": "3fc890905eeddbf3c9f800aabe0f2bc1740ca63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a6aa5b_449f60e2",
+        "filename": "host/commands/cvd/unittests/server/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c041914a_b407672f",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94ff0420_30103979",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-09-06T16:05:28Z",
       "side": 1,
       "message": "To be safe, could we use `GTEST_SKIP` if `HOME` isn\u0027t set up?",
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b2be97_dc3568a1",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "no longer using HOME - using /tmp/ instead. Deleted",
+      "parentUuid": "94ff0420_30103979",
       "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8959a544_8d6e0a53",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21da3f67_00ea7a21",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 80
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "797278d5_0f54a40b",
@@ -111,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5bb7d0_5055f636",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "797278d5_0f54a40b",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34d8795_ae68a957",
@@ -124,6 +214,24 @@
       "writtenOn": "2023-09-06T16:05:28Z",
       "side": 1,
       "message": "`snapshot_path` I believe. Thank you for the testing codes, and sorry for the delay in landing the last CL.",
+      "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e8553f_806ebefe",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-07T01:15:25Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be `restore_path` atfer aosp/2726020?\n\nIt\u0027s currently still commented out, so it has no direct effect and we can always fix it later on. Thanks for pointing it out though! I changed it to `restore_path` but please do correct me if my understanding is incorrect.",
+      "parentUuid": "b34d8795_ae68a957",
       "revId": "5a374f76fa13821f1c1992a05c80426df29a1622",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
