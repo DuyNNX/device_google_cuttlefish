@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffeb9729_04995b92",
+        "filename": "host/commands/cvd/unittests/server/snapshot_test_helper.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-07T01:29:36Z",
+      "side": 1,
+      "message": "`acloud` namespace is for `acloud` transition. (i.e. `cvd acloud`) Could we change this to `snapshot` or anything relevant?",
+      "revId": "2bdd6d2032bf22c62004065e5d6aae1d96a818c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
