@@ -131,6 +131,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b58bb6a_b311392a",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-07T23:39:30Z",
+      "side": 1,
+      "message": "wow, thanks! Yeah, I do need the send_*() call to evaluate first so I can get the final (STOP_LIGHTS_SESSION) message transmitted before terminating the thread. I am surprised by the solution you came up with because I did not expected that ? to work in there.\n\nDone in v4.",
+      "parentUuid": "5af11618_004595f7",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "587873df_a9482433",
