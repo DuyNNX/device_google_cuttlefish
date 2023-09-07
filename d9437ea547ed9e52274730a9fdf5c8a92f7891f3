@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27f5debb_6b332a1b",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-07T18:33:37Z",
+      "side": 1,
+      "message": "oh will give this a try. I used a bool as a return type for this function just so I could write this as a loop here. I wasn\u0027t aware I would still be able to call it in a loop if it was returning anyhow::Result\u003c()\u003e.",
+      "parentUuid": "ec7073ec_9a47ffc8",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "d9437ea547ed9e52274730a9fdf5c8a92f7891f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "587873df_a9482433",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 3
