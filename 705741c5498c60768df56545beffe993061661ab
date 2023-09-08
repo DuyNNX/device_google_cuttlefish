@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587fcc2a_e50fc8c2",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T19:23:43Z",
+      "side": 1,
+      "message": "no need for this to be `Option` anymore.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 65
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7283646_a6ec26be",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T19:23:43Z",
+      "side": 1,
+      "message": "Consider returning `Result` from here and calling `expect` from the calling function. The code here won\u0027t change much (`let server \u003d VsockListener::bind_with_cid_port(cid, port)?;`) and the calling function will have more flexibility on how to handle the error (maybe print more detailed message, etc).",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 54,
+        "endChar": 72
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4687107a_c9c4b678",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T19:23:43Z",
+      "side": 1,
+      "message": "you\u0027re already returning result, might as well return error from here instead of `except()`",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 90
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5eadc1_5bd7367a",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T19:23:43Z",
+      "side": 1,
+      "message": "Move this out of the `while`\u0027s condition. It\u0027s ok to repeat before the loop and inside it.",
+      "range": {
+        "startLine": 76,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 85
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397b84d6_c3e06012",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T19:23:43Z",
+      "side": 1,
+      "message": "Why not just join the thread here? `running` is already `false` and you woke it up. The only reason it could be blocked is if it\u0027s still accepting a connection, which you could also make it wake from (with an asynchronous connection attempt to the local cid and port). This code may leave the thread running in the background and uses `sleep(1)`, both of which are best avoided.",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
