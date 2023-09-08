@@ -36,6 +36,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH)
 
 PRODUCT_SOONG_NAMESPACES += device/generic/goldfish # for audio and wifi
+PRODUCT_SOONG_NAMESPACES += device/google/cuttlefish/apex # for audio and wifi
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 DISABLE_RILD_OEM_HOOK := true
@@ -451,6 +452,7 @@ PRODUCT_PACKAGES += $(LOCAL_THERMAL_HAL_PRODUCT_PACKAGE)
 #
 # NeuralNetworks HAL
 #
+PRODUCT_SOONG_NAMESPACES += packages/modules/NeuralNetworks/driver/apex
 PRODUCT_PACKAGES += \
     com.android.hardware.neuralnetworks
 
