@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b38c9271_cb139e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-08T21:02:38Z",
+      "side": 1,
+      "message": "So this won\u0027t even build until https://android-review.git.corp.google.com/c/platform/build/soong/+/2736851?tab\u003dchecks lands. I\u0027m not sure how it cause an UI regression at this point.",
+      "parentUuid": "6036057b_1d66d4cb",
+      "revId": "5ba66df60e415abf40817d41a697b6870ac6a91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ea5d2c6_c0042668",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 2
