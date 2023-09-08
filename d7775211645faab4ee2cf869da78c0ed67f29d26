@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd65f9f0_1094e3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-09-08T03:55:04Z",
+      "side": 1,
+      "message": "For the record, some more details:\n\nThe previous regex was invalid, and previous versions of libc++\napparently accepted it by quietly truncating the `]*` from the end, so\nwe accepted `14[..[` as a valid version but not `7`. After upgrading\nlibc++, assemble_cvd aborted when parsing the regex:\n\n```\n09-07 20:32:47.230 3422895 3422895 D assemble_cvd: subprocess.cpp:437 /x/aosp/out/target/product/vsoc_x86_64/boot.img\nregex_error was thrown in -fno-exceptions mode09-07 20:32:47.578 3422876 3422876 E launch_cvd: subprocess.cpp:198 Subprocess 3422895 was interrupted by a signal \u0027Aborted\u0027 (6)\n09-07 20:32:47.578 3422876 3422876 E launch_cvd: main.cc:434 assemble_cvd returned -1\n```\n\nIf exceptions were enabled, libc++ would fail with something more like:\n\n```\nlibc++abi: terminating with uncaught exception of type std::__1::regex_error: The parser did not consume the entire regular expression.\n```\n\nDebugging was a bit of a pain -- I eventually discovered that I could run `assemble_cvd \u003c/dev/null`, and that reproduced the regex_error. I then hacked up assemble_cvd to ignore stdin entirely, which let me run the program under gdb, which gave me a backtrace. (An automatic backtrace on abort would have saved an hour or so of debugging.)",
+      "revId": "d7775211645faab4ee2cf869da78c0ed67f29d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
