@@ -451,6 +451,7 @@ PRODUCT_PACKAGES += $(LOCAL_THERMAL_HAL_PRODUCT_PACKAGE)
 #
 # NeuralNetworks HAL
 #
+PRODUCT_SOONG_NAMESPACES += packages/modules/NeuralNetworks/driver/apex
 PRODUCT_PACKAGES += \
     com.android.hardware.neuralnetworks
 
