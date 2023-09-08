@@ -23,7 +23,7 @@ use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::sync::Arc;
-use std::thread;
+use std::{thread, time};
 use vsock::{VsockListener, VsockStream};
 
 /// Serializable Light information.
@@ -45,15 +45,48 @@ impl SerializableLight {
 pub struct VsockServer {
     is_server_running: Arc<AtomicBool>,
     thread_handle: Option<thread::JoinHandle<anyhow::Result<()>>>,
-    connection_thread_sender: Option<mpsc::Sender<Vec<u8>>>,
+    connection_thread_sender: mpsc::Sender<Vec<u8>>,
 }
 
 impl VsockServer {
-    pub fn new() -> Self {
+    pub fn new(port: u32, cid: u32) -> Self {
+        let (sender, receiver) = mpsc::channel::<Vec<u8>>();
+        let server = VsockListener::bind_with_cid_port(cid, port).expect("bind failed");
+        let running_atomic = Arc::new(AtomicBool::new(true));
+
         Self {
-            is_server_running: Arc::new(AtomicBool::new(false)),
-            thread_handle: None,
-            connection_thread_sender: None,
+            thread_handle: Some({
+                let is_running = running_atomic.clone();
+                thread::spawn(move || -> anyhow::Result<()> {
+                    while is_running.load(Ordering::SeqCst) {
+                        let (connection, _addr) = server.accept().expect("accept failed");
+                        info!("Lights service vsock server connection established.");
+
+                        // Connection established, send the start session message.
+                        // If this fails it's because the connection dropped so we need
+                        // to start accepting connections from clients again.
+                        let start_message = json!({
+                            "event": "VIRTUAL_DEVICE_START_LIGHTS_SESSION",
+                        });
+                        let mut json_as_vec = serde_json::to_vec(&start_message).unwrap();
+
+                        // Send the start message and while the connection is valid continue to
+                        // receive messages from the channel and send them.
+                        while {
+                            Self::send_buffer_with_length(&connection, json_as_vec)?;
+                            is_running.load(Ordering::SeqCst)
+                        } {
+                            // Block until we receive a new message to send on the socket.
+                            json_as_vec =
+                                receiver.recv().with_context(|| "Unable to read from channel")?;
+                        }
+                    }
+
+                    Ok(())
+                })
+            }),
+            is_server_running: running_atomic,
+            connection_thread_sender: sender,
         }
     }
 
@@ -74,98 +107,41 @@ impl VsockServer {
         Ok(())
     }
 
-    /// Spawns a thread to start accepting connections from clients.
-    pub fn start(&mut self, port: u32, cid: u32) {
-        self.stop();
-        info!("Starting vsocks server for Lights service on port {} cid {}", port, cid);
-
-        self.is_server_running.store(true, Ordering::SeqCst);
-
-        let is_running = self.is_server_running.clone();
-        let (sender, receiver) = mpsc::channel::<Vec<u8>>();
-        let server = VsockListener::bind_with_cid_port(cid, port).expect("bind failed");
-
-        self.thread_handle = Some(thread::spawn(move || -> anyhow::Result<()> {
-            while is_running.load(Ordering::SeqCst) {
-                let (connection, _addr) = server.accept().expect("accept failed");
-                info!("Lights service vsock server connection established.");
-
-                // Connection established, send the start session message.
-                // If this fails it's because the connection dropped so we need
-                // to start accepting connections from clients again.
-                let start_message = json!({
-                    "event": "VIRTUAL_DEVICE_START_LIGHTS_SESSION",
-                });
-                let mut json_as_vec = serde_json::to_vec(&start_message).unwrap();
-
-                // Send the start message and while the connection is valid continue to
-                // receive messages from the channel and send them.
-                while {
-                    Self::send_buffer_with_length(&connection, json_as_vec)?;
-                    is_running.load(Ordering::SeqCst)
-                } {
-                    // Block until we receive a new message to send on the socket.
-                    json_as_vec = receiver.recv().with_context(|| "Unable to read from channel")?;
-                }
-            }
-
-            Ok(())
-        }));
-
-        self.connection_thread_sender = Some(sender);
-    }
-
-    /// Stops the server thread.
-    pub fn stop(&mut self) {
-        info!("Stopping vsocks server for Lights service");
-
-        self.is_server_running.store(false, Ordering::SeqCst);
-
-        // Send the stop message on the channel. This will also unblock the recv() call.
-        if self.connection_thread_sender.is_some() {
-            let stop_message = json!({
-                "event": "VIRTUAL_DEVICE_STOP_LIGHTS_SESSION",
-            });
-
-            self.connection_thread_sender
-                .as_ref()
-                .unwrap()
-                .send(serde_json::to_vec(&stop_message).unwrap())
-                .expect("Unable to send on channel");
-        }
-
-        if self.thread_handle.is_some() {
-            let handle = self.thread_handle.take().expect("Thread handle should be valid");
-            if handle.is_finished() {
-                let thread_context = handle.join().expect("Could not join thread");
-                info!("Connection thread exited with {:?}", thread_context);
-            }
-        }
-    }
-
     pub fn send_lights_state(&self, lights: Vec<SerializableLight>) {
-        if self.connection_thread_sender.is_some() {
-            let update_message = json!({
-                "event": "VIRTUAL_DEVICE_LIGHTS_UPDATE",
-                "lights": lights,
-            });
-            self.connection_thread_sender
-                .as_ref()
-                .unwrap()
-                .send(serde_json::to_vec(&update_message).unwrap())
-                .expect("Unable to send update on channel");
-        }
-    }
-}
-
-impl Default for VsockServer {
-    fn default() -> Self {
-        Self::new()
+        let update_message = json!({
+            "event": "VIRTUAL_DEVICE_LIGHTS_UPDATE",
+            "lights": lights,
+        });
+        self.connection_thread_sender
+            .send(serde_json::to_vec(&update_message).unwrap())
+            .expect("Unable to send update on channel");
     }
 }
 
 impl Drop for VsockServer {
     fn drop(&mut self) {
-        self.stop();
+        info!("Stopping vsocks server for Lights service");
+
+        self.is_server_running.store(false, Ordering::SeqCst);
+
+        // Send the stop message on the channel. This will also unblock the recv() call.
+        let stop_message = json!({
+            "event": "VIRTUAL_DEVICE_STOP_LIGHTS_SESSION",
+        });
+
+        self.connection_thread_sender
+            .send(serde_json::to_vec(&stop_message).unwrap())
+            .expect("Unable to send on channel");
+
+        // Sleep to increase the likelihood of the other thread to finish executing.
+        thread::sleep(time::Duration::from_secs(1));
+
+        let handle = self.thread_handle.take().unwrap();
+        if handle.is_finished() {
+            info!(
+                "Connection thread finished with: {:?}",
+                handle.join().expect("Could not join thread")
+            );
+        }
     }
 }
