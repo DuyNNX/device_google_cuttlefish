@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea5d2c6_c0042668",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T20:44:11Z",
+      "side": 1,
+      "message": "left a comment related to this line in aosp/2744716, please address it here",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 88
+      },
+      "revId": "5ba66df60e415abf40817d41a697b6870ac6a91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
