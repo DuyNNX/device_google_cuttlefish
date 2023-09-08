@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6238f88d_cfe13c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-09-08T12:18:29Z",
+      "side": 1,
+      "message": "Also likely culprit for b/297255085.",
+      "revId": "f8b311ec451837a2e3aa2b7f00b0cf4332d4cb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
