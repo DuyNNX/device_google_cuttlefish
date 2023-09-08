@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236a308a_e572f178",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T18:51:00Z",
+      "side": 1,
+      "message": "sorry, I forgot to hit \"REPLY\"\n\nIf the plan is to move to virtio-console relatively soon then I guess it\u0027s ok to merge this in like this. Just be aware of the potential issues you may encounter.",
+      "parentUuid": "169bf2d5_54cd968f",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "23ccd5a05efaf573eccc317141e9418bd0c938be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5cfe3a4_f380e998",
