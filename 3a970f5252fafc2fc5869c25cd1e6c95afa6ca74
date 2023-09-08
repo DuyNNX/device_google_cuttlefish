@@ -16,6 +16,29 @@
       "message": "Ready for review.",
       "revId": "3a970f5252fafc2fc5869c25cd1e6c95afa6ca74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac97cfc_4d881cf4",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-08T20:43:30Z",
+      "side": 1,
+      "message": "left some comments concerning this section in aosp/2744716, those should be addressed here",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 18
+      },
+      "revId": "3a970f5252fafc2fc5869c25cd1e6c95afa6ca74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
