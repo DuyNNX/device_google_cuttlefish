@@ -469,7 +469,7 @@ Result<std::string> ReadAndroidVersionFromBootImage(
   if (!unpack_dir) {
     return CF_ERR("boot image unpack dir could not be created");
   }
-  bool unpack_status = GetAvbMetadatFromBootImage(boot_image_path, unpack_dir);
+  bool unpack_status = UnpackBootImage(boot_image_path, unpack_dir);
   if (!unpack_status) {
     RecursivelyRemoveDirectory(unpack_dir);
     return CF_ERR("\"" + boot_image_path + "\" boot image unpack into \"" +
@@ -478,17 +478,12 @@ Result<std::string> ReadAndroidVersionFromBootImage(
 
   // dirty hack to read out boot params
   size_t dir_path_len = strlen(tmp_dir);
-  std::string boot_params =
-      ReadFile(strcat(unpack_dir, BOOT_IMAGE_AVB_METADATA));
+  std::string boot_params = ReadFile(strcat(unpack_dir, "/boot_params"));
   unpack_dir[dir_path_len] = '\0';
 
   RecursivelyRemoveDirectory(unpack_dir);
-  std::string os_version =
-      ExtractValue(boot_params, "Prop: com.android.build.boot.os_version -> ");
-  // os_version returned above is surrounded by single quotes. Removing the
-  // single quotes.
-  os_version.erase(remove(os_version.begin(), os_version.end(), '\''),
-                   os_version.end());
+  std::string os_version = ExtractValue(boot_params, "os version: ");
+  // if the OS version is "None", it wasn't set when the boot image was made.
   if (os_version == "None") {
     LOG(INFO) << "Could not extract os version from " << boot_image_path
               << ". Defaulting to 0.0.0.";
