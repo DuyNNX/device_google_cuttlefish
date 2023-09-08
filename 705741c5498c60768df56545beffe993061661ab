@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c41daefa_ab8099e1",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-08T20:58:07Z",
+      "side": 1,
+      "message": "My understanding is that if this isn\u0027t an Option then I can\u0027t call join() on it since it takes ownership of self: https://doc.rust-lang.org/stable/std/thread/struct.JoinHandle.html#method.join .\n\nIt seems to be a common quirk with Rust: https://users.rust-lang.org/t/spawn-threads-and-join-in-destructor/1613",
+      "parentUuid": "587fcc2a_e50fc8c2",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 65
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7283646_a6ec26be",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-08T19:23:43Z",
       "side": 1,
       "message": "Consider returning `Result` from here and calling `expect` from the calling function. The code here won\u0027t change much (`let server \u003d VsockListener::bind_with_cid_port(cid, port)?;`) and the calling function will have more flexibility on how to handle the error (maybe print more detailed message, etc).",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 54,
+        "endChar": 72
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09ee421_df5a8d31",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-08T20:58:07Z",
+      "side": 1,
+      "message": "Oh do you mean returning a Result from new wrapping Self? I didn\u0027t know the language allowed for that :) (I\u0027m learning Rust on the go here!).",
+      "parentUuid": "a7283646_a6ec26be",
       "range": {
         "startLine": 54,
         "startChar": 66,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0473be1b_1ed1a184",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-08T20:58:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4687107a_c9c4b678",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 90
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c5eadc1_5bd7367a",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1f0dfee_ac6a0672",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-08T20:58:07Z",
+      "side": 1,
+      "message": "The point is that I only want to block on recv() while I\u0027m able to send buffers over the socket, so this must be part of the while condition here. (which is way it used to return a boolean before)\n\nIf this send_buffer() call fails (or is_running was set to false by another thread), then I want to break this loop so we are back at the outer_loop and can call accept() again.",
+      "parentUuid": "7c5eadc1_5bd7367a",
+      "range": {
+        "startLine": 76,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 85
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "397b84d6_c3e06012",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-08T19:23:43Z",
       "side": 1,
       "message": "Why not just join the thread here? `running` is already `false` and you woke it up. The only reason it could be blocked is if it\u0027s still accepting a connection, which you could also make it wake from (with an asynchronous connection attempt to the local cid and port). This code may leave the thread running in the background and uses `sleep(1)`, both of which are best avoided.",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ed1d08_f6c355dd",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-08T20:58:07Z",
+      "side": 1,
+      "message": "The reason is exactly for the scenario where it\u0027s blocked on accept(). Are you suggesting that a workaround would be for us to call VsockStream::connect_with_cid_port() here or some other API? How do I get the local cid and port, btw?",
+      "parentUuid": "397b84d6_c3e06012",
       "range": {
         "startLine": 136,
         "startChar": 8,
