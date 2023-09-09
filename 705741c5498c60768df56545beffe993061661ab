@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "184578cb_72db6bda",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-09T01:53:43Z",
+      "side": 1,
+      "message": "the option dance 😊",
+      "parentUuid": "c41daefa_ab8099e1",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 65
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7283646_a6ec26be",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Oh do you mean returning a Result from new wrapping Self? I didn\u0027t know the language allowed for that :) (I\u0027m learning Rust on the go here!).",
       "parentUuid": "a7283646_a6ec26be",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 54,
+        "endChar": 72
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb339da5_a9b522b3",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-09T01:53:43Z",
+      "side": 1,
+      "message": "`new` is just another \"static\" function that happens to return `Self`, but could return anything",
+      "parentUuid": "a09ee421_df5a8d31",
       "range": {
         "startLine": 54,
         "startChar": 66,
@@ -191,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f42bae6b_9a5a1aba",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-09T01:53:43Z",
+      "side": 1,
+      "message": "I\u0027m suggesting you do this:\n```\nSelf::send_buffer_with_length(...)?\nwhile is_running.load(...) {\n  json_as_vec \u003d ...\n  Self::send_buffer_with_length(...)?\n}\n```\nThat makes it clear that for every json received or created there is a corresponding send, at the cost of repeating one line. The end result is the same.",
+      "parentUuid": "d1f0dfee_ac6a0672",
+      "range": {
+        "startLine": 76,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 85
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "397b84d6_c3e06012",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -226,6 +298,30 @@
       "side": 1,
       "message": "The reason is exactly for the scenario where it\u0027s blocked on accept(). Are you suggesting that a workaround would be for us to call VsockStream::connect_with_cid_port() here or some other API? How do I get the local cid and port, btw?",
       "parentUuid": "397b84d6_c3e06012",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f9485b_682770cf",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-09T01:53:43Z",
+      "side": 1,
+      "message": "The thing is: What happens if you don\u0027t join the thread? does it remain running in the background or is it killed when the handle is dropped? or killed when `main` returns?\n\nYes, that\u0027s one way of doing it, the local cid is 0 IIRC. the port you had it on `new` so you could store it. Just make sure to call that `connect` with non-blocking set up or you run the risk of deadlock.",
+      "parentUuid": "81ed1d08_f6c355dd",
       "range": {
         "startLine": 136,
         "startChar": 8,
