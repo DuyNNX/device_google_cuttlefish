@@ -18,6 +18,13 @@
 # arm64 (64-bit only) page size agnostic target for Cuttlefish
 #
 
+# Use 16K page kernel
+TARGET_KERNEL_USE ?= mainline
+SYSTEM_DLKM_SRC ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)/16k
+TARGET_KERNEL_PATH ?= $(SYSTEM_DLKM_SRC)/kernel-$(TARGET_KERNEL_USE)
+KERNEL_MODULES_PATH ?= \
+    kernel/prebuilts/common-modules/virtual-device/$(TARGET_KERNEL_USE)/$(subst _,-,$(TARGET_KERNEL_ARCH))/16k
+
 -include device/google/cuttlefish/vsoc_arm64_only/BoardConfig.mk
 
 TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
