@@ -158,6 +158,7 @@ fruit::Component<> runCvdComponent(
       .install(CasimirComponent)
       .install(NetsimServerComponent)
       .install(SecureEnvComponent)
+      .install(SecureEnvFilesComponent)
       .install(VehicleHalServerComponent)
       .install(serverLoopComponent)
       .install(validationComponent)
