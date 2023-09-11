@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cac8055d_37f42ca1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T19:14:24Z",
+      "side": 1,
+      "message": "nit: use better for this variable",
+      "range": {
+        "startLine": 1161,
+        "startChar": 9,
+        "endLine": 1161,
+        "endChar": 13
+      },
+      "revId": "889f9b774cbe7ab98df00a2b9483b358432ade80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c6d001e_2f9ed41b",
         "filename": "host/commands/run_cvd/launch/mcu.cpp",
         "patchSetId": 2
