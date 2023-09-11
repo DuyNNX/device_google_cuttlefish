@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfcf586_36e31504",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b83b57_d6372bb1",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadc28e2_4cf4c95f",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-09-07T18:46:34Z",
       "side": 1,
       "message": "If we used the [`std::chrono` durations](https://en.cppreference.com/w/cpp/header/chrono) then the units become obvious no matter the parameter/variable names, and no comment needed.  I think the clarity and unit conversion enforcement is worth it even if we have to do some conversion later to interact with other types.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dab107_ee5054ea",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadc28e2_4cf4c95f",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024a7814_db643181",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec5ace1b_a47b43c0",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9dbaab5_184e4f3b",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-09-07T18:46:34Z",
       "side": 1,
       "message": "Copy of above comment - We should remove these section labeling comments before merging this in.\n\nThe comment on line 31 makes sense for adding context, but these details are apparent from the code.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eab2a99_f944f6da",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9dbaab5_184e4f3b",
       "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -109,6 +187,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c96250_9e9cb573",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19161cf_074d56a1",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce37dff_00b2e7dd",
@@ -122,6 +218,30 @@
       "writtenOn": "2023-09-07T18:46:34Z",
       "side": 1,
       "message": "NIT: should be `BuildCfLogEvent` per [the styleguide](go/cstyle#General_Naming_Rules).  See the next to last paragraph from that section.",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d56bf9f_61eff2c7",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce37dff_00b2e7dd",
       "range": {
         "startLine": 48,
         "startChar": 36,
@@ -155,6 +275,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e09b8_3dc23b04",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e9b323_3d555f5c",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f61c3f_908970b9",
@@ -168,6 +312,24 @@
       "writtenOn": "2023-09-07T18:46:34Z",
       "side": 1,
       "message": "The information in this comment is already provided by the function name and the comment on line 95.  We should remove it.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d8f14b_ef66cb4f",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f61c3f_908970b9",
       "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -189,6 +351,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efac16cc_d33746cf",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c0b36e_1964b7a5",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d78eb4_18aa5a08",
@@ -202,6 +382,24 @@
       "writtenOn": "2023-09-07T18:46:34Z",
       "side": 1,
       "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd23287_67d79168",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d78eb4_18aa5a08",
       "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -223,6 +421,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa757341_f0100dad",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337eb909_16245d05",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4ef569_e74077aa",
@@ -240,6 +456,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82aa25b_d1122779",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4ef569_e74077aa",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0faa3178_fe71f8d0",
@@ -253,6 +487,24 @@
       "writtenOn": "2023-09-07T18:46:34Z",
       "side": 1,
       "message": "Code is already clear without the comment.",
+      "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718285de_0d3e40be",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T17:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0faa3178_fe71f8d0",
       "revId": "cc45b512dce21582bc94607fe772d36e0eede92a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
