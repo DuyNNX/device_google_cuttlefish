@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e5bfbc_977d45f9",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-09-11T19:08:51Z",
+      "side": 1,
+      "message": "Aside: The `.` characters in this regex are wildcards, not actual periods.\n\ne.g. So this is an accepted version: `102x3`\n\nI\u0027m guessing that\u0027s not the intent.\n\n(However, it is a valid regex pattern, so the libc++ update isn\u0027t affected.)",
+      "revId": "487e187b127f00374812195d6df36cfa3b53fa12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
