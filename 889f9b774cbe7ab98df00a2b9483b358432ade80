@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6d001e_2f9ed41b",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T18:52:48Z",
+      "side": 1,
+      "message": "nit: using hardcoded patterns like ${wdir} and hardcoded lengths 7 for the pattern might be bit tricky for future bugs .\n\nSuggestion:\n\n```\n  std::string wdirPlaceholder \u003d \"${wdir}\";\n  size_t wdirPlaceholderLen \u003d wdirPlaceholder.length();\n    \n    std::string param \u003d start[i].asString();\n    size_t pos \u003d param.find(wdirPlaceholder);\n    if (pos !\u003d std::string::npos) {\n      param.replace(pos, wdirPlaceholderLen, mcu_dir_);\n    }\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "889f9b774cbe7ab98df00a2b9483b358432ade80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7bc03a3_02e2901e",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-09-11T18:52:48Z",
+      "side": 1,
+      "message": "nit: extract the magic number(30) to variable or macro to understand the context and choice for 30 sec as timeout value",
+      "range": {
+        "startLine": 87,
+        "startChar": 65,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "889f9b774cbe7ab98df00a2b9483b358432ade80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
