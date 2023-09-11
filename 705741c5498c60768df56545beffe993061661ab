@@ -311,6 +311,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f21ed328_facf3105",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-11T19:07:13Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to handle the error here and retry the outer loop, however I don\u0027t like the fact that the error from `send_buffer_with_length` is ignored and that the conditional in the while loop has side effects (the latter is my personal preference, I don\u0027t know for sure that there is a rule about it).\n\nYou could still make use of the `?` by encapsulating the stuff you do with the connection into its own function that returns `Result\u003cVoid\u003e` (or something like that). You\u0027d call that function from the outer loop, print/log any errors if any, and then call `accept` again.",
+      "parentUuid": "6fcdcba7_8ee77c03",
+      "range": {
+        "startLine": 76,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 85
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "397b84d6_c3e06012",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -394,6 +418,30 @@
       "side": 1,
       "message": "If we don\u0027t join the thread it will become detached when the JoinHandle is dropped. When main returns all threads are killed since the process is exiting.\n\nThinking about this a bit more, I will change the code here so it looks like this in the end:\n\n1- there will be no sleeps.\n2- it will set is_running to false.\n3- it will send the stop message. This unblocks recv() in the connection thread.\n4- it will create a VsockStream, set unblocking and try to connect with the local cid and the guest_port. This unblocks accept() in the connection thread.\n5- it will check if the thread is finished and join it if so. This gives us a chance to clean things up if they are ready.\n6- if the thread isn\u0027t finished yet, we are still fine. It will remain in detached state until it eventually exits.",
       "parentUuid": "88f9485b_682770cf",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c647f1a1_a8655603",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-11T19:07:13Z",
+      "side": 1,
+      "message": "Either step 5 is not necessary and there is no need to include it (nothing to clean), or it\u0027s important and so you need to make sure it happens every time by joining the thread first.\nIt doesn\u0027t make sense to do that only sometimes.",
+      "parentUuid": "9a78d814_7b0477dc",
       "range": {
         "startLine": 136,
         "startChar": 8,
