@@ -18,6 +18,7 @@
 #include <atomic>
 #include <condition_variable>
 #include <memory>
+#include <mutex>
 #include <shared_mutex>
 
 #include "common/libs/fs/shared_fd.h"
@@ -35,9 +36,9 @@ class SnapshotController {
   SnapshotController& operator=(SnapshotController&&) = delete;
 
   /*
-   * waits until the "suspended_" is false.
+   * waits until the "suspended_" is false and returns reader lock
    */
-  void WaitUnsuspended();
+  std::shared_lock<std::shared_mutex> WaitUnsuspended();
 
   bool Enabled() const { return is_crosvm_; }
 
