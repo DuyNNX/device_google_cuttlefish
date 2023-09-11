@@ -39,6 +39,30 @@
       },
       "revId": "3a970f5252fafc2fc5869c25cd1e6c95afa6ca74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46150e57_ec5616b8",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-11T22:32:54Z",
+      "side": 1,
+      "message": "Done in v5",
+      "parentUuid": "8ac97cfc_4d881cf4",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 18
+      },
+      "revId": "3a970f5252fafc2fc5869c25cd1e6c95afa6ca74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
