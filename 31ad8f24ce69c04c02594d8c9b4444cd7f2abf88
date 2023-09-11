@@ -486,6 +486,30 @@
       },
       "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a683ff5_54d209e7",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-11T18:42:27Z",
+      "side": 1,
+      "message": "I didn\u0027t realize it was in a callback, in that case waiting might be ok.\n\nThere are two problems left though:\n1) The way you\u0027re waiting is not OK: that loop is wasting CPU doing nothing\n2) You\u0027re only waiting for **one** display to be configured, but the device may start with more than one.\n\nTo solve both issues you can use a conditional variable to wait:\n\nAdd a method to the recording manager called `WaitForDisplays(size_t num_displays)` and call it inside `check_thread`:\n\n\n```\nLOG(VERBOSE) \u003c\u003c \"Waiting for recording manager initializing.\";\nrecording_manager-\u003eWaitForDisplays(instance.display_configs().size());\nrecording_manager-\u003eStart();\n```\nThe initial number of displays can be obtained from the instance config.\n\nThe implementation of that method would look something like this:\n```\nvoid RecordingManager::WaitForDisplays(size_t num_displays) {\n    std::unique_lock lock(mutex_);\n    while (videos_.size() \u003c num_displays) {\n        condition_var_.wait();\n    }\n}\n```\n\nand then just make sure to call `condition_var_.notify_all()` every time a display is added or removed.\n\nAlso, please note that must replace the `video_` attribute in `RecordingManager` with a `set` or `vector` of sources instead of being only one. And on `Start` you must create a local recorder per source, make sure the file name attached to each source shares the same timestamp and includes the display id or name to differentiate them.",
+      "parentUuid": "c4c292dd_0b0117d3",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "31ad8f24ce69c04c02594d8c9b4444cd7f2abf88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
