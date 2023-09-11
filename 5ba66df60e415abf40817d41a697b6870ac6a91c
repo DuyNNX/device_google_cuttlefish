@@ -57,6 +57,30 @@
       },
       "revId": "5ba66df60e415abf40817d41a697b6870ac6a91c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87deaf68_28f68e5a",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-11T21:50:45Z",
+      "side": 1,
+      "message": "Thanks. At this point the start() doesn\u0027t return an error so I will address it later as part of the big refactor.",
+      "parentUuid": "6ea5d2c6_c0042668",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 88
+      },
+      "revId": "5ba66df60e415abf40817d41a697b6870ac6a91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
