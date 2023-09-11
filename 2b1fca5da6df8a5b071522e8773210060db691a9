@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0841410c_b8b8f35f",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-11T17:09:38Z",
+      "side": 1,
+      "message": "nit: `override` is not a reserved keyword otherwise, however it shows up with the same color as reserved keywords in text editors as it\u0027s a special identifier https://en.cppreference.com/w/cpp/language/override. To avoid this, I suggest to change this variable name. just \"name\" is a good candidate.",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "2b1fca5da6df8a5b071522e8773210060db691a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
