@@ -47,8 +47,8 @@ class SnapshotController {
    * TODO(kwstephenkim): move these to private when ControllerLoop()
    * actually calls them.
    */
-  void ResumeAndNotify();
-  void Suspend();
+  bool ResumeAndNotify();
+  bool TrySuspend();
 
  private:
   SnapshotController(const SharedFD& channel_to_run_cvd, const bool is_crosvm);
