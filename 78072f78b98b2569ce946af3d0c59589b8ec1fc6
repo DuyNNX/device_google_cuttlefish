@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t seem related to b/293258354 but rather b/298075407.",
       "revId": "78072f78b98b2569ce946af3d0c59589b8ec1fc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2b5529_8de76ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-09-11T03:43:16Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "5aadee0a_58e39c7d",
+      "revId": "78072f78b98b2569ce946af3d0c59589b8ec1fc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
