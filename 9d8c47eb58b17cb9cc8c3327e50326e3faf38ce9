@@ -39,6 +39,24 @@
       "message": "Will this trigger if I specify the override as `--override[fetch.credential_source]\u003dsomevalue`?\nThat\u0027s the way I usually do it.",
       "revId": "9d8c47eb58b17cb9cc8c3327e50326e3faf38ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e99875f_aa8119fc",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-11T21:07:25Z",
+      "side": 1,
+      "message": "I tried this syntax and it is not recognized when running a valid `cvd load` command.  \n\n`cvd load --override[fetch.credential_source]\u003dsomevalue host/cvd_test_configs/main_phone.json` fails to to the file not existing.",
+      "parentUuid": "8e1435f8_cd2c1918",
+      "revId": "9d8c47eb58b17cb9cc8c3327e50326e3faf38ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
