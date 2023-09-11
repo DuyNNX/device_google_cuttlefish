@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614d07dd_3fd49957",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-09-11T15:47:47Z",
+      "side": 1,
+      "message": "The ports 7200+ are being used by the GNSS gRPC proxy, I need to use a different one",
+      "range": {
+        "startLine": 1151,
+        "startChar": 37,
+        "endLine": 1151,
+        "endChar": 41
+      },
+      "revId": "d49e81dfb8a8c3eb6ab2d8e830437ddabd23e9fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
