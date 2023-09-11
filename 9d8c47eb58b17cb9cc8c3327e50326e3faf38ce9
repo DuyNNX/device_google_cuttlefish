@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c802d114_0281028d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-11T18:51:48Z",
+      "side": 1,
+      "message": "Credential leaking is the more serious problem but not the only one: If you share a json file that includes a path to a credential file the json file is useless as is, which is an inconvenience for the user.\n\nThere is value, however, in allowing a relative path in that property and then users can share both the spec file and the credentials file. I can\u0027t think of a reason why I would want to share **my** credentials, but at least the user would be doing it intentionally instead of by accident.",
+      "range": {
+        "startLine": 15,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "9d8c47eb58b17cb9cc8c3327e50326e3faf38ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1435f8_cd2c1918",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-11T18:51:48Z",
+      "side": 1,
+      "message": "Will this trigger if I specify the override as `--override[fetch.credential_source]\u003dsomevalue`?\nThat\u0027s the way I usually do it.",
+      "revId": "9d8c47eb58b17cb9cc8c3327e50326e3faf38ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
