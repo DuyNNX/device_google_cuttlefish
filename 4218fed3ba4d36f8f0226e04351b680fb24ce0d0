@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8ea1d1_1cb66583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-11T10:43:45Z",
+      "side": 1,
+      "message": "Thank you for the review. I solved all comments except the check_thread one since it need to wait ```RecordingManager::AddSource``` before call ```Start()```.",
+      "revId": "4218fed3ba4d36f8f0226e04351b680fb24ce0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

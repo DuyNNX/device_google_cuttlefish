@@ -305,6 +305,30 @@
       },
       "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b33250a_8d4030e6",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-11T10:43:45Z",
+      "side": 1,
+      "message": "Got it, thanks. Removed ```Finalize``` and use ```Stop()``` for both command.",
+      "parentUuid": "68f14675_4685b480",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 358,
+        "endChar": 7
+      },
+      "revId": "e7be979f21f010623119c387c02efc0bd1e36f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
