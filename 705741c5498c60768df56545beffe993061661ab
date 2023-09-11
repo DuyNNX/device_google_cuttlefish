@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17183580_4e3daea3",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-11T18:29:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb339da5_a9b522b3",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 54,
+        "endChar": 72
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4687107a_c9c4b678",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -263,6 +287,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fcdcba7_8ee77c03",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-11T18:29:05Z",
+      "side": 1,
+      "message": "I understand the suggestion, but the point I\u0027m making is that this is not the behavior I was looking for here (and I actually hadn\u0027t realized that after I changed the original return type of send_buffer()).\n\n? will throw the error up and propagate it into the thread handle, but what I wanted here is to handle the error here. If send_buffer() fails, I know it\u0027s because the socket write failed and most likely because the connection is no longer valid. At this point I want to bail out of this inner loop, iterate on the outer loop again and call accept() so we can wait for a new client connection to be established. I had no intention of ending the thread by returning from the closure and this is what\u0027s happening now.\n\nI could fix this here with:\n\n    while Self::send_buffer_with_length(...).is_ok() \u0026\u0026 is_running.load(...) {\n        json_as_vec \u003d ...\n    }\n    \nwhich I like because it keeps send_buffer() with an expected API (i.e. it returns an error if there is one), and implements the behavior I want where it makes sense (i.e. at the call site of send_buffer()) since this is a peculiarity of that usage specifically.\n\nLet me know what you think.",
+      "parentUuid": "f42bae6b_9a5a1aba",
+      "range": {
+        "startLine": 76,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 85
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "397b84d6_c3e06012",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 1
@@ -322,6 +370,30 @@
       "side": 1,
       "message": "The thing is: What happens if you don\u0027t join the thread? does it remain running in the background or is it killed when the handle is dropped? or killed when `main` returns?\n\nYes, that\u0027s one way of doing it, the local cid is 0 IIRC. the port you had it on `new` so you could store it. Just make sure to call that `connect` with non-blocking set up or you run the risk of deadlock.",
       "parentUuid": "81ed1d08_f6c355dd",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a78d814_7b0477dc",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-11T18:29:05Z",
+      "side": 1,
+      "message": "If we don\u0027t join the thread it will become detached when the JoinHandle is dropped. When main returns all threads are killed since the process is exiting.\n\nThinking about this a bit more, I will change the code here so it looks like this in the end:\n\n1- there will be no sleeps.\n2- it will set is_running to false.\n3- it will send the stop message. This unblocks recv() in the connection thread.\n4- it will create a VsockStream, set unblocking and try to connect with the local cid and the guest_port. This unblocks accept() in the connection thread.\n5- it will check if the thread is finished and join it if so. This gives us a chance to clean things up if they are ready.\n6- if the thread isn\u0027t finished yet, we are still fine. It will remain in detached state until it eventually exits.",
+      "parentUuid": "88f9485b_682770cf",
       "range": {
         "startLine": 136,
         "startChar": 8,
