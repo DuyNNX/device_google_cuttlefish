@@ -159,6 +159,8 @@ cc_binary_host {
                 "secure_env_not_windows_main.cpp",
             ],
             static_libs: [
+                "libcuttlefish_command_util",
+                "libcuttlefish_run_cvd_proto",
                 "libsecure_env_not_windows",
             ],
         },
