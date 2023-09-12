@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc57475_a15de779",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T22:06:58Z",
+      "side": 1,
+      "message": "these two functions are copy-pasted? can we have one delegate to the other, or factor it out? seems like a lot of code to re-paste?",
+      "range": {
+        "startLine": 239,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "9016c5f49d0d2a92b0c29e6e8d42634a4474a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6894d2a5_5078a463",
+        "filename": "host/libs/process_monitor/process_monitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T22:06:58Z",
+      "side": 1,
+      "message": "can we avoid reference as member? it can be very errorprone, unclear ownership semantics?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "9016c5f49d0d2a92b0c29e6e8d42634a4474a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
