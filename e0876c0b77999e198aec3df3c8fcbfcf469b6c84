@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c40a6d10_98305ffa",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-12T17:24:43Z",
+      "side": 1,
+      "message": "I guess you could use `return_value.ok()`. `Result\u003cT\u003e` returns an error when things not going well, and the return value offers `error()` `ok()` methods.",
+      "parentUuid": "2fc8e7db_1b4f2202",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ba3b242_74442c6f",
         "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
         "patchSetId": 1
