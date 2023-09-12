@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e99a6a0_b3f35da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:38:45Z",
+      "side": 1,
+      "message": "The rollout of Rust 1.72 landed but had to be reverted. This stack is still blocked until that lands: https://b.corp.google.com/issues/295883071",
+      "parentUuid": "beabfd1b_d088eb4a",
+      "revId": "23ccd5a05efaf573eccc317141e9418bd0c938be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a234252_be8d2fca",
