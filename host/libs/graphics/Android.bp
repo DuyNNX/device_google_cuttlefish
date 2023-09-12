@@ -1,0 +1,9 @@
+cc_binary_host {
+    name: "graphics_demo",
+    srcs: [
+        "graphics_demo.cpp",
+    ],
+    stl: "libc++_static",
+    defaults: ["cuttlefish_host"],
+    local_include_dirs: ["include"],
+}

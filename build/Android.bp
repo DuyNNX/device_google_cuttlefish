@@ -78,6 +78,7 @@ cvd_host_tools = [
     "fastboot",
     "fec",
     "fsck.f2fs",
+    "graphics_demo",
     "gnss_grpc_proxy",
     "health",
     "kernel_log_monitor",
