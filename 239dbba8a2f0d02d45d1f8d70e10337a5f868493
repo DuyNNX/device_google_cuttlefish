@@ -94,6 +94,30 @@
       },
       "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f715e5_6840f8be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2023-09-12T16:10:03Z",
+      "side": 1,
+      "message": "Yeah.. dm-bow has been removed from 6.1 kernels.\n\npaullawrence@ would now.",
+      "parentUuid": "dcf5470e_670647d7",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
