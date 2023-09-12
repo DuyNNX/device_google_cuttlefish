@@ -46,6 +46,30 @@
       },
       "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2005837c_7d5677ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2023-09-12T06:07:59Z",
+      "side": 1,
+      "message": "I think this requires dm-bow kernel module for ext4 which isn\u0027t present on ACK kernels.",
+      "parentUuid": "2e997502_74f310ac",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
