@@ -16,6 +16,52 @@
       "message": "As cody is working from, I guess,abroad, could you review the CLs?",
       "revId": "270ce302be7cefcbe807df0d926744fcdb5e8fac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad2ac6d_c7a794a1",
+        "filename": "host/commands/run_cvd/launch/secure_env.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T21:58:16Z",
+      "side": 1,
+      "message": "should we avoid references as member variables?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 36
+      },
+      "revId": "270ce302be7cefcbe807df0d926744fcdb5e8fac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a57c72_988be822",
+        "filename": "host/commands/run_cvd/launch/secure_env_files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T21:58:16Z",
+      "side": 1,
+      "message": "we force the socket to be overridden? we don\u0027t want to consider it an error?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "270ce302be7cefcbe807df0d926744fcdb5e8fac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
