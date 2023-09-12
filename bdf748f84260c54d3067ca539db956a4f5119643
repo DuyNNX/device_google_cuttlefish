@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdc31aa_564a7129",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-12T16:57:44Z",
+      "side": 1,
+      "message": "yes, it does: https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003da7a743231d718479cfa723cd1f148bcf",
+      "parentUuid": "094984c6_c5ffc856",
+      "revId": "bdf748f84260c54d3067ca539db956a4f5119643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2adf7e15_169dd676",
