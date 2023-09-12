@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06207e2_07989581",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-09-12T21:09:37Z",
+      "side": 1,
+      "message": "```suggestion\n# Use 16K page size kernel.\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "2f2226adc781b0c9d27a4580dfc90c051bf865f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
