@@ -54,6 +54,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c5d4e0_ac31ae4d",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-12T21:27:17Z",
+      "side": 1,
+      "message": "nit: this is simpler\n```\nif let Err(e) \u003d send_buffer_with_length(\u0026connection, json_as_vec) {\n    error!(\"the errror message\");\n    break;\n}\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 29
+      },
+      "revId": "bdf748f84260c54d3067ca539db956a4f5119643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2adf7e15_169dd676",
