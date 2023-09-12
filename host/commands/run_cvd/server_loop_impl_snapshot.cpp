@@ -46,6 +46,8 @@ ServerLoopImpl::InitializeVmToControlSockPath(
       // instance.PerInstanceInternalUdsPath("qemu_monitor.sock")},
       {vm_manager::CrosvmManager::name(),
        instance.PerInstanceInternalUdsPath("crosvm_control.sock")},
+      {vm_manager::CrosvmManager::name() + "_openwrt",
+       instance.PerInstanceInternalUdsPath("ap_control.sock")},
   };
 }
 
@@ -87,7 +89,14 @@ Result<void> ServerLoopImpl::SuspendGuest() {
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
              "vm_manager \"{}\" is not supported for suspend yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  const auto openwrt_vm_name = config_.vm_manager() + "_openwrt";
+  CF_EXPECTF(Contains(vm_name_to_control_sock_, openwrt_vm_name),
+             "vm_manager \"{}\" is not supported for suspend yet.",
+             openwrt_vm_name);
+  const auto& openwrt_vm_sock_path =
+      vm_name_to_control_sock_.at(openwrt_vm_name);
   if (vm_name == vm_manager::CrosvmManager::name()) {
+    SuspendCrosvm(openwrt_vm_sock_path);
     return SuspendCrosvm(vm_sock_path);
   } else {
     return CF_ERR("The vm_manager " + vm_name + " is not supported yet");
@@ -99,7 +108,14 @@ Result<void> ServerLoopImpl::ResumeGuest() {
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
              "vm_manager \"{}\" is not supported for resume yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  const auto openwrt_vm_name = config_.vm_manager() + "_openwrt";
+  CF_EXPECTF(Contains(vm_name_to_control_sock_, openwrt_vm_name),
+             "vm_manager \"{}\" is not supported for resume yet.",
+             openwrt_vm_name);
+  const auto& openwrt_vm_sock_path =
+      vm_name_to_control_sock_.at(openwrt_vm_name);
   if (vm_name == vm_manager::CrosvmManager::name()) {
+    ResumeCrosvm(openwrt_vm_sock_path);
     return ResumeCrosvm(vm_sock_path);
   } else {
     return CF_ERR("The vm_manager " + vm_name + " is not supported yet");
@@ -152,6 +168,15 @@ Result<void> ServerLoopImpl::TakeCrosvmGuestSnapshot(
   std::vector<std::string> crosvm_command_args{crosvm_bin, "snapshot", "take",
                                                snapshot_guest_param,
                                                control_socket_path};
+  const auto openwrt_vm_name = config_.vm_manager() + "_openwrt";
+  CF_EXPECTF(Contains(vm_name_to_control_sock_, openwrt_vm_name),
+             "vm_manager \"{}\" is not supported for snapshot yet.",
+             openwrt_vm_name);
+  const auto& openwrt_vm_sock_path =
+      vm_name_to_control_sock_.at(openwrt_vm_name);
+  std::vector<std::string> openwrt_crosvm_command_args{
+      crosvm_bin, "snapshot", "take", "openwrt_" + snapshot_guest_param,
+      openwrt_vm_sock_path};
   std::stringstream ss;
   LOG(DEBUG) << "Running the following command to take snapshot..." << std::endl
              << "  ";
