@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8168c3de_3b02abc0",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T22:01:36Z",
+      "side": 1,
+      "message": "you all use this instead of libbase CHECK_EQ etc.. ? it wouldn\u0027t be able to print out the values if the comparison fails",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "f07ba935a6afddbd5f610d648ac583c209ac0e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ced8e01_5142d67b",
+        "filename": "host/commands/secure_env/snapshot_control.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T22:01:36Z",
+      "side": 1,
+      "message": "nit: \"WaitUntilUnsuspended\" or similar (\"WaitUnsuspended\" might sound like this starts waiting, but leaves the caller unsuspended which isn\u0027t what is happening here)",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "f07ba935a6afddbd5f610d648ac583c209ac0e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
