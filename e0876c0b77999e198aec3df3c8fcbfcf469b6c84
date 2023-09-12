@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fc8e7db_1b4f2202",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-12T17:10:59Z",
+      "side": 1,
+      "message": "Ideally not. We would try to resume, and if that fails, we crash the instance.\nI\u0027ll refactor the functions to be of type `Result\u003cbool\u003e` as opposed to `Result\u003cvoid\u003e` to get the status of the operation, otherwise there\u0027s no real way of tracking it.\n\nI\u0027ll do this in a follow-up CL however.",
+      "parentUuid": "ec09dbe2_ba7784ad",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ba3b242_74442c6f",
         "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bb41ff6_a66e8a16",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-12T17:10:59Z",
+      "side": 1,
+      "message": "If `Resume` fails, I\u0027m not sure if we still want to resume the second instance.\n\nFailure to resume could put the VM in an unknown/bad state as it might have already started some devices but not all, which could eventually lead to a crash.\n\nBut, as with Suspend, a refactor is necessary to get the status of the resume.",
+      "parentUuid": "1ba3b242_74442c6f",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d01986b_69715b41",
         "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-12T03:44:52Z",
       "side": 1,
       "message": "My question is whether we save the `openwrt` state as well. If we use `netsimd` instead of `openwrt` in `crosvm`, `netsimd` will likely reset and the currently-connected connection will be gone. I think just restarting `openwrt` could be an option unless this discussion has been already done.",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862f6b58_68fb2d15",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-12T17:10:59Z",
+      "side": 1,
+      "message": "I was unaware of `netsimd`, thank you for bringing that to my attention Steve.\n\nRestarting `openwrt` would be a big hit in performance, as we would have to bring up a new instance (therefore bringing up a new crosvm instance). \n\nRestarting could be a fallback for `netsimd`. For `OpenWRT`, since it uses crosvm, we should be able to use the already existing instance.\n\nHowever, I\u0027m curious here. Does `netsimd` use the same socket as `openwrt`? I\u0027d like to think otherwise, which would mean this command would fail but not affect `netsimd`. I might also be missing some context on the relation between `openwrt` and `netsimd`.\n\nWDYT?",
+      "parentUuid": "8d01986b_69715b41",
       "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
