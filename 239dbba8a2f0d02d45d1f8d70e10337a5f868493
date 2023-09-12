@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a2dfa8_d3344815",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-09-12T05:34:58Z",
+      "side": 1,
+      "message": "this error message looks like /data failed to mount completely. Are we sure removing checkpoint is the right fix?",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
