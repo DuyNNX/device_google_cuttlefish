@@ -16,6 +16,52 @@
       "message": "Thank you so much for the comment.",
       "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883ddd1e_e0068805",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-12T21:38:09Z",
+      "side": 1,
+      "message": "lock the mutex before accessing `sources_`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b673dbe_49e09bff",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-12T21:38:09Z",
+      "side": 1,
+      "message": "Sorry I missed this the first time around.\n\nIt doesn\u0027t make sense to create a thread and join it immediately, instead of doing that you could just do what the thread does right here and have the same effect.\n\nIf you really need a thread (because the `display_handler`\u0027s `Loop` is the one that causes the sources to be added, for example) then you should call `check_thread.detach()` instead of `join`. I suspect you don\u0027t need the thread though, because you mentioned you had already tested this.",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 367,
+        "endChar": 24
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
