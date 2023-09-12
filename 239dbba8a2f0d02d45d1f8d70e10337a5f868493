@@ -70,6 +70,30 @@
       },
       "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf5470e_670647d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-09-12T15:53:32Z",
+      "side": 1,
+      "message": "Cuttlefish is using this kernel version 6.1.25-android14-11 to boot.\n\nI am assuming that this problem has been there from a long time.\n\nF2FS is using `checkpoint\u003dfs`. I tried that in the ext4 configuration, and it worked.\n\nShould we use that configuration for ext4?",
+      "parentUuid": "2005837c_7d5677ed",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
