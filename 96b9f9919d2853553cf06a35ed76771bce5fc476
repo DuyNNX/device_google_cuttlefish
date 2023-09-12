@@ -16,6 +16,24 @@
       "message": "Am I right we\u0027re not going to add more TPM back-end types? What do you think about keeping the same approach here and below (check 2 conditions without using `unordered_set`)?",
       "revId": "96b9f9919d2853553cf06a35ed76771bce5fc476",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e275d559_ea6e56de",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-12T19:56:12Z",
+      "side": 1,
+      "message": "Thank you for the review, and will fix this CL so.",
+      "parentUuid": "60feb672_b0bc455d",
+      "revId": "96b9f9919d2853553cf06a35ed76771bce5fc476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
