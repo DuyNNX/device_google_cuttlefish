@@ -300,6 +300,7 @@ class FileInstance {
 #endif
 
   int Ioctl(int request, void* val = nullptr);
+  int Fd() const { return fd_; }
   bool IsOpen() const { return fd_ != -1; }
 
   // in probably isn't modified, but the API spec doesn't have const.
