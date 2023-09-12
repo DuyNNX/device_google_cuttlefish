@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa60acf_b40ae38a",
+        "filename": "host/commands/secure_env/confui_sign_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-12T22:04:17Z",
+      "side": 1,
+      "message": "use rr-value (\u0026\u0026) or (since C++20 or so) just \u0027std::unique_ptr\u0027 so that it is forced to be moved into this object. It will make the client code more clear",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "bd38fa3e55f6371bb85ede72bb96d0d665a545bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
