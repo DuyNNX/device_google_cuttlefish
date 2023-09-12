@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec09dbe2_ba7784ad",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-12T03:44:52Z",
+      "side": 1,
+      "message": "What if `SuspendCrosvm(openwrt)` fails? Are we still trying to suspend `crosvm`?",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba3b242_74442c6f",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-12T03:44:52Z",
+      "side": 1,
+      "message": "Regarding `resume`, I think it makes sense to resume both even if the first one fails. But the return value should be the result of and operation.",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d01986b_69715b41",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-12T03:44:52Z",
+      "side": 1,
+      "message": "My question is whether we save the `openwrt` state as well. If we use `netsimd` instead of `openwrt` in `crosvm`, `netsimd` will likely reset and the currently-connected connection will be gone. I think just restarting `openwrt` could be an option unless this discussion has been already done.",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
