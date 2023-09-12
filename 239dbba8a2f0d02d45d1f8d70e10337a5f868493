@@ -22,6 +22,30 @@
       },
       "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e997502_74f310ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-09-12T05:47:41Z",
+      "side": 1,
+      "message": "The /data partition failed to be mounted due to the checkpoint. It seems that checkpoints are not supported in ext4.\n\n```\n[   27.971616][    T1] init: Calling: /system/bin/vdc checkpoint restoreCheckpoint /dev/block/by-name/userdata\n[   28.305734][  T159] Checkpoint: No magic\n[   28.314117][  T187] vdc: Command: checkpoint restoreCheckpoint /dev/block/by-name/userdata Failed: Status(-8, EX_SERVICE_SPECIFIC): \u002722: No magic\u0027\n[   28.347625][    T1] vdc: vdc terminated by exit(25)\n```\n\nAfter removing the checkpoint I was able to boot successfully.",
+      "parentUuid": "b4a2dfa8_d3344815",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "239dbba8a2f0d02d45d1f8d70e10337a5f868493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
