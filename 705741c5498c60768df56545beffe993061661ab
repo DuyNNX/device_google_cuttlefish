@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddf9b89_4b419b9e",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:29:47Z",
+      "side": 1,
+      "message": "Done in v2 here.",
+      "parentUuid": "17183580_4e3daea3",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 54,
+        "endChar": 72
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4687107a_c9c4b678",
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "4687107a_c9c4b678",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 90
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d58c04_5accbc1c",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:29:47Z",
+      "side": 1,
+      "message": "Done in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2721430/",
+      "parentUuid": "0473be1b_1ed1a184",
       "range": {
         "startLine": 62,
         "startChar": 24,
@@ -333,6 +381,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c2b232_6e6c770d",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:29:47Z",
+      "side": 1,
+      "message": "Done in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2721430/ in a way that I think gets us to common ground.",
+      "parentUuid": "f21ed328_facf3105",
+      "range": {
+        "startLine": 76,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 85
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397b84d6_c3e06012",
@@ -442,6 +514,30 @@
       "side": 1,
       "message": "Either step 5 is not necessary and there is no need to include it (nothing to clean), or it\u0027s important and so you need to make sure it happens every time by joining the thread first.\nIt doesn\u0027t make sense to do that only sometimes.",
       "parentUuid": "9a78d814_7b0477dc",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "705741c5498c60768df56545beffe993061661ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89d52a6_a02091b2",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:29:47Z",
+      "side": 1,
+      "message": "Done in v2 here.",
+      "parentUuid": "c647f1a1_a8655603",
       "range": {
         "startLine": 136,
         "startChar": 8,
