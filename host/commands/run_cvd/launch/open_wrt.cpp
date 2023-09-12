@@ -80,6 +80,12 @@ class OpenWrt : public CommandSource {
       wifi_tap = ap_cmd.AddTap(instance_.wifi_tap_name());
     }
 
+    const std::string snapshot_dir = config_.snapshot_path();
+    if (!snapshot_dir.empty()) {
+      CF_EXPECT(ap_cmd.SetToRestoreFromSnapshot("openwrt_" + snapshot_dir,
+                                                instance_.id()));
+    }
+
     /* TODO(kwstephenkim): delete this code when Minidroid completely disables
      * the AP VM itself
      */
