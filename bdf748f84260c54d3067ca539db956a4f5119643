@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "09d4c44e_6494651a",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T17:10:15Z",
+      "side": 1,
+      "message": "thanks, I never remember about the playground...",
+      "parentUuid": "5bdc31aa_564a7129",
+      "revId": "bdf748f84260c54d3067ca539db956a4f5119643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2adf7e15_169dd676",
         "filename": "guest/hals/light/lights/lights_vsock_server.rs",
         "patchSetId": 2
