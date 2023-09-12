@@ -56,7 +56,8 @@ class CrosvmBuilder {
    * Configures the crosvm to start with --restore=<guest snapshot path>
    */
   Result<void> SetToRestoreFromSnapshot(const std::string& snapshot_dir_path,
-                                        const std::string& instance_id_in_str);
+                                        const std::string& instance_id_in_str,
+                                        const std::string& snapshot_name);
 
   Command& Cmd();
 

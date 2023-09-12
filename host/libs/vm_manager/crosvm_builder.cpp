@@ -130,8 +130,8 @@ SharedFD CrosvmBuilder::AddTap(const std::string& tap_name, const std::string& m
 int CrosvmBuilder::HvcNum() { return hvc_num_; }
 
 Result<void> CrosvmBuilder::SetToRestoreFromSnapshot(
-    const std::string& snapshot_dir_path,
-    const std::string& instance_id_in_str) {
+    const std::string& snapshot_dir_path, const std::string& instance_id_in_str,
+    const std::string& snapshot_name) {
   auto meta_info_json = CF_EXPECT(LoadMetaJson(snapshot_dir_path));
   const std::vector<std::string> selectors{kGuestSnapshotField,
                                            instance_id_in_str};
@@ -141,7 +141,7 @@ Result<void> CrosvmBuilder::SetToRestoreFromSnapshot(
   // the snapshot_path
   const auto restore_path = snapshot_dir_path + "/" +
                             guest_snapshot_dir_suffix + "/" +
-                            kGuestSnapshotBase;
+                            kGuestSnapshotBase + snapshot_name;
   command_.AddParameter("--restore=", restore_path);
   return {};
 }

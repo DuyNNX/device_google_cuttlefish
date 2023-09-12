@@ -402,9 +402,14 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
                               instance.crosvm_binary());
 
   // --restore_path=<guest snapshot directory>
+  // NOTE: Users will experience different behavior when using OpenWRT vs when
+  // using Netsimd. OpenWRT uses a crosvm instance which is able to restore.
+  // Netsimd however will break the connection and require a new connection to
+  // be made.
   const std::string snapshot_dir = config.snapshot_path();
   if (!snapshot_dir.empty()) {
-    CF_EXPECT(crosvm_cmd.SetToRestoreFromSnapshot(snapshot_dir, instance.id()));
+    CF_EXPECT(
+        crosvm_cmd.SetToRestoreFromSnapshot(snapshot_dir, instance.id(), ""));
   }
 
   if (!instance.smt()) {
