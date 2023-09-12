@@ -131,6 +131,9 @@ class CuttlefishConfig {
   std::string vm_manager() const;
   void set_vm_manager(const std::string& name);
 
+  std::string ap_vm_manager() const;
+  void set_ap_vm_manager(const std::string& name);
+
   struct DisplayConfig {
     int width;
     int height;
@@ -368,6 +371,7 @@ class CuttlefishConfig {
     std::string PerInstanceLogPath(const std::string& file_name) const;
 
     std::string CrosvmSocketPath() const;
+    std::string OpenwrtCrosvmSocketPath() const;
     std::string instance_dir() const;
 
     std::string instance_internal_dir() const;

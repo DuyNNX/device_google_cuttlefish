@@ -32,6 +32,7 @@ namespace vm_manager {
 class CrosvmManager : public VmManager {
  public:
   static std::string name() { return "crosvm"; }
+  static std::string ap_name() { return "crosvm_openwrt"; }
   virtual ~CrosvmManager() = default;
 
   bool IsSupported() override;
