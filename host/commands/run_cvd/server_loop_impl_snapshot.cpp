@@ -36,6 +36,7 @@
 
 namespace cuttlefish {
 namespace run_cvd_impl {
+using APBootFlow = CuttlefishConfig::InstanceSpecific::APBootFlow;
 
 std::unordered_map<std::string, std::string>
 ServerLoopImpl::InitializeVmToControlSockPath(
@@ -45,6 +46,8 @@ ServerLoopImpl::InitializeVmToControlSockPath(
       // {QemuManager::name(),
       // instance.PerInstanceInternalUdsPath("qemu_monitor.sock")},
       {vm_manager::CrosvmManager::name(), instance.CrosvmSocketPath()},
+      {vm_manager::CrosvmManager::name() + "_openwrt",
+       instance.OpenwrtCrosvmSocketPath()},
   };
 }
 
@@ -86,6 +89,24 @@ Result<void> ServerLoopImpl::SuspendGuest() {
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
              "vm_manager \"{}\" is not supported for suspend yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  /*
+   * NOTE: OpenWRT uses crosvm and is able to make use of suspend. Netsimd
+   * however is unable to do so. Users will experience different behavior when
+   * using OpenWRT vs when using Netsimd.
+   */
+  if (instance_.ap_boot_flow() != APBootFlow::None &&
+      config_.vm_manager() == vm_manager::CrosvmManager::name()) {
+    const auto openwrt_vm_name = config_.vm_manager() + "_openwrt";
+    CF_EXPECTF(Contains(vm_name_to_control_sock_, openwrt_vm_name),
+               "vm_manager \"{}\" is not supported for suspend yet.",
+               openwrt_vm_name);
+    const auto& openwrt_vm_sock_path =
+        vm_name_to_control_sock_.at(openwrt_vm_name);
+    if (vm_name == vm_manager::CrosvmManager::name()) {
+      CF_EXPECT(SuspendCrosvm(openwrt_vm_sock_path),
+                "failed to suspend openwrt crosvm instance.");
+    }
+  }
   if (vm_name == vm_manager::CrosvmManager::name()) {
     return SuspendCrosvm(vm_sock_path);
   } else {
@@ -98,6 +119,24 @@ Result<void> ServerLoopImpl::ResumeGuest() {
   CF_EXPECTF(Contains(vm_name_to_control_sock_, vm_name),
              "vm_manager \"{}\" is not supported for resume yet.", vm_name);
   const auto& vm_sock_path = vm_name_to_control_sock_.at(vm_name);
+  /*
+   * NOTE: OpenWRT uses crosvm and is able to make use of resume. Netsimd
+   * however is unable to do so. Users will experience different behavior when
+   * using OpenWRT vs when using Netsimd.
+   */
+  if (instance_.ap_boot_flow() != APBootFlow::None &&
+      config_.vm_manager() == vm_manager::CrosvmManager::name()) {
+    const auto openwrt_vm_name = config_.vm_manager() + "_openwrt";
+    CF_EXPECTF(Contains(vm_name_to_control_sock_, openwrt_vm_name),
+               "vm_manager \"{}\" is not supported for resume yet.",
+               openwrt_vm_name);
+    const auto& openwrt_vm_sock_path =
+        vm_name_to_control_sock_.at(openwrt_vm_name);
+    if (vm_name == vm_manager::CrosvmManager::name()) {
+      CF_EXPECT(ResumeCrosvm(openwrt_vm_sock_path),
+                "failed to resume openwrt crosvm instance.");
+    }
+  }
   if (vm_name == vm_manager::CrosvmManager::name()) {
     return ResumeCrosvm(vm_sock_path);
   } else {
@@ -151,6 +190,35 @@ Result<void> ServerLoopImpl::TakeCrosvmGuestSnapshot(
   std::vector<std::string> crosvm_command_args{crosvm_bin, "snapshot", "take",
                                                snapshot_guest_param,
                                                control_socket_path};
+  /*
+   * NOTE: OpenWRT uses crosvm and is able to make use of snapshot. Netsimd
+   * however is unable to do so. Users will experience different behavior when
+   * using OpenWRT vs when using Netsimd.
+   */
+  if (instance_.ap_boot_flow() != APBootFlow::None &&
+      config_.vm_manager() == vm_manager::CrosvmManager::name()) {
+    const auto openwrt_vm_name = config_.vm_manager() + "_openwrt";
+    CF_EXPECTF(Contains(vm_name_to_control_sock_, openwrt_vm_name),
+               "vm_manager \"{}\" is not supported for snapshot yet.",
+               openwrt_vm_name);
+    const auto& openwrt_vm_sock_path =
+        vm_name_to_control_sock_.at(openwrt_vm_name);
+    std::vector<std::string> openwrt_crosvm_command_args{
+        crosvm_bin, "snapshot", "take", snapshot_guest_param + "_openwrt",
+        openwrt_vm_sock_path};
+    std::stringstream openwrt_ss;
+    LOG(DEBUG) << "Running the following command to take snapshot..."
+               << std::endl
+               << "  ";
+    for (const auto& arg : openwrt_crosvm_command_args) {
+      LOG(DEBUG) << arg << " ";
+    }
+    CF_EXPECT(Execute(openwrt_crosvm_command_args) == 0,
+              "Executing openwrt crosvm command returned -1");
+    LOG(DEBUG) << "Guest snapshot for openwrt instance #" << instance_.id()
+               << " should have been stored in " << snapshots_parent_dir
+               << "_openwrt";
+  }
   std::stringstream ss;
   LOG(DEBUG) << "Running the following command to take snapshot..." << std::endl
              << "  ";

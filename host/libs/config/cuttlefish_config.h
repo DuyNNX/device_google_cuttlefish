@@ -368,6 +368,7 @@ class CuttlefishConfig {
     std::string PerInstanceLogPath(const std::string& file_name) const;
 
     std::string CrosvmSocketPath() const;
+    std::string OpenwrtCrosvmSocketPath() const;
     std::string instance_dir() const;
 
     std::string instance_internal_dir() const;
