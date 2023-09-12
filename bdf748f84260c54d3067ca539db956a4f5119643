@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094984c6_c5ffc856",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:37:32Z",
+      "side": 1,
+      "message": "Can someone please confirm if this is going to break the while loop which contains the match statement here? I haven\u0027t found any conclusive examples online so I wanted to make sure.",
+      "revId": "bdf748f84260c54d3067ca539db956a4f5119643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adf7e15_169dd676",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-12T00:37:32Z",
+      "side": 1,
+      "message": "Note to reviewers: there is no way to create a VsockStream, set it to nonblocking and then calling connect on it, so I went with the raw syscalls here instead.",
+      "revId": "bdf748f84260c54d3067ca539db956a4f5119643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
