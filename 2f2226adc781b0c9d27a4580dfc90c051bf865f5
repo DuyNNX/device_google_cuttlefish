@@ -22,6 +22,30 @@
       },
       "revId": "2f2226adc781b0c9d27a4580dfc90c051bf865f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d964e7_e8f581da",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2023-09-12T21:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06207e2_07989581",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "2f2226adc781b0c9d27a4580dfc90c051bf865f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
