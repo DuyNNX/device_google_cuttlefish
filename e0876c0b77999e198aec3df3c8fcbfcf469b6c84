@@ -122,6 +122,24 @@
       "parentUuid": "8d01986b_69715b41",
       "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6bf5e1_e67fbf1c",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-12T18:33:01Z",
+      "side": 1,
+      "message": "As we\u0027ve just discussed in-person, `netsimd` is replacement of `openwrt` inside `crosvm`. It is a host service that is not owned by cuttlefish. \n\nThe difference I guess is the behavior of bluetooth-using programs from the user\u0027s perspective. With `openwrt`, on restore from snapshot, the app that was in the middle of a bluetooth session will continue to work. With `netsimd`, `netsimd` would start a new session as the file descriptor is new. Then, it will expect some initialization-handshaking command, which the `crosvm` guest set before the snapshot-taking and won\u0027t send any more. `netsimd` will abort the on-going session. The restored guest fails and should restart the on-going bluetooth session.\n\nI think we should comment the difference in terms of the behavior that users would see.",
+      "parentUuid": "862f6b58_68fb2d15",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
