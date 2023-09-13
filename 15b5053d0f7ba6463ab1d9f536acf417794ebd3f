@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a85495e_f3654165",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16aeb3f0_dc90456a",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cf12f9e_dfad0d8a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-13T02:13:09Z",
       "side": 1,
       "message": "nit: these includes should be reordered to follow [the style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes), i.e.\n\n```\n#include \".../recording_manager.h\" // paired header\n\n#include \u003cthread\u003e // c++ standard library includes\n...\n\n#include \u003candroid-base/logging.h\u003e // external library includes\n...\n\n#include \"common/...\" // Project includes\n#include \"host/...\"\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65341ffc_3cd4bda2",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf12f9e_dfad0d8a",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fbafc7_c1e33c40",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39725d05_ecf67e8f",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c8220f_29ca305a",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-13T02:13:09Z",
       "side": 1,
       "message": "Please `CHECK` that this is non-`NULL`.\n\nAlternatively, since `main` already opens `CuttlefishConfig`, the constructor could accept `CuttlefishConfig::InstanceSpecific` as an argument.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0f854e_57d9a3ad",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6c8220f_29ca305a",
       "range": {
         "startLine": 36,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24194a2_5121fa1d",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Thank you, learned it.",
+      "parentUuid": "d365000a_0435c782",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 58
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "883ddd1e_e0068805",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-09-12T21:38:09Z",
       "side": 1,
       "message": "lock the mutex before accessing `sources_`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f438bee6_73d5e334",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883ddd1e_e0068805",
       "range": {
         "startLine": 52,
         "startChar": 25,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4994f6ec_7cac1d77",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295bb2d9_c18a49c0",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "220cd5e3_ee5af8a9",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-09-13T02:13:09Z",
       "side": 1,
       "message": "Does `local_recorders_` need to be a `std::map`, could it instead be a `std::vector\u003cstd::unique_ptr\u003c...\u003e\u003e\u003e`? It seems like the intention here is to destroy the existing members here, but that could also be accomplished with `local_recorders_.clear();` once at the start instead of clearing them individually.",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb995d0_a86fce53",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Thank you, yes, to use ```vector``` can easy ```clear()``` instead of ```map```",
+      "parentUuid": "220cd5e3_ee5af8a9",
       "range": {
         "startLine": 73,
         "startChar": 29,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36cac9fe_e2040f13",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c310be_179e9a6f",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd642904_4d477866",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-09-13T02:13:09Z",
       "side": 1,
       "message": "nit: this should be unnecessary since all the code in this file is inside a `namespace cuttlefish { namespace webrtc_streaming { ... } }` scope.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c866ef1b_b4b9e053",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd642904_4d477866",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb0fecc_a847e88f",
+        "filename": "host/frontend/webrtc/libdevice/streamer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Thank you, yes, pass reference instead pointer works here.",
+      "parentUuid": "1e7f4d63_7fa0081f",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6fe38e4_a1ff6726",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-09-13T02:13:09Z",
       "side": 1,
       "message": "The previous code with `LocalRecorder` would not always create it, but since it is always created and never moved anywhere, it doesn\u0027t need `std::make_unique`.\n\nThis could be `RecordingManager recording_manager`, and passed to `Streamer::Create` as just `recording_manager` (assuming the other change is made to use a reference rather than a pointer).",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 64
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6de9e9d_51a6af0d",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Thank you for the teaching. Create reference instead of pointer here.",
+      "parentUuid": "a6fe38e4_a1ff6726",
       "range": {
         "startLine": 216,
         "startChar": 2,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "923e413a_3b41a834",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e79bf6e_43f1867f",
+      "range": {
+        "startLine": 351,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 48
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b673dbe_49e09bff",
@@ -330,6 +642,30 @@
       "writtenOn": "2023-09-12T21:38:09Z",
       "side": 1,
       "message": "Sorry I missed this the first time around.\n\nIt doesn\u0027t make sense to create a thread and join it immediately, instead of doing that you could just do what the thread does right here and have the same effect.\n\nIf you really need a thread (because the `display_handler`\u0027s `Loop` is the one that causes the sources to be added, for example) then you should call `check_thread.detach()` instead of `join`. I suspect you don\u0027t need the thread though, because you mentioned you had already tested this.",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 367,
+        "endChar": 24
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc26b24_a31339a7",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-13T09:20:16Z",
+      "side": 1,
+      "message": "Thank you so much. Yes, you are right. Since we use conditional variable, we don\u0027t need this thread anymore. And the ```display_handler-\u003eLoop()``` not blocked the ```Source``` adding.",
+      "parentUuid": "9b673dbe_49e09bff",
       "range": {
         "startLine": 362,
         "startChar": 4,
