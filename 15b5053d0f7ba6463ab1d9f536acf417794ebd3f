@@ -20,6 +20,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16aeb3f0_dc90456a",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "`std::list` is not used in this file.",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf12f9e_dfad0d8a",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "nit: these includes should be reordered to follow [the style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes), i.e.\n\n```\n#include \".../recording_manager.h\" // paired header\n\n#include \u003cthread\u003e // c++ standard library includes\n...\n\n#include \u003candroid-base/logging.h\u003e // external library includes\n...\n\n#include \"common/...\" // Project includes\n#include \"host/...\"\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39725d05_ecf67e8f",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "nit: this should be unnecessary since all the code in this file is inside a `namespace cuttlefish { namespace webrtc_streaming { ... } }` scope.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c8220f_29ca305a",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "Please `CHECK` that this is non-`NULL`.\n\nAlternatively, since `main` already opens `CuttlefishConfig`, the constructor could accept `CuttlefishConfig::InstanceSpecific` as an argument.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d365000a_0435c782",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "These two declarations don\u0027t actually do anything. They create local variables in the scope of the constructor that shadow the instance variables of the class.\n\nThe instance variables of the class are already initialized with their default constructors before the body of the constructor.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 58
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "883ddd1e_e0068805",
         "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
         "patchSetId": 12
@@ -36,6 +151,167 @@
         "startChar": 25,
         "endLine": 52,
         "endChar": 33
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295bb2d9_c18a49c0",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "nit: `auto source \u003d std::make_unique\u003cSource\u003e();`",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220cd5e3_ee5af8a9",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "Does `local_recorders_` need to be a `std::map`, could it instead be a `std::vector\u003cstd::unique_ptr\u003c...\u003e\u003e\u003e`? It seems like the intention here is to destroy the existing members here, but that could also be accomplished with `local_recorders_.clear();` once at the start instead of clearing them individually.",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c310be_179e9a6f",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "This can use the [`fmt`](https://fmt.dev) library, something like\n\n```\nauto recording_path \u003d\n    fmt::format(\"{}/recording_{}_{}_{}.webm\",\n                recording_directory_, instance_name_, label, recording_time);\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd642904_4d477866",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "nit: this should be unnecessary since all the code in this file is inside a `namespace cuttlefish { namespace webrtc_streaming { ... } }` scope.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7f4d63_7fa0081f",
+        "filename": "host/frontend/webrtc/libdevice/streamer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "`LocalRecorder` was passed as a pointer because it was possible to receive `NULL` values when recording was disabled. Because `main.cpp` now always creates the `RecordingManager`, can this be passed as a `RecordingManager\u0026`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fe38e4_a1ff6726",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "The previous code with `LocalRecorder` would not always create it, but since it is always created and never moved anywhere, it doesn\u0027t need `std::make_unique`.\n\nThis could be `RecordingManager recording_manager`, and passed to `Streamer::Create` as just `recording_manager` (assuming the other change is made to use a reference rather than a pointer).",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 64
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e79bf6e_43f1867f",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T02:13:09Z",
+      "side": 1,
+      "message": "nit: please `CHECK` if this function returns `1` to indicate the `Y` byte was sent. If it returns `0` or `-1`, it means the other side of the connection is gone. The error message should include `control_socket-\u003eStrError()` if it is not `1`.\n\ni.e.\n```\nCHECK(cuttlefish::WriteAll(control_socket, \"Y\") \u003d\u003d 1) \u003c\u003c \"Failed to send response: \" \u003c\u003c control_socket-\u003eStrError();\n```",
+      "range": {
+        "startLine": 351,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 48
       },
       "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
