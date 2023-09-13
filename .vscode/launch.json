@@ -1,0 +1,34 @@
+{
+    "configurations": [
+        {
+            "name": "Launch",
+            "type": "lldb",
+            "request": "launch",
+            "program": "/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/host/linux-x86/bin/cvd",
+            "args": [
+                "start"
+            ],
+            "env": {
+                "HOME":"/usr/local/google/home/moelsherif" ,
+                "ANDROID_HOST_OUT":"/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/host/linux-x86" ,
+                "ANDROID_SOONG_HOST_OUT":"/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/host/linux-x86" ,
+                "ANDROID_PRODUCT_OUT":"/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/target/product/vsoc_x86_64" ,
+            }
+        },
+        {
+            "name": "reset",
+            "type": "lldb",
+            "request": "launch",
+            "program": "/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/host/linux-x86/bin/cvd",
+            "args": [
+                "reset"
+            ],
+            "env": {
+                "HOME":"/usr/local/google/home/moelsherif" ,
+                "ANDROID_HOST_OUT":"/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/host/linux-x86" ,
+                "ANDROID_SOONG_HOST_OUT":"/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/host/linux-x86" ,
+                "ANDROID_PRODUCT_OUT":"/usr/local/google/home/moelsherif/Desktop/aosp-gms/out/target/product/vsoc_x86_64" ,
+            }
+        }
+    ],
+}
