@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aeb8c8d_86a487af",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-13T01:02:14Z",
+      "side": 1,
+      "message": "This defeats the purpose of `SharedFD` because file descriptors can escape the encapsulation. Right now there\u0027s a guarantee that a `SharedFD` will always refer to the same kernel resource until it\u0027s set to `-1` internally when it is `Close()`d. With this change, it becomes possible to `close(int)` the file descriptor and the number may be reused, or something can `dup2(int,int)` over it.\n\nIf you need to get a raw file descriptor out, use [`UNMANAGED_dup()`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d287;drc\u003d3333a5df8c027518fcb44f49d7ec10c3bc28c168) to produce a distinct file descriptor resource, and then you can `Close()` the `SharedFD` or let it go out of scope.",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 32
+      },
+      "revId": "cc2d898e976eb3f9bec1ffb69a69bb0a68965bc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
