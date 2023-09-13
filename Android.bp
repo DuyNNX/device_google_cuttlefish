@@ -66,11 +66,11 @@ cc_defaults {
     ],
     target: {
         host: {
-            cflags: ["-DCUTTLEFISH_HOST"],
+            cflags: ["-DCUTTLEFISH_HOST" , "-g", "-O0"],
             compile_multilib: "64",
-            strip: {
-                keep_symbols_and_debug_frame: true,
-            },
+            //strip: {
+            //   keep_symbols_and_debug_frame: true,
+            //},
         },
         linux: {
             host_ldlibs: ["-lrt"],
@@ -80,7 +80,7 @@ cc_defaults {
             enabled: false,
         },
     },
-    cflags: ["-Werror", "-Wall", "-D_FILE_OFFSET_BITS=64"],
+    cflags: ["-Werror", "-Wall", "-D_FILE_OFFSET_BITS=64", "-g", "-O0"],
     apex_available: [
         "//apex_available:platform",
         "com.android.virt",
