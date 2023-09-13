@@ -396,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54cf37f2_0e7011d3",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-13T17:17:29Z",
+      "side": 1,
+      "message": "Actually, I think it should be a map, but for a different reason:\n\nThe `RecordingManager` should also have a `RemoveSource` method (since displays can be added and removed on demand). To remove a source you need to find it by its label, for which a `map` might be more convenient than a vector.\n\nOn `RemoveSource` there should be a check for whether recording is in session, in which case the local recorder for that source should be stopped and destroyed too.",
+      "parentUuid": "acb995d0_a86fce53",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47c310be_179e9a6f",
         "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
         "patchSetId": 12
