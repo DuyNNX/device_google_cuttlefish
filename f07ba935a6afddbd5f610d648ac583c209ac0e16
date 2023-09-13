@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e33b78a2_b7f430af",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-09-13T17:14:50Z",
+      "side": 1,
+      "message": "There is a `CF_EXPECT_EQ` which prints both sides I believe.",
+      "parentUuid": "8168c3de_3b02abc0",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "f07ba935a6afddbd5f610d648ac583c209ac0e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1d9de7_9ccbcd86",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-09-13T17:14:50Z",
+      "side": 1,
+      "message": "optional: can this just be \n\n```\nsuspended_cv_.wait(reader_lock, [this]() {\n  return !(suspended_-\u003eload());\n});\n```\n\n(no extra variable just for the pointer)?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "f07ba935a6afddbd5f610d648ac583c209ac0e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ced8e01_5142d67b",
         "filename": "host/commands/secure_env/snapshot_control.h",
         "patchSetId": 3
