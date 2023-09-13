@@ -34,6 +34,24 @@
       "parentUuid": "80ecd5d1_403f4973",
       "revId": "5f3f20225d18bc9f9ff7a39dd596532053e0690d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340aea62_dd4e09b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1837411
+      },
+      "writtenOn": "2023-09-13T10:02:31Z",
+      "side": 1,
+      "message": "I have added the config file to the vendor APEX. This CL is not needed any more. I will abandon it. Please review these two CLs: https://android-review.git.corp.google.com/q/topic:%22297800630%22 .",
+      "parentUuid": "a4abca82_363efb25",
+      "revId": "5f3f20225d18bc9f9ff7a39dd596532053e0690d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
