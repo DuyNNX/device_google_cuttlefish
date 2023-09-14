@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8a005d5_55a7a6a6",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-09-14T14:06:33Z",
+      "side": 1,
+      "message": "Yep, that\u0027s also the question to Cody.\n\nHere\u0027s bit more details:\n\nLet me compare recent 4 CLs that had added 1 `hvc` per each. I\u0027ll only mention about `crosvm (x86)` / `qemu (x86)`, which we can easily verify self on cloudtop.\n\n- `hvc11` for keymint (aosp/2602505)\n  - `crosvm`: Both `PCI ID start` and `virtio ID start` are increased by `1`.\n  - `qemu`: Both `PCI ID start` and `virtio ID start` are increased by `1`.\n- `hvc12` for NFC (aosp/2666895, aosp/2727254)\n  - `crosvm`: Both `PCI ID start` and `virtio ID start` are increased by `2`.\n  - `qemu`: Both `PCI ID start` and `virtio ID start` are increased by `1`.\n- `hvc13` for sensor (aosp/2745456)\n  - `crosvm`: `PCI ID start` is increased by `1`, and `virtio ID start` is increased by `2`\n  - `qemu`: `PCI ID start` is increased by `1`, and `virtio ID start` is increased by `2`\n- `hvc14` for MCU (aosp/2740894 + this CL)\n  - `crosvm`: `PCI ID start` is increased by `1`, and `virtio ID start` is increased by `2`\n  - `qemu`: `PCI ID start` is increased by `1`, and `virtio ID start` is increased by `2`\n  \n\nGiven above, updating PCI / virtio ID seems arbitrary and I couldn\u0027t find a solid rule. I can still update the `genfs_contexts` based on the observation, but it doesn\u0027t seem like a good fit with the SELinux. SELinux policies should minimally allow what we want to do, but recent changes are written to address AVC denials.\n\nIf there\u0027s no solid rule for PCI / virtio ID, then I would propose to relax this condition because it only increases developers burden and does not increase any security.",
+      "parentUuid": "046bcd09_8c410403",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a1d9f3d_1312300c",
         "filename": "shared/sepolicy/vendor/genfs_contexts",
         "patchSetId": 2
