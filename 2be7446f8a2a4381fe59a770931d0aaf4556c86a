@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca92330c_5b5310dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-09-14T19:44:22Z",
+      "side": 1,
+      "message": "Preferably use aosp/2750737 instead if that fixes all the issues.",
+      "revId": "2be7446f8a2a4381fe59a770931d0aaf4556c86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
