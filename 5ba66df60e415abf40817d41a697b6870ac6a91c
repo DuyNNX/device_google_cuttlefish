@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99624089_b28863dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-14T21:51:21Z",
+      "side": 1,
+      "message": "Rust 1.72 landed and this should now build. Trying presubmit again. Marking this as resolved by now since the CL wasn\u0027t compiling before.",
+      "parentUuid": "b38c9271_cb139e6c",
+      "revId": "5ba66df60e415abf40817d41a697b6870ac6a91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ea5d2c6_c0042668",
