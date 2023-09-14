@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed13627b_dd6bc80b",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-14T21:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c40a6d10_98305ffa",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba3b242_74442c6f",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "If `Resume` fails, I\u0027m not sure if we still want to resume the second instance.\n\nFailure to resume could put the VM in an unknown/bad state as it might have already started some devices but not all, which could eventually lead to a crash.\n\nBut, as with Suspend, a refactor is necessary to get the status of the resume.",
       "parentUuid": "1ba3b242_74442c6f",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2016bfb6_8f3f4f2b",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-14T21:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb41ff6_a66e8a16",
       "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
