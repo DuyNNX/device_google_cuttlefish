@@ -39,6 +39,30 @@
       },
       "revId": "51e81ffb8191173f74433554c13435847f2f5e85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8cdda0_5d301edb",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-14T05:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a412fa0_7645bef2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "51e81ffb8191173f74433554c13435847f2f5e85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

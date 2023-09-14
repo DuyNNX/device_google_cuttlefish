@@ -418,6 +418,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b32d481_2dfec373",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-14T05:30:26Z",
+      "side": 1,
+      "message": "I see. Add ```RemoveSource``` and call it in ```Streamer::RemoveDisplay```. Check```local_recorder``` and ```Stop``` it in ```RemoveSource```. Thank you.",
+      "parentUuid": "54cf37f2_0e7011d3",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "15b5053d0f7ba6463ab1d9f536acf417794ebd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c310be_179e9a6f",
