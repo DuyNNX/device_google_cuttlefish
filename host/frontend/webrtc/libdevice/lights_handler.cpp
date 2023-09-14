@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "lights_observer.h"
+#include "lights_handler.h"
 
 #include <android-base/logging.h>
 #include <chrono>
@@ -24,7 +24,7 @@
 namespace cuttlefish {
 namespace webrtc_streaming {
 
-LightsObserver::LightsObserver(
+LightsHandler::LightsHandler(
     unsigned int port, unsigned int cid,
     std::function<bool(const Json::Value &)> lights_message_sender)
     : cid_(cid),
@@ -33,9 +33,9 @@ LightsObserver::LightsObserver(
       session_active_(false),
       message_sender_(lights_message_sender) {}
 
-LightsObserver::~LightsObserver() { Stop(); }
+LightsHandler::~LightsHandler() { Stop(); }
 
-bool LightsObserver::Start() {
+bool LightsHandler::Start() {
   if (connection_thread_.joinable()) {
     LOG(ERROR) << "Connection thread is already running.";
     return false;
@@ -63,7 +63,7 @@ bool LightsObserver::Start() {
   return true;
 }
 
-void LightsObserver::Stop() {
+void LightsHandler::Stop() {
   is_running_ = false;
   cvd_connection_.Disconnect();
 
@@ -73,7 +73,7 @@ void LightsObserver::Stop() {
   }
 }
 
-void LightsObserver::ReadServerMessages() {
+void LightsHandler::ReadServerMessages() {
   static constexpr auto kEventKey = "event";
   static constexpr auto kMessageStart = "VIRTUAL_DEVICE_START_LIGHTS_SESSION";
   static constexpr auto kMessageStop = "VIRTUAL_DEVICE_STOP_LIGHTS_SESSION";

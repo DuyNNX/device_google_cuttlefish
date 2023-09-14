@@ -47,14 +47,14 @@ struct Light {
   Type light_type;
 };
 
-class LightsObserver {
+class LightsHandler {
  public:
-  LightsObserver(unsigned int port, unsigned int cid,
-                 std::function<bool(const Json::Value&)> lights_message_sender);
-  ~LightsObserver();
+  LightsHandler(unsigned int port, unsigned int cid,
+                std::function<bool(const Json::Value&)> lights_message_sender);
+  ~LightsHandler();
 
-  LightsObserver(const LightsObserver& other) = delete;
-  LightsObserver& operator=(const LightsObserver& other) = delete;
+  LightsHandler(const LightsHandler& other) = delete;
+  LightsHandler& operator=(const LightsHandler& other) = delete;
 
   bool Start();
 
