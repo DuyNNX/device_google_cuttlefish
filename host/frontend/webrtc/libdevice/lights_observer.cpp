@@ -24,8 +24,14 @@
 namespace cuttlefish {
 namespace webrtc_streaming {
 
-LightsObserver::LightsObserver(unsigned int port, unsigned int cid)
-    : cid_(cid), port_(port), is_running_(false), session_active_(false) {}
+LightsObserver::LightsObserver(
+    unsigned int port, unsigned int cid,
+    std::function<bool(const Json::Value &)> lights_message_sender)
+    : cid_(cid),
+      port_(port),
+      is_running_(false),
+      session_active_(false),
+      message_sender_(lights_message_sender) {}
 
 LightsObserver::~LightsObserver() { Stop(); }
 
@@ -79,15 +85,8 @@ void LightsObserver::ReadServerMessages() {
     session_active_ = true;
   } else if (json_value[kEventKey] == kMessageStop) {
     session_active_ = false;
-  } else if (json_value[kEventKey] == kMessageUpdate) {
-    for (const auto& light : json_value["lights"]) {
-      const unsigned int id = light["id"].asUInt();
-      lights_state_[id] = Light{
-          .id = id,
-          .color = light["color"].asUInt(),
-          .light_type = Light::Type(light["light_type"].asUInt()),
-      };
-    }
+  } else if (json_value[kEventKey] == kMessageUpdate && session_active_) {
+    message_sender_(json_value);
   }
 }
 

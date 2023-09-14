@@ -23,6 +23,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include <json/json.h>
+
 namespace cuttlefish {
 namespace webrtc_streaming {
 
@@ -47,7 +49,8 @@ struct Light {
 
 class LightsObserver {
  public:
-  LightsObserver(unsigned int port, unsigned int cid);
+  LightsObserver(unsigned int port, unsigned int cid,
+                 std::function<bool(const Json::Value&)> lights_message_sender);
   ~LightsObserver();
 
   LightsObserver(const LightsObserver& other) = delete;
@@ -65,7 +68,7 @@ class LightsObserver {
   std::thread connection_thread_;
   std::atomic<bool> is_running_;
   std::atomic<bool> session_active_;
-  std::unordered_map<unsigned int, Light> lights_state_;
+  std::function<bool(const Json::Value&)> message_sender_;
 };
 
 }  // namespace webrtc_streaming

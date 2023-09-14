@@ -38,6 +38,7 @@
 #include "host/frontend/webrtc/gpx_locations_handler.h"
 #include "host/frontend/webrtc/kml_locations_handler.h"
 #include "host/frontend/webrtc/libdevice/camera_controller.h"
+#include "host/frontend/webrtc/libdevice/lights_observer.h"
 #include "host/frontend/webrtc/location_handler.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/input_connector/input_connector.h"
@@ -229,6 +230,19 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
     sensors_handler_->HandleMessage(x, y, z);
   }
 
+  void OnLightsChannelOpen(
+      std::function<bool(const Json::Value &)> lights_message_sender) override {
+    LOG(DEBUG) << "Lights channel open";
+    auto config = CuttlefishConfig::Get();
+    CHECK(config) << "Failed to get config";
+    auto instance = config->ForDefaultInstance();
+
+    lights_observer_.reset(new webrtc_streaming::LightsObserver(
+        instance.lights_server_port(), instance.vsock_guest_cid(),
+        lights_message_sender));
+    lights_observer_->Start();
+  }
+
   void OnLocationChannelOpen(std::function<bool(const uint8_t *, size_t)>
                                  location_message_sender) override {
     LOG(VERBOSE) << "Location channel open";
@@ -301,6 +315,7 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
   int kernel_log_subscription_id_ = -1;
   std::shared_ptr<webrtc_streaming::AdbHandler> adb_handler_;
   std::shared_ptr<webrtc_streaming::BluetoothHandler> bluetooth_handler_;
+  std::shared_ptr<webrtc_streaming::LightsObserver> lights_observer_;
   std::shared_ptr<webrtc_streaming::LocationHandler> location_handler_;
   std::shared_ptr<webrtc_streaming::KmlLocationsHandler> kml_locations_handler_;
   std::shared_ptr<webrtc_streaming::GpxLocationsHandler> gpx_locations_handler_;
