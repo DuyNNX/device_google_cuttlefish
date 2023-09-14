@@ -99,6 +99,7 @@ PRODUCT_PACKAGES += \
 # Additional packages
 PRODUCT_PACKAGES += \
     com.android.runtime \
+    libc.bootstrap \
     com.android.adbd \
     mdnsd \
 
