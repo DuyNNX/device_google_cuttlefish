@@ -16,6 +16,29 @@
       "message": "Hey Jorge, can I get a review here please? Matthew had approved this before from a Rust perspective but he is not an OWNER here I believe and the code changed a lot after your feedback. thanks",
       "revId": "c2f59628b550fdb58cda391a395b957c20fa7e41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9727e6d4_e63a9e25",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-14T23:41:59Z",
+      "side": 1,
+      "message": "nit:\n```\nif let Err(e) \u003d Self::send_buffer_with_length(...) {\n    error!(...)\n    break;\n}\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "c2f59628b550fdb58cda391a395b957c20fa7e41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
