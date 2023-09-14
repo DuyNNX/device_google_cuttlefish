@@ -28,16 +28,8 @@ ifneq ($(LOCAL_PREFER_VENDOR_APEX),true)
 endif
 endif
 
-#
-# Sensors
-#
-ifeq ($(LOCAL_SENSOR_PRODUCT_PACKAGE),)
-ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
-       LOCAL_SENSOR_PRODUCT_PACKAGE := com.android.hardware.sensors
-else
-       LOCAL_SENSOR_PRODUCT_PACKAGE := android.hardware.sensors-service.example
-endif
-endif
+PRODUCT_SOONG_NAMESPACES += device/google/cuttlefish/shared/sensors/multihal
+
 PRODUCT_PACKAGES += \
     $(LOCAL_SENSOR_PRODUCT_PACKAGE)
 
