@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013f5211_7c38da08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-09-14T01:24:29Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not capable of reviewing this CL. Invited Cody for proper review.",
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e29708_d2689ee3",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-09-14T01:24:29Z",
+      "side": 1,
+      "message": "Question to Cody:\n\nCould you confirm whether these values match with expectation?\n\nWhen I added a new hvc device I needed to increase `PCI ID start` and `virtio ID start` by 2 here. see: aosp/2727254\n\nHowever, now we need to update genfx_contexts for two more hvcs (sensors and MCU), but `PCI start` is only increased by `1`. Is it working as intended? Is there a rule for updating this file when a new hvc is added? If we can\u0027t update this file based on the rule, then we need to manually launch Cuttlefish on all possible platform and update accordingly.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1d9f3d_1312300c",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-09-14T01:24:29Z",
+      "side": 1,
+      "message": "Question: Did you verify the number with the QEMU?",
+      "range": {
+        "startLine": 99,
+        "startChar": 41,
+        "endLine": 99,
+        "endChar": 49
+      },
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
