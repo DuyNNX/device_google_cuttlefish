@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "046bcd09_8c410403",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-09-14T03:27:25Z",
+      "side": 1,
+      "message": "The sensors update was already merged in I5ad483b79a8139ef64a58db46fe8e950715de39e, so this change only updates for the MCU.",
+      "parentUuid": "53e29708_d2689ee3",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a1d9f3d_1312300c",
         "filename": "shared/sepolicy/vendor/genfs_contexts",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-14T01:24:29Z",
       "side": 1,
       "message": "Question: Did you verify the number with the QEMU?",
+      "range": {
+        "startLine": 99,
+        "startChar": 41,
+        "endLine": 99,
+        "endChar": 49
+      },
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621d709e_2f4322b0",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-09-14T03:27:25Z",
+      "side": 1,
+      "message": "No, I tried running with qemu under cloudtop and run into this issue: b/300216571",
+      "parentUuid": "7a1d9f3d_1312300c",
       "range": {
         "startLine": 99,
         "startChar": 41,
