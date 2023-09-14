@@ -140,6 +140,24 @@
       "parentUuid": "862f6b58_68fb2d15",
       "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589afda4_fd07287b",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-09-14T21:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6bf5e1_e67fbf1c",
+      "revId": "e0876c0b77999e198aec3df3c8fcbfcf469b6c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
