@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17e73393_0b8d9e69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T21:06:28Z",
+      "side": 1,
+      "message": "This class https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/libdevice/streamer.h\n\nIt\u0027s instantiated in the main function, one folder up.\n\nThe webrtc stuff is organized into a Streamer that creates and destroys client handlers as necessary every time something connects over webrtc. The client handlers have the data channel handlers since each webrtc connection will have its own set of data channels. Since you only have one lights HAL per device it should live in the Streamer and everytime a new data-channel-for-lights is available it should register itself with the LightsHandler in the streamer to receive updates. When the channel closes it should unregister. Finally, to ensure new webrtc clients show the same light state as already connected ones the LightsHandler should send a message with the current state every time a new data channel opens (which is why you need to cache it host side).",
+      "parentUuid": "e75629c6_2327218b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8562afe5_cc3f04e9",
         "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
         "patchSetId": 1
