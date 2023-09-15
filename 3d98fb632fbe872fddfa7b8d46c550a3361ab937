@@ -22,6 +22,30 @@
       },
       "revId": "3d98fb632fbe872fddfa7b8d46c550a3361ab937",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef1e2d5_e6b47eeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-15T20:23:09Z",
+      "side": 1,
+      "message": "Thanks, Jorge. I kind of share your view here and this is why I went with an Observer at first. The only reason I decided to send out this refactor was the fact that the data channels are all attached to \"handlers\" at the moment.\n\nLights are different in the sense that we don\u0027t change their values from the host side and rather only receive updates whenever they happen. It looks like just keep this as an Observer would be preferable for now? I\u0027d be ok to abandon this change if so.",
+      "parentUuid": "21a7b7de_358407a2",
+      "range": {
+        "startLine": 10,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "3d98fb632fbe872fddfa7b8d46c550a3361ab937",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
