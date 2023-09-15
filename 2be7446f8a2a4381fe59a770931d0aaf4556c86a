@@ -16,6 +16,24 @@
       "message": "Preferably use aosp/2750737 instead if that fixes all the issues.",
       "revId": "2be7446f8a2a4381fe59a770931d0aaf4556c86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6268d3_a877fa2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2023-09-15T07:57:01Z",
+      "side": 1,
+      "message": "For me, aosp/2750737 still doesn\u0027t fix all the issues with boot. I\u0027d say lets merge this to fix the target for now, and work on the proper fix in the meantime.",
+      "parentUuid": "ca92330c_5b5310dc",
+      "revId": "2be7446f8a2a4381fe59a770931d0aaf4556c86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
