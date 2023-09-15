@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd66af6_a15c802a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T19:04:36Z",
+      "side": 1,
+      "message": "Actually, you still want to store the state, probably in the lights_observer, but certainly in some host process:\nIt should support more than one webrtc connection.\nWhen a new connection is open the new webrtc client should receive the lights state so that all clients are consistent.",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0cde3e_a3ffd1a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T19:04:36Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a good idea:\n\nThere may be more than one webrtc connection, which means more than one data channel which would create more than one lights client. Even if the current implementation over vsockets can handle this, a vconsole implementation won\u0027t.\n\nThe data channel may not even be created if no webrtc client connects.\n\nThe lights client should be created by the streamer instead.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8562afe5_cc3f04e9",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T19:04:36Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment\u0027s message.",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
