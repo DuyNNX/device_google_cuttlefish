@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3072db_def826db",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-15T22:56:15Z",
+      "side": 1,
+      "message": "good point, thanks! Done",
+      "parentUuid": "58274cd6_32cbf6ba",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "d0138b7437d0f66fe8e2ab5d60ccbc9e951ae7e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611d0192_7ad6c170",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-15T22:21:58Z",
       "side": 1,
       "message": "nit:\n```\nauto it \u003d m.find(key);\nreturn it \u003d\u003d m.end()? std::optional\u003cV\u003e(): it-\u003esecond;\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "d0138b7437d0f66fe8e2ab5d60ccbc9e951ae7e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb5e9d0_e042d12b",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-15T22:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611d0192_7ad6c170",
       "range": {
         "startLine": 108,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a557112f_7b3ce59a",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-15T22:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd242ce8_0809020e",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 3
+      },
+      "revId": "d0138b7437d0f66fe8e2ab5d60ccbc9e951ae7e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a89e21b_8157fbfd",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-15T22:21:58Z",
       "side": 1,
       "message": "nit: `Result\u003cParseResult\u003e` doesn\u0027t sound right, maybe rename `ParseResult` and `ParsedTokens` (since you\u0027re naming the local variable in the other function `tokens`)",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "d0138b7437d0f66fe8e2ab5d60ccbc9e951ae7e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a6be74_2740183b",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-15T22:56:15Z",
+      "side": 1,
+      "message": "good call, used `Tokens` only.",
+      "parentUuid": "1a89e21b_8157fbfd",
       "range": {
         "startLine": 118,
         "startChar": 0,
