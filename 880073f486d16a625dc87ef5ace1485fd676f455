@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6089f04e_571ee4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-15T17:37:50Z",
+      "side": 1,
+      "message": "@jiewenlei@google.com should we abandon this revert since the culprit was found and is unrelated to these changes?",
+      "revId": "880073f486d16a625dc87ef5ace1485fd676f455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
