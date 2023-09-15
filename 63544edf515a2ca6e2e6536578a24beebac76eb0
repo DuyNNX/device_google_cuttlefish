@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15671d8c_6fd3feaf",
+        "filename": "shared/sensors/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-09-15T23:18:14Z",
+      "side": 1,
+      "message": "I think you need to add something like\n\ndevice/generic/goldfish/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf\n\nor wrap this into a prebuilt into your Android.bp",
+      "revId": "63544edf515a2ca6e2e6536578a24beebac76eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
