@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4ac701_4d87c1e8",
+        "filename": "host/commands/run_cvd/launch/wmediumd_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-15T00:55:12Z",
+      "side": 1,
+      "message": "i\u0027m not confident this is the \"right\" way to fix it. maybe we should be setting `config_.virtio_mac80211_hwsim()` to false when the config is generated instead?",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "9f081023741e45f4bb3144c190a167ade87eb670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
