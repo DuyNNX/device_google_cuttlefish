@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b524eb1_099bb81a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-15T02:31:27Z",
+      "side": 1,
+      "message": "This is true for `VsockServerConnection::Connect`, but there is no `Disconnect` call in `VsockClientConnection::Connect`. Should there be a `Disconnect` call in `VsockClientConnection` as well?",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "438c80cfe185bae581c477cae6b82556a5493942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ad0e594_cc8ae9be",
@@ -31,6 +54,29 @@
       "writtenOn": "2023-09-06T16:07:16Z",
       "side": 1,
       "message": "Tossing to someone that would make much better reviewer in this topic. Note that @adelva@google.com is, as I believe it, on a long vacation.",
+      "revId": "438c80cfe185bae581c477cae6b82556a5493942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ca79b7_9c986ea5",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-15T02:31:27Z",
+      "side": 1,
+      "message": "The problem with losing the `read_lock` and `write_lock` is running into platform-dependent behavior of [`close`](https://man7.org/linux/man-pages/man2/close.2.html).\n\n\u003e It is probably unwise to close file descriptors while they may be in use by system calls in other threads in the same process. Since a file descriptor may be reused, there are some obscure race conditions that may cause unintended side effects.\n\nIf I understand correctly, the intent here is to force the `read` and `write` calls to return. I can\u0027t tell from the man page of [shutdown](https://man7.org/linux/man-pages/man2/shutdown.2.html) if that will work, but for `close`:\n\n\u003e On Linux (and possibly some other systems), the behavior is different: the blocking I/O system call holds a reference to the underlying open file description, and this reference keeps the description open until the I/O system call completes.  (See [`open(2)`](https://man7.org/linux/man-pages/man2/open.2.html) for a discussion of open file descriptions.)  Thus, the blocking system call in the first thread may successfully complete after the `close()` in the second thread.\n\nInstead of creating another mutex, what do you think of changing the `read` and `write` code so it is reliably possible to interrupt? This would be possible by opening the socket file descriptors as `O_NONBLOCK`, then waiting on both the socket file descriptors and a new [`eventfd`](https://man7.org/linux/man-pages/man2/eventfd.2.html) with [select](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_select.h;drc\u003dc3a522a5b0eed647e85141953d4ede61fc9755f1)/[poll](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d150;drc\u003d3333a5df8c027518fcb44f49d7ec10c3bc28c168)/[epoll](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/epoll.h;drc\u003d0ce01ec59c14f2ab8ee7bde858b674e5a7db5633). The code that needs to interrupt it can write a message to the `eventfd` to force a return from the `select` call. The `Read` and `Write` calls should then probably check `is_connected_` after acquiring the mutex to avoid a queue of callers blocked on the same mutex getting stuck. At that point, the combination of `read_mutex_` and `write_mutex_` can still be used safely to close the file descriptor.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 15
+      },
       "revId": "438c80cfe185bae581c477cae6b82556a5493942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
