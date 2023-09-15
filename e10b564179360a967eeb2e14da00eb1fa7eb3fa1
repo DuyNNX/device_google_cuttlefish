@@ -467,6 +467,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca20b7a_2baf7038",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-15T21:26:46Z",
+      "side": 1,
+      "message": "This will work now on top of aosp/2742053 which does the parsing.",
+      "parentUuid": "e0415f61_de04e7fc",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 24
+      },
+      "revId": "e10b564179360a967eeb2e14da00eb1fa7eb3fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5c8797_2177ae01",
