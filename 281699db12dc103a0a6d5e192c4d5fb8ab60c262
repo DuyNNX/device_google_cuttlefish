@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58175810_19e5d19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-15T22:36:43Z",
+      "side": 1,
+      "message": "resume",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e22b61c7_e4b323d6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,29 @@
       "writtenOn": "2023-09-15T22:01:45Z",
       "side": 1,
       "message": "@kwstephenkim@google.com do you have any better ideas for how to do this?\n\nWe must not be sending SIGTSTP to the crosvm process, but I don\u0027t understand how we make that decision. Maybe can use the same trick for this.",
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1d41f4_e316fd28",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-15T22:36:43Z",
+      "side": 1,
+      "message": "at what point would we want to make the suspend behavior an attribute on the entry object?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 5
+      },
       "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
