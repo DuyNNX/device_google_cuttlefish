@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58274cd6_32cbf6ba",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-15T22:09:42Z",
+      "side": 1,
+      "message": "NIT: `static` keyword is redundant because the variables are declared within an anonymous namespace.\n\nThey already have [internal linkage since C++ 11](https://en.cppreference.com/w/cpp/language/storage_duration) (see last block under Linkage \u003e Internal linkage section) and a [static storage duration](https://en.cppreference.com/w/cpp/language/storage_duration) (see \"static\" block under Storage duration section)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "d0138b7437d0f66fe8e2ab5d60ccbc9e951ae7e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
