@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccab231a_096275db",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T05:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2b7ada_c504eb9e",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd1b9f5a_79fe5edd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-14T16:49:03Z",
       "side": 1,
       "message": "What happens if a source is added while recording is happening? The new display should be recorded too IMO.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beea5cf_da0dc51d",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T05:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1b9f5a_79fe5edd",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026dc882_4187aca9",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T05:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3353bdf1_d27d6dab",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c5a1741_1927c156",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9526e21_a4c25a7f",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T05:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5a1741_1927c156",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a653121_86186c79",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-14T16:49:03Z",
       "side": 1,
       "message": "Clear the `local_recorders_` map at the end of `Stop` instead of this.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6cb20c_6be47240",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T05:03:14Z",
+      "side": 1,
+      "message": "I\u0027ve tried that but it caused segment fault.",
+      "parentUuid": "0a653121_86186c79",
       "range": {
         "startLine": 90,
         "startChar": 2,
