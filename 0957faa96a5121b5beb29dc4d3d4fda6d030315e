@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b10ce0b_0a7ba7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-09-15T09:54:04Z",
+      "side": 1,
+      "message": "IR HAL APEX contains permission(feature) XML and implementation of consumerir.default.",
+      "revId": "0957faa96a5121b5beb29dc4d3d4fda6d030315e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
