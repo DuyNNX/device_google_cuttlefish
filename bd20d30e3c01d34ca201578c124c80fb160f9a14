@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1758eec6_8858dfe9",
+        "filename": "build/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T22:47:18Z",
+      "side": 1,
+      "message": "Why not put the css file next to the other css files under `host/frontend/webrtc/html_client/`?\nI think we should recommend these files to be there, under a `custom` directory, and have names like `\u003ctarget\u003e.css`, for example `phone.css`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "bd20d30e3c01d34ca201578c124c80fb160f9a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c543cb_cbd6d0f8",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T22:47:18Z",
+      "side": 1,
+      "message": "This causes an error in the client when the file is not specified. While it\u0027s not fatal it\u0027s still best to avoid it.\nAdd an empty custom.css file to be used when one is not provided in the mk file.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "bd20d30e3c01d34ca201578c124c80fb160f9a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
