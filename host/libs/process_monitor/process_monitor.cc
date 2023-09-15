@@ -207,10 +207,13 @@ Result<void> ProcessMonitor::SuspendHostProcessesImpl() {
     auto prog_name = android::base::Basename(entry.cmd->Executable());
     auto process_restart_bin =
         android::base::Basename(ProcessRestarterBinary());
-    if (process_restart_bin == prog_name) {
-      CF_EXPECT(entry.proc->SendSignal(SIGTSTP));
-    } else {
-      CF_EXPECT(entry.proc->SendSignalToGroup(SIGTSTP));
+    // Don't stop log_tee, we want to continue processing logs while suspended.
+    if (prog_name != "log_tee") {
+      if (process_restart_bin == prog_name) {
+        CF_EXPECT(entry.proc->SendSignal(SIGTSTP));
+      } else {
+        CF_EXPECT(entry.proc->SendSignalToGroup(SIGTSTP));
+      }
     }
   }
   using process_monitor_impl::ChildToParentResponse;
