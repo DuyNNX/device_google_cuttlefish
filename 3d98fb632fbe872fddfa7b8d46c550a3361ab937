@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a7b7de_358407a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-15T18:51:15Z",
+      "side": 1,
+      "message": "We actually have both handlers and observers. My (very personal and likely not shared with the rest of the team) view on the matter is:\n- an observer is an implementation of the Observer/Listener pattern, IOW it reacts to events initiated on the observed element.\n- a handler drives the element, usually reacting to events from it, but also actively modifying it or passing messages to it.",
+      "range": {
+        "startLine": 10,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "3d98fb632fbe872fddfa7b8d46c550a3361ab937",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
