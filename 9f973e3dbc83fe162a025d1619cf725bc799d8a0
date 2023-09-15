@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f7c3bc_1631b6ca",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T06:28:31Z",
+      "side": 1,
+      "message": "Sorry, do you mean we can just use ```WebrtcRecorder``` itself without ```WebRtcRecorderImpl``` and only bind the ```WebrtcRecorder``` ?\nThanks.",
+      "parentUuid": "318fff21_13ce4806",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b82bd0ec_68ba7f75",
         "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I see, it probably expects you to use exceptions since it\u0027s based on the java implementation...\nI guess making it return `void` and using `CHECK` is the simplest choice then.",
       "parentUuid": "93dd9135_0c0fefd1",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fa6405_205ca047",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-15T06:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32eaa7b_ad2f2f49",
       "range": {
         "startLine": 32,
         "startChar": 32,
