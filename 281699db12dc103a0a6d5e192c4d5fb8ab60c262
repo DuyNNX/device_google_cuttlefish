@@ -41,6 +41,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d2ee01_d05a9493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-17T22:08:23Z",
+      "side": 1,
+      "message": "For now, we aren\u0027t sending the signal to crosvm. But it\u0027s hacky and not a long term solution in my opinion. `crosvm` is supposed to run within `ProcessRestarterBinary()`. And, the process restarter installs a signal handler that effectively stop the `SIGTSTP` propagated (it\u0027s ignored).",
+      "parentUuid": "e22b61c7_e4b323d6",
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc9c0f3_4a7059d2",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-17T22:08:23Z",
+      "side": 1,
+      "message": "nit: I guess.. wouldn\u0027t it be better to read if:\n\n```\n if (prog_name \u003d\u003d \"log_tee\") {\n   // do something\n   continue;\n }\n if (prog_name \u003d\u003d process_restart_bin) {\n   // do another\n   continue;\n }\n // send SIGTSTP to the entire process group\n```",
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1d41f4_e316fd28",
@@ -54,6 +89,30 @@
       "writtenOn": "2023-09-15T22:36:43Z",
       "side": 1,
       "message": "at what point would we want to make the suspend behavior an attribute on the entry object?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce003001_9aba39c6",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-17T22:08:23Z",
+      "side": 1,
+      "message": "We have effectively three that `suspend` works differently. If there\u0027s one more, I will take a look at what it takes us to make the change.",
+      "parentUuid": "db1d41f4_e316fd28",
       "range": {
         "startLine": 210,
         "startChar": 0,
