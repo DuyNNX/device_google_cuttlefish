@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246f3b40_6931d88c",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-18T04:20:47Z",
+      "side": 1,
+      "message": "Sorry, I forgot to upload the change.",
+      "parentUuid": "99a2a220_dde3d19b",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd1b9f5a_79fe5edd",
@@ -237,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6d9812_d7f53e58",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-18T04:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "528a43ab_7ec4b3cc",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a653121_86186c79",
@@ -298,6 +346,30 @@
       "side": 1,
       "message": "The fact that doing that in stop causes segmentation fault but not here makes me suspect it\u0027s a race condition.\n\nThe local recorders have a thread, that is joined on `Stop()`, if the local recorder is destroyed without stopping it first it could cause the segmentation fault. My suggestion is to clear the `local_recorders_` map **after** stopping them all, do you see the error in that case too?",
       "parentUuid": "ab6cb20c_6be47240",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d961fb7d_df01bdf4",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-18T04:20:47Z",
+      "side": 1,
+      "message": "I removed ```local_recorders_.erase()``` in ```Start()``` process and add ```local_recorders_.clear()``` at the end of ```Stop()``` process. This make it works without any segment fault error. Thank you.",
+      "parentUuid": "4db8edba_5c6eabe5",
       "range": {
         "startLine": 90,
         "startChar": 2,
