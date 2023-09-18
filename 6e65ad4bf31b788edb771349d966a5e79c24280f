@@ -16,6 +16,24 @@
       "message": "should there be a GKI config change too?",
       "revId": "6e65ad4bf31b788edb771349d966a5e79c24280f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1782bb94_8ff6c789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2023-09-18T21:08:28Z",
+      "side": 1,
+      "message": "The RISC-V kernel doesn\u0027t have a config for this. The 64-bit kernel always enables Sv57/Sv48 if the hardware supports it, otherwise it defaults to Sv39:\nhttps://elixir.bootlin.com/linux/v6.6-rc2/source/arch/riscv/mm/init.c#L765",
+      "parentUuid": "a9b2ed4c_67ff2346",
+      "revId": "6e65ad4bf31b788edb771349d966a5e79c24280f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
