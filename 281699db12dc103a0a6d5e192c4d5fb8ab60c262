@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff03e17_ce683567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-18T20:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58175810_19e5d19e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22b61c7_e4b323d6",
@@ -59,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1055ee67_a59cb5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-18T20:46:07Z",
+      "side": 1,
+      "message": "Where is the signal handler installed? In https://r.android.com/2629770, I see the flag was added, but nothing reads the flag value as far as I can tell.\n\nI\u0027d guess it is working as expected because we use `kill` instead of `killpg` for the `ProcessRestarterBinary()` process. I\u0027m not sure if there is any signal propagation in unix, so you only need a `SIGTSTP` signal handler in a process if you want to keep that specific process from be stopped.",
+      "parentUuid": "e0d2ee01_d05a9493",
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dc9c0f3_4a7059d2",
@@ -72,6 +114,24 @@
       "writtenOn": "2023-09-17T22:08:23Z",
       "side": 1,
       "message": "nit: I guess.. wouldn\u0027t it be better to read if:\n\n```\n if (prog_name \u003d\u003d \"log_tee\") {\n   // do something\n   continue;\n }\n if (prog_name \u003d\u003d process_restart_bin) {\n   // do another\n   continue;\n }\n // send SIGTSTP to the entire process group\n```",
+      "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f2888a_ab4087d0",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-18T20:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc9c0f3_4a7059d2",
       "revId": "281699db12dc103a0a6d5e192c4d5fb8ab60c262",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
