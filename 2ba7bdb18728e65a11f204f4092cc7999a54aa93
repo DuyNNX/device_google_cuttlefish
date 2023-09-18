@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ebe140_184e3817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2023-09-18T08:09:06Z",
+      "side": 1,
+      "message": "Thanks a lot, Cole, this fixes it for real. I\u0027ve tested it as well by launching Minidroid with Cuttlefish.",
+      "revId": "2ba7bdb18728e65a11f204f4092cc7999a54aa93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
