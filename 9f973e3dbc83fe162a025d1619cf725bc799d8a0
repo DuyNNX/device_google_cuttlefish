@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0342d8_7ca1f9e7",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-18T10:29:47Z",
+      "side": 1,
+      "message": "Thanks, I bind the pure ```webrtc_recorder``` in ```main``` and remove the ```WebRtcRecorderImpl```.",
+      "parentUuid": "2e237bf5_c70b9a8d",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "9f973e3dbc83fe162a025d1619cf725bc799d8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b82bd0ec_68ba7f75",
