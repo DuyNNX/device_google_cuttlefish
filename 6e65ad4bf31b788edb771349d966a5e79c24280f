@@ -34,6 +34,24 @@
       "parentUuid": "a9b2ed4c_67ff2346",
       "revId": "6e65ad4bf31b788edb771349d966a5e79c24280f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48dc7a26_57aed8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-09-18T21:11:07Z",
+      "side": 1,
+      "message": "ah, now i understand your earlier \"but we probably don\u0027t need to worry about Sv57 Android devices yet\" comment... \"because otherwise we would have to change bionic, since the kernel will just pass this straight on\".",
+      "parentUuid": "1782bb94_8ff6c789",
+      "revId": "6e65ad4bf31b788edb771349d966a5e79c24280f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
