@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb85647_a1248e46",
+        "filename": "host/commands/secure_env/rust/tpm.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-09-18T06:54:56Z",
+      "side": 1,
+      "message": "The `TpmResourceManager` contains an `ESYS_CONTEXT*` which relates to use of the TPM -- are we sure that\u0027s safe to move between threads?  (I suspect it is, but it would be good to be sure.)",
+      "revId": "a73f197b479141aa3af8fb304a1695dda9203ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
