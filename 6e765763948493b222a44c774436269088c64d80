@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd1b35a_1b6ddca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-09-18T20:37:47Z",
+      "side": 1,
+      "message": "AOSP version of: 24681483",
+      "revId": "6e765763948493b222a44c774436269088c64d80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
