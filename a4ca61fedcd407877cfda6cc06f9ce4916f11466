@@ -378,6 +378,30 @@
       },
       "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e05756_7b344d1c",
+        "filename": "host/frontend/webrtc/libdevice/recording_manager.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-18T17:20:53Z",
+      "side": 1,
+      "message": "This is a problem with the `LocalRecorder`, which you didn\u0027t introduce. However, to avoid some pain in the future, could you please add a line like this in the destructor of `LocalRecorder::Display`:\n```\nCHECK(!encoder_running_) \u003c\u003c \"LocalRecorder::Display destroyed before calling Stop()\";\n```\nThat class expects `Stop()` to be called, so it might as well enforce it.",
+      "parentUuid": "d961fb7d_df01bdf4",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "a4ca61fedcd407877cfda6cc06f9ce4916f11466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

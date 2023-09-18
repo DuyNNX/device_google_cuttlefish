@@ -16,6 +16,23 @@
       "message": "Thank you.",
       "revId": "21e3a8de9c5427abd7b4c55f139edc411befc561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e632a1a9_c8739c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-18T17:20:53Z",
+      "side": 1,
+      "message": "This LGTM, but I want to give Cody a chance to take another look since he had some comments of his own.",
+      "revId": "21e3a8de9c5427abd7b4c55f139edc411befc561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
