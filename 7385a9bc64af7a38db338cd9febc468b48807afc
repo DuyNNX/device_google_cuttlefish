@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1164b260_8c674032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-09-18T06:37:30Z",
+      "side": 1,
+      "message": "A gentle ping.\n\nThe bug which caused the revert of this topic is fixed in aosp/2752413.",
+      "revId": "7385a9bc64af7a38db338cd9febc468b48807afc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
