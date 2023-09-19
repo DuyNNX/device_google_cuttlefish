@@ -408,7 +408,7 @@ PRODUCT_PACKAGES += \
 # Lights
 #
 PRODUCT_PACKAGES += \
-    com.google.cf.light \
+    android.hardware.lights-service.cuttlefish \
 
 #
 # KeyMint HAL
