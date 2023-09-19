@@ -34,6 +34,24 @@
       "parentUuid": "1fb85647_a1248e46",
       "revId": "a73f197b479141aa3af8fb304a1695dda9203ca2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74c1263_a4fc443e",
+        "filename": "host/commands/secure_env/rust/tpm.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-09-19T05:56:42Z",
+      "side": 1,
+      "message": "Thanks for checking.",
+      "parentUuid": "ab1c1fa5_b298c283",
+      "revId": "a73f197b479141aa3af8fb304a1695dda9203ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
