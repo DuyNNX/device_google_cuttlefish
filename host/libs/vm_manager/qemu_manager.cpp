@@ -469,7 +469,9 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
     }
 
     qemu_cmd.AddParameter(gpu_device, ",id=gpu0",
-                          ",xres=", display_config.width,
+                          // DO NOT SUBMIT: Test
+                          // TODO: set the bus explicitly??
+                          ",addr=01.0", ",xres=", display_config.width,
                           ",yres=", display_config.height);
   }
 
