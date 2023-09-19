@@ -474,7 +474,7 @@ PRODUCT_PACKAGES += \
 
 # Memtrack HAL
 PRODUCT_PACKAGES += \
-    com.android.hardware.memtrack
+    android.hardware.memtrack-service.example
 
 # Fastboot HAL & fastbootd
 PRODUCT_PACKAGES += \
