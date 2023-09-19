@@ -16,6 +16,24 @@
       "message": "The `TpmResourceManager` contains an `ESYS_CONTEXT*` which relates to use of the TPM -- are we sure that\u0027s safe to move between threads?  (I suspect it is, but it would be good to be sure.)",
       "revId": "a73f197b479141aa3af8fb304a1695dda9203ca2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1c1fa5_b298c283",
+        "filename": "host/commands/secure_env/rust/tpm.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1942645
+      },
+      "writtenOn": "2023-09-19T04:45:23Z",
+      "side": 1,
+      "message": "When looking at `TpmResourceManager` on  https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/secure_env/tpm_resource_manager.h;l\u003d61 it has a mutex as one of its fields, so was assuming from there that it was intended to be used on more than 1 thread. Also if I understood correctly this function: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/secure_env/secure_env_not_windows_main.cpp;l\u003d226 `TpmResourceManager`is put on different threads there.\nI also took a look at `ESYS_CONTEXT` under https://cs.android.com/android/platform/superproject/main/+/main:external/tpm2-tss/src/tss2-esys/esys_int.h;l\u003d148 and I don\u0027t see any field that would break on different threads.",
+      "parentUuid": "1fb85647_a1248e46",
+      "revId": "a73f197b479141aa3af8fb304a1695dda9203ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
