@@ -70,6 +70,30 @@
       },
       "revId": "3d98fb632fbe872fddfa7b8d46c550a3361ab937",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89b5a8b_9ee1d102",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-09-19T17:54:19Z",
+      "side": 1,
+      "message": "I will abandon this and keep it as LightsObserver. Thanks!",
+      "parentUuid": "b8a833b9_ab3af6d1",
+      "range": {
+        "startLine": 10,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "3d98fb632fbe872fddfa7b8d46c550a3361ab937",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
