@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8407f0_cadaa62d",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-19T21:26:45Z",
+      "side": 1,
+      "message": "maybe move this into `HandleCommand` for symmetry with `HandleCvdCommand`",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "efaf355633018620da1c89c80ae2be889f3ff3ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
