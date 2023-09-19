@@ -64,6 +64,14 @@
 # virtio-net
 /sys/devices/(.*/)?pci0000:00/0000:00:[0-9a-fA-F]{2}\.0/virtio[0-9]+/net(/.*)? u:object_r:sysfs_net:s0
 
+# virtio-gpu
+# VMM is configured to always assign the GPU to PCI address 00:01.0 (if present).
+/sys/devices/(.*/)?pci0000:00/0000:00:01.0/device(/.*)?           u:object_r:sysfs_gpu:s0
+/sys/devices/(.*/)?pci0000:00/0000:00:01.0/subsystem_device(/.*)? u:object_r:sysfs_gpu:s0
+/sys/devices/(.*/)?pci0000:00/0000:00:01.0/subsystem_vendor(/.*)? u:object_r:sysfs_gpu:s0
+/sys/devices/(.*/)?pci0000:00/0000:00:01.0/uevent(/.*)?           u:object_r:sysfs_gpu:s0
+/sys/devices/(.*/)?pci0000:00/0000:00:01.0/vendor(/.*)?           u:object_r:sysfs_gpu:s0
+
 #############################
 # Vendor files
 #
