@@ -489,7 +489,7 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
       }
     }
 
-    qemu_cmd.AddParameter(gpu_device, ",id=gpu0",
+    qemu_cmd.AddParameter(gpu_device, ",id=gpu0", ",addr=02.0",
                           ",xres=", display_config.width,
                           ",yres=", display_config.height);
   }
