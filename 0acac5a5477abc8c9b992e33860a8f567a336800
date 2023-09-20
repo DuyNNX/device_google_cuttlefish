@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76457846_b3070fa3",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-20T21:12:01Z",
+      "side": 1,
+      "message": "NIT: \n`if (load_flags.base_dir.empty()) {`",
+      "revId": "0acac5a5477abc8c9b992e33860a8f567a336800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6299d89_5c8b2be6",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 1
