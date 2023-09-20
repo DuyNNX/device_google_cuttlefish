@@ -1,0 +1,138 @@
+//
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include "build_string.h"
+
+#include <cstddef>
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <variant>
+
+#include <android-base/parseint.h>
+#include <android-base/strings.h>
+
+#include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/result.h"
+
+namespace cuttlefish {
+
+namespace {
+
+Result<BuildString> ParseDeviceBuildString(const std::string& build_string) {
+  std::size_t slash_pos = build_string.find('/');
+  std::string id_or_branch = build_string.substr(0, slash_pos);
+  std::optional<std::string> target;
+  if (slash_pos != std::string::npos) {
+    std::size_t next_slash_pos = build_string.find('/', slash_pos + 1);
+    CF_EXPECTF(next_slash_pos == std::string::npos,
+               "Build string argument cannot have more than one '/'.  Found at "
+               "positions {},{}.",
+               slash_pos, next_slash_pos);
+    target = build_string.substr(slash_pos + 1);
+  }
+  uintmax_t id;
+  if (android::base::ParseUint(id_or_branch, &id)) {
+    return IdBuildString{.build_id = id_or_branch, .target = target};
+  } else {
+    return BranchBuildString{.branch = id_or_branch, .target = target};
+  }
+}
+
+Result<DirectoryBuildString> ParseDirectoryBuildString(
+    const std::string& build_string) {
+  DirectoryBuildString result;
+  std::vector<std::string> split = android::base::Split(build_string, ":");
+  result.target = split.back();
+  split.pop_back();
+  CF_EXPECT(
+      !split.empty(),
+      "No paths given for directory build string, must provide at least one");
+  result.paths = std::move(split);
+  return result;
+}
+
+}  // namespace
+
+std::ostream& operator<<(std::ostream& out, const IdBuildString& build_string) {
+  return out << "(build_id=\"" << build_string.build_id << "\", target=\""
+             << build_string.target.value_or("") << "\")";
+}
+
+std::ostream& operator<<(std::ostream& out,
+                         const BranchBuildString& build_string) {
+  return out << "(branch=\"" << build_string.branch << "\", target=\""
+             << build_string.target.value_or("") << "\")";
+}
+
+std::ostream& operator<<(std::ostream& out,
+                         const DirectoryBuildString& build_string) {
+  auto paths = android::base::Join(build_string.paths, ":");
+  return out << "(paths=\"" << paths << "\", target=\"" << build_string.target
+             << "\")";
+}
+
+std::ostream& operator<<(std::ostream& out, const BuildString& build_string) {
+  std::visit([&out](auto&& arg) { out << arg; }, build_string);
+  return out;
+}
+
+Result<BuildString> ParseBuildString(const std::string& build_string) {
+  CF_EXPECT(!build_string.empty(), "The given build string cannot be empty");
+  if (build_string.find(':') != std::string::npos) {
+    return ParseDirectoryBuildString(build_string);
+  } else {
+    return ParseDeviceBuildString(build_string);
+  }
+}
+
+Flag GflagsCompatFlag(const std::string& name,
+                      std::vector<std::optional<BuildString>>& value) {
+  return GflagsCompatFlag(name)
+      .Getter([&value]() {
+        // TODO CJR: consider if there is a better wa to do this implementation
+        std::stringstream result;
+        int i = 0;
+        for (const auto& elem : value) {
+          if (i > 0) {
+            result << ",";
+          }
+          if (elem) {
+            result << *elem;
+          }
+          ++i;
+        }
+        return result.str();
+      })
+      .Setter([&value](const FlagMatch& match) -> Result<void> {
+        if (match.value.empty()) {
+          value.clear();
+          return {};
+        }
+        std::vector<std::string> str_vals =
+            android::base::Split(match.value, ",");
+        value.clear();
+        for (const auto& str_val : str_vals) {
+          if (str_val.empty()) {
+            value.emplace_back(std::nullopt);
+          } else {
+            value.emplace_back(CF_EXPECT(ParseBuildString(str_val)));
+          }
+        }
+        return {};
+      });
+}
+
+}  // namespace cuttlefish
