@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d54824a_c24ed7df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-20T23:29:04Z",
+      "side": 1,
+      "message": "This is a bit ugly. Open to alternative ideas.\n\nInstead of a generic \"process_restarter\", I think it might be cleaner to have a crosvm specific monitor process (or even just a thread, but that probably isn\u0027t compatible with the current top level monitor loop).",
+      "revId": "18eaeaf6e92f3ddca9696d433e990af9dcf9dd53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
