@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebfec2b_0dcb632e",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-20T16:52:35Z",
+      "side": 1,
+      "message": "conflict has to do with this line. Can we move the .install up a few lines?",
+      "range": {
+        "startLine": 162,
+        "startChar": 15,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "8ec229896dcd23ade2621be615d666bb6643acc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
