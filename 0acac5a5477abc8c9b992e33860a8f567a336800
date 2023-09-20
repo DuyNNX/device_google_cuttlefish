@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6299d89_5c8b2be6",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-20T20:18:31Z",
+      "side": 1,
+      "message": "nit: suggest to group the `MakeAbsolute` calls into a for loop to have this logic concentrated into one place.\n\n\n```\nfor (auto e : {\u0026load_flags.base_dir, \u0026load_flags.config_path}) {\n  MakeAbsolute(*e, working_directory);\n}\n```",
+      "revId": "0acac5a5477abc8c9b992e33860a8f567a336800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
