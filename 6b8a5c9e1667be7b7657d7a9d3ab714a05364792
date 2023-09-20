@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t using a timestamp prefix for the artifacts directory `/tmp/cvd/\u003cuid\u003e/\u003ctimestamp\u003e/artifacts` be a regression towards a future \"reuse of artifacts\"?",
       "revId": "6b8a5c9e1667be7b7657d7a9d3ab714a05364792",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c54c0e_7f19c2a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-20T16:56:50Z",
+      "side": 1,
+      "message": "It\u0027s not a regression because that\u0027s the current state of affairs: Artifacts are already stored in a directory with \u003ctimestamp\u003e in the path. As I tried to explain in the commit message, I\u0027m only changing:\n```\n/.../\u003ctimestamp\u003e/X\n/.../\u003ctimestamp\u003e_home/y\n```\ninto\n```\n/.../\u003ctimestamp\u003e/artifacts/X\n/.../\u003ctimestamp\u003e/home/Y\n```",
+      "parentUuid": "3b187969_1d0a58b9",
+      "revId": "6b8a5c9e1667be7b7657d7a9d3ab714a05364792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
