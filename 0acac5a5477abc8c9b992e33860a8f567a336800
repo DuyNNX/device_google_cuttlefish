@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0dec82_5e0f9f7a",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-09-20T21:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76457846_b3070fa3",
+      "revId": "0acac5a5477abc8c9b992e33860a8f567a336800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6299d89_5c8b2be6",
