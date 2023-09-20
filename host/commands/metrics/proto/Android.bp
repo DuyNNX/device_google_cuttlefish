@@ -25,6 +25,9 @@ cc_library_shared {
         "cf_metrics_event.proto",
         "clientanalytics.proto",
         "common.proto",
+        "descriptor.proto",
+        "retention_annotations.proto",
+        "semantic_annotations.proto",
     ],
 
     shared_libs: [

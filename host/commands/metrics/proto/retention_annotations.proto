@@ -1,0 +1,107 @@
+// Retention annotations to specify how long a field is needed.  Data stores
+// may delete data after this time, to reduce storage costs.
+syntax = "proto2";
+
+package datapol;
+
+// ==========================================================================
+// Retention tags indicate the minimum desired retention for a field in
+// a proto buffer.
+// The actual retention will be dependent on the following:
+// 1. Data store policies
+//  a) Privacy policy
+//    Privacy policy defines how long sensitive user data is kept in the
+//    data store. If a sensitive data field is annotated with a retention tag
+//    and if it conflicts with the privacy policy, then privacy policy
+//    overrides the retention tag. So the minimum of the two times
+//    will prevail.
+//
+//  b) Retention Policy
+//    The data store defines the policy based on the retention tags and
+//    specifies for each of the tags how long the data is kept and what
+//    the default policy is. The retention policy guarantees that the minimum
+//    retention will be what the retention tag specifies. If a data store
+//    supports fewer retention levels, then the remaining tags will be mapped
+//    to other retention tags while guaranteeing the minimum desired retention.
+//
+//    For example, for logs the default policy is RT_ARCHIVAL unless
+//    the individual field has a retention annotation that overrides this.
+//
+//    Similarly, other data stores may have retention policies and define
+//    what each tag correspond to.
+//
+// 2. Product team policy
+//    If a data store doesn't define a policy and doesn't enforce
+//    how long the data is kept, each product team may define what the policy
+//    is including what each retention tag means for their data.
+// ==========================================================================
+
+// go/log-retention-annotations has the updated documentation on which fields
+// are scrubbed in Sawmill.
+// go/log-retention-annotations#adww describes how to set a maximum retention
+// in Personal Logs, if we need to remove a field for compliance purposes.
+
+// LINT.IfChange
+enum RetentionTag {
+  // This is the default and should never be used directly to annotate.
+  // The actual retention for the default is dependent on specific
+  // policy for each data store.
+  RT_DEFAULT = 0;
+
+  // The following types define various retention time frames. These
+  // indicate approximate time frames and not exact retention times.
+  // The actual retention time will be dependent on the data store
+  // policy or individual product team's policy.
+  // The value of each enum should be chosen such that
+  //   value of RT_X < value of RT_Y, if X represents time interval < Y.
+  //   (the exception being RT_DEFAULT which does not really represent
+  //   any interval).
+
+  // Minimum desired retention time of 0 days. Intended usage is to denote when
+  // a field has no readers. For more details see go/ttl-0-motivation.
+  RT_OBSOLETE = 1;
+
+  // Minimum desired retention time of one week.
+  RT_WEEK = 10;
+  // Minimum desired retention time of one month.
+  RT_MONTH = 20;
+  // Minimum desired retention time of 5 weeks.
+  RT_5_WEEKS = 21;
+  // Minimum desired retention time of one quarter.
+  RT_QUARTER = 30;
+  // Minimum desired retention time of half-a-year.
+  RT_HALF_A_YEAR = 40;
+  // Minimum desired retention time of one year.
+  RT_YEAR = 50;
+  // Minimum desired retention time of 16 months.
+  RT_16_MONTHS = 58;
+  // Minimum desired retention time of 1.5 years.  This tag is not scrubbed by
+  // any storage system.
+  RT_YEAR_AND_A_HALF = 60;
+  // Minimum desired retention time of 2 years.  This tag is not scrubbed by
+  // any storage system.
+  RT_2_YEARS = 70;
+  // Minimum desired retention time of 3 years.  This tag is not scrubbed by
+  // any storage system.
+  RT_3_YEARS = 80;
+
+  // The field will be kept in the data store up to the maximum allowed time.
+  RT_ARCHIVAL = 1000;
+}
+// LINT.ThenChange(//depot/google3/logs/docs/data-shepherds/docs/start-here-logs-privacy/g3doc/retention-annotations.md)
+
+message RetentionSpec {
+  // Data retention time.
+  optional RetentionTag desired_retention = 1 [default = RT_DEFAULT];
+
+  // Context indicates when the above retention tag applies to the annotated
+  // field. This is included to enable support for the same protocol buffer
+  // to be used in different contexts and to allow the flexibility to have
+  // a different retention for a field in different contexts. The context
+  // should start with the name identifying the data store followed by data
+  // store specific context information.
+  //
+  // For Logs the context includes the logsource and logtype, and this would
+  // look like "/sawmill/<logsource>:<logtype>".
+  optional string context = 2 [default = "*"];
+}
