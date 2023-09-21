@@ -14,6 +14,7 @@
 // limitations under the License.
 
 #include <gflags/gflags.h>
+#include <iostream>
 
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/metrics/host_receiver.h"
@@ -46,6 +47,7 @@ int main(int argc, char** argv) {
     LOG(ERROR) << "metrics host_receiver failed to init";
     return MetricsExitCodes::kMetricsError;
   }
+  std::cout << "Metrics host_receiver initialized" << std::endl;
   LOG(INFO) << "Metrics started";
   host_receiver.Join();
   return MetricsExitCodes::kMetricsError;
