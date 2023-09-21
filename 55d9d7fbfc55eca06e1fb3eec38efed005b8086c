@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af74059f_9b130af0",
+        "filename": "host/commands/run_cvd/launch/automotive_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T22:47:01Z",
+      "side": 1,
+      "message": "Sorry something just occurred to me related to this. If running in a multi-instance configuration, i.e. `--num_instances\u003dN` for `N`\u003e1, this will launch an `automotive_vsock_proxy` for each instance. That will probably cause conflicts as each process will try to host a vsock server on the same socket.\n\nThere will be a similar problem for running multiple `launch_cvd` invocations on the same machine.\n\nBecause `CF_DEFAULTS_ENABLE_AUTOMOTIVE_PROXY` is `false` this isn\u0027t a blocking issue, but wanted to make sure you were aware.",
+      "parentUuid": "5ce7c980_5a66ae4b",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a9d497_04d313fc",
         "filename": "host/commands/run_cvd/main.cc",
         "patchSetId": 1
