@@ -16,6 +16,7 @@
 #include "host/commands/metrics/events.h"
 #include "common/libs/utils/flag_parser.h"
 #include "host/commands/metrics/metrics_defs.h"
+#include "host/commands/metrics/proto/acloud_metrics_proto.h"
 #include "host/commands/metrics/proto/cf_metrics_proto.h"
 #include "host/commands/metrics/utils.h"
 #include "shared/api_level.h"
@@ -53,6 +54,33 @@ std::unique_ptr<CuttlefishLogEvent> BuildCfLogEvent(
   timestamp->set_nanos(now_ns);
 
   return cfEvent;
+}
+
+std::unique_ptr<AtestLogEventInternal> BuildAtestLogEvent(
+    const std::string& command_line) {
+  // Create a unique_ptr for the AtestLogEventInternal message
+  std::unique_ptr<AtestLogEventInternal> event =
+      std::make_unique<AtestLogEventInternal>();
+  // uint64_t duration_time = metrics::GetEpochTimeMs();
+  //  Set common fields
+  // TODO (moelsherif): Update with the actual values
+  event->set_user_key("your_user_key");
+  event->set_run_id("your_run_id");
+  event->set_user_type(UserType::GOOGLE);
+  event->set_tool_name("your_tool_name");
+  event->set_sub_tool_name("your_sub_tool_name");
+
+  // Create and populate AtestStartEvent
+  // TODO (moelsherif): Update with the actual values
+  AtestLogEventInternal::AtestStartEvent* start_event =
+      event->mutable_atest_start_event();
+  start_event->set_command_line(command_line);
+  start_event->add_test_references("test_reference_1");
+  start_event->add_test_references("test_reference_2");
+  start_event->set_cwd("your_cwd");
+  start_event->set_os("your_os");
+
+  return event;
 }
 
 // Builds the 2nd level MetricsEvent.
@@ -146,6 +174,22 @@ int Clearcut::SendDeviceBoot(CuttlefishLogEvent::DeviceType device) {
 int Clearcut::SendLockScreen(CuttlefishLogEvent::DeviceType device) {
   return SendEvent(device,
                    MetricsEvent::CUTTLEFISH_EVENT_TYPE_LOCK_SCREEN_AVAILABLE);
+}
+
+int Clearcut::SendLaunchCommand(const std::string& command_line) {
+  auto logRequest = BuildAtestLogEvent(command_line);
+  if (!logRequest) {
+    LOG(ERROR) << "Failed to build LogRequest";
+    return MetricsExitCodes::kMetricsError;
+  }
+
+  std::string logRequestStr;
+  if (!logRequest->SerializeToString(&logRequestStr)) {
+    LOG(ERROR) << "Serialization failed for LogRequest";
+    return MetricsExitCodes::kMetricsError;
+  }
+
+  return metrics::PostRequest(logRequestStr, metrics::kProd);
 }
 
 }  // namespace cuttlefish
