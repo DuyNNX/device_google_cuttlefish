@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "730bb1e5_8b7203b0",
+        "filename": "host/commands/run_cvd/launch/automotive_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T23:21:25Z",
+      "side": 1,
+      "message": "There are a few [\"first instance only\" examples](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1561;drc\u003d1e124ae6e2e74fc89fffed32429c5f217a77dc4b) that use a variable in `CuttelfishConfig::InstanceSpecific` variable, it would be possible to set up the `enable_automotive_proxy` variable in a similar way.",
+      "parentUuid": "ae70e1f8_976c7d02",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a9d497_04d313fc",
         "filename": "host/commands/run_cvd/main.cc",
         "patchSetId": 1
