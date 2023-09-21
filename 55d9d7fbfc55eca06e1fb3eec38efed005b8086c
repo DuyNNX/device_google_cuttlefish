@@ -16,6 +16,98 @@
       "message": "Please review the CL.",
       "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3446393_c3922f97",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T18:29:06Z",
+      "side": 1,
+      "message": "nit: comment is redundant with the flag name\n\nFrom the [style guide](https://google.github.io/styleguide/cppguide.html#Implementation_Comment_Donts)\n\n\u003e Do not state the obvious. In particular, don\u0027t literally describe what code does, unless the behavior is nonobvious to a reader who understands C++ well.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8796aa66_c3b353d1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T18:29:06Z",
+      "side": 1,
+      "message": "nit: comment is redundant with the line",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1011,
+        "endChar": 28
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660b0022_ec3e3691",
+        "filename": "host/commands/run_cvd/launch/automotive_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T18:29:06Z",
+      "side": 1,
+      "message": "the `const CuttlefishConfig::InstanceSpecific\u003e` part can be removed from the `AutomotiveProxyComponent` declaration here and the header file, since it isn\u0027t part of the `INJECT` constructor.",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a9d497_04d313fc",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T18:29:06Z",
+      "side": 1,
+      "message": "Please put this in the `#ifdef __linux__` block, as it depends on vsock which is a linux-specific feature.",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
