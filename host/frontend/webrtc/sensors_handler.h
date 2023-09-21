@@ -19,26 +19,33 @@
 #include "host/frontend/webrtc/sensors_simulator.h"
 
 #include <chrono>
+#include <memory>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
+#include <chrono> 
+
+#include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
-
 struct SensorsHandler {
-  SensorsHandler();
+  SensorsHandler(SharedFD sensors_in_fd, SharedFD sensors_out_fd);
   ~SensorsHandler();
   void HandleMessage(const double x, const double y, const double z);
   int Subscribe(std::function<void(const uint8_t*, size_t)> send_to_client);
   void UnSubscribe(int subscriber_id);
 
  private:
+  void ActivateSensors(int sensors_mask);
+  void UpdateHalSensors(std::string new_sensors_data);
   void UpdateSensors();
   SensorsSimulator* sensors_simulator_ = new SensorsSimulator();
   std::unordered_map<int, std::function<void(const uint8_t*, size_t)>> client_channels_;
   int last_client_channel_id_ = -1;
   std::mutex subscribers_mtx_;
+  SharedFD sensors_in_fd_, sensors_out_fd_;
+  std::chrono::steady_clock::time_point activation_timestamp_;
 };
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish
