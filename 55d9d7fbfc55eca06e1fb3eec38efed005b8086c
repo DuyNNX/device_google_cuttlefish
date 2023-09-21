@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "576b6ead_258183d6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1785995
+      },
+      "writtenOn": "2023-09-21T22:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3446393_c3922f97",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8796aa66_c3b353d1",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-21T18:29:06Z",
       "side": 1,
       "message": "nit: comment is redundant with the line",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1011,
+        "endChar": 28
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44ee9a4_9689fdad",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1785995
+      },
+      "writtenOn": "2023-09-21T22:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8796aa66_c3b353d1",
       "range": {
         "startLine": 1011,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce7c980_5a66ae4b",
+        "filename": "host/commands/run_cvd/launch/automotive_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1785995
+      },
+      "writtenOn": "2023-09-21T22:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660b0022_ec3e3691",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a9d497_04d313fc",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-21T18:29:06Z",
       "side": 1,
       "message": "Please put this in the `#ifdef __linux__` block, as it depends on vsock which is a linux-specific feature.",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a87dd22_9e565e03",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1785995
+      },
+      "writtenOn": "2023-09-21T22:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a9d497_04d313fc",
       "range": {
         "startLine": 138,
         "startChar": 6,
