@@ -13,9 +13,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/commands/metrics/events.h"
+#include <random>
+
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
+#include "host/commands/metrics/events.h"
 #include "host/commands/metrics/metrics_defs.h"
+#include "host/commands/metrics/proto/acloud_metrics_proto.h"
 #include "host/commands/metrics/proto/cf_metrics_proto.h"
 #include "host/commands/metrics/utils.h"
 #include "shared/api_level.h"
@@ -25,6 +29,8 @@ namespace cuttlefish {
 namespace {
 
 constexpr int kLogSourceId = 1753;
+// constexpr int kLogAcloudSourceId = 934;
+
 constexpr char kLogSourceStr[] = "CUTTLEFISH_METRICS";
 constexpr int kCppClientType =
     19;  // C++ native client type (clientanalytics.proto)
@@ -53,6 +59,45 @@ std::unique_ptr<CuttlefishLogEvent> BuildCfLogEvent(
   timestamp->set_nanos(now_ns);
 
   return cfEvent;
+}
+
+std::string GenerateUUID() {
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_int_distribution<> dis(0, 15);
+  std::ostringstream oss;
+
+  for (int i = 0; i < 8; ++i) oss << std::hex << dis(gen);
+  oss << '-';
+  for (int i = 0; i < 4; ++i) oss << std::hex << dis(gen);
+  oss << '-';
+  for (int i = 0; i < 4; ++i) oss << std::hex << dis(gen);
+  oss << '-';
+  for (int i = 0; i < 4; ++i) oss << std::hex << dis(gen);
+  oss << '-';
+  for (int i = 0; i < 12; ++i) oss << std::hex << dis(gen);
+
+  return oss.str();
+}
+
+std::unique_ptr<AtestLogEventInternal> BuildAtestLogEvent(
+    const std::string& command_line) {
+  // Create a unique_ptr for the AtestLogEventInternal message
+  std::unique_ptr<AtestLogEventInternal> event =
+      std::make_unique<AtestLogEventInternal>();
+  //  Set common fields
+  event->set_user_key(GenerateUUID());
+  event->set_run_id(GenerateUUID());
+  event->set_user_type(UserType::GOOGLE);
+
+  // Create and populate AtestStartEvent
+  AtestLogEventInternal::AtestStartEvent* start_event =
+      event->mutable_atest_start_event();
+  start_event->set_command_line(command_line);
+  start_event->set_cwd(CurrentDirectory());
+  start_event->set_os(metrics::GetOsName());
+
+  return event;
 }
 
 // Builds the 2nd level MetricsEvent.
@@ -146,6 +191,22 @@ int Clearcut::SendDeviceBoot(CuttlefishLogEvent::DeviceType device) {
 int Clearcut::SendLockScreen(CuttlefishLogEvent::DeviceType device) {
   return SendEvent(device,
                    MetricsEvent::CUTTLEFISH_EVENT_TYPE_LOCK_SCREEN_AVAILABLE);
+}
+
+int Clearcut::SendLaunchCommand(const std::string& command_line) {
+  auto logRequest = BuildAtestLogEvent(command_line);
+  if (!logRequest) {
+    LOG(ERROR) << "Failed to build atest LogRequest";
+    return MetricsExitCodes::kMetricsError;
+  }
+
+  std::string logRequestStr;
+  if (!logRequest->SerializeToString(&logRequestStr)) {
+    LOG(ERROR) << "Serialization failed for atest LogRequest";
+    return MetricsExitCodes::kMetricsError;
+  }
+
+  return metrics::PostRequest(logRequestStr, metrics::kLocal);
 }
 
 }  // namespace cuttlefish
