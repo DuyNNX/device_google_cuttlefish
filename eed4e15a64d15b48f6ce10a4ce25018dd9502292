@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da83e182_4b57a793",
+        "filename": "shared/sensors/multihal/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T23:09:27Z",
+      "side": 1,
+      "message": "Can this use `defaults: [\"cuttlefish_guest_only\"]`?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d931b6_2eac48bd",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T23:09:27Z",
+      "side": 1,
+      "message": "Should we log errors in these `Result` failure cases?",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7965ebc1_1062b808",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T23:09:27Z",
+      "side": 1,
+      "message": "nit: please put the destructor right after the constructor ([style guide](https://google.github.io/styleguide/cppguide.html#Declaration_Order))",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 67
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f178401_bbe4fe5a",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-21T23:09:27Z",
+      "side": 1,
+      "message": "Based on the [style guide rules on global variables](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables), can `impl` be declared like\n\n```\nstatic goldfish::MultihalSensors \u003d new VconsoleSensorsTransport(\"/dev/hvc13\");\n```\n\nMy understanding of the \"decision on destruction\" rules is that it\u0027s preferred to leak the memory of a dynamically created global than deal with ordering rules on global object destructors.\n\nCreating it as `static` inside this function also restricts the access scope from this file to just the `sensorsHalGetSubHal_2_1` function.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
