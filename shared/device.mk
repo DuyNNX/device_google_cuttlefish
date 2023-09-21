@@ -335,7 +335,7 @@ PRODUCT_PACKAGES += \
 # Contexthub HAL
 #
 LOCAL_CONTEXTHUB_PRODUCT_PACKAGE ?= \
-    com.android.hardware.contexthub
+    android.hardware.contexthub-service.example
 PRODUCT_PACKAGES += $(LOCAL_CONTEXTHUB_PRODUCT_PACKAGE)
 
 #
