@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae70e1f8_976c7d02",
+        "filename": "host/commands/run_cvd/launch/automotive_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1785995
+      },
+      "writtenOn": "2023-09-21T22:56:30Z",
+      "side": 1,
+      "message": "Yeah, I was thinking about this as well. Oxygen launches CF instances using `launch_cvd` and I\u0027m working on figuring out if we can configure adding `--enable_automotive_proxy\u003dtrue` only for first `launch_cvd` command in Oxygen.\n\nI tried running two `launch_cvd` commands locally with `--enable_automotive_proxy\u003dtrue` but I did not get any error but I can try again to confirm.\n\nBut I would like to sync up with you on this and see if there is a way to enable this only for first instance and how can we do that. I\u0027ll schedule a meeting with you to discuss this.",
+      "parentUuid": "af74059f_9b130af0",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a9d497_04d313fc",
         "filename": "host/commands/run_cvd/main.cc",
         "patchSetId": 1
