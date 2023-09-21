@@ -45,6 +45,16 @@ static std::string Hashing(const std::string& input) {
   return std::to_string(hasher(input));
 }
 
+std::string GetOsName() {
+  struct utsname buf;
+  if (uname(&buf) != 0) {
+    // Handle the error case here, e.g., logging the error
+    LOG(ERROR) << "failed to retrieve system information";
+    return "Error";  // Return some error string or empty string
+  }
+  return std::string(buf.sysname);
+}
+
 cuttlefish::MetricsEvent::OsType GetOsType() {
   struct utsname buf;
   if (uname(&buf) != 0) {
@@ -187,6 +197,7 @@ size_t curl_out_writer([[maybe_unused]] char* response, size_t size,
 
 MetricsExitCodes PostRequest(const std::string& output,
                              metrics::ClearcutServer server) {
+  LOG(INFO) << "ENTER PostRequest";
   const char *clearcut_scheme, *clearcut_host, *clearcut_path, *clearcut_port;
   switch (server) {
     case metrics::kLocal:

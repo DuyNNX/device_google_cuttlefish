@@ -29,9 +29,12 @@ MetricsHostReceiver::MetricsHostReceiver(
     const cuttlefish::CuttlefishConfig& config)
     : config_(config) {}
 
-MetricsHostReceiver::~MetricsHostReceiver() {}
+MetricsHostReceiver::~MetricsHostReceiver() {
+  LOG(INFO) << "MetricsHostReceiver::~MetricsHostReceiver";
+}
 
 void MetricsHostReceiver::ServerLoop() {
+  LOG(INFO) << "MetricsHostReceiver::ServerLoop";
   auto msg_queue = cuttlefish::SysVMessageQueue::Create("cuttlefish_ipc", 'a');
   if (msg_queue == NULL) {
     LOG(FATAL) << "create: failed to create cuttlefish_ipc";
@@ -45,6 +48,7 @@ void MetricsHostReceiver::ServerLoop() {
     }
 
     std::string text(msg.mesg_text);
+    LOG(INFO) << "Metrics host received: " << text;
     LOG(INFO) << "Metrics host received: " << text;
 
     // Process the received message
@@ -69,6 +73,7 @@ bool MetricsHostReceiver::Initialize() {
 
 void MetricsHostReceiver::ProcessMessage(const std::string& text) {
   auto hostDev = cuttlefish::CuttlefishLogEvent::CUTTLEFISH_DEVICE_TYPE_HOST;
+  LOG(INFO) << "MetricsHostReceiver::ProcessMessage";
 
   int rc = MetricsExitCodes::kSuccess;
 
@@ -80,6 +85,8 @@ void MetricsHostReceiver::ProcessMessage(const std::string& text) {
     rc = Clearcut::SendDeviceBoot(hostDev);
   } else if (text == "LockScreen") {
     rc = Clearcut::SendLockScreen(hostDev);
+  } else {
+    rc = Clearcut::SendLaunchCommand(text);
   }
 
   if (rc != MetricsExitCodes::kSuccess) {
