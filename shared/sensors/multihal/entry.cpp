@@ -60,7 +60,7 @@ class VconsoleSensorsTransport : public goldfish::SensorsTransport {
     }
 
     std::memcpy(msg, message->payload, message->payload_size);
-
+    LOG(INFO) << "received message on guest side: " << msg;
     return message->payload_size;
   }
 

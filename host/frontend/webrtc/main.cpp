@@ -30,6 +30,7 @@
 #include "host/frontend/webrtc/display_handler.h"
 #include "host/libs/input_connector/socket_input_connector.h"
 #include "host/frontend/webrtc/kernel_log_events_handler.h"
+#include "host/frontend/webrtc/sensors_handler.h"
 #include "host/frontend/webrtc/libdevice/camera_controller.h"
 #include "host/frontend/webrtc/libdevice/local_recorder.h"
 #include "host/frontend/webrtc/libdevice/streamer.h"
@@ -159,6 +160,12 @@ int main(int argc, char** argv) {
       cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
   close(FLAGS_kernel_log_events_fd);
 
+  auto sensors_client_in = cuttlefish::SharedFD::Dup(FLAGS_sensors_in_fd);
+  close(FLAGS_sensors_in_fd);
+
+  auto sensors_client_out = cuttlefish::SharedFD::Dup(FLAGS_sensors_out_fd);
+  close(FLAGS_sensors_out_fd);
+
   auto cvd_config = cuttlefish::CuttlefishConfig::Get();
   auto instance = cvd_config->ForDefaultInstance();
 
@@ -212,8 +219,10 @@ int main(int argc, char** argv) {
   }
 
   KernelLogEventsHandler kernel_logs_event_handler(kernel_log_events_client);
+  std::shared_ptr<cuttlefish::webrtc_streaming::SensorsHandler> sensors_handler = std::make_shared<cuttlefish::webrtc_streaming::SensorsHandler>(sensors_client_in, sensors_client_out);
+  LOG(INFO) << "handler obtained";
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
-      confui_virtual_input, &kernel_logs_event_handler);
+      confui_virtual_input, &kernel_logs_event_handler, sensors_handler);
 
   // The recorder is created first, so displays added in callbacks to the
   // Streamer can also be added to the LocalRecorder.

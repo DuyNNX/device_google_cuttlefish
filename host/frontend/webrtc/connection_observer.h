@@ -35,7 +35,8 @@ class CfConnectionObserverFactory
  public:
   CfConnectionObserverFactory(
       InputConnector& input_connector,
-      KernelLogEventsHandler* kernel_log_events_handler);
+      KernelLogEventsHandler* kernel_log_events_handler,
+      std::shared_ptr<webrtc_streaming::SensorsHandler> sensors_handler);
   ~CfConnectionObserverFactory() override = default;
 
   std::shared_ptr<webrtc_streaming::ConnectionObserver> CreateObserver()
@@ -55,8 +56,7 @@ class CfConnectionObserverFactory
       commands_to_custom_action_servers_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
   cuttlefish::CameraController* camera_controller_ = nullptr;
-  std::shared_ptr<webrtc_streaming::SensorsHandler> shared_sensors_handler_ =
-      std::make_shared<webrtc_streaming::SensorsHandler>();
+  std::shared_ptr<webrtc_streaming::SensorsHandler> shared_sensors_handler_;
 };
 
 }  // namespace cuttlefish

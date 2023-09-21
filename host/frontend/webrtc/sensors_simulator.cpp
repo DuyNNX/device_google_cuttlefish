@@ -99,8 +99,8 @@ void SensorsSimulator::RefreshSensors(double x, double y, double z) {
 // Get sensors' data in string format to be passed as a message.
 std::string SensorsSimulator::GetSensorsData() {
   std::stringstream sensors_data;
-  sensors_data << SerializeVector(xyz_) << " " << SerializeVector(acc_xyz_) << " "
-               << SerializeVector(mgn_xyz_) << " " << SerializeVector(gyro_xyz_);
+  sensors_data << SerializeVector(xyz_) << "\n" << SerializeVector(acc_xyz_) << "\n"
+               << SerializeVector(mgn_xyz_) << "\n" << SerializeVector(gyro_xyz_);
   return sensors_data.str();
 }
 
