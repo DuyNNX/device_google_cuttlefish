@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de28e548_2a9e1760",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-09-22T06:42:16Z",
+      "side": 1,
+      "message": "I use this\n\nhttps://android.googlesource.com/device/generic/goldfish/+/refs/heads/main/libdebug/include/debug.h",
+      "parentUuid": "d6d931b6_2eac48bd",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7965ebc1_1062b808",
         "filename": "shared/sensors/multihal/entry.cpp",
         "patchSetId": 4
