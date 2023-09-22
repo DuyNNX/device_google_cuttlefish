@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d63d2f9_4ea3780a",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "nit:\n```\nCF_EXPECTF(!arguments.empty(), \"Unrecognized arguments: \u0027{}\u0027\",\n           fmt::join(arguments, \"\u0027, \u0027\"));\n```",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8614186_8b66377b",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "Does it work when these are `nullptr` as well, since `stdout_` and `stderr_` are not used?",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 47,
+        "endChar": 76
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a9dd97_065620db",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "This is only applicable for `acloud create`, something like `acloud delete` could theoretically be handled by both flows and it would never have `--local-instance`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70156c84_b41b9067",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "What happens if an unsupported `acloud create` command like `--serial-log-file` is used? It looks like that falls through to the remote flow here because the first condition fails. I believe the remote flow then fails because it doesn\u0027t recognize the `--local-instance` flag, but the `Result` returned by that is not the true error.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394d9005_a13fac79",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "nit: this leaves out `Handle` in the manually assembled stack trace. Something like\n```\nreturn CF_EXPECT(HandleRemote(request));\n```\nwould work.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8968534b_992793a0",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "nit: maybe `HandleLocal` to match `HandleRemote`?",
+      "range": {
+        "startLine": 195,
+        "startChar": 37,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecccd9b_13f4bb63",
+        "filename": "host/commands/cvd/server_command/try_acloud.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "nit: this comment is no longer accurate. Should the opt-out also be extended to the remote flows?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488f088f_241a45b4",
+        "filename": "host/commands/cvd/server_command/try_acloud.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T04:08:51Z",
+      "side": 1,
+      "message": "`CF_EXPECT(config.use_cvdr \u003d\u003d true)`?\n\n(I imagine this is working around a deficiency in `CF_EXPECT`, where you can\u0027t use a variable directly)",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
