@@ -279,6 +279,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47249341_c0f79399",
+        "filename": "host/commands/run_cvd/launch/automotive_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1785995
+      },
+      "writtenOn": "2023-09-22T23:18:01Z",
+      "side": 1,
+      "message": "I\u0027ll merge the change to unblock the testing. I will add an incremental update to start proxy only for the first instance. Created a bug b/301669359 to track the change.",
+      "parentUuid": "fae2433e_86782c41",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "55d9d7fbfc55eca06e1fb3eec38efed005b8086c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a9d497_04d313fc",
