@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9530ea21_8b41d97d",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-22T02:16:31Z",
+      "side": 1,
+      "message": "The rule is effectively \"whatever works\" at this point, but I was hoping it would amount to \"always add 1 to each.\" However as you discovered in testing, the range is a bit unstable because of behavior dependent on `--gpu_mode`.\n\nb/301112810 also tracks your suggestion to relax this rule because it is pretty annoying to have this fail in postsubmit and have missing coverage on many of the devices mentioned here.\n\nOn a recent checkout using `ls /sys/devices/pci0000\\:00/*/virtio*/block` I see these values:\n\n`launch_cvd --vm_manager\u003dcrosvm --gpu_mode\u003dgfxstream`\n```\n/sys/devices/pci0000:00/0000:00:11.0/virtio17/block:\nvda\n\n/sys/devices/pci0000:00/0000:00:12.0/virtio18/block:\nvdb\n\n/sys/devices/pci0000:00/0000:00:13.0/virtio19/block:\nvdc\n```\n`launch_cvd --vm_manager\u003dcrosvm --gpu_mode\u003dgfxstream_guest_angle_host_swiftshader`\n```\n/sys/devices/pci0000:00/0000:00:11.0/virtio17/block:\nvda\n\n/sys/devices/pci0000:00/0000:00:12.0/virtio18/block:\nvdb\n\n/sys/devices/pci0000:00/0000:00:13.0/virtio19/block:\nvdc\n```\n`launch_cvd --vm_manager\u003dcrosvm --gpu_mode\u003dguest_swiftshader`\n```\n/sys/devices/pci0000:00/0000:00:11.0/virtio18/block:\nvda\n\n/sys/devices/pci0000:00/0000:00:12.0/virtio19/block:\nvdb\n\n/sys/devices/pci0000:00/0000:00:13.0/virtio20/block:\nvdc\n```\n`launch_cvd --vm_manager\u003dqemu_cli --gpu_mode\u003ddrm_virgl`\n```\n/sys/devices/pci0000:00/0000:00:11.0/virtio15/block:\nvda\n\n/sys/devices/pci0000:00/0000:00:12.0/virtio16/block:\nvdb\n\n/sys/devices/pci0000:00/0000:00:13.0/virtio17/block:\nvdc\n```\n`launch_cvd --vm_manager\u003dqemu_cli --gpu_mode\u003dguest_swiftshader`\n```\n/sys/devices/pci0000:00/0000:00:11.0/virtio15/block:\nvda\n\n/sys/devices/pci0000:00/0000:00:12.0/virtio16/block:\nvdb\n\n/sys/devices/pci0000:00/0000:00:13.0/virtio17/block:\nvdc\n```\n\nI\u0027m not sure where these \"add 2\" cases started coming from.",
+      "parentUuid": "b8a005d5_55a7a6a6",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "bf31fb2ca5654b2dd9283af15d485f5892fb1469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a1d9f3d_1312300c",
         "filename": "shared/sepolicy/vendor/genfs_contexts",
         "patchSetId": 2
