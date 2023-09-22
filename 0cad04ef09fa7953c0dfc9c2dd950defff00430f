@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a3b41e_aaa21fde",
+        "filename": "host/commands/metrics/events.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-22T20:43:28Z",
+      "side": 1,
+      "message": "Is this a WIP CL?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 53
+      },
+      "revId": "0cad04ef09fa7953c0dfc9c2dd950defff00430f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
