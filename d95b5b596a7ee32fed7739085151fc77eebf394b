@@ -16,6 +16,24 @@
       "message": "This was what broke the merge into internal main.",
       "revId": "d95b5b596a7ee32fed7739085151fc77eebf394b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b363c603_91354c8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-23T19:57:28Z",
+      "side": 1,
+      "message": "One of the two.. the other was the `enable_wifi: true` line in the json.",
+      "parentUuid": "c57a7189_a11a64ea",
+      "revId": "d95b5b596a7ee32fed7739085151fc77eebf394b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
