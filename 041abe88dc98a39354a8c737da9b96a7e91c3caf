@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dca7798_48b89328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-23T20:13:56Z",
+      "side": 1,
+      "message": "We intended to enable wifi for minidroid, and created a CL in `aosp/main`. However, a while ago, the CL was already added to `goog/main`. Thus, the new CL failed to be auto-merge\u0027d. \n\nMy intention is, per Jorge and Dmitrii\u0027s advices, to bring the CL in `goog/main` to the `aosp/main`. My worry is.. the auto-merge may try to put this back to the `goog/main` again, sees the ChangeId is duplicated, and refuses to auto-merge.\n\nThen, perhaps, I would have to create the same CL under different Change ID. We will see.",
+      "revId": "041abe88dc98a39354a8c737da9b96a7e91c3caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
