@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee14c1d_d8628a12",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-23T02:23:12Z",
+      "side": 1,
+      "message": "Can this function return a `Result` and use `CF_EXPECT` instead of `CHECK`?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e62deb5_9041ba1a",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-23T02:23:12Z",
+      "side": 1,
+      "message": "`SharedFD` instances are copyable, they have similar semantics to `std::shared_ptr` but operate over file descriptors rather than memory.\n\nCan this function be made `const`, then return a copy instead? Then all the users of this class can reference a `const` instance as well.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776e9537_5eab9f55",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-23T02:23:12Z",
+      "side": 1,
+      "message": "nit: due to constraints in the error reporting mechanism, this should be written like\n```\nCF_EXPECT(SendCommandAndVerifyResponse(\"T\"));\nreturn {};\n```\nThe `CF_EXPECT` macros are used at all levels to fill in error stack traces by examining `__FUNCTION__` / `__PRETTY_FUNCTION__`, which means they need to actually be invoked.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e3d0b0_8413ab2e",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-23T02:23:12Z",
+      "side": 1,
+      "message": "`CF_EXPECTF` uses [libfmt](https://fmt.dev) which uses `{}` for markers rather than `%` markers as `printf` does.\n\nAlso recommend putting this in quotes for readability of the error message, i.e. `\u0027{}\u0027`",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3f1f3b_b29ee6b9",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-23T02:23:12Z",
+      "side": 1,
+      "message": "Rather than creating this in `main`, can `WebRtcRecorder` be a `SetupFeature` with an `INJECT` constructor and added as a multibinding? If `InitializeSockets` is renamed to `ResultSetup()` and then `Streamer` lists it in `Dependencies()`, it\u0027s guaranteed to run before the `Streamer` setup code is run.",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 38
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
