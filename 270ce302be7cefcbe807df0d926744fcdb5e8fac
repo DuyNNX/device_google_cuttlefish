@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18312536_211e6703",
+        "filename": "host/commands/run_cvd/launch/secure_env.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-24T20:01:18Z",
+      "side": 1,
+      "message": "I believe this is the practice we are following to create components at initialization time. I guess we are using dependency injection with `fruit` library. My understanding is that if the member is reference, the object is created outside and/or the object is shared across multiple components.",
+      "parentUuid": "aad2ac6d_c7a794a1",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 36
+      },
+      "revId": "270ce302be7cefcbe807df0d926744fcdb5e8fac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a57c72_988be822",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-12T21:58:16Z",
       "side": 1,
       "message": "we force the socket to be overridden? we don\u0027t want to consider it an error?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "270ce302be7cefcbe807df0d926744fcdb5e8fac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a935cbf_a0479a6b",
+        "filename": "host/commands/run_cvd/launch/secure_env_files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-24T20:01:18Z",
+      "side": 1,
+      "message": "For this one, I think it is okay. Those files must be created when secure_env process starts. And, they won\u0027t be needed if secure_env process has terminated.",
+      "parentUuid": "59a57c72_988be822",
       "range": {
         "startLine": 29,
         "startChar": 0,
