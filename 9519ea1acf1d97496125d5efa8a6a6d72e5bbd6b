@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b8eefa_1b07f236",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3d63d2f9_4ea3780a",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8614186_8b66377b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-22T04:08:51Z",
       "side": 1,
       "message": "Does it work when these are `nullptr` as well, since `stdout_` and `stderr_` are not used?",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 47,
+        "endChar": 76
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ade8dd_873ddfab",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8614186_8b66377b",
       "range": {
         "startLine": 47,
         "startChar": 57,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956ec914_8326e32a",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "true, forgot to update this comment after addressing comment: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2701533/comment/adcab96f_fde38616/",
+      "parentUuid": "23a9dd97_065620db",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70156c84_b41b9067",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-22T04:08:51Z",
       "side": 1,
       "message": "What happens if an unsupported `acloud create` command like `--serial-log-file` is used? It looks like that falls through to the remote flow here because the first condition fails. I believe the remote flow then fails because it doesn\u0027t recognize the `--local-instance` flag, but the `Result` returned by that is not the true error.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cc5473_78bbee9b",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "Good point. Remote flow would only be attempted from `cvd server` if the arguments for `cvdr` are valid. If not it would return the initial failure from attempting `cvd`. \n\n\n1. `remote` flow with an unsupported remote arg and supported local arg, e.g `acloud create --flavor foo`,  prints:\n\n```\nExpected \"parsed_flags.local_instance.is_set\" \u003d\u003d \"true\" but was 0 vs 1.Only \u0027--local-instance\u0027 is supported\n at device/google/cuttlefish/host/commands/cvd/server_command/acloud_command.cpp:89\n in virtual Result\u003ccvd::Response\u003e cuttlefish::AcloudCommand::Handle(const RequestWithStdio \u0026)Failure\n```\n\n2. `remote` flow with unsupported remote args and unsupported local arg, fail with unrecognized args message.\n\n\n\nAnd `remote` flow with supported remote arg and unsupported local arg, does not happen as remote args are a subset of local args.",
+      "parentUuid": "70156c84_b41b9067",
       "range": {
         "startLine": 88,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a410407_c375a661",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394d9005_a13fac79",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8968534b_992793a0",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-09-22T04:08:51Z",
       "side": 1,
       "message": "nit: maybe `HandleLocal` to match `HandleRemote`?",
+      "range": {
+        "startLine": 195,
+        "startChar": 37,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b1d169_280ff021",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8968534b_992793a0",
       "range": {
         "startLine": 195,
         "startChar": 37,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24765bb5_551be5e0",
+        "filename": "host/commands/cvd/server_command/try_acloud.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "true, updated the comment. opt-out can be done by disabling `use_cvdr` parameter in the configuration.",
+      "parentUuid": "2ecccd9b_13f4bb63",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488f088f_241a45b4",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-09-22T04:08:51Z",
       "side": 1,
       "message": "`CF_EXPECT(config.use_cvdr \u003d\u003d true)`?\n\n(I imagine this is working around a deficiency in `CF_EXPECT`, where you can\u0027t use a variable directly)",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f315ec1_83a8a7d6",
+        "filename": "host/commands/cvd/server_command/try_acloud.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-25T20:58:55Z",
+      "side": 1,
+      "message": "Done. Indeed.",
+      "parentUuid": "488f088f_241a45b4",
       "range": {
         "startLine": 122,
         "startChar": 2,
