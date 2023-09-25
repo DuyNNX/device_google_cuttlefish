@@ -27,6 +27,7 @@
 #include <vector>
 
 #include "common/libs/utils/result.h"
+#include "host/libs/web/build_string.h"
 #include "host/libs/web/credential_source.h"
 #include "host/libs/web/http_client/http_client.h"
 
@@ -77,10 +78,21 @@ class BuildApi {
                                   const std::string& artifact,
                                   HttpClient::DataCallback callback);
 
-  // determine the format of the build source argument and parse for the
-  // relevant build identifiers
-  Result<Build> ArgumentToBuild(const std::string& arg,
-                                const std::string& default_build_target);
+  Result<Build> Convert(const IdBuildString& build_string,
+                        const std::string& fallback_target);
+  Result<Build> Convert(const BranchBuildString& build_string,
+                        const std::string& fallback_target);
+  Result<Build> Convert(const DirectoryBuildString& build_string,
+                        const std::string& fallback_target);
+  // TODO CJR: need a better name than Convert
+  Result<Build> Convert(const BuildString& build_string,
+                        const std::string& fallback_target) {
+    auto result =
+        std::visit([this, &fallback_target](
+                       auto&& arg) { return Convert(arg, fallback_target); },
+                   build_string);
+    return std::move(result);
+  }
 
   Result<std::string> DownloadFile(const Build& build,
                                    const std::string& target_directory,
