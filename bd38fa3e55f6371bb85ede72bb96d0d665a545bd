@@ -46,6 +46,30 @@
       },
       "revId": "bd38fa3e55f6371bb85ede72bb96d0d665a545bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12aa3118_9448a830",
+        "filename": "host/commands/secure_env/confui_sign_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-09-25T21:40:59Z",
+      "side": 1,
+      "message": "I\u0027d recommend switching it to std::shared_ptr, as with a reference, there is no way to guarantee the lifecycle of the object from within ConfUiSignServer, and it requires coding dealing with this object to manage the implicit lifecycle requirement that SnapshotController must live longer than this object.",
+      "parentUuid": "d5c16088_2578f1a0",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "bd38fa3e55f6371bb85ede72bb96d0d665a545bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
