@@ -61,7 +61,7 @@ Result<SharedFD> LatestCvdAsFd(BuildApi& build_api) {
   static constexpr char kBuild[] = "aosp-master";
   static constexpr char kTarget[] = "aosp_cf_x86_64_phone-userdebug";
   auto latest = CF_EXPECT(build_api.LatestBuildId(kBuild, kTarget));
-  DeviceBuild build{latest, kTarget};
+  DeviceBuild build{*latest, kTarget};
 
   auto fd = SharedFD::MemfdCreate("cvd");
   CF_EXPECT(fd->IsOpen(), "MemfdCreate failed: " << fd->StrError());
