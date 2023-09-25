@@ -34,6 +34,24 @@
       "parentUuid": "60feb672_b0bc455d",
       "revId": "96b9f9919d2853553cf06a35ed76771bce5fc476",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "651d17e4_82014659",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-25T19:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e275d559_ea6e56de",
+      "revId": "96b9f9919d2853553cf06a35ed76771bce5fc476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
