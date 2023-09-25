@@ -22,6 +22,30 @@
       },
       "revId": "bd38fa3e55f6371bb85ede72bb96d0d665a545bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c16088_2578f1a0",
+        "filename": "host/commands/secure_env/confui_sign_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-25T21:38:20Z",
+      "side": 1,
+      "message": "Thank you for the review!\n\nI guess, as this object does not belong to `ConfUiSignServer` but is shared across four subcomponents (e.g. confirmation UI sign server, `oemlock`, `gatekeeper`, and `keymint`), I guess it might be either `SnapshotController\u0026` or `std::unique_ptr\u003cSnapshotController\u003e\u0026`.",
+      "parentUuid": "5aa60acf_b40ae38a",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "bd38fa3e55f6371bb85ede72bb96d0d665a545bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
