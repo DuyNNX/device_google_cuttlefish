@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d9d351_59663ddb",
+        "filename": "shared/consumerir/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-09-26T12:30:05Z",
+      "side": 1,
+      "message": "nits: how about adding todo to remove this condition in the future?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "ca1370454906e1217c54d5e3e108826b4ce399c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
