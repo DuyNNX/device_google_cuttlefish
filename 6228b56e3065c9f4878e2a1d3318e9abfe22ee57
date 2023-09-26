@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41930d8_7a2178aa",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-26T17:07:32Z",
+      "side": 0,
+      "message": "We can enforce this now because `LatestBuildId` is only called when the user provides a branch and not when a build ID is given.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 3
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d551735e_269c4c39",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-09-26T17:07:32Z",
+      "side": 0,
+      "message": "The variable is named `id`, but the second parameter of the `DirectoryBuild` constructor is actually its `target` member.  `DirectoryBuild::id` is hard-coded to a value of `\"eng\"`.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 36
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
