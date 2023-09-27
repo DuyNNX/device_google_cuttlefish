@@ -29,9 +29,12 @@ MetricsHostReceiver::MetricsHostReceiver(
     const cuttlefish::CuttlefishConfig& config)
     : config_(config) {}
 
-MetricsHostReceiver::~MetricsHostReceiver() {}
+MetricsHostReceiver::~MetricsHostReceiver() {
+  std::cout << "MetricsHostReceiver::~MetricsHostReceiver" << std::endl;
+}
 
 void MetricsHostReceiver::ServerLoop() {
+  std::cout << "MetricsHostReceiver::ServerLoop" << std::endl;
   auto msg_queue = cuttlefish::SysVMessageQueue::Create("cuttlefish_ipc", 'a');
   if (msg_queue == NULL) {
     LOG(FATAL) << "create: failed to create cuttlefish_ipc";
@@ -46,6 +49,7 @@ void MetricsHostReceiver::ServerLoop() {
 
     std::string text(msg.mesg_text);
     LOG(INFO) << "Metrics host received: " << text;
+    std::cout << "Metrics host received: " << text << std::endl;
 
     // Process the received message
     ProcessMessage(text);
@@ -69,6 +73,7 @@ bool MetricsHostReceiver::Initialize() {
 
 void MetricsHostReceiver::ProcessMessage(const std::string& text) {
   auto hostDev = cuttlefish::CuttlefishLogEvent::CUTTLEFISH_DEVICE_TYPE_HOST;
+  std::cout << "MetricsHostReceiver::ProcessMessage" << std::endl;
 
   int rc = MetricsExitCodes::kSuccess;
 

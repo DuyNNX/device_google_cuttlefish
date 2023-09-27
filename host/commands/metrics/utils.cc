@@ -197,6 +197,7 @@ size_t curl_out_writer([[maybe_unused]] char* response, size_t size,
 
 MetricsExitCodes PostRequest(const std::string& output,
                              metrics::ClearcutServer server) {
+  std::cout << "MetricsExitCodes PostRequest" << std::endl;
   const char *clearcut_scheme, *clearcut_host, *clearcut_path, *clearcut_port;
   switch (server) {
     case metrics::kLocal:
