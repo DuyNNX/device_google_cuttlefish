@@ -21,6 +21,7 @@
 #include <ostream>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <variant>
 
 #include <android-base/parseint.h>
@@ -34,7 +35,41 @@ namespace cuttlefish {
 
 namespace {
 
-Result<BuildString> ParseDeviceBuildString(const std::string& build_string) {
+Result<std::pair<std::string, std::optional<std::string>>> ParseFilepath(
+    const std::string& build_string) {
+  std::string remaining_build_string = build_string;
+  std::optional<std::string> filepath;
+  std::size_t open_bracket = build_string.find('{');
+  std::size_t close_bracket = build_string.find('}');
+
+  bool has_open = open_bracket != std::string::npos;
+  bool has_close = close_bracket != std::string::npos;
+  CF_EXPECTF(
+      has_open == has_close,
+      "Open or close curly bracket exists without its complement in \"{}\"",
+      build_string);
+  if (has_open && has_close) {
+    std::string remaining_substring = build_string.substr(0, open_bracket);
+    CF_EXPECTF(
+        !remaining_substring.empty(),
+        "The build string excluding filepath cannot be empty.  Input: {}",
+        build_string);
+    std::size_t filepath_start = open_bracket + 1;
+    std::string filepath_substring =
+        build_string.substr(filepath_start, close_bracket - filepath_start);
+    CF_EXPECTF(
+        !filepath_substring.empty(),
+        "The filepath between positions {},{} cannot be empty.  Input: {}",
+        filepath_start, close_bracket, build_string);
+    remaining_build_string = remaining_substring;
+    filepath = filepath_substring;
+  }
+  return {{remaining_build_string, filepath}};
+}
+
+Result<BuildString> ParseDeviceBuildString(
+    const std::string& build_string,
+    const std::optional<std::string>& filepath) {
   std::size_t slash_pos = build_string.find('/');
   std::string id_or_branch = build_string.substr(0, slash_pos);
   std::optional<std::string> target;
@@ -48,15 +83,18 @@ Result<BuildString> ParseDeviceBuildString(const std::string& build_string) {
   }
   uintmax_t id;
   if (android::base::ParseUint(id_or_branch, &id)) {
-    return IdBuildString{.build_id = id_or_branch, .target = target};
+    return IdBuildString{
+        .build_id = id_or_branch, .target = target, .filepath = filepath};
   } else {
-    return BranchBuildString{.branch = id_or_branch, .target = target};
+    return BranchBuildString{
+        .branch = id_or_branch, .target = target, .filepath = filepath};
   }
 }
 
 Result<DirectoryBuildString> ParseDirectoryBuildString(
-    const std::string& build_string) {
-  DirectoryBuildString result;
+    const std::string& build_string,
+    const std::optional<std::string>& filepath) {
+  auto result = DirectoryBuildString{.filepath = filepath};
   std::vector<std::string> split = android::base::Split(build_string, ":");
   result.target = split.back();
   split.pop_back();
@@ -67,36 +105,42 @@ Result<DirectoryBuildString> ParseDirectoryBuildString(
 }  // namespace
 
 std::ostream& operator<<(std::ostream& out, const IdBuildString& build_string) {
-  fmt::print(out, "(build_id=\"{}\", target=\"{}\")", build_string.build_id,
-             build_string.target.value_or(""));
+  fmt::print(out, "(build_id=\"{}\", target=\"{}\", filepath=\"{}\")",
+             build_string.build_id, build_string.target.value_or(""),
+             build_string.filepath.value_or(""));
   return out;
 }
 
 bool operator==(const IdBuildString& lhs, const IdBuildString& rhs) {
-  return lhs.build_id == rhs.build_id && lhs.target == rhs.target;
+  return lhs.build_id == rhs.build_id && lhs.target == rhs.target &&
+         lhs.filepath == rhs.filepath;
 }
 
 std::ostream& operator<<(std::ostream& out,
                          const BranchBuildString& build_string) {
-  fmt::print(out, "(branch=\"{}\", target=\"{}\")", build_string.branch,
-             build_string.target.value_or(""));
+  fmt::print(out, "(branch=\"{}\", target=\"{}\", filepath=\"{}\")",
+             build_string.branch, build_string.target.value_or(""),
+             build_string.filepath.value_or(""));
   return out;
 }
 
 bool operator==(const BranchBuildString& lhs, const BranchBuildString& rhs) {
-  return lhs.branch == rhs.branch && lhs.target == rhs.target;
+  return lhs.branch == rhs.branch && lhs.target == rhs.target &&
+         lhs.filepath == rhs.filepath;
 }
 
 std::ostream& operator<<(std::ostream& out,
                          const DirectoryBuildString& build_string) {
-  fmt::print(out, "(paths=\"{}\", target=\"{}\")",
-             fmt::join(build_string.paths, ":"), build_string.target);
+  fmt::print(out, "(paths=\"{}\", target=\"{}\", filepath=\"{}\")",
+             fmt::join(build_string.paths, ":"), build_string.target,
+             build_string.filepath.value_or(""));
   return out;
 }
 
 bool operator==(const DirectoryBuildString& lhs,
                 const DirectoryBuildString& rhs) {
-  return lhs.paths == rhs.paths && lhs.target == rhs.target;
+  return lhs.paths == rhs.paths && lhs.target == rhs.target &&
+         lhs.filepath == rhs.filepath;
 }
 
 std::ostream& operator<<(std::ostream& out, const BuildString& build_string) {
@@ -114,12 +158,23 @@ std::ostream& operator<<(std::ostream& out,
   return out;
 }
 
+std::optional<std::string> GetFilepath(const BuildString& build_string) {
+  return std::visit([](auto&& arg) { return arg.filepath; }, build_string);
+}
+
+void SetFilepath(BuildString& build_string, const std::string& value) {
+  std::visit([&value](auto&& arg) { arg.filepath = value; }, build_string);
+}
+
 Result<BuildString> ParseBuildString(const std::string& build_string) {
   CF_EXPECT(!build_string.empty(), "The given build string cannot be empty");
+  auto [remaining_build_string, filepath] =
+      CF_EXPECT(ParseFilepath(build_string));
   if (build_string.find(':') != std::string::npos) {
-    return CF_EXPECT(ParseDirectoryBuildString(build_string));
+    return CF_EXPECT(
+        ParseDirectoryBuildString(remaining_build_string, filepath));
   } else {
-    return CF_EXPECT(ParseDeviceBuildString(build_string));
+    return CF_EXPECT(ParseDeviceBuildString(remaining_build_string, filepath));
   }
 }
 
