@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94f8ef7_9f12621d",
+        "filename": "host/libs/web/build_string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:16:27Z",
+      "side": 1,
+      "message": "Optional:\n\n[`libfmt`](http://fmt.dev) also works [with `std::ostream`](https://fmt.dev/latest/api.html#_CPPv4N3fmt7ostreamE), so this could be\n\n```c++\n  return fmt::print(out, \"(build_id\u003d\\\"{}\\\", target\u003d\\\"{}\\\")\".\n                    build_string.build_id(),\n                    build_string.target.value_or(\"\"));\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "84daf66f1f20e48dde983585e5ab454aa267bd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b99788d_6a670c30",
+        "filename": "host/libs/web/build_string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:16:27Z",
+      "side": 1,
+      "message": "Please define `operator!\u003d` as well when defining `operator\u003d\u003d`. From the [style guide](https://google.github.io/styleguide/cppguide.html#Operator_Overloading)\n\n\u003e If you define an operator, also define any related operators that make sense, and make sure they are defined consistently. For example, if you overload \u003c, overload all the comparison operators, and make sure \u003c and \u003e never return true for the same arguments.\n\nSame issue for `DirectoryBuildString`.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 76
+      },
+      "revId": "84daf66f1f20e48dde983585e5ab454aa267bd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

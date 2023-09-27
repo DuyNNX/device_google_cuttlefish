@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac14622_5ddd9fc7",
+        "filename": "host/libs/web/build_string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:16:27Z",
+      "side": 1,
+      "message": "Optional:\n\n```\nreturn fmt::print(out, \"(paths\u003d\\\"{}\\\", target\u003d\\\"{}\\\")\",\n                  fmt::join(build_string.paths, \":\"), build_string.target);\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 22
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b339fe_8cf685f0",
+        "filename": "host/libs/web/build_string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:16:27Z",
+      "side": 1,
+      "message": "Can this produce something like `present(...)` versus `absent()`?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ad4f9a_dfbfc807",
+        "filename": "host/libs/web/build_string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:16:27Z",
+      "side": 1,
+      "message": "nit: both `return`s should be `return CF_EXPECT(Parse...(...));` to make sure `ParseBuildString` is represented in the error stack trace.",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06383c0_535d7d87",
+        "filename": "host/libs/web/unittest/build_string_tests.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:16:27Z",
+      "side": 1,
+      "message": "nit: `IsOk()` already [produces an error message including the result error text](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result_matchers.h;l\u003d31;drc\u003d8bf3491e5450d8fe56969c3906a5ad8e05c3c24e), though it uses `Message()` instead of `Trace()`, maybe it should be using `Trace()`. Then it might not have to be specified everywhere here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
