@@ -20,6 +20,7 @@
 
 #include <chrono>
 #include <memory>
+#include <optional>
 #include <set>
 #include <string>
 #include <thread>
@@ -70,13 +71,13 @@ std::string BuildNameRegexp(
 
 std::ostream& operator<<(std::ostream& out, const DeviceBuild& build) {
   return out << "(id=\"" << build.id << "\", target=\"" << build.target
-             << "\")";
+             << "\", filepath=\"" << build.filepath.value_or("") << "\")";
 }
 
 std::ostream& operator<<(std::ostream& out, const DirectoryBuild& build) {
   auto paths = android::base::Join(build.paths, ":");
   return out << "(paths=\"" << paths << "\", target=\"" << build.target
-             << "\")";
+             << "\", filepath=\"" << build.filepath.value_or("") << "\")";
 }
 
 std::ostream& operator<<(std::ostream& out, const Build& build) {
@@ -85,8 +86,12 @@ std::ostream& operator<<(std::ostream& out, const Build& build) {
 }
 
 DirectoryBuild::DirectoryBuild(std::vector<std::string> paths,
-                               std::string target)
-    : paths(std::move(paths)), target(std::move(target)), id("eng") {
+                               std::string target,
+                               std::optional<std::string> filepath)
+    : paths(std::move(paths)),
+      target(std::move(target)),
+      id("eng"),
+      filepath(std::move(filepath)) {
   product = StringFromEnv("TARGET_PRODUCT", "");
 }
 
@@ -328,7 +333,8 @@ Result<void> BuildApi::ArtifactToFile(const DirectoryBuild& build,
 Result<Build> BuildApi::GetBuild(const IdBuildString& build_string,
                                  const std::string& fallback_target) {
   DeviceBuild proposed_build = DeviceBuild(
-      build_string.build_id, build_string.target.value_or(fallback_target));
+      build_string.build_id, build_string.target.value_or(fallback_target),
+      build_string.filepath);
   std::string status = CF_EXPECT(BuildStatus(proposed_build));
   CF_EXPECT(status != "",
             proposed_build << " is not a valid branch or build id.");
@@ -352,14 +358,16 @@ Result<Build> BuildApi::GetBuild(const BranchBuildString& build_string,
   LOG(INFO) << "Latest build id for branch " << build_string.branch
             << " and target " << build_string.target.value_or(fallback_target)
             << " is " << latest_build_id;
-  auto id_build_string =
-      IdBuildString{.build_id = latest_build_id, .target = build_string.target};
+  auto id_build_string = IdBuildString{.build_id = latest_build_id,
+                                       .target = build_string.target,
+                                       .filepath = build_string.filepath};
   return GetBuild(id_build_string, fallback_target);
 }
 
 Result<Build> BuildApi::GetBuild(const DirectoryBuildString& build_string,
                                  const std::string&) {
-  return DirectoryBuild(build_string.paths, build_string.target);
+  return DirectoryBuild(build_string.paths, build_string.target,
+                        build_string.filepath);
 }
 
 Result<std::string> BuildApi::DownloadFile(const Build& build,
@@ -410,6 +418,10 @@ std::tuple<std::string, std::string> GetBuildIdAndTarget(const Build& build) {
   auto id = std::visit([](auto&& arg) { return arg.id; }, build);
   auto target = std::visit([](auto&& arg) { return arg.target; }, build);
   return {id, target};
+}
+
+std::optional<std::string> GetFilepath(const Build& build) {
+  return std::visit([](auto&& arg) { return arg.filepath; }, build);
 }
 
 }  // namespace cuttlefish
