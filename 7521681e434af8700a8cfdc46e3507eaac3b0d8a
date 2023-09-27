@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d253c47f_df4f3c2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-09-27T15:13:05Z",
+      "side": 1,
+      "message": "You can have multiple `Bug: \u003cnumber\u003e` fields for 1 CL. Here it can be something like:\n\n```\nUnsubscribe clients from sensors channel when they’re closed\n\nBug: 297375586\nBug: 301271216\nTest: Manual on multiple devices\nChange-Id: Ie44e1a5248c80a1e6fb7e27bc328ece9845e33b9\n```",
+      "revId": "7521681e434af8700a8cfdc46e3507eaac3b0d8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
