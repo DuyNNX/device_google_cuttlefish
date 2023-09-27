@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c739cda_33c84154",
+        "filename": "host/libs/web/build_string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T18:52:24Z",
+      "side": 1,
+      "message": "Sorry, only noticed on reviewing aosp/2758436.\n\nThis tries to determine ahead of time whether something is a branch or build id, but build ids can be more than uint numbers.\n\nSome build numbers are aliased to more complex strings, e.g. release builds like http://ab/SP1A.210812.016.C2 is http://ab/8618562. For presubmit builds there is no pure numeric id, http://ab/P63167258 is the canonical name. That was the original motivation behind hitting the build API in `BuildApi::ArgumentToBuild`, so we tried to future-proof against figuring out the naming scheme.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "6228b56e3065c9f4878e2a1d3318e9abfe22ee57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ac14622_5ddd9fc7",
         "filename": "host/libs/web/build_string.cc",
         "patchSetId": 5
