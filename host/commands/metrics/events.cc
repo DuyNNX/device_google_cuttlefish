@@ -20,6 +20,7 @@
 #include "host/commands/metrics/events.h"
 #include "host/commands/metrics/metrics_defs.h"
 #include "host/commands/metrics/proto/acloud_metrics_proto.h"
+#include "host/commands/metrics/proto/atest_metrics_proto.h"
 #include "host/commands/metrics/proto/cf_metrics_proto.h"
 #include "host/commands/metrics/utils.h"
 #include "shared/api_level.h"
@@ -29,6 +30,7 @@ namespace cuttlefish {
 namespace {
 
 constexpr int kLogSourceId = 1753;
+constexpr int kAtestLogSourceId = 934;
 
 constexpr char kLogSourceStr[] = "CUTTLEFISH_METRICS";
 constexpr int kCppClientType =
@@ -59,7 +61,26 @@ std::unique_ptr<CuttlefishLogEvent> BuildCfLogEvent(
 
   return cfEvent;
 }
+std::unique_ptr<AtestLogEvent> BuildAtestLogEvent(uint64_t now_ms) {
+  auto [now_s, now_ns] = ConvertMillisToTime(now_ms);
 
+  // "cfEvent" is the top level AtestLogEvent
+  auto cfEvent = std::make_unique<AtestLogEvent>();
+  // cfEvent->set_device_type(device_type);
+  cfEvent->set_session_id(metrics::GenerateSessionId(now_ms));
+
+  if (!metrics::GetCfVersion().empty()) {
+    cfEvent->set_cuttlefish_version(metrics::GetCfVersion());
+  }
+
+  Timestamp* timestamp = cfEvent->mutable_timestamp_ms();
+  timestamp->set_seconds(now_s);
+  timestamp->set_nanos(now_ns);
+
+  return cfEvent;
+}
+
+#if 0
 std::string GenerateUUID() {
   std::random_device rd;
   std::mt19937 gen(rd());
@@ -79,7 +100,7 @@ std::string GenerateUUID() {
   return oss.str();
 }
 
-std::unique_ptr<AtestLogEventInternal> BuildAtestLogEvent(
+std::unique_ptr<AtestLogEventInternal> BuildAtestInternalLogEvent(
     const std::string& command_line) {
   // Create a unique_ptr for the AtestLogEventInternal message
   std::unique_ptr<AtestLogEventInternal> event =
@@ -98,6 +119,7 @@ std::unique_ptr<AtestLogEventInternal> BuildAtestLogEvent(
 
   return event;
 }
+#endif
 
 // Builds the 2nd level MetricsEvent.
 void AddCfMetricsEventToLog(uint64_t now_ms, CuttlefishLogEvent* cfEvent,
@@ -129,6 +151,30 @@ std::unique_ptr<LogRequest> BuildLogRequest(uint64_t now_ms,
   auto log_request = std::make_unique<LogRequest>();
   log_request->set_request_time_ms(now_ms);
   log_request->set_log_source(kLogSourceId);
+  log_request->set_log_source_name(kLogSourceStr);
+
+  ClientInfo* client_info = log_request->mutable_client_info();
+  client_info->set_client_type(kCppClientType);
+
+  std::string cfLogStr;
+  if (!cfEvent->SerializeToString(&cfLogStr)) {
+    LOG(ERROR) << "Serialization failed for event";
+    return nullptr;
+  }
+
+  LogEvent* logEvent = log_request->add_log_event();
+  logEvent->set_event_time_ms(now_ms);
+  logEvent->set_source_extension(cfLogStr);
+
+  return log_request;
+}
+
+std::unique_ptr<LogRequest> BuildAtestLogRequest(uint64_t now_ms,
+                                                 AtestLogEvent* cfEvent) {
+  // "log_request" is the top level LogRequest
+  auto log_request = std::make_unique<LogRequest>();
+  log_request->set_request_time_ms(now_ms);
+  log_request->set_log_source(kAtestLogSourceId);
   log_request->set_log_source_name(kLogSourceStr);
 
   ClientInfo* client_info = log_request->mutable_client_info();
@@ -193,7 +239,13 @@ int Clearcut::SendLockScreen(CuttlefishLogEvent::DeviceType device) {
 }
 
 int Clearcut::SendLaunchCommand(const std::string& command_line) {
-  auto logRequest = BuildAtestLogEvent(command_line);
+  uint64_t now_ms = metrics::GetEpochTimeMs();
+  auto cfEvent = BuildAtestLogEvent(now_ms);
+  // auto logRequest = BuildAtestInternalLogEvent(command_line);
+  // similar to AddCfMetricsEventToLog function
+  std::cout << "command_line: " << command_line << std::endl;
+
+  auto logRequest = BuildAtestLogRequest(now_ms, cfEvent.get());
   if (!logRequest) {
     LOG(ERROR) << "Failed to build atest LogRequest";
     return MetricsExitCodes::kMetricsError;
