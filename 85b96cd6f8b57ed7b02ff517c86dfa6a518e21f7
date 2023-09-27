@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab86ebe3_b63ddb41",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T21:54:38Z",
+      "side": 1,
+      "message": "Related to [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2758435/comment/3c739cda_33c84154/), asking the build API in this function if something is a valid build id is load-bearing.",
+      "range": {
+        "startLine": 328,
+        "startChar": 33,
+        "endLine": 328,
+        "endChar": 67
+      },
+      "revId": "85b96cd6f8b57ed7b02ff517c86dfa6a518e21f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb40b220_ff301405",
+        "filename": "host/libs/web/build_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-27T21:54:38Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\n    return CF_EXPECT(result);\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "85b96cd6f8b57ed7b02ff517c86dfa6a518e21f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
