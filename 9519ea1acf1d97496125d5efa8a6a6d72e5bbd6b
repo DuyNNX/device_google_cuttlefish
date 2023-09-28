@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "406e4404_5b9104b5",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-28T15:29:13Z",
+      "side": 1,
+      "message": "When not using `cvdr` the command `acloud mix-super-image` would be calling `python acloud` showing the message:\n\n```\nusage: acloud [-h] [--version] {setup,create,list,delete,reconnect,powerwash,pull,restart,hostcleanup} ...\n\npositional arguments:\n  {setup,create,list,delete,reconnect,powerwash,pull,restart,hostcleanup}\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program\u0027s version number and exit\n```\n\nwhen using `cvdr` the same behavior is followed, but calling `cvdr` instead showing the message:\n\n```\nunknown command \"mix-super-image\" for \"cvdr\"\n```\n\nwhat should be different when using `cvdr` in this case?",
+      "parentUuid": "db942577_ff76f3e5",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "394d9005_a13fac79",
         "filename": "host/commands/cvd/server_command/acloud_command.cpp",
         "patchSetId": 13
