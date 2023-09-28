@@ -237,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16551f40_89895d0a",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-09-28T18:05:28Z",
+      "side": 1,
+      "message": "Added logic to avoid calling `cvdr` when using invalid `acloud` commands, this way the failure happens at the `cvd server` layer rather than at the `cvdr execution` layer.",
+      "parentUuid": "406e4404_5b9104b5",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "394d9005_a13fac79",
