@@ -22,6 +22,30 @@
       },
       "revId": "9018534a2b222d86ebe1bdbd1ca29eeebf778df4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a4e87d_a00a38b1",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-28T21:56:33Z",
+      "side": 1,
+      "message": "this is mostly just C++ verbosity. something like this feels shorter to me (even though its the same number of lines):\n\n```\n    const auto openwrt_vm_sock_path_iter \u003d\n        vm_name_to_control_sock_.find(config_.vm_manager() + \"_openwrt\");\n    CF_EXPECTF(openwrt_vm_sock_path_iter !\u003d vm_name_to_control_sock_.end(),\n               \"openwrt control socket missing.\");\n    CF_EXPECT(ResumeCrosvm(*openwrt_vm_sock_path_iter),\n              \"failed to resume openwrt crosvm instance.\");\n    \n```\n\nhaving some way to share the code for the suffix would be nice though. maybe there should be a `config_.ap_vm_manager()`? not sure what is the best fit",
+      "parentUuid": "65e0df16_f2002a34",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 53
+      },
+      "revId": "9018534a2b222d86ebe1bdbd1ca29eeebf778df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

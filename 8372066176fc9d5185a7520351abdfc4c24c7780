@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8184b720_9fe194c8",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-28T21:56:33Z",
+      "side": 1,
+      "message": "This comment seems out of place. Maybe just say something like \"If openwrt is running in crosvm, suspend it too\". Up to you",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "8372066176fc9d5185a7520351abdfc4c24c7780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db5c7c5_da5d0e11",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-28T21:56:33Z",
+      "side": 1,
+      "message": "this condition is the same as the condition right above, so you can delete it. same elsewhere\n\n(also the same as the one below, but up you if it makes sense to move this block into that branch)",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "8372066176fc9d5185a7520351abdfc4c24c7780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df5e1fd_834bad11",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-28T21:56:33Z",
+      "side": 1,
+      "message": "i recommend moving this code below the branch. right now it prepares the command to run, then goes and does something else, then runs the command. easier to read if you put the command prep and running together\n\n(the same can be said to a lesser degree for the other functions in this CL, where you have separated the logic for getting the main crosvm socket and using the main crosvm socket with the openwrt suspend/resume)\n\nalternatively, it might be better to make the snapshot path and socket path be params to this function and then call it twice, once for the main guest and once for the openwrt guest",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 68
+      },
+      "revId": "8372066176fc9d5185a7520351abdfc4c24c7780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
