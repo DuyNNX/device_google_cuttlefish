@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db942577_ff76f3e5",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-28T04:11:04Z",
+      "side": 1,
+      "message": "`ValidateRemoteArgs` still takes a pretty broad view of what \"valid arguments\" are: for anything other than `[cvd] acloud create`, it amounts to \"did [`ParseInvocation`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d30;drc\u003d577ee9fe38cfafa685506e2c18a33723bf1cb021) return more than one argument? Then `return true;`.\"\n\nThis could result in some odd behavior like trying to call `cvdr mix-super-image` on invalid `mix-super-image` flags, as `acloud mix-super-image` also passes through this flow.",
+      "parentUuid": "48cc5473_78bbee9b",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "9519ea1acf1d97496125d5efa8a6a6d72e5bbd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "394d9005_a13fac79",
         "filename": "host/commands/cvd/server_command/acloud_command.cpp",
         "patchSetId": 13

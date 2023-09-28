@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb24a28_e25acd9c",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-28T04:11:04Z",
+      "side": 1,
+      "message": "This breaks error message formatting since it turns one formatted error message into the error string that is put into another error stack trace at the innermost entry. Can this use\n\n```\nCF_EXPECT(std::move(result));\nreturn {};\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 44
+      },
+      "revId": "c23fa0f45bf68c3be6e82e6edb6bd983cc83cbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
