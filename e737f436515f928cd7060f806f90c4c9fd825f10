@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2099d8d1_6bb13334",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-28T10:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee14c1d_d8628a12",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e62deb5_9041ba1a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-23T02:23:12Z",
       "side": 1,
       "message": "`SharedFD` instances are copyable, they have similar semantics to `std::shared_ptr` but operate over file descriptors rather than memory.\n\nCan this function be made `const`, then return a copy instead? Then all the users of this class can reference a `const` instance as well.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9846dfa5_e1fb4c51",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-28T10:05:23Z",
+      "side": 1,
+      "message": "Learned it, thank you! Return ```ShardFD``` as const.",
+      "parentUuid": "5e62deb5_9041ba1a",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32053565_dfc74a43",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-28T10:05:23Z",
+      "side": 1,
+      "message": "Thanks, the reason here to  ```return SendCommandAndVerifyResponse(\"T\");``` directly is because we call ```CF_EXPECT(webrtc_recorder_.SendStartRecordingCommand(),\n            \"Failed to send start recording command.\");``` in ```server_loop_impl_recorder.cpp``` and the```CF_EXPECT``` already used there. But I guess I can still use here for better code format.",
+      "parentUuid": "776e9537_5eab9f55",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e3d0b0_8413ab2e",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "037956ac_51efaa66",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-28T10:05:23Z",
+      "side": 1,
+      "message": "Learned it, thank you.",
+      "parentUuid": "a0e3d0b0_8413ab2e",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b3f1f3b_b29ee6b9",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-23T02:23:12Z",
       "side": 1,
       "message": "Rather than creating this in `main`, can `WebRtcRecorder` be a `SetupFeature` with an `INJECT` constructor and added as a multibinding? If `InitializeSockets` is renamed to `ResultSetup()` and then `Streamer` lists it in `Dependencies()`, it\u0027s guaranteed to run before the `Streamer` setup code is run.",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 38
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c031a7_99b1c66f",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-09-28T10:05:23Z",
+      "side": 1,
+      "message": "Sorry, to make it clear, do you mean to write ```WebRtcRecorder``` inherit from ```SetupFeature```, then ```addMultibinding``` in the runCvdComponent``` in ```main.cc```? Then finally put it into ```StreamerSocket``` ```Dependencies``` like ```return {static_cast\u003cSetupFeature*\u003e(\u0026webrtc_recorder_)};```?",
+      "parentUuid": "4b3f1f3b_b29ee6b9",
       "range": {
         "startLine": 240,
         "startChar": 2,
