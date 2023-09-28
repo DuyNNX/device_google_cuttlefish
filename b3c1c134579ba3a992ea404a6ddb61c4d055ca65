@@ -16,6 +16,24 @@
       "message": "I think this CL caused http://b/302389023\n\nEven more though, it seems bizarre that if the user specified \"use_existing\" for the disk image that we\u0027d automatically fill their file with all zero if the filesystem didn\u0027t look right",
       "revId": "b3c1c134579ba3a992ea404a6ddb61c4d055ca65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcf7fa5_13a9773d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-09-28T00:52:46Z",
+      "side": 1,
+      "message": "\u003e Even more though, it seems bizarre that if the user specified \"use_existing\" for the disk image that we\u0027d automatically fill their file with all zero if the filesystem didn\u0027t look right\n\nNevermind, this creates a new file, doesn\u0027t touch the original.\n\nMaybe if \"use_existing\" is set (which is the default) and the image has a incompatible filesystem, we can just fail with an error message instead of silently ignoring their image.",
+      "parentUuid": "265d0282_675ad0c7",
+      "revId": "b3c1c134579ba3a992ea404a6ddb61c4d055ca65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
