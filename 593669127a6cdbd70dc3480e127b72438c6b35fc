@@ -22,6 +22,30 @@
       },
       "revId": "593669127a6cdbd70dc3480e127b72438c6b35fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32cf005_de20b726",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-09-28T02:09:48Z",
+      "side": 1,
+      "message": "Thank you for the reviews!\n\nThe number of controller in the entire `secure_env` process is, I believe, 1. \n\nI\u0027d like to clarify how it works. \n\nWe have four worker threads, and one snapshot controller. The snapshot controller effectively waits for the CLI command from the human user. (e.g. `cvd suspend`). What it does is, to simplify, sets/clears the atomic flag and notify the conditional variable on resume. \n\nThe snapshot controller is a writer for the shared boolean flag. The four worker threads are readers. Thus, if one work thread is reading the flag doesn\u0027t prevent another worker thread from reading the flag. However, when any of the workers is reading, the writer shouldn\u0027t be given an access. When the writer has the access to the flag, no worker thread shouldn\u0027t be given the read access. \n\nIf the read thread acquires the lock but Cuttlefish is in suspend mode, the read thread must not proceed; instead, it will sleep on a conditional variable that represents the boolean flag. \n\nI believe there might be multiple ways to improve the performance here. Please feel free to share ideas. \n\nOne thing we both would agree is the priority of the improvement. To me, as long as the worker threads neither unnecessarily blocks nor spin-locks, the performance here might be not the most urgent issue.\n\nThe snapshot controller would be mostly sleeping unless the user runs `cvd resume/suspend`. Each worker thread would be, every time it receives a command, acquiring a reader lock. While it is an overhead, it wouldn\u0027t block other readers. If the user does not send `cvd suspend`, the acquiring lock part in the worker thread seems to be doing effectively nothing most of the time; it would be however a relatively small amount of waste. And, the guest also does not send many commands -- i.e. the code that sends the request would not be in a hot loop normally.",
+      "parentUuid": "0975cac9_82c4ccc3",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "593669127a6cdbd70dc3480e127b72438c6b35fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
