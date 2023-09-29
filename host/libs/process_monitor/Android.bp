@@ -31,7 +31,10 @@ cc_library {
         "libjsoncpp",
     ],
     static_libs: [
+        "libcuttlefish_command_util",
         "libcuttlefish_host_config",
+        "libcuttlefish_runner_proto",
+        "libcuttlefish_run_cvd_proto",
         "libgflags",
     ],
     target: {
