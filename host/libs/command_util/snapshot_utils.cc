@@ -30,6 +30,7 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
+#include "host/libs/command_util/runner/defs.h"
 
 namespace cuttlefish {
 namespace {
