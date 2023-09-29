@@ -29,21 +29,27 @@ void SnapshotCommandHandler::Join() {
 
 SnapshotCommandHandler::SnapshotCommandHandler(SharedFD channel_to_run_cvd,
                                                std::atomic<bool>& running)
-    : channel_to_run_cvd_(std::move(channel_to_run_cvd)),
-      shared_running_(running) {
+    : channel_to_run_cvd_(channel_to_run_cvd), shared_running_(running) {
   handler_thread_ = std::move(std::thread([this]() {
-    auto result = SuspendResumeHandler();
-    if (!result.ok()) {
-      LOG(ERROR) << result.error().Trace();
+    while (true) {
+      auto result = SuspendResumeHandler();
+      if (!result.ok()) {
+        LOG(ERROR) << result.error().Trace();
+        return;
+      }
+      LOG(DEBUG) << "SuspendResumeHandler processed one command";
     }
   }));
 }
 
 Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
     const {
+  CF_EXPECT(channel_to_run_cvd_->IsOpen(), channel_to_run_cvd_->StrError());
+  LOG(DEBUG) << "Waiting for command";
   auto launcher_action =
       CF_EXPECT(ReadLauncherActionFromFd(channel_to_run_cvd_),
                 "Failed to read LauncherAction from run_cvd");
+  LOG(DEBUG) << "Returned from the read";
   CF_EXPECT(launcher_action.action == LauncherAction::kExtended);
   const auto action_type = launcher_action.type;
   CF_EXPECTF(action_type == ExtendedActionType::kSuspend ||
@@ -58,26 +64,31 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     LOG(DEBUG) << "run_cvd - secure_env connection is not applicable.";
     return {};
   }
+  LOG(DEBUG) << "secure_env is waiting for another command";
   const auto snapshot_cmd = CF_EXPECT(ReadRunCvdSnapshotCmd());
+  LOG(DEBUG) << "secure_env received "
+             << (snapshot_cmd == ExtendedActionType::kSuspend
+                     ? std::string("suspend")
+                     : std::string("resume"));
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
       // TODO(kwstephenkim): implement suspend handler
-      LOG(VERBOSE) << "Suspend requested and writing success as response.";
+      LOG(DEBUG) << "Suspend requested and writing success as response.";
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
       CF_EXPECT_EQ(sizeof(response), n_written);
-      LOG(VERBOSE) << "Sent the success for suspend to run_cvd";
+      LOG(DEBUG) << "Sent the success for suspend to run_cvd" << std::flush;
       return {};
     };
     case ExtendedActionType::kResume: {
       // TODO(kwstephenkim): implement resume handler
-      LOG(VERBOSE) << "Resume requested and writing success as response.";
+      LOG(DEBUG) << "Resume requested and writing success as response.";
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
       CF_EXPECT_EQ(sizeof(response), n_written);
-      LOG(VERBOSE) << "Sent the success for resume to run_cvd";
+      LOG(DEBUG) << "Sent the success for resume to run_cvd" << std::flush;
       return {};
     };
     default:
