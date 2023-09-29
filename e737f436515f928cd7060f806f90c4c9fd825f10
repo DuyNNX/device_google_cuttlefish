@@ -234,6 +234,30 @@
       },
       "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5e8a80_41b46703",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-09-29T00:19:10Z",
+      "side": 1,
+      "message": "I mean if you introduce stuff in `webrtc_recorder.cpp` like\n```c++\nclass WebrtcRecorder : public SetupFeature {\n public:\n  INJECT(WebrtcRecorder()) {};\n  \n  Result\u003cvoid\u003e ResultSetup() override; // Replacing InitializeSockets\n};\n\nfruit::Component\u003cWebrtcRecorder\u003e WebrtcRecorderComponent() {\n  return fruit::createComponent()\n    .addMultibinding\u003cSetupFeature, WebrtcRecorder\u003e();\n}\n```\n\nThis should substitute for the `bindInstance()` calls. Then in `WebrtcServer`:\n\n```\n  std::unordered_set\u003cSetupFeature*\u003e Dependencies() const override {\n    return {static_cast\u003cSetupFeature*\u003e(\u0026sockets_),\n            static_cast\u003cSetupFeature*\u003e(\u0026log_pipe_provider_),\n            static_cast\u003cSetupFeature*\u003e(\u0026webrtc_recorder_)};\n  }\n```\nwill ensure that `WebrtcRecorder::ResultSetup()` is called before `WebrtcServer::ResultSetup`.",
+      "parentUuid": "42c031a7_99b1c66f",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 38
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
