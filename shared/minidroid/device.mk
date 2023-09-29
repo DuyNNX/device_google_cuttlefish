@@ -67,6 +67,8 @@ PRODUCT_PACKAGES += \
     public.libraries.android.txt \
     logcat \
     logd \
+    ip \
+    ping \
 
 # Packages included only for eng or userdebug builds
 # su needed for logpersist.* commands
