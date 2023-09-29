@@ -1,0 +1,27 @@
+    {
+
+      "instances": [
+        {
+          "@import": "wearable",
+          "vm": {
+            "memory_mb": 8192,
+            "setupwizard_mode": "REQUIRED",
+            "cpus": 4
+          },
+          "disk": {
+            "default_build": "@ab/git_main/cf_gwear_x86-trunk_staging-userdebug"
+          }
+        },
+        {
+          "@import": "phone",
+          "vm": {
+            "memory_mb": 8192,
+            "setupwizard_mode": "OPTIONAL",
+            "cpus": 4
+          },
+          "disk": {
+            "default_build": "/usr/local/google/home/sferro/dev/main/out/target/product/vsoc_x86_64"
+          }
+        }
+      ]
+    }
