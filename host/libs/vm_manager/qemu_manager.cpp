@@ -372,6 +372,7 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   }
   qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off");
 
+  qemu_cmd.AddParameter("-no-reboot");
   qemu_cmd.AddParameter("-m");
   auto maxmem = instance.memory_mb() +
                 (access_kregistry_size_bytes / 1024 / 1024) +
