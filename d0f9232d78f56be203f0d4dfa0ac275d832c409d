@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b83305f_c462e483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-09-29T18:38:18Z",
+      "side": 1,
+      "message": "Please hold off, I\u0027m not sure why but this causes the RISC-V image to bootloop.",
+      "revId": "d0f9232d78f56be203f0d4dfa0ac275d832c409d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
