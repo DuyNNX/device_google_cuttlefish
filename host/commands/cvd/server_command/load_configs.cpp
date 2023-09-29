@@ -89,7 +89,7 @@ class LoadConfigsCommand : public CvdServerHandler {
     Json::Value json_configs =
         CF_EXPECT(GetOverriddenConfig(flags.config_path, flags.overrides));
     const auto load_directories =
-        CF_EXPECT(GenerateLoadDirectories(flags.base_dir, json_configs["instances"].size()));
+        CF_EXPECT(GenerateLoadDirectories(flags.base_dir, json_configs));
     auto cvd_flags = CF_EXPECT(ParseCvdConfigs(json_configs, load_directories),
                                "parsing json configs failed");
     std::vector<cvd::Request> req_protos;

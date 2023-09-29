@@ -65,7 +65,7 @@ Result<Json::Value> GetOverriddenConfig(
     const std::vector<Override>& override_flags);
 
 Result<LoadDirectories> GenerateLoadDirectories(
-    const std::string& parent_directory, const int num_instances);
+    const std::string& parent_directory, Json::Value& root);
 
 Result<CvdFlags> ParseCvdConfigs(Json::Value& root,
                                  const LoadDirectories& load_directories);
