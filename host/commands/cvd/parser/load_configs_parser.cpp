@@ -223,6 +223,21 @@ Result<Json::Value> ParseJsonFile(const std::string& file_path) {
   return root;
 }
 
+std::vector<std::string> GetConfiguredSystemImagePaths(Json::Value& root) {
+  std::vector<std::string> system_image_directories;
+
+  const int num_instances = root["instances"].size();
+
+  for (int i = 0; i < num_instances; i++) {
+    const std::string instance_build_path =
+        root["instances"][i]["disk"]["default_build"].asString();
+
+    system_image_directories.emplace_back(instance_build_path);
+  }
+
+  return system_image_directories;
+}
+
 Result<Json::Value> GetOverriddenConfig(
     const std::string& config_path,
     const std::vector<Override>& override_flags) {
@@ -244,28 +259,38 @@ std::ostream& operator<<(std::ostream& out, const Override& override) {
   return out;
 }
 
-Result<LoadDirectories> GenerateLoadDirectories(const std::string& parent_directory,
-                                                const int num_instances) {
+Result<LoadDirectories> GenerateLoadDirectories(
+    const std::string& parent_directory,
+    std::vector<std::string>& system_image_path_configs,
+    const int num_instances) {
   CF_EXPECT_GT(num_instances, 0, "No instances in config to load");
   auto result = LoadDirectories{
       .target_directory = parent_directory + "/artifacts",
       .launch_home_directory = parent_directory + "/home",
   };
 
-  std::vector<std::string> system_image_directories;
+  std::vector<std::string> system_image_paths;
   for (int i = 0; i < num_instances; i++) {
-    LOG(INFO) << "Instance " << i << " directory is " << result.target_directory
-              << "/" << std::to_string(i);
+    const std::string instance_build_path = system_image_path_configs[i];
+
     auto target_subdirectory = std::to_string(i);
     result.target_subdirectories.emplace_back(target_subdirectory);
-    system_image_directories.emplace_back(result.target_directory + "/" +
-                                          target_subdirectory);
+    if (instance_build_path.rfind("@", 0) != 0) {
+      system_image_paths.emplace_back(instance_build_path);
+      LOG(INFO) << "Instance " << i << " directory is " << instance_build_path;
+
+    } else {
+      const std::string dir =
+          result.target_directory + "/" + target_subdirectory;
+      system_image_paths.emplace_back(dir);
+      LOG(INFO) << "Instance " << i << " directory is " << dir;
+    }
   }
+
   result.host_package_directory =
       result.target_directory + "/" + result.target_subdirectories[0];
   result.system_image_directory_flag =
-      "--system_image_dir=" +
-      android::base::Join(system_image_directories, ',');
+      "--system_image_dir=" + android::base::Join(system_image_paths, ',');
   return result;
 }
 
