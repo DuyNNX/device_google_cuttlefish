@@ -139,7 +139,7 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
     }
 
     auto [serialized_data, extended_type] =
-        CF_EXPECT(SerializeSnapshotRequest(parsed.cmd, meta_json_path));
+        CF_EXPECT(SerializeRequest(parsed.cmd, meta_json_path));
     CF_EXPECT(
         WriteLauncherActionWithData(monitor_socket, LauncherAction::kExtended,
                                     extended_type, std::move(serialized_data)));
