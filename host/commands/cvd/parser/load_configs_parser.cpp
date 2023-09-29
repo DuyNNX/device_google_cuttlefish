@@ -182,8 +182,9 @@ Result<Json::Value> GetOverridedJsonConfig(
   return result;
 }
 
-Result<LoadDirectories> GenerateLoadDirectories(const std::string& parent_directory,
-                                                const int num_instances) {
+Result<LoadDirectories> GenerateLoadDirectories(
+    const std::string& parent_directory, Json::Value& root) {
+  const int num_instances = root["instances"].size();
   CF_EXPECT_GT(num_instances, 0, "No instances in config to load");
   auto result = LoadDirectories{
       .target_directory = parent_directory + "/artifacts",
@@ -192,13 +193,23 @@ Result<LoadDirectories> GenerateLoadDirectories(const std::string& parent_direct
 
   std::vector<std::string> system_image_directories;
   for (int i = 0; i < num_instances; i++) {
-    LOG(INFO) << "Instance " << i << " directory is " << result.target_directory
-              << "/" << std::to_string(i);
+    const std::string instance_build_path =
+        root["instances"][i]["disk"]["default_build"].asString();
+
     auto target_subdirectory = std::to_string(i);
     result.target_subdirectories.emplace_back(target_subdirectory);
-    system_image_directories.emplace_back(result.target_directory + "/" +
-                                          target_subdirectory);
+    if (instance_build_path.rfind("@", 0) != 0) {
+      system_image_directories.emplace_back(instance_build_path);
+      LOG(INFO) << "Instance " << i << " directory is " << instance_build_path;
+
+    } else {
+      const std::string dir =
+          result.target_directory + "/" + target_subdirectory;
+      system_image_directories.emplace_back(dir);
+      LOG(INFO) << "Instance " << i << " directory is " << dir;
+    }
   }
+
   result.first_instance_directory =
       result.target_directory + "/" + result.target_subdirectories[0];
   result.system_image_directory_flag =
