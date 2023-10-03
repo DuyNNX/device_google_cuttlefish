@@ -28,6 +28,7 @@ rust_binary {
         "libbinder_rs",
         "libbinder_tokio_rs",
         "libtokio",
+        "libtokio_util",
         "liblibc",
         "libnix",
         "libclap",
