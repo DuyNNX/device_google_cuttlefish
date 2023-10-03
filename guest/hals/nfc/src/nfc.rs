@@ -22,24 +22,28 @@ use android_hardware_nfc::aidl::android::hardware::nfc::{
     NfcConfig::NfcConfig, NfcEvent::NfcEvent, NfcStatus::NfcStatus,
 };
 use async_trait::async_trait;
-use binder::{DeathRecipient, IBinder, Interface, Strong};
+use binder::{DeathRecipient, IBinder, Interface, Result, Strong};
 use log::{error, info};
-use nix::sys::termios;
+
+use tokio::io::unix::AsyncFd;
+use tokio::select;
+use tokio::sync::Mutex;
+use tokio_util::sync::CancellationToken;
+
+use std::fs::{File, OpenOptions};
+use std::io::{self, Read, Write};
 use std::os::fd::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use tokio::fs::{File, OpenOptions};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
-use tokio::sync::Mutex;
-use tokio::task::JoinSet;
-const BUF_SIZE: usize = 1024;
+
 const NCI_HEADER_SIZE: usize = 3;
 
 struct NfcClient {
+    device: File,
     callback: Strong<dyn INfcClientCallback>,
     death_recipient: DeathRecipient,
-    device: File,
-    tasks: JoinSet<()>,
+    cancellation_token: CancellationToken,
+    task_handle: tokio::task::JoinHandle<()>,
 }
 
 impl NfcClient {
@@ -99,12 +103,14 @@ impl NfcServiceStatus {
         }
     }
 
+    /// Terminate the reader task.
     async fn close(&mut self) -> binder::Result<()> {
         match self {
             NfcServiceStatus::Opened(client) => {
                 client.callback.as_binder().unlink_to_death(&mut client.death_recipient)?;
                 client.send_event_callback(NfcEvent::CLOSE_CPLT, NfcStatus::OK)?;
-                client.tasks.shutdown().await; // this will abort all pending tasks.
+                client.cancellation_token.cancel();
+                client.task_handle.join().await;
                 *self = NfcServiceStatus::Closed;
                 Ok(())
             }
@@ -133,12 +139,35 @@ impl NfcService {
 
 impl Interface for NfcService {}
 
-fn set_console_fd_raw(file: &mut File) {
+fn set_console_fd_raw(file: &mut File) -> io::Result<()> {
     let fd = file.as_raw_fd();
-    let mut attrs = termios::tcgetattr(fd).expect("Failed to setup virtio-console to raw mode");
-    termios::cfmakeraw(&mut attrs);
-    termios::tcsetattr(fd, termios::SetArg::TCSANOW, &attrs)
-        .expect("Failed to set virtio-console to raw mode");
+
+    // Configure the file descritpro as raw fd.
+    use nix::sys::termios::*;
+    let mut attrs = tcgetattr(fd)?;
+    cfmakeraw(&mut attrs);
+    tcsetattr(fd, SetArg::TCSANOW, &attrs)?;
+
+    // Configure the file descriptor as non blocking.
+    use nix::fcntl::*;
+    let flags = OFlag::from_bits(fcntl(fd, FcntlArg::F_GETFL)?).unwrap();
+    fcntl(fd, FcntlArg::F_SETFL(flags | OFlag::O_NONBLOCK))?;
+}
+
+
+/// Wrapper around Read::read to handle EWOULDBLOCK.
+/// /!\ will actively wait for more data, make sure to call
+/// this method only when data is immediately expected.
+fn read_exact(file: &mut File, mut buf: &mut [u8]) -> io::Result<()> {
+    while buf.len() > 0 {
+        match file.read(buf) {
+            Ok(0) => panic!("unexpectedly reached end of file"),
+            Ok(read_len) => buf = &mut buf[read_len..],
+            Err(err) if err.kind() == io::ErrorKind::WouldBlock => continue,
+            Err(err) => return Err(err),
+        }
+    }
+    Ok(())
 }
 
 #[async_trait]
@@ -152,69 +181,110 @@ impl INfcAsyncServer for NfcService {
         }
 
         let status_death_recipient = self.status.clone();
+
         let mut death_recipient = DeathRecipient::new(move || {
             let mut status = status_death_recipient.blocking_lock();
-            if let NfcServiceStatus::Opened(ref mut _client) = *status {
+            if let NfcServiceStatus::Opened(ref mut client) = *status {
                 info!("Nfc service has died");
-                // Just set status to closed, because no need to unlink DeathRecipient nor send event callback.
+                // Just set status to closed, because no need to unlink
+                // DeathRecipient nor send event callback.
+                client.cancellation_token.cancel();
                 *status = NfcServiceStatus::Closed;
             }
         });
+
         callback.as_binder().link_to_death(&mut death_recipient)?;
 
         // Must share FD for reading and writing.
         let mut device = OpenOptions::new()
             .read(true)
             .write(true)
+            .create(false)
             .open(self.dev_path.as_path())
             .await
             .expect("Failed to open virtio-console device");
 
-        // Make FD raw mode for sending raw bytes via console driver (virtio-console),
-        set_console_fd_raw(&mut device);
+        // Make FD raw mode for sending raw bytes via console
+        // driver (virtio-console),
+        set_console_fd_raw(&mut device)
+            .expect("Failed to configure virtio-console fd");
 
-        *status = NfcServiceStatus::Opened(NfcClient {
-            callback: callback.clone(),
-            death_recipient,
-            device,
-            tasks: JoinSet::new(),
-        });
-
-        let client = status.unwrap_mut_opened();
-        // Must clone FD -- otherwise read may not get incoming data from host side.
-        let mut reader = client
-            .device
+        let cancellation_token = CancellationToken::new();
+        let cloned_callback = callback.clone();
+        let cloned_cancellation_token = token.clone();
+        let cloned_device = device
             .try_clone()
-            .await
-            .expect("Failed to prepare virtio-console device for reading");
-        let state_read_task = self.status.clone();
-        client.tasks.spawn(async move {
-            let mut buf = [0_u8; BUF_SIZE];
-            loop {
-                reader
-                    .read_exact(&mut buf[0..NCI_HEADER_SIZE])
-                    .await
-                    .expect("Failed to read from virtio-console device");
-                let total_packet_length = (buf[2] as usize) + NCI_HEADER_SIZE;
-                reader
-                    .read_exact(&mut buf[NCI_HEADER_SIZE..total_packet_length])
-                    .await
-                    .expect("Failed to read from virtio-console device");
+            .expect("Failed to clone virtio-console device for reading");
 
-                let mut status = state_read_task.lock().await;
-                if let NfcServiceStatus::Opened(ref mut client) = *status {
-                    if let Err(e) = client.send_data_callback(&buf[0..total_packet_length]) {
-                        info!("Failed to send data callback. Maybe closed?: err={e:?}");
-                        // If client is disconnected, DeathRecipient will handle clean up.
+        let task_handle = tokio::task::spawn(async move {
+            info!("NCI reader task started");
+            let mut reader = AsyncFd::new(cloned_device).unwrap();
+
+            loop {
+                let mut buffer = vec![0; NCI_HEADER_SIZE];
+
+                // The only time where the task can be safely
+                // cancelled is when no packet bytes have been read.
+                //
+                // - read_exact() cannot be used here since it is not
+                //   cancellation safe.
+                // - read() cannot be used because it cannot be cancelled:
+                //   the syscall is executed blocking on the threadpool
+                //   and completes after termination of the task when
+                //   the pipe receives more data.
+                let read_len = loop {
+                    // On some platforms, the readiness detecting mechanism
+                    // relies on edge-triggered notifications. This means that
+                    // the OS will only notify Tokio when the file descriptor
+                    // transitions from not-ready to ready. For this to work
+                    // you should first try to read or write and only poll for
+                    // readiness if that fails with an error of 
+                    // std::io::ErrorKind::WouldBlock.
+                    match reader.get_mut().read(&mut buffer) {
+                        Ok(0) => {
+                            log::error!("file unexpectedly closed");
+                            return;
+                        }
+                        Ok(read_len) => break read_len,
+                        Err(err) if err.kind() == io::ErrorKind::WouldBlock => (),
+                        Err(_) => panic!("unexpected read failure"),
                     }
-                } else {
-                    info!("Nfc service is closed");
-                    break;
-                }
+
+                    let mut guard = select! {
+                        _ = cloned_cancellation_token.cancelled() => {
+                            info!("task is cancelled!");
+                            return;
+                        },
+                        result = reader.readable() => result.unwrap()
+                    };
+
+                    guard.clear_ready();
+                };
+
+                // Read the remaining header bytes, if truncated.
+                read_exact(reader.get_mut(), &mut buffer[read_len..]).unwrap();
+
+                let length = buffer[2] as usize + NCI_HEADER_SIZE;
+                buffer.resize(length, 0);
+
+                // Read the payload bytes.
+                read_exact(reader.get_mut(), &mut buffer[NCI_HEADER_SIZE..]).unwrap();
+
+                cloned_callback.sendData(&buffer).unwrap();
             }
         });
 
-        client.send_event_callback(NfcEvent::OPEN_CPLT, NfcStatus::OK)
+        *status = NfcServiceStatus::Opened(NfcClient {
+            device,
+            callback,
+            death_recipient,
+            cancellation_token,
+            task_handle,
+        });
+
+        status
+            .unwrap_mut_opened()
+            .send_event_callback(NfcEvent::OPEN_CPLT, NfcStatus::OK)
     }
 
     async fn close(&self, _close_type: NfcCloseType) -> binder::Result<()> {
@@ -281,7 +351,7 @@ impl INfcAsyncServer for NfcService {
         info!("write");
         let mut status = self.status.lock().await;
         let client = status.ensure_opened_mut()?;
-        client.device.write_all(data).await.expect("Failed to write virtio-console device");
+        client.device.write(data).expect("Failed to write virtio-console device");
 
         Ok(data.len().try_into().unwrap())
     }
