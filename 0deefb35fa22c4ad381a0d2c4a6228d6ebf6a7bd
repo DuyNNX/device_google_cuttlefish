@@ -1,5 +1,69 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39a27f3_b7653b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-04T23:58:57Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e50b4c_96270fdb",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-04T23:58:57Z",
+      "side": 1,
+      "message": "any idea why this cast is needed?",
+      "range": {
+        "startLine": 1690,
+        "startChar": 7,
+        "endLine": 1690,
+        "endChar": 44
+      },
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d7bfee_3258567f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-04T23:58:57Z",
+      "side": 1,
+      "message": "maybe this should be one of the conditions checked since we don\u0027t support snapshotting QEMU yet, right?",
+      "range": {
+        "startLine": 1694,
+        "startChar": 20,
+        "endLine": 1694,
+        "endChar": 74
+      },
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
