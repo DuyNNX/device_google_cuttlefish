@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd53d00_67cf2a64",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-04T20:03:26Z",
+      "side": 1,
+      "message": "Will do this in coming CLs",
+      "parentUuid": "0dc57475_a15de779",
+      "range": {
+        "startLine": 239,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "9016c5f49d0d2a92b0c29e6e8d42634a4474a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6894d2a5_5078a463",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Thank you! Agreed on this one. Will change to `const SharedFD`.",
       "parentUuid": "6894d2a5_5078a463",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "9016c5f49d0d2a92b0c29e6e8d42634a4474a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031ec466_d5f0d0e2",
+        "filename": "host/libs/process_monitor/process_monitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-04T20:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed515cd_f5b850dd",
       "range": {
         "startLine": 98,
         "startChar": 0,
