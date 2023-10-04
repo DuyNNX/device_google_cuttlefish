@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3858f279_517275dd",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-04T23:01:10Z",
+      "side": 1,
+      "message": "For context (because I dug through to get this), the underlying call that `Execute` calls ends up being `waitid`, which returns 0 on success, and not the pid. Otherwise it\u0027s an error. \n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/subprocess.cpp;l\u003d212?q\u003dwaitid\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain:device%2Fgoogle%2Fcuttlefish%2F",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "862bc618deb8af94f571ac0a11fb7626ddd115cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
