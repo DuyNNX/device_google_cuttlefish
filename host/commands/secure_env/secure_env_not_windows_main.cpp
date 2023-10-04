@@ -297,7 +297,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   std::shared_ptr<SnapshotController> snapshot_controller = std::move(CF_EXPECT(
       SnapshotController::CreateSnapshotController(channel_to_run_cvd)));
   CF_EXPECT(snapshot_controller != nullptr);
-  threads.emplace_back([&snapshot_controller]() {
+  auto snapshot_controller_thread = std::thread([&snapshot_controller]() {
     // will send suspend/resume commands to all the other worker threads
     snapshot_controller->ControllerLoop();
   });
@@ -383,7 +383,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   for (auto& t : threads) {
     t.join();
   }
-
+  snapshot_controller_thread.join();
   return {};
 }
 
