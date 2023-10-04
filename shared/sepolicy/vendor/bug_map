@@ -4,4 +4,5 @@ priv_app radio_vendor_data_file dir b/188833462
 rs privapp_data_file file b/291029681
 rs priv_app unix_stream_socket b/291029681
 rs priv_app udp_socket b/291029681
+shell adbd vsock_socket b/303346666
 mediashell_app rootfs dir b/293075059
