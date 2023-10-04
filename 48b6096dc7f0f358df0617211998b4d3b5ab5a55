@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36981bf3_28758cdf",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-04T22:02:02Z",
+      "side": 1,
+      "message": "This 1 shouldn\u0027t be related to `virtio-fs`. Rather it\u0027s `3D mode supported`, or, `all GPU backends`.\n\nRest LGTM",
+      "range": {
+        "startLine": 929,
+        "startChar": 49,
+        "endLine": 929,
+        "endChar": 58
+      },
+      "revId": "48b6096dc7f0f358df0617211998b4d3b5ab5a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
