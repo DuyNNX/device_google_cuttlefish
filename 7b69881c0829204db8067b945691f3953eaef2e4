@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c515ac0_4fc754db",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-04T20:20:07Z",
+      "side": 1,
+      "message": "Is this required?\n\nIs the file also missing? I can\u0027t seem to find defs.h",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "7b69881c0829204db8067b945691f3953eaef2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

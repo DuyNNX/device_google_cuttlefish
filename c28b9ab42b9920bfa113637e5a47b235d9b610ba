@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49083662_690277dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-04T20:20:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem correct to me?\n\nThe deleted functions in snapshot_util_cvd.cc and in record_cvd.cc seem to perform different actions.\nI\u0027m good with moving all snapshot-related functions to a single runner class/library, but I\u0027m not sure if duplicated is the proper term.",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf4dd2b_18850086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-04T20:20:07Z",
+      "side": 1,
+      "message": "Adding fmayle@ for review as well",
+      "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
