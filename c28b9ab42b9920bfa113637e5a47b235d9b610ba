@@ -39,6 +39,29 @@
       "message": "Adding fmayle@ for review as well",
       "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcdaf90_95bfb67e",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-04T21:27:47Z",
+      "side": 1,
+      "message": "This I think should remain `SerializeRequest`? Unless you rename the function at line 40 from `SerializeRequest` to `SerializeSnapshotRequest`.",
+      "range": {
+        "startLine": 142,
+        "startChar": 18,
+        "endLine": 142,
+        "endChar": 42
+      },
+      "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
