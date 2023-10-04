@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a2bdda_e8477112",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-04T22:50:27Z",
+      "side": 1,
+      "message": "change to `\u003d\u003d 0` to match https://r.android.com/2772946",
+      "range": {
+        "startLine": 216,
+        "startChar": 51,
+        "endLine": 216,
+        "endChar": 55
+      },
+      "revId": "9a58a08cadd005f07f1a236f19e408596aa03cc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
