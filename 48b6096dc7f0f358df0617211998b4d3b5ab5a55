@@ -22,6 +22,30 @@
       },
       "revId": "48b6096dc7f0f358df0617211998b4d3b5ab5a55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993e6eb3_eff95362",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-04T22:02:50Z",
+      "side": 1,
+      "message": "Thank you! That was an error from copy-and-paste.",
+      "parentUuid": "36981bf3_28758cdf",
+      "range": {
+        "startLine": 929,
+        "startChar": 49,
+        "endLine": 929,
+        "endChar": 58
+      },
+      "revId": "48b6096dc7f0f358df0617211998b4d3b5ab5a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
