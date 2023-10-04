@@ -145,11 +145,11 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
                                     extended_type, std::move(serialized_data)));
     LOG(INFO) << "Wrote the extended serialized data and reading response";
     LauncherResponse response = CF_EXPECT(ReadLauncherResponse(monitor_socket));
-    LOG(INFO) << "Read the response:  " << (int)LauncherResponse::kSuccess;
+    LOG(INFO) << "Read the response:  " << (int)response;
     CF_EXPECTF(response == LauncherResponse::kSuccess,
                "Received \"{}\" response from launcher monitor for \""
                "{}\" request.",
-               static_cast<char>(response), static_cast<int>(parsed.cmd));
+               static_cast<char>(response), parsed.cmd);
     LOG(INFO) << parsed.cmd << " was successful for instance #" << instance_num;
     if (parsed.cmd == SnapshotCmd::kSnapshotTake) {
       delete_snapshot_on_fail.Disable();
