@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e90d0a_2219d1a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-04T20:04:29Z",
+      "side": 1,
+      "message": "Moved into `host/libs` the constants/utils in `run_cvd`, which multiple host tools are using",
+      "revId": "1b6239587a07cc78052027bd8570fade61b2f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
