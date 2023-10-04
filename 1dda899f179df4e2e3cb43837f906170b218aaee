@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3060854_b5106642",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-10-04T17:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ffb161_22f750cf",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0cde3e_a3ffd1a4",
@@ -119,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7afabda_e7ae2fd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-10-04T17:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17e73393_0b8d9e69",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8562afe5_cc3f04e9",
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "ooops probably a left over from an old multi-line // XXX comment block I had here. Will fix in the next version.",
       "parentUuid": "8562afe5_cc3f04e9",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "1dda899f179df4e2e3cb43837f906170b218aaee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014e890d_65e69d75",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-10-04T17:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ddd1cc_d19b3fe3",
       "range": {
         "startLine": 95,
         "startChar": 1,
