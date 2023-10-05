@@ -22,6 +22,30 @@
       },
       "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42092276_b8dac48f",
+        "filename": "guest/hals/nfc/src/nfc.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-05T06:35:27Z",
+      "side": 1,
+      "message": "Read only happens inside of this task and the task isn\u0027t cancelled nor recreated. So I don\u0027t think that there could be any race condition. Could you elaborate more detail if it\u0027s not?",
+      "parentUuid": "c4e3c792_35bea434",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
