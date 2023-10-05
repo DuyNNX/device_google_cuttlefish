@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b13ce5_00c87c4b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-05T20:46:39Z",
+      "side": 1,
+      "message": "thanks that makes sense. that API is bad practice IMO. i\u0027ll send a CL to tweak it so this isn\u0027t needed",
+      "parentUuid": "55228748_955cb31c",
+      "range": {
+        "startLine": 1690,
+        "startChar": 7,
+        "endLine": 1690,
+        "endChar": 44
+      },
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d7bfee_3258567f",
