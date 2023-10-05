@@ -444,6 +444,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
 #
+# Non-secure implementation of AuthGraph HAL for compliance.
+#
+PRODUCT_PACKAGES += android.hardware.security.authgraph-service.nonsecure
+
+#
 # Power and PowerStats HALs
 #
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
