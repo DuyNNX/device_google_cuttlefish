@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e3c792_35bea434",
+        "filename": "guest/hals/nfc/src/nfc.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-10-05T06:16:39Z",
+      "side": 1,
+      "message": "this block isn\u0027t guarded by the lock which is used for close(). So, the packet might be read partially, and might cause the issue?",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
