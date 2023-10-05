@@ -14,12 +14,9 @@
 # limitations under the License.
 #
 
-# TODO(b/302088370) remove the condition when libapexsupport is available
-ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
-PRODUCT_PACKAGES += \
-    com.google.cf.ir
-else
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
+
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.example \
     consumerir.default
-endif # RELEASE_AIDL_USE_UNFROZEN
