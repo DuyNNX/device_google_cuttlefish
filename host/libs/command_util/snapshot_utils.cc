@@ -160,8 +160,8 @@ Result<void> CopyDirectoryRecursively(
     return {};
   }
 
-  LOG(INFO) << "Copy from \"" << src_final_target << "\" to \""
-            << dest_final_target;
+  LOG(ERROR) << "Copy from \"" << src_final_target << "\" to \""
+             << dest_final_target << "\"";
 
   /**
    * On taking snapshot, we should delete dest_dir first. On Restoring,
