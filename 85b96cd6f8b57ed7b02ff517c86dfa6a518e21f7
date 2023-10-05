@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1729275_71c2031a",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-05T23:56:46Z",
+      "side": 1,
+      "message": "Updated the previous CL to combine `Id/BranchBuildString` to be `DeviceBuildString` and updated `GetBuild` to be based on that.  This version now unconditionally calls `LatestBuildId`, but that logic now returns a `std::optional` value.",
+      "parentUuid": "ab86ebe3_b63ddb41",
+      "range": {
+        "startLine": 328,
+        "startChar": 33,
+        "endLine": 328,
+        "endChar": 67
+      },
+      "revId": "85b96cd6f8b57ed7b02ff517c86dfa6a518e21f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb40b220_ff301405",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-27T21:54:38Z",
       "side": 1,
       "message": "nit:\n```suggestion\n    return CF_EXPECT(result);\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "85b96cd6f8b57ed7b02ff517c86dfa6a518e21f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fd1ee0_35a45aff",
+        "filename": "host/libs/web/build_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-05T23:56:46Z",
+      "side": 1,
+      "message": "It looks like it has to be `return CF_EXPECT(std::move(result));` like the other `std::visit` returns in the file, otherwise the build errors with `rvalue reference to type \u0027expected\u003c...\u003e\u0027 cannot bind to lvalue of type \u0027expected\u003c...\u003e\u0027`.  Presumably because [std::visit](https://en.cppreference.com/w/cpp/utility/variant/visit) returns `auto\u0026\u0026` and we declare the variable as `auto result`?",
+      "parentUuid": "cb40b220_ff301405",
       "range": {
         "startLine": 93,
         "startChar": 4,
