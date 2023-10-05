@@ -64,13 +64,13 @@ Result<ExternalNetworkMode> ParseExternalNetworkMode(std::string_view str) {
 static constexpr char kInstanceDir[] = "instance_dir";
 CuttlefishConfig::MutableInstanceSpecific::MutableInstanceSpecific(
     CuttlefishConfig* config, const std::string& id)
-    : config_(config), id_(id) {
+    : InstanceSpecific(config, id), mut_config_(config) {
   // Legacy for acloud
-  (*Dictionary())[kInstanceDir] = config_->InstancesPath(IdToName(id));
+  (*Dictionary())[kInstanceDir] = mut_config_->InstancesPath(IdToName(id));
 }
 
 Json::Value* CuttlefishConfig::MutableInstanceSpecific::Dictionary() {
-  return &(*config_->dictionary_)[kInstances][id_];
+  return &(*mut_config_->dictionary_)[kInstances][id_];
 }
 
 const Json::Value* CuttlefishConfig::InstanceSpecific::Dictionary() const {

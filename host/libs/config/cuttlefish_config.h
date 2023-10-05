@@ -305,6 +305,7 @@ class CuttlefishConfig {
 
   // A view into an existing CuttlefishConfig object for a particular instance.
   class InstanceSpecific {
+   protected:
     const CuttlefishConfig* config_;
     std::string id_;
     friend InstanceSpecific CuttlefishConfig::ForInstance(int num) const;
@@ -662,9 +663,8 @@ class CuttlefishConfig {
   };
 
   // A view into an existing CuttlefishConfig object for a particular instance.
-  class MutableInstanceSpecific {
-    CuttlefishConfig* config_;
-    std::string id_;
+  class MutableInstanceSpecific : public InstanceSpecific {
+    CuttlefishConfig* mut_config_;
     friend MutableInstanceSpecific CuttlefishConfig::ForInstance(int num);
 
     MutableInstanceSpecific(CuttlefishConfig* config, const std::string& id);

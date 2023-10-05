@@ -946,17 +946,15 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     instance.set_blank_sdcard_image_mb(value);
 
     // Repacking a boot.img changes boot_image and vendor_boot_image paths
-    const CuttlefishConfig& const_config = const_cast<const CuttlefishConfig&>(config);
-    const CuttlefishConfig::InstanceSpecific const_instance = const_config.ForInstance(num);
     if (cur_kernel_path.size() &&
         config.vm_manager() != Gem5Manager::name()) {
       const std::string new_boot_image_path =
-          const_instance.PerInstancePath("boot_repacked.img");
+          instance.PerInstancePath("boot_repacked.img");
       // change the new flag value to corresponding instance
       instance.set_new_boot_image(new_boot_image_path.c_str());
     }
 
-    instance.set_new_data_image(const_instance.PerInstancePath("userdata.img"));
+    instance.set_new_data_image(instance.PerInstancePath("userdata.img"));
     if (instance_index >= data_image.size()) {
       instance.set_data_image(data_image[0]);
     } else {
@@ -965,7 +963,7 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
 
     if (cur_kernel_path.size() || cur_initramfs_path.size()) {
       const std::string new_vendor_boot_image_path =
-          const_instance.PerInstancePath("vendor_boot_repacked.img");
+          instance.PerInstancePath("vendor_boot_repacked.img");
       // Repack the vendor boot images if kernels and/or ramdisks are passed in.
       if (cur_initramfs_path.size()) {
         // change the new flag value to corresponding instance
@@ -987,18 +985,18 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     // We will need to rebuild vendor_dlkm if custom ramdisk is specified, as a
     // result super image would need to be rebuilt as well.
     if (CF_EXPECT(SuperImageNeedsRebuilding(fetcher_config,
-                  const_instance.default_target_zip(),
-                  const_instance.system_target_zip())) ||
+                                            instance.default_target_zip(),
+                                            instance.system_target_zip())) ||
         cur_initramfs_path.size()) {
       const std::string new_super_image_path =
-          const_instance.PerInstancePath("super.img");
+          instance.PerInstancePath("super.img");
       instance.set_new_super_image(new_super_image_path);
     }
 
     instance.set_new_vbmeta_vendor_dlkm_image(
-        const_instance.PerInstancePath("vbmeta_vendor_dlkm_repacked.img"));
+        instance.PerInstancePath("vbmeta_vendor_dlkm_repacked.img"));
     instance.set_new_vbmeta_system_dlkm_image(
-        const_instance.PerInstancePath("vbmeta_system_dlkm_repacked.img"));
+        instance.PerInstancePath("vbmeta_system_dlkm_repacked.img"));
 
     instance_index++;
   }
