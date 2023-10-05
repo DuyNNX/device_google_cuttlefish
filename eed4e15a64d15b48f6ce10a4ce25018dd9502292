@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d0ed9f_145492ed",
+        "filename": "shared/sensors/multihal/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-10-05T16:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da83e182_4b57a793",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d931b6_2eac48bd",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab694ae_473eeddb",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-10-05T16:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de28e548_2a9e1760",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7965ebc1_1062b808",
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f17ed53_fd111405",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-10-05T16:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7965ebc1_1062b808",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 67
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f178401_bbe4fe5a",
@@ -107,6 +179,30 @@
       "writtenOn": "2023-09-21T23:09:27Z",
       "side": 1,
       "message": "Based on the [style guide rules on global variables](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables), can `impl` be declared like\n\n```\nstatic goldfish::MultihalSensors \u003d new VconsoleSensorsTransport(\"/dev/hvc13\");\n```\n\nMy understanding of the \"decision on destruction\" rules is that it\u0027s preferred to leak the memory of a dynamically created global than deal with ordering rules on global object destructors.\n\nCreating it as `static` inside this function also restricts the access scope from this file to just the `sensorsHalGetSubHal_2_1` function.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f5dcb1_68d4d5ae",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-10-05T16:53:18Z",
+      "side": 1,
+      "message": "\u003e My understanding of the \"decision on destruction\" rules is that it\u0027s preferred to leak the memory of a dynamically created global than deal with ordering rules on global object destructors.\n\nInteresting. Didn\u0027t know about that trick. I dive a little into this topic and seems like we don\u0027t have any reasons to concern since we don\u0027t have a lot of global objects and dependencies between them.\n\nAt the same time `MultihalSensors` has very meaningful destructor where we close / join working threads, etc. So i think it important to leave it here to make sure resources are freed.\n\nWhat do you think?\n\n\u003e Creating it as static inside this function also restricts the access scope from this file to just the sensorsHalGetSubHal_2_1 function.\n\nThank you! Fixed",
+      "parentUuid": "7f178401_bbe4fe5a",
       "range": {
         "startLine": 92,
         "startChar": 9,
