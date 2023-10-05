@@ -122,7 +122,8 @@ class ModemSimulator : public CommandSource {
       auto port = std::stoi(temp);
       ports = ports.substr(pos + 1);
 
-      auto modem_sim_socket = SharedFD::VsockServer(port, SOCK_STREAM);
+      auto modem_sim_socket =
+          SharedFD::VsockServer(port, SOCK_STREAM, instance_.vsock_guest_cid());
       CF_EXPECT(
           modem_sim_socket->IsOpen(),
           modem_sim_socket->StrError()

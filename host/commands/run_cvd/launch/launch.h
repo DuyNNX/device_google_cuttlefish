@@ -39,6 +39,10 @@ fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
 UwbConnectorComponent();
 
+fruit::Component<
+    fruit::Required<LogTeeCreator, const CuttlefishConfig::InstanceSpecific>>
+VhostDeviceVsockComponent();
+
 fruit::Component<fruit::Required<const CuttlefishConfig>>
 AutomotiveProxyComponent();
 

@@ -61,7 +61,8 @@ class TombstoneReceiver : public CommandSource {
     }
 
     auto port = instance_.tombstone_receiver_port();
-    socket_ = SharedFD::VsockServer(port, SOCK_STREAM);
+    socket_ =
+        SharedFD::VsockServer(port, SOCK_STREAM, instance_.vsock_guest_cid());
     CF_EXPECT(socket_->IsOpen(), "Unable to create tombstone server socket: "
                                      << socket_->StrError());
     return {};
