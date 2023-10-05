@@ -46,7 +46,8 @@ int main(int argc, char** argv) {
     LOG(ERROR) << "metrics host_receiver failed to init";
     return MetricsExitCodes::kMetricsError;
   }
-  LOG(INFO) << "Metrics started";
+  LOG(INFO)
+      << "Metrics host_receiver initialized successfully and Metrics started";
   host_receiver.Join();
   return MetricsExitCodes::kMetricsError;
 }

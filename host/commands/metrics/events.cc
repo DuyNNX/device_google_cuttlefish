@@ -73,6 +73,7 @@ std::string GenerateUUID() {
 
 std::unique_ptr<AtestLogEventInternal> BuildAtestLogEvent(
     const std::string& command_line) {
+  LOG(INFO) << "ENTER BuildAtestLogEvent";
   std::unique_ptr<AtestLogEventInternal> event =
       std::make_unique<AtestLogEventInternal>();
 
@@ -81,6 +82,11 @@ std::unique_ptr<AtestLogEventInternal> BuildAtestLogEvent(
   std::string run_id = GenerateUUID();
   std::string os_name = metrics::GetOsName();
   std::string dir = CurrentDirectory();
+  LOG(INFO) << "user_key: " << user_key;
+  LOG(INFO) << "run_id: " << run_id;
+  LOG(INFO) << "os_name: " << os_name;
+  LOG(INFO) << "dir: " << dir;
+
   event->set_user_key(user_key);
   event->set_run_id(run_id);
   event->set_user_type(UserType::GOOGLE);
@@ -135,6 +141,7 @@ std::unique_ptr<LogRequest> BuildLogRequest(uint64_t now_ms,
     LOG(ERROR) << "Serialization failed for event";
     return nullptr;
   }
+  LOG(INFO) << "cfLogStr: " << cfLogStr;
 
   LogEvent* logEvent = log_request->add_log_event();
   logEvent->set_event_time_ms(now_ms);
@@ -159,6 +166,7 @@ std::unique_ptr<LogRequest> BuildAtestLogRequest(
     LOG(ERROR) << "Serialization failed for atest event";
     return nullptr;
   }
+  LOG(INFO) << "atets cfLogStr: " << cfLogStr;
 
   LogEvent* logEvent = log_request->add_log_event();
   logEvent->set_event_time_ms(now_ms);
@@ -174,7 +182,9 @@ Clearcut::~Clearcut() = default;
 
 int Clearcut::SendEvent(CuttlefishLogEvent::DeviceType device_type,
                         MetricsEvent::EventType event_type) {
+  LOG(INFO) << "Clearcut::SendEvent";
   uint64_t now_ms = metrics::GetEpochTimeMs();
+  LOG(INFO) << "now_ms: " << now_ms;
 
   auto cfEvent = BuildCfLogEvent(now_ms, device_type);
   AddCfMetricsEventToLog(now_ms, cfEvent.get(), event_type);
@@ -190,16 +200,20 @@ int Clearcut::SendEvent(CuttlefishLogEvent::DeviceType device_type,
     LOG(ERROR) << "Serialization failed for LogRequest";
     return MetricsExitCodes::kMetricsError;
   }
-
+  LOG(INFO) << "logRequestStr: " << logRequestStr;
+  LOG(INFO) << "logRequestStr.size(): " << logRequestStr.size();
+  LOG(INFO) << "send PostRequest message ";
   return metrics::PostRequest(logRequestStr, metrics::kProd);
 }
 
 int Clearcut::SendVMStart(CuttlefishLogEvent::DeviceType device) {
+  LOG(INFO) << "Clearcut::SendVMStart";
   return SendEvent(device,
                    MetricsEvent::CUTTLEFISH_EVENT_TYPE_VM_INSTANTIATION);
 }
 
 int Clearcut::SendVMStop(CuttlefishLogEvent::DeviceType device) {
+  LOG(INFO) << "Clearcut::SendVMStop";
   return SendEvent(device, MetricsEvent::CUTTLEFISH_EVENT_TYPE_VM_STOP);
 }
 
@@ -213,20 +227,30 @@ int Clearcut::SendLockScreen(CuttlefishLogEvent::DeviceType device) {
 }
 
 int Clearcut::SendLaunchCommand(const std::string& command_line) {
+  LOG(INFO) << "Clearcut::SendLaunchCommand";
   uint64_t now_ms = metrics::GetEpochTimeMs();
+  LOG(INFO) << "now_ms: " << now_ms;
   auto cfEvent = BuildAtestLogEvent(command_line);
+  LOG(INFO) << "command_line: " << command_line;
 
   auto logRequest = BuildAtestLogRequest(now_ms, cfEvent.get());
   if (!logRequest) {
     LOG(ERROR) << "Failed to build atest LogRequest";
     return MetricsExitCodes::kMetricsError;
   }
+  LOG(INFO) << "logRequest Built completed successfully " << logRequest;
 
   std::string logRequestStr;
   if (!logRequest->SerializeToString(&logRequestStr)) {
     LOG(ERROR) << "Serialization failed for atest LogRequest";
     return MetricsExitCodes::kMetricsError;
   }
+
+  LOG(INFO) << "SerializeToString completed successfully " << logRequest;
+  LOG(INFO) << "atest logRequestStr: " << logRequestStr;
+  LOG(INFO) << "logRequestStr.size(): " << logRequestStr.size();
+  LOG(INFO) << "send PostRequest message ";
+
   return metrics::PostRequest(logRequestStr, metrics::kLocal);
 }
 
