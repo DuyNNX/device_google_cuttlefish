@@ -46,6 +46,30 @@
       },
       "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac4923f_369975c8",
+        "filename": "guest/hals/nfc/src/nfc.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-10-05T14:32:32Z",
+      "side": 1,
+      "message": "NVM, I misunderstood the root cause. Because read_exact is not cancellation-safe, similar issue can happens even with this patch(but much less...) when the HAL impl is turned down. how about the life cycle for HAL impl?\n\nAnd how about extracting uwb\u0027s \u0027safe\u0027 read_exact as a library and then using it for nfc as well?",
+      "parentUuid": "42092276_b8dac48f",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
