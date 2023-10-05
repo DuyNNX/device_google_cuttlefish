@@ -211,6 +211,30 @@
       },
       "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e58dcf_2cbfa275",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-05T23:10:53Z",
+      "side": 1,
+      "message": "The destructor here guarantees joining one thread, but go/totw/110#destruction makes the case that we need the guarantee that there are no other running threads anywhere else in the process for this to be safe.",
+      "parentUuid": "65f5dcb1_68d4d5ae",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
