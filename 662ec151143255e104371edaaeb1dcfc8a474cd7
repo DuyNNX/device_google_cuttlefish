@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1bd4e4_43b68ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-05T21:41:41Z",
+      "side": 1,
+      "message": "some extra context from chatting with Steve in person: the cuttlefish HOME dir is semantically different from the root dir and includes more stuff, but in recent versions of android (which is all we support snapshotting for), only the root dir is really needed. in https://r.android.com/2746396 the snapshot half was switched to root dir but we forgot to also update the restore half (which this CL takes care of)",
+      "revId": "662ec151143255e104371edaaeb1dcfc8a474cd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
