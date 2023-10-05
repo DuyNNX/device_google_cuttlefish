@@ -1225,16 +1225,13 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   // Currently just setting for the default environment
   auto environment_name =
       std::string("env-") + std::to_string(instance_nums[0]);
-  auto mutable_env_config = tmp_config_obj.ForEnvironment(environment_name);
-  auto env_config = const_cast<const CuttlefishConfig&>(tmp_config_obj)
-                        .ForEnvironment(environment_name);
+  auto env_config = tmp_config_obj.ForEnvironment(environment_name);
 
-  mutable_env_config.set_enable_wifi(FLAGS_enable_wifi);
+  env_config.set_enable_wifi(FLAGS_enable_wifi);
 
-  mutable_env_config.set_vhost_user_mac80211_hwsim(
-      FLAGS_vhost_user_mac80211_hwsim);
+  env_config.set_vhost_user_mac80211_hwsim(FLAGS_vhost_user_mac80211_hwsim);
 
-  mutable_env_config.set_wmediumd_config(FLAGS_wmediumd_config);
+  env_config.set_wmediumd_config(FLAGS_wmediumd_config);
 
   // Start wmediumd process for the first instance if
   // vhost_user_mac80211_hwsim is not specified.
@@ -1248,14 +1245,14 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
         env_config.PerEnvironmentUdsPath("wmediumd_api_server");
 
     if (instance_nums.size()) {
-      mutable_env_config.set_wmediumd_mac_prefix(5554);
+      env_config.set_wmediumd_mac_prefix(5554);
     }
-    mutable_env_config.set_vhost_user_mac80211_hwsim(vhost_user_socket_path);
-    mutable_env_config.set_wmediumd_api_server_socket(wmediumd_api_socket_path);
+    env_config.set_vhost_user_mac80211_hwsim(vhost_user_socket_path);
+    env_config.set_wmediumd_api_server_socket(wmediumd_api_socket_path);
 
-    mutable_env_config.set_start_wmediumd(true);
+    env_config.set_start_wmediumd(true);
   } else {
-    mutable_env_config.set_start_wmediumd(false);
+    env_config.set_start_wmediumd(false);
   }
 
   // Instance specific configs
