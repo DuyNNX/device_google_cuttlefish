@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2587d4_02eeb702",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-05T21:21:26Z",
+      "side": 1,
+      "message": "https://r.android.com/c/2776531 and https://r.android.com/2776532",
+      "parentUuid": "28b13ce5_00c87c4b",
+      "range": {
+        "startLine": 1690,
+        "startChar": 7,
+        "endLine": 1690,
+        "endChar": 44
+      },
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d7bfee_3258567f",
