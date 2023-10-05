@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55228748_955cb31c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-05T20:28:49Z",
+      "side": 1,
+      "message": "`tmp_config_obj` isn\u0027t `const`. `ForEnvironment` has two versions: one `const`, another `non-const`. Each somehow returns different things that offer different sets of APIs. We want what the `ForEnvironment(...) const` returns.",
+      "parentUuid": "a6e50b4c_96270fdb",
+      "range": {
+        "startLine": 1690,
+        "startChar": 7,
+        "endLine": 1690,
+        "endChar": 44
+      },
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d7bfee_3258567f",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-04T23:58:57Z",
       "side": 1,
       "message": "maybe this should be one of the conditions checked since we don\u0027t support snapshotting QEMU yet, right?",
+      "range": {
+        "startLine": 1694,
+        "startChar": 20,
+        "endLine": 1694,
+        "endChar": 74
+      },
+      "revId": "0deefb35fa22c4ad381a0d2c4a6228d6ebf6a7bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc7e604_bd903a7e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-05T20:28:49Z",
+      "side": 1,
+      "message": "Yeah, we did not want to affect the `QEMU` or `gem5` flow yet. Thus, the flag wouldn\u0027t be effective unless the vm is `crosvm`",
+      "parentUuid": "a6d7bfee_3258567f",
       "range": {
         "startLine": 1694,
         "startChar": 20,
