@@ -22,6 +22,7 @@
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/run_cvd/launch/auto_cmd.h"
 #include "host/commands/run_cvd/launch/grpc_socket_creator.h"
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
 #include "host/commands/run_cvd/launch/secure_env_files.h"
@@ -35,12 +36,10 @@
 
 namespace cuttlefish {
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific>>
-UwbConnectorComponent();
+Result<MonitorCommand> UwbConnector(const CuttlefishConfig&,
+                                    const CuttlefishConfig::InstanceSpecific&);
 
-fruit::Component<fruit::Required<const CuttlefishConfig>>
-AutomotiveProxyComponent();
+std::vector<MonitorCommand> AutomotiveProxyService(const CuttlefishConfig&);
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
@@ -99,19 +98,18 @@ fruit::Component<
                     const CuttlefishConfig::InstanceSpecific, LogTeeCreator>>
 PicaComponent();
 
-fruit::Component<fruit::Required<GrpcSocketCreator>> EchoServerComponent();
+MonitorCommand EchoServer(GrpcSocketCreator& grpc_socket);
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
 NetsimServerComponent();
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific,
-                                 SecureEnvFiles, KernelLogPipeProvider>>
-SecureEnvComponent();
+Result<MonitorCommand> SecureEnv(const CuttlefishConfig&,
+                                 const CuttlefishConfig::InstanceSpecific&,
+                                 SecureEnvFiles&, KernelLogPipeProvider&);
 
-fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
-TombstoneReceiverComponent();
+Result<MonitorCommand> TombstoneReceiver(
+    const CuttlefishConfig::InstanceSpecific&);
 
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 VehicleHalServerComponent();
