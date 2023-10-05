@@ -16,6 +16,29 @@
       "message": "Thanks for reviewing!",
       "revId": "430bc5c4b5e4f94a21892bda2b54629a43c2638f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c4e3d1_e6e23355",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-05T21:12:28Z",
+      "side": 1,
+      "message": "is there somewhere else we could put this? it is surprising that just trying to get access to the setters causes a side effect like this\n\n(its not causing me a problem, i just noticed it while reading)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "430bc5c4b5e4f94a21892bda2b54629a43c2638f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
