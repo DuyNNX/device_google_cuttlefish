@@ -974,6 +974,32 @@ void CuttlefishConfig::MutableInstanceSpecific::set_display_configs(
   (*Dictionary())[kDisplayConfigs] = display_configs_json;
 }
 
+static constexpr char kTouchpadConfigs[] = "touchpad_configs";
+std::vector<CuttlefishConfig::TouchpadConfig>
+CuttlefishConfig::InstanceSpecific::touchpad_configs() const {
+  std::vector<TouchpadConfig> touchpad_configs;
+  for (auto& touchpad_config_json : (*Dictionary())[kTouchpadConfigs]) {
+    TouchpadConfig touchpad_config = {};
+    touchpad_config.width = touchpad_config_json[kXRes].asInt();
+    touchpad_config.height = touchpad_config_json[kYRes].asInt();
+    touchpad_configs.emplace_back(touchpad_config);
+  }
+  return touchpad_configs;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_touchpad_configs(
+    const std::vector<TouchpadConfig>& touchpad_configs) {
+  Json::Value touchpad_configs_json(Json::arrayValue);
+
+  for (const TouchpadConfig& touchpad_config : touchpad_configs) {
+    Json::Value touchpad_config_json(Json::objectValue);
+    touchpad_config_json[kXRes] = touchpad_config.width;
+    touchpad_config_json[kYRes] = touchpad_config.height;
+    touchpad_configs_json.append(touchpad_config_json);
+  }
+
+  (*Dictionary())[kTouchpadConfigs] = touchpad_configs_json;
+}
+
 
 static constexpr char kTargetArch[] = "target_arch";
 void CuttlefishConfig::MutableInstanceSpecific::set_target_arch(
