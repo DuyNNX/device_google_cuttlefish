@@ -131,7 +131,7 @@ fruit::Component<> runCvdComponent(
       .install(launchModemComponent)
       .install(launchStreamerComponent)
       .install(OpenWrtComponent)
-      .install(TombstoneReceiverComponent)
+      .install(TombstoneReceiver::Component)
       .install(WmediumdServerComponent)
 #endif
       .install(AdbConfigComponent)
@@ -159,7 +159,7 @@ fruit::Component<> runCvdComponent(
       .install(CasimirComponent)
       .install(NetsimServerComponent)
       .install(SecureEnvFilesComponent)
-      .install(SecureEnvComponent)
+      .install(SecureEnv::Component)
       .install(VehicleHalServerComponent)
       .install(serverLoopComponent)
       .install(validationComponent)

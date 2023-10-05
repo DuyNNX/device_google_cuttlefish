@@ -105,13 +105,14 @@ fruit::Component<fruit::Required<const CuttlefishConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
 NetsimServerComponent();
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific,
-                                 SecureEnvFiles, KernelLogPipeProvider>>
-SecureEnvComponent();
+Result<MonitorCommand> RunSecureEnv(const CuttlefishConfig&,
+                                    const CuttlefishConfig::InstanceSpecific&,
+                                    SecureEnvFiles&, KernelLogPipeProvider&);
+using SecureEnv = AutoCmd<RunSecureEnv>;
 
-fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
-TombstoneReceiverComponent();
+Result<MonitorCommand> RunTombstoneReceiver(
+    const CuttlefishConfig::InstanceSpecific&);
+using TombstoneReceiver = AutoCmd<RunTombstoneReceiver>;
 
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 VehicleHalServerComponent();

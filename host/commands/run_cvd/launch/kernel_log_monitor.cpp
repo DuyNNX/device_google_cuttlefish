@@ -45,8 +45,9 @@ class KernelLogMonitor : public CommandSource,
   }
 
   Result<void> LateInject(fruit::Injector<>& injector) override {
+    // TODO(schuffelen): Fix +1
     number_of_event_pipes_ =
-        injector.getMultibindings<KernelLogPipeConsumer>().size();
+        injector.getMultibindings<KernelLogPipeConsumer>().size() + 1;
     return {};
   }
 
