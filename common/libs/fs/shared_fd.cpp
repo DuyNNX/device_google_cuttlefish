@@ -655,6 +655,42 @@ SharedFD SharedFD::SocketLocalServer(const std::string& name, bool abstract,
 }
 
 #ifdef __linux__
+
+#ifdef CUTTLEFISH_HOST
+SharedFD SharedFD::VsockServer(unsigned int port, int type, unsigned int cid) {
+  return SharedFD::SocketLocalServer(
+      fmt::format("/tmp/vm{}.vsock_{}", cid, port), false /* abstract */, type,
+      0666 /* mode */);
+}
+
+SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type) {
+  //   auto config = CuttlefishConfig::Get();
+  // CHECK(config) << "Unable to get config object";
+  // auto instance = config->ForDefaultInstance();
+
+  auto client = SharedFD::SocketLocalClient(fmt::format("/tmp/vm{}.vsock", cid),
+                                            false /* abstract */, type);
+
+  const std::string msg = fmt::format("connect {}\n", port);
+  SendAll(client, msg);
+
+  const std::string expected_res = fmt::format("OK {}\n", port);
+  char buf[64] = {0};
+  if (client->Read(buf, sizeof(buf)) <= 0) {
+    client->Close();
+    LOG(ERROR) << "cannot connect to " << cid << ":" << port;
+    return client;
+  }
+  if (strcmp(buf, expected_res.c_str())) {
+    client->Close();
+    LOG(ERROR) << "response from server: " << buf << ", but expect "
+               << expected_res;
+    return client;
+  }
+  return client;
+}
+
+#else
 SharedFD SharedFD::VsockServer(unsigned int port, int type, unsigned int cid) {
   auto vsock = SharedFD::Socket(AF_VSOCK, type, 0);
   if (!vsock->IsOpen()) {
@@ -699,6 +735,7 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type) {
   }
   return vsock;
 }
+#endif
 #endif
 
 SharedFD WeakFD::lock() const {

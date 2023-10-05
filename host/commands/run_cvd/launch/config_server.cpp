@@ -51,7 +51,8 @@ class ConfigServer : public CommandSource {
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   Result<void> ResultSetup() override {
     auto port = instance_.config_server_port();
-    socket_ = SharedFD::VsockServer(port, SOCK_STREAM);
+    socket_ =
+        SharedFD::VsockServer(port, SOCK_STREAM, instance_.vsock_guest_cid());
     CF_EXPECT(socket_->IsOpen(),
               "Unable to create configuration server socket: "
                   << socket_->StrError());
