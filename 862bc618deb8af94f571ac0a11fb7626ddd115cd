@@ -70,6 +70,30 @@
       },
       "revId": "862bc618deb8af94f571ac0a11fb7626ddd115cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e0e0a8_7c918bf8",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-05T16:36:35Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "b3d55177_f519a348",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "862bc618deb8af94f571ac0a11fb7626ddd115cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
