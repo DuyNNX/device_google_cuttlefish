@@ -161,7 +161,9 @@ fruit::Component<> runCvdComponent(
       .install(AutoSecureEnvFiles::Component)
       .install(AutoCmd<SecureEnv>::Component)
       .install(serverLoopComponent)
-      .install(validationComponent)
+      .install(AutoSetup<ValidateTapDevices>::Component)
+      .install(AutoSetup<ValidateHostConfiguration>::Component)
+      .install(AutoSetup<ValidateHostKernel>::Component)
       .install(vm_manager::VmManagerComponent);
 }
 
