@@ -654,8 +654,8 @@ Result<std::unordered_map<int, std::string>> CreateNumToWebrtcDeviceIdMap(
   std::unordered_map<int, std::string> output_map;
   if (webrtc_device_id_flag.empty()) {
     for (const auto num : instance_nums) {
-      const auto const_instance = tmp_config_obj.ForInstance(num);
-      output_map[num] = const_instance.instance_name();
+      const auto instance = tmp_config_obj.ForInstance(num);
+      output_map[num] = instance.instance_name();
     }
     return output_map;
   }
@@ -1274,8 +1274,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     }
 
     auto instance = tmp_config_obj.ForInstance(num);
-    auto const_instance =
-        const_cast<const CuttlefishConfig&>(tmp_config_obj).ForInstance(num);
 
     instance.set_crosvm_use_balloon(use_balloon_vec[instance_index]);
     instance.set_crosvm_use_rng(use_rng_vec[instance_index]);
@@ -1315,7 +1313,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       instance.set_serial_number(FLAGS_serial_number + std::to_string(num));
     }
 
-    instance.set_grpc_socket_path(const_instance.PerInstanceGrpcSocketPath(""));
+    instance.set_grpc_socket_path(instance.PerInstanceGrpcSocketPath(""));
 
     // call this before all stuff that has vsock server: e.g. touchpad, keyboard, etc
     const auto vsock_guest_cid = vsock_guest_cid_vec[instance_index] + num - GetInstance();
@@ -1424,7 +1422,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_qemu_vnc_server_port(544 + num - 1);
     instance.set_adb_host_port(6520 + num - 1);
     instance.set_adb_ip_and_port("0.0.0.0:" + std::to_string(6520 + num - 1));
-    instance.set_fastboot_host_port(const_instance.adb_host_port());
+    instance.set_fastboot_host_port(instance.adb_host_port());
 
     std::uint8_t ethernet_mac[6] = {};
     std::uint8_t mobile_mac[6] = {};
@@ -1502,7 +1500,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     }
     comma_str = ",";
 
-    CF_EXPECT(vmm->ConfigureGraphics(const_instance));
+    CF_EXPECT(vmm->ConfigureGraphics(instance));
 
     // end of gpu related settings
 
@@ -1518,10 +1516,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     os_overlay &= vm_manager_vec[0] != Gem5Manager::name();
     os_overlay &= FLAGS_use_overlay;
     if (os_overlay) {
-      auto path = const_instance.PerInstancePath("overlay.img");
+      auto path = instance.PerInstancePath("overlay.img");
       virtual_disk_paths.push_back(path);
     } else {
-      virtual_disk_paths.push_back(const_instance.os_composite_disk_path());
+      virtual_disk_paths.push_back(instance.os_composite_disk_path());
     }
 
     bool persistent_disk = true;
@@ -1538,7 +1536,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
                          : "persistent_composite.img";
 #endif
       auto path =
-          const_instance.PerInstancePath(persistent_composite_img_base.data());
+          instance.PerInstancePath(persistent_composite_img_base.data());
       virtual_disk_paths.push_back(path);
     }
 
@@ -1549,9 +1547,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     sdcard &= !protected_vm_vec[instance_index];
     if (sdcard) {
       if (tmp_config_obj.vm_manager() == "qemu_cli") {
-        virtual_disk_paths.push_back(const_instance.sdcard_overlay_path());
+        virtual_disk_paths.push_back(instance.sdcard_overlay_path());
       } else {
-        virtual_disk_paths.push_back(const_instance.sdcard_path());
+        virtual_disk_paths.push_back(instance.sdcard_path());
       }
     }
 
