@@ -336,8 +336,7 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     CF_EXPECT(EnsureDirectoryExists(config.environments_uds_dir(), default_mode,
                                     default_group));
 
-    auto environment =
-        const_cast<const CuttlefishConfig&>(config).ForDefaultEnvironment();
+    auto environment = config.ForDefaultEnvironment();
 
     CF_EXPECT(EnsureDirectoryExists(environment.environment_dir(), default_mode,
                                     default_group));

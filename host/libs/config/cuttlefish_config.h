@@ -858,6 +858,7 @@ class CuttlefishConfig {
   std::vector<std::string> environment_dirs() const;
 
   class EnvironmentSpecific {
+   protected:
     friend EnvironmentSpecific CuttlefishConfig::ForEnvironment(
         const std::string&) const;
     friend EnvironmentSpecific CuttlefishConfig::ForDefaultEnvironment() const;
@@ -898,17 +899,14 @@ class CuttlefishConfig {
     int wmediumd_mac_prefix() const;
   };
 
-  class MutableEnvironmentSpecific {
+  class MutableEnvironmentSpecific : public EnvironmentSpecific {
     friend MutableEnvironmentSpecific CuttlefishConfig::ForEnvironment(
         const std::string&);
     friend MutableEnvironmentSpecific CuttlefishConfig::ForDefaultEnvironment();
 
-    CuttlefishConfig* config_;
-    std::string envName_;
-
     MutableEnvironmentSpecific(CuttlefishConfig* config,
                                const std::string& envName)
-        : config_(config), envName_(envName) {}
+        : EnvironmentSpecific(config, envName) {}
 
     Json::Value* Dictionary();
 
