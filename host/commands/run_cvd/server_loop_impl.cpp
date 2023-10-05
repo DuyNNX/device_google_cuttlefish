@@ -63,7 +63,7 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance,
-    SecureEnvFiles& secure_env_files)
+    AutoSecureEnvFiles::Type& secure_env_files)
     : config_(config),
       instance_(instance),
       secure_env_files_(secure_env_files),

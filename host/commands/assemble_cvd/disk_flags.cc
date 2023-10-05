@@ -505,33 +505,21 @@ static uint64_t AvailableSpaceAtPath(const std::string& path) {
   return static_cast<uint64_t>(vfs.f_frsize) * vfs.f_bavail;
 }
 
-class InitializeMetadataImage : public SetupFeature {
- public:
-  INJECT(InitializeMetadataImage(
-      const CuttlefishConfig::InstanceSpecific& instance))
-      : instance_(instance) {}
-
-  // SetupFeature
-  std::string Name() const override { return "InitializeMetadataImage"; }
-  bool Enabled() const override { return true; }
-
- private:
-  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
-  Result<void> ResultSetup() override {
-    if (FileExists(instance_.metadata_image()) &&
-        FileSize(instance_.metadata_image()) == instance_.blank_metadata_image_mb() << 20) {
-      return {};
-    }
-
-    CF_EXPECT(CreateBlankImage(instance_.metadata_image(),
-                               instance_.blank_metadata_image_mb(), "none"),
-              "Failed to create \"" << instance_.metadata_image()
-                                    << "\" with size "
-                                    << instance_.blank_metadata_image_mb());
+Result<void> InitializeMetadataImage(
+    const CuttlefishConfig::InstanceSpecific& instance) {
+  if (FileExists(instance.metadata_image()) &&
+      FileSize(instance.metadata_image()) == instance.blank_metadata_image_mb()
+                                                 << 20) {
     return {};
   }
-  const CuttlefishConfig::InstanceSpecific& instance_;
-};
+
+  CF_EXPECT(CreateBlankImage(instance.metadata_image(),
+                             instance.blank_metadata_image_mb(), "none"),
+            "Failed to create \"" << instance.metadata_image()
+                                  << "\" with size "
+                                  << instance.blank_metadata_image_mb());
+  return {};
+}
 
 class InitializeAccessKregistryImage : public SetupFeature {
  public:
@@ -709,7 +697,7 @@ static fruit::Component<> DiskChangesComponent(
       .bindInstance(*config)
       .bindInstance(*instance)
       .install(CuttlefishKeyAvbComponent)
-      .addMultibinding<SetupFeature, InitializeMetadataImage>()
+      .install(AutoSetup<InitializeMetadataImage>::Component)
       .install(KernelRamdiskRepackerComponent)
       .addMultibinding<SetupFeature, VbmetaEnforceMinimumSize>()
       .addMultibinding<SetupFeature, BootloaderPresentCheck>()
@@ -734,7 +722,7 @@ static fruit::Component<> DiskChangesPerInstanceComponent(
       .install(InitializeFactoryResetProtectedComponent)
       .install(GeneratePersistentBootconfigComponent)
       .install(GeneratePersistentVbmetaComponent)
-      .install(InitializeInstanceCompositeDiskComponent)
+      .install(AutoSetup<InitializeInstanceCompositeDisk>::Component)
       .install(InitializeDataImageComponent)
       .install(InitBootloaderEnvPartitionComponent);
 }
