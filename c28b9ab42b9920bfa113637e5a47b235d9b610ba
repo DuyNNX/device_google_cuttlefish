@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b2bf129_5f979959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-05T23:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49083662_690277dd",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ddf4dd2b_18850086",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934b7880_786a3b8f",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-05T23:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcdaf90_95bfb67e",
+      "range": {
+        "startLine": 142,
+        "startChar": 18,
+        "endLine": 142,
+        "endChar": 42
+      },
+      "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57404909_26eb6b2e",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-10-05T00:58:17Z",
       "side": 1,
       "message": "should this use `SerializeRequestImpl` too?",
+      "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fdcb4c_00bea52c",
+        "filename": "host/libs/command_util/runner/proto_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-05T23:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57404909_26eb6b2e",
       "revId": "c28b9ab42b9920bfa113637e5a47b235d9b610ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
