@@ -235,6 +235,30 @@
       },
       "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3ff0e5_d0002ef1",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-10-06T03:49:05Z",
+      "side": 1,
+      "message": "My understanding is that go/totw/110#destruction says that having other threads after `main` exists is a bad idea.",
+      "parentUuid": "12e58dcf_2cbfa275",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
