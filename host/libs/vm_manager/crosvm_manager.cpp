@@ -47,6 +47,8 @@
 namespace cuttlefish {
 namespace vm_manager {
 
+constexpr auto kTouchpadDefaultPrefix = "Crosvm_Virtio_Multitouch_Touchpad_";
+
 bool CrosvmManager::IsSupported() {
 #ifdef __ANDROID__
   return true;
@@ -501,8 +503,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   }
 
   if (instance.enable_webrtc()) {
-    auto touch_type_parameter =
-        instance.enable_webrtc() ? "--multi-touch=" : "--single-touch=";
+    auto touch_type_parameter = "--multi-touch=";
 
     auto display_configs = instance.display_configs();
     CF_EXPECT(display_configs.size() >= 1);
@@ -513,6 +514,16 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
           touch_type_parameter, instance.touch_socket_path(i), ":",
           display_config.width, ":", display_config.height);
 
+    }
+    auto touchpad_configs = instance.touchpad_configs();
+    for (int i = 0; i < touchpad_configs.size(); ++i) {
+      auto touchpad_config = touchpad_configs[i];
+      crosvm_cmd.Cmd().AddParameter(
+          touch_type_parameter,
+          instance.touch_socket_path(i + display_configs.size()), ":",
+          touchpad_config.width, ":",
+          touchpad_config.height, ":",
+          kTouchpadDefaultPrefix, i);
     }
     crosvm_cmd.Cmd().AddParameter("--rotary=",
                                   instance.rotary_socket_path());
