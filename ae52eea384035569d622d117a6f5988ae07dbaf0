@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ef437e_023d9069",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-06T17:08:24Z",
+      "side": 1,
+      "message": "nit: private field should end with `_`",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 28
+      },
+      "revId": "ae52eea384035569d622d117a6f5988ae07dbaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
