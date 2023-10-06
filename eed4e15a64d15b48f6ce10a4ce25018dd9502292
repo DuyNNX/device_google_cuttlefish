@@ -259,6 +259,30 @@
       },
       "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a289eda9_895fe892",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-06T19:17:50Z",
+      "side": 1,
+      "message": "The way I read this is:\n\n\u003e _but there is no guarantee that other threads have terminated_\n\n\"it is unavoidable that other threads will continue after `main` exits\"\n\n\u003e If you have a program with unjoined threads or other background processing, those other threads may continue executing while the terminating thread runs all the required destructors\n\n\"those threads will continue to access global instances\"\n\n\u003e If you want a global of complex type but aren\u0027t sure how to do it safely, the common strategy is to define a function that returns a static non-destructed version of that object, avoiding both the initialization and destruction pitfalls.\n\n\"therefore never destroy those instances\"",
+      "parentUuid": "1f3ff0e5_d0002ef1",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
