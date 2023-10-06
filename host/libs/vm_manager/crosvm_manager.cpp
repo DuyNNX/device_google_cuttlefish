@@ -514,6 +514,13 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
           display_config.width, ":", display_config.height);
 
     }
+    auto touchpad_configs = instance.touchpad_configs();
+    for (int i = 0; i < touchpad_configs.size(); ++i) {
+      auto touchpad_config = touchpad_configs[i];
+      crosvm_cmd.Cmd().AddParameter(
+          touch_type_parameter, instance.touch_socket_path(i + display_configs.size()), ":",
+          touchpad_config.width, ":", touchpad_config.height, ":Crosvm_Virtio_Multitouch_Touchpad_", i);
+    }
     crosvm_cmd.Cmd().AddParameter("--rotary=",
                                   instance.rotary_socket_path());
     crosvm_cmd.Cmd().AddParameter("--keyboard=",
