@@ -22,6 +22,30 @@
       },
       "revId": "ae52eea384035569d622d117a6f5988ae07dbaf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4ad076_0ffd9773",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2023-10-06T17:30:49Z",
+      "side": 1,
+      "message": "good\u0027n old copy and paste error propagation... fixed.",
+      "parentUuid": "47ef437e_023d9069",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 28
+      },
+      "revId": "ae52eea384035569d622d117a6f5988ae07dbaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
