@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0088223d_0084134d",
+        "filename": "host/commands/cvd/server_command/restart.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-06T20:02:28Z",
+      "side": 1,
+      "message": "This should probably be unwrapped with a second `CF_EXPECT` since it is still an unchecked `std::optional`.",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "3a8615e7fb3b70ecf7ed0fa2547bf443333c7d14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
