@@ -118,6 +118,30 @@
       },
       "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24efccaf_d9fb69c7",
+        "filename": "guest/hals/nfc/src/nfc.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-10-06T03:47:03Z",
+      "side": 1,
+      "message": "I talked with @jaewan@google.com offline, and read_exact would be okay because fd isn\u0027t closed when HAL is running. For the risk of the HAL being taken down, we might need to check its lifecycle.\n\nBTW, IIRC, rootcanal is sometimes crashed, how can BT HAL recover the state in that case? @henrichataing@google.com",
+      "parentUuid": "aa988ef2_5a7bb284",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "2849f65e30420fb5c650a2cfb9270773ad20d19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
