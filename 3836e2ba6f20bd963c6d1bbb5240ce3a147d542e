@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d43153_890f361a",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-06T17:33:22Z",
+      "side": 1,
+      "message": "this could be a constant",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "3836e2ba6f20bd963c6d1bbb5240ce3a147d542e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
