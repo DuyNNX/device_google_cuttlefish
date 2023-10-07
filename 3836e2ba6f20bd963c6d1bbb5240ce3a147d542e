@@ -22,6 +22,30 @@
       },
       "revId": "3836e2ba6f20bd963c6d1bbb5240ce3a147d542e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029fc02b_01c7a708",
+        "filename": "host/commands/assemble_cvd/disk/initialize_instance_composite_disk.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-07T20:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d43153_890f361a",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "3836e2ba6f20bd963c6d1bbb5240ce3a147d542e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
