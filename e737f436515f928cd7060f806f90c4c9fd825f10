@@ -258,6 +258,30 @@
       },
       "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5461744e_26b213a5",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1895345
+      },
+      "writtenOn": "2023-10-07T08:15:21Z",
+      "side": 1,
+      "message": "Thank you so much. Add ```SetupFeature``` inherit, use ```ResultSetup``` to replace ```InitializeSockets```, and add it into WebrtcServer dependencies.",
+      "parentUuid": "ff5e8a80_41b46703",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 38
+      },
+      "revId": "e737f436515f928cd7060f806f90c4c9fd825f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
