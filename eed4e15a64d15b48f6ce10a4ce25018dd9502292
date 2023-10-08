@@ -283,6 +283,30 @@
       },
       "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6232ef15_c156b2a3",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-10-08T16:28:19Z",
+      "side": 1,
+      "message": "Thanks Cody for clarifying it. I see the point and agree it\u0027s safer to follow this way. Also emulated sensors HAL crash and verified it can successfully restart and use vconsole again to communicate with the host",
+      "parentUuid": "a289eda9_895fe892",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "eed4e15a64d15b48f6ce10a4ce25018dd9502292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
