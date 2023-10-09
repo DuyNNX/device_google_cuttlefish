@@ -128,6 +128,30 @@
       },
       "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5834623_f5752089",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1885151
+      },
+      "writtenOn": "2023-10-09T22:24:04Z",
+      "side": 1,
+      "message": "Behavior changed to follow rootcanal\u0027s behavior",
+      "parentUuid": "9137a642_33f1be40",
+      "range": {
+        "startLine": 168,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "07c64ab6e1a5910b527f84c2b06a99faeeadc146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
