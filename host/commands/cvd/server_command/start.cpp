@@ -777,29 +777,29 @@ Result<void> CvdStartCommandHandler::HandleNoDaemonWorker(
 Result<cvd::Response> CvdStartCommandHandler::HandleNoDaemon(
     const std::optional<selector::GroupCreationInfo>& group_creation_info,
     const uid_t uid) {
-  std::atomic<bool> interrupted;
-  std::atomic<bool> worker_success;
-  interrupted = false;
-  worker_success = false;
-  const auto* group_info = std::addressof(*group_creation_info);
-  auto* interrupted_ptr = std::addressof(interrupted);
-  auto* worker_success_ptr = std::addressof(worker_success);
-  std::thread worker = std::thread(
-      [this, group_info, interrupted_ptr, worker_success_ptr, uid]() {
-        LOG(ERROR) << "worker thread started.";
-        auto result = HandleNoDaemonWorker(*group_info, interrupted_ptr, uid);
-        *worker_success_ptr = result.ok();
-        if (*worker_success_ptr == false) {
-          LOG(ERROR) << result.error().FormatForEnv();
-        }
-      });
+  // std::atomic<bool> interrupted;
+  // std::atomic<bool> worker_success;
+  // interrupted = false;
+  // worker_success = false;
+  // const auto* group_info = std::addressof(*group_creation_info);
+  // auto* interrupted_ptr = std::addressof(interrupted);
+  // auto* worker_success_ptr = std::addressof(worker_success);
+  // std::thread worker = std::thread(
+  //     [this, group_info, interrupted_ptr, worker_success_ptr, uid]() {
+  //       LOG(ERROR) << "worker thread started.";
+  //       auto result = HandleNoDaemonWorker(*group_info, interrupted_ptr,
+  //       uid); *worker_success_ptr = result.ok(); if (*worker_success_ptr ==
+  //       false) {
+  //         LOG(ERROR) << result.error().FormatForEnv();
+  //       }
+  //     });
   auto infop = CF_EXPECT(subprocess_waiter_.Wait());
   if (infop.si_code != CLD_EXITED || infop.si_status != EXIT_SUCCESS) {
     // perhaps failed in launch
     instance_manager_.RemoveInstanceGroup(uid, group_creation_info->home);
-    interrupted = true;
+    // interrupted = true;
   }
-  worker.join();
+  // worker.join();
   auto final_response = ResponseFromSiginfo(infop);
   if (!final_response.has_status() ||
       final_response.status().code() != cvd::Status::OK) {
