@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50faccc1_c22ab65b",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-10-09T16:53:44Z",
+      "side": 1,
+      "message": "Not sure if the presubmit error is related to this static_cast thing.\n\nOther than that, it looks good to me.",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 54
+      },
+      "revId": "16efa6f6c41650fccc3576c6dcf659dd25d1a9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
