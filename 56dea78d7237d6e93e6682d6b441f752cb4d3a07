@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49329b30_b999018a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-10-09T22:28:04Z",
+      "side": 1,
+      "message": "FLAGS_pica_instance_num \u003c\u003d 0",
+      "range": {
+        "startLine": 1221,
+        "startChar": 36,
+        "endLine": 1221,
+        "endChar": 57
+      },
+      "revId": "56dea78d7237d6e93e6682d6b441f752cb4d3a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36995835_b2324990",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2023-10-09T22:28:04Z",
+      "side": 1,
+      "message": "Not required",
+      "revId": "56dea78d7237d6e93e6682d6b441f752cb4d3a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
