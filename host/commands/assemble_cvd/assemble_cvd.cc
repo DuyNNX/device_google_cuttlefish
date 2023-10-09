@@ -32,6 +32,7 @@
 #include "host/commands/assemble_cvd/clean.h"
 #include "host/commands/assemble_cvd/disk_flags.h"
 #include "host/commands/assemble_cvd/display.h"
+#include "host/commands/assemble_cvd/touchpad.h"
 #include "host/commands/assemble_cvd/flag_feature.h"
 #include "host/commands/assemble_cvd/flags.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
@@ -455,6 +456,9 @@ fruit::Component<> FlagsComponent() {
       .install(DisplaysConfigsComponent)
       .install(DisplaysConfigsFlagComponent)
       .install(DisplaysConfigsFragmentComponent)
+      .install(TouchpadsConfigsComponent)
+      .install(TouchpadsConfigsFlagComponent)
+      .install(TouchpadsConfigsFragmentComponent)
       .install(FastbootConfigComponent)
       .install(FastbootConfigFlagComponent)
       .install(FastbootConfigFragmentComponent)
