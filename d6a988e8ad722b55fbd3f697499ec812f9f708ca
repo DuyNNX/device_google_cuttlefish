@@ -22,6 +22,30 @@
       },
       "revId": "d6a988e8ad722b55fbd3f697499ec812f9f708ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b007f234_40e83c09",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-09T22:56:12Z",
+      "side": 1,
+      "message": "\u003e `AutoSetup` is flexible on return types\n\nmisremembered the name, I mean `AutoCmd`",
+      "parentUuid": "8d251362_9ae76113",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "d6a988e8ad722b55fbd3f697499ec812f9f708ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
