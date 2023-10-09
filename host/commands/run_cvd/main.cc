@@ -226,6 +226,19 @@ Result<void> ChdirIntoRuntimeDir(
   return {};
 }
 
+std::string GetLaunchCommand(int argc, char* argv[]) {
+  std::string launchCommand;
+
+  for (int i = 0; i < argc; ++i) {
+    launchCommand += argv[i];
+    if (i < argc - 1) {
+      launchCommand += " ";
+    }
+  }
+
+  return launchCommand;
+}
+
 }  // namespace
 
 Result<void> RunCvdMain(int argc, char** argv) {
@@ -247,6 +260,8 @@ Result<void> RunCvdMain(int argc, char** argv) {
   }
 
   MetricsReceiver::LogMetricsVMStart();
+  std::string launchCommand = GetLaunchCommand(argc, argv);
+  cuttlefish::MetricsReceiver::LogMetricsSendLaunchCommand(launchCommand);
 
   auto instance_bindings = injector.getMultibindings<InstanceLifecycle>();
   CF_EXPECT(instance_bindings.size() == 1);
