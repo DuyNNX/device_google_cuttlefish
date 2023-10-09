@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d251362_9ae76113",
+        "filename": "host/commands/run_cvd/launch/uwb_connector.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-09T22:54:44Z",
+      "side": 1,
+      "message": "This causes any `launch_cvd --enable_host_uwb\u003dfalse` run to fail with an error.\n\nIf `UwbConnector` is optional, the function return type should be changed to `Result\u003cstd::optional\u003cMonitorCommand\u003e\u003e`, and the check should be\n```\nif (!config.enable_host_uwb()) {\n  return {};\n}\n```\n\n(`AutoSetup` is flexible on return types, as seen in [`ModemSimulator`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/modem.cpp;l\u003d65;drc\u003db3cbea759889b11e9d70fb935dbd767099691e85))",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "d6a988e8ad722b55fbd3f697499ec812f9f708ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
