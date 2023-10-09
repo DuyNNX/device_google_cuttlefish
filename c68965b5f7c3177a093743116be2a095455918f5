@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49da752_0075277c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-10-09T12:29:05Z",
+      "side": 1,
+      "message": "nit - update to 0?",
+      "range": {
+        "startLine": 490,
+        "startChar": 34,
+        "endLine": 490,
+        "endChar": 39
+      },
+      "revId": "c68965b5f7c3177a093743116be2a095455918f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
