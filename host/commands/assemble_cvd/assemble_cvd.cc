@@ -197,14 +197,17 @@ Result<std::set<std::string>> PreservingOnResume(
   if (!resume_requested) {
     return std::set<std::string>{};
   }
-  CF_EXPECT(snapshot_path.empty() || !creating_os_disk,
-            "Restoring from snapshot requires not creating OS disks");
   if (creating_os_disk) {
-    // not snapshot restore, must be --resume
-    LOG(INFO) << "Requested resuming a previous session (the default behavior) "
-              << "but the base images have changed under the overlay, making "
-              << "the overlay incompatible. Wiping the overlay files.";
-    return std::set<std::string>{};
+    if (snapshot_path.empty()) {
+      LOG(INFO)
+          << "Requested resuming a previous session (the default behavior) "
+          << "but the base images have changed under the overlay, making "
+          << "the overlay incompatible. Wiping the overlay files.";
+      return std::set<std::string>{};
+    }
+    LOG(WARNING) << "As devices are restored from snapshots, "
+                 << "the disks will be preserved regardless of the value of "
+                 << "creating_os_disk.";
   }
 
   // either --resume && !creating_os_disk, or restoring from a snapshot
