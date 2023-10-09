@@ -43,10 +43,10 @@ class HostVirtualInput : public InputConnector {
   bool IsConfUiActive();
 
   // InputConnector implementation.
-  Result<void> SendTouchEvent(const std::string& display, int x, int y,
+  Result<void> SendTouchEvent(const std::string& device_label, int x, int y,
                                       bool down) override;
   Result<void> SendMultiTouchEvent(
-      const std::string& display_label,
+      const std::string& device_label,
       const std::vector<MultitouchSlot>& slots, bool down) override;
   Result<void> SendKeyboardEvent(uint16_t code, bool down) override;
   Result<void> SendRotaryEvent(int pixels) override;

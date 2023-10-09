@@ -271,19 +271,19 @@ class DeviceConnection {
     this.#inputChannel.send(JSON.stringify(evt));
   }
 
-  sendMousePosition({x, y, down, display_label}) {
+  sendMousePosition({x, y, down, device_label}) {
     this.#sendJsonInput({
       type: 'mouse',
       down: down ? 1 : 0,
       x,
       y,
-      display_label,
+      device_label,
     });
   }
 
   // TODO (b/124121375): This should probably be an array of pointer events and
   // have different properties.
-  sendMultiTouch({idArr, xArr, yArr, down, slotArr, display_label}) {
+  sendMultiTouch({idArr, xArr, yArr, down, slotArr, device_label}) {
     this.#sendJsonInput({
       type: 'multi-touch',
       id: idArr,
@@ -291,7 +291,7 @@ class DeviceConnection {
       y: yArr,
       down: down ? 1 : 0,
       slot: slotArr,
-      display_label: display_label,
+      device_label: device_label,
     });
   }
 
