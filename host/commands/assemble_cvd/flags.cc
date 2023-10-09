@@ -810,7 +810,8 @@ Result<std::string> SelectGpuMode(
 
   if (gpu_mode_arg == kGpuModeAuto) {
     if (vm_manager == QemuManager::name() &&
-        !IsHostCompatible(guest_config.target_arch)) {
+        !IsHostCompatible(guest_config.target_arch) &&
+        guest_config.target_arch == Arch::RiscV64) {
       LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
       return kGpuModeDrmVirgl;
     }
