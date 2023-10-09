@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4e592a_8208350e",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-09T22:03:45Z",
+      "side": 1,
+      "message": "If the disk images changed, then the restore won\u0027t work correctly, so I think we shouldn\u0027t demote this to a warning",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 40
+      },
+      "revId": "5bc87c6f2917518ac14d89bdf5d1770d972064a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
