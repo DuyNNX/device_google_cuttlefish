@@ -34,6 +34,24 @@
       "parentUuid": "aebfa818_49328e3b",
       "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09259481_6eef0734",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-10T21:56:09Z",
+      "side": 1,
+      "message": "I mistakenly thought this is testing if the time stamp of the source and the timestamp of destination match.",
+      "parentUuid": "9f208660_00546eee",
+      "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
