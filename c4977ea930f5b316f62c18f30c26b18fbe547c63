@@ -52,6 +52,24 @@
       "parentUuid": "9f208660_00546eee",
       "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba9cd88_3e1560e0",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-10T22:00:46Z",
+      "side": 1,
+      "message": "Sorry, I think it isn\u0027t obvious so I\u0027ve added a comment now",
+      "parentUuid": "09259481_6eef0734",
+      "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
