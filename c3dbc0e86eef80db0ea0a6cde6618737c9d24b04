@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad58972_93dc33f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-10-10T02:12:48Z",
+      "side": 1,
+      "message": "I think this in",
+      "revId": "c3dbc0e86eef80db0ea0a6cde6618737c9d24b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631e6079_93808e71",
+        "filename": "host/commands/tcp_connector/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-10-10T02:12:48Z",
+      "side": 1,
+      "message": "I think this information already can be found at launcher.log while executing tcp_connector.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "c3dbc0e86eef80db0ea0a6cde6618737c9d24b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
