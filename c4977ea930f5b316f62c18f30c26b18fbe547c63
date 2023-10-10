@@ -16,6 +16,24 @@
       "message": "Instead of failing, can we update the timestamp on the `dest_fd` for both directory (that is created using `EnsureDirectoryExist()`) and files?",
       "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f208660_00546eee",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-10T21:31:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this should ever fail, so I\u0027d suggest keeping it simple and returning an error.\n\nI\u0027m not sure I understand the suggestion, but I\u0027d agree that setting the time for directories too is a good idea.",
+      "parentUuid": "aebfa818_49328e3b",
+      "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
