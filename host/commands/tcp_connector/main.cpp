@@ -42,6 +42,9 @@ void openSocket(cuttlefish::SharedFD* fd, int port) {
 int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
+  LOG(INFO) << "Starting tcp_connector, fifo_in=" << FLAGS_fifo_in
+            << ", fifo_out=" << FLAGS_fifo_out
+            << ", data_port=" << FLAGS_data_port;
   auto fifo_in = cuttlefish::SharedFD::Dup(FLAGS_fifo_in);
   if (!fifo_in->IsOpen()) {
     LOG(ERROR) << "Error dupping fd " << FLAGS_fifo_in << ": "
