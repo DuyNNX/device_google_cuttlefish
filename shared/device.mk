@@ -326,6 +326,11 @@ LOCAL_AUDIO_PRODUCT_PACKAGE := \
 DEVICE_MANIFEST_FILE += \
     device/google/cuttlefish/guest/hals/audio/effects/manifest.xml
 endif
+# The 'auto' (automotive) target does not have 'bluetooth' HAL module.
+ifneq ($(BOARD_IS_AUTOMOTIVE), true)
+LOCAL_AUDIO_PRODUCT_PACKAGE += \
+    android.hardware.audio.service-aidl.example.bluetooth
+endif
 
 ifndef LOCAL_AUDIO_PRODUCT_COPY_FILES
 LOCAL_AUDIO_PRODUCT_COPY_FILES := \
