@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437a5c3e_8089d463",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-10T19:00:03Z",
+      "side": 1,
+      "message": "Given the different behaviors for different `Command` instances, I wonder if a better way to approach this would be to have an enum in the [`MonitorEntry`](https://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/process_monitor/process_monitor.h;drc\u003d52ea3b82417f70c84b07afbad2c4d80b5c94424b;l\u003d34) to signal the appropriate behavior, similarly to the `is_critical` value.  We could populate it in the [`MonitorCommand`](https://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/command_source.h;drc\u003debd19fc2e7944847c91c345a34ee50ab464ff809;l\u003d31) at the time of creation.  \n\nThen each `CommandSource` is responsible for determining its expected suspend/resume behavior for the `Command` instances it is responsible for creating, instead of the `ProcessMonitor` needing to keep track of which processes need which reactions.  Then, the `ProcessMonitor` is encapsulated from knowing any details about the processes it is monitoring outside of the `MonitorEntry` interface.  \n\nI worry about the implicit connection of the strings labeling processes.  If `log_tee` is renamed to `Log_tee`, then this logic will break.  If we make the relationship explicit, then only changing the value of the field dedicated to suspend/resume changes the behavior of suspend/resume.  It also makes it clear when new processes are added to CF what the possible configurations are.  If someone adds a new, separate logging process later they will see in the `MonitorCommand` struct they generate that there is an option for handling suspend/resume behavior, and do not need to know about the `ProcessMonitor` later.\n\nMy idea is something like:\n```\n// kDefault is the typical case, the `MonitorCommand/Entry` constructor provides this as the default value for the new field and we do not need to update most locations\n\nenum class SuspendResumeBehavior {\n  kDefault,\n  kDoNothing,  // replaces the prog_name \u003d\u003d \"log_tee\" conditional\n  kNoResponse,  // replaces the process_restart_bin \u003d\u003d prog_name conditional\n}\n```",
+      "revId": "74d2aad51b48107ce0df85404a9589ba622ffd89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24105136_8c3ff83f",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-10T19:00:03Z",
+      "side": 1,
+      "message": "NIT: Given the duplication with line 227, perhaps both conditional blocks could be condensed to something like:\n\n```\n...\nif (is_suspend) {\n  // send SIGTSTP\n} else {\n  // send SIGCONT\n}\n\nif (prog_name \u003d\u003d process_restart_bin) {\n  continue;\n}\n...\n```",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 5
+      },
+      "revId": "74d2aad51b48107ce0df85404a9589ba622ffd89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1092c6ff_7d19c17a",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-10T19:00:03Z",
+      "side": 1,
+      "message": "duplicate of the line 210 conditional",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 5
+      },
+      "revId": "74d2aad51b48107ce0df85404a9589ba622ffd89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
