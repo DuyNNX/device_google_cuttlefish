@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdc19d8_20995226",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-10T16:22:54Z",
+      "side": 1,
+      "message": "Thank you! This one should be handled within the rust code, unfortunately. Thank you for pointing this out!",
+      "parentUuid": "e5c7c7f3_91a36abb",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 15
+      },
+      "revId": "1c80b6ae0ab73400507d1ccab6e2b5de7b0a8a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc80a9b1_536a1e61",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-06T07:58:38Z",
       "side": 1,
       "message": "Can this stay a `std::unique_ptr`? It looks like the `snapshot_controller` variable lives the entire duration of the `main` thread anyway which outlives all threads that this is passed into.\n\nThe other threads can accept a `SnapshotController\u0026` reference because the instance lifetime is guaranteed to be longer.\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "1c80b6ae0ab73400507d1ccab6e2b5de7b0a8a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f9f6b4_b35fd487",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-10T16:22:54Z",
+      "side": 1,
+      "message": "At the time, I was thinking that we might be moving this around and did not predict how all the components would land. At the moment, as we learn more about that, I think I am pretty sure that `SnapshotController` will always outlive the worker threads. It might make sense to follow the Google C++ guide.",
+      "parentUuid": "fc80a9b1_536a1e61",
       "range": {
         "startLine": 297,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e296b31a_2967fa04",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-10T16:22:54Z",
+      "side": 1,
+      "message": "Thank you! As we discussed offline, one option will be acquiring the reader lock after the `read()`.",
+      "parentUuid": "9ec2fd3b_edd8f99c",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 56
+      },
+      "revId": "1c80b6ae0ab73400507d1ccab6e2b5de7b0a8a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "543b1a41_b75b51e1",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-06T07:58:38Z",
       "side": 1,
       "message": "It\u0027s possible to access `suspended_` by reference directly by using a lambda captures of `[this]`.\n\nAlternatively, this could be written as\n```\nwhile (!suspended_) {\n  suspended_cv_.wait();\n}\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "1c80b6ae0ab73400507d1ccab6e2b5de7b0a8a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce41a3d6_a3bcf9a4",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-10T16:22:54Z",
+      "side": 1,
+      "message": "Thank you! The CL has been reverted mainly due to the issue that the blocking read calls hold the reader lock nearly forever.",
+      "parentUuid": "543b1a41_b75b51e1",
       "range": {
         "startLine": 78,
         "startChar": 2,
