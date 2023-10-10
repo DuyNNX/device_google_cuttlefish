@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebfa818_49328e3b",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-10T20:50:26Z",
+      "side": 1,
+      "message": "Instead of failing, can we update the timestamp on the `dest_fd` for both directory (that is created using `EnsureDirectoryExist()`) and files?",
+      "revId": "c4977ea930f5b316f62c18f30c26b18fbe547c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
