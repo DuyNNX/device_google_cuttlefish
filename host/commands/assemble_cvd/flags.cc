@@ -817,6 +817,12 @@ Result<std::string> SelectGpuMode(
       return kGpuModeDrmVirgl;
     }
 
+    // TODO(200592498) remove once gpu support is enabled on arm64 hosts
+    if(HostArch() != Arch::X86_64) {
+      LOG(INFO) << "Accelerated graphics is not supported on arm64 hosts";
+      return kGpuModeGuestSwiftshader;
+    }
+
     if (ShouldEnableAcceleratedRendering(graphics_availability)) {
       LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
                 << "rendering support.";
