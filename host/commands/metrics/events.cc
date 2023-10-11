@@ -37,6 +37,17 @@ constexpr char kLogSourceStr[] = "CUTTLEFISH_METRICS";
 constexpr int kCppClientType =
     19;  // C++ native client type (clientanalytics.proto)
 
+// check: google3/wireless/android/play/playlog/proto/clientanalytics.proto
+// constexpr int kPythonClientType = 6;
+
+void PrintLogs(std::string log) {
+  LOG(INFO) << "-------------------------------START---------------------------"
+               "--------";
+  LOG(INFO) << log;
+  LOG(INFO) << "--------------------------------END----------------------------"
+               "------";
+}
+
 std::pair<uint64_t, uint64_t> ConvertMillisToTime(uint64_t millis) {
   uint64_t seconds = millis / 1000;
   uint64_t nanos = (millis % 1000) * 1000000;
@@ -132,6 +143,8 @@ std::unique_ptr<LogRequest> BuildLogRequest(uint64_t now_ms,
   ClientInfo* client_info = log_request->mutable_client_info();
   client_info->set_client_type(kCppClientType);
 
+  LOG(INFO) << "cuttlefish_log_event: ";
+  PrintLogs(cfEvent->DebugString().c_str());
   std::string cfLogStr;
   if (!cfEvent->SerializeToString(&cfLogStr)) {
     LOG(ERROR) << "Serialization failed for event";
@@ -156,7 +169,18 @@ std::unique_ptr<LogRequest> BuildAtestLogRequest(
   ClientInfo* client_info = log_request->mutable_client_info();
   client_info->set_client_type(kCppClientType);
 
-  std::string atest_log_event = cfEvent->DebugString();
+  LOG(INFO) << "atest_log_event: ";
+  PrintLogs(cfEvent->DebugString().c_str());
+
+  std::string atest_log_event;
+#if 1
+  if (!cfEvent->SerializeToString(&atest_log_event)) {
+    LOG(ERROR) << "Serialization failed for atest event";
+    return nullptr;
+  }
+#else
+  atest_log_event = cfEvent->DebugString();
+#endif
 
   LogEvent* logEvent = log_request->add_log_event();
   logEvent->set_event_time_ms(now_ms);
@@ -182,6 +206,8 @@ int Clearcut::SendEvent(CuttlefishLogEvent::DeviceType device_type,
     LOG(ERROR) << "Failed to build LogRequest";
     return MetricsExitCodes::kMetricsError;
   }
+  LOG(INFO) << "print full cuttlefish logRequest : ";
+  PrintLogs(logRequest->DebugString().c_str());
 
   std::string logRequestStr;
   if (!logRequest->SerializeToString(&logRequestStr)) {
@@ -189,7 +215,7 @@ int Clearcut::SendEvent(CuttlefishLogEvent::DeviceType device_type,
     return MetricsExitCodes::kMetricsError;
   }
 
-  return metrics::PostRequest(logRequestStr, metrics::kProd);
+  return metrics::PostRequest(logRequestStr, metrics::kLocal);
 }
 
 int Clearcut::SendVMStart(CuttlefishLogEvent::DeviceType device) {
@@ -219,6 +245,8 @@ int Clearcut::SendLaunchCommand(const std::string& command_line) {
     LOG(ERROR) << "Failed to build atest LogRequest";
     return MetricsExitCodes::kMetricsError;
   }
+  LOG(INFO) << "print full atest logRequest : ";
+  PrintLogs(logRequest->DebugString().c_str());
 
   std::string logRequestStr;
   if (!logRequest->SerializeToString(&logRequestStr)) {
