@@ -50,6 +50,24 @@
       "message": "IIUC touchpads send `REL` events while touchscreens send `ABS` events. If that\u0027s the case, or if there are any other significant differences, you\u0027ll likely need to keep this function name and add another one named `WithTouchpad`.",
       "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fb1252_382f5107",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:48:28Z",
+      "side": 1,
+      "message": "never mind, my original assumption about event types was wrong.",
+      "parentUuid": "9077f0fd_4c2c316b",
+      "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
