@@ -221,24 +221,33 @@ MetricsExitCodes PostRequest(const std::string& output,
   }
 
   CURLU* url = curl_url();
+  if (!url) {
+    LOG(ERROR) << "Failed to initialize CURLU.";
+    return cuttlefish::kMetricsError;
+  }
+
   CURLUcode urc = curl_url_set(url, CURLUPART_SCHEME, clearcut_scheme, 0);
   if (urc != 0) {
     LOG(ERROR) << "failed to set url CURLUPART_SCHEME";
+    curl_url_cleanup(url);
     return cuttlefish::kMetricsError;
   }
   urc = curl_url_set(url, CURLUPART_HOST, clearcut_host, 0);
   if (urc != 0) {
     LOG(ERROR) << "failed to set url CURLUPART_HOST";
+    curl_url_cleanup(url);
     return cuttlefish::kMetricsError;
   }
   urc = curl_url_set(url, CURLUPART_PATH, clearcut_path, 0);
   if (urc != 0) {
     LOG(ERROR) << "failed to set url CURLUPART_PATH";
+    curl_url_cleanup(url);
     return cuttlefish::kMetricsError;
   }
   urc = curl_url_set(url, CURLUPART_PORT, clearcut_port, 0);
   if (urc != 0) {
     LOG(ERROR) << "failed to set url CURLUPART_PORT";
+    curl_url_cleanup(url);
     return cuttlefish::kMetricsError;
   }
   curl_global_init(CURL_GLOBAL_ALL);
@@ -261,9 +270,15 @@ MetricsExitCodes PostRequest(const std::string& output,
         LOG(ERROR) << "curl error code: " << rc << " | "
                    << curl_easy_strerror(rc);
       }
+      curl_easy_cleanup(curl);
+      curl_url_cleanup(url);
       return cuttlefish::kMetricsError;
     }
     curl_easy_cleanup(curl);
+  } else {
+    LOG(ERROR) << "Failed to initialize CURL.";
+    curl_url_cleanup(url);
+    return cuttlefish::kMetricsError;
   }
   curl_url_cleanup(url);
   curl_global_cleanup();
