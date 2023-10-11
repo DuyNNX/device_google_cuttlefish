@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e44d0c_d51a740f",
+        "filename": "host/libs/config/touchpad.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:16:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be an error? It\u0027s silently ignored in line 83, but it doesn\u0027t make sense to pass `--touchpad\u003d\"\"`",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "2bd9a5d5a146feee53a8b0a8957d49cc4c628c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53570e0e_96d76804",
+        "filename": "host/libs/config/touchpad.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:16:57Z",
+      "side": 1,
+      "message": "Add another check to ensure no properties other than `width` and `height` are present.",
+      "revId": "2bd9a5d5a146feee53a8b0a8957d49cc4c628c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f083a1_2b5a2e57",
+        "filename": "host/libs/config/touchpad.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:16:57Z",
+      "side": 1,
+      "message": "\"touchpad\"?",
+      "range": {
+        "startLine": 29,
+        "startChar": 38,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "2bd9a5d5a146feee53a8b0a8957d49cc4c628c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
