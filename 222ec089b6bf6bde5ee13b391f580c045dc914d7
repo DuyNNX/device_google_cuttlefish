@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d85948e_bcecd0d7",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:47:52Z",
+      "side": 1,
+      "message": "Actually, I am wrong: https://www.kernel.org/doc/Documentation/input/event-codes.rst",
+      "parentUuid": "207d753d_f57f9a77",
+      "revId": "222ec089b6bf6bde5ee13b391f580c045dc914d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d5fef56_53d2fd3e",
