@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920df5f2_8e409d10",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T22:59:06Z",
+      "side": 1,
+      "message": "mouse events are specific to displays (as opposed to touch events, which could be relative to a touchpad or touchscreen), so keeping \"display\" here would make sense.",
+      "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23dad81_dc5f86b4",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T22:59:06Z",
+      "side": 1,
+      "message": "same comment about display on mouse events",
+      "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9077f0fd_4c2c316b",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T22:59:06Z",
+      "side": 1,
+      "message": "IIUC touchpads send `REL` events while touchscreens send `ABS` events. If that\u0027s the case, or if there are any other significant differences, you\u0027ll likely need to keep this function name and add another one named `WithTouchpad`.",
+      "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
