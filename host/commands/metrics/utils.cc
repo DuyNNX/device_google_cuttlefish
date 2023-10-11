@@ -194,6 +194,14 @@ size_t curl_out_writer([[maybe_unused]] char* response, size_t size,
   return size * nmemb;
 }
 
+CURLUcode SetCurlUrlPart(CURLU* url, CURLUPart part, const char* value) {
+  CURLUcode urc = curl_url_set(url, part, value, 0);
+  if (urc != 0) {
+    LOG(ERROR) << "Failed to set url part " << part;
+  }
+  return urc;
+}
+
 MetricsExitCodes PostRequest(const std::string& output,
                              metrics::ClearcutServer server) {
   const char *clearcut_scheme, *clearcut_host, *clearcut_path, *clearcut_port;
@@ -226,11 +234,22 @@ MetricsExitCodes PostRequest(const std::string& output,
     return cuttlefish::kMetricsError;
   }
 
+<<<<<<< PATCH SET (618685 Introduce SetCurlUrlPart Helper for Streamlined URL Configur)
+  if (0 != SetCurlUrlPart(url, CURLUPART_SCHEME, clearcut_scheme) ||
+      0 != SetCurlUrlPart(url, CURLUPART_HOST, clearcut_host) ||
+      0 != SetCurlUrlPart(url, CURLUPART_PATH, clearcut_path) ||
+      0 != SetCurlUrlPart(url, CURLUPART_PORT, clearcut_port)) {
+    curl_url_cleanup(url);
+=======
   CURLUcode urc = curl_url_set(url.get(), CURLUPART_SCHEME, clearcut_scheme, 0);
   if (urc != 0) {
     LOG(ERROR) << "failed to set url CURLUPART_SCHEME";
+>>>>>>> BASE      (f5c2ac Enhance curl error handling and ensure cleanup - Improve err)
     return cuttlefish::kMetricsError;
   }
+<<<<<<< PATCH SET (618685 Introduce SetCurlUrlPart Helper for Streamlined URL Configur)
+
+=======
   urc = curl_url_set(url.get(), CURLUPART_HOST, clearcut_host, 0);
   if (urc != 0) {
     LOG(ERROR) << "failed to set url CURLUPART_HOST";
@@ -246,6 +265,7 @@ MetricsExitCodes PostRequest(const std::string& output,
     LOG(ERROR) << "failed to set url CURLUPART_PORT";
     return cuttlefish::kMetricsError;
   }
+>>>>>>> BASE      (f5c2ac Enhance curl error handling and ensure cleanup - Improve err)
   curl_global_init(CURL_GLOBAL_ALL);
 
   std::unique_ptr<CURL, void (*)(CURL*)> curl(curl_easy_init(),
