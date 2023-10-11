@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17692f5b_191db871",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-11T18:32:30Z",
+      "side": 1,
+      "message": "It would be informative to include the output of [`curl_url_strerror`](https://curl.se/libcurl/c/curl_url_strerror.html) in this message. Maybe something like\n\n```\nLOG(ERROR) \u003c\u003c \"Failed to set url part \u0027\" \u003c\u003c part \u003c\u003c \"\u0027 to \u0027\" \u003c\u003c value \u003c\u003c \"\u0027: Error \u0027\" \u003c\u003c curl_url_strerror(urc) \u003c\u003c \"\u0027\";\n```",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 52
+      },
+      "revId": "618685a661112ce8e51554ca5dc83f54b0a7d14c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
