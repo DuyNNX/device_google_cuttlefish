@@ -203,30 +203,48 @@ CURLUcode SetCurlUrlPart(CURLU* url, CURLUPart part, const char* value) {
   return urc;
 }
 
-MetricsExitCodes PostRequest(const std::string& output,
-                             metrics::ClearcutServer server) {
-  const char *clearcut_scheme, *clearcut_host, *clearcut_path, *clearcut_port;
+// ClearCutConfig is a struct that holds the configuration for the clearcut
+// server
+struct ClearCutConfig {
+  const char* scheme;
+  const char* host;
+  const char* path;
+  const char* port;
+};
+
+MetricsExitCodes ConfigureClearcutServer(metrics::ClearcutServer server,
+                                         ClearCutConfig& config) {
   switch (server) {
     case metrics::kLocal:
-      clearcut_scheme = "http";
-      clearcut_host = "localhost";
-      clearcut_path = "/log";
-      clearcut_port = "27910";
+      config.scheme = "http";
+      config.host = "localhost";
+      config.path = "/log";
+      config.port = "27910";
       break;
     case metrics::kStaging:
-      clearcut_scheme = "https";
-      clearcut_host = "play.googleapis.com";
-      clearcut_path = "/staging/log";
-      clearcut_port = "443";
+      config.scheme = "https";
+      config.host = "play.googleapis.com";
+      config.path = "/staging/log";
+      config.port = "443";
       break;
     case metrics::kProd:
-      clearcut_scheme = "https";
-      clearcut_host = "play.googleapis.com";
-      clearcut_path = "/log";
-      clearcut_port = "443";
+      config.scheme = "https";
+      config.host = "play.googleapis.com";
+      config.path = "/log";
+      config.port = "443";
       break;
     default:
       return cuttlefish::kInvalidHostConfiguration;
+  }
+  return cuttlefish::kSuccess;  // Success configuration
+}
+
+MetricsExitCodes PostRequest(const std::string& output,
+                             metrics::ClearcutServer server) {
+  ClearCutConfig config;
+  MetricsExitCodes config_result = ConfigureClearcutServer(server, config);
+  if (config_result != cuttlefish::kSuccess) {
+    return config_result;
   }
 
   std::unique_ptr<CURLU, void (*)(CURLU*)> url(curl_url(), curl_url_cleanup);
@@ -235,10 +253,18 @@ MetricsExitCodes PostRequest(const std::string& output,
     return cuttlefish::kMetricsError;
   }
 
+<<<<<<< PATCH SET (22f79f Refactor Server Configuration Logic into Separate Function)
+  if (0 != SetCurlUrlPart(url, CURLUPART_SCHEME, config.scheme) ||
+      0 != SetCurlUrlPart(url, CURLUPART_HOST, config.host) ||
+      0 != SetCurlUrlPart(url, CURLUPART_PATH, config.path) ||
+      0 != SetCurlUrlPart(url, CURLUPART_PORT, config.port)) {
+    curl_url_cleanup(url);
+=======
   if (0 != SetCurlUrlPart(url.get(), CURLUPART_SCHEME, clearcut_scheme) ||
       0 != SetCurlUrlPart(url.get(), CURLUPART_HOST, clearcut_host) ||
       0 != SetCurlUrlPart(url.get(), CURLUPART_PATH, clearcut_path) ||
       0 != SetCurlUrlPart(url.get(), CURLUPART_PORT, clearcut_port)) {
+>>>>>>> BASE      (af05ac Introduce SetCurlUrlPart Helper for Streamlined URL Configur)
     return cuttlefish::kMetricsError;
   }
   curl_global_init(CURL_GLOBAL_ALL);
