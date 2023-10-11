@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d62ed67_afe2a8ed",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-11T18:22:44Z",
+      "side": 1,
+      "message": "Rather than calling `curl_url_cleanup` before every `return`, this could use RAII ([cppreference](https://en.cppreference.com/w/cpp/language/raii), [wiki](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization)) to manage this resource.\n\nIn practice, this means using:\n\n```\nstd::unique_ptr\u003cCURLU, void(*)(CURLU*)\u003e url(curl_url(), curl_url_cleanup);\n```\n\nThen when `url` goes out of scope, `curl_url_cleanup` is automatically run. All users of `url` have to be updated to call `url.get()` instead.\n\n[compiler explorer](https://godbolt.org/z/43GMa73hx)",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 26
+      },
+      "revId": "e7b465d6232053910801a5beacf5740aa0590758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
