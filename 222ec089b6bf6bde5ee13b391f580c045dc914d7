@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207d753d_f57f9a77",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:42:47Z",
+      "side": 1,
+      "message": "I was under the impression that touchpads are supposed to send `REL_*` events and this device only sends `ABS_*` ones. Am I wrong? If not, how does this work?",
+      "revId": "222ec089b6bf6bde5ee13b391f580c045dc914d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5fef56_53d2fd3e",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-11T23:42:47Z",
+      "side": 1,
+      "message": "nit: avoid this awkward addition by doing this\n```\nint touch_idx \u003d 0;\nfor (auto\u0026 display_config: display_configs) {\n  // handle the displays\n  ++touch_idx;\n}\nfor (auto\u0026 touchpad_config: touchpad_configs) {\n  // handle touchpads\n  ++touch_idx;\n}\n```",
+      "range": {
+        "startLine": 523,
+        "startChar": 37,
+        "endLine": 523,
+        "endChar": 63
+      },
+      "revId": "222ec089b6bf6bde5ee13b391f580c045dc914d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
