@@ -22,6 +22,109 @@
       },
       "revId": "d9697614dac757b6584d377caef06964c1df34e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ff4d65_724bb746",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-11T21:12:52Z",
+      "side": 1,
+      "message": "i don\u0027t think we want to use defer_lock here. if one thread it is in `WaitInitializedOrResumed`, it might have the mutex at a particular moment in time and that will cause a concurrent call to `ResumeAndNotify` to fail. why not just wait for the lock?",
+      "range": {
+        "startLine": 48,
+        "startChar": 53,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "d9697614dac757b6584d377caef06964c1df34e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17614e43_ed17691b",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-11T21:12:52Z",
+      "side": 1,
+      "message": "should be able to simplify to something like\n\n```\n  suspended_cv_.wait(reader_lock, [this]() { return !suspended_\u003eload(); });\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "d9697614dac757b6584d377caef06964c1df34e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ae8e98_1808194b",
+        "filename": "host/commands/secure_env/snapshot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-11T21:12:52Z",
+      "side": 1,
+      "message": "`return std::move(...);` is usually not needed or ideal, prefer `return ...` unless you get a compiler error: http://go/totw/labs/should-i-return-std-move",
+      "revId": "d9697614dac757b6584d377caef06964c1df34e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c42d7c_2a85ee01",
+        "filename": "host/commands/secure_env/snapshot_control.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-11T21:12:52Z",
+      "side": 1,
+      "message": "but why? what can the caller expect to do with `SnapshotController`\u0027s private mutex? is it suppose to block other threads from successfully calling `ResumeAndNotify` or `TrySuspend`?",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "d9697614dac757b6584d377caef06964c1df34e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7882f353_c1f6d662",
+        "filename": "host/commands/secure_env/snapshot_control.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-11T21:12:52Z",
+      "side": 1,
+      "message": "nit: don\u0027t need an atomic if it is only accessed when the mutex is held",
+      "revId": "d9697614dac757b6584d377caef06964c1df34e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
