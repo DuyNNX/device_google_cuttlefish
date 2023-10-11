@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b645c1ef_a9b80f02",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-11T18:45:53Z",
+      "side": 1,
+      "message": "Does this comment add any information over what is already present in the line `struct ClearCutConfig {` for an audience of c++ programmers?\n\n\u003e \"ClearcutConfig is\"\n\nwe know the name of the struct\n\n\u003e `a struct`\n\nwe can see it\u0027s a struct\n\n\u003e that holds the configuration\n\n`Config` is in the name\n\n\u003e for the clearcut server\n\n`ClearCut` is in the name\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Comments) writes\n\n\u003e while comments are very important, the best code is self-documenting. Giving sensible names to types and variables is much better than using obscure names that you must then explain through comments.\n\nIs `struct ClearCutConfig` an \"obscure name that must be explained through comments\"?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 9
+      },
+      "revId": "22f79f1f24fb5e51a336d1c36a11b54f8d773746",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0354bc84_8f7a7c63",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-11T18:45:53Z",
+      "side": 1,
+      "message": "Rather than using a `CURLU*` with  with [`curl_easy_setopt(curl, CURLOPT_CURLU, url);`](https://curl.se/libcurl/c/CURLOPT_CURLU.html), it seems simpler to use [`curl_easy_setopt(curl, CURLOPT_URL, url);`](https://curl.se/libcurl/c/CURLOPT_URL.html)\n\nSomething like:\n```\nstd::string ClearcutServerUrl(metrics::ClearcutServer server) {\n  switch (server) {\n    case metrics::kLocal: return \"http://localhost:27910/log\";\n    case metrics::kStaging: return \"https://play.googleapis.com:443/staging/log\";\n    case metrics::kProd: return \"https://play.googleapis.com:443/log\";\n    default:\n  }\n  LOG(FATAL) \u003c\u003c \"Invalid host configuration\";\n  return \"\";\n}\n...\n\nstd::string url \u003d ClearcutServerUrl(server);\ncurl_easy_setopt(curl, CURLOPT_URL, url.c_str());\n```\n\nThis works without the intermediate types.",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 0
+      },
+      "revId": "22f79f1f24fb5e51a336d1c36a11b54f8d773746",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
