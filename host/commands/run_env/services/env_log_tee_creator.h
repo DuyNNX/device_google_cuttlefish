@@ -24,13 +24,12 @@ namespace cuttlefish {
 
 class EnvLogTeeCreator {
  public:
-  INJECT(EnvLogTeeCreator(
-      const CuttlefishConfig::EnvironmentSpecific& environment));
+  INJECT(EnvLogTeeCreator(const CuttlefishConfig& environment));
 
   Command CreateLogTee(Command& cmd, const std::string& process_name);
 
  private:
-  const CuttlefishConfig::EnvironmentSpecific& environment_;
+  const CuttlefishConfig& environment_;
 };
 
 }  // namespace cuttlefish
