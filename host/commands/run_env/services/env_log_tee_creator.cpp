@@ -17,14 +17,14 @@
 
 namespace cuttlefish {
 
-EnvLogTeeCreator::EnvLogTeeCreator(
-    const CuttlefishConfig::EnvironmentSpecific& environment)
+EnvLogTeeCreator::EnvLogTeeCreator(const CuttlefishConfig& environment)
     : environment_(environment) {}
 
 Command EnvLogTeeCreator::CreateLogTee(Command& cmd,
                                        const std::string& process_name) {
   auto name_with_ext = process_name + "_logs.fifo";
-  auto logs_path = environment_.PerEnvironmentPath(name_with_ext.c_str());
+  auto logs_path =
+      environment_.ForDefaultInstance().PerInstancePath(name_with_ext.c_str());
   auto logs = SharedFD::Fifo(logs_path, 0666);
   if (!logs->IsOpen()) {
     LOG(FATAL) << "Failed to create fifo for " << process_name
@@ -36,8 +36,7 @@ Command EnvLogTeeCreator::CreateLogTee(Command& cmd,
 
   return Command(HostBinaryPath("log_tee"))
       .AddParameter("--process_name=", process_name)
-      .AddParameter("--log_fd_in=", logs)
-      .AddParameter("--env_name=", environment_.environment_name());
+      .AddParameter("--log_fd_in=", logs);
 }
 
 }  // namespace cuttlefish
