@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8978b720_5d2a37d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-10-12T16:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60a6a76_ca495878",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "2f8c7229a452453bb8e8fa068acd82952a1d9b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5217c3_07a7d205",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-12T09:00:42Z",
       "side": 1,
       "message": "where was this included before this CL?",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 57
+      },
+      "revId": "2f8c7229a452453bb8e8fa068acd82952a1d9b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7164ec4c_e8ed79f8",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-10-12T16:42:58Z",
+      "side": 1,
+      "message": "It was part of `audio/aidl/default/android.hardware.audio.service-aidl.xml` vintf fragment which was considered as part of the AIDL service executable target. In aosp/2782300, I\u0027ve split the BT module entry out, thus now it can be conditionally included.",
+      "parentUuid": "6f5217c3_07a7d205",
       "range": {
         "startLine": 332,
         "startChar": 4,
