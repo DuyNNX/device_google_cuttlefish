@@ -152,10 +152,10 @@ Result<const CuttlefishConfig*> FindConfigFromStdin() {
   return CF_EXPECT(CuttlefishConfig::Get());  // Null check
 }
 
-void ConfigureLogs(const CuttlefishConfig::EnvironmentSpecific& environment) {
-  auto log_path = environment.launcher_log_path();
+void ConfigureLogs(const cuttlefish::CuttlefishConfig* config) {
+  auto log_path = config->ForDefaultInstance().launcher_log_path();
 
-  std::string prefix = environment.environment_name() + ": ";
+  std::string prefix = "env: ";
 
   ::android::base::SetLogger(LogToStderrAndFiles({log_path}, prefix));
 }
@@ -170,7 +170,7 @@ Result<void> RunEnvMain(int argc, char** argv) {
   auto config = CF_EXPECT(FindConfigFromStdin());
   auto environment = config->ForEnvironment(FLAGS_env_name);
 
-  ConfigureLogs(environment);
+  ConfigureLogs(config);
 
   fruit::Injector<> env_injector(runEnvComponent, config, &environment);
 
