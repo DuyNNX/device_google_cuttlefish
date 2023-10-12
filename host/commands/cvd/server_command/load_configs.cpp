@@ -43,7 +43,7 @@ namespace cuttlefish {
 namespace {
 
 constexpr std::string_view kCredentialSourceOverride =
-    "fetch.credential_source=";
+    "fetch.credential_source";
 
 struct LoadFlags {
   bool help = false;
@@ -63,7 +63,7 @@ std::vector<Flag> GetFlagsVector(LoadFlags& load_flags) {
           .Help("Parent directory for artifacts and runtime files. Defaults to "
                 "/tmp/cvd/<uid>/<timestamp>."));
   flags.emplace_back(GflagsCompatFlag("override")
-                         .Help("Use --override=<config_identifier>=<new_value> "
+                         .Help("Use --override=<config_identifier>:<new_value> "
                                "to override config values")
                          .Setter([&overrides = load_flags.overrides](
                                      const FlagMatch& m) -> Result<void> {

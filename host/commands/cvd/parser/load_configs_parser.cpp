@@ -136,7 +136,7 @@ Json::Value ParseArgsToJson(const std::vector<std::string>& strings) {
   for (const auto& str : strings) {
     std::string key;
     std::string value;
-    size_t equals_pos = str.find('=');
+    size_t equals_pos = str.find(':');
     if (equals_pos != std::string::npos) {
       key = str.substr(0, equals_pos);
       value = str.substr(equals_pos + 1);
