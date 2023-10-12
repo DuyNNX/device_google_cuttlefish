@@ -22,6 +22,30 @@
       },
       "revId": "e7b465d6232053910801a5beacf5740aa0590758",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d269735_1aa1156e",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-10-12T20:02:27Z",
+      "side": 1,
+      "message": "changes are applied for both url and curl pointers to automate cleanup instead of handling all cases",
+      "parentUuid": "5d62ed67_afe2a8ed",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 26
+      },
+      "revId": "e7b465d6232053910801a5beacf5740aa0590758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
