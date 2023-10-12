@@ -16,6 +16,24 @@
       "message": "this breaks the credential source flag logic, the separator is expected",
       "revId": "e6dd0ac7910453a4faec399f4ef7a42145833a92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d58f5e3_a08fe52d",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-12T18:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8e262e_8c4cacc5",
+      "revId": "e6dd0ac7910453a4faec399f4ef7a42145833a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
