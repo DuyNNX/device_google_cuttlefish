@@ -13,6 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <atomic>
+#include <optional>
 #include <thread>
 
 #include <android-base/logging.h>
@@ -45,6 +47,7 @@
 #include "host/commands/secure_env/storage/insecure_json_storage.h"
 #include "host/commands/secure_env/storage/storage.h"
 #include "host/commands/secure_env/storage/tpm_storage.h"
+#include "host/commands/secure_env/suspend_resume_handler.h"
 #include "host/commands/secure_env/tpm_gatekeeper.h"
 #include "host/commands/secure_env/tpm_keymaster_context.h"
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
@@ -53,7 +56,9 @@
 #include "host/libs/config/logging.h"
 
 DEFINE_int32(confui_server_fd, -1, "A named socket to serve confirmation UI");
-DEFINE_int32(snapshot_control_fd, -1, "A named socket for snapshot operations");
+DEFINE_int32(snapshot_control_fd, -1,
+             "A socket connected to run_cvd for snapshot operations and"
+             "responses");
 DEFINE_int32(keymaster_fd_in, -1, "A pipe for keymaster communication");
 DEFINE_int32(keymaster_fd_out, -1, "A pipe for keymaster communication");
 DEFINE_int32(keymint_fd_in, -1, "A pipe for keymint communication");
@@ -222,6 +227,16 @@ SecureEnvComponent() {
       .install(ChooseOemlockComponent);
 }
 
+Result<SharedFD> ChannelToRunCvd() {
+  SharedFD channel_to_run_cvd;
+  channel_to_run_cvd = DupFdFlag(FLAGS_snapshot_control_fd);
+  // intentionally leak the FD in case of re-starting secure_env by exec(myself)
+  CF_EXPECTF(channel_to_run_cvd->IsOpen(),
+             "channel_to_run_cvd fd is not open: {}",
+             channel_to_run_cvd->StrError());
+  return channel_to_run_cvd;
+}
+
 }  // namespace
 
 Result<void> SecureEnvMain(int argc, char** argv) {
@@ -249,6 +264,22 @@ Result<void> SecureEnvMain(int argc, char** argv) {
     security_level = KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT;
   } else {
     return CF_ERR("Unknown Keymint Implementation: " + FLAGS_keymint_impl);
+  }
+
+  // go/cf-secure-env-snapshot
+  std::atomic<bool> running = true;
+  std::optional<SharedFD> channel_to_run_cvd;
+  if (FLAGS_snapshot_control_fd != -1) {
+    channel_to_run_cvd = CF_EXPECT(ChannelToRunCvd());
+  }
+
+  // For now, this will do nothing but printing. The command has no effects yet.
+  std::unique_ptr<SnapshotCommandHandler> suspend_resume_handler;
+  if (channel_to_run_cvd) {
+    suspend_resume_handler.reset(
+        new SnapshotCommandHandler(*channel_to_run_cvd, running));
+    CF_EXPECT(suspend_resume_handler != nullptr,
+              "SnapshotCommandHandler memory allocation failed.");
   }
 
   // The guest image may have either the C++ implementation of
@@ -344,7 +375,6 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   for (auto& t : threads) {
     t.join();
   }
-
   return {};
 }
 
