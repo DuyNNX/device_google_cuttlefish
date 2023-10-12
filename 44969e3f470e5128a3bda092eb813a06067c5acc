@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34dc22f0_2423b6f7",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-12T22:31:37Z",
+      "side": 1,
+      "message": "This check prohibits overriding a top level property. If that\u0027s the intention then it should state it explicitly in the error message.",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "44969e3f470e5128a3bda092eb813a06067c5acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
