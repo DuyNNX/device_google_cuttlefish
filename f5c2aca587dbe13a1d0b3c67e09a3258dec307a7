@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db3e22f_950655c1",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-12T20:54:39Z",
+      "side": 1,
+      "message": "If this was reversed to look like a [guard clause](https://en.wikipedia.org/wiki/Guard_(computer_science)) the rest of the function would need less nesting.\n\n```\nif (!curl) {\n  LOG(ERROR) \u003c\u003c \"Failed to initialize CURL.\";\n  return cuttlefish::kMetricsError;\n}\ncurl_easy_setopt(curl.get(), CURLOPT_WRITEFUNCTION, \u0026curl_out_writer);\n...\n```",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 13
+      },
+      "revId": "f5c2aca587dbe13a1d0b3c67e09a3258dec307a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
