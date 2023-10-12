@@ -302,6 +302,7 @@ class FileInstance {
   int Ioctl(int request, void* val = nullptr);
   bool IsOpen() const { return fd_ != -1; }
 
+  int GetFd() const { return fd_; }
   // in probably isn't modified, but the API spec doesn't have const.
   bool IsSet(fd_set* in) const;
 

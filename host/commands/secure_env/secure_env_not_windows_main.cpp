@@ -257,14 +257,18 @@ Result<void> SecureEnvMain(int argc, char** argv) {
 
   // go/cf-secure-env-snapshot
   std::atomic<bool> running = true;
+  LOG(INFO) << "FLAGS_snapshot_control_fd = " << FLAGS_snapshot_control_fd;
   SharedFD channel_to_run_cvd;
   if (FLAGS_snapshot_control_fd == -1) {
     // e.g. gem5, qemu, etc
     LOG(DEBUG) << "snapshot_control_fd is not set";
   } else {
-    channel_to_run_cvd = SharedFD::Dup(FLAGS_snapshot_control_fd);
-    close(FLAGS_snapshot_control_fd);
-    CF_EXPECT(channel_to_run_cvd->IsOpen());
+    channel_to_run_cvd = DupFdFlag(FLAGS_snapshot_control_fd);
+    //  close(FLAGS_snapshot_control_fd);
+    LOG(INFO) << "new fd = " << channel_to_run_cvd->GetFd();
+    CF_EXPECTF(channel_to_run_cvd->IsOpen(),
+               "channel_to_run_cvd fd is {} and not open {}",
+               channel_to_run_cvd->GetFd(), channel_to_run_cvd->StrError());
   }
 
   // For now, this will do nothing but printing. The command has no effects yet.

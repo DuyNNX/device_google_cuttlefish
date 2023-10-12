@@ -31,12 +31,12 @@ SnapshotCommandHandler::SnapshotCommandHandler(SharedFD channel_to_run_cvd,
                                                std::atomic<bool>& running)
     : channel_to_run_cvd_(std::move(channel_to_run_cvd)),
       shared_running_(running) {
-  handler_thread_ = std::thread([this]() {
+  handler_thread_ = std::move(std::thread([this]() {
     auto result = SuspendResumeHandler();
     if (!result.ok()) {
       LOG(ERROR) << result.error().Trace();
     }
-  });
+  }));
 }
 
 Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
@@ -53,12 +53,13 @@ Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
 }
 
 Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
+  LOG(DEBUG) << " here1";
   CF_EXPECT(shared_running_.load(), "running_ is not set as true");
   if (!channel_to_run_cvd_->IsOpen()) {
     LOG(DEBUG) << "run_cvd - secure_env connection is not applicable.";
     return {};
   }
-
+  LOG(DEBUG) << " here2";
   const auto snapshot_cmd = CF_EXPECT(ReadRunCvdSnapshotCmd());
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
