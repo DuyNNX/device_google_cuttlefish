@@ -117,6 +117,7 @@ cc_library {
         "device_tpm.cpp",
         "event_notifier.cpp",
         "oemlock/oemlock.cpp",
+        "reader_writer_lock.cpp",
         "oemlock/oemlock_responder.cpp",
         "storage/insecure_json_storage.cpp",
     ],
