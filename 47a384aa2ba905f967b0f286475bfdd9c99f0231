@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80efb473_96ff710a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-10-12T16:43:42Z",
+      "side": 1,
+      "message": "Jorge, could you please provide an owner\u0027s review. This topic is a step towards enabling the AIDL implementation of the Audio HAL on CF.",
+      "revId": "47a384aa2ba905f967b0f286475bfdd9c99f0231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
