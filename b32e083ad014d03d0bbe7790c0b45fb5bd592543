@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef74e6c_558663bd",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-12T20:52:48Z",
+      "side": 1,
+      "message": "nit: `return ...` here would be more concise.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 11
+      },
+      "revId": "b32e083ad014d03d0bbe7790c0b45fb5bd592543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d95140_163fa6df",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-12T20:52:48Z",
+      "side": 1,
+      "message": "Should this still return a `kMetricsError`?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "b32e083ad014d03d0bbe7790c0b45fb5bd592543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
