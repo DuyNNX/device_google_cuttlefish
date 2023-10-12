@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "895a1adf_bb45e04f",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-10-12T21:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef74e6c_558663bd",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 11
+      },
+      "revId": "b32e083ad014d03d0bbe7790c0b45fb5bd592543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99d95140_163fa6df",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-12T20:52:48Z",
       "side": 1,
       "message": "Should this still return a `kMetricsError`?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "b32e083ad014d03d0bbe7790c0b45fb5bd592543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c15cca_d5a2abed",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-10-12T21:05:07Z",
+      "side": 1,
+      "message": "good catch , I missed it due to merge conflicts ..Thanks",
+      "parentUuid": "99d95140_163fa6df",
       "range": {
         "startLine": 244,
         "startChar": 4,
