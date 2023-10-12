@@ -39,6 +39,30 @@
       },
       "revId": "380177135db0b77d462025c95951e6733a418b36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9531f246_86da9725",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-10-12T23:29:40Z",
+      "side": 1,
+      "message": "Thanks for raising this question, Jorge! I\u0027ve found that auto actually has BT, and it seems that it\u0027s more correct to fix their APM config.",
+      "parentUuid": "f672eda4_10ffbbb7",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 36
+      },
+      "revId": "380177135db0b77d462025c95951e6733a418b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
