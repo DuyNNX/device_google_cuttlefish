@@ -43,7 +43,7 @@ namespace cuttlefish {
 namespace {
 
 constexpr std::string_view kCredentialSourceOverride =
-    "fetch.credential_source=";
+    "fetch.credential_source";
 
 struct LoadFlags {
   bool help = false;
