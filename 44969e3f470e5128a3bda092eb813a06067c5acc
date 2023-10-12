@@ -22,6 +22,30 @@
       },
       "revId": "44969e3f470e5128a3bda092eb813a06067c5acc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1002cb_f9df585f",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-12T23:33:19Z",
+      "side": 1,
+      "message": "Good catch.  Right now the existing logic (and these changes translated from the previous `ValidateArgFormat`) actually exclude overriding the `netsim_bt` property.  \n\nI think that property should be moved into some kind of networking section, but I am not sure it is the right call to forever exclude top-level properties.\n\nMy vote is to remove this check. Thoughts?",
+      "parentUuid": "34dc22f0_2423b6f7",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "44969e3f470e5128a3bda092eb813a06067c5acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
