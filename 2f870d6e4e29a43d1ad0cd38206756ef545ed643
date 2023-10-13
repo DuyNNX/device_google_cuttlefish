@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3b3551_b91d79f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-13T23:48:05Z",
+      "side": 1,
+      "message": "Deleting the files that aren\u0027t going to be used. This was for an old algorithm that we don\u0027t use.",
+      "revId": "2f870d6e4e29a43d1ad0cd38206756ef545ed643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
