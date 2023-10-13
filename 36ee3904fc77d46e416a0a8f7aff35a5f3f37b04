@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ebf375_6d26bfc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2023-10-13T14:38:38Z",
+      "side": 1,
+      "message": "The SELinux changes LGTM.",
+      "revId": "36ee3904fc77d46e416a0a8f7aff35a5f3f37b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3c9e4f_6d9502c9",
+        "filename": "shared/vibrator/sepolicy/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2023-10-13T14:38:38Z",
+      "side": 1,
+      "message": "I guess the build system just finds this file, and doesn\u0027t need to be specifically pointed at it?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 104
+      },
+      "revId": "36ee3904fc77d46e416a0a8f7aff35a5f3f37b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
