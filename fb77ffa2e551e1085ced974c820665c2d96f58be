@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427cb47d_4e33d15e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-13T21:37:21Z",
+      "side": 1,
+      "message": "You should be able to drop all this from the error message. In particular I don\u0027t think gerrit will be happy to see two Change-Id lines.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "fb77ffa2e551e1085ced974c820665c2d96f58be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
