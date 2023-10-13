@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b555bc88_431a8bc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-13T16:09:25Z",
+      "side": 1,
+      "message": "Which is the `second command`?\n\nCould it be the process got SIGSTOP\u0027d? (I don\u0027t know if this might be relevant, but I hit an issue in wifi device where the process was stopped and so it freezes. If the command is happening after SIGSTOP, that\u0027s likely the case then?)",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a0535c62_cd0d4de9",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-10-13T01:03:02Z",
       "side": 1,
       "message": "Sharing progress. Not working. There\u0027s a weird bug",
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3f2949_770eac2b",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-13T16:09:25Z",
+      "side": 1,
+      "message": "There\u0027s a lot of if/else generated because of `is_suspend`. Personally, I\u0027d rather have the functions split up just because of the large number of if/else, while some code duplication may occur I\u0027d feel like it\u0027s easier to follow.",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 53
+      },
       "revId": "78edadf5da6777be262c3101f425e714605535d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
