@@ -62,6 +62,46 @@
       },
       "revId": "78edadf5da6777be262c3101f425e714605535d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503b461d_4b6e9cb8",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-13T20:43:27Z",
+      "side": 1,
+      "message": "i think you want to add \"secure_env\" to this check\n\nright now, your custom logic for secure_env runs first during suspend, but then IIUC this loop also sends SIGTSTP to secure_env after that. then, on resume, you run into trouble because you try to send a message to secure_env while it is SIGSTSTP\u0027d (we got stuck on about exactly this same thing for wmediumd, it was SIGTSTP\u0027d while crosvm was trying to talk to it)\n\nif you actually do want to SIGSTSTP secure env in addition to sending it a message, then you need to send the resume the message after SIGCONT is sent",
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b011fb89_013046dc",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-13T20:43:27Z",
+      "side": 1,
+      "message": "duplicate with the branch a little higher up",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 5
+      },
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
