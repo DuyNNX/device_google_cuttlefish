@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "006da4f4_6058e925",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-13T20:53:36Z",
+      "side": 1,
+      "message": "Thank you! `secure_env` is not `SIGSTOP`\u0027ed. I am debugging, and the second command is picked if I sent it from the `PrccessMonitor` before returning the `SuspendResumeImpl()` function or so. \n\nI guess this might be mismanaged `SharedFD` issue -- or might be a bug. The problem wasn\u0027t reproducible when it was used with named pipes underlying. This one is a socket pair, and looks like there was the issue.",
+      "parentUuid": "08ef9e2d_30584d4b",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a0535c62_cd0d4de9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b86fd25_21054438",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-13T20:53:36Z",
+      "side": 1,
+      "message": "Thank you! Let me think about/revisit this issue. They were separated, and at the time, the two weren\u0027t that different. @smoreland@google.com suggested to combine the two. Now that I guess as I added actual handling, they became different.",
+      "parentUuid": "9c3f2949_770eac2b",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "503b461d_4b6e9cb8",
         "filename": "host/libs/process_monitor/process_monitor.cc",
         "patchSetId": 1
@@ -118,6 +166,30 @@
       "writtenOn": "2023-10-13T20:43:27Z",
       "side": 1,
       "message": "duplicate with the branch a little higher up",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 5
+      },
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7568ab0_5efb62e4",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-13T20:53:36Z",
+      "side": 1,
+      "message": "Thank you! will fix when the CLs below are merged.",
+      "parentUuid": "b011fb89_013046dc",
       "range": {
         "startLine": 228,
         "startChar": 0,
