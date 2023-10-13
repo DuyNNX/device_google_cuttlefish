@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10d1bdb1_cea380ae",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-13T01:04:05Z",
+      "side": 1,
+      "message": "`launch_cvd` can create multiple devices with different configurations (as shown with all the `*_vec[instance_index]` members below but in this case it applies the same touchpad configuration to every device.\n\nCould be a `TODO` for the future but the way I recommend to handle it is have `ParseTouchpadConfigsFromArgs` be able to handle repeated `--display` flags (expressed as multiple invocations of the `Flag` `Setter(...)` callback) and produce a vector of `CuttlefishConfig::TouchpadConfig` that makes it all the way here.",
+      "range": {
+        "startLine": 1392,
+        "startChar": 4,
+        "endLine": 1392,
+        "endChar": 52
+      },
+      "revId": "972e5b4cfd9206c91c2de0ecc5eab1c02a492eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80b61fd9_0840b098",
         "filename": "host/commands/assemble_cvd/touchpad.cpp",
         "patchSetId": 3
@@ -14,6 +37,30 @@
       "writtenOn": "2023-10-11T23:29:49Z",
       "side": 1,
       "message": "This code is repeated under `host/libs/config/`, would it be possible to have the conversion to and from JSON in a single place? Preferably where the TouchpadConfig structure is defined.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 57
+      },
+      "revId": "972e5b4cfd9206c91c2de0ecc5eab1c02a492eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3e48c6_0ebfa95c",
+        "filename": "host/commands/assemble_cvd/touchpad.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-13T01:04:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this `ConfigFragment` is actually going anywhere? The other implementations have some code that injects their `ConfigFragment` subclass elsewhere to read the value, but in this case the value is also read from `CuttlefishConfig::InstanceSpecific` again. This class seems redundant with that implementation.",
+      "parentUuid": "80b61fd9_0840b098",
       "range": {
         "startLine": 102,
         "startChar": 6,
