@@ -565,7 +565,10 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   }
 
   if (instance.vsock_guest_cid() >= 2) {
-    crosvm_cmd.Cmd().AddParameter("--cid=", instance.vsock_guest_cid());
+    std::stringstream ss;
+    ss << "/tmp/vhost" << instance.vsock_guest_cid() << ".socket"
+       << ",max-queue-size=256";
+    crosvm_cmd.Cmd().AddParameter("--vhost-user-vsock=", ss.str());
   }
 
   // /dev/hvc0 = kernel console
