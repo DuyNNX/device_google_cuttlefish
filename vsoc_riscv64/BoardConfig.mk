@@ -54,3 +54,4 @@ SYSTEM_DLKM_SRC ?= $(KERNEL_MODULES_PATH)/system_dlkm
 -include device/google/cuttlefish/shared/swiftshader/BoardConfig.mk
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
+-include device/google/cuttlefish/shared/vibrator/BoardConfig.mk
