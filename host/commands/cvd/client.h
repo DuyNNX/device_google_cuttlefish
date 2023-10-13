@@ -66,6 +66,7 @@ class CvdClient {
   }
   Result<std::string> HandleVersion();
   Result<cvd_common::Args> ValidSubcmdsList(const cvd_common::Envs& envs);
+  Result<void> SetServerLogSeverity(const android::base::LogSeverity);
 
  private:
   std::optional<UnixMessageSocket> server_;
@@ -83,7 +84,7 @@ class CvdClient {
   static cvd::Version GetClientVersion();
 
   std::string server_socket_path_;
-  android::base::LogSeverity verbosity_;
+  std::string verbosity_;
 };
 
 }  // end of namespace cuttlefish
