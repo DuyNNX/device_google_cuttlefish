@@ -63,6 +63,30 @@
       },
       "revId": "36ee3904fc77d46e416a0a8f7aff35a5f3f37b04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7ffb6e_f6b8621c",
+        "filename": "shared/vibrator/sepolicy/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-10-13T14:50:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in it\u0027s own Boardconfig.mk fragment like in the CL you referenced?\n\nhttps://r.android.com/c/device/google/cuttlefish/+/2629172/12/shared/reboot_escrow/BoardConfig.mk",
+      "parentUuid": "286b6b5e_fa5f5ecc",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 104
+      },
+      "revId": "36ee3904fc77d46e416a0a8f7aff35a5f3f37b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
