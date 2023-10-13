@@ -40,6 +40,22 @@ cc_binary {
     ],
 }
 
+cc_binary {
+    name: "nc-vsock",
+    srcs: ["nc-vsock.c"],
+    shared_libs: [
+        "libbinder_ndk",
+        "minidroid_sd",
+        "liblog",
+    ],
+    static_libs: [
+        "com.android.minidroid.testservice-ndk",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+    ],
+}
+
 // https://google.github.io/comprehensive-rust/android/aidl/client.html
 rust_binary {
     name: "client_minidroid_rust",

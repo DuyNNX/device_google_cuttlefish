@@ -38,7 +38,8 @@ Result<MonitorCommand> TombstoneReceiver(
   }
 
   auto port = instance.tombstone_receiver_port();
-  auto socket = SharedFD::VsockServer(port, SOCK_STREAM);
+  auto socket =
+      SharedFD::VsockServer(port, SOCK_STREAM, instance.vsock_guest_cid());
   CF_EXPECTF(socket->IsOpen(), "Can't tombstone server socket: '{}'",
              socket->StrError());
 
