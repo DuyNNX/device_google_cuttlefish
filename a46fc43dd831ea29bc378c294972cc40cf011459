@@ -22,6 +22,30 @@
       },
       "revId": "a46fc43dd831ea29bc378c294972cc40cf011459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893370f9_cdfe71ea",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-13T17:34:35Z",
+      "side": 1,
+      "message": "Thanks, good catch!",
+      "parentUuid": "e23fdd14_71df2ae4",
+      "range": {
+        "startLine": 330,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 64
+      },
+      "revId": "a46fc43dd831ea29bc378c294972cc40cf011459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
