@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23fdd14_71df2ae4",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-13T00:40:10Z",
+      "side": 1,
+      "message": "This comment would be more helpful as an error message reported by `CF_EXPECT` sine then it appears to both users and developers.",
+      "range": {
+        "startLine": 330,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 64
+      },
+      "revId": "a46fc43dd831ea29bc378c294972cc40cf011459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
