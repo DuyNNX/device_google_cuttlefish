@@ -75,7 +75,7 @@ Result<SharedFD> VsockServer::Start() {
   SharedFD server;
 
   do {
-    server = SharedFD::VsockServer(port_, SOCK_STREAM);
+    server = SharedFD::VsockServer(port_, SOCK_STREAM, 2 /*host cid*/);
     if (!server->IsOpen() && !socketErrorIsRecoverable(server->GetErrno())) {
       LOG(ERROR) << "Could not open vsock socket: " << server->StrError();
       // socket_vsock_proxy will now wait forever in the guest on encountering an

@@ -43,6 +43,10 @@ Result<std::optional<MonitorCommand>> UwbConnector(
 
 std::optional<MonitorCommand> AutomotiveProxyService(const CuttlefishConfig&);
 
+fruit::Component<
+    fruit::Required<LogTeeCreator, const CuttlefishConfig::InstanceSpecific>>
+VhostDeviceVsockComponent();
+
 Result<std::optional<MonitorCommand>> BluetoothConnector(
     const CuttlefishConfig&, const CuttlefishConfig::InstanceSpecific&);
 

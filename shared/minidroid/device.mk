@@ -95,6 +95,7 @@ PRODUCT_PACKAGES += \
     server_minidroid \
     client_minidroid \
     client_minidroid_rust \
+    nc-vsock
 
 # Additional packages
 PRODUCT_PACKAGES += \

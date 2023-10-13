@@ -149,6 +149,8 @@ fruit::Component<> runCvdComponent(
       .install(AutoCmd<UwbConnector>::Component)
       .install(AutoCmd<ConsoleForwarder>::Component)
       .install(AutoDiagnostic<ConsoleInfo>::Component)
+      .install(VhostDeviceVsockComponent)
+      //.install(ConsoleForwarderComponent)
       .install(ControlEnvProxyServerComponent)
       .install(AutoCmd<EchoServer>::Component)
       .install(AutoCmd<GnssGrpcProxyServer>::Component)
