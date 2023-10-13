@@ -111,6 +111,30 @@
       },
       "revId": "36ee3904fc77d46e416a0a8f7aff35a5f3f37b04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4438ffc_18bd4b37",
+        "filename": "shared/vibrator/sepolicy/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-10-13T14:59:55Z",
+      "side": 1,
+      "message": "Won\u0027t the BoardConfig.mk just added also have to be included in all the relevant parent BoardConfig files?",
+      "parentUuid": "504eda6b_66934c82",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 104
+      },
+      "revId": "36ee3904fc77d46e416a0a8f7aff35a5f3f37b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
