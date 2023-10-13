@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6eed77_131c8593",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-13T21:00:16Z",
+      "side": 1,
+      "message": "Sorry, you were absolutely right! Somehow the line to prevent sending SIGSTOP to secure_env seems to be missing as a result of rebasing. Thank you!",
+      "parentUuid": "6b86fd25_21054438",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "78edadf5da6777be262c3101f425e714605535d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "503b461d_4b6e9cb8",
