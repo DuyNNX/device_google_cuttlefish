@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cc7a84_fa1f34ac",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-13T18:59:29Z",
+      "side": 1,
+      "message": "Is this branch+target equivalent to the previous aosp-master-throttled-copped?\n\n[AB link](https://android-build.corp.google.com/build_explorer/branch/aosp-main-throttled/?selectionType\u003dMOST_RECENT_N_BUILDS\u0026numBuilds\u003d20\u0026buildType\u003ddefault\u0026gridSize\u003d20)",
+      "revId": "68f5c429ef8b00967183fe6791c08f15a47b97e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
