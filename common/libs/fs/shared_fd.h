@@ -166,9 +166,13 @@ class SharedFD {
   static SharedFD SocketLocalServer(int port, int type);
 
 #ifdef __linux__
+#ifdef CUTTLEFISH_HOST
+  static SharedFD VsockServer(unsigned int port, int type, unsigned int cid);
+#else
   static SharedFD VsockServer(unsigned int port, int type,
                               unsigned int cid = VMADDR_CID_ANY);
   static SharedFD VsockServer(int type);
+#endif
   static SharedFD VsockClient(unsigned int cid, unsigned int port, int type);
 #endif
 

@@ -146,6 +146,7 @@ fruit::Component<> runCvdComponent(
       .install(AutoCmd<BluetoothConnector>::Component)
       .install(NfcConnectorComponent)
       .install(AutoCmd<UwbConnector>::Component)
+      .install(VhostDeviceVsockComponent)
       .install(ConsoleForwarderComponent)
       .install(ControlEnvProxyServerComponent)
       .install(AutoCmd<EchoServer>::Component)
