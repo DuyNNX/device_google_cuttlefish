@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd782570_21028dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-14T00:18:44Z",
+      "side": 1,
+      "message": "I think, eventually, I will assemble the related components like this:\n https://cs.android.com/android/platform/superproject/+/main:device/google/cuttlefish/host/commands/secure_env/secure_env_not_windows_main.cpp;l\u003d177\n\nI guess, an alternative to define a new type might be using `fruit::Annotated`/`ANNOTATED`. I personally think that\u0027s not more readable than introducing a new type like `ReaderWriterLock`.",
+      "parentUuid": "2fca1d0a_a23ffcc8",
+      "revId": "05f5cc6900e1b2cb4d119cd0a20e403c2ddc2c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f29e0f_bac2859c",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-13T21:03:05Z",
       "side": 1,
       "message": "make_unique will never fail in this way. if the allocation fails, then the program will abort",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "05f5cc6900e1b2cb4d119cd0a20e403c2ddc2c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95954587_6a525b45",
+        "filename": "host/commands/secure_env/reader_writer_lock.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-14T00:18:44Z",
+      "side": 1,
+      "message": "Thank you! Perhaps, I will change it to do `new`, checks the pointer, and gives the pointer to the `unique_ptr`.",
+      "parentUuid": "f0f29e0f_bac2859c",
       "range": {
         "startLine": 25,
         "startChar": 0,
