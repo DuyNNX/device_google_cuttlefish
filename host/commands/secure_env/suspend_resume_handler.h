@@ -16,9 +16,12 @@
 #pragma once
 
 #include <thread>
+#include <vector>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/secure_env/event_notifier.h"
+#include "host/commands/secure_env/reader_writer_lock.h"
 #include "host/commands/secure_env/snapshot_running_flag.h"
 #include "host/libs/command_util/runner/defs.h"
 
@@ -28,6 +31,11 @@ class SnapshotCommandHandler {
  public:
   ~SnapshotCommandHandler();
   SnapshotCommandHandler(SharedFD channel_to_run_cvd,
+                         ReaderWriterLock& reader_writer_lock,
+                         const std::vector<SharedFD>& event_fds,
+                         EventNotifier& keymaster_suspended,
+                         EventNotifier& gatekeeper_suspended,
+                         EventNotifier& oemlock_suspended,
                          SnapshotRunningFlag& running);
 
  private:
@@ -36,6 +44,11 @@ class SnapshotCommandHandler {
   void Join();
 
   SharedFD channel_to_run_cvd_;
+  ReaderWriterLock& reader_writer_lock_;
+  std::vector<SharedFD> event_fds_;
+  EventNotifier& keymaster_suspended_;
+  EventNotifier& gatekeeper_suspended_;
+  EventNotifier& oemlock_suspended_;
   SnapshotRunningFlag& shared_running_;  // shared by other components outside
   std::thread handler_thread_;
 };
