@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <functional>
 #include <optional>
 #include <thread>
 
@@ -52,6 +53,7 @@
 #include "host/commands/secure_env/tpm_keymaster_context.h"
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
+#include "host/commands/secure_env/worker_thread_loop_body.h"
 #include "host/libs/config/known_paths.h"
 #include "host/libs/config/logging.h"
 
@@ -104,6 +106,9 @@ SharedFD DupFdFlag(gflags::int32 fd) {
 // Re-launch this process with all the same flags it was originallys started
 // with.
 [[noreturn]] void ReExecSelf() {
+  // multiple thread may try ReExecSelf concurrently
+  static std::mutex exec_self_mutex;
+  std::lock_guard lock(exec_self_mutex);
   // Allocate +1 entry for terminating nullptr.
   std::vector<char*> argv(gflags::GetArgvs().size() + 1, nullptr);
   for (size_t i = 0; i < gflags::GetArgvs().size(); ++i) {
@@ -272,11 +277,21 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   if (FLAGS_snapshot_control_fd != -1) {
     channel_to_run_cvd = CF_EXPECT(ChannelToRunCvd());
   }
+  ReaderWriterLock reader_writer_lock;
+  SharedFD keymaster_event_fd = SharedFD::Event();
+  SharedFD gatekeeper_event_fd = SharedFD::Event();
+  SharedFD oemlock_event_fd = SharedFD::Event();
+  std::vector<SharedFD> event_fds{keymaster_event_fd, gatekeeper_event_fd,
+                                  oemlock_event_fd};
+  EventNotifier keymaster_suspended;
+  EventNotifier gatekeeper_suspended;
+  EventNotifier oemlock_suspended;
 
   // For now, this will do nothing but printing. The command has no effects yet.
   std::unique_ptr<SnapshotCommandHandler> suspend_resume_handler;
-  suspend_resume_handler.reset(
-      new SnapshotCommandHandler(*channel_to_run_cvd, running));
+  suspend_resume_handler.reset(new SnapshotCommandHandler(
+      *channel_to_run_cvd, reader_writer_lock, event_fds, keymaster_suspended,
+      gatekeeper_suspended, oemlock_suspended, running));
   CF_EXPECT(suspend_resume_handler != nullptr,
             "SnapshotCommandHandler memory allocation failed.");
 
@@ -324,39 +339,66 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   auto keymaster_in = DupFdFlag(FLAGS_keymaster_fd_in);
   auto keymaster_out = DupFdFlag(FLAGS_keymaster_fd_out);
   keymaster::AndroidKeymaster* borrowed_km = keymaster.get();
-  threads.emplace_back([keymaster_in, keymaster_out, borrowed_km]() {
+  threads.emplace_back([keymaster_in, keymaster_out, borrowed_km, &running,
+                        &reader_writer_lock, keymaster_event_fd,
+                        &keymaster_suspended]() {
     while (true) {
       SharedFdKeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
 
       KeymasterResponder keymaster_responder(keymaster_channel, *borrowed_km);
 
-      while (keymaster_responder.ProcessMessage()) {
-      }
+      std::function<bool()> keymaster_inner_loop = [&keymaster_responder]() {
+        return keymaster_responder.ProcessMessage();
+      };
+
+      // infinite loop that returns if resetting responder is needed
+      secure_env_impl::WorkerInnerLoop(
+          keymaster_inner_loop, []() { ReExecSelf(); }, running,
+          reader_writer_lock, keymaster_in, keymaster_event_fd,
+          keymaster_suspended);
     }
   });
 
   auto gatekeeper_in = DupFdFlag(FLAGS_gatekeeper_fd_in);
   auto gatekeeper_out = DupFdFlag(FLAGS_gatekeeper_fd_out);
-  threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper]() {
+  threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper, &running,
+                        &reader_writer_lock, gatekeeper_event_fd,
+                        &gatekeeper_suspended]() {
     while (true) {
       SharedFdGatekeeperChannel gatekeeper_channel(gatekeeper_in,
                                                    gatekeeper_out);
 
       GatekeeperResponder gatekeeper_responder(gatekeeper_channel, *gatekeeper);
 
-      while (gatekeeper_responder.ProcessMessage()) {
-      }
+      std::function<bool()> gatekeeper_inner_loop = [&gatekeeper_responder]() {
+        return gatekeeper_responder.ProcessMessage();
+      };
+
+      // infinite loop that returns if resetting responder is needed
+      secure_env_impl::WorkerInnerLoop(
+          gatekeeper_inner_loop, []() { ReExecSelf(); }, running,
+          reader_writer_lock, gatekeeper_in, gatekeeper_event_fd,
+          gatekeeper_suspended);
     }
   });
 
   auto oemlock_in = DupFdFlag(FLAGS_oemlock_fd_in);
   auto oemlock_out = DupFdFlag(FLAGS_oemlock_fd_out);
-  threads.emplace_back([oemlock_in, oemlock_out, &oemlock]() {
+  threads.emplace_back([oemlock_in, oemlock_out, &oemlock, &running,
+                        &reader_writer_lock, oemlock_event_fd,
+                        &oemlock_suspended]() {
     while (true) {
       transport::SharedFdChannel channel(oemlock_in, oemlock_out);
       oemlock::OemLockResponder responder(channel, *oemlock);
-      while (responder.ProcessMessage().ok()) {
-      }
+
+      std::function<bool()> oemlock_inner_loop = [&responder]() -> bool {
+        return (responder.ProcessMessage().ok());
+      };
+
+      // infinite loop that returns if resetting responder is needed
+      secure_env_impl::WorkerInnerLoop(
+          oemlock_inner_loop, []() { ReExecSelf(); }, running,
+          reader_writer_lock, oemlock_in, oemlock_event_fd, oemlock_suspended);
     }
   });
 

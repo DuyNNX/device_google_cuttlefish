@@ -123,6 +123,7 @@ cc_library {
         "snapshot_running_flag.cpp",
         "storage/insecure_json_storage.cpp",
         "suspend_resume_handler.cpp",
+        "worker_thread_loop_body.cpp"
     ],
     target: {
         darwin: {

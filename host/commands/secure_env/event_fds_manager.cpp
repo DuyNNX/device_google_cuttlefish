@@ -38,7 +38,12 @@ Result<EventFdsManager> EventFdsManager::Create() {
 
 EventFdsManager::EventFdsManager(
     std::unordered_map<std::string, SharedFD> event_fds)
-    : event_fds_(std::move(event_fds)) {}
+    : event_fds_(std::move(event_fds)) {
+  thread_names_.reserve(sizeof(event_fds_.size()));
+  for (const auto& [thread_name, _] : event_fds_) {
+    thread_names_.push_back(thread_name);
+  }
+}
 
 Result<SharedFD> EventFdsManager::Get(const std::string& thread_name) const {
   CF_EXPECT(Contains(event_fds_, thread_name));
