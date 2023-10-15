@@ -28,17 +28,24 @@ void SnapshotCommandHandler::Join() {
 }
 
 SnapshotCommandHandler::SnapshotCommandHandler(SharedFD channel_to_run_cvd,
-                                               std::atomic<bool>& running)
+                                               SnapshotRunningFlag& running)
     : channel_to_run_cvd_(channel_to_run_cvd), shared_running_(running) {
-  handler_thread_ = std::move(std::thread([this]() {
-    while (true) {
-      auto result = SuspendResumeHandler();
-      if (!result.ok()) {
-        LOG(ERROR) << result.error().Trace();
-        return;
+  if (channel_to_run_cvd_->IsOpen()) {
+    handler_thread_ = std::move(std::thread([this]() {
+      while (true) {
+        auto result = SuspendResumeHandler();
+        if (!result.ok()) {
+          LOG(ERROR) << result.error().Trace();
+          return;
+        }
       }
-    }
-  }));
+    }));
+  } else {
+    handler_thread_ = std::move(std::thread([]() {
+      LOG(WARNING) << "channel_to_run_cvd is not given, so "
+                   << "suspend/resume will be ignored";
+    }));
+  }
 }
 
 Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
@@ -56,11 +63,6 @@ Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
 }
 
 Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
-  CF_EXPECT(shared_running_.load(), "running_ is not set as true");
-  if (!channel_to_run_cvd_->IsOpen()) {
-    LOG(DEBUG) << "run_cvd - secure_env connection is not applicable.";
-    return {};
-  }
   const auto snapshot_cmd = CF_EXPECT(ReadRunCvdSnapshotCmd());
   LOG(DEBUG) << "secure_env received "
              << (snapshot_cmd == ExtendedActionType::kSuspend
@@ -69,6 +71,7 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
       // TODO(kwstephenkim): implement suspend handler
+      shared_running_.UnsetRunning();  // running := false
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
@@ -77,6 +80,7 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     };
     case ExtendedActionType::kResume: {
       // TODO(kwstephenkim): implement resume handler
+      shared_running_.SetRunning();  // running := true, and notifies all
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
