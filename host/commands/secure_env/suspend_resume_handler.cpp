@@ -27,9 +27,15 @@ void SnapshotCommandHandler::Join() {
   }
 }
 
-SnapshotCommandHandler::SnapshotCommandHandler(SharedFD channel_to_run_cvd,
-                                               SnapshotRunningFlag& running)
-    : channel_to_run_cvd_(channel_to_run_cvd), shared_running_(running) {
+SnapshotCommandHandler::SnapshotCommandHandler(
+    SharedFD channel_to_run_cvd, ReaderWriterLock& reader_writer_lock,
+    EventFdsManager& event_fds_manager, EventNotifiers& suspended_notifiers,
+    SnapshotRunningFlag& running)
+    : channel_to_run_cvd_(channel_to_run_cvd),
+      reader_writer_lock_(reader_writer_lock),
+      event_fds_manager_(event_fds_manager),
+      suspended_notifiers_(suspended_notifiers),
+      shared_running_(running) {
   if (channel_to_run_cvd_->IsOpen()) {
     handler_thread_ = std::move(std::thread([this]() {
       while (true) {
@@ -70,8 +76,14 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
                      : std::string("resume"));
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
-      // TODO(kwstephenkim): implement suspend handler
       shared_running_.UnsetRunning();  // running := false
+      CF_EXPECT(event_fds_manager_.SuspendKeymasterResponder());
+      CF_EXPECT(event_fds_manager_.SuspendGatekeeperResponder());
+      CF_EXPECT(event_fds_manager_.SuspendOemlockResponder());
+      auto writer_lock = std::move(reader_writer_lock_.WriterLockAcquire());
+      suspended_notifiers_.WaitKeymasterSuspended();
+      suspended_notifiers_.WaitGatekeeperSuspended();
+      suspended_notifiers_.WaitOemlockSuspended();
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
