@@ -26,7 +26,7 @@ namespace cuttlefish {
  */
 class EventNotifier {
  public:
-  EventNotifier(const bool initial_value = false);
+  EventNotifier() = default;
   /*
    * Always sleep if a thread calls this. Wakes up on notification.
    */

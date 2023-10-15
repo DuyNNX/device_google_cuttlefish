@@ -17,8 +17,6 @@
 
 namespace cuttlefish {
 
-EventNotifier::EventNotifier(const bool initial_value) : flag_{initial_value} {}
-
 void EventNotifier::WaitAndReset() {
   std::unique_lock lock(m_);
   while (!flag_) {
@@ -28,6 +26,7 @@ void EventNotifier::WaitAndReset() {
 }
 
 void EventNotifier::Notify() {
+  std::lock_guard lock(m_);
   flag_ = true;
   cv_.notify_all();
 }
