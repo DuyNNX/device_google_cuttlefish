@@ -35,9 +35,11 @@ class EventFdsManager {
  public:
   static Result<EventFdsManager> Create();
   Result<SharedFD> Get(const std::string& thread_name) const;
+  const std::vector<std::string>& ThreadNames() const { return thread_names_; }
 
  private:
   EventFdsManager(std::unordered_map<std::string, SharedFD> event_fds);
+  std::vector<std::string> thread_names_;
   std::unordered_map<std::string, SharedFD> event_fds_;
 };
 
