@@ -120,6 +120,7 @@ cc_library {
         "oemlock/oemlock.cpp",
         "reader_writer_lock.cpp",
         "oemlock/oemlock_responder.cpp",
+        "snapshot_running_flag.cpp",
         "storage/insecure_json_storage.cpp",
         "suspend_resume_handler.cpp",
     ],
