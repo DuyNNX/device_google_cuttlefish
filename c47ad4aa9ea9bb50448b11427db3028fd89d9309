@@ -16,6 +16,24 @@
       "message": "I think that one should be, instead of using a client stderr that was passed -- which means cvd restart client\u0027s stderr -- we just have to open a log file in an append mode, and use it. Otherwise, we should simply remove the runner_scoped_logger at all and not logging anything outside handlers yet.",
       "revId": "c47ad4aa9ea9bb50448b11427db3028fd89d9309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc90d18_9de8f089",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-16T21:02:05Z",
+      "side": 1,
+      "message": "`params.carryover_stderr_fd` is passed by `cvd restart` handler to carry over the client\u0027s ``stderr` that sends the command for the server to self-restart itself.\n\nBefore, they were the same; now they aren\u0027t.",
+      "parentUuid": "7878b05a_767cebef",
+      "revId": "c47ad4aa9ea9bb50448b11427db3028fd89d9309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
