@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "783fb8d1_fc58a9ad",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-16T21:22:04Z",
+      "side": 1,
+      "message": "`SharedFD::Open(path, O_CREAT | O_RDWR, 0644)`",
+      "parentUuid": "33bcf536_5bad437d",
+      "revId": "c47ad4aa9ea9bb50448b11427db3028fd89d9309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7878b05a_767cebef",
         "filename": "host/commands/cvd/run_server.cpp",
         "patchSetId": 1
