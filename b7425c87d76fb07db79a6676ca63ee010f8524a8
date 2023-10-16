@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca403d7_13658d87",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-16T22:22:13Z",
+      "side": 1,
+      "message": "doesn\u0027t acloud allow `acloud delete \u003cinstance\u003e`?",
+      "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
