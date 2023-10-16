@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d8ffbe_9fe9d496",
+        "filename": "host/commands/secure_env/event_notifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-16T23:37:00Z",
+      "side": 1,
+      "message": "Thank you for the review! \n\nPer line 24, this is intended to be 1-1. Thus, there must be one notifier and one waiter.",
+      "parentUuid": "0ed2bc03_207053dc",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "fedf2939d2460bfa786e8f7fe2cad032aeee6b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90b61fd_898f1638",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-16T23:12:03Z",
       "side": 1,
       "message": "`bool flag_ \u003d false`\n\n\"trivial\" types aren\u0027t assigned a default value by the default constructor (at least not with normal C++ behavior)",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "fedf2939d2460bfa786e8f7fe2cad032aeee6b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fcec0b_75ee8718",
+        "filename": "host/commands/secure_env/event_notifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-16T23:37:00Z",
+      "side": 1,
+      "message": "Thank you! I thought it always initialize as `false`. Will fix the line accordingly.",
+      "parentUuid": "e90b61fd_898f1638",
       "range": {
         "startLine": 39,
         "startChar": 2,
