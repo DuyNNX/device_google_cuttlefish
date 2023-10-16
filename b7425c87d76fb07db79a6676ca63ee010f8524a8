@@ -34,6 +34,24 @@
       "parentUuid": "eca403d7_13658d87",
       "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0decc0b8_5918f2f3",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-10-16T22:37:10Z",
+      "side": 1,
+      "message": "If you run acloud delete and there are multiple instances - it will block in a acloud menu where it lists each instance with a numerical ID and ask you to choose which instance to kill. The last number indicates - kill all instances detected.",
+      "parentUuid": "2cbc52f9_6410136c",
+      "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
