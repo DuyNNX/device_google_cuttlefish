@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed2bc03_207053dc",
+        "filename": "host/commands/secure_env/event_notifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-16T23:12:03Z",
+      "side": 1,
+      "message": "just double checking: if multiple threads call `WaitAndReset` currently, then when `Notify` is called we only expect one of the waiting threads to proceed",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "fedf2939d2460bfa786e8f7fe2cad032aeee6b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90b61fd_898f1638",
+        "filename": "host/commands/secure_env/event_notifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-16T23:12:03Z",
+      "side": 1,
+      "message": "`bool flag_ \u003d false`\n\n\"trivial\" types aren\u0027t assigned a default value by the default constructor (at least not with normal C++ behavior)",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "fedf2939d2460bfa786e8f7fe2cad032aeee6b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
