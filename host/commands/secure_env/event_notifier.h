@@ -39,4 +39,20 @@ class EventNotifier {
   bool flag_;
 };
 
+class EventNotifiers {
+ public:
+  void WaitKeymasterSuspended();
+  void WaitGatekeeperSuspended();
+  void WaitOemlockSuspended();
+
+  void NotifyKeymasterSuspended();
+  void NotifyGatekeeperSuspended();
+  void NotifyOemlockSuspended();
+
+ private:
+  EventNotifier keymaster_suspended_;
+  EventNotifier gatekeeper_suspended_;
+  EventNotifier oemlock_suspended_;
+};
+
 }  // namespace cuttlefish
