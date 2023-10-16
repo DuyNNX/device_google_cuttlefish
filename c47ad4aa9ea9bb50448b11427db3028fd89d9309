@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33bcf536_5bad437d",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-16T21:14:06Z",
+      "side": 1,
+      "message": "I think this line will fail `cvd restart` -- which restarts the server itself -- fails in the same way. This time, the server will hold the `cvd restart` client\u0027s `stderr` in the exact same way.\n\nThe caveat is that `cvd restart` will run the server, and server is supposed to make some logs that will be transferred to the client\u0027s `stderr/stdout`. \n\nI guess that part might need to be reconsidered. So, if we replace the rhs with a newly opened log file descriptor (i.e. `SharedFD::Open(path, O_CREAT | O_RDWR)`, this would prevent the (effective) `cvd restart` will hold the `stderr`.",
+      "revId": "c47ad4aa9ea9bb50448b11427db3028fd89d9309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7878b05a_767cebef",
         "filename": "host/commands/cvd/run_server.cpp",
         "patchSetId": 1
