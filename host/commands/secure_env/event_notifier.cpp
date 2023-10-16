@@ -31,4 +31,18 @@ void EventNotifier::Notify() {
   cv_.notify_all();
 }
 
+Result<void> WaitKeymasterSuspended() { keymaster_suspended_.WaitAndReset(); }
+
+Result<void> WaitGatekeeperSuspended() { gatekeeper_suspended_.WaitAndReset(); }
+
+Result<void> WaitOemlockSuspended() { oemlock_suspended_.WaitAndReset(); }
+
+Result<void> NotifyKeymasterSuspended() { keymaster_suspended_.Notify(); }
+
+Result<void> NotifyGatekeeperSuspended() { gatekeeper_suspended_.Notify(); }
+
+Result<void> NotifyOemlockSuspended() { oemlock_suspended_.Notify(); }
+
+Result<void> WaitGatekeeperSuspended();
+Result<void> WaitOemlockSuspended();
 }  // namespace cuttlefish

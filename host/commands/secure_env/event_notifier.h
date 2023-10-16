@@ -18,6 +18,8 @@
 #include <condition_variable>
 #include <mutex>
 
+#include "common/libs/utils/result.h"
+
 namespace cuttlefish {
 
 /* only for secure_env, will be replaced with a better implementation
@@ -37,6 +39,22 @@ class EventNotifier {
   std::mutex m_;
   std::condition_variable cv_;
   bool flag_;
+};
+
+class EventNotifiers {
+ public:
+  Result<void> WaitKeymasterSuspended();
+  Result<void> WaitGatekeeperSuspended();
+  Result<void> WaitOemlockSuspended();
+
+  void NotifyKeymasterSuspended();
+  void NotifyGatekeeperSuspended();
+  void NotifyOemlockSuspended();
+
+ private:
+  EventNotifiers keymaster_suspended_;
+  EventNotifiers gatekeeper_suspended_;
+  EventNotifiers oemlock_suspended_;
 };
 
 }  // namespace cuttlefish
