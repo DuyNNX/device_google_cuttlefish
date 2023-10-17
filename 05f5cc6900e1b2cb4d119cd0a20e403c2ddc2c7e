@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c02b417d_cfff4309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T00:23:55Z",
+      "side": 1,
+      "message": "Using dependency injection for a generic lock doesn\u0027t seem right. I\u0027d think you\u0027d want the type name to make the purpose of the lock clear.\n\nI also suggest making the dependency injection friendly type just a thin wrapper instead of designing a new lock API, e.g.\n\n```\nstruct FooLock {\n  std::shared_mutex lock;\n}\n\nvoid foo(FooLock\u0026 foo_lock) {\n  std::lock_guard file_lock(foo_lock.lock);\n  ...\n}\n```\n\nAlso ideally the lock is paired together with the data it is protecting.",
+      "parentUuid": "fd782570_21028dcb",
+      "revId": "05f5cc6900e1b2cb4d119cd0a20e403c2ddc2c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0f29e0f_bac2859c",
         "filename": "host/commands/secure_env/reader_writer_lock.cpp",
         "patchSetId": 1
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "95954587_6a525b45",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "05f5cc6900e1b2cb4d119cd0a20e403c2ddc2c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c68d836_23943691",
+        "filename": "host/commands/secure_env/reader_writer_lock.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T00:23:55Z",
+      "side": 1,
+      "message": "`new` behaves in the same way. you should just assume allocations always succeed, no need to make these checks",
+      "parentUuid": "488ff0a0_082cae3d",
       "range": {
         "startLine": 25,
         "startChar": 0,
