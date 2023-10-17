@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9653d38_731170e0",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920df5f2_8e409d10",
+      "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23dad81_dc5f86b4",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-11T22:59:06Z",
       "side": 1,
       "message": "same comment about display on mouse events",
+      "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51ed0ba_f588ef74",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23dad81_dc5f86b4",
       "revId": "1ab632f29c5560d6517259bc78ac58810c6f61a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
