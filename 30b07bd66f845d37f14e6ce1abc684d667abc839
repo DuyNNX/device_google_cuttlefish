@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6efaf442_b634c4d6",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "`DupFdFlag` already does this check so this code will never trigger",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 45
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6e2973_6959a998",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "impossible",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 66
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72436546_c04b14de",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "these two branches are the same. i think you can simplify this to\n\n```\n  // go/cf-secure-env-snapshot\n  // For now, this will do nothing but printing. The command has no effects yet.\n  std::atomic\u003cbool\u003e running \u003d true;\n  std::unique_ptr\u003cSnapshotCommandHandler\u003e suspend_resume_handler;\n  if (FLAGS_snapshot_control_fd !\u003d -1) {\n    suspend_resume_handler.reset(\n        new SnapshotCommandHandler(CF_EXPECT(ChannelToRunCvd()), running));\n  }\n```",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 3
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f60bc2_39616fa5",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "don\u0027t need `std::move` here",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878d427d_b5c7750d",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "checking `IsOpen` everywhere is overkill. i suggest only checking this when you open an FD, otherwise you can assume it is open. if it isn\u0027t, then you\u0027ll get an obvious error from the code that actually tries to use it (i.e. the read call on the next line)",
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ffa9d4_7305dc69",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "i suggest deleting this check since the `default` case in the switch statement below is doing the same thing (probably worth adding the action type to that error message though)",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9f6295_b577374e",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "currently, i think this thread is going to immediately proceed past this check and then block on the read call. that read call won\u0027t return until someone writes to the socket. so, setting `running \u003d false` isn\u0027t enough to get this thread to exit\n\ni think you need a `poll` or `select` loop where one of the options is the \"stop\" command. eventfd is a common option for that. the destructor would write to the eventfd before joining. we\u0027d only enter this function if `poll` or `select` said there was data available in the channel already",
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d2a90d_b574ff7c",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-17T03:24:03Z",
+      "side": 1,
+      "message": "same here, don\u0027t need to check this",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
