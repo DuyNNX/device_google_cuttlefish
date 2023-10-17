@@ -62,6 +62,9 @@ void SetFilepath(BuildString& build_string, const std::string& value);
 
 Result<BuildString> ParseBuildString(const std::string& build_string);
 
+// TODO CJR: test cases?
+Flag GflagsCompatFlag(const std::string& name,
+                      std::optional<BuildString>& value);
 Flag GflagsCompatFlag(const std::string& name,
                       std::vector<std::optional<BuildString>>& value);
 
