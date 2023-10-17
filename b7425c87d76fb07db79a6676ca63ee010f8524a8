@@ -52,6 +52,47 @@
       "parentUuid": "2cbc52f9_6410136c",
       "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc94467_b8a1f684",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-17T00:03:51Z",
+      "side": 1,
+      "message": "`cvdr host delete` does (as of some PR I just reviewed) the same, the difference is the option for all  comes first.",
+      "parentUuid": "0decc0b8_5918f2f3",
+      "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab9c640_eadd6a27",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-17T00:03:51Z",
+      "side": 1,
+      "message": "nit: Could you return `{\"cvdr\", \"host\", \"delete\"}` directly here instead of manipulating a vector with acloud commands in it? It would be more readable that way and would eliminate an implicit constrain where acloud\u0027s command (delete) has to match cvdr\u0027s.",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 263,
+        "endChar": 42
+      },
+      "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
