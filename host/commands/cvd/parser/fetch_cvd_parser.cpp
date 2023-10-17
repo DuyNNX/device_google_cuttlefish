@@ -45,8 +45,6 @@ Result<void> InitFetchInstanceConfigs(Json::Value& instance) {
   CF_EXPECT(InitConfig(instance, kDefaultBuildString,
                        {"boot", "bootloader", "build"}));
   CF_EXPECT(InitConfig(instance, kDefaultBuildString, {"disk", "otatools"}));
-  CF_EXPECT(
-      InitConfig(instance, kDefaultBuildString, {"disk", "host_package"}));
   CF_EXPECT(InitConfig(instance, kDefaultDownloadImgZip,
                        {"disk", "download_img_zip"}));
   CF_EXPECT(InitConfig(instance, kDefaultDownloadTargetFilesZip,
@@ -66,6 +64,7 @@ Result<void> InitFetchCvdConfigs(Json::Value& root) {
                        {"fetch", "keep_downloaded_archives"}));
   CF_EXPECT(
       InitConfig(root, kAndroidBuildServiceUrl, {"fetch", "api_base_url"}));
+  CF_EXPECT(InitConfig(root, kDefaultBuildString, {"common", "host_package"}));
   for (auto& instance : root["instances"]) {
     CF_EXPECT(InitFetchInstanceConfigs(instance));
   }
@@ -76,8 +75,8 @@ bool ShouldFetch(const Json::Value& instance) {
   for (const auto& value :
        {instance["disk"]["default_build"], instance["disk"]["super"]["system"],
         instance["boot"]["kernel"]["build"], instance["boot"]["build"],
-        instance["boot"]["bootloader"]["build"], instance["disk"]["otatools"],
-        instance["disk"]["host_package"]}) {
+        instance["boot"]["bootloader"]["build"],
+        instance["disk"]["otatools"]}) {
     // expects non-prefixed build strings already converted to empty strings
     if (!value.asString().empty()) {
       return true;
@@ -114,8 +113,6 @@ Result<Json::Value> RemoveNonPrefixedBuildStrings(const Json::Value& instance) {
       CF_EXPECT(GetFetchBuildString(result["boot"]["bootloader"]["build"]));
   result["disk"]["otatools"] =
       CF_EXPECT(GetFetchBuildString(result["disk"]["otatools"]));
-  result["disk"]["host_package"] =
-      CF_EXPECT(GetFetchBuildString(result["disk"]["host_package"]));
   return result;
 }
 
@@ -138,6 +135,8 @@ Result<std::vector<std::string>> GenerateFetchFlags(
   }
 
   std::vector<std::string> result;
+  // TODO CJR: need to handle case where host_package needs to be fetched with
+  // no instances
   if (fetch_subdirectories.empty()) {
     return result;
   }
@@ -162,6 +161,9 @@ Result<std::vector<std::string>> GenerateFetchFlags(
   result.emplace_back(GenerateGflag(
       "api_base_url",
       {CF_EXPECT(GetValue<std::string>(root, {"fetch", "api_base_url"}))}));
+  result.emplace_back(GenerateGflag(
+      "host_package_build",
+      {CF_EXPECT(GetFetchBuildString(root["common"]["host_package"]))}));
 
   result.emplace_back(
       GenerateGflag("target_subdirectory", fetch_subdirectories));
@@ -177,8 +179,6 @@ Result<std::vector<std::string>> GenerateFetchFlags(
       fetch_instances, "bootloader_build", {"boot", "bootloader", "build"})));
   result.emplace_back(CF_EXPECT(
       GenerateGflag(fetch_instances, "otatools_build", {"disk", "otatools"})));
-  result.emplace_back(CF_EXPECT(GenerateGflag(
-      fetch_instances, "host_package_build", {"disk", "host_package"})));
   result.emplace_back(CF_EXPECT(GenerateGflag(
       fetch_instances, "download_img_zip", {"disk", "download_img_zip"})));
   result.emplace_back(

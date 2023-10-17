@@ -121,6 +121,9 @@ class LoadConfigsCommand : public CvdServerHandler {
         load_directories.host_package_directory;
     (*launch_cmd.mutable_env())[kAndroidSoongHostOut] =
         load_directories.host_package_directory;
+    // TODO CJR: this ended up set to the host package directory
+    //    does it need to be the actual first instance directory?
+    //  How does it get a value?
     if (Contains(*launch_cmd.mutable_env(), kAndroidProductOut)) {
       (*launch_cmd.mutable_env()).erase(kAndroidProductOut);
     }
