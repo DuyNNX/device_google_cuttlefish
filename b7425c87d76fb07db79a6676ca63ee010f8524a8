@@ -93,6 +93,30 @@
       },
       "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5b5f5d_ab1767fd",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-10-17T15:41:50Z",
+      "side": 1,
+      "message": "Done. Also changed it for other subcommands, returning `{ \"command\" }` only.",
+      "parentUuid": "aab9c640_eadd6a27",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 263,
+        "endChar": 42
+      },
+      "revId": "b7425c87d76fb07db79a6676ca63ee010f8524a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
