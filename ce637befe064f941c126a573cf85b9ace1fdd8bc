@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ddb0c93_5f343fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-10-17T11:55:48Z",
+      "side": 1,
+      "message": "Can we also land this for arm64 once the x86_64 version is stable?",
+      "revId": "ce637befe064f941c126a573cf85b9ace1fdd8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
