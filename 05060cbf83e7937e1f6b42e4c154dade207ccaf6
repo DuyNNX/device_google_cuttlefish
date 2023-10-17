@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b529ae4_fc1a08cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-10-17T17:35:37Z",
+      "side": 1,
+      "message": "Can we also land this for arm64? I think the cvd server there should work as intended.\n\nThink you\u0027ll just need to backport the cvd server fix to the U branch.",
+      "revId": "05060cbf83e7937e1f6b42e4c154dade207ccaf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
