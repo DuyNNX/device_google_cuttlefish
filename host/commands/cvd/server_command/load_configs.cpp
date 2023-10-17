@@ -121,6 +121,10 @@ class LoadConfigsCommand : public CvdServerHandler {
         load_directories.host_package_directory;
     (*launch_cmd.mutable_env())[kAndroidSoongHostOut] =
         load_directories.host_package_directory;
+    // TODO CJR: looks like this gets set to the same value as the
+    // `ANDROID_HOST_OUT` by `cvd start`.
+    //  Maybe I need to be setting it to the value of the first instance
+    //  directory?
     if (Contains(*launch_cmd.mutable_env(), kAndroidProductOut)) {
       (*launch_cmd.mutable_env()).erase(kAndroidProductOut);
     }
