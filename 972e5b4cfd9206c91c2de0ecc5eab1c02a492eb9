@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0edc38f0_50b38c6d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:35:45Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused on this comment. My intent was to support multiple touchpad configurations for a single device (i.e. repeated --touchpad arguments would create multiple touchpads on that device) and that\u0027s what the CL currently does (using the Setter callback mentioned here).\n\nI\u0027m not sure what the CLI interface would look like for supporting multiple devices with different touchpads would look like as I feel like it\u0027s missing something to disambiguate which touchpad would go with which of the devices.",
+      "parentUuid": "10d1bdb1_cea380ae",
+      "range": {
+        "startLine": 1392,
+        "startChar": 4,
+        "endLine": 1392,
+        "endChar": 52
+      },
+      "revId": "972e5b4cfd9206c91c2de0ecc5eab1c02a492eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80b61fd9_0840b098",
         "filename": "host/commands/assemble_cvd/touchpad.cpp",
         "patchSetId": 3
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I\u0027m not sure that this `ConfigFragment` is actually going anywhere? The other implementations have some code that injects their `ConfigFragment` subclass elsewhere to read the value, but in this case the value is also read from `CuttlefishConfig::InstanceSpecific` again. This class seems redundant with that implementation.",
       "parentUuid": "80b61fd9_0840b098",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 57
+      },
+      "revId": "972e5b4cfd9206c91c2de0ecc5eab1c02a492eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff8eb43_37cef91b",
+        "filename": "host/commands/assemble_cvd/touchpad.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3e48c6_0ebfa95c",
       "range": {
         "startLine": 102,
         "startChar": 6,
