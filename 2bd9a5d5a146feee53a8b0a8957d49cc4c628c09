@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261b7c82_a8fb7cf7",
+        "filename": "host/libs/config/touchpad.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e44d0c_d51a740f",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "2bd9a5d5a146feee53a8b0a8957d49cc4c628c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53570e0e_96d76804",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38639ea_5da5b617",
+        "filename": "host/libs/config/touchpad.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53570e0e_96d76804",
+      "revId": "2bd9a5d5a146feee53a8b0a8957d49cc4c628c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f083a1_2b5a2e57",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-11T23:16:57Z",
       "side": 1,
       "message": "\"touchpad\"?",
+      "range": {
+        "startLine": 29,
+        "startChar": 38,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "2bd9a5d5a146feee53a8b0a8957d49cc4c628c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1b2aa5_cffea309",
+        "filename": "host/libs/config/touchpad.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-10-17T20:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f083a1_2b5a2e57",
       "range": {
         "startLine": 29,
         "startChar": 38,
