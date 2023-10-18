@@ -73,6 +73,20 @@ struct VerboseParser {
   }
 };
 
+struct HelpParser {
+  bool token;
+
+  Flag Parser() {
+    return Flag()
+        .Alias({FlagAliasMode::kFlagExact, "-h"})
+        .Alias({FlagAliasMode::kFlagExact, "--help"})
+        .Setter([this](const FlagMatch&) -> Result<void> {
+          token = true;
+          return {};
+        });
+  }
+};
+
 struct StringParser {
   StringParser(const char* orig) : StringParser(orig, "", false) {}
   StringParser(const char* orig, bool allow_empty)
@@ -177,12 +191,13 @@ Result<Tokens> ParseForCvdrCreate(cvd_common::Args& arguments) {
       StringParser(kFlagBootloaderBranch, "bootloader-branch"),
       StringParser(kFlagLocalImage, true),
   };
+  HelpParser help_parser = HelpParser{};
 
   std::vector<Flag> parsers;
-
   for (auto& p : string_parsers) {
     parsers.emplace_back(p.Parser());
   }
+  parsers.emplace_back(help_parser.Parser());
 
   CF_EXPECT(ParseFlags(parsers, arguments));
 
@@ -191,6 +206,9 @@ Result<Tokens> ParseForCvdrCreate(cvd_common::Args& arguments) {
     if (p.token.has_value()) {
       result.strings[p.orig] = p.token.value();
     }
+  }
+  if (help_parser.token) {
+    result.booleans["h"] = true;
   }
   return result;
 }
@@ -259,12 +277,15 @@ Result<cvd_common::Args> CompileFromAcloudToCvdr(cvd_common::Args& arguments) {
       result.emplace_back("--" + t.first);
       result.emplace_back(t.second);
     }
+    if (tokens.BoolVal("h").has_value()) {
+      result.emplace_back("-h");
+    }
     return result;
   }
 
   if (main_cmd == kAcloudCmdDelete) {
     // In cvdr, `delete` is a subcommand of the `host` command.
-    return std::vector<std::string>{"host", kAcloudCmdDelete};
+    return std::vector<std::string>{"host", "delete"};
   }
 
   return std::vector<std::string>{main_cmd};
