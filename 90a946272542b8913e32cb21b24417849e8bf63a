@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ce930c2_02027f90",
+        "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_client.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-18T20:58:24Z",
+      "side": 1,
+      "message": "line can be removed",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "90a946272542b8913e32cb21b24417849e8bf63a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af9e44da_80421bed",
         "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_client.sh",
         "patchSetId": 5
@@ -42,6 +65,29 @@
         "startChar": 7,
         "endLine": 1,
         "endChar": 13
+      },
+      "revId": "90a946272542b8913e32cb21b24417849e8bf63a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bbd239_b14eade1",
+        "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_server.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-18T20:58:24Z",
+      "side": 1,
+      "message": "this also should be removed, its just informative",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
       },
       "revId": "90a946272542b8913e32cb21b24417849e8bf63a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
