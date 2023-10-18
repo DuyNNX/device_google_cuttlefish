@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9e44da_80421bed",
+        "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_client.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-18T20:52:00Z",
+      "side": 1,
+      "message": "debug line that can be removed",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "90a946272542b8913e32cb21b24417849e8bf63a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a058f8fb_f8a02673",
+        "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_server.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-18T20:52:00Z",
+      "side": 1,
+      "message": "this line can be removed, I believe it just prints debug info",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "90a946272542b8913e32cb21b24417849e8bf63a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
