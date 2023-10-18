@@ -34,6 +34,24 @@
       "parentUuid": "f5cd7874_f9dcf809",
       "revId": "752746b316c44a943cc8fd88e7279979a1b7e67e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b58b52_c99e3a56",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-18T21:31:43Z",
+      "side": 1,
+      "message": "i think it is safe to submit this now (if rebased before the openwrt CL). that status quo is that if you snapshot/restore with wifi enabled, it deadlocks. with this CL, it will error instead, which i\u0027d say is technically an improvement",
+      "parentUuid": "858d30e6_37c7c1fd",
+      "revId": "752746b316c44a943cc8fd88e7279979a1b7e67e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
