@@ -110,6 +110,8 @@ message MetricsEvent {
   // Ex. Android version (9.x, 10.x, etc.) or `uname -r` output
   optional string os_version = 6;
 
+    optional string os_version = 7;
+
   // Android guest API level
   optional int32 api_level = 7;
 
