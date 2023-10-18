@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49be0b8c_e40f3d8d",
+        "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_server.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-18T20:55:31Z",
+      "side": 1,
+      "message": "if this script stays around, we should make this a universal path, since most users will have different local folder setup for AOSP.  (But I do believe this CL is temporary, and most of this logic might move to a test case, so not a huge deal if for illustrative purpose only)",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "90a946272542b8913e32cb21b24417849e8bf63a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a058f8fb_f8a02673",
         "filename": "shared/minidroid/sdv_connectivity_ipv4/runtest_server.sh",
         "patchSetId": 5
