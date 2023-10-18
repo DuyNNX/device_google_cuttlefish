@@ -73,6 +73,20 @@ struct VerboseParser {
   }
 };
 
+struct HelpParser {
+  std::optional<bool> token;
+
+  Flag Parser() {
+    return Flag()
+        .Alias({FlagAliasMode::kFlagExact, "-h"})
+        .Alias({FlagAliasMode::kFlagExact, "--help"})
+        .Setter([this](const FlagMatch&) -> Result<void> {
+          token = true;
+          return {};
+        });
+  }
+};
+
 struct StringParser {
   StringParser(const char* orig) : StringParser(orig, "", false) {}
   StringParser(const char* orig, bool allow_empty)
@@ -177,12 +191,13 @@ Result<Tokens> ParseForCvdrCreate(cvd_common::Args& arguments) {
       StringParser(kFlagBootloaderBranch, "bootloader-branch"),
       StringParser(kFlagLocalImage, true),
   };
+  auto help_parser = HelpParser{};
 
   std::vector<Flag> parsers;
-
   for (auto& p : string_parsers) {
     parsers.emplace_back(p.Parser());
   }
+  parsers.emplace_back(help_parser.Parser());
 
   CF_EXPECT(ParseFlags(parsers, arguments));
 
@@ -191,6 +206,9 @@ Result<Tokens> ParseForCvdrCreate(cvd_common::Args& arguments) {
     if (p.token.has_value()) {
       result.strings[p.orig] = p.token.value();
     }
+  }
+  if (help_parser.token.has_value()) {
+    result.booleans["h"] = true;
   }
   return result;
 }
@@ -244,7 +262,7 @@ Result<ConverterParsed> ParseAcloudCreateFlags(cvd_common::Args& arguments) {
 Result<cvd_common::Args> CompileFromAcloudToCvdr(cvd_common::Args& arguments) {
   CF_EXPECT(arguments.size() > 0);
   CF_EXPECT(Contains(kAcloudCommands, arguments[0]));
-  std::string& main_cmd = arguments[0];
+  std::string main_cmd = arguments[0];
   arguments.erase(arguments.begin());
 
   // Only `acloud create` works with extra arguments/flags.
@@ -258,6 +276,9 @@ Result<cvd_common::Args> CompileFromAcloudToCvdr(cvd_common::Args& arguments) {
     for (const auto& t : tokens.strings) {
       result.emplace_back("--" + t.first);
       result.emplace_back(t.second);
+    }
+    if (tokens.BoolVal("h").has_value()) {
+      result.emplace_back("-h");
     }
     return result;
   }
