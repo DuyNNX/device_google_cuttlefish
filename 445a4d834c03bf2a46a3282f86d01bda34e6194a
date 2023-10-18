@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7302904a_e9df20e6",
+        "filename": "host/commands/run_cvd/launch/casimir_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-10-18T04:08:48Z",
+      "side": 1,
+      "message": "@jaewan@google.com\n\nWhat additional parameters would be needed for controlling `casimir`?\n\nFor example, OpenwrtControlServer uses following parameters.\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/openwrt_control_server.cpp;l\u003d51-60",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
