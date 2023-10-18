@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff9a864_d0419c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-18T20:24:11Z",
+      "side": 1,
+      "message": "The presumbit test failure doesn\u0027t appear to be related with this CL.",
+      "revId": "ded5c93ea6e696e05c759b7549ef85a6c8df90af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
