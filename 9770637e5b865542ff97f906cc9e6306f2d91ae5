@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88a2681_9fb5b9d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-18T19:00:27Z",
+      "side": 1,
+      "message": "Does this mean that `acloud create --help` will end up running `cvdr --help`?\nThat would print `cvdr`\u0027s help which shows commands not applicable to `acloud`, how would that be useful? It\u0027d probably be better to forward that to the actual `acloud` binary or handle it in the translator.",
+      "revId": "9770637e5b865542ff97f906cc9e6306f2d91ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dd3c93_4cfdc4f8",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-18T19:00:27Z",
+      "side": 1,
+      "message": "it seems this is either empty or `true`, never `false`, so it could be a plain boolean without the optional wrapper",
+      "revId": "9770637e5b865542ff97f906cc9e6306f2d91ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c51bd0_8aa023b8",
+        "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-18T19:00:27Z",
+      "side": 1,
+      "message": "nit: `HelpParser help_parser;`",
+      "revId": "9770637e5b865542ff97f906cc9e6306f2d91ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
