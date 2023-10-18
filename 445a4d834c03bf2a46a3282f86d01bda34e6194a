@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00a857b1_af0387e1",
+        "filename": "host/commands/casimir_control_server/casimir_control.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-18T06:20:08Z",
+      "side": 1,
+      "message": "no C. here and other places",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dea8854_f8f3988d",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-18T06:20:08Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f63b143_ce02ef41",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-18T06:20:08Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7302904a_e9df20e6",
         "filename": "host/commands/run_cvd/launch/casimir_control_server.cpp",
         "patchSetId": 1
@@ -14,6 +83,30 @@
       "writtenOn": "2023-10-18T04:08:48Z",
       "side": 1,
       "message": "@jaewan@google.com\n\nWhat additional parameters would be needed for controlling `casimir`?\n\nFor example, OpenwrtControlServer uses following parameters.\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/openwrt_control_server.cpp;l\u003d51-60",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df9168f_0c746257",
+        "filename": "host/commands/run_cvd/launch/casimir_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-18T06:20:08Z",
+      "side": 1,
+      "message": "rf port are required.\n\n`flags.cc` is calling `set_casimir_rf_port()` to set rf port, so that can be used to connect connect to `casimir` via socket with the port.\n\nAfter the connection is made, we\u0027ll need to define protocols between `cvd env` \u003c-\u003e `casimir control server` but might be trivial.",
+      "parentUuid": "7302904a_e9df20e6",
       "range": {
         "startLine": 44,
         "startChar": 0,
