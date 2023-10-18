@@ -16,6 +16,23 @@
       "message": "This needs to go prior to internal change (ag/25105084) to avoid merge conflicts on `git_udc-qpr-dev-plus-aosp`.",
       "revId": "c0fef69ee9c82f310fab1258e15e3a565d5d621b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbd0e74_14423e8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011530
+      },
+      "writtenOn": "2023-10-18T19:58:50Z",
+      "side": 1,
+      "message": "I would defer this to Eric.",
+      "revId": "c0fef69ee9c82f310fab1258e15e3a565d5d621b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
