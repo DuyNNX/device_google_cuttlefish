@@ -306,6 +306,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57ce260_0ccb6d73",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-19T23:28:47Z",
+      "side": 1,
+      "message": "ok. i think we still need someone to ask the thread to stop from `~SnapshotCommandHandler`, but not a blocker for this CL",
+      "parentUuid": "a1dac484_9a7ae77a",
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d2a90d_b574ff7c",

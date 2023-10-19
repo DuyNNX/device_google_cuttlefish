@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce6d1e2_6270c5c3",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-19T23:28:47Z",
+      "side": 1,
+      "message": "i think this is redundant with the new INFO logs added below",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "973fd308bb369ea171951e2d03a6147a1f4492a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e5b0ed_fb164a0a",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-19T23:28:47Z",
+      "side": 1,
+      "message": "extra semicolon",
+      "revId": "973fd308bb369ea171951e2d03a6147a1f4492a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
