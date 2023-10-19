@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "becc5628_9d605b7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-19T00:12:17Z",
+      "side": 1,
+      "message": "My point is that it\u0027s showing the output of `cvdr create --help` when the user runs `acloud create --help`. The options and flags might not be the same, then the user will run `acloud create --cvdr-options-they-read-from-help` and that command will fail.",
+      "parentUuid": "1bd88f44_b5098cd9",
+      "revId": "9770637e5b865542ff97f906cc9e6306f2d91ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64dd3c93_4cfdc4f8",
         "filename": "host/commands/cvd/acloud/create_converter_parser.cpp",
         "patchSetId": 2
