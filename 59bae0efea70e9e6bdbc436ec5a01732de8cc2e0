@@ -16,6 +16,24 @@
       "message": "I am worried that it generates tons of log in launcher.log, can you print log in the other file?",
       "revId": "59bae0efea70e9e6bdbc436ec5a01732de8cc2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cb61e3_57c21f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-19T07:32:12Z",
+      "side": 1,
+      "message": "There\u0027s not much log -- log is only printed when NFC is turned on/off and actual data are sent. There may be much logs when running `CtsNfcTestCases`, but I expect small number of logs (\u003c20?)",
+      "parentUuid": "853ccb4f_1163a824",
+      "revId": "59bae0efea70e9e6bdbc436ec5a01732de8cc2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
