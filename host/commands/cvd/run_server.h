@@ -53,7 +53,6 @@ struct ParseResult {
   SharedFD internal_server_fd;
   SharedFD carryover_client_fd;
   std::optional<SharedFD> memory_carryover_fd;
-  SharedFD carryover_stderr_fd;
   std::optional<bool> acloud_translator_optout;
   std::optional<android::base::LogSeverity> verbosity_level;
 };
