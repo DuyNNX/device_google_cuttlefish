@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d33d614_0b6ad414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T21:43:37Z",
+      "side": 1,
+      "message": "I guess according to your review for aosp/2786986, the lock should not be held by the reader and writer. I will abandon this CL after reflecting that in the CL mentioned above and rebasing everything correctly.",
+      "parentUuid": "c02b417d_cfff4309",
+      "revId": "05f5cc6900e1b2cb4d119cd0a20e403c2ddc2c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0f29e0f_bac2859c",
         "filename": "host/commands/secure_env/reader_writer_lock.cpp",
         "patchSetId": 1
