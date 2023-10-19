@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfd0f74_84a02573",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-19T23:33:26Z",
+      "side": 1,
+      "message": "Are there any benefits to iterating twice over the vector as opposed to the previous method of iterating only once and using a bool to check if secure_env exists?\n\nTime complexity is the same, but I\u0027m just wondering if there\u0027s any other reason.",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 52
+      },
+      "revId": "6b95230940d4f18c99aa77701e97ec23bb2bcc4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
