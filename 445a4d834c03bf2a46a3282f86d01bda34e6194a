@@ -187,6 +187,30 @@
       },
       "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00831e2d_fc9409bb",
+        "filename": "host/commands/run_cvd/launch/casimir_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-10-19T02:46:03Z",
+      "side": 1,
+      "message": "Added casimir_rf_port as parameter. In `casimir_control_server/main.cpp`, you can use RF port as a flagged value. Appended an example method for it.",
+      "parentUuid": "6df9168f_0c746257",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
