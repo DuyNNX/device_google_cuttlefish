@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6ae188_4314437f",
+        "filename": "host/commands/casimir_control_server/casimir_control.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-10-19T01:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a857b1_af0387e1",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dea8854_f8f3988d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e97af5_67f70fa2",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-10-19T01:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dea8854_f8f3988d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f63b143_ce02ef41",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-18T06:20:08Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "445a4d834c03bf2a46a3282f86d01bda34e6194a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d490eb61_4ecb1e93",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-10-19T01:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f63b143_ce02ef41",
       "range": {
         "startLine": 16,
         "startChar": 0,
