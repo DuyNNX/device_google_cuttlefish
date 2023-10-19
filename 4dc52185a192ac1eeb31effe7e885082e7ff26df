@@ -22,6 +22,30 @@
       },
       "revId": "4dc52185a192ac1eeb31effe7e885082e7ff26df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941c48a8_c0043788",
+        "filename": "host/commands/secure_env/event_notifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T21:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d96c91f_c17039da",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "4dc52185a192ac1eeb31effe7e885082e7ff26df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
