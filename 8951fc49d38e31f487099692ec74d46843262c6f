@@ -22,6 +22,30 @@
       },
       "revId": "8951fc49d38e31f487099692ec74d46843262c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff3f31f_8495ac74",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T23:47:55Z",
+      "side": 0,
+      "message": "Thank you for the review! What\u0027s the right way to suspend the `wmediumd` provided that we already suspended the `crosvm` guest? Is it okay to send `SIGTSTP`?",
+      "parentUuid": "56e222eb_600c92da",
+      "range": {
+        "startLine": 211,
+        "startChar": 48,
+        "endLine": 211,
+        "endChar": 56
+      },
+      "revId": "8951fc49d38e31f487099692ec74d46843262c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

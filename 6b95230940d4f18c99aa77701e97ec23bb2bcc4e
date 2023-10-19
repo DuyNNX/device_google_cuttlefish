@@ -22,6 +22,30 @@
       },
       "revId": "6b95230940d4f18c99aa77701e97ec23bb2bcc4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ad41f9_34ee1595",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T23:47:55Z",
+      "side": 1,
+      "message": "I guess one thing is `secure_env` needs a special resume and suspend handling. I agree that it is much better to hide all these suspend/resume implementation details inside `monitor_entry` or so. Just didn\u0027t have time to do that yet.",
+      "parentUuid": "8cfd0f74_84a02573",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 52
+      },
+      "revId": "6b95230940d4f18c99aa77701e97ec23bb2bcc4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
