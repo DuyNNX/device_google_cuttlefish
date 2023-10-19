@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30611c95_3c202465",
+        "filename": "host/commands/cvd/lock_file.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T21:16:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4da0b5_4bda5152",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "ded5c93ea6e696e05c759b7549ef85a6c8df90af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df022d3_ab445924",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-19T19:31:47Z",
       "side": 1,
       "message": "idk if it helps, but `std::optional\u003cT\u003e` does *not* require `T` to have a copy constructor. i\u0027d guess that the issues isn\u0027t really related to `std::optional` usage",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "ded5c93ea6e696e05c759b7549ef85a6c8df90af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab239b21_5cd09eb3",
+        "filename": "host/commands/cvd/lock_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T21:16:31Z",
+      "side": 1,
+      "message": "Thank you for the review! That\u0027s helpful. Later on, I was disable the copy constructor, and see where those copies are.",
+      "parentUuid": "8df022d3_ab445924",
       "range": {
         "startLine": 46,
         "startChar": 46,
