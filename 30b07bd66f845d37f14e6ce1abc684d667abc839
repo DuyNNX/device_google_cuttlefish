@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35934b73_731f7a07",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efaf442_b634c4d6",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 45
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e6e2973_6959a998",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-17T03:24:03Z",
       "side": 1,
       "message": "impossible",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 66
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b7e4a7_a5a7a200",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6e2973_6959a998",
       "range": {
         "startLine": 281,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc0f3a4_d6142254",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72436546_c04b14de",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 3
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f60bc2_39616fa5",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-17T03:24:03Z",
       "side": 1,
       "message": "don\u0027t need `std::move` here",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f4fc5a_05fcbed6",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f60bc2_39616fa5",
       "range": {
         "startLine": 33,
         "startChar": 20,
@@ -110,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f003049e_769fbb78",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878d427d_b5c7750d",
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20ffa9d4_7305dc69",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-10-17T03:24:03Z",
       "side": 1,
       "message": "i suggest deleting this check since the `default` case in the switch statement below is doing the same thing (probably worth adding the action type to that error message though)",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2a86d3_00e078a9",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ffa9d4_7305dc69",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -150,6 +288,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dac484_9a7ae77a",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "This is the only thread that change the value of `shared_running_`. The purpose here is that, although perhaps you could call it \"overkill,\" to make sure that I did not make a mistake and initialized it as `false`.",
+      "parentUuid": "7b9f6295_b577374e",
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d2a90d_b574ff7c",
@@ -163,6 +319,30 @@
       "writtenOn": "2023-10-17T03:24:03Z",
       "side": 1,
       "message": "same here, don\u0027t need to check this",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "30b07bd66f845d37f14e6ce1abc684d667abc839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae85e1f3_ef52bce9",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-19T22:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d2a90d_b574ff7c",
       "range": {
         "startLine": 60,
         "startChar": 0,
