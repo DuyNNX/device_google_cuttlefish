@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a292c1e4_7c681b0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-20T13:59:08Z",
+      "side": 1,
+      "message": "It\u0027s not clear what behavior is being changed here: the `unlink` is there before and after this CL, and the old `ResultSetup` was called on every `cvd start` anyway.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "a6c80ca407a8cab0addafed46a57b7dc918d9621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71008f79_ea4bf0e8",
         "filename": "host/commands/run_cvd/launch/nfc_connector.cpp",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2023-10-20T13:52:11Z",
       "side": 1,
       "message": "how about cleaning up fifo files in https://cs.android.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.cpp;l\u003d187?q\u003dpipe_name%20f:cuttlefish\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main ? (including some of other fifo files like bt)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "a6c80ca407a8cab0addafed46a57b7dc918d9621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0080a21a_ceb21d25",
+        "filename": "host/commands/run_cvd/launch/nfc_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-10-20T13:59:08Z",
+      "side": 1,
+      "message": "I forget why we `unlink` in multiple places, but the `run_cvd` side of `powerwash_cvd` also [`unlink`s a collection of fifos](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.cpp;l\u003d278;drc\u003d84ea2c42094f416137cb960527c35e5e7b824de1).",
+      "parentUuid": "71008f79_ea4bf0e8",
       "range": {
         "startLine": 42,
         "startChar": 0,
