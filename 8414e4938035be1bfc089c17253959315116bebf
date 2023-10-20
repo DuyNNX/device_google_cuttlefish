@@ -46,6 +46,29 @@
       },
       "revId": "8414e4938035be1bfc089c17253959315116bebf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaf6b9a_c79e5db5",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-20T01:52:01Z",
+      "side": 1,
+      "message": "i think it is technically fine, but in a sense we are accessing a field of `properties_` before we take a lock of `properties_mutex_`\n\nmaybe take the lock inside this function instead? it is already held for the length of the whole function. if you think that might change, feel free to ignore this suggestion",
+      "range": {
+        "startLine": 271,
+        "startChar": 30,
+        "endLine": 271,
+        "endChar": 50
+      },
+      "revId": "8414e4938035be1bfc089c17253959315116bebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
