@@ -70,6 +70,30 @@
       },
       "revId": "8951fc49d38e31f487099692ec74d46843262c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826d5f8c_f756ff35",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-20T03:01:16Z",
+      "side": 0,
+      "message": "As Frederick mentioned, wmediumd will be `suspended` by a request from `crosvm`, so when we reach this code, the device under `wmediumd` (mac80211_hwsim) will already be in a suspended state, but the process `wmediumd` needs to remain running to handle other commands such as snapshot/resume.\n\nThis check `prog_name \u003d\u003d \"wmediumd\"` is to skip sending `SIGSTOP` to `wmediumd` just like we do for `log_tee`, because we shouldn\u0027t do that.\n\nI, however, forgot to update the comment underneath it when I added the check, and will send a CL after yours merge updating the comment.",
+      "parentUuid": "54b0939d_e39468e0",
+      "range": {
+        "startLine": 211,
+        "startChar": 48,
+        "endLine": 211,
+        "endChar": 56
+      },
+      "revId": "8951fc49d38e31f487099692ec74d46843262c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
