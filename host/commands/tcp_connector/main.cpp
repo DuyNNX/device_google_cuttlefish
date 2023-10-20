@@ -64,8 +64,15 @@ int main(int argc, char** argv) {
     while (true) {
       char buf[FLAGS_buffer_size];
       auto read = fifo_in->Read(buf, sizeof(buf));
+      if (read < 0) {
+        LOG(WARNING) << "Failed to read from guest socket: "
+                   << fifo_in->StrError();
+        sleep(1);
+        LOG(DEBUG) << "Retrying read from guest";
+        continue;
+      }
       while (cuttlefish::WriteAll(sock, buf, read) == -1) {
-        LOG(ERROR) << "failed to write to socket, retry.";
+        LOG(WARNING) << "Failed to write to host socket, retry.";
         // Wait for the host process to be ready
         sleep(1);
         openSocket(&sock, FLAGS_data_port);
@@ -78,13 +85,17 @@ int main(int argc, char** argv) {
       char buf[FLAGS_buffer_size];
       auto read = sock->Read(buf, sizeof(buf));
       if (read == -1) {
-        LOG(ERROR) << "failed to read from socket, retry.";
+        LOG(WARNING) << "Failed to read from host socket: " << sock->StrError();
         // Wait for the host process to be ready
         sleep(1);
+        LOG(DEBUG) << "Retrying read from host";
         openSocket(&sock, FLAGS_data_port);
         continue;
       }
-      cuttlefish::WriteAll(fifo_out, buf, read);
+      auto wrote = cuttlefish::WriteAll(fifo_out, buf, read);
+      if (wrote != read) {
+        LOG(WARNING) << "Failed to write to guest: " << fifo_out->StrError();
+      }
     }
   });
   guest_to_host.join();
