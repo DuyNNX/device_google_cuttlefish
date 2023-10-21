@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49b14631_6d2a21d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T02:10:49Z",
+      "side": 1,
+      "message": "As we discussed I filed bug 306768329 to address this in a follow up CL.",
+      "parentUuid": "b5850c92_343f14fd",
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0820c705_0216046e",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 2
