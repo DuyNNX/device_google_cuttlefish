@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd60e3d4_452b35bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T02:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9c0977_63274914",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5850c92_343f14fd",
@@ -118,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf22411_2881c2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T02:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b14631_6d2a21d8",
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0820c705_0216046e",
@@ -149,6 +191,24 @@
       "side": 1,
       "message": "Done. This CL isn\u0027t yet complete but I\u0027ve updated with the refactor. PTAL while I address other scope. Thanks.",
       "parentUuid": "0820c705_0216046e",
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfcb950_a2a78c02",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T02:11:34Z",
+      "side": 1,
+      "message": "I went ahead and finish up other scope, should be ready for full review now. Thanks.",
+      "parentUuid": "29d8945a_d49f7917",
       "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
