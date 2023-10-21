@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f9c0977_63274914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T00:23:20Z",
+      "side": 1,
+      "message": "Done, I\u0027ve added a test JSON as well as instructions in the Test line.",
+      "parentUuid": "9e230e66_00cfea22",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5850c92_343f14fd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -71,6 +95,24 @@
       "writtenOn": "2023-10-06T17:11:14Z",
       "side": 1,
       "message": "I think it would be best if we pass the build strings as a parameter to the function, rather than handling the JSON parsing here.\n\nIn the near future (b/255790838) there are going to be multiple possible locations for some of the build strings.  We will want to have separate logic that handles those conditional lookups, ideally sharing logic with the fetch parameter parsing.  That should be easier to implement if we keep the actual structure of the config encapsulated from as much of the logic handling the looked up values as possible.",
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d8945a_d49f7917",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T00:23:20Z",
+      "side": 1,
+      "message": "Done. This CL isn\u0027t yet complete but I\u0027ve updated with the refactor. PTAL while I address other scope. Thanks.",
+      "parentUuid": "0820c705_0216046e",
       "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
