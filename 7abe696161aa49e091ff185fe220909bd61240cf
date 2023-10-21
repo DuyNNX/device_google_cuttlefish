@@ -65,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0335bdb_cd639ed3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-10-21T02:03:48Z",
+      "side": 1,
+      "message": "Done. This was completed per our discussions - a config path is used if present, else the environment variable is referenced in case of local launches.  This allow 1+ local instances to exist - and the included JSON files test various scenarios.",
+      "parentUuid": "59a08367_4b57ed72",
+      "revId": "7abe696161aa49e091ff185fe220909bd61240cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5850c92_343f14fd",
