@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c721fdf0_6526d688",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-23T11:59:03Z",
+      "side": 1,
+      "message": "You\u0027re right. After some more experiments, I could find that logs in `nfc_connector.cpp` isn\u0027t always printed to the stdout, and logs may be removed depending on the result. (e.g. `cvd run -resume` preserves previous log, `cvd run` doesn\u0027t).\n\nHowever, this CL is still useful because it keeps the consistency with other files in the directory. Let me edit the comment, and submit.",
+      "parentUuid": "a292c1e4_7c681b0c",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "a6c80ca407a8cab0addafed46a57b7dc918d9621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71008f79_ea4bf0e8",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I forget why we `unlink` in multiple places, but the `run_cvd` side of `powerwash_cvd` also [`unlink`s a collection of fifos](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.cpp;l\u003d278;drc\u003d84ea2c42094f416137cb960527c35e5e7b824de1).",
       "parentUuid": "71008f79_ea4bf0e8",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "a6c80ca407a8cab0addafed46a57b7dc918d9621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c4ba33_91241058",
+        "filename": "host/commands/run_cvd/launch/nfc_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-23T11:59:03Z",
+      "side": 1,
+      "message": "Cleaning up when finish (stop/done/exit/...) is to be a good citizen,\\\nand cleaning up when start is to ensure the code runs on the expected environment.\n\nIf we need to put clean up code one place, then I would put it in the start. In general, keeping the old files sometimes helps to investigate what went wrong.",
+      "parentUuid": "0080a21a_ceb21d25",
       "range": {
         "startLine": 42,
         "startChar": 0,
