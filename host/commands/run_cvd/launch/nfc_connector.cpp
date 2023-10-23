@@ -30,6 +30,8 @@ constexpr const size_t kBufferSize = 1024;
 
 namespace cuttlefish {
 
+void SetFdRaw(
+
 Result<MonitorCommand> NfcConnector(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance) {
@@ -44,6 +46,7 @@ Result<MonitorCommand> NfcConnector(
     auto fd = SharedFD::Open(path, O_RDWR);
     CF_EXPECT(fd->IsOpen(),
               "Could not open " << path << ": " << fd->StrError());
+    CF_EXPECT(fd->SetTerminalRaw() == 0, "Failed to set FD raw");
     fifos.push_back(fd);
   }
   return Command(TcpConnectorBinary())
