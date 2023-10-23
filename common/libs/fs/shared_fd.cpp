@@ -906,6 +906,24 @@ int FileInstance::SetTerminalRaw() {
   cfmakeraw(&terminal_settings);
   rval = tcsetattr(fd_, TCSANOW, &terminal_settings);
   errno_ = errno;
+  if (rval < 0) {
+    return rval;
+  }
+
+  // tcsetattr() success if any of the requested change succes.
+  // So double check whether everything is applied.
+  termios raw_settings;
+  rval = tcgetattr(fd_, &raw_settings);
+  errno_ = errno;
+  if (rval < 0) {
+    return rval;
+  }
+  if (terminal_settings != raw_settings) {
+    return -1;
+  }
+
+  rval = tcflush(fd_, TCIOFLUSH);
+  errno_ = errno;
   return rval;
 }
 
