@@ -135,6 +135,7 @@ fn set_console_fd_raw(file: &mut File) {
     termios::cfmakeraw(&mut attrs);
     termios::tcsetattr(fd, termios::SetArg::TCSANOW, &attrs)
         .expect("Failed to set virtio-console to raw mode");
+    termios::tcflush(fd, termios::FlushArg::TCIOFLUSH).expect("Failed flush raw FD");
 }
 
 impl NfcService {
