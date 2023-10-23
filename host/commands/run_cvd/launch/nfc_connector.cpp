@@ -39,7 +39,17 @@ Result<MonitorCommand> NfcConnector(
   };
   std::vector<SharedFD> fifos;
   for (const auto& path : fifo_paths) {
+<<<<<<< PATCH SET (8c8115 nfc_connector: Make virtio-console fifo files raw)
+    unlink(path.c_str());
+    CF_EXPECT(mkfifo(path.c_str(), 0660) == 0, "Could not create " << path);
+    auto fd = SharedFD::Open(path, O_RDWR);
+    CF_EXPECT(fd->IsOpen(),
+              "Could not open " << path << ": " << fd->StrError());
+    CF_EXPECT(fd->SetTerminalRaw() == 0, "Failed to set FD raw");
+    fifos.push_back(fd);
+=======
     fifos.emplace_back(CF_EXPECT(SharedFD::Fifo(path, 0660)));
+>>>>>>> BASE      (728441 Merge "Fixing performance data for dav1d for CF" into main)
   }
   return Command(TcpConnectorBinary())
       .AddParameter("-fifo_out=", fifos[0])
