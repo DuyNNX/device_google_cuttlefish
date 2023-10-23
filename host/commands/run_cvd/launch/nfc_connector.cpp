@@ -39,7 +39,9 @@ Result<MonitorCommand> NfcConnector(
   };
   std::vector<SharedFD> fifos;
   for (const auto& path : fifo_paths) {
-    fifos.emplace_back(CF_EXPECT(SharedFD::Fifo(path, 0660)));
+    auto fd = CF_EXPECT(SharedFD::Fifo(path, 0660)));
+    CF_EXPECT(fd->SetTerminalRaw() == 0, "Failed to set FD raw");
+    fifos.push_back(fd);
   }
   return Command(TcpConnectorBinary())
       .AddParameter("-fifo_out=", fifos[0])
