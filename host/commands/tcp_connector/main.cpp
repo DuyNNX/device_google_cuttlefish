@@ -73,6 +73,7 @@ int main(int argc, char** argv) {
     return 1;
   }
   close(FLAGS_fifo_in);
+  fifo_in->SetTerminalRaw();
 
   auto fifo_out = cuttlefish::SharedFD::Dup(FLAGS_fifo_out);
   if (!fifo_out->IsOpen()) {
@@ -81,6 +82,8 @@ int main(int argc, char** argv) {
     return 1;
   }
   close(FLAGS_fifo_out);
+  fifo_out->SetTerminalRaw();
+
   cuttlefish::SharedFD sock;
   openSocket(&sock, FLAGS_data_port);
 
