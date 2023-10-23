@@ -14,6 +14,7 @@
 # limitations under the License.
 #
 
+BOARD_IS_AUTOMOTIVE := true
 PRODUCT_MANIFEST_FILES += device/google/cuttlefish/shared/config/product_manifest.xml
 SYSTEM_EXT_MANIFEST_FILES += device/google/cuttlefish/shared/config/system_ext_manifest.xml
 
@@ -133,8 +134,6 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/auto/evs/evs_app_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/automotive/evs/config_override.json
 include packages/services/Car/cpp/evs/apps/sepolicy/evsapp.mk
 endif
-
-BOARD_IS_AUTOMOTIVE := true
 
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/shared/auto/overlay
 
