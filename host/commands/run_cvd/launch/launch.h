@@ -57,6 +57,11 @@ KernelLogMonitorComponent();
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
 LogcatReceiverComponent();
 
+fruit::Component<fruit::Required<const CuttlefishConfig,
+                                 const CuttlefishConfig::InstanceSpecific,
+                                 GrpcSocketCreator>>
+CasimirControlServerComponent();
+
 Result<MonitorCommand> ConfigServer(const CuttlefishConfig::InstanceSpecific&);
 
 fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>>
