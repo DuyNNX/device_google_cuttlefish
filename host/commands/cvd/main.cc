@@ -91,6 +91,8 @@ Result<void> KillOldServer() {
 Result<void> CvdMain(int argc, char** argv, char** envp,
                      const android::base::LogSeverity verbosity) {
   CF_EXPECT(KillOldServer());
+  // TODO: add metrics here
+  std::cout << "---------welcome to cvd-----------" << std::endl << std::flush;
 
   cvd_common::Args all_args = ArgsToVec(argc, argv);
   CF_EXPECT(!all_args.empty());
@@ -136,6 +138,7 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
 }  // namespace cuttlefish
 
 int main(int argc, char** argv, char** envp) {
+  std::cout << "---------MAIN MAIN-----------" << std::endl << std::flush;
   android::base::LogSeverity verbosity =
       cuttlefish::CvdVerbosityOption(argc, argv);
   android::base::InitLogging(argv, android::base::StderrLogger);
@@ -144,8 +147,10 @@ int main(int argc, char** argv, char** envp) {
 
   auto result = cuttlefish::CvdMain(argc, argv, envp, verbosity);
   if (result.ok()) {
+    std::cout << "---------RESULT IS OK-----------" << std::endl << std::flush;
     return 0;
   } else {
+    std::cout << "---------RESULT NOT OK-----------" << std::endl << std::flush;
     std::cerr << result.error().FormatForEnv() << std::endl;
     return -1;
   }
