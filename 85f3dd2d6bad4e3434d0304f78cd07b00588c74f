@@ -87,6 +87,30 @@
       },
       "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d32c49e_71dc611a",
+        "filename": "host/commands/record_cvd/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-24T18:09:13Z",
+      "side": 1,
+      "message": "huh, i didn\u0027t know we also built CF for running *on* android (http://b/167675429). i assumed everything was host only. seems like it is half baked at the moment\n\ni think that if `libprotobuf-cpp-full` doesn\u0027t support static linking on android, then i\u0027d use shared linking for all targets for simplicity\u0027s sake unless there is a strong motivator to statically link it on host builds",
+      "parentUuid": "2d6851f6_4f505d2d",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
