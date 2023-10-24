@@ -16,6 +16,24 @@
       "message": "Do we need a similar change on the pixel side?",
       "revId": "5f8caece1e02ead5a20e936a0ad0bdd4a7000b6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b022a0_bc1afa74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-10-24T03:43:58Z",
+      "side": 1,
+      "message": "Good question! It\u0027s not mandatory on Pixels yet, but I think it\u0027d be a good direction for modular vendor partition. Pixel already has a few HALs in APEX and we\u0027re slowing migrating HALs to VAPEXes.",
+      "parentUuid": "67061f11_ff9f7490",
+      "revId": "5f8caece1e02ead5a20e936a0ad0bdd4a7000b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
