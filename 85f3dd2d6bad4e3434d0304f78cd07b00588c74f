@@ -111,6 +111,30 @@
       },
       "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017dfdec_b0665dd7",
+        "filename": "host/commands/record_cvd/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-24T20:00:22Z",
+      "side": 1,
+      "message": "At least, there seems to be some libraries that are built for both. Yeah, I agree. The only \"strong motivation\" I am aware of is the `cvd`. That one should be downloaded to anywhere and run by itself.",
+      "parentUuid": "0d32c49e_71dc611a",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
