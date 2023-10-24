@@ -69,6 +69,24 @@
       "parentUuid": "9ab6afb6_b0694055",
       "revId": "e9a5a326965de6a82c92719767318d24160cde44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efee1cfb_50175e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2023-10-24T00:19:44Z",
+      "side": 1,
+      "message": "presubmit will not run until https://chromium-review.googlesource.com/c/angle/angle/+/4802271/3 lands.\n\nThe plan is to land this in ANGLE upstream and kick off an autoroller and submit these patches with the chromium/ANGLE-\u003eaosp/ANGLE patch",
+      "parentUuid": "3e610c01_f60ed0ee",
+      "revId": "e9a5a326965de6a82c92719767318d24160cde44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
