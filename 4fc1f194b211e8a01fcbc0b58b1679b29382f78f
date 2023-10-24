@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2486032_c4b8cb88",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-24T16:45:01Z",
+      "side": 1,
+      "message": "```suggestion\n    if (prog_name \u003d\u003d \"log_tee\" || prog_name \u003d\u003d \"wmediumd\") {\n      // Don\u0027t stop log_tee or wmediumd, we want to continue processing logs\n      // while suspended.\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 19
+      },
+      "revId": "4fc1f194b211e8a01fcbc0b58b1679b29382f78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
