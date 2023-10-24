@@ -83,6 +83,9 @@ DEFINE_string(
     "be vbmeta_system_dlkm.img in the directory specified by "
     "-system_image_dir.");
 
+DEFINE_string(system_dlkm_image, CF_DEFAULTS_SYSTEM_DLKM_IMAGE,
+              "Location of cuttlefish system_dlkm image.");
+
 DEFINE_string(
     default_target_zip, CF_DEFAULTS_DEFAULT_TARGET_ZIP,
     "Location of default target zip file.");
@@ -664,6 +667,7 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
       android::base::Split(FLAGS_vbmeta_vendor_dlkm_image, ",");
   auto vbmeta_system_dlkm_image =
       android::base::Split(FLAGS_vbmeta_system_dlkm_image, ",");
+  auto system_dlkm_image = android::base::Split(FLAGS_system_dlkm_image, ",");
 
   std::vector<std::string> default_target_zip_vec =
       android::base::Split(FLAGS_default_target_zip, ",");
@@ -760,6 +764,11 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     } else {
       instance.set_vbmeta_system_dlkm_image(
           vbmeta_system_dlkm_image[instance_index]);
+    }
+    if (instance_index >= system_dlkm_image.size()) {
+      instance.set_system_dlkm_image(system_dlkm_image[0]);
+    } else {
+      instance.set_system_dlkm_image(system_dlkm_image[instance_index]);
     }
     if (instance_index >= super_image.size()) {
       cur_super_image = super_image[0];
@@ -890,10 +899,11 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
 
     // We will need to rebuild vendor_dlkm if custom ramdisk is specified, as a
     // result super image would need to be rebuilt as well.
-    if (CF_EXPECT(SuperImageNeedsRebuilding(fetcher_config,
-                  const_instance.default_target_zip(),
-                  const_instance.system_target_zip())) ||
-        cur_initramfs_path.size()) {
+    if (CF_EXPECT(SuperImageNeedsRebuilding(
+            fetcher_config, const_instance.default_target_zip(),
+            const_instance.system_target_zip())) ||
+        cur_initramfs_path.size() ||
+        const_instance.system_dlkm_image().size()) {
       const std::string new_super_image_path =
           const_instance.PerInstancePath("super.img");
       instance.set_new_super_image(new_super_image_path);

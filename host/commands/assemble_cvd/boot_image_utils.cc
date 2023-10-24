@@ -484,7 +484,7 @@ Result<std::string> ReadAndroidVersionFromBootImage(
   std::string os_version =
       ExtractValue(boot_params, "Prop: com.android.build.boot.os_version -> ");
   // if the OS version is "None", it wasn't set when the boot image was made.
-  if (os_version == "None") {
+  if (os_version == "None" || os_version == "") {
     LOG(INFO) << "Could not extract os version from " << boot_image_path
               << ". Defaulting to 0.0.0.";
     return "0.0.0";

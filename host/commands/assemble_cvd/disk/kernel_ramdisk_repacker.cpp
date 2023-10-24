@@ -177,6 +177,23 @@ class KernelRamdiskRepackerImpl : public KernelRamdiskRepacker {
         }
       }
     }
+
+    if (instance_.system_dlkm_image().size()) {
+      LOG(INFO) << "Updating system_dlkm.";
+      const auto new_super_img = instance_.new_super_image();
+      CF_EXPECT(Copy(instance_.super_image(), new_super_img),
+                "Failed to copy super image " << instance_.super_image()
+                                              << " to " << new_super_img);
+      CF_EXPECT(BuildVbmetaImage(instance_.system_dlkm_image(),
+                                 instance_.new_vbmeta_system_dlkm_image()),
+                "Failed to build vbmeta system_dlkm partition for system_dlkm "
+                "image.");
+      CF_EXPECT(
+          RepackSuperWithPartition(new_super_img, instance_.system_dlkm_image(),
+                                   "system_dlkm"),
+          "Failed to repack super image with specified system dlkm image.");
+    }
+
     return {};
   }
 

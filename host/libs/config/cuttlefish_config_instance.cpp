@@ -237,6 +237,14 @@ void CuttlefishConfig::MutableInstanceSpecific::
     set_new_vbmeta_system_dlkm_image(const std::string& image) {
   (*Dictionary())[kNewVbmetaSystemDlkmImage] = image;
 }
+static constexpr char kSystemDlkmImage[] = "system_dlkm_image";
+std::string CuttlefishConfig::InstanceSpecific::system_dlkm_image() const {
+  return (*Dictionary())[kSystemDlkmImage].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_system_dlkm_image(
+    const std::string& image) {
+  (*Dictionary())[kSystemDlkmImage] = image;
+}
 static constexpr char kOtherosEspImage[] = "otheros_esp_image";
 std::string CuttlefishConfig::InstanceSpecific::otheros_esp_image() const {
   return (*Dictionary())[kOtherosEspImage].asString();
