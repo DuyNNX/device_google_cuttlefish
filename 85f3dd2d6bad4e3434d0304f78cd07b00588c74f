@@ -39,6 +39,30 @@
       },
       "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228055dd_1709e8c9",
+        "filename": "host/commands/record_cvd/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-24T17:24:53Z",
+      "side": 1,
+      "message": "I guess it has solved the build error. For some targets, the `libprotobuf-cpp-full` is available only in a shared library. The previous build failure tells that it couldn\u0027t find symbols from, I guess, `libprotobuf-cpp-full`.\n\nWhile I don\u0027t understand completely why, I had to add the dependency to every single build target. Also, it might be safe to use a shared library for the `libprotobuf-cpp-full`. Only `cvd` needs to be static.",
+      "parentUuid": "ecbffed1_3ad4032e",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
