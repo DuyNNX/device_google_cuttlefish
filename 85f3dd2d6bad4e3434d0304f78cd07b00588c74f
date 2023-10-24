@@ -63,6 +63,30 @@
       },
       "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6851f6_4f505d2d",
+        "filename": "host/commands/record_cvd/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-24T17:40:25Z",
+      "side": 1,
+      "message": "FWIW -\nI was able to get the code to build by only adding:\n```\n     static_libs: [\n         \"libcuttlefish_command_util\",\n         \"libcuttlefish_host_config\",\n+        \"libcuttlefish_runner_proto\",\n+        \"libcuttlefish_run_cvd_proto\",\n         \"libgflags\",\n     ],\n     target: {\n+        host: {\n+            static_libs: [\n+                \"libprotobuf-cpp-full\",\n+            ],\n+        },\n+        android: {\n+            shared_libs: [\n+                \"libprotobuf-cpp-full\",\n+            ],\n+        },\n         darwin: {\n+            static_libs: [\n+                \"libprotobuf-cpp-full\",\n+            ],\n             enabled: true,\n\n```\n\nto `process_monitor/Android.bp`, without the changes to other Android.bp files. The `target` change was blatantly stolen from `command_util/runner/Android.bp`\nI\u0027m not sure which method would be preferable (change to shared vs the changes I mentioned.\nmaybe @fmayle@google.com or @smoreland@google.com would have an opinion on this.",
+      "parentUuid": "228055dd_1709e8c9",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
