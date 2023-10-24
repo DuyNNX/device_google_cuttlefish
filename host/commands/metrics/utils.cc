@@ -17,7 +17,6 @@
 #include <android-base/strings.h>
 #include <curl/curl.h>
 #include <gflags/gflags.h>
-#include <json/json.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include <string.h>
