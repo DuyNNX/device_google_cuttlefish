@@ -22,6 +22,30 @@
       },
       "revId": "0ebc05396f029ce30a8f18c018dd9089a367a926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8deaa49_7ff30bc9",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-24T22:10:55Z",
+      "side": 1,
+      "message": "I think so, and for the platforms that do not support snapshot suspend/resume, I would just log and always returns success.",
+      "parentUuid": "abaf4b85_2ffc3a8c",
+      "range": {
+        "startLine": 262,
+        "startChar": 42,
+        "endLine": 262,
+        "endChar": 67
+      },
+      "revId": "0ebc05396f029ce30a8f18c018dd9089a367a926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
