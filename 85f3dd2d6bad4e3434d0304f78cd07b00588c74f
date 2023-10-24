@@ -16,6 +16,29 @@
       "message": "The builds were broken, complaining about missing symbols, which looks like the Google protobuf libraries themselves. I guess their static version is missing in Android target. Besides, I don\u0027t think there\u0027s any reason to use \"static\" version besides `cvd`. Changed them to shared, and see if that solves the build errors.",
       "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecbffed1_3ad4032e",
+        "filename": "host/commands/record_cvd/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-24T17:01:57Z",
+      "side": 1,
+      "message": "Are these Android.bp changes necessary? Or is this an optimization?\nIf it\u0027s an optimization, can we put it in a separate CL?\nThis question is for the following files:\n\nrecord_cvd/Android.bp\nrun_cvd/Android.bp\nsecure_env/Android.bp\nsnapshot_util_cvd/Android.bp\ncommand_util/runner/Android.bp",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "85f3dd2d6bad4e3434d0304f78cd07b00588c74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
