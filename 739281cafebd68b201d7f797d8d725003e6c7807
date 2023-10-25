@@ -225,6 +225,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b910a359_a04ba56f",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T16:45:49Z",
+      "side": 1,
+      "message": "Fixed the ones underneath... fixed this 1 now. Thank you!",
+      "parentUuid": "40c5a789_0a105b70",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c77470f8_966fadaa",
