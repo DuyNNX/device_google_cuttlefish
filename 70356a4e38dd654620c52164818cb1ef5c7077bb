@@ -268,6 +268,24 @@
       "parentUuid": "788d4a03_fd710c77",
       "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f058d1_52baa99c",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-25T22:10:24Z",
+      "side": 1,
+      "message": "I agree with @fmayle@google.com. I\u0027d suggest that you should send this to `cuttlefish_config.h` as a constant. `Openwrt` does not have to be necessarily in `crosvm`, and this was one of the design choices back then, I guess. Technically, I think we could create a constant in `cuttlefish_config.h` with a comment.",
+      "parentUuid": "fa10fb32_7d243c8d",
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
