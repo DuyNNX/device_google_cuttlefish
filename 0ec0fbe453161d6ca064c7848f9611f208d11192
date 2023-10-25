@@ -22,6 +22,30 @@
       },
       "revId": "0ec0fbe453161d6ca064c7848f9611f208d11192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfc5780_a1ddcd6a",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-10-25T17:18:06Z",
+      "side": 0,
+      "message": "I will check. Is there a way to make sure a device is not used? I know that there are several runtime flags that can change the devices topology.",
+      "parentUuid": "3683d1fb_235caf65",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 102
+      },
+      "revId": "0ec0fbe453161d6ca064c7848f9611f208d11192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
