@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89486cd7_55e7b0a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-10-25T20:10:55Z",
+      "side": 1,
+      "message": "Agree, --help should continue to be executed by python acloud, will abandon this PR.",
+      "parentUuid": "becc5628_9d605b7a",
+      "revId": "9770637e5b865542ff97f906cc9e6306f2d91ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64dd3c93_4cfdc4f8",
