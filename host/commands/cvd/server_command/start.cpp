@@ -186,9 +186,71 @@ Result<void> CvdStartCommandHandler::AcloudCompatActions(
       TempDir() + "/acloud_cvd_temp/local-instance-";
   std::vector<std::string> acloud_compat_homes;
   acloud_compat_homes.reserve(group_creation_info.instances.size());
+  std::string instance_home_dir = "";
+  auto system_wide_home = CF_EXPECT(SystemWideUserHome());
+  auto prefix_path = system_wide_home + "/cuttlefish_runtime.";
   for (const auto& instance : group_creation_info.instances) {
-    acloud_compat_homes.push_back(
-        ConcatToString(acloud_compat_home_prefix, instance.instance_id_));
+    auto acloud_compat_home =
+        ConcatToString(acloud_compat_home_prefix, instance.instance_id_);
+    acloud_compat_homes.push_back(acloud_compat_home);
+
+    instance_home_dir = group_creation_info.home;
+    instance_home_dir = instance_home_dir + "/cuttlefish/instances/cvd-";
+    instance_home_dir = ConcatToString(instance_home_dir, instance.instance_id_);
+    std::string legacy_path = std::regex_replace(
+        acloud_compat_home, std::regex(acloud_compat_home_prefix), prefix_path);
+    if (DirectoryExists(legacy_path, /* follow_symlinks */ true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(instance_home_dir.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << instance_home_dir << "\", \""
+                                   << legacy_path << "\") failed");
+    }
+  }
+  // For backward compatibility, if we have instance, then we need extra
+  // symlink for the following directories in system home dir
+  if (instance_home_dir != "") {
+    std::string legacy_path = system_wide_home + "/cuttlefish_runtime";
+    if (DirectoryExists(legacy_path, true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(instance_home_dir.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << instance_home_dir << "\", \""
+                                   << legacy_path << "\") failed");
+    }
+    std::string cuttlefish_path = group_creation_info.home + "/cuttlefish/";
+    legacy_path = system_wide_home + "/cuttlefish";
+    if (DirectoryExists(legacy_path,  true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(cuttlefish_path.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << cuttlefish_path << "\", \"" << legacy_path
+                                   << "\") failed");
+    }
+    std::string cuttlefish_assembly_path = cuttlefish_path + "assembly/";
+    legacy_path = system_wide_home + "/cuttlefish_assembly";
+    if (DirectoryExists(legacy_path,  true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(cuttlefish_assembly_path.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << cuttlefish_assembly_path << "\", \""
+                                   << legacy_path << "\") failed");
+    }
+    std::string config_path =
+        cuttlefish_assembly_path + "cuttlefish_config.json";
+    legacy_path = system_wide_home + "/.cuttlefish_config.json";
+    if (FileExists(legacy_path,  false)) {
+      CF_EXPECT(RemoveFile(legacy_path),
+                "Failed to remove instance_dir symlink " << legacy_path);
+    }
+    if (symlink(config_path.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << config_path << "\", \"" << legacy_path
+                                   << "\") failed");
+    }
   }
   for (const auto& acloud_compat_home : acloud_compat_homes) {
     bool result_deleted = true;
