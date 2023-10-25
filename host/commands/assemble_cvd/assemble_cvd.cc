@@ -14,6 +14,7 @@
 // limitations under the License.
 
 #include <iostream>
+#include <regex>
 #include <string_view>
 
 #include <android-base/logging.h>
@@ -29,6 +30,7 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/tee_logging.h"
+#include "common/libs/utils/users.h"
 #include "host/commands/assemble_cvd/clean.h"
 #include "host/commands/assemble_cvd/disk_flags.h"
 #include "host/commands/assemble_cvd/display.h"
@@ -152,6 +154,62 @@ Result<void> CreateLegacySymlinks(
     CF_EXPECT(RemoveFile(legacy_instance_path),
               "Failed to remove instance_dir symlink " << legacy_instance_path);
   }
+
+  // cvd to create the symlink for legacy directory and log files
+  auto system_wide_home = CF_EXPECT(SystemWideUserHome());
+  std::string home_directory = StringFromEnv("HOME", "");
+  if (home_directory != system_wide_home) {
+    std::string legacy_path = std::regex_replace(
+      legacy_instance_path, std::regex(home_directory), system_wide_home);
+    if (DirectoryExists(legacy_path, /* follow_symlinks */ true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(instance.instance_dir().c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << instance.instance_dir() << "\", \""
+                      << legacy_path << "\") failed");
+    }
+    legacy_path = system_wide_home + "/cuttlefish_runtime";
+    if (DirectoryExists(legacy_path, /* follow_symlinks */ true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(instance.instance_dir().c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << instance.instance_dir() << "\", \""
+                      << legacy_path << "\") failed");
+    }
+    std::string cuttlefish_path = home_directory + "/cuttlefish/";
+    legacy_path = system_wide_home + "/cuttlefish";
+    if (DirectoryExists(legacy_path, /* follow_symlinks */ true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(cuttlefish_path.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << cuttlefish_path << "\", \""
+                      << legacy_path << "\") failed");
+    }
+    std::string cuttlefish_assembly_path = cuttlefish_path + "assembly/";
+    legacy_path = system_wide_home + "/cuttlefish_assembly";
+    if (DirectoryExists(legacy_path, /* follow_symlinks */ true)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(legacy_path),
+                "Failed to remove legacy directory " << legacy_path);
+    }
+    if (symlink(cuttlefish_assembly_path.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << cuttlefish_assembly_path << "\", \""
+                      << legacy_path << "\") failed");
+    }
+    std::string config_path = cuttlefish_assembly_path + "cuttlefish_config.json";
+    legacy_path = system_wide_home + "/.cuttlefish_config.json";
+    if (FileExists(legacy_path, /* follow_symlinks */ false)) {
+      CF_EXPECT(RemoveFile(legacy_path),
+                "Failed to remove instance_dir symlink " << legacy_path);
+    }
+    if (symlink(config_path.c_str(), legacy_path.c_str())) {
+      return CF_ERRNO("symlink(\"" << config_path << "\", \""
+                      << legacy_path << "\") failed");
+    }
+  }
+
   if (symlink(instance.instance_dir().c_str(), legacy_instance_path.c_str())) {
     return CF_ERRNO("symlink(\"" << instance.instance_dir() << "\", \""
                                  << legacy_instance_path << "\") failed");
