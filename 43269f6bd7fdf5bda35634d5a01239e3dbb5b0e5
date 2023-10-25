@@ -22,6 +22,30 @@
       },
       "revId": "43269f6bd7fdf5bda35634d5a01239e3dbb5b0e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822a6a3e_9a8f9b10",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-10-25T23:26:43Z",
+      "side": 1,
+      "message": "Without this change I am seeing this errors on my setup:\n\n```\n[    8.562816] type\u003d1400 audit(1698276308.214:5): avc:  denied  { getattr } for  comm\u003d\"make_f2fs\" path\u003d\"/sys/devices/pci0000:00/0000:00:11.0/virtio15/block/vda/vda18/partition\" dev\u003d\"sysfs\" ino\u003d23447 scontext\u003du:r:e2fs:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003dfile permissive\u003d0\n[    8.726231] type\u003d1400 audit(1698276308.434:6): avc:  denied  { getattr } for  comm\u003d\"fsck.f2fs\" path\u003d\"/sys/devices/pci0000:00/0000:00:11.0/virtio15/block/vda/vda18/partition\" dev\u003d\"sysfs\" ino\u003d23447 scontext\u003du:r:fsck:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003dfile permissive\u003d0\n[    9.108221] type\u003d1400 audit(1698276308.814:7): avc:  denied  { getattr } for  comm\u003d\"fsck.f2fs\" path\u003d\"/sys/devices/pci0000:00/0000:00:11.0/virtio15/block/vda/vda17/partition\" dev\u003d\"sysfs\" ino\u003d23426 scontext\u003du:r:fsck:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003dfile permissive\u003d0\n[   18.131570] type\u003d1400 audit(1698276317.838:42): avc:  denied  { write } for  comm\u003d\"init\" name\u003d\"discard_max_bytes\" dev\u003d\"sysfs\" ino\u003d23037 scontext\u003du:r:init:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003dfile permissive\u003d0\n\n```",
+      "parentUuid": "fb15f5db_2dd1ed78",
+      "range": {
+        "startLine": 98,
+        "startChar": 49,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "revId": "43269f6bd7fdf5bda35634d5a01239e3dbb5b0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
