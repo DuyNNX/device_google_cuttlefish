@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778f34a2_787735f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-10-25T22:21:51Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the issue context since I don\u0027t have access to bug ID or this section of the code.\n\nI added myself as CC till further notice , unfortunately Cody is OOO so kindly let me know if you need any help to assure you\u0027re not blocked",
+      "revId": "c2edac21b7b9147b63c6b23996fa769aa9e52428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
