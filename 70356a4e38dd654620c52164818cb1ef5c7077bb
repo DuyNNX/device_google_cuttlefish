@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a53b01_2b119a52",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "make this `static` like the surrounding functions",
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c81a6bb_7898c0f9",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "use references to avoid copies",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 73
+      },
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9740db6_a96e4a19",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "`get_socket_path` returns a value, not a reference\n\n(this is technically OK because C++ has a weird rule that it will extend the lifetime of the temporary in this case, but I\u0027d not rely on it)",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070b0199_124c6140",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "unused (the line you copied this from is also unused)",
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e58eff_1883bbd8",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "not for this CL: `cuttlefish::Execute` already prints the command using `LOG(DEBUG)` by default, so we should delete these log statements",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 5
+      },
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f66eed3_f5d30c08",
+        "filename": "host/libs/vm_manager/crosvm_builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "`s/instance_id_in_str/instance_id`",
+      "range": {
+        "startLine": 61,
+        "startChar": 59,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788d4a03_fd710c77",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-25T18:35:27Z",
+      "side": 1,
+      "message": "i think this is a bit backwards, the VM manager type shouldn\u0027t need to know about all the types of VM users. we should probably keep this complexity elsewhere\n\nup to the CF folks whether this is a CL blocker",
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
