@@ -33,6 +33,24 @@
       "message": "I think the coding convention might be `GetSocketPath` for a function name. We generally try to follow Google C++ Coding Style guidelines.",
       "revId": "9c62c7f8aaee1ca1261a7ccd81a085835477057f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b24558_1761b4cd",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-25T22:10:48Z",
+      "side": 1,
+      "message": "By the way, thank you for the code contribution!",
+      "parentUuid": "4b94cfd4_9f6fdc39",
+      "revId": "9c62c7f8aaee1ca1261a7ccd81a085835477057f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
