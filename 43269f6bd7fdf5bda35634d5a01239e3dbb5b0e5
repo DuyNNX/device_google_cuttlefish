@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb15f5db_2dd1ed78",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-10-25T23:14:24Z",
+      "side": 1,
+      "message": "Do we need to revert this line back too to 16 ?",
+      "range": {
+        "startLine": 98,
+        "startChar": 49,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "revId": "43269f6bd7fdf5bda35634d5a01239e3dbb5b0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
