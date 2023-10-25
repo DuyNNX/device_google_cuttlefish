@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75954378_a49fec14",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T04:25:03Z",
+      "side": 1,
+      "message": "this doesn\u0027t apply to snapshot, right?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0b9612_0a413844",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T04:25:03Z",
+      "side": 1,
+      "message": "this is obsoleted. can be removed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a7fb47_21027a6e",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T04:25:03Z",
+      "side": 1,
+      "message": "why we need to catch the exception. It should fail the test if the first snapshot failed, right?",
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0719495e_8babe65b",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T04:25:03Z",
+      "side": 1,
+      "message": "Restore snapshot?",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77470f8_966fadaa",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T04:25:03Z",
+      "side": 1,
+      "message": "it didn\u0027t try to snapshot.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7814fc5_9eb4dacd",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T04:25:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
