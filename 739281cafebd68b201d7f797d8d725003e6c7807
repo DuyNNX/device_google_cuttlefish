@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cdc01c4_60fc21c6",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T15:29:38Z",
+      "side": 1,
+      "message": "The device is still reset, it is shut down and booted up again.\nMy understanding from this comment (taken from PowerwashTest) is that there should be no other test running at the same time.\nIf that\u0027s indeed the case, that should also hold true here, since the other tests will fail due to a device reset.",
+      "parentUuid": "75954378_a49fec14",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca0b9612_0a413844",
         "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-25T04:25:03Z",
       "side": 1,
       "message": "this is obsoleted. can be removed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc6daf4_2ffc7dc1",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T15:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0b9612_0a413844",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee6f08d_3446dac2",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T15:29:38Z",
+      "side": 1,
+      "message": "Right, removed Try/Catch clause.",
+      "parentUuid": "49a7fb47_21027a6e",
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0719495e_8babe65b",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-25T04:25:03Z",
       "side": 1,
       "message": "Restore snapshot?",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f21c0c_c99c57fe",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T15:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0719495e_8babe65b",
       "range": {
         "startLine": 92,
         "startChar": 20,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51947115_0aab2260",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T15:29:38Z",
+      "side": 1,
+      "message": "Done - just like above, updated to `Restore snapshot`",
+      "parentUuid": "c77470f8_966fadaa",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7814fc5_9eb4dacd",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-10-25T04:25:03Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629340dd_baa50bf8",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-25T15:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7814fc5_9eb4dacd",
       "range": {
         "startLine": 108,
         "startChar": 20,
