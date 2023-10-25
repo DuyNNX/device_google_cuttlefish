@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b6b6c5_9e993bf6",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T16:41:28Z",
+      "side": 1,
+      "message": "fair enough, let\u0027s keep it as is.",
+      "parentUuid": "3cdc01c4_60fc21c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca0b9612_0a413844",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "0719495e_8babe65b",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "739281cafebd68b201d7f797d8d725003e6c7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c5a789_0a105b70",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-10-25T16:41:28Z",
+      "side": 1,
+      "message": "it\u0027s not",
+      "parentUuid": "66f21c0c_c99c57fe",
       "range": {
         "startLine": 92,
         "startChar": 20,
