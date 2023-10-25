@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b71799c_99bf2312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-25T21:33:06Z",
+      "side": 1,
+      "message": "Just talked with Jorge. This will break something like Treehugger. There are codes that assume where the log files should be found. We are changing the location of the log files for every use. \n\nThus, if we want to proceed with this change, we should create symbolic links from `HOME` to the new cuttlefish home. Or, we should revert the `launch_cvd -\u003e cvd` until the partners finishes the demo (Friday). The partners aren\u0027t supposed to run one more `launch_cvd` (with no `HOME`) twice \"yet.\" They weren\u0027t allowed to do so when `launch_cvd` was `cvd_internal_start`. \n\nIn the long run, two `launch_cvd` invocations will be allowed but the log files will be found somewhere else than now. (Or, we add symbolic links from `HOME` to the new location for the default group)",
+      "revId": "be9f6cb1e10c62cc43fe9fd00b52e4bc7277c672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
