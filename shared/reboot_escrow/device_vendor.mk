@@ -23,4 +23,4 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.rebootescrow.device=/dev/block/pmem0
 
 PRODUCT_PACKAGES += \
-    com.android.hardware.rebootescrow
+    android.hardware.rebootescrow-service.default
