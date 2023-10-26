@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff28ec7_055e5c71",
+        "filename": "host/commands/run_cvd/launch/casimir_control_server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-26T07:00:43Z",
+      "side": 1,
+      "message": "`-grpc_uds_path`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "b2aeb1d8f7dfd47780032e00525ff1976ce45557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55323dd4_c8134245",
+        "filename": "host/commands/run_cvd/launch/casimir_control_server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-26T07:00:43Z",
+      "side": 1,
+      "message": "nit; cody seems to avoid using CommandSource. See: aosp/2773046 and aosp/2795879 for examples.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "b2aeb1d8f7dfd47780032e00525ff1976ce45557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
