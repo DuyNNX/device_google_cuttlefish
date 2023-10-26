@@ -33,6 +33,9 @@
 #include <sstream>
 #include <vector>
 
+#include <chrono>
+#include <thread>
+
 #include <android-base/file.h>
 #include <android-base/logging.h>
 
@@ -135,10 +138,12 @@ bool FileInstance::CopyFrom(FileInstance& in, size_t length) {
     }
 
     ssize_t num_read = in.Read(buffer.data(), std::min(buffer.size(), length));
+    LOG(DEBUG) << "read" << num_read;
     if (num_read <= 0) {
       return false;
     }
     length -= num_read;
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
 
     ssize_t written = 0;
     do {
@@ -149,6 +154,7 @@ bool FileInstance::CopyFrom(FileInstance& in, size_t length) {
         // The caller will have to log an appropriate message.
         return false;
       }
+      LOG(DEBUG) << "write" << res;
       written += res;
     } while(written < num_read);
   }
