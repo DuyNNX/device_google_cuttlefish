@@ -103,8 +103,14 @@ message InstanceGroupInfo {
   repeated string home_directories = 3;
 }
 
+message InternalStatusInfo {
+  // serialized json
+  string serialized_status_info = 1;
+}
+
 message CommandResponse {
   oneof response_report {
     InstanceGroupInfo instance_group_info = 1;
+    InternalStatusInfo status_info = 2;
   }
 }
