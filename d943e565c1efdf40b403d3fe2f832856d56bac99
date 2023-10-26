@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75d30bb_b39526aa",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-10-26T00:55:05Z",
+      "side": 1,
+      "message": "What exactly is the impact of this flag?",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 18
+      },
+      "revId": "d943e565c1efdf40b403d3fe2f832856d56bac99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
