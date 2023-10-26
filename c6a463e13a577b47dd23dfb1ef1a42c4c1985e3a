@@ -171,6 +171,40 @@
       "message": "I wonder if we should fallback to [`kAndroidSoongHostOut`](https://cs.android.com/android/platform/superproject/main/+/dda7e9726c7259385e3cb0a0decef146fa912eef:device/google/cuttlefish/host/commands/cvd/common_utils.h;l\u003d64;drc\u003ddda7e9726c7259385e3cb0a0decef146fa912eef) for better compatibility with older builds?  When this value is empty.",
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91687a98_25004742",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T21:58:48Z",
+      "side": 1,
+      "message": "I think we want to conditionally delete this environment variable based on the existence of the `default_build` field.\n\nIf we do not remove it when that field does not exist, then users could have a config with a first instance local build and not have to specify a filepath.\n\nThat would also enable us to have a new local test config that worked without any setup by the user (provided they are in a `lunch` environment after a successful build).",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68638fa7_5a0e5146",
+        "filename": "host/cvd_test_configs/local_mixed_1.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T21:58:48Z",
+      "side": 1,
+      "message": "Since these local configs all require some work by the user for them to work, can we put all 4 of these in a directory named something like `local` with a `README` that includes step-by-step instructions from what you have in the `Test` section of the commit message?",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
