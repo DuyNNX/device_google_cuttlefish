@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71a3e7ff_6eea4b10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-26T17:33:39Z",
+      "side": 1,
+      "message": "The commit message might be misleading. What happened is that another team was using the `launch_cvd` commands in an not-officially-supported way. Thus, the purpose of this CL is to flip the default value of `--disable_default_group`, not surprising TreeHuggers and other developers, I think. The command in \"Test\" is not officially supported; they are sharing the same `HOME`. The second run will overwrite whatever the group-wide stuffs. @schuffelen@google.com verbally confirmed months ago that we do not intend to allow `HOME` shared by multiple instance groups.",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "235f11fa_5194d77b",
         "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
         "patchSetId": 4
