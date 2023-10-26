@@ -446,7 +446,10 @@ PRODUCT_COPY_FILES += \
 #
 # Non-secure implementation of AuthGraph HAL for compliance.
 #
-PRODUCT_PACKAGES += android.hardware.security.authgraph-service.nonsecure
+ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
+PRODUCT_PACKAGES += \
+    android.hardware.security.authgraph-service.nonsecure
+endif
 
 #
 # Power and PowerStats HALs
