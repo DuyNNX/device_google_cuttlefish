@@ -36,6 +36,7 @@ struct RunWithManagedIoParam {
 };
 
 struct RunOutput { // a better name please
+  siginfo_t siginfo;
   std::string stdout_;
   std::string stderr_;
 };
