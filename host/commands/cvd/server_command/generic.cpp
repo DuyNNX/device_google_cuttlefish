@@ -117,8 +117,6 @@ CvdGenericCommandHandler::CvdGenericCommandHandler(
       host_tool_target_manager_(host_tool_target_manager),
       command_to_binary_map_{{"host_bugreport", kHostBugreportBin},
                              {"cvd_host_bugreport", kHostBugreportBin},
-                             {"status", kHostToolIndirect},
-                             {"cvd_status", kHostToolIndirect},
                              {"stop", kHostToolIndirect},
                              {"stop_cvd", kHostToolIndirect},
                              {"clear", kClearBin},
