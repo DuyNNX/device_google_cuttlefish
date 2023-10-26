@@ -20,19 +20,21 @@
 
 #include <functional>
 #include <mutex>
+#include <thread>
 
 #include <android-base/file.h>
 #include <android-base/scopeguard.h>
 #include <android-base/strings.h>
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "cvd_server.pb.h"
-#include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/instance_manager.h"
 #include "host/commands/cvd/selector/selector_constants.h"
@@ -87,6 +89,21 @@ class CvdStatusCommandHandler : public CvdServerHandler {
 
   Result<bool> IsInstanceStatus(cvd_common::Args selector_args_copy,
                                 const cvd_common::Envs& envs) const;
+  Result<SharedFD> RedirectStdoutFile();
+  bool IsInternal(const std::string& subcmd) const {
+    return subcmd == kInternalStatus;
+  }
+  Result<cvd::Response> AddJsonToResponse(cvd::Response& response,
+                                          const std::string& serialized_json) {
+    cvd::Response new_response = std::move(response);
+    auto& command_response = *(new_response.mutable_command_response());
+    auto* status_info = command_response.mutable_status_info();
+    CF_EXPECT(status_info != nullptr);
+    status_info->set_serialized_status_info(serialized_json);
+    return new_response;
+  }
+
+  static constexpr char kInternalStatus[] = "INTERNAL_status";
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   HostToolTargetManager& host_tool_target_manager_;
@@ -116,13 +133,21 @@ Result<bool> CvdStatusCommandHandler::IsInstanceStatus(
   return false;
 }
 
+Result<SharedFD> CvdStatusCommandHandler::RedirectStdoutFile() {
+  std::stringstream mem_fd_name;
+  mem_fd_name << "cvd.status." << std::this_thread::get_id();
+  SharedFD stdout_fd = SharedFD::MemfdCreate(mem_fd_name.str());
+  CF_EXPECT(stdout_fd->IsOpen());
+  return stdout_fd;
+}
+
 CvdStatusCommandHandler::CvdStatusCommandHandler(
     InstanceManager& instance_manager, SubprocessWaiter& subprocess_waiter,
     HostToolTargetManager& host_tool_target_manager)
     : instance_manager_(instance_manager),
       subprocess_waiter_(subprocess_waiter),
       host_tool_target_manager_(host_tool_target_manager),
-      supported_subcmds_{"status", "cvd_status"},
+      supported_subcmds_{"status", "cvd_status", kInternalStatus},
       selector_flags_{selector::SelectorFlags::New()} {}
 
 Result<bool> CvdStatusCommandHandler::CanHandle(
@@ -145,18 +170,18 @@ Result<cvd::Response> CvdStatusCommandHandler::Handle(
   CF_EXPECT(CanHandle(request));
   CF_EXPECT(request.Credentials() != std::nullopt);
 
-  cvd::Response response;
-  response.mutable_command_response();
-
   auto precondition_verified = VerifyPrecondition(request);
   if (!precondition_verified.ok()) {
+    cvd::Response response;
+    response.mutable_command_response();
     response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
     response.mutable_status()->set_message(
         precondition_verified.error().Message());
     return response;
   }
   auto [invocation_info, group_opt] = CF_EXPECT(ExtractInfo(request));
-
+  const bool is_internal_status = IsInternal(invocation_info.command);
+  SharedFD redirect_fd_if_internal = CF_EXPECT(RedirectStdoutFile());
   ConstructCommandParam construct_cmd_param{
       .bin_path = invocation_info.bin_path,
       .home = invocation_info.home,
@@ -165,7 +190,7 @@ Result<cvd::Response> CvdStatusCommandHandler::Handle(
       .working_dir = request.Message().command_request().working_directory(),
       .command_name = invocation_info.bin,
       .in = request.In(),
-      .out = request.Out(),
+      .out = (is_internal_status ? redirect_fd_if_internal : request.Out()),
       .err = request.Err()};
   Command command = CF_EXPECT(ConstructCommand(construct_cmd_param));
 
@@ -176,14 +201,33 @@ Result<cvd::Response> CvdStatusCommandHandler::Handle(
   CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
 
   interrupt_lock.unlock();
-
   auto infop = CF_EXPECT(subprocess_waiter_.Wait());
 
-  return ResponseFromSiginfo(infop);
+  auto response = ResponseFromSiginfo(infop);
+  if (is_internal_status) {
+    std::string serialized_json;
+    CF_EXPECT(redirect_fd_if_internal->IsOpen());
+    CF_EXPECT_EQ(redirect_fd_if_internal->LSeek(0, SEEK_SET), 0);
+    CF_EXPECT_EQ(ReadAll(redirect_fd_if_internal, &serialized_json),
+                 serialized_json.size());
+    response =
+        std::move(CF_EXPECT(AddJsonToResponse(response, serialized_json)));
+  }
+  return response;
 }
 
 std::vector<std::string> CvdStatusCommandHandler::CmdList() const {
-  return supported_subcmds_;
+  std::vector<std::string> supported_user_subcmds;
+  using SizeType = decltype(supported_subcmds_.size());
+  supported_user_subcmds.reserve(
+      std::max<SizeType>(supported_subcmds_.size() - 1, 0));
+  for (const auto& subcmd : supported_subcmds_) {
+    if (IsInternal(subcmd)) {
+      continue;
+    }
+    supported_user_subcmds.push_back(subcmd);
+  }
+  return supported_user_subcmds;
 }
 
 Result<CvdStatusCommandHandler::BinPathInfo>
