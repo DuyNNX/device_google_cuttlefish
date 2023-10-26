@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235f11fa_5194d77b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-26T17:30:15Z",
+      "side": 1,
+      "message": "The purpose of the changes in this file is to not surprise Treehugger and others. The change in the other file is for the Auto team, I guess. Given that, it will still surprise TreeHugger and/or others partially because the change is only being applied to `aosp/main` and afterwards and not being backported. `launch_cvd` to `cvd` changes as far as I understand is for all the branches. Please correct me if I am wrong. I think this should be backported to all the supported branches without changing the selector flag\u0027s default value, and then we should change the default value in a different CL. Or, this logic should be done at once in the `cvd` server. \n\nAnd, another potential issue here is we are applying this not only to instance-specific directories and files but also group-wide directories (e.g. `cuttlefish`). \nThey were not to create two instances groups under one `HOME` even though it happened to work before. Otherwise, it could mean group-wide informations (e.g. the new environment stuff, some Cuttlefish configuration across instances within the group, etc) could be potentially simply overwritten. Given that, creating symbolic links to some group-wide directories and/or files might not make sense. \n\nBesides, I think the right thing we should do is to create symbolic links for the default group only. The only reason that I suggested that we create those links for all the instance groups (for only instance-specific directories and files) was that I thought it might be too much work for the developer (supposedly @weihsu@google.com) to implement the desired solution in the tightly given amount of time. \n\nIn `creation_analyzer`, there is a field that tells whether the instance group is a default group or not. We just aren\u0027t returning it to the caller. I guess the right way might be to make it returned, and have `cvd start` handler create the symbolic links. In this case, it would be okay to create symbolic links to group-wide directories and files.\n\nAnother thing to be considered is that we support different versions of Android (perhaps from `Android11`) and the runtime directory structure has been slightly changed. That\u0027s why I guess we have those lines above. If we are not to backport this CL or so to every single supported branches, it should be `cvd` and it\u0027s hard for `cvd` to know which branch. Thus, I guess either `cvd` server should traverse and examines the runtime directory. (I guess there should be other solutions but we should consider that we support old branches and builds.)",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3af663_3ed81706",
+        "filename": "host/commands/cvd/selector/selector_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-26T17:30:15Z",
+      "side": 1,
+      "message": "I think this should be a separate CL, which comes after the symbolic link changes. At the moment, `acloud` is the only client to this flag besides some `cvd` handlers. Thus, if we turn this on, that means we don\u0027t need this flag any more. I\u0027d suggest that we entirely remove this flag in the fourth CL -- the third CL should be remove the use of this flag from `acloud` and `cvd`.",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
