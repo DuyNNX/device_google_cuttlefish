@@ -18,6 +18,7 @@
 
 #include <atomic>
 #include <mutex>
+#include <thread>
 
 #include <android-base/file.h>
 #include <android-base/strings.h>
@@ -26,6 +27,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
+#include "common/libs/utils/environment.h"
 #include "common/libs/utils/result.h"
 #include "cvd_server.pb.h"
 #include "host/commands/cvd/acloud/converter.h"
@@ -109,6 +111,8 @@ class AcloudCommand : public CvdServerHandler {
   Result<cvd::Response> HandleLocal(const ConvertedAcloudCreateCommand& command,
                                     const RequestWithStdio& request);
   Result<cvd::Response> HandleRemote(const RequestWithStdio& request);
+  Result<void> RunAcloudConnect(const RequestWithStdio& request,
+                                const std::string& hostname);
 
   CommandSequenceExecutor& executor_;
   std::mutex interrupt_mutex_;
@@ -234,6 +238,7 @@ Result<cvd::Response> AcloudCommand::HandleLocal(
 
 Result<cvd::Response> AcloudCommand::HandleRemote(
     const RequestWithStdio& request) {
+  bool lock_released = false;
   std::unique_lock interrupt_lock(interrupt_mutex_);
   CF_EXPECT(!interrupted_, "Interrupted");
   CF_EXPECT(
@@ -248,6 +253,53 @@ Result<cvd::Response> AcloudCommand::HandleRemote(
   for (auto a : args) {
     cmd.AddParameter(a);
   }
+  // Do not perform ADB connection with `cvdr` until acloud CLI is fully
+  // deprecated.
+  if (args[0] == "create") {
+    cmd.AddParameter("--auto_connect=false");
+  }
+  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, request.In());
+  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.Err());
+  auto cb_unlock = [&lock_released, &interrupt_lock](void) -> Result<void> {
+    if (!lock_released) {
+      interrupt_lock.unlock();
+      lock_released = true;
+    }
+    return {};
+  };
+  RunWithManagedIoParam params{
+      .cmd_ = std::move(cmd),
+      .redirect_stdout_ = true,
+      .redirect_stderr_ = false,
+      .stdin_ = nullptr,
+      .callback_ = cb_unlock,
+  };
+  RunOutput output =
+      CF_EXPECT(waiter_.RunWithManagedStdioInterruptable(params));
+  WriteAll(request.Out(), output.stdout_);
+  if (args[0] == "create" && output.siginfo.si_status == EXIT_SUCCESS) {
+    std::string hostname = output.stdout_.substr(0, output.stdout_.find(" "));
+    CF_EXPECT(RunAcloudConnect(request, hostname));
+  }
+  cvd::Response response;
+  response.mutable_command_response();
+  return response;
+}
+
+Result<void> AcloudCommand::RunAcloudConnect(const RequestWithStdio& request,
+                                             const std::string& hostname) {
+  std::unique_lock interrupt_lock(interrupt_mutex_);
+  CF_EXPECT(!interrupted_, "Interrupted");
+  auto build_top = StringFromEnv("ANDROID_BUILD_TOP", "");
+  CF_EXPECT(
+      build_top != "",
+      "Missing ANDROID_BUILD_TOP environment variable. Please run `source "
+      "build/envsetup.sh`");
+  Command cmd =
+      Command(build_top + "/prebuilts/asuite/acloud/linux-x86/acloud");
+  cmd.AddParameter("reconnect");
+  cmd.AddParameter("--instance-names");
+  cmd.AddParameter(hostname);
   cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, request.In());
   cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request.Out());
   cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.Err());
@@ -257,9 +309,7 @@ Result<cvd::Response> AcloudCommand::HandleRemote(
   // Allows the waiter_ to be interrupted if there's an interrupt.
   interrupt_lock.unlock();
   CF_EXPECT(waiter_.Wait());
-  cvd::Response response;
-  response.mutable_command_response();
-  return response;
+  return {};
 }
 
 fruit::Component<fruit::Required<CommandSequenceExecutor>>

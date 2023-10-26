@@ -137,8 +137,10 @@ Result<RunOutput> SubprocessWaiter::RunWithManagedStdioInterruptable(
     Command forceDelete = std::move(cmd);
   }
 
-  param.callback_();
-  CF_EXPECT(this->Wait());
+  if (param.callback_ != nullptr) {
+    param.callback_();
+  }
+  output.siginfo = CF_EXPECT(this->Wait());
   for (auto& thread : threads_) {
     if (thread->joinable()) {
       thread->join();
