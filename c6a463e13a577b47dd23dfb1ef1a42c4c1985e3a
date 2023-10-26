@@ -16,6 +16,161 @@
       "message": "I made a full pass on all requirements we discussed after initial review. PTAL, thanks.",
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc374636_3e5de6f8",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "I believe this could be replaced with `return GetValues\u003cstd::string\u003e(root[\"instances\"], {\"disk\", \"default\"_build\"});`\n\nWe have [some helpers](https://cs.android.com/android/platform/superproject/main/+/980cabbb7f825f62d0625be9b686931e4d5515dc:device/google/cuttlefish/common/libs/utils/json.h;l\u003d47;drc\u003d980cabbb7f825f62d0625be9b686931e4d5515dc) for a few common patterns we were running into with the JSON parsing.  I do really like having this config parsing encapsulated from the `load_configs` code, though",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 34
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c39ec02_1df098a1",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "We only ever use the first value and in the near future (post aosp/2798372) there will only be a single value.  I think it makes more sense to return an optional string.\n\nThen we are passing around only the exact value we need and the conditional checking if the host package has been set in the config on line 309 can be simply \"do we have a value from the config\".",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 25
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d6ae78_f0104dcc",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "We should verify the length of the `system_image_path_configs` variable.\n\nProbably something like a `CF_EXPECT_EQ(system_image_path_configs.length(), num_instances, \"\u003cerror message\u003e\")`\n\n[`CF_EXPECT_EQ reference`](https://cs.android.com/android/platform/superproject/main/+/dac09523ed2b76a59917d1d193baf43e6f64adb6:device/google/cuttlefish/common/libs/utils/result.h;l\u003d631;drc\u003ddac09523ed2b76a59917d1d193baf43e6f64adb6)",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 73
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c1e117_ed8edfd4",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "Do you use `rfind` because you are trying to avoid surfacing potential `@` characters in local filepaths?\n\nI think we should be searching for the whole prefix using `kFetchPrefix` from `fetch_cvd_parser`.  Both to keep that constant as the canonical source of truth for identifying local strings (so if we update it we do not have to update multiple locations) and to remove the chance.\n\n[`android::base::StartsWith`](https://cs.android.com/android/platform/superproject/main/+/c4aa2c3d69d1943ae73afd8510756c1005fa0fdc:system/libbase/include/android-base/strings.h;l\u003d118;drc\u003dc4aa2c3d69d1943ae73afd8510756c1005fa0fdc) might be useful.",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebc1a6c_b717c59d",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "NIT: do not omit curly braces or newlines\nhttps://google.github.io/styleguide/cppguide.html#Formatting_Looping_Branching",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462813e3_4b64b042",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "~NIT: `if (!system_host_path_configs.front().empty())` and we should `CF_EXPECT` that this is not empty.~\n\nMaybe keep in mind for the future, but ignore this suggestion.  See the comment above on `GetConfiguredSystemHostPaths`.",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c833d6cf_9d212a55",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-26T18:09:30Z",
+      "side": 1,
+      "message": "I wonder if we should fallback to [`kAndroidSoongHostOut`](https://cs.android.com/android/platform/superproject/main/+/dda7e9726c7259385e3cb0a0decef146fa912eef:device/google/cuttlefish/host/commands/cvd/common_utils.h;l\u003d64;drc\u003ddda7e9726c7259385e3cb0a0decef146fa912eef) for better compatibility with older builds?  When this value is empty.",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
