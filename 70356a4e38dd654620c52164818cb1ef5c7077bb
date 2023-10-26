@@ -286,6 +286,24 @@
       "parentUuid": "fa10fb32_7d243c8d",
       "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841ec5bd_92f19c04",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-26T04:14:51Z",
+      "side": 1,
+      "message": "Added in cuttlefish_config.",
+      "parentUuid": "24f058d1_52baa99c",
+      "revId": "70356a4e38dd654620c52164818cb1ef5c7077bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

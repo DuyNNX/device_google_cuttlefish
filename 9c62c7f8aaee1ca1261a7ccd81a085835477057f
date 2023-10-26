@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c839ffe1_29e703a9",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-26T04:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318e6dc5_6e57c75f",
+      "revId": "9c62c7f8aaee1ca1261a7ccd81a085835477057f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b94cfd4_9f6fdc39",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "By the way, thank you for the code contribution!",
       "parentUuid": "4b94cfd4_9f6fdc39",
+      "revId": "9c62c7f8aaee1ca1261a7ccd81a085835477057f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba19e6c8_ca47037c",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-10-26T04:14:51Z",
+      "side": 1,
+      "message": "Done - I had some typo that confused me in terms of style, thanks for pointing that out!",
+      "parentUuid": "e5b24558_1761b4cd",
       "revId": "9c62c7f8aaee1ca1261a7ccd81a085835477057f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
