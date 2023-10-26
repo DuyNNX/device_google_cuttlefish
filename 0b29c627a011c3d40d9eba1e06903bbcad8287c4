@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c10c2ed_872e33c5",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-26T18:30:52Z",
+      "side": 1,
+      "message": "Add something like \"run `cvdr --help` to get started\". Ideally we would have a go/cvdr link to user documentation, but --help will have to do for now.",
+      "revId": "0b29c627a011c3d40d9eba1e06903bbcad8287c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
