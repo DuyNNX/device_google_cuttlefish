@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1429e231_b8326b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-10-26T05:29:10Z",
+      "side": 1,
+      "message": "Bypass presubmit as discussed from b/307214977",
+      "revId": "d943e565c1efdf40b403d3fe2f832856d56bac99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75d30bb_b39526aa",
