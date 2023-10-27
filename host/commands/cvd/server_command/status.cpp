@@ -98,7 +98,7 @@ class CvdStatusCommandHandler : public CvdServerHandler {
     status_info->set_serialized_status_info(serialzed_json);
     return new_response;
   }
-  static constexpr char kInternalStatus[] = "INTERNAL_status";
+
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   HostToolTargetManager& host_tool_target_manager_;
