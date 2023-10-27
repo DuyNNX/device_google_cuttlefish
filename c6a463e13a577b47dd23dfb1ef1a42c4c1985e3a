@@ -205,6 +205,24 @@
       "message": "Since these local configs all require some work by the user for them to work, can we put all 4 of these in a directory named something like `local` with a `README` that includes step-by-step instructions from what you have in the `Test` section of the commit message?",
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440e9ad3_c86b3219",
+        "filename": "host/cvd_test_configs/local_mixed_1.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T18:34:37Z",
+      "side": 1,
+      "message": "or we could add a command that becomes available after the user runs `lunch` that generates the JSON spec for one instance based on the user\u0027s environment. Then the instructions only tell the user to run it and copy its output to the file. I think this would be especially beneficial since it avoids having to include examples and doesn\u0027t ask the user to copy those large files before running.",
+      "parentUuid": "68638fa7_5a0e5146",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
