@@ -484,4 +484,17 @@ Result<InstanceManager::LocalInstanceGroup> InstanceManager::FindGroup(
   return *(output.begin());
 }
 
+Result<std::vector<InstanceManager::LocalInstanceGroup>>
+InstanceManager::AllGroups(const uid_t uid) const {
+  std::lock_guard lock(instance_db_mutex_);
+  const auto& db = instance_dbs_.at(uid);
+  const auto& instance_groups = db.InstanceGroups();
+  std::vector<InstanceManager::LocalInstanceGroup> copied_groups;
+  copied_groups.reserve(instance_groups.size());
+  for (const auto& group : instance_groups) {
+    copied_groups.push_back(*group);
+  }
+  return copied_groups;
+}
+
 }  // namespace cuttlefish
