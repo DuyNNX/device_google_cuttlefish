@@ -338,6 +338,7 @@ CvdStatusCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
       cmd_args.push_back("--all_instances");
     }
   }
+
   CommandInvocationInfo result = {.command = subcmd,
                                   .bin = bin,
                                   .bin_path = bin_path,
