@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82125e2a_0a36a0d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-10-27T22:07:26Z",
+      "side": 1,
+      "message": "This is our discussion, The test commands will be allowed if these conditions meet:\n 1. The symbolic link creation\n 2. Flipping the default value of the selector flag\n 3. Making launch_cvd a symbolic link to cvd again",
+      "parentUuid": "71a3e7ff_6eea4b10",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "235f11fa_5194d77b",
         "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-26T17:30:15Z",
       "side": 1,
       "message": "The purpose of the changes in this file is to not surprise Treehugger and others. The change in the other file is for the Auto team, I guess. Given that, it will still surprise TreeHugger and/or others partially because the change is only being applied to `aosp/main` and afterwards and not being backported. `launch_cvd` to `cvd` changes as far as I understand is for all the branches. Please correct me if I am wrong. I think this should be backported to all the supported branches without changing the selector flag\u0027s default value, and then we should change the default value in a different CL. Or, this logic should be done at once in the `cvd` server. \n\nAnd, another potential issue here is we are applying this not only to instance-specific directories and files but also group-wide directories (e.g. `cuttlefish`). \nThey were not to create two instances groups under one `HOME` even though it happened to work before. Otherwise, it could mean group-wide informations (e.g. the new environment stuff, some Cuttlefish configuration across instances within the group, etc) could be potentially simply overwritten. Given that, creating symbolic links to some group-wide directories and/or files might not make sense. \n\nBesides, I think the right thing we should do is to create symbolic links for the default group only. The only reason that I suggested that we create those links for all the instance groups (for only instance-specific directories and files) was that I thought it might be too much work for the developer (supposedly @weihsu@google.com) to implement the desired solution in the tightly given amount of time. \n\nIn `creation_analyzer`, there is a field that tells whether the instance group is a default group or not. We just aren\u0027t returning it to the caller. I guess the right way might be to make it returned, and have `cvd start` handler create the symbolic links. In this case, it would be okay to create symbolic links to group-wide directories and files.\n\nAnother thing to be considered is that we support different versions of Android (perhaps from `Android11`) and the runtime directory structure has been slightly changed. That\u0027s why I guess we have those lines above. If we are not to backport this CL or so to every single supported branches, it should be `cvd` and it\u0027s hard for `cvd` to know which branch. Thus, I guess either `cvd` server should traverse and examines the runtime directory. (I guess there should be other solutions but we should consider that we support old branches and builds.)",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27eb0d0f_6c503501",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-10-27T22:07:26Z",
+      "side": 1,
+      "message": "As we discussed, we need couple of changes and CLs as list below:\n1. move codes from assemble_cvd to cvd start handler.\n2. backport cvd to previous/old branches.\n3. instead of flipping disable_default_group default value, we will complete remove this flag because it will be always true then.\n\n4. For backward compatible, the symlinks will be created in SystemWideUserHome, pointing to each cvd runtime directory. For example:\ncuttlefish_runtime.1 -\u003e /tmp/700096/cvd_1/cuttlefish/instances/cvd-1/\ncuttlefish_runtime.2 -\u003e /tmp/700096/cvd_2/cuttlefish/instances/cvd-2/\n\nThe tricky part are these 3 symblinks: cuttlefish, cuttlefish_assembly,  .cuttlefish_config.json. These symblinks will always point to the last launched instance. For example:\n.cuttlefish_config.json -\u003e /tmp/700096/cvd_2/cuttlefish/assembly/cuttlefish_config.json\ncuttlefish_assembly -\u003e /tmp/700096/cvd_2/cuttlefish/assembly//\ncuttlefish -\u003e /tmp/700096/cvd_2/cuttlefish//",
+      "parentUuid": "235f11fa_5194d77b",
       "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
