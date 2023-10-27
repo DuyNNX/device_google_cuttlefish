@@ -121,9 +121,8 @@ class LoadConfigsCommand : public CvdServerHandler {
         load_directories.host_package_directory;
     (*launch_cmd.mutable_env())[kAndroidSoongHostOut] =
         load_directories.host_package_directory;
-    if (Contains(*launch_cmd.mutable_env(), kAndroidProductOut)) {
-      (*launch_cmd.mutable_env()).erase(kAndroidProductOut);
-    }
+    (*launch_cmd.mutable_env())[kAndroidProductOut] =
+        load_directories.launch_artifacts_directory;
 
     /* cvd load will always create instances in daemon mode (to be independent
      of terminal) and will enable reporting automatically (to run automatically
