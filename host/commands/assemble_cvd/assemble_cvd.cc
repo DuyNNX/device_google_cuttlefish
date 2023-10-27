@@ -152,6 +152,7 @@ Result<void> CreateLegacySymlinks(
     CF_EXPECT(RemoveFile(legacy_instance_path),
               "Failed to remove instance_dir symlink " << legacy_instance_path);
   }
+
   if (symlink(instance.instance_dir().c_str(), legacy_instance_path.c_str())) {
     return CF_ERRNO("symlink(\"" << instance.instance_dir() << "\", \""
                                  << legacy_instance_path << "\") failed");

@@ -85,7 +85,7 @@ class SelectorFlags {
   SelectorFlags() {
     flags_.EnrollFlag(GroupNameFlag(kGroupName));
     flags_.EnrollFlag(InstanceNameFlag(kInstanceName));
-    flags_.EnrollFlag(DisableDefaultGroupFlag(kDisableDefaultGroup, false));
+    flags_.EnrollFlag(DisableDefaultGroupFlag(kDisableDefaultGroup, true));
     flags_.EnrollFlag(AcquireFileLockFlag(kAcquireFileLock, true));
     flags_.EnrollFlag(VerbosityFlag(kVerbosity));
   }
