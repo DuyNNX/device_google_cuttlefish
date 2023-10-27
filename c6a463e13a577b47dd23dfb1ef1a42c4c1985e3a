@@ -159,6 +159,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc107298_0f814d2b",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-27T21:22:21Z",
+      "side": 1,
+      "message": "I agree that we should export a function from `fetch_cvd_parser` to handle this, that way we do not need to change the code later if it changes and this code does not care about the internals.\n\nYes, `@ab/` is technically Android Build API specific, but given that users can swap out the base url for the fetching I would argue that the current meaning of the `@ab/` prefix is to signal \"fetch resources using the Android Build API contract\".  \n\nMy concern is that checking for the existence of `@` is potentially prone to error, because that is a legal character that could be used in directory/file names.  I felt that we needed a stronger check, which is why I suggested looking for the full prefix.  The input build strings and the HTTP requests we send are entirely AB-specific.  If we ended up supporting another artifacts source later we are going to have to change or write so much code that updating an `IsLocalBuild` function would be a drop in the bucket and easy to update.  \n\nAlso, if we just check for the `@` character we now have two code locations that separately specify the expected format.  I would rather reference the constant because then we cannot miss this detail if we later decide we want the prefix to be `?ab`, or whatever else, instead.\n\n\nAll of that said, we could also go the route you suggested previously and enforce absolute paths.  Then we simply look for a `/` at the start of the path.  Either way we should make it a helper function and spare this code knowledge implementation details.",
+      "parentUuid": "1061f84b_d7bae804",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d518ef5b_083aecf2",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 10
