@@ -16,6 +16,24 @@
       "message": "Let me fix this with aosp/2806073. We can revert this if the fix fails (which seems not when I tested with ABTD).",
       "revId": "c0d72beb6d7f5a4eb98d76a48947b0e1690b6445",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63aff73_93315dd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-10-27T00:45:38Z",
+      "side": 1,
+      "message": "b/307902290 is a test breakage. Reverts are preferred over forward fixes. please revert first and take your time developing a proper fix afterwards.",
+      "parentUuid": "8528403c_99dd500b",
+      "revId": "c0d72beb6d7f5a4eb98d76a48947b0e1690b6445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
