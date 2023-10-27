@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eeec92c8_159d9f3d",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T19:11:42Z",
+      "side": 1,
+      "message": "nit: `system_image_path` means path to the system image, while `system_image_directory` is the directory containing the system image. In this context I believe `system_image_directories` is a more accurate name, since system is not the only image to be taken used from there.",
+      "range": {
+        "startLine": 288,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 45
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8d6ae78_f0104dcc",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 10
@@ -112,6 +135,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1061f84b_d7bae804",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T19:11:42Z",
+      "side": 1,
+      "message": "I agree with the general idea of this comment, but `kFetchPrefix` applies to the android build api only, right?\nHow about, we add a `IsLocalBuild` function in the same file as the constant, and make the function just check that the path doesn\u0027t start with `@`?.",
+      "parentUuid": "43c1e117_ed8edfd4",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d518ef5b_083aecf2",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T19:11:42Z",
+      "side": 1,
+      "message": "Instead of using different image paths, could we simply simlink the images into the `.../artifacts/\u003cn\u003e/` directory at fetch time?\nThat would leave this function (mostly) unchanged, and handle all the build target properties in the same place (namely at fetch time).\nAn added benefit is that after running I could look into `/tmp/cvd/\u003cuid\u003e/\u003ctarget\u003e/artifacts/\u003cn\u003e` and easily determine what images were used for each device.",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 59
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eebc1a6c_b717c59d",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 10
@@ -135,6 +205,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de44ba75_23c024a6",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T19:11:42Z",
+      "side": 1,
+      "message": "nit: this line is common to both branches of the `if`, it could be outside.",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "462813e3_4b64b042",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 10
@@ -151,6 +238,29 @@
         "startChar": 6,
         "endLine": 309,
         "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9496df_3b8fe7b8",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T19:11:42Z",
+      "side": 1,
+      "message": "Don\u0027t use environment variables.\n\nThe point of having environment spec files is to be able to reproduce the same setup with a single command execution.\n\nAlso, depending on environment variables could cause the same invocation to behave differently for the user without notice.\n\nGiven that we\u0027re moving the host path to a non-instance property in the near future I suggest to simply fail the invocation if the first instance is local and doesn\u0027t have a host configured.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 53
       },
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
