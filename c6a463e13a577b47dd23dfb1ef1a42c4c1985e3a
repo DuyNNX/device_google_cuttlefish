@@ -285,6 +285,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28a13f7f_7132ca06",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T21:10:10Z",
+      "side": 1,
+      "message": "Won\u0027t this abort if the variable is not in the environment? That would basically prevent `cvd` from being run outside of android source tree.",
+      "range": {
+        "startLine": 100,
+        "startChar": 51,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91687a98_25004742",
         "filename": "host/commands/cvd/server_command/load_configs.cpp",
         "patchSetId": 10
@@ -296,6 +319,29 @@
       "writtenOn": "2023-10-26T21:58:48Z",
       "side": 1,
       "message": "I think we want to conditionally delete this environment variable based on the existence of the `default_build` field.\n\nIf we do not remove it when that field does not exist, then users could have a config with a first instance local build and not have to specify a filepath.\n\nThat would also enable us to have a new local test config that worked without any setup by the user (provided they are in a `lunch` environment after a successful build).",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa513530_df3aec4d",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-27T21:10:10Z",
+      "side": 1,
+      "message": "we use `clang-format` with the \"google\" config to format c++ files.\n\nIf your IDE supports applying it to a selection only I\u0027d suggest you do that to avoid creating a bunch a new changes unnecessarily.",
+      "range": {
+        "startLine": 156,
+        "startChar": 25,
+        "endLine": 156,
+        "endChar": 26
+      },
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
