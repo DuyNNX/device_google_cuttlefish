@@ -103,7 +103,6 @@ class CvdStatusCommandHandler : public CvdServerHandler {
     return new_response;
   }
 
-  static constexpr char kInternalStatus[] = "INTERNAL_status";
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   HostToolTargetManager& host_tool_target_manager_;
@@ -319,7 +318,6 @@ CvdStatusCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
   auto home = instance_group.HomeDir();
   auto bin = CF_EXPECT(GetBin(android_host_out));
   auto bin_path = ConcatToString(android_host_out, "/bin/", bin);
-
   // add instance_name=<internal_name>
   if (instance_status_intended) {
     // note that only inside instance_manager_, the data structures are

@@ -24,6 +24,7 @@
 
 namespace cuttlefish {
 
+inline constexpr char kInternalStatus[] = "INTERNAL_status";
 fruit::Component<
     fruit::Required<InstanceManager, SubprocessWaiter, HostToolTargetManager>>
 CvdStatusCommandComponent();
