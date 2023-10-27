@@ -36,6 +36,7 @@ struct LoadDirectories {
   std::string target_directory;
   std::vector<std::string> target_subdirectories;
   std::string launch_home_directory;
+  std::string launch_artifacts_directory;
   std::string host_package_directory;
   std::string system_image_directory_flag;
 };
