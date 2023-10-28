@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a6a7ea_a8de4419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2023-10-28T00:13:20Z",
+      "side": 1,
+      "message": "I have added this CL based on https://source.android.com/docs/core/architecture/aidl/stable-aidl#flag-based-development.\nI will merge it with the parent CL if this looks fine. Thanks!",
+      "revId": "f24d8f45213cb61a8973cb89435a6b6506cd4da8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
