@@ -614,4 +614,8 @@ PRODUCT_PACKAGES += \
     ot-ctl
 endif # RELEASE_AIDL_USE_UNFROZEN
 
+# TODO(b/307214977) Temporarily enable on vendor VNDK to avoid incremental OTA test failure while deprecating VNDK
+PRODUCT_PACKAGES += \
+    com.android.vndk.current.on_vendor
+
 PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
