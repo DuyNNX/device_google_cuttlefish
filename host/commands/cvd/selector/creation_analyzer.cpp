@@ -191,9 +191,6 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal() {
   // In this case, the user may expect the instance id to be 1+
   using ReservationSet = UniqueResourceAllocator<unsigned>::ReservationSet;
   std::optional<ReservationSet> allocated_ids_opt;
-  if (selector_options_parser_.IsMaybeDefaultGroup()) {
-    allocated_ids_opt = unique_id_allocator->TakeRange(1, 1 + n_instances);
-  }
   if (!allocated_ids_opt) {
     allocated_ids_opt =
         unique_id_allocator->UniqueConsecutiveItems(n_instances);
@@ -345,17 +342,6 @@ Result<std::string> CreationAnalyzer::AnalyzeGroupName(
     ids.push_back(per_instance_info.instance_id_);
   }
   std::string base_name = GenDefaultGroupName();
-  if (selector_options_parser_.IsMaybeDefaultGroup()) {
-    /*
-     * this base_name might be already taken. In that case, the user's
-     * request should fail in the InstanceDatabase
-     */
-    auto groups =
-        CF_EXPECT(instance_database_.FindGroups({kGroupNameField, base_name}));
-    CF_EXPECT(groups.empty(), "The default instance group name, \""
-                                  << base_name << "\" has been already taken.");
-    return base_name;
-  }
 
   /* We cannot return simply "cvd" as we do not want duplication in the group
    * name across the instance groups owned by the user. Note that the set of ids
@@ -372,14 +358,6 @@ Result<std::string> CreationAnalyzer::AnalyzeHome() const {
   auto system_wide_home = CF_EXPECT(SystemWideUserHome(credential_.uid));
   if (Contains(envs_, "HOME") && envs_.at("HOME") != system_wide_home) {
     return envs_.at("HOME");
-  }
-
-  if (selector_options_parser_.IsMaybeDefaultGroup()) {
-    auto groups = CF_EXPECT(
-        instance_database_.FindGroups({kHomeField, system_wide_home}));
-    if (groups.empty()) {
-      return system_wide_home;
-    }
   }
 
   CF_EXPECT(!group_name_.empty(),
