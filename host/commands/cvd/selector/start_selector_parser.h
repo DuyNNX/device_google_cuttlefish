@@ -56,7 +56,6 @@ class StartSelectorParser {
     return instance_ids_;
   }
   unsigned RequestedNumInstances() const { return requested_num_instances_; }
-  bool IsMaybeDefaultGroup() const { return may_be_default_group_; }
   bool MustAcquireFileLock() const { return must_acquire_file_lock_; }
 
  private:
@@ -126,7 +125,6 @@ class StartSelectorParser {
   Result<unsigned> VerifyNumOfInstances(
       const VerifyNumOfInstancesParam& params,
       const unsigned default_n_instances = 1) const;
-  Result<bool> CalcMayBeDefaultGroup();
   Result<bool> CalcAcquireFileLock();
 
   /**
@@ -144,7 +142,6 @@ class StartSelectorParser {
    */
   std::optional<std::vector<unsigned>> instance_ids_;
   unsigned requested_num_instances_;
-  bool may_be_default_group_;
   bool must_acquire_file_lock_;
   std::optional<std::string> group_name_;
   std::optional<std::vector<std::string>> per_instance_names_;
