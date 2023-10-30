@@ -191,9 +191,6 @@ CreationAnalyzer::AnalyzeInstanceIdsInternal() {
   // In this case, the user may expect the instance id to be 1+
   using ReservationSet = UniqueResourceAllocator<unsigned>::ReservationSet;
   std::optional<ReservationSet> allocated_ids_opt;
-  if (selector_options_parser_.IsMaybeDefaultGroup()) {
-    allocated_ids_opt = unique_id_allocator->TakeRange(1, 1 + n_instances);
-  }
   if (!allocated_ids_opt) {
     allocated_ids_opt =
         unique_id_allocator->UniqueConsecutiveItems(n_instances);
@@ -304,6 +301,7 @@ Result<std::vector<std::string>> CreationAnalyzer::UpdateWebrtcDeviceId(
 }
 
 Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
+  bool is_default_group;
   auto instance_info = CF_EXPECT(AnalyzeInstanceIds());
   std::vector<unsigned> ids;
   ids.reserve(instance_info.size());
@@ -312,7 +310,9 @@ Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
   }
   cmd_args_ = CF_EXPECT(UpdateInstanceArgs(std::move(cmd_args_), ids));
 
-  group_name_ = CF_EXPECT(AnalyzeGroupName(instance_info));
+  auto group_info = CF_EXPECT(AnalyzeGroupName(instance_info));
+  group_name_ = group_info.group_name;
+  is_default_group = group_info.default_group;
   cmd_args_ =
       CF_EXPECT(UpdateWebrtcDeviceId(std::move(cmd_args_), instance_info));
 
@@ -329,14 +329,18 @@ Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
                               .group_name = group_name_,
                               .instances = std::move(instance_info),
                               .args = cmd_args_,
-                              .envs = envs_};
+                              .envs = envs_,
+                              .is_default_group = is_default_group};
   return report;
 }
 
-Result<std::string> CreationAnalyzer::AnalyzeGroupName(
+Result<CreationAnalyzer::GroupNameInfo> CreationAnalyzer::AnalyzeGroupName(
     const std::vector<PerInstanceInfo>& per_instance_infos) const {
+  CreationAnalyzer::GroupNameInfo group_name_info;
+  group_name_info.default_group = false;
   if (selector_options_parser_.GroupName()) {
-    return selector_options_parser_.GroupName().value();
+    group_name_info.group_name = selector_options_parser_.GroupName().value();
+    return group_name_info;
   }
   // auto-generate group name
   std::vector<unsigned> ids;
@@ -346,15 +350,7 @@ Result<std::string> CreationAnalyzer::AnalyzeGroupName(
   }
   std::string base_name = GenDefaultGroupName();
   if (selector_options_parser_.IsMaybeDefaultGroup()) {
-    /*
-     * this base_name might be already taken. In that case, the user's
-     * request should fail in the InstanceDatabase
-     */
-    auto groups =
-        CF_EXPECT(instance_database_.FindGroups({kGroupNameField, base_name}));
-    CF_EXPECT(groups.empty(), "The default instance group name, \""
-                                  << base_name << "\" has been already taken.");
-    return base_name;
+    group_name_info.default_group = true;
   }
 
   /* We cannot return simply "cvd" as we do not want duplication in the group
@@ -365,21 +361,14 @@ Result<std::string> CreationAnalyzer::AnalyzeGroupName(
    */
   auto unique_suffix =
       std::to_string(*std::min_element(ids.begin(), ids.end()));
-  return base_name + "_" + unique_suffix;
+  group_name_info.group_name = base_name + "_" + unique_suffix;
+  return group_name_info;
 }
 
 Result<std::string> CreationAnalyzer::AnalyzeHome() const {
   auto system_wide_home = CF_EXPECT(SystemWideUserHome(credential_.uid));
   if (Contains(envs_, "HOME") && envs_.at("HOME") != system_wide_home) {
     return envs_.at("HOME");
-  }
-
-  if (selector_options_parser_.IsMaybeDefaultGroup()) {
-    auto groups = CF_EXPECT(
-        instance_database_.FindGroups({kHomeField, system_wide_home}));
-    if (groups.empty()) {
-      return system_wide_home;
-    }
   }
 
   CF_EXPECT(!group_name_.empty(),
