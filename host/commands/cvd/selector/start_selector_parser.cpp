@@ -232,28 +232,6 @@ StartSelectorParser::HandleInstanceIds(
   return ParsedInstanceIdsOpt{instance_ids_vector};
 }
 
-Result<bool> StartSelectorParser::CalcMayBeDefaultGroup() {
-  auto disable_default_group_flag = CF_EXPECT(
-      SelectorFlags::Get().GetFlag(SelectorFlags::kDisableDefaultGroup));
-  if (CF_EXPECT(
-          disable_default_group_flag.CalculateFlag<bool>(selector_args_))) {
-    return false;
-  }
-  /*
-   * --disable_default_group instructs that the default group
-   * should be disabled anyway. If not given, the logic to determine
-   * whether this group is the default one or not is:
-   *  If HOME is not overridden and no selector options, then
-   *   the default group
-   *  Or, not a default group
-   *
-   */
-  if (CF_EXPECT(common_parser_.HomeOverridden())) {
-    return false;
-  }
-  return !common_parser_.HasDeviceSelectOption();
-}
-
 static bool IsTrue(const std::string& value) {
   std::unordered_set<std::string> true_strings = {"y", "yes", "true"};
   std::string value_in_lower_case = value;
@@ -324,7 +302,6 @@ Result<bool> StartSelectorParser::CalcAcquireFileLock() {
 }
 
 Result<void> StartSelectorParser::ParseOptions() {
-  may_be_default_group_ = CF_EXPECT(CalcMayBeDefaultGroup());
   must_acquire_file_lock_ = CF_EXPECT(CalcAcquireFileLock());
 
   group_name_ = common_parser_.GroupName();
