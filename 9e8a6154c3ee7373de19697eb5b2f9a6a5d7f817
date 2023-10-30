@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5235a931_42b33317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-10-30T22:19:19Z",
+      "side": 1,
+      "message": "Finished:\n1. created symbloic link at legacy system wide home directory for backward compatible.\n2. Remove disable_default_group flag in another CL aosp/2810675\n3. moved original code from assemble_cvd to cvd start handler.\n\nToDo:\n1. Making launch_cvd a symbolic link to cvd again in another CL.\n2. backport cvd to previous/old branches.",
+      "parentUuid": "82125e2a_0a36a0d0",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235f11fa_5194d77b",
@@ -71,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5846350_5b3100bc",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-10-30T22:19:19Z",
+      "side": 1,
+      "message": "Finished:\n1. created symbloic link at legacy system wide home directory for backward compatible.\n2. Remove disable_default_group flag in another CL aosp/2810675\n3. moved original code from assemble_cvd to cvd start handler.\n\nToDo:\n1. Making launch_cvd a symbolic link to cvd again in another CL.\n2. backport cvd to previous/old branches.",
+      "parentUuid": "27eb0d0f_6c503501",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c3af663_3ed81706",
@@ -84,6 +120,24 @@
       "writtenOn": "2023-10-26T17:30:15Z",
       "side": 1,
       "message": "I think this should be a separate CL, which comes after the symbolic link changes. At the moment, `acloud` is the only client to this flag besides some `cvd` handlers. Thus, if we turn this on, that means we don\u0027t need this flag any more. I\u0027d suggest that we entirely remove this flag in the fourth CL -- the third CL should be remove the use of this flag from `acloud` and `cvd`.",
+      "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0934e56d_462560c4",
+        "filename": "host/commands/cvd/selector/selector_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-10-30T22:19:19Z",
+      "side": 1,
+      "message": "Remove disable_default_group flag in another CL aosp/2810675",
+      "parentUuid": "4c3af663_3ed81706",
       "revId": "9e8a6154c3ee7373de19697eb5b2f9a6a5d7f817",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
