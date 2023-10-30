@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64208aff_9e37d7e9",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2023-10-30T08:03:41Z",
+      "side": 1,
+      "message": "We may now install vndk.current.on_vendor for in-dev build as we removed ro.product.vndk.version. Let\u0027s submit aosp/2809201 instead, for all targets.",
+      "range": {
+        "startLine": 619,
+        "startChar": 4,
+        "endLine": 619,
+        "endChar": 38
+      },
+      "revId": "d386a4f427c02f0bc65dabcdb5d685855cf0365f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
