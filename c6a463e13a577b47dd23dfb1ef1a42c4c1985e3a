@@ -371,6 +371,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2dfc50_45418961",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-10-30T20:55:50Z",
+      "side": 1,
+      "message": "Based on Jorge\u0027s other comment about the use of `ANDROID_HOST_OUT`, let\u0027s not do this and avoid the implicit fallback to environment variables.",
+      "parentUuid": "91687a98_25004742",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa513530_df3aec4d",
