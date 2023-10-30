@@ -618,4 +618,8 @@ endif # RELEASE_AIDL_USE_UNFROZEN
 PRODUCT_PACKAGES += \
     com.android.vndk.current.on_vendor
 
+ifeq ($(RELEASE_DEPRECATE_VNDK),true)
+KEEP_VNDK ?= false
+endif
+
 PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
