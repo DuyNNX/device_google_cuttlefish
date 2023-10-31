@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09382077_1c1def2b",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-31T00:23:26Z",
+      "side": 1,
+      "message": "nit: this could still be a local variable initialized by calling `ShouldAppendSubdirectory`",
+      "range": {
+        "startLine": 370,
+        "startChar": 59,
+        "endLine": 371,
+        "endChar": 66
+      },
+      "revId": "d27065e930eece15106c44333938d80bad7a05e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
