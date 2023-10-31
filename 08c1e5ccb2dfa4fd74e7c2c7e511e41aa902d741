@@ -116,6 +116,30 @@
       },
       "revId": "08c1e5ccb2dfa4fd74e7c2c7e511e41aa902d741",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6a6530_2da923f1",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-10-31T03:55:55Z",
+      "side": 1,
+      "message": "EchoServer is intentionally excluded from the SAC. EchoServer is an example server for adding \u0026 implementing grpc services, itself doesn\u0027t contribute any features in Cuttlefish.\n\nAnd I don\u0027t prefer to submit md files into AOSP. If we copy md file from SAC, it would create a responsibility to keep up-to-date for both docs. Otherwise, if we move md file from SAC, it\u0027ll cause inconvenience to readers redirecting between other CF docs in SAC and cvd env doc in AOSP unless we move all CF docs into AOSP codebase.",
+      "parentUuid": "18df65d5_568b758c",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "08c1e5ccb2dfa4fd74e7c2c7e511e41aa902d741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
