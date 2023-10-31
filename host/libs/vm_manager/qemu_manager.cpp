@@ -25,6 +25,7 @@
 #include <unistd.h>
 
 #include <cstdlib>
+#include <iomanip>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -207,7 +208,8 @@ QemuManager::ConfigureBootDevices(
     case Arch::X86_64: {
       // QEMU has additional PCI devices for an ISA bridge and PIIX4
       // virtio_gpu precedes the first console or disk
-      return ConfigureMultipleBootDevices("pci0000:00/0000:00:", 2 + num_gpu,
+      int pci_offset = 2 + num_gpu - VmManager::kDefaultNumHvcs;
+      return ConfigureMultipleBootDevices("pci0000:00/0000:00:", pci_offset,
                                           num_disks);
     }
   }
@@ -253,12 +255,14 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   int hvc_num = 0;
   int serial_num = 0;
   auto add_hvc_sink = [&qemu_cmd, &hvc_num]() {
+    std::stringstream hvc_num_hex;
+    hvc_num_hex << std::setfill ('0') << std::hex << hvc_num + 1;
     qemu_cmd.AddParameter("-chardev");
     qemu_cmd.AddParameter("null,id=hvc", hvc_num);
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter(
         "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial",
-        hvc_num);
+        hvc_num, ",bus=hvc-bridge,addr=", hvc_num_hex.str());
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter("virtconsole,bus=virtio-serial", hvc_num,
                           ".0,chardev=hvc", hvc_num);
@@ -289,25 +293,29 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
     serial_num++;
   };
   auto add_hvc_ro = [&qemu_cmd, &hvc_num](const std::string& output) {
+    std::stringstream hvc_num_hex;
+    hvc_num_hex << std::setfill ('0') << std::hex << hvc_num + 1;
     qemu_cmd.AddParameter("-chardev");
     qemu_cmd.AddParameter("file,id=hvc", hvc_num, ",path=", output,
                           ",append=on");
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter(
         "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial",
-        hvc_num);
+        hvc_num, ",bus=hvc-bridge,addr=", hvc_num_hex.str());
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter("virtconsole,bus=virtio-serial", hvc_num,
                           ".0,chardev=hvc", hvc_num);
     hvc_num++;
   };
   auto add_hvc = [&qemu_cmd, &hvc_num](const std::string& prefix) {
+    std::stringstream hvc_num_hex;
+    hvc_num_hex << std::setfill ('0') << std::hex << hvc_num + 1;
     qemu_cmd.AddParameter("-chardev");
     qemu_cmd.AddParameter("pipe,id=hvc", hvc_num, ",path=", prefix);
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter(
         "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial",
-        hvc_num);
+        hvc_num, ",bus=hvc-bridge,addr=", hvc_num_hex.str());
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter("virtconsole,bus=virtio-serial", hvc_num,
                           ".0,chardev=hvc", hvc_num);
@@ -433,6 +441,13 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   } else {
     qemu_cmd.AddParameter("-display");
     qemu_cmd.AddParameter("none");
+  }
+
+  qemu_cmd.AddParameter("-device");
+  if (is_x86) {
+    qemu_cmd.AddParameter("pcie-pci-bridge,id=hvc-bridge,addr=01.2");
+  } else {
+    qemu_cmd.AddParameter("pcie-pci-bridge,id=hvc-bridge");
   }
 
   if (instance.hwcomposer() != kHwComposerNone) {
