@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cebad6_a7ac2b04",
+        "filename": "host/commands/cvd/server_command/help.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-31T02:19:37Z",
+      "side": 1,
+      "message": "I don\u0027t expect user would understand what\u0027s env here, especially because env is more commonely used for shell environment variables.\n\n```\nControl the environment of running instances.\ne.g. Wi-Fi APs nearby, location information (gnss), ..\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 70
+      },
+      "revId": "08c1e5ccb2dfa4fd74e7c2c7e511e41aa902d741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aefc29a_fface14c",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-31T02:19:37Z",
+      "side": 1,
+      "message": "For examples, you can control Wi-Fi APs nearby and location information (gnss).",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "08c1e5ccb2dfa4fd74e7c2c7e511e41aa902d741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
