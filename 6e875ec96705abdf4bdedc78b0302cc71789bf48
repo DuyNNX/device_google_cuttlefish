@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6815715c_09e53eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "8cb5f8a9_a3d46ee6",
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed9d3cb6_e8d58578",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-31T00:14:37Z",
       "side": 1,
       "message": "`DupFdFlag` already `CHECK` fails if `!channel_to_run_cvd-\u003eIsOpen()`, so I think it would be simpler to do `channel_to_run_cvd \u003d DupFdFlag(FLAGS_snapshot_control_fd)` directly in `SecureEnvMain`",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 1
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c88577_d6e011e3",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9d3cb6_e8d58578",
       "range": {
         "startLine": 232,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5f9b87_d07a03e0",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a192e1d2_428c0193",
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93961bdc_37f9ef6e",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-10-31T00:14:37Z",
       "side": 1,
       "message": "any reason to switch this to a heap allocation? either way is fine though\n\ncan simplify to the following if we want to use `unique_ptr`\n\n```\n  auto suspend_resume_handler \u003d std::make_unique\u003cSnapshotCommandHandler\u003e(\n      *channel_to_run_cvd, event_fds_manager, suspended_notifiers, running);\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 34
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1f0167_1f6fb646",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Thank you! The last CL was indeed confusing. The file descriptor is not optional, and the handler will be always created. It was `unique_ptr` because it was supposed to be created optionally based on the file descriptor flag when this CL was initially written.\n\nIn the future, we plan to support QEMU and other guest VMs. Thus, at the moment, the handlers for QEMU and Gem5 would do nothing. When they support snapshot, I believe the way we implement it in secure_env might be nearly the same. \n\nIn other comments, you suggested that we send the suspend command only when we support the operations. I guess that makes sense too.",
+      "parentUuid": "93961bdc_37f9ef6e",
       "range": {
         "startLine": 281,
         "startChar": 2,
@@ -104,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e67a42f_9ac009a0",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330e7412_d4e1f6c4",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 70
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4280eb_205c8982",
@@ -117,6 +225,30 @@
       "writtenOn": "2023-10-31T00:14:37Z",
       "side": 1,
       "message": "`std::move` not needed here",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f21e826_8b72d49f",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4280eb_205c8982",
       "range": {
         "startLine": 50,
         "startChar": 20,
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b827e9_a3030000",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8becaae5_7ef81948",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ff3cab_c2152d46",
@@ -163,6 +319,30 @@
       "writtenOn": "2023-10-31T00:14:37Z",
       "side": 1,
       "message": "the `LOG` statements inside the switch cases was nicer IMO",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c5d698_c56c64cb",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ff3cab_c2152d46",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -198,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d05ba239_92b83f87",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "For those guests, they only support suspend and resume. Thus to suspend the `secure_env`, we could still use the same methods in these CLs. I\u0027ll remove `enabled_` and make it always `enabled_`. \n\n`QEMU` at the moment can be suspended and resumed. It just can\u0027t safely take a snapshot like `crosvm` as it does not have two phases suspend. Thus, it is still okay to suspend `QEMU` either by suspending the process itself or sending suspend command to its monitor socket. Either way, I believe `secure_env` is okay to behave the same way as it does with `crosvm`.",
+      "parentUuid": "cbbdf4e7_012c936c",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66cf6ec4_3f7b6b28",
         "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
         "patchSetId": 9
@@ -221,6 +425,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28f1c34c_e8792ccb",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Agreed with the diagnosis, and thank you! The previous version was always consuming the event_fd before ending the loop body.\n\nI\u0027d prefer checking `running_` as there might be delay between the time the suspend handler unsetting `running_` and the time the suspend handler sets event_fd. \n\nI would change this to introduce a `android::base::ScopeGuard` to always checks the event_fd before going out of the loop body at the given iteration. If there was a read which failed, the do-while loop will break.",
+      "parentUuid": "66cf6ec4_3f7b6b28",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5742f6aa_098fafc6",
         "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
         "patchSetId": 9
@@ -232,6 +460,24 @@
       "writtenOn": "2023-10-31T00:53:37Z",
       "side": 1,
       "message": "`LOG(FATAL)` already aborts",
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4daa8b_bfa6d261",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5742f6aa_098fafc6",
       "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
