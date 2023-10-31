@@ -140,6 +140,30 @@
       },
       "revId": "08c1e5ccb2dfa4fd74e7c2c7e511e41aa902d741",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b9577c_4a3ef465",
+        "filename": "host/commands/cvd_env/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-10-31T04:02:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d6a6530_2da923f1",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "08c1e5ccb2dfa4fd74e7c2c7e511e41aa902d741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
