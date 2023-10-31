@@ -956,6 +956,8 @@ int ForCurrentInstance(int base);
 std::string RandomSerialNumber(const std::string& prefix);
 
 std::string DefaultHostArtifactsPath(const std::string& file);
+std::string DefaultQemuBinaryDir();
+std::string HostBinaryDir();
 std::string HostBinaryPath(const std::string& file);
 std::string HostUsrSharePath(const std::string& file);
 std::string DefaultGuestImagePath(const std::string& file);
