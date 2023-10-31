@@ -400,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a055d165_7d37c7fc",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:30:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d05ba239_92b83f87",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66cf6ec4_3f7b6b28",
@@ -437,6 +461,30 @@
       "side": 1,
       "message": "Agreed with the diagnosis, and thank you! The previous version was always consuming the event_fd before ending the loop body.\n\nI\u0027d prefer checking `running_` as there might be delay between the time the suspend handler unsetting `running_` and the time the suspend handler sets event_fd. \n\nI would change this to introduce a `android::base::ScopeGuard` to always checks the event_fd before going out of the loop body at the given iteration. If there was a read which failed, the do-while loop will break.",
       "parentUuid": "66cf6ec4_3f7b6b28",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90087114_5734f53d",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:30:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28f1c34c_e8792ccb",
       "range": {
         "startLine": 34,
         "startChar": 4,
