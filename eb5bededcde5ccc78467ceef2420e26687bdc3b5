@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175c3632_2832f56d",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:44:08Z",
+      "side": 1,
+      "message": "This is not `acloud`-related and thus should be moved to another function.",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
