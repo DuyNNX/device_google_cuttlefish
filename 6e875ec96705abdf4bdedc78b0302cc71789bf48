@@ -567,6 +567,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed3e632_94c22f69",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-31T23:29:48Z",
+      "side": 1,
+      "message": "thanks, will follow up there",
+      "parentUuid": "730e9a71_205ee2ac",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5742f6aa_098fafc6",
