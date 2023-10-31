@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe43fa68_5855ffe8",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:39:36Z",
+      "side": 1,
+      "message": "Are these supposed to be here and unused?",
+      "revId": "a0ece401bc12d0a3d83f7b081248e0334314ce2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c1f73c_c9ee3904",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:39:36Z",
+      "side": 1,
+      "message": "I am just curious. We seem to have two unused boolean variables. I guess it might be intended to be used to calculate `success`, which isn\u0027t the case yet. Are they scheduled for the next CL or so?",
+      "revId": "a0ece401bc12d0a3d83f7b081248e0334314ce2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
