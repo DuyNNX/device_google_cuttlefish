@@ -16,6 +16,23 @@
       "message": "This is not `acloud`-related and thus should be moved to another function.",
       "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5f1b64_dd74cd94",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-10-31T20:47:19Z",
+      "side": 1,
+      "message": "We are here creating symbolic links for ALL cases whether it is launched with or without selector flags/overridden `HOME`.",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
