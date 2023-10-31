@@ -194,6 +194,46 @@
       },
       "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cf6ec4_3f7b6b28",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-31T00:53:37Z",
+      "side": 1,
+      "message": "this should be outside the loop, otherwise the thread might get stuck on it and never get a chance to send the `suspended_notifier.Notify()` reply back\n\nimagine something like\n\n1. worker thread is in `process_callback()`\n2. suspend-resume handler thread: gets a suspend request and calls `shared_running_.UnsetRunning()`\n3. worker thread finishes `process_callback()` and then hits `running.WaitRunning()` before it can call `Select` again\n4. suspend-resume handler thread calls `WaitAndReset()`\n5. deadlock occurs (both threads are waiting on each other)\n\nso i\u0027m thinking we should only check `WaitRunning` before we enter the `do { } while ()` loop the first time",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5742f6aa_098fafc6",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-31T00:53:37Z",
+      "side": 1,
+      "message": "`LOG(FATAL)` already aborts",
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
