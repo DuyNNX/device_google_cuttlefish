@@ -497,6 +497,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "406b651c_9d74a124",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-10-31T22:06:41Z",
+      "side": 1,
+      "message": "I think it is still wrong. The scope guard doesn\u0027t help because we won\u0027t make it that far, we\u0027ll be stuck on the `running.WaitRunning()` line.\n\nGoing into the `Select` when `running \u003d\u003d false` is OK. When `suspend_event_fd` is written to, the `Select` will return and then, assuming there is nothing in `read_fd`, we\u0027ll send the notification and then block until `running \u003d\u003d true`.\n\nMaybe do the `running \u003d\u003d true` right after `suspended_notifier.Notify()`, like this\n\n```\n  bool break_loop \u003d false;\n  do {\n    SharedFDSet event_and_read_fds;\n    event_and_read_fds.Set(read_fd);\n    event_and_read_fds.Set(suspend_event_fd);\n\n    int num_fds \u003d Select(\u0026event_and_read_fds, nullptr, nullptr, nullptr);\n    if (num_fds \u003c 0) {\n      LOG(FATAL) \u003c\u003c \"Select() returned a negative value: \" \u003c\u003c num_fds\n                 \u003c\u003c strerror(errno);\n    }\n\n    if (event_and_read_fds.IsSet(read_fd)) {\n      if (process_callback()) {\n        continue;\n      }\n      // processing failed. need to reset the secure_env component\n      // consume the event_fd if there was, before resetting\n      break_loop \u003d true;\n    }\n\n    if (event_and_read_fds.IsSet(suspend_event_fd)) {\n      eventfd_t value;\n      if (suspend_event_fd-\u003eEventfdRead(\u0026value) !\u003d 0) {\n        LOG(FATAL) \u003c\u003c \"Eventfd was set but failed to be read.\"\n                   \u003c\u003c suspend_event_fd-\u003eStrError();\n      }\n      suspended_notifier.Notify();\n      running.WaitRunning();\n    }  // else { process_callback() failed but no event_fd to clear }\n  } while (!break_loop);\n```\n\n(if the last `process_callback()` failed, we\u0027ll wait until `running \u003d\u003d true` before breaking and restarting the loop, which seems reasonable at a high level, but i don\u0027t know the details)",
+      "parentUuid": "90087114_5734f53d",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6e875ec96705abdf4bdedc78b0302cc71789bf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5742f6aa_098fafc6",
         "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
         "patchSetId": 9
