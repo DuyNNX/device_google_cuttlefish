@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5968afaa_be412deb",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-10-31T21:02:36Z",
+      "side": 1,
+      "message": "you\u0027re missing the time parameter here, if not passed to the server connector it\u0027ll just receive `undefined` which will probably just print some errors to console and only reset the `pollingDelay` once.",
+      "revId": "e63983a813bfa9bb38abbfdb529db1938877b1f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
