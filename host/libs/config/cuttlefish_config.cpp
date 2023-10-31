@@ -855,11 +855,22 @@ std::string DefaultHostArtifactsPath(const std::string& file_name) {
          file_name;
 }
 
+std::string HostBinaryDir() {
+  return DefaultHostArtifactsPath("bin");
+}
+
+std::string DefaultQemuBinaryDir() {
+  if(HostArch() == Arch::X86_64) {
+    return HostBinaryDir();
+  }
+  return "/usr/bin";
+}
+
 std::string HostBinaryPath(const std::string& binary_name) {
 #ifdef __ANDROID__
   return binary_name;
 #else
-  return DefaultHostArtifactsPath("bin/" + binary_name);
+  return HostBinaryDir() + "/" + binary_name;
 #endif
 }
 
