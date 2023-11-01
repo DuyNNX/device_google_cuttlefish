@@ -38,6 +38,7 @@ rust_library_host {
         "libkmr_wire",
         "liblibc",
         "liblog_rust",
+        "libnix",
         "libprotobuf_deprecated",
         "libsecure_env_tpm",
     ],
