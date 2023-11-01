@@ -52,6 +52,47 @@
       "parentUuid": "423f6067_975fc7f7",
       "revId": "ed329325df2b2a5ba5f439f45a767932ee35a06b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe164b6_84f6f2e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-01T20:42:09Z",
+      "side": 1,
+      "message": "probably good then. this CL keeps the patterns much closer than mine. maybe mine was letting vold access some problematic block devices and this CL doesn\u0027t",
+      "parentUuid": "ff6773d8_b26347c0",
+      "revId": "ed329325df2b2a5ba5f439f45a767932ee35a06b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c8b4b1_e9ceab1b",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-01T20:42:09Z",
+      "side": 1,
+      "message": "should this be `[0-9]+`? same question for the other cases below",
+      "range": {
+        "startLine": 55,
+        "startChar": 75,
+        "endLine": 55,
+        "endChar": 80
+      },
+      "revId": "ed329325df2b2a5ba5f439f45a767932ee35a06b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
