@@ -22,6 +22,30 @@
       },
       "revId": "7ac263335f754b11447ddcc4a497d7f0a4a2365b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8bcf24_94fb6df3",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-01T22:35:56Z",
+      "side": 1,
+      "message": "Nice catch! I originally had 2 functions (1 for single display, 1 for all displays) and this was lost after combining.",
+      "parentUuid": "e752bbda_a7ce86cb",
+      "range": {
+        "startLine": 324,
+        "startChar": 41,
+        "endLine": 324,
+        "endChar": 42
+      },
+      "revId": "7ac263335f754b11447ddcc4a497d7f0a4a2365b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
