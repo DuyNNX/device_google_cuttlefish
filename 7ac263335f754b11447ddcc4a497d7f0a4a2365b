@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e752bbda_a7ce86cb",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-01T22:31:28Z",
+      "side": 1,
+      "message": "This is undefined behavior when `display_number` is `std::nullopt`",
+      "range": {
+        "startLine": 324,
+        "startChar": 41,
+        "endLine": 324,
+        "endChar": 42
+      },
+      "revId": "7ac263335f754b11447ddcc4a497d7f0a4a2365b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
