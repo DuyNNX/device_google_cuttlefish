@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd222d8_93eadbb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275415
+      },
+      "writtenOn": "2023-11-01T10:24:02Z",
+      "side": 1,
+      "message": "We also found this problem, please trigger the AutoSubmit.\n\nThx.",
+      "revId": "23c7df4a6a5cf6760e4c31ba1f3760d968adec10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
