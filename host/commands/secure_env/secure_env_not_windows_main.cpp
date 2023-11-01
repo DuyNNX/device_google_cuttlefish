@@ -261,14 +261,20 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   // go/cf-secure-env-snapshot
   auto [rust_suspend_socket1, rust_suspend_socket2] =
       CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
+  auto [keymaster_suspend_socket1, keymaster_suspend_socket2] =
+      CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
+  auto [gatekeeper_suspend_socket1, gatekeeper_suspend_socket2] =
+      CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
+  auto [oemlock_suspend_socket1, oemlock_suspend_socket2] =
+      CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
   SnapshotRunningFlag running;
   SharedFD channel_to_run_cvd = DupFdFlag(FLAGS_snapshot_control_fd);
-  EventFdsManager event_fds_manager = CF_EXPECT(EventFdsManager::Create());
-  EventNotifiers suspended_notifiers;
 
   SnapshotCommandHandler suspend_resume_handler(
-      channel_to_run_cvd, event_fds_manager, suspended_notifiers, running,
-      std::move(rust_suspend_socket1));
+      channel_to_run_cvd, std::move(rust_suspend_socket1),
+      std::move(keymaster_suspend_socket1),
+      std::move(gatekeeper_suspend_socket1),
+      std::move(oemlock_suspend_socket1));
 
   // The guest image may have either the C++ implementation of
   // KeyMint/Keymaster, xor the Rust implementation of KeyMint.  Those different
@@ -317,8 +323,9 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   auto keymaster_in = DupFdFlag(FLAGS_keymaster_fd_in);
   auto keymaster_out = DupFdFlag(FLAGS_keymaster_fd_out);
   keymaster::AndroidKeymaster* borrowed_km = keymaster.get();
-  threads.emplace_back([keymaster_in, keymaster_out, borrowed_km, &running,
-                        &event_fds_manager, &suspended_notifiers]() {
+  threads.emplace_back([keymaster_in, keymaster_out, borrowed_km,
+                        keymaster_suspend_socket2 =
+                            std::move(keymaster_suspend_socket2)]() {
     while (true) {
       SharedFdKeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
 
@@ -328,19 +335,20 @@ Result<void> SecureEnvMain(int argc, char** argv) {
         return keymaster_responder.ProcessMessage();
       };
 
-      auto keymaster_event_fd = event_fds_manager.KeymasterEventFd();
-
       // infinite loop that returns if resetting responder is needed
-      secure_env_impl::WorkerInnerLoop(
-          keymaster_process_cb, running, keymaster_in, keymaster_event_fd,
-          suspended_notifiers.keymaster_suspended_);
+      auto result = secure_env_impl::WorkerInnerLoop(
+          keymaster_process_cb, keymaster_in, keymaster_suspend_socket2);
+      if (!result.ok()) {
+        LOG(FATAL) << "keymaster worker failed: " << result.error().Trace();
+      }
     }
   });
 
   auto gatekeeper_in = DupFdFlag(FLAGS_gatekeeper_fd_in);
   auto gatekeeper_out = DupFdFlag(FLAGS_gatekeeper_fd_out);
-  threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper, &running,
-                        &event_fds_manager, &suspended_notifiers]() {
+  threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper,
+                        gatekeeper_suspend_socket2 =
+                            std::move(gatekeeper_suspend_socket2)]() {
     while (true) {
       SharedFdGatekeeperChannel gatekeeper_channel(gatekeeper_in,
                                                    gatekeeper_out);
@@ -351,19 +359,20 @@ Result<void> SecureEnvMain(int argc, char** argv) {
         return gatekeeper_responder.ProcessMessage();
       };
 
-      auto gatekeeper_event_fd = event_fds_manager.GatekeeperEventFd();
-
       // infinite loop that returns if resetting responder is needed
-      secure_env_impl::WorkerInnerLoop(
-          gatekeeper_process_cb, running, gatekeeper_in, gatekeeper_event_fd,
-          suspended_notifiers.gatekeeper_suspended_);
+      auto result = secure_env_impl::WorkerInnerLoop(
+          gatekeeper_process_cb, gatekeeper_in, gatekeeper_suspend_socket2);
+      if (!result.ok()) {
+        LOG(FATAL) << "gatekeeper worker failed: " << result.error().Trace();
+      }
     }
   });
 
   auto oemlock_in = DupFdFlag(FLAGS_oemlock_fd_in);
   auto oemlock_out = DupFdFlag(FLAGS_oemlock_fd_out);
-  threads.emplace_back([oemlock_in, oemlock_out, &oemlock, &running,
-                        &event_fds_manager, &suspended_notifiers]() {
+  threads.emplace_back([oemlock_in, oemlock_out, &oemlock,
+                        oemlock_suspend_socket2 =
+                            std::move(oemlock_suspend_socket2)]() {
     while (true) {
       transport::SharedFdChannel channel(oemlock_in, oemlock_out);
       oemlock::OemLockResponder responder(channel, *oemlock);
@@ -372,12 +381,12 @@ Result<void> SecureEnvMain(int argc, char** argv) {
         return (responder.ProcessMessage().ok());
       };
 
-      auto oemlock_event_fd = event_fds_manager.OemlockEventFd();
-
       // infinite loop that returns if resetting responder is needed
-      secure_env_impl::WorkerInnerLoop(oemlock_process_cb, running, oemlock_in,
-                                       oemlock_event_fd,
-                                       suspended_notifiers.oemlock_suspended_);
+      auto result = secure_env_impl::WorkerInnerLoop(
+          oemlock_process_cb, oemlock_in, oemlock_suspend_socket2);
+      if (!result.ok()) {
+        LOG(FATAL) << "oemlock worker failed: " << result.error().Trace();
+      }
     }
   });
 
