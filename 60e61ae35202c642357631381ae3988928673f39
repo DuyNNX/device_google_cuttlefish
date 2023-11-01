@@ -16,6 +16,23 @@
       "message": "As @weihsu@google.com is out of office, could you review this CL?",
       "revId": "60e61ae35202c642357631381ae3988928673f39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14133eed_486eb0bb",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-01T22:55:03Z",
+      "side": 1,
+      "message": "NIT: maybe `kHostToolsGeneratedBin`?",
+      "revId": "60e61ae35202c642357631381ae3988928673f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
