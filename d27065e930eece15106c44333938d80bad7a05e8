@@ -22,6 +22,30 @@
       },
       "revId": "d27065e930eece15106c44333938d80bad7a05e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa002c73_b97d5fdc",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-01T21:44:45Z",
+      "side": 1,
+      "message": "I had that in a previous version of the code, but then I am calling `ShouldAppendSubdirectory` twice - once here and once in `GetHostToolsTarget`.  \n\nMy thinking was that the value will always be the same across both function calls (due to `const FetchFlags`), so I might as well compute it in one place and pass it around.",
+      "parentUuid": "09382077_1c1def2b",
+      "range": {
+        "startLine": 370,
+        "startChar": 59,
+        "endLine": 371,
+        "endChar": 66
+      },
+      "revId": "d27065e930eece15106c44333938d80bad7a05e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
