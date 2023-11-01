@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5e9e99_ba262d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-01T21:30:37Z",
+      "side": 1,
+      "message": "This small hack allows running the process in the background using `--daemon` with restore. However, an error is thrown because there is an attempt to access the kernel log too early.\nDevice restores state successfully and goes back to being operational.\n\nThis still needs a proper fix, however this could be a first step to getting back the `daemon` behavior.",
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
