@@ -54,24 +54,30 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     // child process dies.
     write_end->Close();
     RunnerExitCodes exit_code;
-    auto bytes_read = read_end->Read(&exit_code, sizeof(exit_code));
-    if (bytes_read != sizeof(exit_code)) {
-      LOG(ERROR) << "Failed to read a complete exit code, read " << bytes_read
-                 << " bytes only instead of the expected " << sizeof(exit_code);
-      exit_code = RunnerExitCodes::kPipeIOError;
-    } else if (exit_code == RunnerExitCodes::kSuccess) {
-      LOG(INFO) << "Virtual device booted successfully";
-    } else if (exit_code == RunnerExitCodes::kVirtualDeviceBootFailed) {
-      LOG(ERROR) << "Virtual device failed to boot";
+    if (!config.snapshot_path().empty()) {
+      exit_code = RunnerExitCodes::kSuccess;
+      std::exit(exit_code);
     } else {
-      LOG(ERROR) << "Unexpected exit code: " << exit_code;
+      auto bytes_read = read_end->Read(&exit_code, sizeof(exit_code));
+      if (bytes_read != sizeof(exit_code)) {
+        LOG(ERROR) << "Failed to read a complete exit code, read " << bytes_read
+                   << " bytes only instead of the expected "
+                   << sizeof(exit_code);
+        exit_code = RunnerExitCodes::kPipeIOError;
+      } else if (exit_code == RunnerExitCodes::kSuccess) {
+        LOG(INFO) << "Virtual device booted successfully";
+      } else if (exit_code == RunnerExitCodes::kVirtualDeviceBootFailed) {
+        LOG(ERROR) << "Virtual device failed to boot";
+      } else {
+        LOG(ERROR) << "Unexpected exit code: " << exit_code;
+      }
+      if (exit_code == RunnerExitCodes::kSuccess) {
+        LOG(INFO) << kBootCompletedMessage;
+      } else {
+        LOG(INFO) << kBootFailedMessage;
+      }
+      std::exit(exit_code);
     }
-    if (exit_code == RunnerExitCodes::kSuccess) {
-      LOG(INFO) << kBootCompletedMessage;
-    } else {
-      LOG(INFO) << kBootFailedMessage;
-    }
-    std::exit(exit_code);
   } else {
     // The child returns the write end of the pipe
     if (daemon(/*nochdir*/ 1, /*noclose*/ 1) != 0) {
