@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9751c08_9abb133f",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-01T22:50:51Z",
+      "side": 1,
+      "message": "nit: `std::pair` might be more convenient here, as it has `.first` and `.second` accessors rather than only `std::get\u003c0\u003e` and `std::get\u003c1\u003e`. `std::pair` also supports structured bindings so the usage in aosp/2813042 should still work.",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 26
+      },
+      "revId": "3c034c6aa24660920c56f45f0cabf0d856d317c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
