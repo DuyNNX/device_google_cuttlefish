@@ -54,6 +54,10 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     // child process dies.
     write_end->Close();
     RunnerExitCodes exit_code;
+    if (!config.snapshot_path().empty()) {
+      exit_code = RunnerExitCodes::kSuccess;
+      std::exit(exit_code);
+    }
     auto bytes_read = read_end->Read(&exit_code, sizeof(exit_code));
     if (bytes_read != sizeof(exit_code)) {
       LOG(ERROR) << "Failed to read a complete exit code, read " << bytes_read
