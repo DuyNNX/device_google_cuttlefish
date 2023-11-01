@@ -16,6 +16,29 @@
       "message": "This small hack allows running the process in the background using `--daemon` with restore. However, an error is thrown because there is an attempt to access the kernel log too early.\nDevice restores state successfully and goes back to being operational.\n\nThis still needs a proper fix, however this could be a first step to getting back the `daemon` behavior.",
       "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abc574b_5900b18b",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-01T21:49:24Z",
+      "side": 1,
+      "message": "i guess the ideal solution is that we have a `RunnerExitCodes::kRestoreSuccess` case that is sent once CF has at least launched all the processes etc\n\nthe current CL seems like a good interim solution to me",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
