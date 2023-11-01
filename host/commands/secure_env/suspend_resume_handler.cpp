@@ -32,11 +32,13 @@ void SnapshotCommandHandler::Join() {
 
 SnapshotCommandHandler::SnapshotCommandHandler(
     SharedFD channel_to_run_cvd, EventFdsManager& event_fds_manager,
-    EventNotifiers& suspended_notifiers, SnapshotRunningFlag& running)
+    EventNotifiers& suspended_notifiers, SnapshotRunningFlag& running,
+    SharedFD rust_suspend_socket)
     : channel_to_run_cvd_(channel_to_run_cvd),
       event_fds_manager_(event_fds_manager),
       suspended_notifiers_(suspended_notifiers),
-      shared_running_(running) {
+      shared_running_(running),
+      rust_suspend_socket_(std::move(rust_suspend_socket)) {
   handler_thread_ = std::thread([this]() {
     while (true) {
       auto result = SuspendResumeHandler();
@@ -67,13 +69,28 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
       LOG(DEBUG) << "Handling suspended...";
+      // Request all worker threads to suspend.
       shared_running_.UnsetRunning();  // running := false
       CF_EXPECT(event_fds_manager_.SuspendKeymasterResponder());
       CF_EXPECT(event_fds_manager_.SuspendGatekeeperResponder());
       CF_EXPECT(event_fds_manager_.SuspendOemlockResponder());
+      const SuspendSocketMessage suspend_request =
+          SuspendSocketMessage::kSuspend;
+      CF_EXPECT_EQ(sizeof(suspend_request),
+                   rust_suspend_socket_->Write(&suspend_request,
+                                               sizeof(suspend_request)),
+                   "socket write failed: " << rust_suspend_socket_->StrError());
+      // Wait for ACKs from worker threads.
       suspended_notifiers_.keymaster_suspended_.WaitAndReset();
       suspended_notifiers_.gatekeeper_suspended_.WaitAndReset();
       suspended_notifiers_.oemlock_suspended_.WaitAndReset();
+      SuspendSocketMessage ack_response;
+      CF_EXPECT_EQ(
+          sizeof(ack_response),
+          rust_suspend_socket_->Read(&ack_response, sizeof(ack_response)),
+          "socket read failed: " << rust_suspend_socket_->StrError());
+      CF_EXPECT_EQ(SuspendSocketMessage::kSuspendAck, ack_response);
+      // Write response to run_cvd.
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
@@ -82,7 +99,14 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     };
     case ExtendedActionType::kResume: {
       LOG(DEBUG) << "Handling resume...";
+      // Request all worker threads to resume.
       shared_running_.SetRunning();  // running := true, and notifies all
+      const SuspendSocketMessage resume_request = SuspendSocketMessage::kResume;
+      CF_EXPECT_EQ(
+          sizeof(resume_request),
+          rust_suspend_socket_->Write(&resume_request, sizeof(resume_request)),
+          "socket write failed: " << rust_suspend_socket_->StrError());
+      // Write response to run_cvd.
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));
