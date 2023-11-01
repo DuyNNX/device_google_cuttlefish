@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c18def8_dc09c26f",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-01T21:02:39Z",
+      "side": 1,
+      "message": "It\u0027s rarely a good idea to pass the mutex lock to another function for it to release it later, especially when it\u0027s done implicitly through a callback that may or may not run. If `RunWithManagedStdioInterruptable` is ever modified to be allowed to return without running the callback, or if the `CF_EXPECT` call in line 274 is removed this function will crash with a double lock on the mutex. If you still insist in passing the mutex to that callback use a move capture instead of reference. and move the params into the function instead of passing by reference, those together will guarantee that the mutex is unlocked when the function returns regardless of what happens in it.\n\nI believe the best way to implement this is to encapsulate the code where the stdio is redirected into funtions that accept the stdio channel and return an object encapsulating the thread and capable of returning the data from that pipe. Then you use that function here for the stdout channel only and use a process waiter just as it was before.",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 4
+      },
+      "revId": "e6c348a0f557f2759f55e87d6f2bb14600812603",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
