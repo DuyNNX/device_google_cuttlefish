@@ -34,6 +34,24 @@
       "parentUuid": "9fe5c932_a0bab7d0",
       "revId": "ed329325df2b2a5ba5f439f45a767932ee35a06b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6773d8_b26347c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-01T20:25:00Z",
+      "side": 1,
+      "message": "I was also able to get to `VIRTUAL_DEVICE_BOOT_COMPLETED` on a `aosp_cf_riscv64_phone-trunk_staging-userdebug` build with this CL patched.",
+      "parentUuid": "423f6067_975fc7f7",
+      "revId": "ed329325df2b2a5ba5f439f45a767932ee35a06b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
