@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0b1134_0ce71b57",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-01T07:51:35Z",
+      "side": 1,
+      "message": "Moved to Handle() function.",
+      "parentUuid": "175c3632_2832f56d",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d5f1b64_dd74cd94",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-31T20:47:19Z",
       "side": 1,
       "message": "We are here creating symbolic links for ALL cases whether it is launched with or without selector flags/overridden `HOME`.",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f79a3ea_e56e4f4d",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-01T07:51:35Z",
+      "side": 1,
+      "message": "Done. Tested all combinations, including \"launch_cvd -\u003e cvd_internal_start\" and \"launch_cvd -\u003e cvd\" cases.\nAll combinations created symbolic links except of 1 case \"launch_cvd -\u003e cvd_internal_start\" with overriden HOME. This is legacy code and goes through cvd_internal_start path instead od cvd start path. Therefore, it doesn\u0027t go into cvd start handler. In addition, it is expected behavior as what legacy launch_cvd with overriden HOME did.\n\nAfter we have another CL to change \"launch_cvd -\u003e cvd\", then all cases will create symbolic links.",
+      "parentUuid": "8d5f1b64_dd74cd94",
       "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
