@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8d2457_1db6f63a",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-11-01T09:17:34Z",
+      "side": 1,
+      "message": "`.net.` is missing in the name.\n\nYeah, it would be nice if PRODUCT_PACKAGES are \"checked\", but when a module is missing, it\u0027s silently ignored.\n\nThis will fix the presubmit failure.",
+      "range": {
+        "startLine": 424,
+        "startChar": 24,
+        "endLine": 424,
+        "endChar": 26
+      },
+      "revId": "0e99e33e1a0188c0231c1af82ce073f149b51c96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
