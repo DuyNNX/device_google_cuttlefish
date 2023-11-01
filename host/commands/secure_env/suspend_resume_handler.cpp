@@ -59,14 +59,14 @@ void SnapshotCommandHandler::Join() {
 }
 
 SnapshotCommandHandler::SnapshotCommandHandler(
-    SharedFD channel_to_run_cvd, EventFdsManager& event_fds_manager,
-    EventNotifiers& suspended_notifiers, SnapshotRunningFlag& running,
-    SharedFD rust_snapshot_socket)
+    SharedFD channel_to_run_cvd, SharedFD rust_snapshot_socket,
+    SharedFD keymaster_snapshot_socket, SharedFD gatekeeper_snapshot_socket,
+    SharedFD oemlock_snapshot_socket)
     : channel_to_run_cvd_(channel_to_run_cvd),
-      event_fds_manager_(event_fds_manager),
-      suspended_notifiers_(suspended_notifiers),
-      shared_running_(running),
-      rust_snapshot_socket_(std::move(rust_snapshot_socket)) {
+      rust_snapshot_socket_(std::move(rust_snapshot_socket)),
+      keymaster_snapshot_socket_(keymaster_snapshot_socket),
+      gatekeeper_snapshot_socket_(gatekeeper_snapshot_socket),
+      oemlock_snapshot_socket_(oemlock_snapshot_socket) {
   handler_thread_ = std::thread([this]() {
     while (true) {
       auto result = SuspendResumeHandler();
@@ -98,16 +98,15 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     case ExtendedActionType::kSuspend: {
       LOG(DEBUG) << "Handling suspended...";
       // Request all worker threads to suspend.
-      shared_running_.UnsetRunning();  // running := false
-      CF_EXPECT(event_fds_manager_.SuspendKeymasterResponder());
-      CF_EXPECT(event_fds_manager_.SuspendGatekeeperResponder());
-      CF_EXPECT(event_fds_manager_.SuspendOemlockResponder());
       CF_EXPECT(WriteSuspendRequest(rust_snapshot_socket_));
+      CF_EXPECT(WriteSuspendRequest(keymaster_snapshot_socket_));
+      CF_EXPECT(WriteSuspendRequest(gatekeeper_snapshot_socket_));
+      CF_EXPECT(WriteSuspendRequest(oemlock_snapshot_socket_));
       // Wait for ACKs from worker threads.
-      suspended_notifiers_.keymaster_suspended_.WaitAndReset();
-      suspended_notifiers_.gatekeeper_suspended_.WaitAndReset();
-      suspended_notifiers_.oemlock_suspended_.WaitAndReset();
       CF_EXPECT(ReadSuspendAck(rust_snapshot_socket_));
+      CF_EXPECT(ReadSuspendAck(keymaster_snapshot_socket_));
+      CF_EXPECT(ReadSuspendAck(gatekeeper_snapshot_socket_));
+      CF_EXPECT(ReadSuspendAck(oemlock_snapshot_socket_));
       // Write response to run_cvd.
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
@@ -118,8 +117,10 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     case ExtendedActionType::kResume: {
       LOG(DEBUG) << "Handling resume...";
       // Request all worker threads to resume.
-      shared_running_.SetRunning();  // running := true, and notifies all
       CF_EXPECT(WriteResumeRequest(rust_snapshot_socket_));
+      CF_EXPECT(WriteResumeRequest(keymaster_snapshot_socket_));
+      CF_EXPECT(WriteResumeRequest(gatekeeper_snapshot_socket_));
+      CF_EXPECT(WriteResumeRequest(oemlock_snapshot_socket_));
       // Write response to run_cvd.
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
