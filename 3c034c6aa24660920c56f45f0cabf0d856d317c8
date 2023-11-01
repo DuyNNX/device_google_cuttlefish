@@ -22,6 +22,30 @@
       },
       "revId": "3c034c6aa24660920c56f45f0cabf0d856d317c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a06e79_04efb152",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-01T23:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9751c08_9abb133f",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 26
+      },
+      "revId": "3c034c6aa24660920c56f45f0cabf0d856d317c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
