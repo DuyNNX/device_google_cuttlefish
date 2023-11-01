@@ -728,7 +728,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
 
   // TODO(b/162071003): virtiofs crashes without sandboxing, this should be
   // fixed
-  if (instance.enable_sandbox()) {
+  if (instance.enable_virtiofs() && instance.enable_sandbox()) {
     // Set up directory shared with virtiofs
     crosvm_cmd.Cmd().AddParameter(
         "--shared-dir=", instance.PerInstancePath(kSharedDirName),
