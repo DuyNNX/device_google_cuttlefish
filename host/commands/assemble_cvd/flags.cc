@@ -342,6 +342,9 @@ DEFINE_vec(modem_simulator_sim_type,
 DEFINE_vec(console, fmt::format("{}", CF_DEFAULTS_CONSOLE),
            "Enable the serial console");
 
+DEFINE_vec(enable_virtiofs, fmt::format("{}", CF_DEFAULTS_ENABLE_VIRTIOFS),
+           "Enable shared folder using virtiofs");
+
 DEFINE_vec(enable_kernel_log, fmt::format("{}", CF_DEFAULTS_ENABLE_KERNEL_LOG),
            "Enable kernel console/dmesg logging");
 
@@ -1089,6 +1092,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<int> modem_simulator_sim_type_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
       modem_simulator_sim_type));
   std::vector<bool> console_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(console));
+  std::vector<bool> enable_virtiofs_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_virtiofs));
   std::vector<bool> enable_audio_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_audio));
   std::vector<bool> start_gnss_proxy_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
       start_gnss_proxy));
@@ -1343,6 +1348,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_guest_android_version(
         guest_configs[instance_index].android_version_number);
     instance.set_console(console_vec[instance_index]);
+    instance.set_enable_virtiofs(enable_virtiofs_vec[instance_index]);
     instance.set_kgdb(console_vec[instance_index] && kgdb_vec[instance_index]);
     instance.set_blank_data_image_mb(blank_data_image_mb_vec[instance_index]);
     instance.set_gdb_port(gdb_port_vec[instance_index]);
@@ -1662,6 +1668,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   // Keep the original code here to set enable_sandbox commandline flag value
   SetCommandLineOptionWithMode("enable_sandbox", default_enable_sandbox.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+  // Keep the original code here to set enable_virtiofs commandline flag value
+  // so that it matches enable_sandbox default.
+  SetCommandLineOptionWithMode("enable_virtiofs",
+                               default_enable_sandbox.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
   // After SetCommandLineOptionWithMode,
