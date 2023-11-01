@@ -59,10 +59,10 @@ class SnapshotCommandHandler {
  public:
   ~SnapshotCommandHandler();
   SnapshotCommandHandler(SharedFD channel_to_run_cvd,
-                         EventFdsManager& event_fds,
-                         EventNotifiers& suspended_notifiers,
-                         SnapshotRunningFlag& running,
-                         SharedFD rust_suspend_socket);
+                         SharedFD rust_suspend_socket,
+                         SharedFD keymaster_suspend_socket,
+                         SharedFD gatekeeper_suspend_socket,
+                         SharedFD oemlock_suspend_socket);
 
  private:
   Result<void> SuspendResumeHandler();
@@ -70,10 +70,10 @@ class SnapshotCommandHandler {
   void Join();
 
   SharedFD channel_to_run_cvd_;
-  EventFdsManager& event_fds_manager_;
-  EventNotifiers& suspended_notifiers_;
-  SnapshotRunningFlag& shared_running_;  // shared by other components outside
   SharedFD rust_suspend_socket_;
+  SharedFD keymaster_suspend_socket_;
+  SharedFD gatekeeper_suspend_socket_;
+  SharedFD oemlock_suspend_socket_;
   std::thread handler_thread_;
 };
 
