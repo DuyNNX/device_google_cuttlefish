@@ -33,6 +33,24 @@
       "message": "NIT: maybe `kHostToolsGeneratedBin`?",
       "revId": "60e61ae35202c642357631381ae3988928673f39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081fdea7_e7772933",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T20:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14133eed_486eb0bb",
+      "revId": "60e61ae35202c642357631381ae3988928673f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
