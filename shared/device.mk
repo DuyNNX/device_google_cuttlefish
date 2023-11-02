@@ -424,6 +424,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
+# Trusty VM
+ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
+$(call inherit-product, system/core/trusty/trusty-vm.mk)
+endif
+
 #
 # Power and PowerStats HALs
 #

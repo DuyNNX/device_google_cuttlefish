@@ -62,6 +62,7 @@
 #############################
 # Vendor files
 #
+/vendor/bin/crosvm  u:object_r:vendor_crosvm_exec:s0
 /vendor/bin/mac80211_create_radios u:object_r:mac80211_create_radios_exec:s0
 /vendor/bin/socket_vsock_proxy  u:object_r:socket_vsock_proxy_exec:s0
 /vendor/bin/rename_netiface  u:object_r:rename_netiface_exec:s0
