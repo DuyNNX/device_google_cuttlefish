@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd89de09_9e79056a",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-02T20:50:40Z",
+      "side": 1,
+      "message": "That compromise sounds reasonable.\n\nThe way to test if a flag has been overridden is with [` GetCommandLineFlagInfoOrDie(\"flag_name\")`](https://cs.android.com/android/platform/superproject/main/+/main:external/gflags/android/gflags/gflags.h;l\u003d219;drc\u003db68ef53bfb513d5495d5fc421dd32f1411028ba3)[`.is_default`](https://cs.android.com/android/platform/superproject/main/+/main:external/gflags/android/gflags/gflags.h;l\u003d163;drc\u003d67d26686dcd551a46e6efe7468f1f158b9dee64c)\n\nThe way to set a flag default is with [`SetCommandLineOptionWithMode(\"flag_name\",\nvalue, SET_FLAGS_DEFAULT)`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1800;drc\u003d67d26686dcd551a46e6efe7468f1f158b9dee64c)",
+      "parentUuid": "7688ae4c_06baaad0",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5093f1b_96e682c0",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 3
