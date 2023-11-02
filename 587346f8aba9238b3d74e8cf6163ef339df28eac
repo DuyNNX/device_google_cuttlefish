@@ -22,6 +22,40 @@
       },
       "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac77d6b_10be936f",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T22:59:57Z",
+      "side": 1,
+      "message": "It looks like this is not used any more.",
+      "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106d3edd_9c3f3216",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T22:59:57Z",
+      "side": 1,
+      "message": "I guess this should include `common/libs/utils/result.h`.",
+      "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
