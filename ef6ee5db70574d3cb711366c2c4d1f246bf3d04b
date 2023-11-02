@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881764c2_21c79288",
+        "filename": "host/commands/secure_env/event_notifier.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-02T22:56:13Z",
+      "side": 0,
+      "message": "`EventNotifier` might useful later. maybe I can move it into a CF utils dir instead of deleting?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "ef6ee5db70574d3cb711366c2c4d1f246bf3d04b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
