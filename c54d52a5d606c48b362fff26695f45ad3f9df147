@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36604ab5_a45dd7f0",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-02T23:31:48Z",
+      "side": 1,
+      "message": "Continuing the question from ag/25235904:\n\n\u003e\u003e IIUC, we only have `device/google/cuttlefish_vmm/qemu/x86_64-linux-gnu` so far and not `device/google/cuttlefish_vmm/qemu/aarch64-linux-gnu`.\n\u003e\u003e\n\u003e\u003e Potentially this needs to also check the host arch?\n\n\u003e I introduced those arch in https://r.android.com/c/2807654/4 to simplify the launcher logic.\n\nI don\u0027t see any aarch64 binaries in aosp/2807654 and aosp/2813135 did not update the `arm64` section of `cvd-host_package`.",
+      "range": {
+        "startLine": 69,
+        "startChar": 36,
+        "endLine": 69,
+        "endChar": 63
+      },
+      "revId": "c54d52a5d606c48b362fff26695f45ad3f9df147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
