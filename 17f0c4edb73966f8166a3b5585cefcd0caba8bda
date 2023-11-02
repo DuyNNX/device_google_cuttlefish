@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e333eba_d1827128",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-02T17:58:42Z",
+      "side": 1,
+      "message": "This is a behavioral change since it was always turned on with sandboxing before, should this be `true`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5093f1b_96e682c0",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-02T17:58:42Z",
+      "side": 1,
+      "message": "It\u0027s not ideal that `--enable_virtiofs` silently does nothing when `--enable_sandbox\u003dfalse`.\n\nWould it be possible to implement behavior in `flags.cc` like \"when virtiofs is explicitly requested but cannot be enabled, return an error\"?",
+      "range": {
+        "startLine": 731,
+        "startChar": 6,
+        "endLine": 731,
+        "endChar": 32
+      },
+      "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
