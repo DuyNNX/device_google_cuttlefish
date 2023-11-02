@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a652cdd_3c96dce0",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-02T21:22:31Z",
+      "side": 1,
+      "message": "Done. PTAL",
+      "parentUuid": "3eb385a0_976ee15e",
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09a8e3eb_bf49eb7f",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "The issue is that `Read` is blocking. If I put the `if` statement after `Read`, we will block indefinitely which is the cause of the issue of Daemonize not returning.",
       "parentUuid": "09a8e3eb_bf49eb7f",
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70f7039_2f4a5902",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-02T21:22:31Z",
+      "side": 1,
+      "message": "After discussing offline - clarified. Done",
+      "parentUuid": "c667a1fd_b17d9677",
       "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
