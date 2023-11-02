@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a08ccbb2_70be57d1",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-02T21:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072d75df_4bb5c552",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9926c5da_1827da8c",
         "filename": "host/commands/secure_env/rust/ffi.rs",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-02T20:00:49Z",
       "side": 1,
       "message": "Nit: In addition to valid+open, this takes ownership of the file descriptor. This would presumably be pushed up to the caller just like the rest of the restrictions.",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8113b2_3c7fb168",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-02T21:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3232071d_6b1ee72b",
       "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
