@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072d75df_4bb5c552",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-02T20:00:49Z",
+      "side": 1,
+      "message": "Nit: In addition to valid+open, this takes ownership of the file descriptor, which means that the caller must also not close or use the file descriptor after passing it in.\n\nYour callsites follow this restriction, but in theory it should be documented here.",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9926c5da_1827da8c",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-02T20:00:49Z",
+      "side": 1,
+      "message": "SAFETY: fd being valid and open is asserted in the unsafe function\u0027s preconditions, so this is pushed up to the caller.",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3232071d_6b1ee72b",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-02T20:00:49Z",
+      "side": 1,
+      "message": "Nit: In addition to valid+open, this takes ownership of the file descriptor. This would presumably be pushed up to the caller just like the rest of the restrictions.",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
