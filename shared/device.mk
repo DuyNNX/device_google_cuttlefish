@@ -427,6 +427,11 @@ PRODUCT_COPY_FILES += \
 # Trusty VM
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
 $(call inherit-product, system/core/trusty/trusty-vm.mk)
+
+PRODUCT_PACKAGES += \
+    tipc-test \
+    trusty-ut-ctrl \
+
 endif
 
 #
