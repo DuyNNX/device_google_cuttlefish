@@ -32,10 +32,12 @@
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "cvd_server.pb.h"
 #include "host/commands/cvd/common_utils.h"
+#include "host/commands/cvd/flag.h"
 #include "host/commands/cvd/instance_manager.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_command/server_handler.h"
@@ -68,11 +70,13 @@ class CvdStatusCommandHandler : public CvdServerHandler {
     std::vector<std::string> args;
     cvd_common::Envs envs;
   };
-  struct ExtractedInfo {
-    CommandInvocationInfo invocation_info;
-    std::optional<selector::LocalInstanceGroup> group;
-  };
-  Result<ExtractedInfo> ExtractInfo(const RequestWithStdio& request) const;
+  CommandInvocationInfo invocation_info;
+  Result<CvdStatusCommandHandler::CommandInvocationInfo> ExtractInfoPerInstance(
+      const uid_t uid, const std::string& subcmd,
+      const cvd_common::Args& cmd_args, const cvd_common::Envs& envs,
+      const cvd_common::Args& selector_args,
+      const std::string& android_host_out, const std::string& home,
+      const std::string& bin, const std::string& bin_path) const;
   Result<std::string> GetBin(const std::string& host_artifacts_path) const;
   // whether the "bin" is cvd bins like stop_cvd or not (e.g. ln, ls, mkdir)
   // The information to fire the command might be different. This information
@@ -103,6 +107,41 @@ class CvdStatusCommandHandler : public CvdServerHandler {
     status_info->set_serialized_status_info(serialized_json);
     return new_response;
   }
+  struct PerInstanceStdErrAndOut {
+    std::string stderr_buf;
+    std::string serialized_json_from_stdout;
+    cvd::Response response;
+  };
+  struct ProcessOneInstanceInput {
+    const uid_t uid;
+    const std::string subcmd;
+    const cvd_common::Args cmd_args;
+    const cvd_common::Envs envs;
+    const cvd_common::Args selector_args;
+    const std::string working_dir;
+    SharedFD stdin_fd;
+    const std::string android_host_out;
+    const std::string home;
+    const std::string bin;
+    const std::string bin_path;
+  };
+  Result<PerInstanceStdErrAndOut> ProcessOneInstance(
+      const ProcessOneInstanceInput& param);
+
+  Result<cvd::Response> HandleHelp(const uid_t uid,
+                                   const cvd_common::Args& cmd_args,
+                                   const cvd_common::Envs& envs,
+                                   const std::string& working_dir,
+                                   SharedFD stdin_fd, SharedFD stdout_fd,
+                                   SharedFD stderr_fd);
+
+  struct IdAndPerInstanceName {
+    IdAndPerInstanceName(const std::string& name, const unsigned id)
+        : per_instance_name(name), id(id) {}
+    IdAndPerInstanceName() = default;
+    std::string per_instance_name;
+    unsigned id;
+  };
 
   static constexpr char kInternalStatus[] = "INTERNAL_status";
   InstanceManager& instance_manager_;
@@ -113,6 +152,50 @@ class CvdStatusCommandHandler : public CvdServerHandler {
   std::vector<std::string> supported_subcmds_;
   selector::SelectorFlags selector_flags_;
 };
+
+Result<CvdStatusCommandHandler::PerInstanceStdErrAndOut>
+CvdStatusCommandHandler::ProcessOneInstance(
+    const ProcessOneInstanceInput& param) {
+  std::unique_lock interrupt_lock(interruptible_);
+  CF_EXPECT(!interrupted_, "Interrupted");
+  auto invocation_info = CF_EXPECT(ExtractInfoPerInstance(
+      param.uid, param.subcmd, param.cmd_args, param.envs, param.selector_args,
+      param.android_host_out, param.home, param.bin, param.bin_path));
+  SharedFD redirect_stdout_fd = CF_EXPECT(RedirectStdoutFile());
+  SharedFD redirect_stderr_fd = CF_EXPECT(RedirectStderrFile());
+  ConstructCommandParam construct_cmd_param{
+      .bin_path = invocation_info.bin_path,
+      .home = invocation_info.home,
+      .args = invocation_info.args,
+      .envs = invocation_info.envs,
+      .working_dir = param.working_dir,
+      .command_name = invocation_info.bin,
+      .in = param.stdin_fd,
+      .out = redirect_stdout_fd,
+      .err = redirect_stderr_fd};
+  Command command = CF_EXPECT(ConstructCommand(construct_cmd_param));
+
+  SubprocessOptions options;
+  CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
+
+  interrupt_lock.unlock();
+  auto infop = CF_EXPECT(subprocess_waiter_.Wait());
+
+  CF_EXPECT_EQ(redirect_stdout_fd->LSeek(0, SEEK_SET), 0);
+  CF_EXPECT_EQ(redirect_stderr_fd->LSeek(0, SEEK_SET), 0);
+
+  std::string serialized_json;
+  CF_EXPECT_GE(ReadAll(redirect_stdout_fd, &serialized_json), 0);
+
+  std::string status_stderr;
+  CF_EXPECT_GE(ReadAll(redirect_stderr_fd, &status_stderr), 0);
+
+  return PerInstanceStdErrAndOut{
+      .stderr_buf = status_stderr,
+      .serialized_json_from_stdout = serialized_json,
+      .response = ResponseFromSiginfo(infop),
+  };
+}
 
 Result<bool> CvdStatusCommandHandler::IsInstanceStatus(
     cvd_common::Args selector_args_copy, const cvd_common::Envs& envs) const {
@@ -180,7 +263,8 @@ Result<cvd::Response> CvdStatusCommandHandler::Handle(
   std::unique_lock interrupt_lock(interruptible_);
   CF_EXPECT(!interrupted_, "Interrupted");
   CF_EXPECT(CanHandle(request));
-  CF_EXPECT(request.Credentials() != std::nullopt);
+  CF_EXPECT(request.Credentials());
+  const uid_t uid = request.Credentials()->uid;
 
   auto precondition_verified = VerifyPrecondition(request);
   if (!precondition_verified.ok()) {
@@ -191,49 +275,107 @@ Result<cvd::Response> CvdStatusCommandHandler::Handle(
         precondition_verified.error().Message());
     return response;
   }
-  auto [invocation_info, group_opt] = CF_EXPECT(ExtractInfo(request));
-  const bool is_internal_status = IsInternal(invocation_info.command);
-  SharedFD redirect_stdout_fd = CF_EXPECT(RedirectStdoutFile());
-  SharedFD redirect_stderr_fd = CF_EXPECT(RedirectStderrFile());
-  ConstructCommandParam construct_cmd_param{
-      .bin_path = invocation_info.bin_path,
-      .home = invocation_info.home,
-      .args = invocation_info.args,
-      .envs = invocation_info.envs,
-      .working_dir = request.Message().command_request().working_directory(),
-      .command_name = invocation_info.bin,
-      .in = request.In(),
-      .out = redirect_stdout_fd,
-      .err = redirect_stderr_fd};
-  Command command = CF_EXPECT(ConstructCommand(construct_cmd_param));
 
-  SubprocessOptions options;
   CF_EXPECT_NE(request.Message().command_request().wait_behavior(),
                cvd::WAIT_BEHAVIOR_START,
                "cvd status shouldn't be cvd::WAIT_BEHAVIOR_START");
-  CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
-
   interrupt_lock.unlock();
-  auto infop = CF_EXPECT(subprocess_waiter_.Wait());
 
-  CF_EXPECT_EQ(redirect_stdout_fd->LSeek(0, SEEK_SET), 0);
-  CF_EXPECT_EQ(redirect_stderr_fd->LSeek(0, SEEK_SET), 0);
+  cvd_common::Envs envs =
+      cvd_common::ConvertToEnvs(request.Message().command_request().env());
+  auto [subcmd, cmd_args] = ParseInvocation(request.Message());
+  CF_EXPECT(Contains(supported_subcmds_, subcmd));
+  const auto working_dir =
+      request.Message().command_request().working_directory();
 
-  auto response = ResponseFromSiginfo(infop);
+  if (IsHelpSubcmd(cmd_args)) {
+    return HandleHelp(uid, cmd_args, envs, working_dir, request.In(),
+                      request.Out(), request.Err());
+  }
 
-  std::string serialized_json;
-  CF_EXPECT_GE(ReadAll(redirect_stdout_fd, &serialized_json), 0);
+  // find group
+  const auto& selector_opts =
+      request.Message().command_request().selector_opts();
+  const auto selector_args = cvd_common::ConvertToArgs(selector_opts.args());
+  CF_EXPECT(Contains(envs, kAndroidHostOut) &&
+            DirectoryExists(envs.at(kAndroidHostOut)));
 
-  std::string status_stderr;
-  CF_EXPECT_GE(ReadAll(redirect_stderr_fd, &status_stderr), 0);
+  auto instance_group =
+      CF_EXPECT(instance_manager_.SelectGroup(selector_args, envs, uid));
+  auto android_host_out = instance_group.HostArtifactsPath();
+  auto home = instance_group.HomeDir();
+  auto bin = CF_EXPECT(GetBin(android_host_out));
+  auto bin_path = ConcatToString(android_host_out, "/bin/", bin);
 
-  if (!is_internal_status) {
-    CF_EXPECT_EQ(WriteAll(request.Err(), status_stderr), status_stderr.size());
-    CF_EXPECT_EQ(WriteAll(request.Out(), serialized_json),
-                 serialized_json.size());
+  std::vector<IdAndPerInstanceName> instance_infos;
+  auto instance_record_result =
+      instance_manager_.SelectInstance(selector_args, envs, uid);
+  CvdFlag<bool> all_instances_flag("all_instances");
+  auto all_instances_opt = CF_EXPECT(all_instances_flag.FilterFlag(cmd_args));
+  bool status_the_group = all_instances_opt && *all_instances_opt;
+  if (instance_record_result.ok() && !status_the_group) {
+    instance_infos.emplace_back(
+        instance_record_result->PerInstanceName(),
+        static_cast<unsigned>(instance_record_result->InstanceId()));
+  } else {
+    auto instances = CF_EXPECT(
+        instance_manager_.FindInstances(uid, {selector::kHomeField, home}));
+    instance_infos.reserve(instances.size());
+    for (const auto& instance : instances) {
+      instance_infos.emplace_back(instance.PerInstanceName(),
+                                  static_cast<unsigned>(instance.InstanceId()));
+    }
+  }
+
+  cvd::Response response;
+  response.mutable_command_response();
+  response.mutable_status()->set_code(cvd::Status::OK);
+  std::string entire_stderr_msg;
+  Json::Value instances_json(Json::arrayValue);
+  for (const auto& instance_info : instance_infos) {
+    auto envs_copy{envs};
+    envs_copy[kCuttlefishInstanceEnvVarName] = std::to_string(instance_info.id);
+    auto [status_stderr, status_out, instance_response] =
+        CF_EXPECT(ProcessOneInstance({.uid = uid,
+                                      .subcmd = subcmd,
+                                      .cmd_args = cmd_args,
+                                      .envs = envs_copy,
+                                      .selector_args = selector_args,
+                                      .working_dir = working_dir,
+                                      .stdin_fd = request.In(),
+                                      .android_host_out = android_host_out,
+                                      .home = home,
+                                      .bin = bin,
+                                      .bin_path = bin_path}));
+    auto instance_status_json = CF_EXPECT(ParseJson(status_out));
+    CF_EXPECT_EQ(instance_response.status().code(), cvd::Status::OK);
+    CF_EXPECT(instance_status_json.isArray());
+    CF_EXPECT_EQ(instance_status_json.size(), 1);
+    instance_status_json = instance_status_json[0];
+    static constexpr auto kWebrtcProp = "webrtc_device_id";
+    static constexpr auto kNameProp = "instance_name";
+    // Check for isObject first, calling isMember on anything else causes a
+    // runtime error
+    if (instance_status_json.isObject() &&
+        !instance_status_json.isMember(kWebrtcProp) &&
+        instance_status_json.isMember(kNameProp)) {
+      // b/296644913 some cuttlefish versions printed the webrtc device id as
+      // the instance name.
+      instance_status_json[kWebrtcProp] = instance_status_json[kNameProp];
+    }
+    instance_status_json[kNameProp] = instance_info.per_instance_name;
+    instances_json.append(instance_status_json);
+    entire_stderr_msg.append(status_stderr);
+  }
+  std::string serialized_group_json = instances_json.toStyledString();
+  if (!IsInternal(subcmd)) {
+    CF_EXPECT_EQ(WriteAll(request.Err(), entire_stderr_msg),
+                 entire_stderr_msg.size());
+    CF_EXPECT_EQ(WriteAll(request.Out(), serialized_group_json),
+                 serialized_group_json.size());
     return response;
   }
-  return CF_EXPECT(AddJsonToResponse(response, serialized_json));
+  return CF_EXPECT(AddJsonToResponse(response, serialized_group_json));
 }
 
 std::vector<std::string> CvdStatusCommandHandler::CmdList() const {
@@ -297,69 +439,41 @@ CvdStatusCommandHandler::NonHelpBinPath(const cvd_common::Envs& envs,
                      .host_artifacts_path_ = host_artifacts_path};
 }
 
-Result<CvdStatusCommandHandler::ExtractedInfo>
-CvdStatusCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
-  auto result_opt = request.Credentials();
-  CF_EXPECT(result_opt != std::nullopt);
-  const uid_t uid = result_opt->uid;
+Result<cvd::Response> CvdStatusCommandHandler::HandleHelp(
+    const uid_t uid, const cvd_common::Args& cmd_args,
+    const cvd_common::Envs& envs, const std::string& working_dir,
+    SharedFD stdin_fd, SharedFD stdout_fd, SharedFD stderr_fd) {
+  std::unique_lock interrupt_lock(interruptible_);
+  CF_EXPECT(!interrupted_, "Interrupted");
+  const auto [bin, bin_path, host_artifacts_path] =
+      CF_EXPECT(HelpBinPath(envs));
+  ConstructCommandParam construct_cmd_param{
+      .bin_path = bin_path,
+      .home = CF_EXPECT(SystemWideUserHome(uid)),
+      .args = cmd_args,
+      .envs = envs,
+      .working_dir = working_dir,
+      .command_name = bin,
+      .in = stdin_fd,
+      .out = stdout_fd,
+      .err = stderr_fd};
+  Command command = CF_EXPECT(ConstructCommand(construct_cmd_param));
+  SubprocessOptions options;
+  CF_EXPECT(subprocess_waiter_.Setup(command.Start(options)));
+  interrupt_lock.unlock();
+  auto infop = CF_EXPECT(subprocess_waiter_.Wait());
+  return ResponseFromSiginfo(infop);
+}
 
-  auto [subcmd, cmd_args] = ParseInvocation(request.Message());
-  CF_EXPECT(Contains(supported_subcmds_, subcmd));
-
-  cvd_common::Envs envs =
-      cvd_common::ConvertToEnvs(request.Message().command_request().env());
-  const auto& selector_opts =
-      request.Message().command_request().selector_opts();
-  const auto selector_args = cvd_common::ConvertToArgs(selector_opts.args());
-  CF_EXPECT(Contains(envs, kAndroidHostOut) &&
-            DirectoryExists(envs.at(kAndroidHostOut)));
-
-  if (IsHelpSubcmd(cmd_args)) {
-    const auto [bin, bin_path, host_artifacts_path] =
-        CF_EXPECT(HelpBinPath(envs));
-    return ExtractedInfo{
-        .invocation_info =
-            CommandInvocationInfo{
-                .command = subcmd,
-                .bin = bin,
-                .bin_path = bin_path,
-                .home = CF_EXPECT(SystemWideUserHome(uid)),
-                .host_artifacts_path = envs.at(kAndroidHostOut),
-                .uid = uid,
-                .args = cmd_args,
-                .envs = envs},
-        .group = std::nullopt};
-  }
-
-  const auto instance_status_intended =
-      CF_EXPECT(IsInstanceStatus(selector_args, envs));
-  auto instance_group =
-      CF_EXPECT(instance_manager_.SelectGroup(selector_args, envs, uid));
-  auto android_host_out = instance_group.HostArtifactsPath();
-  auto home = instance_group.HomeDir();
-  auto bin = CF_EXPECT(GetBin(android_host_out));
-  auto bin_path = ConcatToString(android_host_out, "/bin/", bin);
-
-  // add instance_name=<internal_name>
-  if (instance_status_intended) {
-    // note that only inside instance_manager_, the data structures are
-    // protected by mutex. So, we can't simply get the instances from the
-    // instance_group above to iterate over
-    auto instance_record =
-        CF_EXPECT(instance_manager_.SelectInstance(selector_args, envs, uid));
-    auto id = instance_record.InstanceId();
-    envs[kCuttlefishInstanceEnvVarName] = std::to_string(id);
-  } else {
-    if (host_tool_target_manager_
-            .ReadFlag({
-                .artifacts_path = android_host_out,
-                .op = "status",
-                .flag_name = "all_instances",
-            })
-            .ok()) {
-      cmd_args.push_back("--all_instances");
-    }
-  }
+// must be always per instance
+Result<CvdStatusCommandHandler::CommandInvocationInfo>
+CvdStatusCommandHandler::ExtractInfoPerInstance(
+    const uid_t uid, const std::string& subcmd,
+    const cvd_common::Args& cmd_args, const cvd_common::Envs& envs,
+    const cvd_common::Args& selector_args, const std::string& android_host_out,
+    const std::string& home, const std::string& bin,
+    const std::string& bin_path) const {
+  CF_EXPECT(Contains(envs, kCuttlefishInstanceEnvVarName));
   CommandInvocationInfo result = {.command = subcmd,
                                   .bin = bin,
                                   .bin_path = bin_path,
@@ -369,7 +483,9 @@ CvdStatusCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
                                   .args = cmd_args,
                                   .envs = envs};
   result.envs["HOME"] = home;
-  return ExtractedInfo{.invocation_info = result, .group = instance_group};
+  auto instance_record =
+      CF_EXPECT(instance_manager_.SelectInstance(selector_args, envs, uid));
+  return result;
 }
 
 Result<std::string> CvdStatusCommandHandler::GetBin(
