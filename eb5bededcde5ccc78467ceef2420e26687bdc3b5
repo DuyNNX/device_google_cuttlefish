@@ -105,6 +105,24 @@
       "parentUuid": "6f3dc036_0968080c",
       "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1706d6cb_66f56bec",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-02T20:59:14Z",
+      "side": 1,
+      "message": "\"cvd --group_name\u003dFoo start --daemo\" will create the symbolic links. But as you asked on Oct 31 that you want \"creating symbolic links for ALL cases whether it is launched with or without selector flags/overridden HOME\". Right?\n\nFor the default group and return value, there is NO such value now. In another CL aosp/2810675, it removes flag disable_default_group which means disable_default_group is always true. The code logic will never check default group because there is no default group case.",
+      "parentUuid": "268ac7ce_771ac835",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
