@@ -610,7 +610,7 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   for (const auto& disk : instance.virtual_disk_paths()) {
     qemu_cmd.AddParameter("-drive");
     qemu_cmd.AddParameter("file=", disk, ",if=none,id=drive-virtio-disk", i,
-                          ",aio=threads", readonly);
+                          ",aio=threads,cache=unsafe", readonly);
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter(
 #ifdef __APPLE__
