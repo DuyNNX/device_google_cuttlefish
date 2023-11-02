@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a8e3eb_bf49eb7f",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T16:37:43Z",
+      "side": 1,
+      "message": "Could we insert your new if-block between the lines 57 and 58? The control flow won\u0027t reach after `std::exit(exit_code)` if the if-condition meets. Particularly, the `else` in line 60 might not be required; perhaps, might be more readable without it.",
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6abc574b_5900b18b",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-11-01T21:49:24Z",
       "side": 1,
       "message": "i guess the ideal solution is that we have a `RunnerExitCodes::kRestoreSuccess` case that is sent once CF has at least launched all the processes etc\n\nthe current CL seems like a good interim solution to me",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f15a8e_fab0791d",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T16:37:43Z",
+      "side": 1,
+      "message": "I think so far, all the processes were only subscribing events from `kernel_log_monitor`, which probably reads `kernel.log` and broadcasts the events. The restored device may or may not leave the `VIRTUAL_DEVICE_BOOT_SUCCESSFUL` line in the log.\n\nI guess we may have a few approaches. We could consider that the host process (`process_restarter`) that runs `crosvm` as a child host process also sends an event that says \"Device Restoration Completed\" or so. And, some/all of the devices that are waiting for the boot success event from the kernel monitor should also subscribe `process_restarter`, too. In that case, it might not be a must to add another constant. \n\nPerhaps, another but less attractive solution is to restore the kernel log. If the guest always reset the file, perhaps, the host kernel monitor could emulate as if the kernel log was restored as well: read the saved kernel log first and then new one. However, as actually the BOOT and all the other processes aren\u0027t happening twice, it might make less sense than having `process_restarter` send events.",
+      "parentUuid": "6abc574b_5900b18b",
       "range": {
         "startLine": 67,
         "startChar": 17,
