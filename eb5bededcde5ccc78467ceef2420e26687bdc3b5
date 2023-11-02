@@ -69,6 +69,24 @@
       "parentUuid": "8d5f1b64_dd74cd94",
       "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3dc036_0968080c",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T15:17:34Z",
+      "side": 1,
+      "message": "What about `cvd --group_name\u003dFoo start --daemon`? To me, it looks like the symbolic links will be still created. \n\nAs we shared before, `cvd` `creation_analyzer` has the information that tells whether it is a default group or so. It just does not return it to the `cvd start`. Perhaps, we could have it returned, and use it as a condition to create the symbolic links.",
+      "parentUuid": "8f79a3ea_e56e4f4d",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
