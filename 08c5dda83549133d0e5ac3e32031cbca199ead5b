@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2773b85d_ec08cf9b",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-02T21:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072d75df_4bb5c552",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9926c5da_1827da8c",
         "filename": "host/commands/secure_env/rust/ffi.rs",
         "patchSetId": 5
@@ -83,6 +101,24 @@
       "writtenOn": "2023-11-02T21:14:33Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "3232071d_6b1ee72b",
+      "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786907b8_66620c51",
+        "filename": "host/commands/secure_env/rust/ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-02T21:16:21Z",
+      "side": 1,
+      "message": "Done\n\nAlso updated the coresponding safety messages in `kmr_cf::ta_main`",
       "parentUuid": "3232071d_6b1ee72b",
       "revId": "08c5dda83549133d0e5ac3e32031cbca199ead5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
