@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3eb385a0_976ee15e",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T16:38:43Z",
+      "side": 1,
+      "message": "Most Cuttlefish team folks don\u0027t work on `snapshot`. It might be great if we could point to a bug and/or leave some comments why we are doing this.",
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09a8e3eb_bf49eb7f",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 1
