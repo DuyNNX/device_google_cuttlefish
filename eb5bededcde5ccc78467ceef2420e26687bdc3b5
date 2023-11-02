@@ -87,6 +87,24 @@
       "parentUuid": "8f79a3ea_e56e4f4d",
       "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268ac7ce_771ac835",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T15:20:07Z",
+      "side": 1,
+      "message": "Also, this CL always overwrites the system-wide `HOME` with the last invocation. To me, it makes sense. However, I think it might be worth getting a second opinion from more senior SWEs in the team and/or Roger/Chris: e.g. Cody, Jorge, etc.",
+      "parentUuid": "6f3dc036_0968080c",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
