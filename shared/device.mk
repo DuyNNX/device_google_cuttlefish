@@ -441,6 +441,11 @@ PRODUCT_COPY_FILES += \
 # Trusty VM
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
 $(call inherit-product, hardware/google/trusty/vm-package/vm/trusty-vm.mk)
+
+PRODUCT_PACKAGES += \
+    tipc-test \
+    trusty-ut-ctrl \
+
 endif
 
 #
