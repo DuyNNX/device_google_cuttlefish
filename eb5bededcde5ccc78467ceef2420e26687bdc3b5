@@ -123,6 +123,24 @@
       "parentUuid": "268ac7ce_771ac835",
       "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652c67be_b93b20a5",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T21:13:28Z",
+      "side": 1,
+      "message": "As we discussed offline, there is logic to check whether `HOME` is overridden or selector flags are given. I guess we can make that boolean variable reach here and use. \n\nAlso, it might give a slightly better readability to put the new codes from lines 669 through 727 in a separate method.",
+      "parentUuid": "1706d6cb_66f56bec",
+      "revId": "eb5bededcde5ccc78467ceef2420e26687bdc3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
