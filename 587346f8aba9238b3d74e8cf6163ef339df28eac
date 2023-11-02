@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15694d95_c8ad7911",
+        "filename": "host/commands/secure_env/suspend_resume_handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-02T23:01:01Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer:\n\n```\nstruct Fds {\n SharedFD keymaster_fd;\n ...\n};\n```",
+      "parentUuid": "ea803f92_9c76a21d",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 57
+      },
+      "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aac77d6b_10be936f",
         "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
         "patchSetId": 6
