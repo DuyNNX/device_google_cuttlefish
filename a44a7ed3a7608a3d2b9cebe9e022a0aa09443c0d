@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c667a1fd_b17d9677",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-02T16:54:37Z",
+      "side": 1,
+      "message": "The issue is that `Read` is blocking. If I put the `if` statement after `Read`, we will block indefinitely which is the cause of the issue of Daemonize not returning.",
+      "parentUuid": "09a8e3eb_bf49eb7f",
+      "revId": "a44a7ed3a7608a3d2b9cebe9e022a0aa09443c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6abc574b_5900b18b",
