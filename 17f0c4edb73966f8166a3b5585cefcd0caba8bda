@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7688ae4c_06baaad0",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-02T20:13:49Z",
+      "side": 1,
+      "message": "maybe as a compromise, `--snapshot_compatible\u003dtrue` can nudge the default of `--enable_virtiofs` to false? can CF\u0027s flag library tell if a flag wasn\u0027t explicitly set?",
+      "parentUuid": "2bf4a465_0423a421",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5093f1b_96e682c0",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 3
