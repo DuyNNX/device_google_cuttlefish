@@ -38,6 +38,9 @@ on init
     chmod 0664 /dev/cpuctl/rt/tasks
 
 on fs
+    # temporary workaround for lack of persist partition
+    mkdir /mnt/vendor/persist 0770 system system
+
     mkdir /mnt/vendor/shared 0770 system system
 
     # Mount everything that does not require fsck
