@@ -50,8 +50,21 @@
 /dev/ttyAMA[0-9]*  u:object_r:serial_device:s0
 
 #############################
+# sockets
+/dev/socket/rpmb_mock        u:object_r:rpmb_dev_socket:s0
+
+#############################
 # data files
 /data/vendor/mediadrm(/.*)?  u:object_r:mediadrm_vendor_data_file:s0
+/data/vendor/ss(/.*)?        u:object_r:tee_data_file:s0
+
+#############################
+# persist files
+/mnt/vendor/persist/ss(/.*)?  u:object_r:tee_data_file:s0
+
+#############################
+# vendor persist files within /metadata
+/metadata/vendor(/.*)?        u:object_r:mnt_vendor_file:s0
 
 #############################
 # sys files
@@ -117,6 +130,8 @@
 /vendor/bin/init\.wifi    u:object_r:init_wifi_sh_exec:s0
 /vendor/bin/snapshot_hook_post_resume u:object_r:snapshot_hook_sh:s0
 /vendor/bin/snapshot_hook_pre_suspend u:object_r:snapshot_hook_sh:s0
+/vendor/bin/rpmb_dev  u:object_r:rpmb_dev_exec:s0
+/vendor/bin/storageproxyd  u:object_r:storageproxyd_exec:s0
 
 /vendor/lib(64)?/hw/android\.hardware\.health@2\.0-impl-2\.1-cuttlefish\.so  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libcuttlefish_fs.so  u:object_r:same_process_hal_file:s0
