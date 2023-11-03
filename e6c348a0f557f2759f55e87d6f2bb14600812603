@@ -22,6 +22,30 @@
       },
       "revId": "e6c348a0f557f2759f55e87d6f2bb14600812603",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f13fce_969afc2d",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-11-03T20:36:00Z",
+      "side": 1,
+      "message": "Done, skipped the use RunWithManagedStdioInterruptable, and somehow followed your second alternative keeping things in the same method.",
+      "parentUuid": "8c18def8_dc09c26f",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 4
+      },
+      "revId": "e6c348a0f557f2759f55e87d6f2bb14600812603",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
