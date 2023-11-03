@@ -165,6 +165,30 @@
       },
       "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc837b9_49a94461",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-03T19:05:32Z",
+      "side": 1,
+      "message": "That doesn\u0027t change anything by itself. `CF_DEFAULTS_ENABLE_SANDBOX` is also `false`, but there is [`SetCommandLineOptionWithMode(\"enable_sandbox\", ...)` logic](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1664;drc\u003d386d0de996c1ccb337d68b2b01bc707fac105352) that later updates the `enable_sandbox` flag, without affecting `CF_DEFAULTS_ENABLE_SANDBOX`.",
+      "parentUuid": "76c4379b_c9e583a2",
+      "range": {
+        "startLine": 731,
+        "startChar": 6,
+        "endLine": 731,
+        "endChar": 32
+      },
+      "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
