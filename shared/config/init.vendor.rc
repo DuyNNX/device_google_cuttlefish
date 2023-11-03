@@ -44,6 +44,14 @@ on fs
     # So GceBootReporter can print to kmsg
     chmod 622 /dev/kmsg
 
+on post-fs
+    # Create a vendor persist directory in /metadata and symlink to it from
+    # /mnt/vendor/persist to work around lack of dedicated vendor persist
+    # partition.
+    mkdir /metadata/vendor 0770 system system
+    mkdir /metadata/vendor/persist 0770 system system
+    symlink /metadata/vendor/persist /mnt/vendor/persist
+
 on post-fs-data && property:ro.vendor.disable_rename_eth0=
     # works around framework netiface enumeration issue
     # TODO(b/202731768): Add this `start rename_eth0` command to the init.rc for rename_netiface
