@@ -29,9 +29,6 @@
 
 namespace cuttlefish {
 
-Result<void> ValidateTypo(const Json::Value& root,
-                          const std::map<std::string, Json::ValueType>& map);
-
 template <typename T>
 Result<void> ValidateConfig(const Json::Value& instance,
                             std::function<Result<void>(const T&)> validator,
