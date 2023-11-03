@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a673e6_fd32aba3",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-11-03T17:51:13Z",
+      "side": 1,
+      "message": "I\u0027m observing that when running, it\u0027s not picking gfxstream by default in CI. Perhaps we need to bias the option when left unspecified?",
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
