@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86994121_31835ec3",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1693933
+      },
+      "writtenOn": "2023-11-03T07:06:40Z",
+      "side": 1,
+      "message": "Not related to this CL, do you think we need to move `ot-ctl` in the future?",
+      "revId": "a549281dd050fc8556b5607126d134a997dc70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
