@@ -153,6 +153,12 @@ pub unsafe fn ta_main(
     };
     let mut ta = KeyMintTa::new(hw_info, RpcInfo::V3(rpc_info_v3), imp, dev);
 
+    let snapshot_path = std::path::Path::new("/tmp/secure_env_snapshot");
+    if snapshot_path.try_exists().expect("TODO") {
+        let snapshot_bytes = std::fs::read(snapshot_path).expect("TODO");
+        ta.restore(&snapshot_bytes);
+    }
+
     let mut buf = [0; kmr_wire::DEFAULT_MAX_SIZE];
     loop {
         // Wait for data from either `infile` or `snapshot_socket`. If both have data, we prioritize
@@ -224,6 +230,9 @@ pub unsafe fn ta_main(
         }
 
         if fd_set.contains(snapshot_socket.as_raw_fd()) {
+            let snapshot_bytes = ta.snapshot();
+            std::fs::write(snapshot_path, snapshot_bytes).expect("TODO");
+
             // Read suspend request.
             let mut suspend_request = 0u8;
             if let Err(e) = snapshot_socket.read_exact(std::slice::from_mut(&mut suspend_request)) {
