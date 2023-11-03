@@ -427,9 +427,11 @@ PRODUCT_COPY_FILES += \
 
 # Trusty VM
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
+$(call inherit-product, system/core/trusty/trusty-storage.mk)
 $(call inherit-product, hardware/google/trusty/vm-package/vm/trusty-vm.mk)
 
 PRODUCT_PACKAGES += \
+    rpmb_dev \
     tipc-test \
     trusty-ut-ctrl \
 
