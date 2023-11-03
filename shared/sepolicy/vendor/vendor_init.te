@@ -13,3 +13,9 @@ set_prop(vendor_init, vendor_wifi_impl)
 set_prop(vendor_init, vendor_uwb_prop)
 
 set_prop(vendor_init, vendor_boot_security_patch_level_prop)
+
+# Allow creating a vendor persist directory inside the metadata fs to avoid
+# creating another block device
+allow vendor_init metadata_file:dir search;
+allow vendor_init mnt_vendor_file:dir rw_dir_perms;
+allow vendor_init mnt_vendor_file:lnk_file r_file_perms;
