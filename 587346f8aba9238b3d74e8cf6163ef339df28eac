@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ea7361_a58283a2",
+        "filename": "host/commands/secure_env/suspend_resume_handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-03T00:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d099b0c_11f0a215",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 57
+      },
+      "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac77d6b_10be936f",
@@ -89,6 +113,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ba1c41_9166c413",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-03T00:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac77d6b_10be936f",
+      "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "106d3edd_9c3f3216",
@@ -102,6 +144,24 @@
       "writtenOn": "2023-11-02T22:59:57Z",
       "side": 1,
       "message": "I guess this should include `common/libs/utils/result.h`.",
+      "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6727ad2_8f0c4cbd",
+        "filename": "host/commands/secure_env/worker_thread_loop_body.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-03T00:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106d3edd_9c3f3216",
       "revId": "587346f8aba9238b3d74e8cf6163ef339df28eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
