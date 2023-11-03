@@ -143,7 +143,6 @@ class CvdStatusCommandHandler : public CvdServerHandler {
     unsigned id;
   };
 
-  static constexpr char kInternalStatus[] = "INTERNAL_status";
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   HostToolTargetManager& host_tool_target_manager_;
