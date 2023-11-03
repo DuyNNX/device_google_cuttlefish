@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dcfe68_932cfc9c",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-03T02:03:22Z",
+      "side": 1,
+      "message": "I guess you are still working on. Looks like there\u0027s a weird whitespace in line 738. Please do not forget to remove it. Thank you!",
+      "revId": "710034e47fa72e7df9180db2ba8774c018990a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
