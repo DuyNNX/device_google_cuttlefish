@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c10adbf_ace3deba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-11-03T15:30:00Z",
+      "side": 1,
+      "message": "Looks like this topic needs to go into git_main first because of these conflicts?\nConflicts come from a large audio topic that might be difficult to get into aosp first. https://googleplex-android-review.git.corp.google.com/q/topic:%22spatialization_aidl%22",
+      "revId": "3c42ce50cb6e622052f4a853c556ed8ed969bc50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
