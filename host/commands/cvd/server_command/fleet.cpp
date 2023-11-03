@@ -26,8 +26,14 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/json.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/selector/constant_reference.h"
+#include "host/commands/cvd/selector/instance_database_types.h"
+#include "host/commands/cvd/selector/selector_constants.h"
+#include "host/commands/cvd/server_client.h"
 #include "host/commands/cvd/server_command/server_handler.h"
+#include "host/commands/cvd/server_command/status.h"
 #include "host/commands/cvd/server_command/utils.h"
 #include "host/commands/cvd/types.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -37,9 +43,11 @@ namespace cuttlefish {
 class CvdFleetCommandHandler : public CvdServerHandler {
  public:
   INJECT(CvdFleetCommandHandler(InstanceManager& instance_manager,
-                                SubprocessWaiter& subprocess_waiter))
+                                SubprocessWaiter& subprocess_waiter,
+                                CommandSequenceExecutor& command_executor))
       : instance_manager_(instance_manager),
-        subprocess_waiter_(subprocess_waiter) {}
+        subprocess_waiter_(subprocess_waiter),
+        command_executor_(command_executor) {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const;
   Result<cvd::Response> Handle(const RequestWithStdio& request) override;
@@ -49,15 +57,18 @@ class CvdFleetCommandHandler : public CvdServerHandler {
  private:
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
+  CommandSequenceExecutor& command_executor_;
   std::mutex interruptible_;
   bool interrupted_ = false;
 
   static constexpr char kFleetSubcmd[] = "fleet";
-  Result<cvd::Status> HandleCvdFleet(const uid_t uid, const SharedFD& out,
-                                     const SharedFD& err,
-                                     const cvd_common::Args& cmd_args) const;
   Result<cvd::Status> CvdFleetHelp(const SharedFD& out) const;
   bool IsHelp(const cvd_common::Args& cmd_args) const;
+  Result<Json::Value> RunSingleGroupStatusCommand(
+      const std::string& current_dir, SharedFD client_connected_fd,
+      const std::vector<SharedFD>& client_proc_fds,
+      std::optional<ucred> client_credential,
+      const InstanceManager::LocalInstanceGroup& group_copy) const;
 };
 
 Result<bool> CvdFleetCommandHandler::CanHandle(
@@ -70,6 +81,7 @@ Result<void> CvdFleetCommandHandler::Interrupt() {
   std::scoped_lock interrupt_lock(interruptible_);
   interrupted_ = true;
   CF_EXPECT(subprocess_waiter_.Interrupt());
+  CF_EXPECT(command_executor_.Interrupt());
   return {};
 }
 
@@ -86,29 +98,36 @@ Result<cvd::Response> CvdFleetCommandHandler::Handle(
   cvd::Response response;
   response.mutable_command_response();
 
-  auto [sub_cmd, args] = ParseInvocation(request.Message());
+  auto [sub_cmd, cmd_args] = ParseInvocation(request.Message());
   auto envs =
       cvd_common::ConvertToEnvs(request.Message().command_request().env());
-  if (!IsHelp(args)) {
-    CF_EXPECT(Contains(envs, "ANDROID_HOST_OUT") &&
-              DirectoryExists(envs.at("ANDROID_HOST_OUT")));
-  }
-
-  *response.mutable_status() =
-      CF_EXPECT(HandleCvdFleet(uid, request.Out(), request.Err(), args));
-
-  return response;
-}
-
-Result<cvd::Status> CvdFleetCommandHandler::HandleCvdFleet(
-    const uid_t uid, const SharedFD& out, const SharedFD& err,
-    const cvd_common::Args& cmd_args) const {
   if (IsHelp(cmd_args)) {
-    auto status = CF_EXPECT(CvdFleetHelp(out));
-    return status;
+    *(response.mutable_status()) = CF_EXPECT(CvdFleetHelp(request.Out()));
+    return response;
   }
-  auto status = CF_EXPECT(instance_manager_.CvdFleet(uid, out, err, cmd_args));
-  return status;
+
+  CF_EXPECT(Contains(envs, "ANDROID_HOST_OUT") &&
+            DirectoryExists(envs.at("ANDROID_HOST_OUT")));
+
+  const std::string current_dir =
+      request.Message().command_request().working_directory();
+
+  Json::Value groups_json(Json::arrayValue);
+  auto all_groups_copy = CF_EXPECT(instance_manager_.AllGroups(uid));
+  for (const auto& group_copy : all_groups_copy) {
+    const auto& group_name = group_copy.GroupName();
+    Json::Value group_json(Json::objectValue);
+    group_json["group_name"] = group_name;
+    auto instances_json = CF_EXPECT(RunSingleGroupStatusCommand(
+        current_dir, request.Client(), request.FileDescriptors(),
+        request.Credentials(), group_copy));
+    group_json["instances"] = instances_json;
+    groups_json.append(group_json);
+  }
+  Json::Value output_json(Json::objectValue);
+  output_json["groups"] = groups_json;
+  WriteAll(request.Out(), output_json.toStyledString());
+  return response;
 }
 
 bool CvdFleetCommandHandler::IsHelp(const cvd_common::Args& args) const {
@@ -135,7 +154,44 @@ Result<cvd::Status> CvdFleetCommandHandler::CvdFleetHelp(
   return status;
 }
 
-fruit::Component<fruit::Required<InstanceManager, SubprocessWaiter>>
+Result<Json::Value> CvdFleetCommandHandler::RunSingleGroupStatusCommand(
+    const std::string& current_dir, SharedFD client_connected_fd,
+    const std::vector<SharedFD>& client_proc_fds,
+    std::optional<ucred> client_credential,
+    const InstanceManager::LocalInstanceGroup& group_copy) const {
+  cvd_common::Args status_cmd_args{"cvd", kInternalStatus, "--print",
+                                   "--all_instances"};
+  cvd_common::Args new_selector_args{
+      std::string("--").append(selector::SelectorFlags::kGroupName),
+      group_copy.GroupName()};
+  cvd::Request internal_status_request = MakeRequest({
+      .cmd_args = std::move(status_cmd_args),
+      .env = cvd_common::Envs{},
+      .selector_args = new_selector_args,
+      .working_dir = current_dir,
+  });
+  auto fds = client_proc_fds;
+  CF_EXPECT_GE(fds.size(), 3);
+  // redirect err to null device
+  auto dev_null = SharedFD::Open("/dev/null", O_RDWR);
+  fds[2] = dev_null;
+  RequestWithStdio single_status_request(
+      client_connected_fd, internal_status_request, fds, client_credential);
+  const auto group_name = group_copy.GroupName();
+  auto response = CF_EXPECTF(
+      command_executor_.ExecuteOne(single_status_request, dev_null),
+      "Failed to run cvd status --print on group \"{}\"", group_name);
+  const auto& command_response = response.command_response();
+  const auto& status_info = command_response.status_info();
+  const auto& json_string = status_info.serialized_status_info();
+  auto instance_status_json =
+      CF_EXPECTF(ParseJson(json_string), "Failed to parse json for instance {}",
+                 group_name);
+  return instance_status_json;
+}
+
+fruit::Component<
+    fruit::Required<InstanceManager, SubprocessWaiter, CommandSequenceExecutor>>
 cvdFleetCommandComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, CvdFleetCommandHandler>();
