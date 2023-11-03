@@ -16,6 +16,24 @@
       "message": "Not related to this CL, do you think we need to move `ot-ctl` in the future?",
       "revId": "a549281dd050fc8556b5607126d134a997dc70f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72260c4f_43aca510",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 2016993
+      },
+      "writtenOn": "2023-11-03T07:38:29Z",
+      "side": 1,
+      "message": "I prefer having `ot-ctl` in `/system/bin/`.",
+      "parentUuid": "86994121_31835ec3",
+      "revId": "a549281dd050fc8556b5607126d134a997dc70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
