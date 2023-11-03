@@ -189,6 +189,30 @@
       },
       "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926f6413_21c10822",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-03T23:05:07Z",
+      "side": 1,
+      "message": "My bad! Chanegd to back to false, however I added the logic used for `enable_sandbox` for `virtio-fs`. I re-used `enable_sandbox` so that `virtiofs` and `sandbox` match as they previously did.\n\nThank you Cody!",
+      "parentUuid": "bfc837b9_49a94461",
+      "range": {
+        "startLine": 731,
+        "startChar": 6,
+        "endLine": 731,
+        "endChar": 32
+      },
+      "revId": "17f0c4edb73966f8166a3b5585cefcd0caba8bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
