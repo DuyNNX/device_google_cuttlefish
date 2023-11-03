@@ -19,6 +19,7 @@
 #include <map>
 #include <string>
 #include <unordered_set>
+#include <vector>
 
 #include <json/json.h>
 
@@ -30,245 +31,140 @@
 namespace cuttlefish {
 namespace {
 
-static std::map<std::string, Json::ValueType> kConfigsKeyMap = {
-    {"netsim_bt", Json::ValueType::booleanValue},
-    {"instances", Json::ValueType::arrayValue},
-    {"fetch", Json::ValueType::objectValue},
-    {"metrics", Json::ValueType::objectValue},
-    {"common", Json::ValueType::objectValue},
+struct ConfigNode {
+  Json::ValueType type;
+  std::map<std::string, ConfigNode> children;
 };
 
-static std::map<std::string, Json::ValueType> kCommonKeyMap = {
-    {"group_name", Json::ValueType::stringValue},
-    {"host_package", Json::ValueType::stringValue},
+// the value does not matter, used for arrays to determine type of elements
+constexpr char kArraySentinelValue[] = "kArraySentinelValue";
+
+const ConfigNode kRoot = ConfigNode{.type = Json::ValueType::objectValue, .children = {
+  {"netsim_bt", ConfigNode{.type = Json::ValueType::booleanValue}},
+  {"instances", ConfigNode{.type = Json::ValueType::arrayValue, .children = {
+    {kArraySentinelValue, ConfigNode{.type = Json::ValueType::objectValue, .children = {
+        {"@import", ConfigNode{.type = Json::ValueType::stringValue}},
+        {"vm", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+          {"cpus", ConfigNode{.type = Json::ValueType::uintValue}},
+          {"memory_mb", ConfigNode{.type = Json::ValueType::uintValue}},
+          {"use_sdcard", ConfigNode{.type = Json::ValueType::booleanValue}},
+          {"setupwizard_mode", ConfigNode{.type = Json::ValueType::stringValue}},
+          {"uuid", ConfigNode{.type = Json::ValueType::stringValue}},
+          {"crosvm", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+            {"enable_sandbox", ConfigNode{.type = Json::ValueType::booleanValue}},
+          }}},
+          {"custom_actions", ConfigNode{.type = Json::ValueType::arrayValue, .children = {
+            {kArraySentinelValue, ConfigNode{.type = Json::ValueType::stringValue}},
+          }}},
+        }}},
+        {"boot", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+          {"kernel", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+            {"extra_kernel_cmdline", ConfigNode{.type = Json::ValueType::stringValue}},
+            {"build", ConfigNode{.type = Json::ValueType::stringValue}},
+          }}},
+          {"enable_bootanimation", ConfigNode{.type = Json::ValueType::booleanValue}},
+          {"build", ConfigNode{.type = Json::ValueType::stringValue}},
+          {"bootloader", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+            {"build", ConfigNode{.type = Json::ValueType::stringValue}},
+          }}},
+        }}},
+        {"security", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+          {"serial_number", ConfigNode{.type = Json::ValueType::stringValue}},
+          {"use_random_serial", ConfigNode{.type = Json::ValueType::stringValue}},
+          {"guest_enforce_security", ConfigNode{.type = Json::ValueType::booleanValue}},
+        }}},
+        {"disk", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+          {"default_build", ConfigNode{.type = Json::ValueType::stringValue}},
+          {"super", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+            {"system", ConfigNode{.type = Json::ValueType::stringValue}},
+          }}},
+          {"download_img_zip", ConfigNode{.type = Json::ValueType::booleanValue}},
+          {"download_target_zip_files", ConfigNode{.type = Json::ValueType::booleanValue}},
+          {"blank_data_image_mb", ConfigNode{.type = Json::ValueType::uintValue}},
+          {"otatools", ConfigNode{.type = Json::ValueType::stringValue}},
+        }}},
+        {"graphics", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+          {"displays", ConfigNode{.type = Json::ValueType::arrayValue, .children = {
+            {kArraySentinelValue, ConfigNode{.type = Json::ValueType::objectValue, .children {
+              {"width", ConfigNode{.type = Json::ValueType::uintValue}},
+              {"height", ConfigNode{.type = Json::ValueType::uintValue}},
+              {"dpi", ConfigNode{.type = Json::ValueType::uintValue}},
+              {"refresh_rate_hertz", ConfigNode{.type = Json::ValueType::uintValue}},
+            }}},
+          }}},
+          {"record_screen", ConfigNode{.type = Json::ValueType::booleanValue}},
+        }}},
+        {"streaming", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+          {"device_id", ConfigNode{.type = Json::ValueType::stringValue}},
+        }}},
+      }}},
+    }}},
+  {"fetch", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+      {"api_key", ConfigNode{.type = Json::ValueType::stringValue}},
+      {"credential_source", ConfigNode{.type = Json::ValueType::stringValue}},
+      {"wait_retry_period", ConfigNode{.type = Json::ValueType::uintValue}},
+      {"external_dns_resolver", ConfigNode{.type = Json::ValueType::booleanValue}},
+      {"keep_downloaded_archives", ConfigNode{.type = Json::ValueType::booleanValue}},
+      {"api_base_url", ConfigNode{.type = Json::ValueType::stringValue}},
+    }}},
+  {"metrics", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+      {"enable", ConfigNode{.type = Json::ValueType::booleanValue}},
+    }}},
+  {"common", ConfigNode{.type = Json::ValueType::objectValue, .children = {
+    {"group_name", ConfigNode{.type = Json::ValueType::stringValue}},
+    {"host_package", ConfigNode{.type = Json::ValueType::stringValue}},
+  }}},
+},
 };
 
-static std::map<std::string, Json::ValueType> kFetchKeyMap = {
-    {"api_key", Json::ValueType::stringValue},
-    {"credential_source", Json::ValueType::stringValue},
-    {"wait_retry_period", Json::ValueType::uintValue},
-    {"external_dns_resolver", Json::ValueType::booleanValue},
-    {"keep_downloaded_archives", Json::ValueType::booleanValue},
-    {"api_base_url", Json::ValueType::stringValue},
-};
-
-static std::map<std::string, Json::ValueType> kInstanceKeyMap = {
-    {"@import", Json::ValueType::stringValue},
-    {"name", Json::ValueType::stringValue},
-    {"vm", Json::ValueType::objectValue},
-    {"boot", Json::ValueType::objectValue},
-    {"security", Json::ValueType::objectValue},
-    {"disk", Json::ValueType::objectValue},
-    {"graphics", Json::ValueType::objectValue},
-    {"camera", Json::ValueType::objectValue},
-    {"connectivity", Json::ValueType::objectValue},
-    {"audio", Json::ValueType::objectValue},
-    {"streaming", Json::ValueType::objectValue},
-    {"adb", Json::ValueType::objectValue},
-    {"vehicle", Json::ValueType::objectValue},
-    {"location", Json::ValueType::objectValue}};
-
-static std::unordered_set<std::string> kSupportedImportValues = {
-    "phone", "tablet", "tv", "wearable", "auto", "slim", "go", "foldable"};
-
-static std::map<std::string, Json::ValueType> kVmKeyMap = {
-    {"cpus", Json::ValueType::uintValue},
-    {"memory_mb", Json::ValueType::uintValue},
-    {"use_sdcard", Json::ValueType::booleanValue},
-    {"setupwizard_mode", Json::ValueType::stringValue},
-    {"uuid", Json::ValueType::stringValue},
-    {"crosvm", Json::ValueType::objectValue},
-    {"qemu", Json::ValueType::objectValue},
-    {"gem5", Json::ValueType::objectValue},
-    {"custom_actions", Json::ValueType::arrayValue},
-};
-static std::map<std::string, Json::ValueType> kCrosvmKeyMap = {
-    {"enable_sandbox", Json::ValueType::booleanValue},
-};
-
-static std::map<std::string, Json::ValueType> kBootKeyMap = {
-    {"kernel", Json::ValueType::objectValue},
-    {"enable_bootanimation", Json::ValueType::booleanValue},
-    {"build", Json::ValueType::stringValue},
-    {"bootloader", Json::ValueType::objectValue},
-};
-
-static std::map<std::string, Json::ValueType> kKernelKeyMap = {
-    {"extra_kernel_cmdline", Json::ValueType::stringValue},
-    {"build", Json::ValueType::stringValue},
-};
-
-static std::map<std::string, Json::ValueType> kBootloaderKeyMap = {
-    {"build", Json::ValueType::stringValue},
-};
-
-static std::map<std::string, Json::ValueType> kGraphicsKeyMap = {
-    {"displays", Json::ValueType::arrayValue},
-    {"record_screen", Json::ValueType::booleanValue},
-};
-static std::map<std::string, Json::ValueType> kDisplayKeyMap = {
-    {"width", Json::ValueType::uintValue},
-    {"height", Json::ValueType::uintValue},
-    {"dpi", Json::ValueType::uintValue},
-    {"refresh_rate_hertz", Json::ValueType::uintValue},
-};
-
-static std::map<std::string, Json::ValueType> kSecurityKeyMap = {
-    {"serial_number", Json::ValueType::stringValue},
-    {"use_random_serial", Json::ValueType::stringValue},
-    {"guest_enforce_security", Json::ValueType::booleanValue},
-};
-
-static std::map<std::string, Json::ValueType> kDiskKeyMap = {
-    {"default_build", Json::ValueType::stringValue},
-    {"super", Json::ValueType::objectValue},
-    {"download_img_zip", Json::ValueType::booleanValue},
-    {"download_target_zip_files", Json::ValueType::booleanValue},
-    {"blank_data_image_mb", Json::ValueType::uintValue},
-    {"otatools", Json::ValueType::stringValue},
-};
-
-static std::map<std::string, Json::ValueType> kSuperKeyMap = {
-    {"system", Json::ValueType::stringValue},
-};
-
-Result<void> ValidateSecurityConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kSecurityKeyMap),
-            "ValidateSecurityConfigs ValidateTypo fail");
-  return {};
-}
-Result<void> ValidateDiskConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kDiskKeyMap),
-            "ValidateDiskConfigs ValidateTypo fail");
-  if (root.isMember("super")) {
-    CF_EXPECT(ValidateTypo(root["super"], kSuperKeyMap),
-              "ValidateDiskSuperConfigs ValidateTypo fail");
+// TODO(chadreynolds): collect all Result values under object and array cases to
+// help user make fixes in less runs
+Result<void> Validate(const Json::Value& value, const ConfigNode& node) {
+  if (node.type == Json::ValueType::objectValue) {
+    for (const std::string& member : value.getMemberNames()) {
+      const auto lookup_pair = node.children.find(member);
+      CF_EXPECTF(lookup_pair != node.children.end(), "Unexpected node name: {}",
+                 member);
+      CF_EXPECTF(Validate(value[member], lookup_pair->second), "{} ->", member);
+    }
+  } else if (node.type == Json::ValueType::arrayValue) {
+    const auto lookup_pair = node.children.find(kArraySentinelValue);
+    CF_EXPECTF(lookup_pair != node.children.end(),
+               "Developer error in validation structure definition. A \"{}\" "
+               "node is expected under any array to determine element types.",
+               kArraySentinelValue);
+    for (const auto& element : value) {
+      CF_EXPECT(Validate(element, lookup_pair->second), "[array element] ->");
+    }
+  } else {  // is a leaf node
+    CF_EXPECTF(value.isConvertibleTo(node.type),
+               "Failure to convert value \"{}\" to expected JSON type {}",
+               value.asString(), node.type);
   }
-  return {};
-}
-
-Result<void> ValidateDisplaysConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kDisplayKeyMap),
-            "ValidateDisplaysConfigs ValidateTypo fail");
-  return {};
-}
-
-Result<void> ValidateGraphicsConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kGraphicsKeyMap),
-            "ValidateGraphicsConfigs ValidateTypo fail");
-
-  if (root.isMember("displays") && root["displays"].size() != 0) {
-    for (const auto& display : root["displays"]) {
-      CF_EXPECT(ValidateDisplaysConfigs(display));
-    }
-  }
-
-  return {};
-}
-
-Result<void> ValidateVmConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kVmKeyMap),
-            "ValidateVmConfigs ValidateTypo fail");
-  if (root.isMember("crosvm")) {
-    CF_EXPECT(ValidateTypo(root["crosvm"], kCrosvmKeyMap),
-              "ValidateVmConfigs ValidateTypo crosvm fail");
-  }
-  return {};
-}
-
-Result<void> ValidateKernelConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kKernelKeyMap),
-            "ValidateKernelConfigs ValidateTypo fail");
-  return {};
-}
-
-Result<void> ValidateBootloaderConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kBootloaderKeyMap),
-            "ValidateBootloaderConfigs ValidateTypo fail");
-  return {};
-}
-
-Result<void> ValidateBootConfigs(const Json::Value& root) {
-  CF_EXPECT(ValidateTypo(root, kBootKeyMap),
-            "ValidateBootConfigs ValidateTypo fail");
-
-  if (root.isMember("kernel")) {
-    CF_EXPECT(ValidateKernelConfigs(root["kernel"]));
-  }
-  if (root.isMember("bootloader")) {
-    CF_EXPECT(ValidateBootloaderConfigs(root["bootloader"]));
-  }
-  return {};
-}
-
-Result<void> ValidateStreamingConfigs(const Json::Value& root) {
-  static const auto& kStreamingKeyMap =
-      *new std::map<std::string, Json::ValueType>{
-          {"device_id", Json::ValueType::stringValue},
-      };
-
-  CF_EXPECT(ValidateTypo(root, kStreamingKeyMap),
-            "ValidateStreamingConfigs ValidateTypo fail");
-  return {};
-}
-
-Result<void> ValidateInstancesConfigs(const Json::Value& instances) {
-  for (const auto& instance : instances) {
-    CF_EXPECT(ValidateTypo(instance, kInstanceKeyMap),
-              "instance ValidateTypo fail");
-
-    if (instance.isMember("vm")) {
-      CF_EXPECT(ValidateVmConfigs(instance["vm"]));
-    }
-
-    if (instance.isMember("@import")) {
-      CF_EXPECT(
-          kSupportedImportValues.count(instance["@import"].asString()) > 0,
-          "@Import flag values are not supported");
-    }
-
-    if (instance.isMember("boot")) {
-      CF_EXPECT(ValidateBootConfigs(instance["boot"]));
-    }
-    if (instance.isMember("security")) {
-      CF_EXPECT(ValidateSecurityConfigs(instance["security"]));
-    }
-    if (instance.isMember("disk")) {
-      CF_EXPECT(ValidateDiskConfigs(instance["disk"]));
-    }
-    if (instance.isMember("graphics")) {
-      CF_EXPECT(ValidateGraphicsConfigs(instance["graphics"]));
-    }
-    if (instance.isMember("streaming")) {
-      CF_EXPECT(ValidateStreamingConfigs(instance["streaming"]));
-    }
-    CF_EXPECT(ValidateConfig<std::string>(instance, ValidateSetupWizardMode,
-                                          {"vm", "setupwizard_mode"}),
-              "Invalid value for setupwizard_mode flag");
-  }
-
   return {};
 }
 
 }  // namespace
 
 Result<void> ValidateCfConfigs(const Json::Value& root) {
-  static const auto& kMetricsMap = *new std::map<std::string, Json::ValueType>{
-      {"enable", Json::ValueType::booleanValue},
-  };
+  static const auto& kSupportedImportValues =
+      *new std::unordered_set<std::string>{"phone", "tablet", "tv", "wearable",
+                                           "auto",  "slim",   "go", "foldable"};
 
-  CF_EXPECT(ValidateTypo(root, kConfigsKeyMap),
-            "Typo in config main parameters");
-  CF_EXPECT(ValidateTypo(root["common"], kCommonKeyMap),
-            "Typo in config common parameters");
-  CF_EXPECT(ValidateTypo(root["fetch"], kFetchKeyMap),
-            "Typo in config fetch parameters");
-  CF_EXPECT(ValidateTypo(root["metrics"], kMetricsMap),
-            "Typo in config metrics parameters");
-  CF_EXPECT(root.isMember("instances"), "instances object is missing");
-  CF_EXPECT(ValidateInstancesConfigs(root["instances"]),
-            "ValidateInstancesConfigs failed");
-
+  CF_EXPECT(Validate(root, kRoot), "Validation failure in [root object] ->");
+  for (const auto& instance : root["instances"]) {
+    // TODO(chadreynolds): update `ExtractLaunchTemplates` to return a Result
+    // and check import values there, then remove this check
+    if (instance.isMember("@import")) {
+      const std::string import_value = instance["@import"].asString();
+      CF_EXPECTF(kSupportedImportValues.find(import_value) !=
+                     kSupportedImportValues.end(),
+                 "import value of \"{}\" is not supported", import_value);
+    }
+    CF_EXPECT(ValidateConfig<std::string>(instance, ValidateSetupWizardMode,
+                                          {"vm", "setupwizard_mode"}),
+              "Invalid value for setupwizard_mode flag");
+  }
   return {};
 }
 
