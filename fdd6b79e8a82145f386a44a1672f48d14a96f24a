@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812e653c_9cf1c825",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-04T00:48:03Z",
+      "side": 1,
+      "message": "Rather than modifying the client-server api, is it possible to define a c++ api internal to the server for passing along this data? e.g.\n\n```c++\nclass StatusFetcher {\n public:\n  INJECT(StatusFetcher(InstanceDatabase\u0026)) : ... {}\n  \n  Result\u003cvoid\u003e Interrupt();\n  \n  Result\u003cJson::Value\u003e InstanceStatus(const InstanceDatabase::InstanceInfo\u0026);\n private:\n  InstanceDatabase\u0026 db_;\n}\n```\n\nThis seems like an API that could be used by both `CvdStatusCommandHandler` and `CvdFleetCommandHandler` without changing how the server appears on the outside.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "fdd6b79e8a82145f386a44a1672f48d14a96f24a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
