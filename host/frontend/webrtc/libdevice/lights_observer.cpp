@@ -77,8 +77,12 @@ void LightsObserver::ReadServerMessages() {
   static constexpr auto kMessageStop = "VIRTUAL_DEVICE_STOP_LIGHTS_SESSION";
   static constexpr auto kMessageUpdate = "VIRTUAL_DEVICE_LIGHTS_UPDATE";
 
-  auto json_value = cvd_connection_.ReadJsonMessage();
+  auto json_value_result = cvd_connection_.ReadJsonMessage();
+  if (!json_value_result.ok()) {
+    return;
+  }
 
+  auto json_value = *json_value_result;
   if (json_value[kEventKey] == kMessageStart) {
     session_active_ = true;
   } else if (json_value[kEventKey] == kMessageStop) {
