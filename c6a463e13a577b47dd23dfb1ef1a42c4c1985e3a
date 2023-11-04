@@ -199,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ecdb94_360bff21",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d6ae78_f0104dcc",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 73
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43c1e117_ed8edfd4",
@@ -341,6 +365,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5429ac44_2fa5359d",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:40:46Z",
+      "side": 1,
+      "message": "I created b/309175104 to track / implement this.  As this CL is getting a bit large it would make it a bit easier to do as followup. LMK any thoughts at all, thanks.",
+      "parentUuid": "d518ef5b_083aecf2",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 59
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eebc1a6c_b717c59d",
@@ -401,6 +449,24 @@
       "writtenOn": "2023-10-27T19:11:42Z",
       "side": 1,
       "message": "nit: this line is common to both branches of the `if`, it could be outside.",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fac7b89_8b34800d",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de44ba75_23c024a6",
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -529,6 +595,48 @@
       "writtenOn": "2023-10-27T21:10:10Z",
       "side": 1,
       "message": "Won\u0027t this abort if the variable is not in the environment? That would basically prevent `cvd` from being run outside of android source tree.",
+      "range": {
+        "startLine": 100,
+        "startChar": 51,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aca7075_df79cd43",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:40:46Z",
+      "side": 1,
+      "message": "I refactored / removed env var logic per comments! thanks.",
+      "parentUuid": "c833d6cf_9d212a55",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc46d6c_a8698eb7",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:40:46Z",
+      "side": 1,
+      "message": "I refactored / removed env var logic per comments! thanks.",
+      "parentUuid": "28a13f7f_7132ca06",
       "range": {
         "startLine": 100,
         "startChar": 51,
