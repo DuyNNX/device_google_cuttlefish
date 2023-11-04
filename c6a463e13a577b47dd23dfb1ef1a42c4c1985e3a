@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24b5226_3d4a0113",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc374636_3e5de6f8",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 34
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c39ec02_1df098a1",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210633d8_d97a7435",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c39ec02_1df098a1",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 25
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeec92c8_159d9f3d",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-10-27T19:11:42Z",
       "side": 1,
       "message": "nit: `system_image_path` means path to the system image, while `system_image_directory` is the directory containing the system image. In this context I believe `system_image_directories` is a more accurate name, since system is not the only image to be taken used from there.",
+      "range": {
+        "startLine": 288,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 45
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c47941_d2587433",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeec92c8_159d9f3d",
       "range": {
         "startLine": 288,
         "startChar": 27,
@@ -222,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5053709_022dbe57",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "707e0b9f_316aa8a0",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d518ef5b_083aecf2",
@@ -258,6 +354,30 @@
       "writtenOn": "2023-10-26T18:09:30Z",
       "side": 1,
       "message": "NIT: do not omit curly braces or newlines\nhttps://google.github.io/styleguide/cppguide.html#Formatting_Looping_Branching",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e09f3b_ed0802a7",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eebc1a6c_b717c59d",
       "range": {
         "startLine": 299,
         "startChar": 6,
@@ -308,6 +428,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2f465c_76e4b232",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462813e3_4b64b042",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 46
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b9496df_3b8fe7b8",
@@ -321,6 +465,30 @@
       "writtenOn": "2023-10-27T19:11:42Z",
       "side": 1,
       "message": "Don\u0027t use environment variables.\n\nThe point of having environment spec files is to be able to reproduce the same setup with a single command execution.\n\nAlso, depending on environment variables could cause the same invocation to behave differently for the user without notice.\n\nGiven that we\u0027re moving the host path to a non-instance property in the near future I suggest to simply fail the invocation if the first instance is local and doesn\u0027t have a host configured.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 53
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8769e174_53a4781b",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9496df_3b8fe7b8",
       "range": {
         "startLine": 313,
         "startChar": 0,
@@ -419,6 +587,30 @@
       "writtenOn": "2023-10-27T21:10:10Z",
       "side": 1,
       "message": "we use `clang-format` with the \"google\" config to format c++ files.\n\nIf your IDE supports applying it to a selection only I\u0027d suggest you do that to avoid creating a bunch a new changes unnecessarily.",
+      "range": {
+        "startLine": 156,
+        "startChar": 25,
+        "endLine": 156,
+        "endChar": 26
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198daafb_271d159e",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa513530_df3aec4d",
       "range": {
         "startLine": 156,
         "startChar": 25,
