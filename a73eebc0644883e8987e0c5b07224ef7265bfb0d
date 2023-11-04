@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5374f25d_cac2ab2d",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-04T01:10:17Z",
+      "side": 1,
+      "message": "`struct`s are helpful for naming arguments when functions have a lot of arguments, but something to evaluate first is whether it\u0027s possible to consolidate the arguments.\n\nConsider where all these arguments come from:\n\n - `uid` - derived directly from `request`\n - `subcmd` - derived from `ParseInvocation(request)` - the callee can run this too\n - `cmd_args` - derived from `ParseInvocation(request)` - the callee can run this too\n - `envs_copy` - derived from `instance_info`\n - `selector_args` - derived from `instance_group` and `request`\n - `working_dir` - derived from `request`\n - `stdin_fd` - derived from `request`\n - `android_host_out` - derived from `instance_group` and `request`\n - `home` - derived from `instance_group` and `request`\n - `bin` - derived from `instance_group` and `request`\n - `bin_path` - derived from `instance_group` and `request`\n\nThis reduces down to three arguments: `request`, `instance_info`, and `instance_group`. Defining\n```\nResult\u003cCvdStatusCommandHandler::PerInstanceStdErrAndOut\u003e\nCvdStatusCommandHandler::ProcessOneInstance(\n    const RequestWithStdio\u0026 request,\n    const InstanceManager::LocalInstanceGroup\u0026 instance_group,\n    const cvd_common::Envs\u0026 envs)\n```\nseems ultimately more concise than using the intermediate `struct`.\n\nA lot of the same concerns apply to `ExtractInfoPerInstance`, though it doesn\u0027t use a parameter `struct`.",
+      "range": {
+        "startLine": 339,
+        "startChar": 38,
+        "endLine": 349,
+        "endChar": 58
+      },
+      "revId": "a73eebc0644883e8987e0c5b07224ef7265bfb0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
