@@ -260,10 +260,10 @@ Result<std::optional<std::string>> BuildApi::LatestBuildId(
   CF_EXPECTF(json["builds"].size() == 1,
              "Expected to receive 1 build for \"{}\" on \"{}\", but received "
              "{}. Full response:\n{}",
-             target, branch, json["builds"].size(), json);
+             target, branch, json["builds"].size(), fmt::streamed(json));
   CF_EXPECTF(json["builds"][0].isMember("buildId"),
              "\"buildId\" member missing from response.  Full response:\n{}",
-             json);
+             fmt::streamed(json));
   return json["builds"][0]["buildId"].asString();
 }
 
