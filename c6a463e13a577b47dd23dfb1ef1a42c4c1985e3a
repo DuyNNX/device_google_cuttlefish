@@ -762,6 +762,24 @@
       "parentUuid": "68638fa7_5a0e5146",
       "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42744054_8d8a1aff",
+        "filename": "host/cvd_test_configs/local_mixed_1.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-04T00:41:44Z",
+      "side": 1,
+      "message": "I went ahead and implemented both options, plus a README with deeper instructions. PTAL and LMK any thoughts, thanks.",
+      "parentUuid": "440e9ad3_c86b3219",
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
