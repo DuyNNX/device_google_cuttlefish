@@ -208,6 +208,7 @@ Result<void> CvdServer::Exec(const ExecParam& exec_param) {
       ConcatToString("-", kInternalCarryoverClientFd, "=", client_dup.get()),
       ConcatToString("-", kInternalAcloutTranslatorOptOut, "=",
                      (optout_ ? "true" : "false")),
+      ConcatToString("-", kInternalRestartedInProcess, "=true"),
   };
 
   int in_memory_dup = -1;
