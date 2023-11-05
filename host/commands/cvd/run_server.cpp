@@ -95,9 +95,14 @@ Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
   // the LogSeverity control will be done later on by the server by masking
   std::string verbosity = "VERBOSE";
   flags.emplace_back(GflagsCompatFlag("verbosity", verbosity));
+  bool restarted_in_process = false;
+  flags.emplace_back(
+      GflagsCompatFlag(kInternalRestartedInProcess, restarted_in_process));
   CF_EXPECT(ParseFlags(flags, all_args));
 
-  // now the three flags above are all consumed from all_args
+  // now the flags above consumed their lexical tokens from all_args
+  // For now, the default value of acloud_translator_optout is false
+  // In the future, it might be determined by the server if not given.
   std::optional<bool> acloud_translator_optout_opt;
   const auto all_args_size_before = all_args.size();
   bool acloud_translator_optout_value = false;
@@ -126,6 +131,7 @@ Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
       .memory_carryover_fd = memory_carryover_fd_opt,
       .acloud_translator_optout = acloud_translator_optout_opt,
       .verbosity_level = verbosity_level,
+      .restarted_in_process = restarted_in_process,
   };
   return {result};
 }
