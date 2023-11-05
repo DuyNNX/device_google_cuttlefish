@@ -22,6 +22,30 @@
       },
       "revId": "a73eebc0644883e8987e0c5b07224ef7265bfb0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11faad52_b9cb2bb9",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-05T18:51:36Z",
+      "side": 1,
+      "message": "Thank you for the review! \n\nThe trade-off considered here was that we may be doing duplicated calculation instead. For example, to subtract `cmd_args`, if we pass the `request` to two different functions, we will call `ParseInvocation(request)` twice. `ProcessOneInstance` is called once per instance. (5 times for 5 instances) Thus, we will do about 6 `ParseInvocation` calls in that case. \n\nHow about creating a struct that collects all the information derived from `request`, and have a function to take `reuqest` to return the new struct object. And, then, we pass the new struct object around?",
+      "parentUuid": "5374f25d_cac2ab2d",
+      "range": {
+        "startLine": 339,
+        "startChar": 38,
+        "endLine": 349,
+        "endChar": 58
+      },
+      "revId": "a73eebc0644883e8987e0c5b07224ef7265bfb0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
