@@ -22,6 +22,30 @@
       },
       "revId": "fdd6b79e8a82145f386a44a1672f48d14a96f24a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a2827e_1cfa57ed",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-05T18:56:28Z",
+      "side": 1,
+      "message": "I guess, this CL above is a better place to remove the protobuf:\n https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2817014\n\nWould you mind landing this as is and fixing it in that CL? For now, the `INTERNAL_status` is declined if a client sends it to the server. The parser checks the list of supported commands. (Please feel free to try `cvd INTERNAL_status` or so.) It will be refused as `unsupported sub command` or so. \n\nIn aosp/2817014, we have a function call exactly doing the same thing. Instead of `cvd fleet` uses `command_executioner_` for `cvd INTERNAL_status`, we can have both `cvd fleet` and `cvd status` just directly call the function -- something like `ProcessOneInstance()`.",
+      "parentUuid": "812e653c_9cf1c825",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "fdd6b79e8a82145f386a44a1672f48d14a96f24a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
