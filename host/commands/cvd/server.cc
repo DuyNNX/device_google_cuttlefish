@@ -48,6 +48,7 @@
 #include "host/commands/cvd/demo_multi_vd.h"
 #include "host/commands/cvd/epoll_loop.h"
 #include "host/commands/cvd/logger.h"
+#include "host/commands/cvd/run_server.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_command/acloud.h"
 #include "host/commands/cvd/server_command/cmd_list.h"
@@ -200,18 +201,13 @@ Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   android::base::unique_fd client_dup{
       exec_param.carryover_client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  std::string acloud_translator_opt_out_arg(
-      "-INTERNAL_acloud_translator_optout=");
-  if (optout_) {
-    acloud_translator_opt_out_arg.append("true");
-  } else {
-    acloud_translator_opt_out_arg.append("false");
-  }
+
   cvd_common::Args argv_str = {
       kServerExecPath,
-      "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
-      "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
-      acloud_translator_opt_out_arg,
+      ConcatToString("-", kInternalServerFd, "=", server_dup.get()),
+      ConcatToString("-", kInternalCarryoverClientFd, "=", client_dup.get()),
+      ConcatToString("-", kInternalAcloutTranslatorOptOut, "=",
+                     (optout_ ? "true" : "false")),
   };
 
   int in_memory_dup = -1;
@@ -226,8 +222,8 @@ Result<void> CvdServer::Exec(const ExecParam& exec_param) {
     in_memory_dup = exec_param.in_memory_data_fd.value()->UNMANAGED_Dup();
     CF_EXPECTF(in_memory_dup >= 0, "dup: \"{}\"",
                exec_param.in_memory_data_fd.value()->StrError());
-    argv_str.push_back("-INTERNAL_memory_carryover_fd=" +
-                       std::to_string(in_memory_dup));
+    argv_str.push_back(
+        ConcatToString("-", kInternalMemoryCarryoverFd, "=", in_memory_dup));
   }
 
   std::vector<char*> argv_cstr;
