@@ -355,11 +355,15 @@ PRODUCT_PACKAGES += $(LOCAL_DUMPSTATE_PRODUCT_PACKAGE)
 #
 # Gatekeeper
 #
+ifneq ($(LOCAL_WITH_TRUSTY_VM),true)
+
 ifeq ($(LOCAL_GATEKEEPER_PRODUCT_PACKAGE),)
     LOCAL_GATEKEEPER_PRODUCT_PACKAGE := com.google.cf.gatekeeper
 endif
 PRODUCT_PACKAGES += \
     $(LOCAL_GATEKEEPER_PRODUCT_PACKAGE)
+
+endif
 
 #
 # Oemlock
@@ -408,6 +412,8 @@ endif
 #
 # KeyMint HAL
 #
+ifneq ($(LOCAL_WITH_TRUSTY_VM),true)
+
 ifeq ($(LOCAL_KEYMINT_PRODUCT_PACKAGE),)
     LOCAL_KEYMINT_PRODUCT_PACKAGE := com.google.cf.keymint.rust
 endif
@@ -419,12 +425,16 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
+endif
+
 # Trusty VM
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
+$(call inherit-product, system/core/trusty/trusty-base.mk)
 $(call inherit-product, system/core/trusty/trusty-storage.mk)
 $(call inherit-product, hardware/google/trusty/vm-package/vm/trusty-vm.mk)
 
 PRODUCT_PACKAGES += \
+    keystore2 \
     rpmb_dev \
     tipc-test \
     trusty-ut-ctrl \
