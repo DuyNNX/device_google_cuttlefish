@@ -104,6 +104,24 @@
       "parentUuid": "7fca84f7_8e72a447",
       "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72d4708_fc81e788",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-06T20:31:04Z",
+      "side": 1,
+      "message": "The goal is to eventually replace the default `guest_swiftshader` with `gfxstream_guest_angle_host_swiftshader` when we don\u0027t detect support for accelerated rendering on the host (b/242184599). This is still a work in progress.\n\nFor now, feel free to either update the CI config to use `gfxstream_guest_angle_host_swiftshader` or update `SelectGpuMode()` to choose `gfxstream_guest_angle_host_swiftshader` as the default around https://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d815. IIUC, we\u0027re currently forcing `drm_virgl` specifically for riscv CI from b/281338977.",
+      "parentUuid": "ad06c562_6020ade8",
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
