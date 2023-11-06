@@ -49,6 +49,7 @@ cc_library_host_static {
         "start.cpp",
         "start_impl.cpp",
 	"status.cpp",
+	"status_fetcher.cpp",
         "subprocess_waiter.cpp",
 	"try_acloud.cpp",
         "version.cpp",
