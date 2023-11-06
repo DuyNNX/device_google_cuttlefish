@@ -24,22 +24,58 @@
 #include <grpcpp/health_check_service_interface.h>
 
 #include "casimir_control.grpc.pb.h"
+#include "casimir_controller.h"
 
 using casimircontrolserver::CasimirControlService;
-using casimircontrolserver::GetRfPortReply;
+using casimircontrolserver::SendApduReply;
+using casimircontrolserver::SendApduRequest;
+
+using cuttlefish::CasimirController;
+
 using google::protobuf::Empty;
 using grpc::Server;
 using grpc::ServerBuilder;
 using grpc::ServerContext;
 using grpc::Status;
+using grpc::StatusCode;
+using std::string;
+using std::vector;
 
 DEFINE_string(grpc_uds_path, "", "grpc_uds_path");
 DEFINE_int32(casimir_rf_port, -1, "RF port to control Casimir");
 
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
-  Status GetRfPort(ServerContext* context, const Empty* request,
-                   GetRfPortReply* reply) override {
-    reply->set_port(FLAGS_casimir_rf_port);
+  Status SendApdu(ServerContext* context, const SendApduRequest* request,
+                  SendApduReply* response) override {
+    response->clear_response();
+
+    CasimirController device;
+    auto init_res = device.Init(FLAGS_casimir_rf_port);
+    if (!init_res.ok()) {
+      LOG(ERROR) << "Failed to initialize connection to casimir: "
+                 << init_res.error().Trace();
+      return Status(StatusCode::FAILED_PRECONDITION,
+                    "Failed to connect with casimir");
+    }
+
+    auto poll_res = device.Poll();
+    if (!poll_res.ok()) {
+      LOG(ERROR) << "Failed to poll(): " << poll_res.error().Trace();
+      return Status(StatusCode::FAILED_PRECONDITION,
+                    "Failed to poll and select NFC-A and ISO-DEP");
+    }
+    uint16_t id = poll_res.value();
+
+    auto apdu = std::make_shared<vector<uint8_t>>(request->apdu().begin(),
+                                                  request->apdu().end());
+    auto send_res = device.SendApdu(id, apdu);
+    if (!send_res.ok()) {
+      LOG(ERROR) << "Failed to send APDU bytes: " << send_res.error().Trace();
+      return Status(StatusCode::UNKNOWN, "Failed to send bytes");
+    }
+    response->set_response(
+        string(send_res.value()->begin(), send_res.value()->end()));
+    // Returns OK althought returned bytes is valids if ends with [0x90, 0x00].
     return Status::OK;
   }
 };
