@@ -363,9 +363,18 @@ PRODUCT_PACKAGES += $(LOCAL_DUMPSTATE_PRODUCT_PACKAGE)
 #
 # Gatekeeper
 #
-PRODUCT_PACKAGES += \
+ifneq ($(LOCAL_WITH_TRUSTY_VM),true)
+
+ifeq ($(LOCAL_GATEKEEPER_PRODUCT_PACKAGE),)
+    LOCAL_GATEKEEPER_PRODUCT_PACKAGE := \
   com.android.hardware.gatekeeper.cf_remote \
   com.android.hardware.gatekeeper.nonsecure \
+
+endif
+PRODUCT_PACKAGES += \
+    $(LOCAL_GATEKEEPER_PRODUCT_PACKAGE)
+
+endif
 
 #
 # Oemlock
@@ -427,23 +436,39 @@ endif
 #
 # KeyMint HAL
 #
-PRODUCT_PACKAGES += \
+ifneq ($(LOCAL_WITH_TRUSTY_VM),true)
+
+ifeq ($(LOCAL_KEYMINT_PRODUCT_PACKAGE),)
+    LOCAL_KEYMINT_PRODUCT_PACKAGE := \
 	com.android.hardware.keymint.rust_cf_remote \
 	com.android.hardware.keymint.rust_nonsecure \
 	com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure \
 
+endif
+
+PRODUCT_PACKAGES += \
+    $(LOCAL_KEYMINT_PRODUCT_PACKAGE) \
+
+
 # Indicate that KeyMint includes support for the ATTEST_KEY key purpose.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
+
 # Indicate that KeyMint includes (emulated) support for device ID attestation.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
 
+endif
+
 # Trusty VM
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
+$(call inherit-product, system/core/trusty/trusty-base.mk)
+$(call inherit-product, system/core/trusty/trusty-storage.mk)
 $(call inherit-product, hardware/google/trusty/vm-package/vm/trusty-vm.mk)
 
 PRODUCT_PACKAGES += \
+    keystore2 \
+    rpmb_dev \
     tipc-test \
     trusty-ut-ctrl \
 
