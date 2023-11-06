@@ -240,27 +240,16 @@ Result<std::string> SelectGpuMode(
       return kGpuModeGuestSwiftshader;
     }
 
-    if (vm_manager == vm_manager::QemuManager::name() &&
-        !IsHostCompatible(guest_config.target_arch)) {
-      LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
-      return kGpuModeDrmVirgl;
-    }
-
     if (ShouldEnableAcceleratedRendering(graphics_availability)) {
       LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
                 << "rendering support.";
-      if (vm_manager == vm_manager::QemuManager::name()) {
-        LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
-        return kGpuModeDrmVirgl;
-      } else {
-        LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
-        return kGpuModeGfxstream;
-      }
+      LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
+      return kGpuModeGfxstream;
     } else {
       LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
                    "accelerated rendering support, enabling "
-                   "--gpu_mode=guest_swiftshader.";
-      return kGpuModeGuestSwiftshader;
+                   "--gpu_mode=gfxstream_guest_angle_host_swiftshader.";
+      return kGpuModeGfxstreamGuestAngleHostSwiftShader;
     }
   }
 
