@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9614c291_a0b8e517",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-06T23:50:55Z",
+      "side": 1,
+      "message": "When I run the base `launch_cvd --vm_manager\u003dqemu_cli` with this CL patched, I get this error:\n```\nqemu-system-x86_64: -display egl-headless: Parameter \u0027type\u0027 does not accept value \u0027egl-headless\u0027\n```\nIn this case it auto-detected GPU support and ran with `--gpu_mode\u003ddrm_virgl`. It does work with `--gpu_mode\u003dguest_swiftshader` though. This seems like a regression with this version of QEMU, since `--gpu_mode\u003ddrm_virgl` works with the debian QEMU.",
+      "range": {
+        "startLine": 423,
+        "startChar": 4,
+        "endLine": 423,
+        "endChar": 42
+      },
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a673e6_fd32aba3",
         "filename": "host/libs/vm_manager/qemu_manager.cpp",
         "patchSetId": 6
