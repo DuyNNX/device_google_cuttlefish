@@ -389,6 +389,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "016a9e9c_5779c981",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-06T22:45:21Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion either way, but I think this cl will end up simpler if you do it here. I\u0027ll leave it to your preference.",
+      "parentUuid": "5429ac44_2fa5359d",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 59
+      },
+      "revId": "c6a463e13a577b47dd23dfb1ef1a42c4c1985e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eebc1a6c_b717c59d",

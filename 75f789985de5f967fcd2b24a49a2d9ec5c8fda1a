@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c65d9d_f6cb2efd",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-06T22:45:21Z",
+      "side": 1,
+      "message": "It\u0027s not evident from the function\u0027s name and return type that it can return empty string when there is no path to return. It\u0027s better practice to return `std::optional\u003cstd::string\u003e` instead.",
+      "revId": "75f789985de5f967fcd2b24a49a2d9ec5c8fda1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01458e27_04840147",
+        "filename": "host/cvd_test_configs/local_tests/gen_local_configs.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-06T22:45:21Z",
+      "side": 1,
+      "message": "we put these scripts under device/google/cuttlefish/tools",
+      "revId": "75f789985de5f967fcd2b24a49a2d9ec5c8fda1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e1ddc5_93cf414f",
+        "filename": "host/cvd_test_configs/local_tests/local_single_nohost.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-06T22:45:21Z",
+      "side": 1,
+      "message": "nit: there are several spaces at the end of lines, those should be avoided.",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "75f789985de5f967fcd2b24a49a2d9ec5c8fda1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
