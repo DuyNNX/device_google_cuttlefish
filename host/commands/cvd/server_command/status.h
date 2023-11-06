@@ -20,12 +20,13 @@
 
 #include "host/commands/cvd/instance_manager.h"
 #include "host/commands/cvd/server_command/host_tool_target_manager.h"
+#include "host/commands/cvd/server_command/status_fetcher.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
 
 namespace cuttlefish {
 
-fruit::Component<
-    fruit::Required<InstanceManager, SubprocessWaiter, HostToolTargetManager>>
+fruit::Component<fruit::Required<InstanceManager, SubprocessWaiter,
+                                 HostToolTargetManager, StatusFetcher>>
 CvdStatusCommandComponent();
 
 }  // namespace cuttlefish

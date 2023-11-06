@@ -61,6 +61,7 @@
 #include "host/commands/cvd/server_command/snapshot.h"
 #include "host/commands/cvd/server_command/start.h"
 #include "host/commands/cvd/server_command/status.h"
+#include "host/commands/cvd/server_command/status_fetcher.h"
 #include "host/commands/cvd/server_command/subcmd.h"
 #include "host/commands/cvd/server_constants.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -132,6 +133,7 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(cvdShutdownComponent)
       .install(CvdStartCommandComponent)
       .install(CvdStatusCommandComponent)
+      .install(CvdStatusFetcherCommandComponent)
       .install(cvdVersionComponent)
       .install(DemoMultiVdComponent)
       .install(LoadConfigsComponent);
