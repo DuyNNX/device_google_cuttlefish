@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab15ac6c_94f30d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-06T09:25:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a673e6_fd32aba3",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-11-03T17:51:13Z",
       "side": 1,
       "message": "I\u0027m observing that when running, it\u0027s not picking gfxstream by default in CI. Perhaps we need to bias the option when left unspecified?",
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d4a9db_d2259b5a",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-06T09:25:37Z",
+      "side": 1,
+      "message": "This is a product decision. Do you think we should use gfxstream_guest_angle_host_swiftshader, gfxstream or maybe pick it depending on the target system capabilities? I propose to have the discussion in a separate chage. Can you share with me the command line used by the CI?",
+      "parentUuid": "75a673e6_fd32aba3",
       "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

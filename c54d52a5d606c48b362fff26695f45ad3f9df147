@@ -22,6 +22,30 @@
       },
       "revId": "c54d52a5d606c48b362fff26695f45ad3f9df147",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e7bacb_e05aa5b3",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-06T09:25:37Z",
+      "side": 1,
+      "message": "Thank you for cathing that. PTAL.",
+      "parentUuid": "36604ab5_a45dd7f0",
+      "range": {
+        "startLine": 69,
+        "startChar": 36,
+        "endLine": 69,
+        "endChar": 63
+      },
+      "revId": "c54d52a5d606c48b362fff26695f45ad3f9df147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
