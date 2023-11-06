@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85d9f56_67b8c55f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-06T19:11:19Z",
+      "side": 1,
+      "message": "It turns out that this `GUEST_FINGERPRINT` field isn\u0027t used by `cvdr` at the moment. Thus, I guess it\u0027s okay to delete this code, and re-implement it in the new `cvd status` handler.",
+      "revId": "8ed83029b1417eba5c69301fdc97ef83966057c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
