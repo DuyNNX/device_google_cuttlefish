@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b350c81_3bec6e30",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-06T20:48:56Z",
+      "side": 1,
+      "message": "Do not change this path yet as this will affect all of Android CI. There are still some known issues and we need to do more testing before changing the default.",
+      "range": {
+        "startLine": 821,
+        "startChar": 6,
+        "endLine": 824,
+        "endChar": 56
+      },
+      "revId": "8437e2ca6cf6236f49f57a76214b2e07f4a61d41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

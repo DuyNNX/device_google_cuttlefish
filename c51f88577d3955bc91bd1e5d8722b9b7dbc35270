@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac82687_3078cb41",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-06T20:48:56Z",
+      "side": 0,
+      "message": "IIUC, there is still no arm64 QEMU 8 prebuilt available so this could potentially break existing arm GPU users.\n\nI think we need to keep something like:\n\n```\nif (vm_manager \u003d\u003d QemuManager::name()) \u0026\u0026 HostArch() !\u003d Arch::X86_64) {\n  LOG(INFO) \u003c\u003c ...;\n  return kGpuModeDrmVirgl;\n} else {\n  LOG(INFO) \u003c\u003c ...;\n  return kGpuModeGfxstream;\n}\n```\n\nPotentially another option would be to actually call into the QEMU binary and check its version to see if it supports Gfxstream and/or check the GPU args (IIUC, that has been upstreamed now?). Then we could have:\n\n```\nif (vm_manager \u003d\u003d QemuManager::name()) {\n  auto version \u003d GetQemuVersion();\n  if (version \u003e\u003d 8) {\n    return kGpuModeGfxstream;\n  } else {\n    return kGpuModeDrmVirgl;\n  }\n}\n```",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 818,
+        "endChar": 5
+      },
+      "revId": "c51f88577d3955bc91bd1e5d8722b9b7dbc35270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
