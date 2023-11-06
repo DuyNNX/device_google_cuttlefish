@@ -51,6 +51,24 @@
       "parentUuid": "75a673e6_fd32aba3",
       "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fca84f7_8e72a447",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-11-06T16:41:51Z",
+      "side": 1,
+      "message": "The command line in CI specifies nothing, it just triggers the launch with no `--gpu_mode`. It appears that CI defaults to drm_virgl, which works on our current physical ARM hosts. This mode is what I also get as default when running things locally.\n\nHowever, this mode doesn\u0027t work with this new QEMU prebuilt, so at minimum we\u0027d need to make a change to tell these builders to force a different GPU mode. I suspect that if we started spinning GCE instances to run our builds on, this would work automatically, as the system capabilities would push the default to swiftshader.",
+      "parentUuid": "e7d4a9db_d2259b5a",
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
