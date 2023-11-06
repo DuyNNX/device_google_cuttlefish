@@ -46,6 +46,12 @@ on fs
     # Mount everything that does not require fsck
     mount_all --early
 
+    # start trusty_vm and sleep to give it a chance to boot
+    # keystore2 will fail and never retry if the keymint hal is not ready
+    # within a few seconds
+    start trusty_vm
+    exec /system/bin/sleep 30
+
     # So GceBootReporter can print to kmsg
     chmod 622 /dev/kmsg
 
