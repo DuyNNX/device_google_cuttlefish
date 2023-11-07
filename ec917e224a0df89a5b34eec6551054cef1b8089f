@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3aa94a_09afbd19",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-07T19:32:43Z",
+      "side": 1,
+      "message": "do we need to check `is_default`? it seems like the `\u003d\u003d \"false\"` enough by itself. or is the default value tweak only after this?",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 918,
+        "endChar": 43
+      },
+      "revId": "ec917e224a0df89a5b34eec6551054cef1b8089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
