@@ -70,6 +70,30 @@
       },
       "revId": "a73eebc0644883e8987e0c5b07224ef7265bfb0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ab8929_d5c0a3fb",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T00:01:27Z",
+      "side": 1,
+      "message": "[`ParseInvocation`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/server_command/utils.cpp;l\u003d30;drc\u003d495290439b6addcf0c39c777f79da42c91fa3591) does some string equality comparisons, I don\u0027t think it\u0027s worth all the extra logic to avoid redoing the calculation. I wouldn\u0027t even be surprised if the extra allocations from building the larger `ProcessOneInstanceInput` `struct`s are comparable to the time it takes to run `ParseInvocation`.\n\nIMO this would only be worth it if `ParseInvocation` was doing blocking IO.",
+      "parentUuid": "a6d77adb_25ecf223",
+      "range": {
+        "startLine": 339,
+        "startChar": 38,
+        "endLine": 349,
+        "endChar": 58
+      },
+      "revId": "a73eebc0644883e8987e0c5b07224ef7265bfb0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
