@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed20c4c_b6273df8",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T18:05:51Z",
+      "side": 1,
+      "message": "Any kind of \"create one `Result` from multiple `Result`s`\" logic would probably be helpful in general.",
+      "range": {
+        "startLine": 100,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 36
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead176bc_9e5f6b7f",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T18:05:51Z",
+      "side": 1,
+      "message": "Not confident that this actually prints something reasonable, it\u0027s probably the enum index rather than the name.",
+      "range": {
+        "startLine": 122,
+        "startChar": 33,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b044c3b1_2c39a008",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T18:05:51Z",
+      "side": 1,
+      "message": "These would be easier to read with a few `using` statements, i.e.\n\n```\nusing Json::ValueType::arrayValue;\nusing Json::ValueType::booleanValue;\n```\netc.",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198d7971_41bbbdd4",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T18:05:51Z",
+      "side": 1,
+      "message": "Similar to `static const auto\u0026 kSupportedImportValues` below, this should be dynamically allocated and leaked to satisfy [the style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
