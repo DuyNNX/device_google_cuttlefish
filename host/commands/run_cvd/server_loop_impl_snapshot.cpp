@@ -246,7 +246,7 @@ Result<void> ServerLoopImpl::TakeGuestSnapshot(const std::string& vm_manager,
 }
 
 Result<void> ServerLoopImpl::HandleSnapshotTake(
-    const std::string& serialized_data) {
+    const std::string& serialized_data, ProcessMonitor& process_monitor) {
   run_cvd::ExtendedLauncherAction extended_action;
   CF_EXPECT(extended_action.ParseFromString(serialized_data),
             "Failed to load ExtendedLauncherAction proto.");
@@ -259,6 +259,7 @@ Result<void> ServerLoopImpl::HandleSnapshotTake(
   }
   CF_EXPECT_EQ(path_to_snapshots.size(), 1);
   const auto& path_to_snapshot = path_to_snapshots.front();
+  CF_EXPECT(process_monitor.SnapshotTakeMonitoredProcesses(path_to_snapshot));
   CF_EXPECT(TakeGuestSnapshot(config_.vm_manager(), path_to_snapshot),
             "Failed to take guest snapshot");
   return {};

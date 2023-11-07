@@ -28,6 +28,10 @@ namespace process_monitor_impl {
 ParentToChildMessage::ParentToChildMessage(const ParentToChildMessageType type)
     : type_(type) {}
 
+ParentToChildMessage::ParentToChildMessage(const ParentToChildMessageType type,
+                                           const std::string& extra_data)
+    : type_(type), extra_data_(extra_data) {}
+
 Result<void> ParentToChildMessage::Write(const SharedFD& fd) {
   CF_EXPECTF(fd->IsOpen(), "File descriptor to write ParentToChildMessage",
              " is closed.");
@@ -36,6 +40,11 @@ Result<void> ParentToChildMessage::Write(const SharedFD& fd) {
   CF_EXPECTF(n_bytes == sizeof(type_),
              "{} : {}. Expected to write {} bytes but wrote {} bytes.", err_msg,
              fd->StrError(), sizeof(type_), n_bytes);
+  ssize_t extra_data_size = extra_data_.size();
+  CF_EXPECT_EQ(WriteAllBinary(fd, &extra_data_size), sizeof(extra_data_size));
+  if (extra_data_size != 0) {
+    CF_EXPECT_EQ(WriteAll(fd, extra_data_), extra_data_.size());
+  }
   return {};
 }
 
@@ -48,6 +57,15 @@ Result<ParentToChildMessage> ParentToChildMessage::Read(const SharedFD& fd) {
   CF_EXPECTF(n_bytes == sizeof(type),
              "{} : {}. Expected To read {} bytes but actually read {} bytes",
              err_msg, fd->StrError(), sizeof(type), n_bytes);
+  ssize_t extra_data_size = 0;
+  CF_EXPECT_EQ(ReadExactBinary(fd, &extra_data_size), sizeof(extra_data_size));
+  std::vector<char> extra_data_buf(extra_data_size, 0);
+  if (extra_data_size != 0) {
+    CF_EXPECT_EQ(ReadExact(fd, extra_data_buf.data(), extra_data_size),
+                 extra_data_size);
+    std::string extra_data{extra_data_buf.begin(), extra_data_buf.end()};
+    return ParentToChildMessage{type, extra_data};
+  }
   return ParentToChildMessage{type};
 }
 

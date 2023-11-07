@@ -35,8 +35,13 @@ class SnapshotCommandHandler {
                          SnapshotRunningFlag& running);
 
  private:
-  Result<void> SuspendResumeHandler();
-  Result<ExtendedActionType> ReadRunCvdSnapshotCmd() const;
+  Result<void> Handle();
+  struct CmdAndInfo {
+    ExtendedActionType type;
+    std::string snapshot_path;
+  };
+
+  Result<CmdAndInfo> ReadRunCvdSnapshotCmd() const;
   void Join();
 
   SharedFD channel_to_run_cvd_;

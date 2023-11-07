@@ -119,10 +119,10 @@ cc_library {
         "event_notifier.cpp",
         "oemlock/oemlock.cpp",
         "oemlock/oemlock_responder.cpp",
-	"snapshot_running_flag.cpp",
+        "snapshot_command_handler.cpp",
+        "snapshot_running_flag.cpp",
         "storage/insecure_json_storage.cpp",
-        "suspend_resume_handler.cpp",
-	"worker_thread_loop_body.cpp",
+        "worker_thread_loop_body.cpp",
     ],
     target: {
         darwin: {
@@ -170,6 +170,7 @@ cc_binary_host {
             shared_libs: [
                 "libcuttlefish_command_util",
                 "libcuttlefish_run_cvd_proto",
+                "libprotobuf-cpp-full",
             ],
 	    static_libs: [
                 "libsecure_env_not_windows",

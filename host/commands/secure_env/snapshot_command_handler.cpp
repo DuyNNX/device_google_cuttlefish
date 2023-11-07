@@ -13,12 +13,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/commands/secure_env/suspend_resume_handler.h"
+#include "host/commands/secure_env/snapshot_command_handler.h"
 
 #include <android-base/logging.h>
 
+#include "host/libs/command_util/runner/defs.h"
+#include "host/libs/command_util/snapshot_utils.h"
 #include "host/libs/command_util/util.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "run_cvd.pb.h"
 
 namespace cuttlefish {
 
@@ -39,7 +42,7 @@ SnapshotCommandHandler::SnapshotCommandHandler(
       shared_running_(running) {
   handler_thread_ = std::thread([this]() {
     while (true) {
-      auto result = SuspendResumeHandler();
+      auto result = Handle();
       if (!result.ok()) {
         LOG(ERROR) << result.error().Trace();
         return;
@@ -48,8 +51,8 @@ SnapshotCommandHandler::SnapshotCommandHandler(
   });
 }
 
-Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
-    const {
+Result<SnapshotCommandHandler::CmdAndInfo>
+SnapshotCommandHandler::ReadRunCvdSnapshotCmd() const {
   CF_EXPECT(channel_to_run_cvd_->IsOpen(), channel_to_run_cvd_->StrError());
   auto launcher_action =
       CF_EXPECT(ReadLauncherActionFromFd(channel_to_run_cvd_),
@@ -57,13 +60,32 @@ Result<ExtendedActionType> SnapshotCommandHandler::ReadRunCvdSnapshotCmd()
   CF_EXPECT(launcher_action.action == LauncherAction::kExtended);
   const auto action_type = launcher_action.type;
   CF_EXPECTF(action_type == ExtendedActionType::kSuspend ||
-                 action_type == ExtendedActionType::kResume,
+                 action_type == ExtendedActionType::kResume ||
+                 action_type == ExtendedActionType::kSnapshotTake,
              "Unsupported ExtendedActionType \"{}\"", action_type);
-  return action_type;
+  std::string snapshot_path_if_any;
+  if (action_type == ExtendedActionType::kSnapshotTake) {
+    auto serialized_data = launcher_action.serialized_data;
+    run_cvd::ExtendedLauncherAction extended_action;
+    CF_EXPECT(extended_action.ParseFromString(serialized_data));
+    CF_EXPECT_EQ(extended_action.actions_case(),
+                 run_cvd::ExtendedLauncherAction::ActionsCase::kSnapshotTake);
+    std::vector<std::string> path_to_snapshots;
+    for (const auto& path : extended_action.snapshot_take().snapshot_path()) {
+      path_to_snapshots.push_back(path);
+    }
+    CF_EXPECT_EQ(path_to_snapshots.size(), 1);
+    snapshot_path_if_any = path_to_snapshots.front();
+  }
+  return CmdAndInfo{
+      .type = action_type,
+      .snapshot_path = snapshot_path_if_any,
+  };
 }
 
-Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
-  const auto snapshot_cmd = CF_EXPECT(ReadRunCvdSnapshotCmd());
+Result<void> SnapshotCommandHandler::Handle() {
+  const auto [snapshot_cmd, snapshot_path_if_any] =
+      CF_EXPECT(ReadRunCvdSnapshotCmd());
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
       LOG(DEBUG) << "Handling suspended...";
@@ -83,6 +105,17 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     case ExtendedActionType::kResume: {
       LOG(DEBUG) << "Handling resume...";
       shared_running_.SetRunning();  // running := true, and notifies all
+      auto response = LauncherResponse::kSuccess;
+      const auto n_written =
+          channel_to_run_cvd_->Write(&response, sizeof(response));
+      CF_EXPECT_EQ(sizeof(response), n_written);
+      return {};
+    };
+    case ExtendedActionType::kSnapshotTake: {
+      LOG(DEBUG) << "Handling snapshot_take...";
+      // TODO(kwstephenkim): actually save states in the snapshot_path
+      LOG(INFO) << "Snapshot-take is requested. Saving states into \""
+                << snapshot_path_if_any << "\"...";
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
           channel_to_run_cvd_->Write(&response, sizeof(response));

@@ -81,6 +81,8 @@ class ProcessMonitor {
   Result<void> SuspendMonitoredProcesses();
   // Resume all host subprocesses
   Result<void> ResumeMonitoredProcesses();
+  // Snapshot-take for all needed host subprocesses
+  Result<void> SnapshotTakeMonitoredProcesses(const std::string&);
 
  private:
   Result<void> MonitorRoutine();
@@ -93,6 +95,10 @@ class ProcessMonitor {
    * The child run_cvd process resumes the host processes
    */
   Result<void> ResumeHostProcessesImpl();
+  /*
+   * The child run_cvd process take snapshots of the host processes
+   */
+  Result<void> SnapshotTakeHostProcessesImpl(const std::string&);
 
   Properties properties_;
   const SharedFD channel_to_secure_env_;

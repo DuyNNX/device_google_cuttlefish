@@ -162,7 +162,8 @@ Result<void> ServerLoopImpl::HandleExtended(
       LOG(DEBUG) << "Run_cvd received snapshot request.";
       CF_EXPECT(device_status_.load() == DeviceStatus::kSuspended,
                 "The device is not suspended, and snapshot cannot be taken");
-      CF_EXPECT(HandleSnapshotTake(action_info.serialized_data));
+      CF_EXPECT(
+          HandleSnapshotTake(action_info.serialized_data, process_monitor));
       return {};
     }
     case ExtendedActionType::kStartScreenRecording: {

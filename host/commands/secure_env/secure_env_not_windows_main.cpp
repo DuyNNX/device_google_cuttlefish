@@ -43,12 +43,12 @@
 #include "host/commands/secure_env/oemlock/oemlock_responder.h"
 #include "host/commands/secure_env/proxy_keymaster_context.h"
 #include "host/commands/secure_env/rust/kmr_ta.h"
+#include "host/commands/secure_env/snapshot_command_handler.h"
 #include "host/commands/secure_env/snapshot_running_flag.h"
 #include "host/commands/secure_env/soft_gatekeeper.h"
 #include "host/commands/secure_env/storage/insecure_json_storage.h"
 #include "host/commands/secure_env/storage/storage.h"
 #include "host/commands/secure_env/storage/tpm_storage.h"
-#include "host/commands/secure_env/suspend_resume_handler.h"
 #include "host/commands/secure_env/tpm_gatekeeper.h"
 #include "host/commands/secure_env/tpm_keymaster_context.h"
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
@@ -264,7 +264,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   EventFdsManager event_fds_manager = CF_EXPECT(EventFdsManager::Create());
   EventNotifiers suspended_notifiers;
 
-  SnapshotCommandHandler suspend_resume_handler(
+  SnapshotCommandHandler snapshot_command_handler(
       channel_to_run_cvd, event_fds_manager, suspended_notifiers, running);
 
   // The guest image may have either the C++ implementation of

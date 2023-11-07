@@ -268,7 +268,40 @@ Result<void> ProcessMonitor::ReadMonitorSocketLoop(std::atomic_bool& running) {
       CF_EXPECT(ResumeHostProcessesImpl());
       continue;
     }
+    if (message.Type() == ParentToChildMessageType::kHostSnapshotTake) {
+      auto snapshot_path = message.ExtraData();
+      CF_EXPECT(SnapshotTakeHostProcessesImpl(snapshot_path));
+      continue;
+    }
   }
+  return {};
+}
+
+Result<void> ProcessMonitor::SnapshotTakeHostProcessesImpl(
+    const std::string& snapshot_path) {
+  std::lock_guard lock(properties_mutex_);
+  auto& monitor_entries = properties_.entries_;
+  auto secure_env_itr = std::find_if(
+      monitor_entries.begin(), monitor_entries.end(), [](MonitorEntry& entry) {
+        auto prog_name = android::base::Basename(entry.cmd->Executable());
+        return (prog_name == "secure_env");
+      });
+  if (secure_env_itr == monitor_entries.end()) {
+    return {};
+  }
+  CF_EXPECT(channel_to_secure_env_->IsOpen(),
+            "channel to secure_env is not open.");
+  auto serialized_request =
+      CF_EXPECT(SerializeSnapshotTakeRequest(snapshot_path));
+  CF_EXPECT(WriteLauncherActionWithData(
+      channel_to_secure_env_, LauncherAction::kExtended,
+      ExtendedActionType::kSnapshotTake, std::move(serialized_request)));
+  CF_EXPECT(ReadLauncherResponse(channel_to_secure_env_),
+            "secure_env refused to conduct snapshot_take");
+  using process_monitor_impl::ChildToParentResponse;
+  using process_monitor_impl::ChildToParentResponseType;
+  ChildToParentResponse response(ChildToParentResponseType::kSuccess);
+  CF_EXPECT(response.Write(child_monitor_socket_));
   return {};
 }
 
@@ -367,6 +400,24 @@ Result<void> ProcessMonitor::ResumeMonitoredProcesses() {
       CF_EXPECT(ChildToParentResponse::Read(parent_monitor_socket_));
   CF_EXPECT(response.Success(),
             "On kHostResume, the child run_cvd returned kFailure.");
+  return {};
+}
+
+Result<void> ProcessMonitor::SnapshotTakeMonitoredProcesses(
+    const std::string& snapshot_path) {
+  CF_EXPECT(monitor_ != -1, "The monitor process has already exited.");
+  CF_EXPECT(parent_monitor_socket_->IsOpen(),
+            "The monitor socket is already closed");
+  using process_monitor_impl::ParentToChildMessage;
+  using process_monitor_impl::ParentToChildMessageType;
+  ParentToChildMessage message(ParentToChildMessageType::kHostSnapshotTake,
+                               snapshot_path);
+  CF_EXPECT(message.Write(parent_monitor_socket_));
+  using process_monitor_impl::ChildToParentResponse;
+  auto response =
+      CF_EXPECT(ChildToParentResponse::Read(parent_monitor_socket_));
+  CF_EXPECT(response.Success(),
+            "On kHostSnapshotTake, the child run_cvd returned kFailure.");
   return {};
 }
 

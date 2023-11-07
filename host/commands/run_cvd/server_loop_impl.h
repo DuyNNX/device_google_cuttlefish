@@ -75,7 +75,8 @@ class ServerLoopImpl : public ServerLoop,
                              ProcessMonitor& process_monitor);
   Result<void> HandleResume(const std::string& serialized_data,
                             ProcessMonitor& process_monitor);
-  Result<void> HandleSnapshotTake(const std::string& serialized_data);
+  Result<void> HandleSnapshotTake(const std::string& serialized_data,
+                                  ProcessMonitor& process_monitor);
   Result<void> HandleStartScreenRecording(const std::string& serialized_data);
   Result<void> HandleStopScreenRecording(const std::string& serialized_data);
 

@@ -17,6 +17,7 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
@@ -28,7 +29,8 @@ enum class ParentToChildMessageType : std::uint8_t {
   kStop = 1,
   kHostResume = 2,
   kHostSuspend = 3,
-  kError = 4,
+  kHostSnapshotTake = 4,
+  kError = 5,
 };
 
 enum class ChildToParentResponseType : std::uint8_t {
@@ -39,13 +41,16 @@ enum class ChildToParentResponseType : std::uint8_t {
 class ParentToChildMessage {
  public:
   ParentToChildMessage(const ParentToChildMessageType type);
+  ParentToChildMessage(const ParentToChildMessageType type, const std::string&);
   Result<void> Write(const SharedFD& fd);
   static Result<ParentToChildMessage> Read(const SharedFD& fd);
   bool Stop() const { return type_ == ParentToChildMessageType::kStop; }
   auto Type() const { return type_; }
+  auto ExtraData() const { return extra_data_; }
 
  private:
   ParentToChildMessageType type_;
+  std::string extra_data_;
 };
 
 class ChildToParentResponse {
