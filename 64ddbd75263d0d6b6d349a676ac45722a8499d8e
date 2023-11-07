@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be4fee1_7406f873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T22:21:49Z",
+      "side": 1,
+      "message": "Validated that this boots on riscv64 as well.",
+      "revId": "64ddbd75263d0d6b6d349a676ac45722a8499d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453f2b93_4a2aed90",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T22:21:49Z",
+      "side": 1,
+      "message": "nit: i think `fmt::format(\"{:0\u003e2x}\", hvc_num + 1)` should be equivalent and produce a `std::string`.",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 65
+      },
+      "revId": "64ddbd75263d0d6b6d349a676ac45722a8499d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
