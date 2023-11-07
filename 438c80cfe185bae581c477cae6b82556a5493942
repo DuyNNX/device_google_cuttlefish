@@ -127,6 +127,30 @@
       },
       "revId": "438c80cfe185bae581c477cae6b82556a5493942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdd73af_ef74ed27",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-11-07T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea007d14_171758d7",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "438c80cfe185bae581c477cae6b82556a5493942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
