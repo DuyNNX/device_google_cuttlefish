@@ -16,6 +16,24 @@
       "message": "I guess you are still working on. Looks like there\u0027s a weird whitespace in line 738. Please do not forget to remove it. Thank you!",
       "revId": "710034e47fa72e7df9180db2ba8774c018990a4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950686c1_ed44e69d",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-07T20:38:43Z",
+      "side": 1,
+      "message": "I was working on SDV issue in previous 2 days. I will try to finish this CL by today. Thanks!",
+      "parentUuid": "b9dcfe68_932cfc9c",
+      "revId": "710034e47fa72e7df9180db2ba8774c018990a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
