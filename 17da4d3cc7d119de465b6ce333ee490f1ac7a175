@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06b36e96_a3099d98",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T00:30:40Z",
+      "side": 1,
+      "message": "Actually `launch_cvd --vm_manager\u003dqemu_cli --gpu_mode\u003dguest_swiftshader` on `aosp_cf_x86_64_phone-trunk_staging-userdebug` gets further, but it doesn\u0027t reach `VIRTUAL_DEVICE_BOOT_COMPLETED`. This also breaks on my machine from patching this CL and worked before.",
+      "parentUuid": "9614c291_a0b8e517",
+      "range": {
+        "startLine": 423,
+        "startChar": 4,
+        "endLine": 423,
+        "endChar": 42
+      },
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a673e6_fd32aba3",
         "filename": "host/libs/vm_manager/qemu_manager.cpp",
         "patchSetId": 6
