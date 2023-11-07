@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811190cb_06455fad",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2023-11-07T16:49:20Z",
+      "side": 1,
+      "message": "Please replace with this component...\n\ncomponent: 1458575",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "d2a8a44d0508d43028944ee3b0b5154ac7ec646c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
