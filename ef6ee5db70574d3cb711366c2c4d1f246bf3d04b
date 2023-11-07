@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df3776f_7122a359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-07T00:55:31Z",
+      "side": 1,
+      "message": "have to cherry-pick to internal branch because of minor conflict in Android.bp http://ag/25291535",
+      "revId": "ef6ee5db70574d3cb711366c2c4d1f246bf3d04b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
