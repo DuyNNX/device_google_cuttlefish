@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b48dc0_66a76b03",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-07T22:23:17Z",
+      "side": 1,
+      "message": "Your confidence is well placed.  I plugged in the value as a placeholder and then forgot about updating it.  I added a mapping helper to convert these.",
+      "parentUuid": "ead176bc_9e5f6b7f",
+      "range": {
+        "startLine": 122,
+        "startChar": 33,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b044c3b1_2c39a008",
@@ -83,6 +107,54 @@
       "writtenOn": "2023-11-07T18:05:51Z",
       "side": 1,
       "message": "Similar to `static const auto\u0026 kSupportedImportValues` below, this should be dynamically allocated and leaked to satisfy [the style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61a3611_aff092d5",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-07T22:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b044c3b1_2c39a008",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7b2057_7c14fea9",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-07T22:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198d7971_41bbbdd4",
       "range": {
         "startLine": 34,
         "startChar": 0,
