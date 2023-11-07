@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34a25ee_9ee3b9aa",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-07T19:45:40Z",
+      "side": 1,
+      "message": "Done. Agreed, this signature improves readability.",
+      "parentUuid": "e2c65d9d_f6cb2efd",
+      "revId": "75f789985de5f967fcd2b24a49a2d9ec5c8fda1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01458e27_04840147",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5100471d_724ee610",
+        "filename": "host/cvd_test_configs/local_tests/gen_local_configs.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-07T19:45:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "01458e27_04840147",
+      "revId": "75f789985de5f967fcd2b24a49a2d9ec5c8fda1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e1ddc5_93cf414f",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-11-06T22:45:21Z",
       "side": 1,
       "message": "nit: there are several spaces at the end of lines, those should be avoided.",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "75f789985de5f967fcd2b24a49a2d9ec5c8fda1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c903cdd7_b0c57ef6",
+        "filename": "host/cvd_test_configs/local_tests/local_single_nohost.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-07T19:45:40Z",
+      "side": 1,
+      "message": "Done, some glitch with my clang-format technique here. I\u0027ve re-run this and looks to be cleared up.",
+      "parentUuid": "34e1ddc5_93cf414f",
       "range": {
         "startLine": 13,
         "startChar": 5,
