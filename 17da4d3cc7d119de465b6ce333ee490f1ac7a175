@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f258e6c_fe7455b0",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-07T00:46:53Z",
+      "side": 1,
+      "message": "Still reproduces.",
+      "parentUuid": "7147ac4d_9544beb0",
+      "range": {
+        "startLine": 423,
+        "startChar": 4,
+        "endLine": 423,
+        "endChar": 42
+      },
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a673e6_fd32aba3",
         "filename": "host/libs/vm_manager/qemu_manager.cpp",
         "patchSetId": 6
