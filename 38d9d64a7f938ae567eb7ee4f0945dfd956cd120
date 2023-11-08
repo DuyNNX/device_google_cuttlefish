@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfcd945_3e23ad93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-08T19:44:06Z",
+      "side": 1,
+      "message": "@hsinyichen@google.com We are removing `--disable_default_group` flag as it\u0027s now always true. I believe `acloud` has `--disable_default_group` flag somewhere? Could you review this CL, and delete the `acloud` part?\n\nIf the flag `acloud` gives is `true`, the flag wouldn\u0027t be necessary -- it\u0027s `true` anyway.",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46507725_4bac4403",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-08T19:44:06Z",
+      "side": 1,
+      "message": "How about this?\n`group_name_info.default_group \u003d selector_options_parser_.IsMaybeDefaultGroup();`",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb87db28_b31deb56",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-08T19:44:06Z",
+      "side": 1,
+      "message": "`default_group` might not be about the group name, so perhaps this naming could be misleading. Could we change this to cover the `group_name` and `default_group` boolean field?",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e124603f_5f2197c5",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-08T19:44:06Z",
+      "side": 1,
+      "message": "Could we change the method name? It sounds like only returning the name of the group, which is no more the case.",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
