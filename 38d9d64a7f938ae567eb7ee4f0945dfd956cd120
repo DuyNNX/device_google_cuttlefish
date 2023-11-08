@@ -54,6 +54,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26be40ff_0fc052cd",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-08T21:51:52Z",
+      "side": 1,
+      "message": "Rename to `GroupInfo`, since it holds information about the group, not just the group name.",
+      "parentUuid": "eb87db28_b31deb56",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2936e4_c1ba9dc3",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-08T21:51:52Z",
+      "side": 1,
+      "message": "This should be `const`. A group is either the default or not at construction time, it will never change after that.",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e124603f_5f2197c5",
         "filename": "host/commands/cvd/selector/creation_analyzer.h",
         "patchSetId": 3
@@ -65,6 +100,24 @@
       "writtenOn": "2023-11-08T19:44:06Z",
       "side": 1,
       "message": "Could we change the method name? It sounds like only returning the name of the group, which is no more the case.",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bf186a_3b8e57d6",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-08T21:51:52Z",
+      "side": 1,
+      "message": "I would also change the `Analyze` part of the name: It\u0027s too general and doesn\u0027t imply that it\u0027s returning the group. `ExtractGroup` or `GroupFromInstanceInfos` are good candidates IMHO.",
+      "parentUuid": "e124603f_5f2197c5",
       "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
