@@ -36,7 +36,7 @@ class AcloudConfig {
   // UserConfig/user_config.proto members
   std::string launch_args;
 
-  bool use_cvdr;
+  bool use_legacy_acloud;
 
   // InternalConfig/internal_config.proto members
 
