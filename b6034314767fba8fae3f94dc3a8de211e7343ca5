@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa1fb4b_ca3129a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-08T11:12:08Z",
+      "side": 1,
+      "message": "LGTM for unsafe Rust, apart from documenting what the requirements for `trm` are.",
+      "revId": "b6034314767fba8fae3f94dc3a8de211e7343ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289219dc_233150dc",
+        "filename": "host/commands/secure_env/rust/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-08T11:12:08Z",
+      "side": 1,
+      "message": "Do you plan to resolve this before submitting?",
+      "revId": "b6034314767fba8fae3f94dc3a8de211e7343ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
