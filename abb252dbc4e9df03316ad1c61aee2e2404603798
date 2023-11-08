@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40627c1d_57eeff0c",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-08T14:47:05Z",
+      "side": 1,
+      "message": "127.0.0.1?",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "abb252dbc4e9df03316ad1c61aee2e2404603798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
