@@ -39,6 +39,30 @@
       },
       "revId": "64ddbd75263d0d6b6d349a676ac45722a8499d8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a57d0f4_389d809c",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-11-08T07:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453f2b93_4a2aed90",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 65
+      },
+      "revId": "64ddbd75263d0d6b6d349a676ac45722a8499d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
