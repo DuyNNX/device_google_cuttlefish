@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d761bc5_358de148",
+        "filename": "tools/gigabyte-ampere-cuttlefish-installer/kernel_build_deb.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-08T18:14:52Z",
+      "side": 1,
+      "message": "Please move this to kernel/common-modules/virtual-device within linux_distro.fragment",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
