@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117b86fa_19255b32",
+        "filename": "host/commands/cvd/proto/user_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-08T00:19:10Z",
+      "side": 1,
+      "message": "This is general enough that users may expect old acloud to be used for both local and remote invocations. IIUC this is only for remote, so can we use a name that suggests that? `use_legacy_acloud_for_remote` comes to mind, but there is probably a shorter one we can use.",
+      "revId": "89003b29cd36e11b757c7e246f8f2bc52ed6eb6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
