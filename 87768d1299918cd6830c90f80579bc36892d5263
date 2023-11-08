@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130dc00b_ebbb3ba2",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-08T19:46:11Z",
+      "side": 1,
+      "message": "This check does not have to be in the loop. I guess the function itself should be called only if the condition is met.",
+      "revId": "87768d1299918cd6830c90f80579bc36892d5263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba0c4da_01260cfe",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-08T19:46:11Z",
+      "side": 1,
+      "message": "This should be called only if `group_creation_info.is_default_group` is true.",
+      "revId": "87768d1299918cd6830c90f80579bc36892d5263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
