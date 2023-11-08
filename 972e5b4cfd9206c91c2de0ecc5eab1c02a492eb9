@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fca3feb9_cb868054",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-08T00:17:58Z",
+      "side": 1,
+      "message": "The way we resolved this for some other complex argument types was to define a [protobuf cli argument](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d620;drc\u003de3a486c8d3dbb86684833dda2a48c78ff207e372), maybe we can do something similar at the time that it becomes important.",
+      "parentUuid": "0edc38f0_50b38c6d",
+      "range": {
+        "startLine": 1392,
+        "startChar": 4,
+        "endLine": 1392,
+        "endChar": 52
+      },
+      "revId": "972e5b4cfd9206c91c2de0ecc5eab1c02a492eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80b61fd9_0840b098",
         "filename": "host/commands/assemble_cvd/touchpad.cpp",
         "patchSetId": 3
