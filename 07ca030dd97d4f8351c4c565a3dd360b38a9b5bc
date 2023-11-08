@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3db51140_58fb3c3f",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-08T00:08:16Z",
+      "side": 1,
+      "message": "Per discussion, need to update this",
+      "parentUuid": "36b48dc0_66a76b03",
+      "range": {
+        "startLine": 122,
+        "startChar": 33,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "07ca030dd97d4f8351c4c565a3dd360b38a9b5bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b044c3b1_2c39a008",
         "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
         "patchSetId": 3
