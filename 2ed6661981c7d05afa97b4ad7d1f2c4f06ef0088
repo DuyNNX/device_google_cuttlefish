@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dad1cb62_cc2a6d82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-08T18:16:02Z",
+      "side": 1,
+      "message": "Currently this build process takes a day. Let\u0027s shift the kernel build to use bazel which should speed this up considerably.",
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d761bc5_358de148",
         "filename": "tools/gigabyte-ampere-cuttlefish-installer/kernel_build_deb.sh",
         "patchSetId": 2
@@ -19,6 +36,29 @@
         "startChar": 0,
         "endLine": 37,
         "endChar": 3
+      },
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b7b843_90c12a76",
+        "filename": "tools/gigabyte-ampere-cuttlefish-installer/kernel_build_deb.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-08T18:16:02Z",
+      "side": 1,
+      "message": "please shift this to use tools/bazel",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 130
       },
       "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
