@@ -96,6 +96,7 @@ Result<std::string> HandleHostGroupSnapshot(const std::string& path) {
                "Failed to create instance guest snapshot directory {}",
                new_dir_path);
   }
+  cuttlefish_config->SaveToFile(snapshot_path + "/cuttlefish_config.json");
   return meta_json_path;
 }
 
