@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31077152_d1f94b62",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-09T21:58:20Z",
+      "side": 1,
+      "message": "looks like someone went out of their way to make a loaded config `const`. instead of making `LoadFromFile` public, i wonder if we ought to make this return non-const instead so that `GetFromFile` can be used",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "a9126ef391b1f63ce2d450a83632d307718a5b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
