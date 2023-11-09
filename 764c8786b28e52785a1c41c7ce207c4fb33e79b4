@@ -16,6 +16,24 @@
       "message": "This makes sense to me. The thing is that `cvd` ideally supports all branches all the way down to `Android11` (or 10?). Thus, this alone might not be sufficient.",
       "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d84f7f_c303890c",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T18:09:41Z",
+      "side": 1,
+      "message": "Also, we should anyway fix here:\n https://cs.android.com/android/platform/superproject/+/main:device/google/cuttlefish/host/commands/cvd/server_command/start.cpp;l\u003d623\n\n`cvd` has its own small parsing logic to see if it\u0027s daemon mode or not. `cvd` releases instance lock only if the device started successfully. How it knows that differs depending on the daemon flag. \n\nThus, anyway, we should have `cvd` always consume the `daemon` mode flag and add `--daemon\u003dfalse`. I guess, if we think everyone would go through `cvd`, it might be good to default `true` the flag at the start handler.",
+      "parentUuid": "993e3053_2e1fa1d5",
+      "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
