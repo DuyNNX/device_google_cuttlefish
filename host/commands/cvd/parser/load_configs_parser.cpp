@@ -185,7 +185,7 @@ Result<LoadFlags> GetFlags(std::vector<std::string>& args,
   auto flags = GetFlagsVector(load_flags);
   CF_EXPECT(ParseFlags(flags, args));
   CF_EXPECT(load_flags.help || args.size() > 0,
-            "No arguments provided to cvd load command, please provide at "
+            "No arguments provided to cvd command, please provide at "
             "least one argument (help or path to json file)");
 
   if (load_flags.base_dir.empty()) {
@@ -212,7 +212,7 @@ Result<LoadFlags> GetFlags(std::vector<std::string>& args,
 
 Result<Json::Value> ParseJsonFile(const std::string& file_path) {
   CF_EXPECTF(FileExists(file_path),
-             "Provided file \"{}\" to cvd load does not exist", file_path);
+             "Provided file \"{}\" to cvd command does not exist", file_path);
 
   std::string file_content;
   using android::base::ReadFileToString;
@@ -255,8 +255,6 @@ Result<LoadDirectories> GenerateLoadDirectories(const std::string& parent_direct
 
   std::vector<std::string> system_image_directories;
   for (int i = 0; i < num_instances; i++) {
-    LOG(INFO) << "Instance " << i << " directory is " << result.target_directory
-              << "/" << std::to_string(i);
     auto target_subdirectory = std::to_string(i);
     result.target_subdirectories.emplace_back(target_subdirectory);
     system_image_directories.emplace_back(result.target_directory + "/" +

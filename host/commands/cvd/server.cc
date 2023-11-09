@@ -55,6 +55,7 @@
 #include "host/commands/cvd/server_command/env.h"
 #include "host/commands/cvd/server_command/generic.h"
 #include "host/commands/cvd/server_command/handler_proxy.h"
+#include "host/commands/cvd/server_command/lint.h"
 #include "host/commands/cvd/server_command/load_configs.h"
 #include "host/commands/cvd/server_command/power.h"
 #include "host/commands/cvd/server_command/reset.h"
@@ -132,7 +133,8 @@ fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
       .install(CvdStartCommandComponent)
       .install(cvdVersionComponent)
       .install(DemoMultiVdComponent)
-      .install(LoadConfigsComponent);
+      .install(LoadConfigsComponent)
+      .install(LintComponent);
 }
 
 Result<void> CvdServer::BestEffortWakeup() {
