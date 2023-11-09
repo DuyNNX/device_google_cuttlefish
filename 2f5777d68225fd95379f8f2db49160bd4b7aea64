@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99f8e9d_4f960830",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T22:44:22Z",
+      "side": 1,
+      "message": "This should be `CF_EXPECT(...)` to unwrap the `Result` value.  It does mean the `Result` type filters up through the return type of this helper, but that allows us to give good error information back.  \n\nWill also mean `CF_EXPECT(GetConfiguredSystemImagePaths(...)) in `load_configs.cpp`.",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a0f3f0_f6830508",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T22:44:22Z",
+      "side": 1,
+      "message": "What happens if we have a local-only (no fetches) config that leaves out the `common.host_package` field?\n\nI think we still need to detect that possibility and return an error `Result`.",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
