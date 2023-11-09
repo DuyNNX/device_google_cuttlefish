@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf682f7_8009b3d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T17:52:27Z",
+      "side": 1,
+      "message": "I\u0027d like to @schuffelen to confirm this. However, I think the config file is not effectively identical to the list of arguments. Thus, to me, it makes more sense to keep invocation information at a separate file and that save should be done by `cvd_internal_start/launch_cvd`. I imagine that `cvd_internal_start` invocation information could be expanded: e.g. `cvd` server would potentially save the group name and instance name per instance ID.",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
