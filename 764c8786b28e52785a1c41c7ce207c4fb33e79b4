@@ -52,6 +52,24 @@
       "parentUuid": "a8d84f7f_c303890c",
       "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996e2af6_4563c771",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-09T19:49:28Z",
+      "side": 1,
+      "message": "Steve, let\u0027s handle all these concerns on a separate bug. Can you file that and document the reasoning?\n\nThe purpose of this change is to expose who this change will break. Nothing more.",
+      "parentUuid": "9fc171b6_03070922",
+      "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
