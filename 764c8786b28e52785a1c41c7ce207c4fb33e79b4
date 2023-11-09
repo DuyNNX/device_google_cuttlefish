@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993e3053_2e1fa1d5",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T18:00:01Z",
+      "side": 1,
+      "message": "This makes sense to me. The thing is that `cvd` ideally supports all branches all the way down to `Android11` (or 10?). Thus, this alone might not be sufficient.",
+      "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
