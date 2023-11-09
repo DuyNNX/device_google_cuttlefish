@@ -34,6 +34,23 @@
       "parentUuid": "8cf682f7_8009b3d6",
       "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03862a33_301a98c7",
+        "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T18:35:01Z",
+      "side": 1,
+      "message": "I think we should actually copy the this entire dir:\n https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/cuttlefish_config.h;l\u003d120?q\u003droot_dir()\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain:device%2Fgoogle%2Fcuttlefish%2F\n\nI think that the cuttlefish home has the `root_dir()` and `assembly_dir()` side by side as subdirectories. `cvd_internal_start/launch_cvd` will create symbolic links accordingly.",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
