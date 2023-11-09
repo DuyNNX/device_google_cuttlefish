@@ -286,6 +286,10 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
 
     const std::string snapshot_path = FLAGS_snapshot_path;
     if (!snapshot_path.empty()) {
+      // const std::string snapshot_path_config = FLAGS_snapshot_path +
+      // "/cuttlefish_config.json";
+      // config.LoadFromFile(snapshot_path_config.c_str());
+      // config.set_snapshot_path(snapshot_path);
       CF_EXPECT(RestoreHostFiles(config.root_dir(), snapshot_path));
     }
 
