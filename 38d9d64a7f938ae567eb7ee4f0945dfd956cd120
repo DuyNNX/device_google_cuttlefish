@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd9a576_91eba97a",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-09T23:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46507725_4bac4403",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb87db28_b31deb56",
@@ -70,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21fbd08_7b608630",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-09T23:33:43Z",
+      "side": 1,
+      "message": "Changed to GroupInfo.",
+      "parentUuid": "26be40ff_0fc052cd",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c2936e4_c1ba9dc3",
@@ -83,6 +119,24 @@
       "writtenOn": "2023-11-08T21:51:52Z",
       "side": 1,
       "message": "This should be `const`. A group is either the default or not at construction time, it will never change after that.",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0eeb31_1dfa9f77",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-09T23:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2936e4_c1ba9dc3",
       "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -118,6 +172,24 @@
       "side": 1,
       "message": "I would also change the `Analyze` part of the name: It\u0027s too general and doesn\u0027t imply that it\u0027s returning the group. `ExtractGroup` or `GroupFromInstanceInfos` are good candidates IMHO.",
       "parentUuid": "e124603f_5f2197c5",
+      "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4134fb30_9cc8ade0",
+        "filename": "host/commands/cvd/selector/creation_analyzer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-09T23:33:43Z",
+      "side": 1,
+      "message": "So, one function name change:\nAnalyzeGroupName \u003d\u003e ExtractGroup",
+      "parentUuid": "76bf186a_3b8e57d6",
       "revId": "38d9d64a7f938ae567eb7ee4f0945dfd956cd120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
