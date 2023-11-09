@@ -33,6 +33,57 @@
       "message": "What happens if we have a local-only (no fetches) config that leaves out the `common.host_package` field?\n\nI think we still need to detect that possibility and return an error `Result`.",
       "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcb4082_33d35e21",
+        "filename": "host/cvd_test_configs/local_tests/local_mixed_1.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T23:26:21Z",
+      "side": 1,
+      "message": "Getting error when running this config(and `local_mixed_2.json`).  I ran `gen_local_configs.sh` per the `README` instructions and confirmed the paths match the environment variables.\n\nsnippet from the error:\n```\nassemble_cvd.cc:551 | Failed to parse arguments\nassemble_cvd.cc:571 | Failed to extract ikconfig from /tmp/cvd/\u003c...\u003e/boot.img\n```",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2899f8f0_e0524a28",
+        "filename": "host/cvd_test_configs/local_tests/local_single.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T23:26:21Z",
+      "side": 1,
+      "message": "Getting error when running this config.  I ran `gen_local_configs.sh` per the `README` instructions and confirmed the paths match the environment variables.\n\nerror snippet:\n```\nOperation \"start\" is not supported by the host tool target object at \u003clocal path\u003e\n```",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e85534_86552591",
+        "filename": "host/cvd_test_configs/local_tests/local_single_nohost.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T23:26:21Z",
+      "side": 1,
+      "message": "This config errors in the same way as my locally generated `local_single.json`, but I think it should catch the error case I mentioned in the `load_configs_parser.cpp` comment",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
