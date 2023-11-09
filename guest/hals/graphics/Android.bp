@@ -20,8 +20,13 @@ soong_config_module_type {
     name: "graphics_apex_defaults",
     module_type: "apex_defaults",
     config_namespace: "cvd",
-    bool_variables: ["vulkan", "vulkan_pastel"],
+    bool_variables: [
+        "hwcomposer3",
+        "vulkan",
+        "vulkan_pastel",
+    ],
     properties: [
+        "binaries",
         "native_shared_libs",
         "prebuilts",
     ],
@@ -35,7 +40,7 @@ graphics_apex_defaults {
                 "vulkan.pastel",
             ],
         },
-    }
+    },
 }
 
 graphics_apex_defaults {
@@ -52,7 +57,42 @@ graphics_apex_defaults {
                 "android.software.opengles.deqp.level-latest.prebuilt.xml",
             ],
         },
-    }
+    },
+}
+
+graphics_apex_defaults {
+    name: "com.google.cf.graphics_hwcomposer3",
+    soong_config_variables: {
+        hwcomposer3: {
+            binaries: [
+                "//device/generic/goldfish-opengl:android.hardware.graphics.composer3-service.ranchu",
+            ],
+            prebuilts: [
+                "com.google.cf.graphics_hwcomposer3.rc",
+                "com.google.cf.graphics_hwcomposer3.xml",
+            ],
+        },
+    },
+}
+
+genrule {
+    name: "gen-com.google.cf.graphics_hwcomposer3.rc",
+    srcs: ["//device/generic/goldfish-opengl:hwcomposer3.rc"],
+    out: ["com.google.cf.graphics_hwcomposer3.rc"],
+    cmd: "sed -E 's@/vendor/bin/@/apex/com.google.cf.graphics/bin/@' $(in) > $(out)",
+}
+
+prebuilt_etc {
+    name: "com.google.cf.graphics_hwcomposer3.rc",
+    src: ":gen-com.google.cf.graphics_hwcomposer3.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "com.google.cf.graphics_hwcomposer3.xml",
+    src: "//device/generic/goldfish-opengl:hwcomposer3.xml",
+    sub_dir: "vintf",
+    installable: false,
 }
 
 apex {
@@ -69,6 +109,7 @@ apex {
     compile_multilib: "both",
 
     defaults: [
+        "com.google.cf.graphics_hwcomposer3",
         "com.google.cf.graphics_vulkan",
         "com.google.cf.graphics_vulkan_pastel",
     ],

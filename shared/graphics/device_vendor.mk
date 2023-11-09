@@ -42,8 +42,7 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.4-service \
     hwcomposer.drm
 else
-PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer3-service.ranchu
+$(call soong_config_set,cvd,hwcomposer3,true)
 endif
 
 PRODUCT_VENDOR_PROPERTIES += \
