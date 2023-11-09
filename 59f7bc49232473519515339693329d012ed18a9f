@@ -22,6 +22,30 @@
       },
       "revId": "59f7bc49232473519515339693329d012ed18a9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99fde70_673a3f65",
+        "filename": "host/libs/config/touchpad.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-11-09T19:12:57Z",
+      "side": 1,
+      "message": "Agreed! Just fixed it in the latest patchset. I think I changed the empty optional path to a CF_EXPECT at some point and forgot to update the return type.",
+      "parentUuid": "4ceb190a_726a8164",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "59f7bc49232473519515339693329d012ed18a9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
