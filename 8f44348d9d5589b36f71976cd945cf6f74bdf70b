@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59c728bb_76f2b1f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T19:05:52Z",
+      "side": 1,
+      "message": "Sorry for confusing/misleading you here.\n\nThe cuttlefish_config is mostly created/populated by `assemble_cvd` and used by `run_cvd`. `assemble_cvd` would reuse it somehow. My understanding is, however, that if `assemble_cvd` receives a list of commandline arguments/flags, some of the corresponding fields are overwritten based on the flag.\n\nThe thing is when the flag isn\u0027t given, I guess normally the default value of the flag (usually hardcoded, not necessarily from the existing config file) will be used to overwrite the field in the existing config file. Thus, the second run may not be the same as the first run even if the config file was the same at the start of `assemble_cvd` -- particularly if the flags are given differently. \n\nI guess that\u0027s one issue I could think of. There might be more.\n\nI think one thing we could do to save time is:\n 1. `cvd_internal_start`, which fork-exec-wait the `assemble_cvd` writes the list of arguments and environment variables to `assemble_cvd` (writing them in json and keep the json in a memory file and send the FD).\n 2. `assemble_cvd` may save these in a separate json field\n 3. `cvd_internal_start` reuse that field on a new flag",
+      "parentUuid": "b6ff4197_82380797",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03862a33_301a98c7",
         "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
         "patchSetId": 3
