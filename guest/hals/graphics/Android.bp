@@ -20,11 +20,22 @@ soong_config_module_type {
     name: "graphics_apex_defaults",
     module_type: "apex_defaults",
     config_namespace: "cvd",
-    bool_variables: ["vulkan"],
+    bool_variables: ["vulkan", "vulkan_pastel"],
     properties: [
         "native_shared_libs",
         "prebuilts",
     ],
+}
+
+graphics_apex_defaults {
+    name: "com.google.cf.graphics_vulkan_pastel",
+    soong_config_variables: {
+        vulkan_pastel: {
+            native_shared_libs: [
+                "vulkan.pastel",
+            ],
+        },
+    }
 }
 
 graphics_apex_defaults {
@@ -59,6 +70,7 @@ apex {
 
     defaults: [
         "com.google.cf.graphics_vulkan",
+        "com.google.cf.graphics_vulkan_pastel",
     ],
     prebuilts: [
         "com.google.cf.graphics-linker-config",
