@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b50eda8_fb645fa5",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T23:35:42Z",
+      "side": 1,
+      "message": "We also need to have an `IsLocal` check around this value, either in this conditional or perhaps in `GetConfiguredSystemHostPath`.  If I use a config with a `common.host_package` value prefixed by `@ab/` then I would not want to assign that string as the local directory, I would want the other assignment case.",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afcb4082_33d35e21",
         "filename": "host/cvd_test_configs/local_tests/local_mixed_1.json",
         "patchSetId": 15
