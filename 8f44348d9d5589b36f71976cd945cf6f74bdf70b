@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6ff4197_82380797",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-09T18:40:42Z",
+      "side": 1,
+      "message": "That\u0027s interesting, this could actually simplify the task a bit, since that folder is already saved. So I\u0027ll make use of it instead of creating yet another `cuttlefish_config.json` (exists in `assemble/` and in `instances/`, and with this change, it would also exist in `snapshot_path/`).\n\nI\u0027ve found that all flags I passed exist in there, but I\u0027m also curious to see if there could be other state missing elsewhere. Boot works seemingly as intended.\n\nCan you change the config while the device is running? That would be a case that could cause troubles, but I don\u0027t think it\u0027s an option.",
+      "parentUuid": "c9a21594_2d934578",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03862a33_301a98c7",
         "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
         "patchSetId": 3
