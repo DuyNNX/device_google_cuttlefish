@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9a21594_2d934578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T18:36:31Z",
+      "side": 1,
+      "message": "`cuttlefish_config.json` is created by `run_cvd`, so perhaps some information at the `assemble_cvd` level might be lost (would like @schuffelen@google.com to confirm/correct this.)",
+      "parentUuid": "fca9cf49_3d203338",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03862a33_301a98c7",
         "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
         "patchSetId": 3
