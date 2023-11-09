@@ -16,6 +16,24 @@
       "message": "Still a WIP but this should solve a few issues we are facing (flags + simpler command).\n\nCurrently restores but gets stuck, debugging.",
       "revId": "dd0c3f1191eae3526ca5bdd206748d8e660dd75f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2e56e8_2a7f9f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-09T17:17:21Z",
+      "side": 1,
+      "message": "Quick update: the device boots but is not picked up by adb.",
+      "parentUuid": "67b4c5ce_68026458",
+      "revId": "dd0c3f1191eae3526ca5bdd206748d8e660dd75f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
