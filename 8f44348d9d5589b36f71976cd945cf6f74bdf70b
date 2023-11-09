@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae47bf93_ca6ab256",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2023-11-09T23:46:30Z",
+      "side": 1,
+      "message": "\u003e I\u0027d argue that it\u0027s good to be able to support different instance name and group to be able to restore multiple copies of the same snapshot.\n\nAgreed! Opened a bug for this, as currently restore is targeted at running 1 device at a time, so re-using the same instance num is fine. b/310035418\n\n\u003e The thing is when the flag isn\u0027t given, I guess normally the default value of the flag (usually hardcoded, not necessarily from the existing config file) will be used to overwrite the field in the existing config file.\n\nI initially thought the same, but the behavior exuded from a restore seems to be what\u0027s desired where the flags are retained.\n\nTested by:\n\nboot CF with some flags\nsnapshot\nshut down vm\nrestore VM\nsnapshot\n\nWorth noting that in `flags.cc` we are returning early when restoring from config.\n\nThis should also not disrupt CF aside from using restore.",
+      "parentUuid": "fb9cb0ad_2b800ca7",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03862a33_301a98c7",
         "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
         "patchSetId": 3
