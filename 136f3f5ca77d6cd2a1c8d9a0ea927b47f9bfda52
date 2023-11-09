@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6e9df79_687a25e1",
+        "filename": "host/commands/secure_env/snapshot_command_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T19:24:30Z",
+      "side": 1,
+      "message": "Filed a bug:\n https://b.corp.google.com/issues/309987643",
+      "parentUuid": "2cc3d987_603fc8fd",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "136f3f5ca77d6cd2a1c8d9a0ea927b47f9bfda52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "246b054a_ece281aa",
         "filename": "host/libs/process_monitor/process_monitor.cc",
         "patchSetId": 1
