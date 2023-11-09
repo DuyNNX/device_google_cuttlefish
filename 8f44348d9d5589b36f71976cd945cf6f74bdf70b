@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb9cb0ad_2b800ca7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T19:18:41Z",
+      "side": 1,
+      "message": "The new flag to determine whether we re-use the saved argument or not could go here:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/start/main.cc;l\u003d79;bpv\u003d1;bpt\u003d0\n\nWe can check if there is an existing config file or not and read the saved argument when needed here:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/start/main.cc;l\u003d403;bpv\u003d1;bpt\u003d0\n\nThen, we can create a memory file there too. Also, we can add an additional argument for the memory fd there, too.\n\nThe memory file should be closed when the `assemble_cvd` returns here:\n https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/start/main.cc;l\u003d435;bpv\u003d1;bpt\u003d0\n\nThe memory file contents could be read here and written to the `config` here:\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d286;drc\u003d4e0deaa2d05fbda3fa32ce892ba1debc3f3a4158;bpv\u003d1;bpt\u003d0\n\nThe `assemble_cvd` flag we pass the memory file descriptor would be defined here:\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d451;bpv\u003d1;bpt\u003d0",
+      "parentUuid": "59c728bb_76f2b1f6",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03862a33_301a98c7",
         "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
         "patchSetId": 3
