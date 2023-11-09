@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09368f88_bac0a8e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-09T19:04:40Z",
+      "side": 1,
+      "message": "\u003e cvd server would potentially save the group name and instance name per instance ID\n\nI think this should only be saved if the device knows about it. `cvd` could choose to restore the device with different name and in different group if the device doesn\u0027t care. In fact, I\u0027d argue that it\u0027s good to be able to support different instance name and group to be able to restore multiple copies of the same snapshot.\n\n\u003e information given in arguments but not saved in the file\n\nThis shouldn\u0027t exist. If it does then it should be added to the file ASAP. At least information needed for restoring the VM state correctly.\n\n\u003e cuttlefish_config.json is created by run_cvd, so perhaps some information at the assemble_cvd level might be lost\n\n`assemble_cvd` \"prepares\" the necessary conditions for `run_cvd` to execute. It was always meant to have a single assemble stage followed by (possibly many) run stages. It\u0027d make sense to me to restore from the `run_cvd` stage and skip `assemble_cvd` altogether, but it may be too late for me to suggest this.\n\n\u003e Can you change the config while the device is running? \n\nNot in general, that config is supposed to be immutable since it has to be the same across different processes. That doesn\u0027t mean the device doesn\u0027t change though, case in point: hot plugged displays.",
+      "parentUuid": "b6ff4197_82380797",
+      "revId": "8f44348d9d5589b36f71976cd945cf6f74bdf70b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03862a33_301a98c7",
         "filename": "host/commands/snapshot_util_cvd/snapshot_taker.cc",
         "patchSetId": 3
