@@ -70,6 +70,24 @@
       "parentUuid": "9fc171b6_03070922",
       "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f669dbb3_b05bd741",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-09T19:53:58Z",
+      "side": 1,
+      "message": "Actually, this will break the existing work flow. Let\u0027s see the following example:\n\n```\n$ cvd start\n```\n\n`cvd` will think it\u0027s a non-daemon mode. So, I believe will release the lock when the `cvd_internal_start` returns 0. However, at the moment, it will not write `USED` in the instance lock file, which allows `acloud` to attempt to hold the same instance ID and fail.",
+      "parentUuid": "996e2af6_4563c771",
+      "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
