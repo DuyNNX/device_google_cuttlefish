@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c976f9ba_6b5c1acf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-11-09T23:37:58Z",
+      "side": 1,
+      "message": "Will you please add a `local_mixed*` test config file that uses fetched host tools (ie `common.host_tools \u003d @ab/aosp-main`)",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b99f8e9d_4f960830",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 15
