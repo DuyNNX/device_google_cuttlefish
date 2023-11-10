@@ -148,7 +148,7 @@ class CvdStartCommandHandler : public CvdServerHandler {
    */
   Result<cvd::Response> PostStartExecutionActions(
       std::optional<selector::GroupCreationInfo>& group_creation_info,
-      const uid_t uid, const bool is_daemonized);
+      const uid_t uid);
   Result<void> AcloudCompatActions(
       const selector::GroupCreationInfo& group_creation_info,
       const RequestWithStdio& request);
@@ -487,38 +487,24 @@ Result<std::string> CvdStartCommandHandler::FindStartBin(
 }
 
 // std::string -> bool
-enum class BoolValueType : std::uint8_t { kTrue = 0, kFalse, kUnknown };
-static Result<bool> IsDaemonModeFlag(const cvd_common::Args& args) {
+static Result<void> ConsumeDaemonModeFlag(cvd_common::Args& args) {
   /*
    * --daemon could be either bool or string flags.
    */
-  bool is_daemon = false;
   auto initial_size = args.size();
-  Flag daemon_bool = GflagsCompatFlag("daemon", is_daemon);
-  std::vector<Flag> as_bool_flags{daemon_bool};
-  cvd_common::Args copied_args{args};
-  if (ParseFlags(as_bool_flags, copied_args).ok()) {
-    if (initial_size != copied_args.size()) {
-      return is_daemon;
-    }
-  }
+
   std::string daemon_values;
   Flag daemon_string = GflagsCompatFlag("daemon", daemon_values);
-  cvd_common::Args copied_args2{args};
   std::vector<Flag> as_string_flags{daemon_string};
-  if (!ParseFlags(as_string_flags, copied_args2).ok()) {
-    return false;
+  CF_EXPECT(ParseFlags(as_string_flags, args));
+  if (initial_size == args.size() || daemon_values.empty()) {
+    args.push_back("--daemon=true");
+    return {};
   }
-  if (initial_size == copied_args2.size()) {
-    return false;  // not consumed
-  }
-  // --daemon should have been handled above
-  CF_EXPECT(!daemon_values.empty());
+
   std::unordered_set<std::string> true_strings = {"y", "yes", "true"};
   std::unordered_set<std::string> false_strings = {"n", "no", "false"};
-  auto tokens = android::base::Tokenize(daemon_values, ",");
-  std::unordered_set<BoolValueType> value_set;
-  for (const auto& token : tokens) {
+  for (const auto& token : android::base::Tokenize(daemon_values, ",")) {
     std::string daemon_value(token);
     /*
      * https://en.cppreference.com/w/cpp/string/byte/tolower
@@ -528,28 +514,12 @@ static Result<bool> IsDaemonModeFlag(const cvd_common::Args& args) {
     std::transform(daemon_value.begin(), daemon_value.end(),
                    daemon_value.begin(),
                    [](unsigned char c) { return std::tolower(c); });
-    if (Contains(true_strings, daemon_value)) {
-      value_set.insert(BoolValueType::kTrue);
-      continue;
-    }
-    if (Contains(false_strings, daemon_value)) {
-      value_set.insert(BoolValueType::kFalse);
-    } else {
-      value_set.insert(BoolValueType::kUnknown);
-    }
+    CF_EXPECTF(Contains(true_strings, daemon_value) ||
+                   Contains(false_strings, daemon_value),
+               "--daemon={} is invalid", daemon_values);
   }
-  CF_EXPECT_LE(value_set.size(), 1,
-               "Vectorized flags for --daemon is not supported by cvd");
-  const auto only_element = *(value_set.begin());
-  // We want to, basically, launch with daemon mode, and want to know
-  // when we must not do so
-  if (only_element == BoolValueType::kFalse) {
-    return false;
-  }
-  // if kUnknown, the launcher will fail. Which mode doesn't matter
-  // for the launcher. But it matters for cvd in how cvd handles the
-  // failure.
-  return true;
+  args.push_back("--daemon=true");
+  return {};
 }
 
 Result<cvd::Response> CvdStartCommandHandler::Handle(
@@ -620,7 +590,7 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   CF_EXPECT(Contains(supported_commands_, subcmd),
             "subcmd should be start but is " << subcmd);
   const bool is_help = HasHelpOpts(subcmd_args);
-  const bool is_daemon = CF_EXPECT(IsDaemonModeFlag(subcmd_args));
+  CF_EXPECT(ConsumeDaemonModeFlag(subcmd_args));
 
   std::optional<selector::GroupCreationInfo> group_creation_info;
   if (!is_help) {
@@ -668,12 +638,12 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     LOG(ERROR) << "AcloudCompatActions() failed"
                << " but continue as they are minor errors.";
   }
-  return PostStartExecutionActions(group_creation_info, uid, is_daemon);
+  return PostStartExecutionActions(group_creation_info, uid);
 }
 
 Result<cvd::Response> CvdStartCommandHandler::PostStartExecutionActions(
     std::optional<selector::GroupCreationInfo>& group_creation_info,
-    const uid_t uid, const bool is_daemonized) {
+    const uid_t uid) {
   auto infop = CF_EXPECT(subprocess_waiter_.Wait());
   if (infop.si_code != CLD_EXITED || infop.si_status != EXIT_SUCCESS) {
     // perhaps failed in launch
@@ -684,14 +654,10 @@ Result<cvd::Response> CvdStartCommandHandler::PostStartExecutionActions(
       final_response.status().code() != cvd::Status::OK) {
     return final_response;
   }
-  if (is_daemonized) {
-    // If not daemonized, reaching here means the instance group terminated.
-    // Thus, it's enough to release the file lock in the destructor.
-    // If daemonized, reaching here means the group started successfully
-    // As the destructor will release the file lock, the instance lock
-    // files must be marked as used
-    MarkLockfilesInUse(*group_creation_info);
-  }
+
+  MarkLockfilesInUse(*group_creation_info);
+  LOG(WARNING) << "The Cuttlefish devices are now always daemonized";
+
   // group_creation_info is nullopt only if is_help is false
   return FillOutNewInstanceInfo(std::move(final_response),
                                 *group_creation_info);
