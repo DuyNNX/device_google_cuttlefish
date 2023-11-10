@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccdfc7c9_855928c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965265
+      },
+      "writtenOn": "2023-11-10T19:34:00Z",
+      "side": 1,
+      "message": "Good call on optional variable.",
+      "revId": "d4691358ac2719bd7b7ac0aa941ead3f6fd64900",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
