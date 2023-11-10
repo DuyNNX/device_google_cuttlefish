@@ -38,7 +38,9 @@ vk::Result PopulateVulkanAvailabilityImpl(GraphicsAvailability* availability) {
       VK_EXPECT_RESULT(vk::raii::PhysicalDevices::create(vk->vk_instance));
   for (const auto& physical_device : physical_devices) {
     const auto props = physical_device.getProperties();
-    if (props.deviceType != vk::PhysicalDeviceType::eDiscreteGpu) {
+    LOG(VERBOSE) << "dwhea deviceType:" << (props.deviceType == vk::PhysicalDeviceType::eIntegratedGpu);
+    if (!(props.deviceType == vk::PhysicalDeviceType::eDiscreteGpu ||
+            props.deviceType == vk::PhysicalDeviceType::eIntegratedGpu)) {
       continue;
     }
 
