@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb29a6d_104f9046",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:48:13Z",
+      "side": 1,
+      "message": "`AddParameter` [already accepts variadic arguments](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d248;drc\u003d862bc618deb8af94f571ac0a11fb7626ddd115cd) so this could be\n```\ncommand.AddParameter(\"-\", kInternalServerFd, \"\u003d\", server_fd);\n```",
+      "range": {
+        "startLine": 391,
+        "startChar": 10,
+        "endLine": 391,
+        "endChar": 22
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7e409a_f3ef90c2",
+        "filename": "host/commands/cvd/run_server.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:48:13Z",
+      "side": 1,
+      "message": "`kInternalAcloudTranslatorOptOut`",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7029e259_913e48ee",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:48:13Z",
+      "side": 1,
+      "message": "Slightly shorter:\n```\nfmt::format(\"-{}\u003d{}\", kInternalServerFd, server_dup.get())\n```\nversus\n```\nConcatToString(\"-\", kInternalServerFd, \"\u003d\", server_dup.get())\n```",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 68
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866a1eb7_b65b754a",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:48:13Z",
+      "side": 1,
+      "message": "`libfmt` [handles booleans](https://godbolt.org/z/3rnKdKMPz), so this would be\n```\nfmt::format(\"-{}\u003d{}\", kInternalAcloudTranslatorOptOut, optout_)\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 21,
+        "endLine": 210,
+        "endChar": 49
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
