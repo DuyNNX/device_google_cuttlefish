@@ -214,6 +214,39 @@ Result<cvd::Version> CvdClient::GetServerVersion() {
   return response->version_response().version();
 }
 
+static bool operator<(const cvd::Version& src, const cvd::Version& target) {
+  if (src.major() < target.major()) {
+    return true;
+  }
+  if (src.major() > target.major()) {
+    return false;
+  }
+  return src.minor() < target.minor();
+}
+
+Result<void> CvdClient::RestartServer(const cvd::Version& server_version) {
+  cvd::Version reference;
+  reference.set_major(1);
+  reference.set_minor(4);
+
+  if (server_version < reference) {
+    LOG(INFO) << "server version is v" << server_version.major() << "."
+              << server_version.minor()
+              << " does not support restart-server, so will stop & start it.";
+    CF_EXPECT(StopCvdServer(/*clear=*/false));
+    CF_EXPECT(StartCvdServer());
+    return {};
+  }
+
+  LOG(INFO) << "server version is v" << server_version.major() << "."
+            << server_version.minor() << " and support restart-server.";
+  const cvd_common::Args cvd_process_args{"cvd", "process"};
+  CF_EXPECT(HandleCommand(
+      cvd_process_args, cvd_common::Envs{},
+      cvd_common::Args{"cvd", "restart-server", "match-client"}, OverrideFd{}));
+  return {};
+}
+
 Result<void> CvdClient::ValidateServerVersion(const int num_retries) {
   auto server_version = CF_EXPECT(GetServerVersion());
   if (server_version.major() != cvd::kVersionMajor) {
@@ -226,8 +259,7 @@ Result<void> CvdClient::ValidateServerVersion(const int num_retries) {
   if (server_version.minor() < cvd::kVersionMinor) {
     std::cerr << "Minor version of cvd_server is older than latest. "
               << "Attempting to restart..." << std::endl;
-    CF_EXPECT(StopCvdServer(/*clear=*/false));
-    CF_EXPECT(StartCvdServer());
+    CF_EXPECT(RestartServer(server_version));
     if (num_retries > 0) {
       CF_EXPECT(ValidateServerVersion(num_retries - 1));
       return {};
