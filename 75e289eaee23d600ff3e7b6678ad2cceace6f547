@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2619bf9_ba55a544",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:08:29Z",
+      "side": 1,
+      "message": "Same [comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2817014/comment/5374f25d_cac2ab2d/) as on aosp/2817014 - is it possible consolidate these arguments to the existing higher-level types that already contain a lot of the relevant information, rather than unpacking and re-packing their contents?",
+      "range": {
+        "startLine": 206,
+        "startChar": 34,
+        "endLine": 206,
+        "endChar": 56
+      },
+      "revId": "75e289eaee23d600ff3e7b6678ad2cceace6f547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
