@@ -88,6 +88,24 @@
       "parentUuid": "996e2af6_4563c771",
       "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e97420_bfd740c0",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:00:55Z",
+      "side": 1,
+      "message": "Can we make the `cvd` code agnostic to the `--daemon` flag value by having it immediately mark lock files in use before invoking `cvd_internal_start`, and then having it mark them as unused based on the return code of `cvd_internal_start`?\n\n- `cvd_internal_start --daemon\u003dfalse` will never return `0`/success, it will only return an error code when it\u0027s killed by `SIGINT` or something else goes wrong.\n- `cvd_internal_start --daemon\u003dtrue` will return `0`/success on a successful boot, and will return an error code when it is killed.\n\nThe main issue I see is that `SIGINT`ing `cvd_internal_start --daemon\u003dtrue` will leave the device in an unknown state because it depends on whether it\u0027s already daemonized, but I\u0027m not sure `cvd` handles that correctly at the moment anyway.",
+      "parentUuid": "f669dbb3_b05bd741",
+      "revId": "764c8786b28e52785a1c41c7ce207c4fb33e79b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
