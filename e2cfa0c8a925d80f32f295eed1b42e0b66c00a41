@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45d0e14_a5f0f8a4",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1973455
+      },
+      "writtenOn": "2023-11-10T19:27:26Z",
+      "side": 1,
+      "message": "Please consider changing it to -\n\n`validate number of arguments to 2 mandatory and 3rd optional.`",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "e2cfa0c8a925d80f32f295eed1b42e0b66c00a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502459ae_c64f7fde",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1973455
+      },
+      "writtenOn": "2023-11-10T19:27:26Z",
+      "side": 1,
+      "message": "We can have a check following check keeping the num_instances an option parameter?\n\n`if [ ( \"$#\" -lt 2 ) -o ( \"$#\" -gt 3) ]; then`  \n\n  `echo \"This script requires 2 mandatory and 1 optional parameters, \"server address, base \n instance number and optionally number of instances to invoke\"`",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "e2cfa0c8a925d80f32f295eed1b42e0b66c00a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f086bfa4_2510605d",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1973455
+      },
+      "writtenOn": "2023-11-10T19:27:26Z",
+      "side": 1,
+      "message": "Insert the condition\n```\nif [\"$#\" -eq 3]\n num_instances\u003d$3\nelse\n num_instances\u003d1\nfi\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "e2cfa0c8a925d80f32f295eed1b42e0b66c00a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
