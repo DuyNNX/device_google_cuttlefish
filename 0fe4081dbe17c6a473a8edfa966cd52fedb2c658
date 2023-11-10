@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5da588_49b813ce",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:55:23Z",
+      "side": 1,
+      "message": "What do you think of issuing an error if any flag starts with `-daemon` or `--daemon`? That seems easier to implement than making sure that any relevant flags satisfy some variation of `--daemon\u003dtrue`.",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 67
+      },
+      "revId": "0fe4081dbe17c6a473a8edfa966cd52fedb2c658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4d311d_7315a75f",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-10T22:55:23Z",
+      "side": 1,
+      "message": "This isn\u0027t actionable for a user. `WARNING` implies the user is doing something wrong that should be corrected. Maybe `DEBUG` or `VERBOSE`?",
+      "range": {
+        "startLine": 659,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 69
+      },
+      "revId": "0fe4081dbe17c6a473a8edfa966cd52fedb2c658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
