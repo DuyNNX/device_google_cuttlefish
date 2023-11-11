@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7551a929_f216152d",
+        "filename": "shared/phone/product.prop",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1881539
+      },
+      "writtenOn": "2023-11-11T00:40:53Z",
+      "side": 1,
+      "message": "I think you should update this comment :p",
+      "revId": "3e482292d29bd36d1970852eded9780f6bdcced1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
