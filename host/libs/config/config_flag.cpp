@@ -185,16 +185,21 @@ class ConfigFlagImpl : public ConfigFlag {
     }
     std::string android_info;
     ifs >> android_info;
-    std::string_view local_android_info(android_info);
-    if (!android::base::ConsumePrefix(&local_android_info, "config=")) {
+    size_t config_idx = android_info.find_last_of("config=");
+    if (!config_idx) {
       return {};
     }
-    if (!config_reader_.HasConfig(std::string{local_android_info})) {
+    std::string config_value = android_info.substr(config_idx);
+    std::string_view local_config_value(config_value);
+    if (!android::base::ConsumePrefix(&local_config_value, "config=")) {
+      return {};
+    }
+    if (!config_reader_.HasConfig(std::string{local_config_value})) {
       LOG(WARNING) << info_path << " contains invalid config preset: '"
-                   << local_android_info << "'.";
+                   << local_config_value << "'.";
       return {};
     }
-    return std::string{local_android_info};
+    return std::string{local_config_value};
   }
 
   ConfigReader& config_reader_;
