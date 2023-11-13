@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db42143_0f8c73d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-13T03:45:01Z",
+      "side": 1,
+      "message": "Just FYI, here\u0027s relevant",
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b96cf3c_030a8c3e",
+        "filename": "host/commands/casimir_control_server/casimir_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-13T03:45:01Z",
+      "side": 1,
+      "message": "generated header from `rf_packets.pdl`.\n\nLink: gpaste/6741844724547584\n\nIt requires Rust-like vector wrapper, defined by [packet_runtime.h](https://android.git.corp.google.com/platform/external/rust/crates/pdl-compiler/+/refs/heads/main/scripts/packet_runtime.h)",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
