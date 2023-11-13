@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadcec01_f1cb4826",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-13T17:54:45Z",
+      "side": 1,
+      "message": "I think I have left the same comment but couldn\u0027t find. \n\n```\n.is_default_group \u003d group_info.default_group\n```",
+      "revId": "abff1ecc220d46c312bed2a1ab5b09518ad15f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
