@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7908045_5d2864e3",
+        "filename": "host/commands/casimir_control_server/casimir_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-13T16:04:46Z",
+      "side": 1,
+      "message": "Resolving self.",
+      "parentUuid": "9b96cf3c_030a8c3e",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8b5ef4_8b0fe389",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-13T04:52:31Z",
       "side": 1,
       "message": "Is `Init` function required per single RPC request?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7d46a5_89f40084",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-13T16:04:46Z",
+      "side": 1,
+      "message": "I think so, especially because the `Init()` chooses protocol and technology.",
+      "parentUuid": "0a8b5ef4_8b0fe389",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "086672e2_071f7322",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-13T16:04:46Z",
+      "side": 1,
+      "message": "Because the connection should be retained while we inject whole APDU sequences. If I instant.\n\nAlso Wallet team was OK to have bulk input mode as of now. I would invent interactive mode when Wallet team requests so.",
+      "parentUuid": "4b719993_3b5e5c51",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3702722c_b79fdc47",
@@ -100,6 +172,24 @@
       "writtenOn": "2023-11-13T04:52:31Z",
       "side": 1,
       "message": "nit: If `casimir_control_server` already imports libbase, can\u0027t we import `HexString` instead of defining a new function?\n\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:system/libbase/include/android-base/hex.h;l\u003d28",
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9a4e2f_37016a46",
+        "filename": "host/commands/casimir_control_server/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-13T16:04:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3702722c_b79fdc47",
       "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
