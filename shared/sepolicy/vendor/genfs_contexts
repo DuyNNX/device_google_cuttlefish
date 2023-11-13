@@ -44,6 +44,7 @@ cf_pci_gpu_device(/devices/platform/10000.pci/pci0000:00, 0x2)
 genfscon sysfs /devices/platform/2000.rtc/rtc u:object_r:sysfs_rtc:s0
 ## find /sys/devices/platform/* -type d -name 'wakeup[0-9]'
 ## arm64 2000.rtc on crosvm does not currently expose a wakeup node
+cf_rtc_wakeup_alarmtimer(/devices/platform/rtc-test.1, 2, 0)
 
 # qemu (x86)
 #cf_pci_gpu_device(/devices/pci0000:00, 0x2) - duplicated with crosvm(x86)
@@ -66,13 +67,13 @@ genfscon sysfs /devices/platform/rtc-test.2/wakeup/wakeup3 u:object_r:sysfs_wake
 
 # qemu (riscv64)
 cf_pci_gpu_device(/devices/platform/soc/30000000.pci/pci0000:00, 0x2)
+cf_rtc_wakeup_alarmtimer(/devices/platform/rtc-test.1, 1, 0)
 
 # common on all platforms / vm managers
 genfscon sysfs /devices/platform/rtc-test.0/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/rtc-test.1/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/rtc-test.2/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /bus/iio/devices u:object_r:sysfs_iio_devices:s0
-cf_rtc_wakeup_alarmtimer(/devices/platform/rtc-test.1, 1, 0)
 genfscon sysfs /devices/platform/rtc-test.2/wakeup u:object_r:sysfs_wakeup:s0
 dnl
 popdef(`cf_pci_gpu_device')dnl
