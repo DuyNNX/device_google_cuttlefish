@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6158ffd4_0bff60ea",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-13T16:40:42Z",
+      "side": 1,
+      "message": "how about using std::async and wait_for instead of loop based timeout?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d70e8ec_aed4dfbe",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-13T16:40:42Z",
+      "side": 1,
+      "message": "should we return error if rf_packet or poll_response isn\u0027t valid? maybe we can use CF_EXPECT for that as well?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717fe641_1466f8e0",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-13T16:40:42Z",
+      "side": 1,
+      "message": "ditto?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 35
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefd0e19_e91d1e85",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-13T16:40:42Z",
+      "side": 1,
+      "message": "can we use ReadExact in shared_buf.cc and rely on std::async\u0027s timeout logic?",
+      "range": {
+        "startLine": 157,
+        "startChar": 65,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdeb13c_81b7bcce",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-13T16:40:42Z",
+      "side": 1,
+      "message": "nits: remove it",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147699e4_f2c09ffd",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-13T16:40:42Z",
+      "side": 1,
+      "message": "is it okay to make more than 1 connections to casimir rf port at the same time?",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
