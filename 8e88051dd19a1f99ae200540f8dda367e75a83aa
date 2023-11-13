@@ -39,6 +39,69 @@
       },
       "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8b5ef4_8b0fe389",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-11-13T04:52:31Z",
+      "side": 1,
+      "message": "Is `Init` function required per single RPC request?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b719993_3b5e5c51",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-11-13T04:52:31Z",
+      "side": 1,
+      "message": "Why do you need to send multiple APDU hex bytes in a single RPC request?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3702722c_b79fdc47",
+        "filename": "host/commands/casimir_control_server/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2023-11-13T04:52:31Z",
+      "side": 1,
+      "message": "nit: If `casimir_control_server` already imports libbase, can\u0027t we import `HexString` instead of defining a new function?\n\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:system/libbase/include/android-base/hex.h;l\u003d28",
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
