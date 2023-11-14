@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0312f5c2_16b35ab5",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb29a6d_104f9046",
+      "range": {
+        "startLine": 391,
+        "startChar": 10,
+        "endLine": 391,
+        "endChar": 22
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7e409a_f3ef90c2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-10T22:48:13Z",
       "side": 1,
       "message": "`kInternalAcloudTranslatorOptOut`",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f11508_c5098fa8",
+        "filename": "host/commands/cvd/run_server.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7e409a_f3ef90c2",
       "range": {
         "startLine": 37,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aafcda4_5d2ca6b8",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7029e259_913e48ee",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 68
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "866a1eb7_b65b754a",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-10T22:48:13Z",
       "side": 1,
       "message": "`libfmt` [handles booleans](https://godbolt.org/z/3rnKdKMPz), so this would be\n```\nfmt::format(\"-{}\u003d{}\", kInternalAcloudTranslatorOptOut, optout_)\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 21,
+        "endLine": 210,
+        "endChar": 49
+      },
+      "revId": "315185f31cefe27994559a8c1e541a097ee4015b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b15263_e15472ca",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866a1eb7_b65b754a",
       "range": {
         "startLine": 210,
         "startChar": 21,
