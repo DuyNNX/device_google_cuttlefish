@@ -22,6 +22,8 @@ class CvdMetrics {
   CvdMetrics() = default;
   ~CvdMetrics() = default;
   static int SendLaunchCommand(const std::string& command_line);
+  static int SendCvdMetrics(const std::vector<std::string>& args);
+  static int SendCvdVersionMetrics(const std::string& cmd);
 };
 
 }  // namespace cuttlefish
