@@ -422,6 +422,8 @@ Result<void> CvdClient::HandleAcloud(
 
   // TODO(b/206893146): Make this decision inside the server.
   if (!server_running.ok()) {
+    // handle acloud command
+    CvdMetrics::SendCvdMetrics(args);
     CallPythonAcloud(args_copy);
     // no return
   }
