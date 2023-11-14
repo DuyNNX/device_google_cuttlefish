@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c09c89_f444d275",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9917d63c_e04a4993",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "78dd215f61b3406ff9df8f4f59f471c6c0478fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe4daa26_15c31a57",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9574c20e_0c58a789",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4daa26_15c31a57",
+      "range": {
+        "startLine": 233,
+        "startChar": 33,
+        "endLine": 233,
+        "endChar": 35
+      },
+      "revId": "78dd215f61b3406ff9df8f4f59f471c6c0478fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82265a59_7bce9251",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-10T23:07:25Z",
       "side": 1,
       "message": "nit: `supports`",
+      "range": {
+        "startLine": 242,
+        "startChar": 47,
+        "endLine": 242,
+        "endChar": 54
+      },
+      "revId": "78dd215f61b3406ff9df8f4f59f471c6c0478fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7bfac3_5b076750",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82265a59_7bce9251",
       "range": {
         "startLine": 242,
         "startChar": 47,
