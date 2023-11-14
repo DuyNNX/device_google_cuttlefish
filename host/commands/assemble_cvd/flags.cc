@@ -838,6 +838,10 @@ Result<std::string> SelectGpuMode(
       if (vm_manager == QemuManager::name()) {
         LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
         return kGpuModeDrmVirgl;
+      } else if (!guest_config.gfxstream_supported) {
+        LOG(INFO) << "GPU auto mode: guest does not support gfxstream, "
+                     "enabling --gpu_mode=guest_swiftshader";
+        return kGpuModeGuestSwiftshader;
       } else {
         LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
         return kGpuModeGfxstream;
@@ -1891,6 +1895,22 @@ void SetDefaultFlagsForOpenwrt(Arch target_arch) {
   }
 }
 
+Result<std::string> GetAndroidInfoConfig(
+    const std::string& android_info_file_path, const std::string& key) {
+  CF_EXPECT(FileExists(android_info_file_path));
+
+  std::string android_info_contents = ReadFile(android_info_file_path);
+  std::string key_with_equal_sign = key + "=";
+  size_t key_idx = android_info_contents.rfind(key_with_equal_sign);
+  CF_EXPECT(key_idx != std::string::npos);
+  // Extract the value after the config, before the end of line
+  std::string config_value =
+      android::base::Split(android_info_contents.substr(key_idx), "\n")[0];
+  config_value.erase(0, key_with_equal_sign.length());
+  CF_EXPECT(config_value != "");
+  return config_value;
+}
+
 Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
   auto instance_nums =
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
@@ -1924,7 +1944,6 @@ Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
   auto name_to_default_value = CurrentFlagsToDefaultValue();
 
   if (vm_manager_vec[0] == QemuManager::name()) {
-
     CF_EXPECT(SetDefaultFlagsForQemu(guest_configs[0].target_arch, name_to_default_value));
   } else if (vm_manager_vec[0] == CrosvmManager::name()) {
     CF_EXPECT(SetDefaultFlagsForCrosvm(guest_configs, name_to_default_value));
@@ -1960,6 +1979,24 @@ Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
         "webrtc_sig_server_addr",
         host_operator_present ? HOST_OPERATOR_SOCKET_PATH : "0.0.0.0",
         SET_FLAGS_DEFAULT);
+  }
+
+  std::vector<std::string> system_image_dir =
+      android::base::Split(FLAGS_system_image_dir, ",");
+  for (int instance_index = 0; instance_index < guest_configs.size();
+       instance_index++) {
+    std::string instance_android_info_txt;
+    if (instance_index >= system_image_dir.size()) {
+      // in case this is the same image being launhced multiple times
+      // the same flag is used for all instances
+      instance_android_info_txt = system_image_dir[0] + "/android-info.txt";
+    } else {
+      instance_android_info_txt =
+          system_image_dir[instance_index] + "/android-info.txt";
+    }
+    auto res = GetAndroidInfoConfig(instance_android_info_txt, "gfxstream");
+    guest_configs[instance_index].gfxstream_supported =
+        res.ok() && res.value() == "supported";
   }
 
   SetDefaultFlagsForOpenwrt(guest_configs[0].target_arch);
