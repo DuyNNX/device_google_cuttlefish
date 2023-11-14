@@ -103,6 +103,23 @@
       },
       "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e3ca5d_29d3bbec",
+        "filename": "tools/gigabyte-ampere-cuttlefish-installer/kernel_build_deb_qemu.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-14T18:19:11Z",
+      "side": 1,
+      "message": "cp: cannot stat \u0027/usr/local/google/home/weihsu/server-live-kernel/l156/*.deb\u0027: No such file or directory\n\nPlease fix this line of code. Thanks!",
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
