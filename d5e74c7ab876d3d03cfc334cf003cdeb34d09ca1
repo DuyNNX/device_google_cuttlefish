@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6257368_d1f85f15",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-14T01:18:03Z",
+      "side": 1,
+      "message": "nit: Can this be added to `ReadGuestConfig()` since that is where the existing `GuestConfig()` members are being set and the rest of the function seems to be more of \"set defaults based on the found guest configs\"?",
+      "range": {
+        "startLine": 1984,
+        "startChar": 2,
+        "endLine": 2000,
+        "endChar": 3
+      },
+      "revId": "d5e74c7ab876d3d03cfc334cf003cdeb34d09ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
