@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9d2e4b_5ec604fd",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777530ba_af1026e8",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 24
+      },
+      "revId": "14362a688ee82b20aebf3910b7fb45a072a2adec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9003e6ea_b69b65f8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-10T22:58:44Z",
       "side": 1,
       "message": "```\nfmt::format(\"-{}\u003dtrue\", kInternalRestartedInProcess);\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 7,
+        "endLine": 211,
+        "endChar": 64
+      },
+      "revId": "14362a688ee82b20aebf3910b7fb45a072a2adec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27035905_5749b495",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9003e6ea_b69b65f8",
       "range": {
         "startLine": 211,
         "startChar": 7,
