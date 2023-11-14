@@ -69,6 +69,30 @@
       },
       "revId": "0fe4081dbe17c6a473a8edfa966cd52fedb2c658",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698635e4_10499829",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-14T21:35:22Z",
+      "side": 1,
+      "message": "I would like to let the users know the change. Thus, I guess it might be `LOG(INFO)` then.",
+      "parentUuid": "9d4d311d_7315a75f",
+      "range": {
+        "startLine": 659,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 69
+      },
+      "revId": "0fe4081dbe17c6a473a8edfa966cd52fedb2c658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
