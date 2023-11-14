@@ -17,15 +17,15 @@
 #pragma once
 
 #include <mutex>
-
-#include <fruit/fruit.h>
+#include <memory>
 
 #include "host/commands/cvd/instance_manager.h"
+#include "host/commands/cvd/server_command/server_handler.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
 
 namespace cuttlefish {
 
-fruit::Component<fruit::Required<InstanceManager, SubprocessWaiter>>
-cvdFetchCommandComponent();
+std::unique_ptr<CvdServerHandler> NewCvdFetchCommandHandler(
+    SubprocessWaiter& subprocess_waiter);
 
 }  // namespace cuttlefish
