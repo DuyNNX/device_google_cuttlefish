@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aff98a_17025d9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "Assuming you meant host_package? (since I don\u0027t see a host_tools in the parser code).  I added a mixed_3 file with this test. I added an error message for now - also tracking implementation of the remote paths via b/310962474",
+      "parentUuid": "c976f9ba_6b5c1acf",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99f8e9d_4f960830",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-09T22:44:22Z",
       "side": 1,
       "message": "This should be `CF_EXPECT(...)` to unwrap the `Result` value.  It does mean the `Result` type filters up through the return type of this helper, but that allows us to give good error information back.  \n\nWill also mean `CF_EXPECT(GetConfiguredSystemImagePaths(...)) in `load_configs.cpp`.",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ddc919_02f7cef4",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99f8e9d_4f960830",
       "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a9876d_2d6e6e82",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "You were correct, this was unhandled. I\u0027ve implemented as suggested.",
+      "parentUuid": "c2a0f3f0_f6830508",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b50eda8_fb645fa5",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-11-09T23:35:42Z",
       "side": 1,
       "message": "We also need to have an `IsLocal` check around this value, either in this conditional or perhaps in `GetConfiguredSystemHostPath`.  If I use a config with a `common.host_package` value prefixed by `@ab/` then I would not want to assign that string as the local directory, I would want the other assignment case.",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a790505_8675c03d",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b50eda8_fb645fa5",
       "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefd05cc_56620f31",
+        "filename": "host/cvd_test_configs/local_tests/local_mixed_1.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "As we discussed in chat, this error looks to be caused by a regression on AOSP main.  I submitted a fix which looks to clear this at: aosp/2828610",
+      "parentUuid": "afcb4082_33d35e21",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2899f8f0_e0524a28",
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de12703f_a36f970d",
+        "filename": "host/cvd_test_configs/local_tests/local_single.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "As you suggested via other comment this is resolved now via a check for host tools existing when doing local only launch.",
+      "parentUuid": "2899f8f0_e0524a28",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61e85534_86552591",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-11-09T23:26:21Z",
       "side": 1,
       "message": "This config errors in the same way as my locally generated `local_single.json`, but I think it should catch the error case I mentioned in the `load_configs_parser.cpp` comment",
+      "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4613975d_b849ba1c",
+        "filename": "host/cvd_test_configs/local_tests/local_single_nohost.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-14T20:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e85534_86552591",
       "revId": "2f5777d68225fd95379f8f2db49160bd4b7aea64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
