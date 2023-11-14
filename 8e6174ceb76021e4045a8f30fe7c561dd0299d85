@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d55a4b1_0b87d8cd",
+        "filename": "host/commands/cvd/request_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T23:25:36Z",
+      "side": 1,
+      "message": "Can this be combined with the constructor?",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "8e6174ceb76021e4045a8f30fe7c561dd0299d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba3b437_b523d6c5",
+        "filename": "host/commands/cvd/request_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T23:25:36Z",
+      "side": 1,
+      "message": "With `emplace_back` it should be possible to drop the `std::unique_ptr` constructors throughout this function.",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "8e6174ceb76021e4045a8f30fe7c561dd0299d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0922ee9d_cdb57f07",
+        "filename": "host/commands/cvd/server_command/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T23:25:36Z",
+      "side": 1,
+      "message": "Something to do if we move the classes back into the headers:\n\nSince the constructor is public, for this and all the other `New[CvdServerHandler impl]` functions, callers could instead use [`std::make_unique`](https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique)\n\n```\nstd::make_unique\u003c[CvdServerHandler impl]\u003e([constructor args])\n```\n\n[Godbolt example](https://godbolt.org/z/78absMvqd)",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 1
+      },
+      "revId": "8e6174ceb76021e4045a8f30fe7c561dd0299d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
