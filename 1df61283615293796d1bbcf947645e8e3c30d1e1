@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5f1020_437f1434",
+        "filename": "host/commands/cvd/metrics/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-11-14T22:47:00Z",
+      "side": 1,
+      "message": "this one caused presubmit failed?",
+      "revId": "1df61283615293796d1bbcf947645e8e3c30d1e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
