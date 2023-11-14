@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3f6789_1bc8f90d",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T22:35:20Z",
+      "side": 1,
+      "message": "nit: if you want to use [libfmt](https://fmt.dev) here, there is a [`fmt::print(ostream\u0026, ...)`](https://cs.android.com/android/platform/superproject/main/+/main:external/fmtlib/include/fmt/ostream.h;l\u003d171;drc\u003dc08518a25b57a7068e0be04d74acff6f1a195f98) version that could make this into\n\n```\nfmt::print(stream, \"ANGLE features: \\n\");\nfmt::print(stream, \" - prefer_linear_filtering_for_yuv: {}\\n\",\n           prefer, features.linear_filtering_for_yuv);\n...\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "35e932aa80f4e107598f07243d70fb485dcdd67a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d142a3_0a9b7bfb",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T22:35:20Z",
+      "side": 1,
+      "message": "Would be a bit shorter to use `CF_EXPECT`, like\n\n```\nCF_EXPECT(has_external_memory_host || mode !\u003d RenderingMode::kGfxstreamGuestAngle,\n          \"VK_EXT_external_memory_host is required for running with \"\n          \"--gpu_mode\u003dgfxstream_guest_angle and --enable_gpu_vhost_user\u003dtrue\");\n```",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 5
+      },
+      "revId": "35e932aa80f4e107598f07243d70fb485dcdd67a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e8b48c_56290afd",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T22:35:20Z",
+      "side": 1,
+      "message": "nit: `CF_EXPECT_EQ(ret, 0, \"Failed to run graphics detector, bad return value\");`",
+      "range": {
+        "startLine": 306,
+        "startChar": 3,
+        "endLine": 308,
+        "endChar": 3
+      },
+      "revId": "35e932aa80f4e107598f07243d70fb485dcdd67a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34981928_bced768b",
+        "filename": "host/commands/assemble_cvd/graphics_flags.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-14T22:35:20Z",
+      "side": 1,
+      "message": "Can this be a mutable reference since it\u0027s assumed non-`NULL`?\n\nAfter go/mutable-reference-parameters / go/totw/178 / cl/312129146, the [style guide](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) writes\n\n\u003e non-optional output and input/output parameters should usually be references (which cannot be null)\n\n(though after writing I realized this is matching the signature of `InitializeGpuMode`, so it\u0027s not new code)",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "35e932aa80f4e107598f07243d70fb485dcdd67a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
