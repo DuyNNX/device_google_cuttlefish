@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b6dc3e_dfe939f6",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-11-14T07:28:36Z",
+      "side": 1,
+      "message": "since this is an entirely new interface, should it be flagged so it is only registered on -trunk_staging, not next?",
+      "range": {
+        "startLine": 462,
+        "startChar": 10,
+        "endLine": 463,
+        "endChar": 14
+      },
+      "revId": "d9324fc245b2a576679582269725ea9031bfe592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
