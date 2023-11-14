@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a519304_f3a3a37d",
+        "filename": "host/commands/cvd/acloud/config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-14T23:08:31Z",
+      "side": 0,
+      "message": "nit : this comment is related to different file , butt not in the CL changed files.\nAcloudTranslatorOptOut in acloud_common.h is no longer necessary",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "a1ecaec1bb1a6d3ca5866114705ba7117e4309f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
