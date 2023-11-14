@@ -16,7 +16,7 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-cc_library_shared {
+cc_library {
     name: "cf_metrics_proto",
     vendor_available: true,
 
@@ -27,9 +27,18 @@ cc_library_shared {
         "clientanalytics.proto",
     ],
 
-    shared_libs: [
-        "libprotobuf-cpp-full",
-    ],
+    shared: {
+        enabled: true,
+        shared_libs: [
+            "libprotobuf-cpp-full",
+        ],
+    },
+    static: {
+        enabled: false,
+        static_libs: [
+            "libprotobuf-cpp-full",
+        ],
+    },
 
     proto: {
         export_proto_headers: true,
@@ -55,7 +64,7 @@ cc_library_shared {
     defaults: ["cuttlefish_host"],
 }
 
-cc_library_shared {
+cc_library {
     name: "cvd_metrics_proto",
     vendor_available: true,
 
@@ -66,9 +75,18 @@ cc_library_shared {
         "clientanalytics.proto",
     ],
 
-    shared_libs: [
-        "libprotobuf-cpp-full",
-    ],
+    shared: {
+        enabled: true,
+        shared_libs: [
+            "libprotobuf-cpp-full",
+        ],
+    },
+    static: {
+        enabled: false,
+        static_libs: [
+            "libprotobuf-cpp-full",
+        ],
+    },
 
     proto: {
         export_proto_headers: true,

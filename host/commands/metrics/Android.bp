@@ -63,7 +63,6 @@ cc_library {
         "libprotobuf-cpp-full",
     ],
     static_libs: [
-        "libcuttlefish_host_config",
         "libgflags",
         "libext2_uuid",
     ],

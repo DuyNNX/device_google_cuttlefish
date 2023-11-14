@@ -31,6 +31,7 @@
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/common_utils.h"
+#include "host/commands/cvd/cvd_metrics.h"
 #include "host/commands/cvd/flag.h"
 #include "host/commands/cvd/frontline_parser.h"
 #include "host/commands/cvd/handle_reset.h"
@@ -116,6 +117,7 @@ Result<VersionCommandReport> HandleVersionCommand(
   if (subcmd == "version") {
     auto version_msg = CF_EXPECT(client.HandleVersion());
     std::cout << version_msg;
+    SendCvdMetrics("handle server version for metrics");
     return VersionCommandReport::kVersion;
   }
   return VersionCommandReport::kNonVersion;
@@ -156,6 +158,7 @@ Result<ClientCommandCheckResult> HandleClientCommands(
     output.new_all_args = cvd_common::Args{"cvd", "help"};
     return output;
   }
+  SendCvdMetrics("handle the exception for kill-server and reset");
 
   // Special case for `cvd kill-server`, handled by directly
   // stopping the cvd_server.
@@ -418,6 +421,8 @@ Result<void> CvdClient::HandleAcloud(
 
   // TODO(b/206893146): Make this decision inside the server.
   if (!server_running.ok()) {
+    // handle acloud command
+    SendCvdMetrics("handle acloud command");
     CallPythonAcloud(args_copy);
     // no return
   }
@@ -467,7 +472,7 @@ Result<std::string> CvdClient::HandleVersion() {
   CF_EXPECT(TextFormat::PrintToString(server_version, &output),
             "converting server_version to string failed");
   result << "Server version:" << std::endl << std::endl << output << std::endl;
-
+  SendCvdMetrics("handle server version");
   CF_EXPECT(TextFormat::PrintToString(CvdClient::GetClientVersion(), &output),
             "converting client version to string failed");
   result << "Client version:" << std::endl << std::endl << output << std::endl;
