@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430cade9_302bd111",
+        "filename": "host/commands/cvd/server_command/host_tool_target.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-15T01:46:32Z",
+      "side": 1,
+      "message": "Printing here and not when the command fails above because we have several of those --helpxml commands failing today that generate a lot of noise if logged. Somehow those commands still produce an xml output that can be parsed.",
+      "revId": "2469d64e53f75d0a9a506a6f24f9608299b18dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
