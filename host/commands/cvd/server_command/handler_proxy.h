@@ -24,6 +24,6 @@
 namespace cuttlefish {
 
 std::unique_ptr<CvdServerHandler> NewCvdServerHandlerProxy(
-    CommandSequenceExecutor& executor);
+    CommandSequenceExecutor& executor, bool enable_metrics);
 
 }  // namespace cuttlefish
