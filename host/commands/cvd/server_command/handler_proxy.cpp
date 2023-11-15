@@ -33,8 +33,8 @@ namespace cuttlefish {
 
 class CvdServerHandlerProxy : public CvdServerHandler {
  public:
-  CvdServerHandlerProxy(CommandSequenceExecutor& executor)
-      : executor_(executor) {}
+  CvdServerHandlerProxy(CommandSequenceExecutor& executor, bool enable_metrics)
+      : executor_(executor), cvd_metrics_(enable_metrics) {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
     auto invocation = ParseInvocation(request.Message());
@@ -83,7 +83,7 @@ class CvdServerHandlerProxy : public CvdServerHandler {
       new_exec_args.push_back(*new_sub_cmd);
     }
     new_exec_args.insert(new_exec_args.end(), cmd_args.begin(), cmd_args.end());
-    CvdMetrics::SendCvdMetrics(new_exec_args);
+    cvd_metrics_.SendCvdMetrics(new_exec_args);
 
     cvd::Request exec_request = MakeRequest(
         {.cmd_args = new_exec_args,
@@ -120,11 +120,13 @@ class CvdServerHandlerProxy : public CvdServerHandler {
   std::mutex interruptible_;
   bool interrupted_ = false;
   CommandSequenceExecutor& executor_;
+  CvdMetrics cvd_metrics_;
 };
 
 std::unique_ptr<CvdServerHandler> NewCvdServerHandlerProxy(
-    CommandSequenceExecutor& executor) {
-  return std::unique_ptr<CvdServerHandler>(new CvdServerHandlerProxy(executor));
+    CommandSequenceExecutor& executor, bool enable_metrics) {
+  return std::unique_ptr<CvdServerHandler>(
+      new CvdServerHandlerProxy(executor, enable_metrics));
 }
 
 }  // namespace cuttlefish

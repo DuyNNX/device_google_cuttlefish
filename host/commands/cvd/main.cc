@@ -101,8 +101,8 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
     CF_EXPECT(FetchCvdMain(argc, argv));
     return {};
   }
-
-  CvdClient client(verbosity);
+  // TODO: make enable metrics flag configurable
+  CvdClient client(verbosity, true);
 
   // TODO(b/206893146): Make this decision inside the server.
   if (android::base::Basename(all_args[0]) == "acloud") {
@@ -117,7 +117,8 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
          .carryover_client_fd = parsed.carryover_client_fd,
          .memory_carryover_fd = parsed.memory_carryover_fd,
          .verbosity_level = parsed.verbosity_level,
-         .acloud_translator_optout = parsed.acloud_translator_optout});
+         .acloud_translator_optout = parsed.acloud_translator_optout,
+         .cvd_metrics_enable = parsed.cvd_metrics_enable});
   }
 
   if (android::base::Basename(all_args[0]) == "cvd") {
