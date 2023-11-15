@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf455e9_f65f84ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-11-15T23:18:20Z",
+      "side": 1,
+      "message": "The stack of CL failed presubmit check like ab/I08200010217457218",
+      "revId": "f2133376486b66ffec788549f166987d7fa94bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
