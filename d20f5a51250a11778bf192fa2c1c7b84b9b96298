@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b531ed5_95bebf01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-15T09:37:08Z",
+      "side": 1,
+      "message": "Given that it takes time to debug in-house virglrendrer build, let\u0027s land the command line arguments update, so that that developers can use QEMU 8 from launch_cvd command line.",
+      "revId": "d20f5a51250a11778bf192fa2c1c7b84b9b96298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
