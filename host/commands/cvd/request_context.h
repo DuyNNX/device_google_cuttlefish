@@ -21,6 +21,7 @@
 
 #include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/instance_manager.h"
+#include "host/commands/cvd/metrics/cvd_metrics_api.h"
 #include "host/commands/cvd/server_client.h"
 #include "host/commands/cvd/server_command/host_tool_target_manager.h"
 #include "host/commands/cvd/server_command/server_handler.h"
@@ -36,7 +37,8 @@ class RequestContext {
   RequestContext(CvdServer& cvd_server, InstanceManager& instance_manager,
                  BuildApi& build_api,
                  HostToolTargetManager& host_tool_target_manager,
-                 std::atomic<bool>& acloud_translator_optout);
+                 std::atomic<bool>& acloud_translator_optout,
+                 std::atomic<bool>& cvd_metrics_enable);
 
   Result<CvdServerHandler*> Handler(const RequestWithStdio& request);
 
@@ -52,6 +54,7 @@ class RequestContext {
   HostToolTargetManager& host_tool_target_manager_;
   CommandSequenceExecutor command_sequence_executor_;
   std::atomic<bool>& acloud_translator_optout_;
+  std::atomic<bool>& cvd_metrics_enable_;
 };
 
 Result<CvdServerHandler*> RequestHandler(

@@ -21,8 +21,19 @@ class CvdMetrics {
  public:
   CvdMetrics() = default;
   ~CvdMetrics() = default;
+
+  // Static methods to be called without an instance
   static int SendLaunchCommand(const std::string& command_line);
   static int SendCvdMetrics(const std::vector<std::string>& args);
+
+  // Static methods to control the metrics flag
+  static void EnableMetrics(bool enable) { enable_metrics = enable; }
+
+  static bool IsMetricsEnabled() { return enable_metrics; }
+
+ private:
+  // Static variable to hold the metrics flag
+  static bool enable_metrics;
 };
 
 }  // namespace cuttlefish
