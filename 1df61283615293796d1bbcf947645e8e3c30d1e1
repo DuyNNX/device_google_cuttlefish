@@ -16,6 +16,24 @@
       "message": "this one caused presubmit failed?",
       "revId": "1df61283615293796d1bbcf947645e8e3c30d1e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363a9648_d5576747",
+        "filename": "host/commands/cvd/metrics/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-15T02:29:48Z",
+      "side": 1,
+      "message": "I this it was wrong included file and I cleaned it , Ill check the",
+      "parentUuid": "2c5f1020_437f1434",
+      "revId": "1df61283615293796d1bbcf947645e8e3c30d1e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
