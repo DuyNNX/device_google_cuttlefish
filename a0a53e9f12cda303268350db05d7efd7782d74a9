@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5555bf_1bfaaed6",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-15T18:33:22Z",
+      "side": 1,
+      "message": "I think we should copy `new_exec_args` and send that on line 105. In that line, we could check if `responses.front().ok()`.",
+      "revId": "a0a53e9f12cda303268350db05d7efd7782d74a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
