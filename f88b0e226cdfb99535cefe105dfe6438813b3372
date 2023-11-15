@@ -22,6 +22,30 @@
       },
       "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01309223_a41bf4dc",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-15T21:41:40Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t look far enough up and see the `ifstream` logic. Doesn\u0027t the `ifstream` enforce that `config\u003d` is still the first member because `operator\u003e\u003e(ifstream\u0026, string\u0026)` reads in the first substring not containing whitespace?\n\nMaybe this should be using [`android::base::ReadFileToString`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/file.h;l\u003d82;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d) or something like that.",
+      "parentUuid": "a0429ac0_181a8c58",
+      "range": {
+        "startLine": 197,
+        "startChar": 46,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
