@@ -16,6 +16,24 @@
       "message": "Can this go to here?\n https://cs.android.com/android/platform/superproject/+/main:device/google/cuttlefish/host/commands/cvd/server_command/version.cpp;l\u003d42",
       "revId": "47235c1ed743ceefd725f97a8e7ff2b332ac386d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bdb1cb_c2fabd20",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-15T18:40:50Z",
+      "side": 1,
+      "message": "Sorry, I was incorrect. This should be in the client.",
+      "parentUuid": "cc750382_9793fe4e",
+      "revId": "47235c1ed743ceefd725f97a8e7ff2b332ac386d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
