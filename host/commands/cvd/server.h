@@ -45,6 +45,7 @@ struct ServerMainParam {
   SharedFD carryover_client_fd;
   std::optional<SharedFD> memory_carryover_fd;
   std::optional<bool> acloud_translator_optout;
+  std::optional<bool> cvd_metrics_enable;
   std::unique_ptr<ServerLogger> server_logger;
   /* scoped logger that carries the stderr of the carried-over
    * client. The client may have called "cvd restart-server."
@@ -107,6 +108,7 @@ class CvdServer {
 
   // translator optout
   std::atomic<bool> optout_;
+  std::atomic<bool> enable_cvd_metrics_;
 };
 
 // Read all contents from the file

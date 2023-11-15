@@ -25,6 +25,8 @@
 
 namespace cuttlefish {
 
+bool CvdMetrics::enable_metrics = false;
+
 namespace {
 
 // 971 for atest internal events, while 934 for external events
@@ -107,6 +109,7 @@ std::string createCommandLine(const std::vector<std::string>& args) {
 }  // namespace
 
 int CvdMetrics::SendLaunchCommand(const std::string& command_line) {
+  LOG(INFO) << "SendLaunchCommand: " << command_line;
   uint64_t now_ms = metrics::GetEpochTimeMs();
   auto cfEvent = BuildAtestLogEvent(command_line);
 
@@ -125,6 +128,10 @@ int CvdMetrics::SendLaunchCommand(const std::string& command_line) {
 }
 
 int CvdMetrics::SendCvdMetrics(const std::vector<std::string>& args) {
+  LOG(DEBUG) << "***SendCvdMetrics enable_metrics******: " << enable_metrics;
+  if (!enable_metrics) {
+    return MetricsExitCodes::kMetricsDisabled;
+  }
   std::string command_line = createCommandLine(args);
   return CvdMetrics::SendLaunchCommand(command_line);
 }

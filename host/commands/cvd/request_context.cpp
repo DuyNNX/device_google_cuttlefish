@@ -58,17 +58,25 @@ RequestContext::RequestContext(CvdServer& cvd_server,
                                InstanceManager& instance_manager,
                                BuildApi& build_api,
                                HostToolTargetManager& host_tool_target_manager,
-                               std::atomic<bool>& acloud_translator_optout)
+                               std::atomic<bool>& acloud_translator_optout,
+                               std::atomic<bool>& cvd_metrics_enable)
     : cvd_server_(cvd_server),
       instance_manager_(instance_manager),
       build_api_(build_api),
       host_tool_target_manager_(host_tool_target_manager),
       command_sequence_executor_(this->request_handlers_),
-      acloud_translator_optout_(acloud_translator_optout) {
+      acloud_translator_optout_(acloud_translator_optout),
+      cvd_metrics_enable_(cvd_metrics_enable) {
   request_handlers_.emplace_back(NewAcloudCommand(command_sequence_executor_));
   request_handlers_.emplace_back(NewAcloudMixSuperImageCommand());
   request_handlers_.emplace_back(
       NewAcloudTranslatorCommand(acloud_translator_optout_));
+  // TODO: handle cvd metrics enable
+  LOG(ERROR) << "TODO: handle cvd metrics enable: " << cvd_metrics_enable;
+  LOG(ERROR) << "IsMetricsEnabled bef " << CvdMetrics::IsMetricsEnabled();
+  CvdMetrics::EnableMetrics(cvd_metrics_enable);
+  LOG(ERROR) << "IsMetricsEnabled aft " << CvdMetrics::IsMetricsEnabled();
+
   request_handlers_.emplace_back(
       NewCvdCmdlistHandler(command_sequence_executor_));
   request_handlers_.emplace_back(
