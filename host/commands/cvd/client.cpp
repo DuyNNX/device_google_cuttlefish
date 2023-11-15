@@ -34,7 +34,6 @@
 #include "host/commands/cvd/flag.h"
 #include "host/commands/cvd/frontline_parser.h"
 #include "host/commands/cvd/handle_reset.h"
-#include "host/commands/cvd/metrics/cvd_metrics_api.h"
 #include "host/libs/config/host_tools_version.h"
 
 namespace cuttlefish {
@@ -117,7 +116,7 @@ Result<VersionCommandReport> HandleVersionCommand(
   if (subcmd == "version") {
     auto version_msg = CF_EXPECT(client.HandleVersion());
     std::cout << version_msg;
-    CvdMetrics::SendCvdMetrics(cvd_args);
+    client.SendMetrics(cvd_args);
     return VersionCommandReport::kVersion;
   }
   return VersionCommandReport::kNonVersion;
@@ -174,6 +173,9 @@ Result<ClientCommandCheckResult> HandleClientCommands(
 
 }  // end of namespace
 
+Result<int> CvdClient::SendMetrics(const std::vector<std::string>& args) {
+  return cvd_metrics_.SendCvdMetrics(args);
+}
 Result<SharedFD> CvdClient::ConnectToServer() {
   auto connection =
       SharedFD::SocketLocalClient(server_socket_path_,
@@ -517,7 +519,9 @@ Result<cvd_common::Args> CvdClient::ValidSubcmdsList(
 }
 
 CvdClient::CvdClient(const android::base::LogSeverity verbosity,
-                     const std::string& server_socket_path)
-    : server_socket_path_(server_socket_path), verbosity_(verbosity) {}
+                     const std::string& server_socket_path, bool enable_metrics)
+    : server_socket_path_(server_socket_path),
+      verbosity_(verbosity),
+      cvd_metrics_(enable_metrics) {}
 
 }  // end of namespace cuttlefish

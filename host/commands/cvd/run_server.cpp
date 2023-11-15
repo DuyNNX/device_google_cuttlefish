@@ -75,6 +75,7 @@ Result<void> RunServer(const RunServerParam& params) {
        .carryover_client_fd = params.carryover_client_fd,
        .memory_carryover_fd = params.memory_carryover_fd,
        .acloud_translator_optout = params.acloud_translator_optout,
+       .cvd_metrics_enable = params.cvd_metrics_enable,
        .server_logger = std::move(server_logger),
        .scoped_logger = std::move(run_server_logger)}));
   return {};
@@ -98,15 +99,23 @@ Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
 
   // now the three flags above are all consumed from all_args
   std::optional<bool> acloud_translator_optout_opt;
+  std::optional<bool> cvd_metrics_enable_opt;
   const auto all_args_size_before = all_args.size();
   bool acloud_translator_optout_value = false;
+  bool cvd_metrics_enable_value = false;
   flags.emplace_back(GflagsCompatFlag("INTERNAL_acloud_translator_optout",
                                       acloud_translator_optout_value));
   CF_EXPECT(ParseFlags({GflagsCompatFlag("INTERNAL_acloud_translator_optout",
                                          acloud_translator_optout_value)},
                        all_args));
+  flags.emplace_back(GflagsCompatFlag("INTERNAL_cvd_metrics_enable",
+                                      acloud_translator_optout_value));
+  CF_EXPECT(ParseFlags({GflagsCompatFlag("INTERNAL_cvd_metrics_enable",
+                                         acloud_translator_optout_value)},
+                       all_args));
   if (all_args.size() != all_args_size_before) {
     acloud_translator_optout_opt = acloud_translator_optout_value;
+    cvd_metrics_enable_opt = cvd_metrics_enable_value;
   }
 
   std::optional<SharedFD> memory_carryover_fd_opt;
@@ -124,6 +133,7 @@ Result<ParseResult> ParseIfServer(std::vector<std::string>& all_args) {
       .carryover_client_fd = carryover_client_fd,
       .memory_carryover_fd = memory_carryover_fd_opt,
       .acloud_translator_optout = acloud_translator_optout_opt,
+      .cvd_metrics_enable = cvd_metrics_enable_opt,
       .verbosity_level = verbosity_level,
   };
   return {result};

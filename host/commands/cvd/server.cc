@@ -77,7 +77,8 @@ CvdServer::CvdServer(BuildApi& build_api, EpollPool& epoll_pool,
       host_tool_target_manager_(host_tool_target_manager),
       server_logger_(server_logger),
       running_(true),
-      optout_(false) {
+      optout_(false),
+      enable_cvd_metrics_(true) {  // convert server flags into macros
   std::scoped_lock lock(threads_mutex_);
   for (auto i = 0; i < kNumThreads; i++) {
     threads_.emplace_back([this]() {
@@ -173,11 +174,20 @@ Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   } else {
     acloud_translator_opt_out_arg.append("false");
   }
+
+  std::string cvd_metrics_enable_arg("-INTERNAL_cvd_metrics_enable=");
+  if (enable_cvd_metrics_) {
+    cvd_metrics_enable_arg.append("true");
+  } else {
+    cvd_metrics_enable_arg.append("false");
+  }
+
   cvd_common::Args argv_str = {
       kServerExecPath,
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
       acloud_translator_opt_out_arg,
+      cvd_metrics_enable_arg,
   };
 
   int in_memory_dup = -1;
@@ -402,7 +412,8 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
   server_logger_.SetSeverity(verbosity);
 
   RequestContext context(*this, instance_manager_, build_api_,
-                         host_tool_target_manager_, optout_);
+                         host_tool_target_manager_, optout_,
+                         enable_cvd_metrics_);
 
   // Even if the interrupt callback outlives the request handler, it'll only
   // hold on to this struct which will be cleaned out when the request handler
@@ -483,6 +494,9 @@ Result<int> CvdServerMain(ServerMainParam&& param) {
   }
   if (param.acloud_translator_optout) {
     server.optout_ = param.acloud_translator_optout.value();
+  }
+  if (param.cvd_metrics_enable) {
+    server.enable_cvd_metrics_ = param.cvd_metrics_enable.value();
   }
   server.StartServer(server_fd);
 
