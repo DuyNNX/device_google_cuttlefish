@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "423f81e5_f1486da2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-15T22:40:45Z",
+      "side": 1,
+      "message": "This function looks pretty similar to [`ParseMiscInfo`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/misc_info.cc;l\u003d26;drc\u003d47234ec49095a72b2ab2d46383747abcd2541a84), can we reuse that logic?",
+      "range": {
+        "startLine": 1898,
+        "startChar": 0,
+        "endLine": 1899,
+        "endChar": 72
+      },
+      "revId": "d5e74c7ab876d3d03cfc334cf003cdeb34d09ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6257368_d1f85f15",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 1
