@@ -46,6 +46,30 @@
       },
       "revId": "75e289eaee23d600ff3e7b6678ad2cceace6f547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06ea5b7_42b6f4cb",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-15T22:42:08Z",
+      "side": 1,
+      "message": "Don\u0027t see a change here in patchset 12.",
+      "parentUuid": "79f15b6a_48867fff",
+      "range": {
+        "startLine": 206,
+        "startChar": 34,
+        "endLine": 206,
+        "endChar": 56
+      },
+      "revId": "75e289eaee23d600ff3e7b6678ad2cceace6f547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
