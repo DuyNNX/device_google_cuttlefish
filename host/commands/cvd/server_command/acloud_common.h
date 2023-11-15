@@ -20,8 +20,6 @@
 
 namespace cuttlefish {
 
-struct AcloudTranslatorOptOut {};
-
 bool IsSubOperationSupported(const RequestWithStdio& request);
 
 }  // namespace cuttlefish
