@@ -16,6 +16,24 @@
       "message": "I think.. this should be rather a class than a set of static member functions. Firstly, if ever `SendCvdMetrics` has a chance to hang infinitely -- e.g. the server doesn\u0027t respond -- or even for a finite but long time, it should be interruptible. \n\nhttps://cs.android.com/android/_/android/device/google/cuttlefish/+/main:host/commands/cvd/server.cc;l\u003d472\n\nI think you can create an object there, and pass it to the handler proxy the reference as we do similar things with `InstanceManager` for example. The handler proxy\u0027s `Interrupt()` function should be able to call the `CvdMetrics` object\u0027s `Interrupt()`, and it should interrupt the ongoing operation. \n\nBesides that reason, I guess this CL effectively is similar to a set of global functions that access to the same global variable. I am not so sure if that\u0027s a good practice. For client, we could make a `Create()` function to return the `static` local/singleton object. For server, we could create the object in the same scope where we create `InstanceManager`, etc, and pass it in the same way.\n\nAnother issue I\u0027d like to double-check is `SendCvdMetrics` and potentially `EnableMetrics()`/`IsMetricsEnabled()` could be multi-threaded. Perhaps, to be thread-safe, it might be better to use an `atomic\u003cbool\u003e` than `bool`?",
       "revId": "f39d7617c0ca89001dc0cd69e6c1359d29442694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6953568_b6a9b5aa",
+        "filename": "host/commands/cvd/metrics/cvd_metrics_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-15T21:51:27Z",
+      "side": 1,
+      "message": "Thanks Steve , I converted the class to be instantiatable instead of singleton , and I added new objects to both client and proxy components.\nNow these components have default values for metrics_enable to true , and the customization of they to server args is in progres.",
+      "parentUuid": "90d0bee6_09f081a5",
+      "revId": "f39d7617c0ca89001dc0cd69e6c1359d29442694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
