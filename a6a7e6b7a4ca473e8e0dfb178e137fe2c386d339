@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1efc783_c83e252b",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-15T21:23:55Z",
+      "side": 1,
+      "message": "nit: unused",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 73
+      },
+      "revId": "a6a7e6b7a4ca473e8e0dfb178e137fe2c386d339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
