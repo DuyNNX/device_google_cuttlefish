@@ -83,7 +83,10 @@ class CvdServerHandlerProxy : public CvdServerHandler {
       new_exec_args.push_back(*new_sub_cmd);
     }
     new_exec_args.insert(new_exec_args.end(), cmd_args.begin(), cmd_args.end());
-    CvdMetrics::SendCvdMetrics(new_exec_args);
+    // TODO: make this configurable
+    bool enable_metrics = true;
+    CvdMetrics cvd_metrics(enable_metrics);
+    cvd_metrics.SendCvdMetrics(new_exec_args);
 
     cvd::Request exec_request = MakeRequest(
         {.cmd_args = new_exec_args,

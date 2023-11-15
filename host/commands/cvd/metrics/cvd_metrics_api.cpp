@@ -107,6 +107,7 @@ std::string createCommandLine(const std::vector<std::string>& args) {
 }  // namespace
 
 int CvdMetrics::SendLaunchCommand(const std::string& command_line) {
+  LOG(INFO) << "SendLaunchCommand: " << command_line;
   uint64_t now_ms = metrics::GetEpochTimeMs();
   auto cfEvent = BuildAtestLogEvent(command_line);
 
@@ -125,6 +126,10 @@ int CvdMetrics::SendLaunchCommand(const std::string& command_line) {
 }
 
 int CvdMetrics::SendCvdMetrics(const std::vector<std::string>& args) {
+  LOG(DEBUG) << "***SendCvdMetrics enable_metrics_******: " << enable_metrics_;
+  if (!enable_metrics_) {
+    return MetricsExitCodes::kMetricsDisabled;
+  }
   std::string command_line = createCommandLine(args);
   return CvdMetrics::SendLaunchCommand(command_line);
 }
