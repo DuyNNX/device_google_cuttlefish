@@ -16,6 +16,24 @@
       "message": "this one caused presubmit failed?",
       "revId": "c101a8f66f4e1a3506e4362738da5c06b57f9ead",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c743ce99_eea27248",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-15T04:54:58Z",
+      "side": 1,
+      "message": "Issue if fixed in the next CL, they will be merged together since they are related to samework",
+      "parentUuid": "ffdbca46_47d5ea04",
+      "revId": "c101a8f66f4e1a3506e4362738da5c06b57f9ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
