@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4205c63_167f977d",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-15T23:57:22Z",
+      "side": 1,
+      "message": "Thanks schuffelen@google.com for fixing this bug , that mismatch was causing continuous restart for cvd server",
+      "range": {
+        "startLine": 81,
+        "startChar": 55,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "1b39835de51a32230b318da2b5d1ae2129ce5641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
