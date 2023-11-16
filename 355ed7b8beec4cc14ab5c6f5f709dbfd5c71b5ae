@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15dacb21_daeda827",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-11-16T02:23:03Z",
+      "side": 1,
+      "message": "\u003e An alternative that is guaranteed by the manual pages is to use select/poll/epoll on both the socket and a new eventfd socket, then use the eventfd to signal that the thread should stop.\n\nIn this case, since actual reading (and `poll` as well) is happening inside `FileInstance.CopyAllFrom` we will need to overload it to provide a signature with additional `FileInstance\u0026 stop` argument, so then we could reuse existing `stop_fd_` to successfully turn down the proxying. What do you think about this approach?",
+      "parentUuid": "9e7a515e_0db145d8",
+      "range": {
+        "startLine": 139,
+        "startChar": 7,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa9a980d_8619f139",
         "filename": "common/libs/utils/socket2socket_proxy.cpp",
         "patchSetId": 2
