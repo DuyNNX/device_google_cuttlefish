@@ -69,6 +69,30 @@
       },
       "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2bc8ac_431bf68d",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-11-16T16:31:35Z",
+      "side": 1,
+      "message": "Agree with that, but amount of proxy pairs spawned can be huge, so it\u0027s important to be able to detect and unwatch finished copying thread. I introduced `ProxyPair` entity which can help us with that. What do you think?",
+      "parentUuid": "fa9a980d_8619f139",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
