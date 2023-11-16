@@ -48,6 +48,7 @@ struct RunServerParam {
   std::optional<android::base::LogSeverity> verbosity_level;
   std::optional<bool> acloud_translator_optout;
   bool restarted_in_process;
+  std::optional<bool> cvd_metrics_enable;
 };
 Result<void> RunServer(const RunServerParam& params);
 
@@ -56,6 +57,7 @@ struct ParseResult {
   SharedFD carryover_client_fd;
   std::optional<SharedFD> memory_carryover_fd;
   std::optional<bool> acloud_translator_optout;
+  std::optional<bool> cvd_metrics_enable;
   std::optional<android::base::LogSeverity> verbosity_level;
   bool restarted_in_process;
 };

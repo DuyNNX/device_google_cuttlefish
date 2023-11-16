@@ -77,7 +77,9 @@ android::base::LogSeverity CvdVerbosityOption(const int argc, char** argv) {
  * thus we should kill the server process first.
  */
 Result<void> KillOldServer() {
-  CvdClient client_to_old_server(kCvdDefaultVerbosity, "cvd_server");
+  bool is_metrics_enabled = false;
+  CvdClient client_to_old_server(kCvdDefaultVerbosity, is_metrics_enabled,
+                                 "cvd_server");
   auto result = client_to_old_server.StopCvdServer(/*clear=*/true);
   if (!result.ok()) {
     LOG(ERROR) << "Old server listening on \"cvd_server\" socket "
@@ -112,8 +114,8 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
     CF_EXPECT(FetchCvdMain(argc, argv));
     return {};
   }
-
-  CvdClient client(verbosity);
+  // TODO: make enable metrics flag configurable
+  CvdClient client(verbosity, true);
 
   // TODO(b/206893146): Make this decision inside the server.
   if (android::base::Basename(all_args[0]) == "acloud") {

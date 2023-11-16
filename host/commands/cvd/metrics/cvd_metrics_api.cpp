@@ -125,6 +125,9 @@ int CvdMetrics::SendLaunchCommand(const std::string& command_line) {
 }
 
 int CvdMetrics::SendCvdMetrics(const std::vector<std::string>& args) {
+  if (!enable_metrics_) {
+    return MetricsExitCodes::kMetricsDisabled;
+  }
   std::string command_line = createCommandLine(args);
   return CvdMetrics::SendLaunchCommand(command_line);
 }

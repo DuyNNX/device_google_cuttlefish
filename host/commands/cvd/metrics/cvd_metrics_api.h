@@ -15,14 +15,24 @@
  */
 #pragma once
 
+#include <atomic>
+
 namespace cuttlefish {
 
 class CvdMetrics {
  public:
-  CvdMetrics() = default;
+  explicit CvdMetrics(bool enable_metrics) : enable_metrics_(enable_metrics) {}
   ~CvdMetrics() = default;
-  static int SendLaunchCommand(const std::string& command_line);
-  static int SendCvdMetrics(const std::vector<std::string>& args);
+
+  int SendLaunchCommand(const std::string& command_line);
+  int SendCvdMetrics(const std::vector<std::string>& args);
+
+  void EnableMetrics(bool enable) { enable_metrics_.store(enable); }
+
+  bool IsMetricsEnabled() { return enable_metrics_.load(); }
+
+ private:
+  std::atomic<bool> enable_metrics_;
 };
 
 }  // namespace cuttlefish
