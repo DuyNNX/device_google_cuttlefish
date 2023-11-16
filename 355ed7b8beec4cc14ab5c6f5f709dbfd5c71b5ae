@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7a515e_0db145d8",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-16T00:53:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure if [`shutdown`](https://man7.org/linux/man-pages/man2/shutdown.2.html) is guaranteed to wake up the thread doing the `read`ing/`write`ing. There are multiple stackoverflow posts promising this ([[1]](https://stackoverflow.com/questions/3589723/can-a-socket-be-closed-from-another-thread-when-a-send-recv-on-the-same-socket), [[2]](https://stackoverflow.com/questions/3589723/can-a-socket-be-closed-from-another-thread-when-a-send-recv-on-the-same-socket)), and this [forum thread debate](https://comp.unix.programmer.narkive.com/x0sulvpB/shutdown-while-in-blocking-recv-send-or-select), but the manual page still doesn\u0027t promise anything. This is in contrast to [`close`](https://man7.org/linux/man-pages/man2/close.2.html) which explicitly promises that it\u0027s not usable in that way:\n\n\u003e It is probably unwise to close file descriptors while they may be in use by system calls in other threads in the same process. Since a file descriptor may be reused, there are some obscure race conditions that may cause unintended side effects.\n\nAn alternative that is guaranteed by the manual pages is to use `select`/`poll`/`epoll` on both the socket and a new [`eventfd`](https://man7.org/linux/man-pages/man2/eventfd.2.html) socket, then use the `eventfd` to signal that the thread should stop.",
+      "range": {
+        "startLine": 139,
+        "startChar": 7,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9a980d_8619f139",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-16T00:53:19Z",
+      "side": 1,
+      "message": "An alternative to a condition variable here is to make `SetupProxing` return both `std::thread`s rather than detaching them, and then `join` them here.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
