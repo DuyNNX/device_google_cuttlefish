@@ -79,7 +79,8 @@ CvdServer::CvdServer(BuildApi& build_api, EpollPool& epoll_pool,
       host_tool_target_manager_(host_tool_target_manager),
       server_logger_(server_logger),
       running_(true),
-      optout_(false) {
+      optout_(false),
+      enable_cvd_metrics_(CF_DEFAULTS_ENABLE_CVD_METRICS) {
   std::scoped_lock lock(threads_mutex_);
   for (auto i = 0; i < kNumThreads; i++) {
     threads_.emplace_back([this]() {
@@ -399,7 +400,8 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio orig_request,
   server_logger_.SetSeverity(verbosity);
 
   RequestContext context(*this, instance_manager_, build_api_,
-                         host_tool_target_manager_, optout_);
+                         host_tool_target_manager_, optout_,
+                         enable_cvd_metrics_);
 
   // Even if the interrupt callback outlives the request handler, it'll only
   // hold on to this struct which will be cleaned out when the request handler
@@ -483,6 +485,9 @@ Result<int> CvdServerMain(ServerMainParam&& param) {
   }
   if (param.acloud_translator_optout) {
     server.optout_ = param.acloud_translator_optout.value();
+  }
+  if (param.cvd_metrics_enable) {
+    server.enable_cvd_metrics_ = param.cvd_metrics_enable.value();
   }
   server.StartServer(server_fd);
 

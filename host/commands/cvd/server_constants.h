@@ -24,11 +24,13 @@ namespace cvd {
 // Major version uprevs are backwards incompatible.
 // Minor version uprevs are backwards compatible within major version.
 constexpr int kVersionMajor = 1;
-constexpr int kVersionMinor = 4;
+constexpr int kVersionMinor = 5;
 
 }  // namespace cvd
 
 // Pathname of the abstract cvd_server socket.
 std::string ServerSocketPath();
+
+#define CF_DEFAULTS_ENABLE_CVD_METRICS true
 
 }  // namespace cuttlefish

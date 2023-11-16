@@ -30,6 +30,7 @@
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/unix_sockets.h"
 #include "cvd_server.pb.h"
+#include "host/commands/cvd/metrics/cvd_metrics_api.h"
 #include "host/commands/cvd/server_constants.h"
 #include "host/commands/cvd/types.h"
 
@@ -43,7 +44,7 @@ struct OverrideFd {
 
 class CvdClient {
  public:
-  CvdClient(const android::base::LogSeverity verbosity,
+  CvdClient(const android::base::LogSeverity verbosity, bool enable_metrics,
             const std::string& server_socket_path = ServerSocketPath());
   Result<void> ValidateServerVersion(const int num_retries = 1);
   Result<void> StopCvdServer(bool clear);
@@ -69,6 +70,7 @@ class CvdClient {
   }
   Result<std::string> HandleVersion();
   Result<cvd_common::Args> ValidSubcmdsList(const cvd_common::Envs& envs);
+  Result<int> SendMetrics(const std::vector<std::string>& args);
 
  private:
   std::optional<UnixMessageSocket> server_;
@@ -85,8 +87,11 @@ class CvdClient {
   Result<SharedFD> ConnectToServer();
   static cvd::Version GetClientVersion();
 
+  Result<void> RestartServer(const cvd::Version& server_version);
+
   std::string server_socket_path_;
   android::base::LogSeverity verbosity_;
+  CvdMetrics cvd_metrics_;
 };
 
 }  // end of namespace cuttlefish
