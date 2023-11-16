@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805ea6b1_ea15cf5b",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-16T22:27:55Z",
+      "side": 1,
+      "message": "nit: [`print_flag_opt.has_value()`](https://en.cppreference.com/w/cpp/utility/optional/operator_bool)?",
+      "range": {
+        "startLine": 175,
+        "startChar": 9,
+        "endLine": 175,
+        "endChar": 41
+      },
+      "revId": "a81329d36721253ec29487ad2c9fe242d6083995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dba6238_56eb93df",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-16T22:27:55Z",
+      "side": 1,
+      "message": "```\nstatic Result\u003cSharedFD\u003e CreateFileToRedirect(const std::string\u0026 type) {\n  auto thread_id \u003d std::this_thread::get_id();\n  auto mem_fd_name \u003d fmt::format(\"cvd.status.{}.{}\", type, thread_id);\n```\nThe `CF_EXPECT` for non-empty strings seems overly defensive for a file-scoped function with two callers that pass constant strings.\n\nGoing a step further, we could do without `RedirectStdoutFile` and `RedirectStdoutFile` too, and `FetchOneInstanceStatus` could run\n\n```\n  SharedFD redirect_stdout_fd \u003d CF_EXPECT(CreateFileToRedirect(\"stdout\"));\n  SharedFD redirect_stderr_fd \u003d CF_EXPECT(CreateFileToRedirect(\"stderr\"));\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "a81329d36721253ec29487ad2c9fe242d6083995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4306f25e_653e3995",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-16T22:27:55Z",
+      "side": 1,
+      "message": "nit:\n```\nconst auto uid \u003d CF_EXPECT(request.Credentials()).uid;\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 47
+      },
+      "revId": "a81329d36721253ec29487ad2c9fe242d6083995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
