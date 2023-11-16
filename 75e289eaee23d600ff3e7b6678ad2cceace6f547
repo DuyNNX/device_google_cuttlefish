@@ -70,6 +70,30 @@
       },
       "revId": "75e289eaee23d600ff3e7b6678ad2cceace6f547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885ef6a6_9818c830",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-16T00:15:06Z",
+      "side": 1,
+      "message": "Sorry. I guess my upload somehow failed, and then I deleted my local change without checking. I will have to redo the work.",
+      "parentUuid": "e06ea5b7_42b6f4cb",
+      "range": {
+        "startLine": 206,
+        "startChar": 34,
+        "endLine": 206,
+        "endChar": 56
+      },
+      "revId": "75e289eaee23d600ff3e7b6678ad2cceace6f547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
