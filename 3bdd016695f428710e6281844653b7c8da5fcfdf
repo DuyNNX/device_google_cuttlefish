@@ -16,6 +16,24 @@
       "message": "This appears to cover only the cases where the `cvd` server is NOT running -- rarely happening as we start one at line 419. What\u0027d be the intention?\n\nIf you are trying to collect all the `acloud` commands that fall back to the old, python implementation, I would say \"inside\" `CallPythonAcloud`. If you are collecting `acloud` whether it fails or not, it should be somewhere near line 422. If you are collecting all `acloud` commands that were successful, it\u0027s a bit more complex. If `cvd` server handled it, `HandleCommand` for `try-acloud` AND `acloud` must return a response whose `.ok()` field is `true`. If the `acloud` command falls back to the python one, there\u0027s no way to know if it was successful or not yet. Inside `CallPythonAcloud`, we should fork-and-exec-and-wait the python `acloud`, and then check the return code/status.",
       "revId": "3bdd016695f428710e6281844653b7c8da5fcfdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c865af14_b8906853",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-16T22:14:30Z",
+      "side": 1,
+      "message": "Thanks Steve for the catch , it seems I moved the code to the wrong block section when I was dividing my CLs after testing locally .\nnot the handling is done properly for all acloud commands.",
+      "parentUuid": "742c3700_63bc3176",
+      "revId": "3bdd016695f428710e6281844653b7c8da5fcfdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
