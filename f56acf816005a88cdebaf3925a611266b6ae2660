@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cecde2_8a5462be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-17T19:58:11Z",
+      "side": 1,
+      "message": "Almost the same. Reflected your comments. Added interrupt lock-unlock to the `FetchStatus()` as well.",
+      "revId": "f56acf816005a88cdebaf3925a611266b6ae2660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
