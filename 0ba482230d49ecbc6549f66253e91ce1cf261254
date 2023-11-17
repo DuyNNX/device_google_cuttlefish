@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50997f3_0c417c91",
+        "filename": "host/commands/cvd/metrics/cvd_metrics_api.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-17T19:31:06Z",
+      "side": 1,
+      "message": "The class should implement `Interrupt()`. At least for now, the `Interrupt()` call should return only if all the on-going `SendLaunchCommand/SendCvdMetrics/EnableMetrics/IsMetricsEnabled` functions are all completed. \n\nI guess you might consider `shared_mutex`. `Interrupt()` will get a writer lock, and all the others get the reader lock. \n\n`Interrupt()` is called to restart the server or so. I believe when the server restarts or safely stops, etc, we effectively calls the `Interrupt()` of the all handlers. Now your code is called from the `HandlerProxy::Handle()`. `HandlerProxy::Interrupt()` must not return if `Handle()` is still doing something. `Handle()` doing something may include running your new codes. \n\nIn case that, say, `SendLaunchCommand()` takes forever, most handler\u0027s `Interrupt()` implement a way to interrupt the `Handler()` when it\u0027s in the blocking wait mode. In this case, the possibility is that `ClearCut` does not send response back. So, the possibility might be low and the work might not be urgent. \n\nHowever, it should be done at some point.",
+      "revId": "0ba482230d49ecbc6549f66253e91ce1cf261254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
