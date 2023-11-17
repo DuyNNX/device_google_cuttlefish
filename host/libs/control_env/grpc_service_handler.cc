@@ -282,16 +282,16 @@ Result<std::string> HandleTypeCmd(
 Result<std::string> HandleCallCmd(
     const std::vector<std::string>& server_address_list,
     const std::vector<std::string>& args) {
-  CF_EXPECT(args.size() > 2,
+  CF_EXPECT(args.size() > 1,
             "need to specify the service name, the method name, and the "
-            "json-formatted proto");
+            "optional json-formatted proto");
   CF_EXPECT(args.size() < 4, "too many arguments");
 
   std::vector<std::string> grpc_arguments{"grpc_cli", "call"};
   // TODO(b/265384449): support calling streaming method.
   const auto& service_name = args[0];
   const auto& method_name = args[1];
-  const auto& json_format_proto = args[2];
+  const auto& json_format_proto = args.size() > 2 ? args[2] : "{}";
 
   const auto& server_address =
       CF_EXPECT(GetServerAddress(server_address_list, service_name));
