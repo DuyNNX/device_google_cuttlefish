@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1576dfb_1ef4fca6",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-17T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "805ea6b1_ea15cf5b",
+      "range": {
+        "startLine": 175,
+        "startChar": 9,
+        "endLine": 175,
+        "endChar": 41
+      },
+      "revId": "a81329d36721253ec29487ad2c9fe242d6083995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dba6238_56eb93df",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac96bb6_f5e01859",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-17T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dba6238_56eb93df",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "a81329d36721253ec29487ad2c9fe242d6083995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4306f25e_653e3995",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-16T22:27:55Z",
       "side": 1,
       "message": "nit:\n```\nconst auto uid \u003d CF_EXPECT(request.Credentials()).uid;\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 47
+      },
+      "revId": "a81329d36721253ec29487ad2c9fe242d6083995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f966655b_1fb1f146",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-17T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4306f25e_653e3995",
       "range": {
         "startLine": 157,
         "startChar": 2,
