@@ -234,6 +234,24 @@
       "parentUuid": "5c9a4e2f_37016a46",
       "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a72a9c2_cf4f2fd4",
+        "filename": "host/commands/casimir_control_server/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "Sorry, published comment by mistake.\n\nDone for real.",
+      "parentUuid": "4bd9f09f_33a9252f",
+      "revId": "8e88051dd19a1f99ae200540f8dda367e75a83aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

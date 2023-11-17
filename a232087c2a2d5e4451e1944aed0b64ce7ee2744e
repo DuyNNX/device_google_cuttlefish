@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cffdee0_bbc9d7f3",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "As we talked offline, future created with `std::async` isn\u0027t a good fit here for following reason:\n  - `std::async` doesn\u0027t signal `read()` to quit blocking read.\n  - Even when `future` returned by `std::async` is timed out with `wait_for()`, `future`\u0027s destructor wait for async task to be completed.\n\nCombining above, `std::async` doesn\u0027t provide a easy way to cancel blocking `read()`, and we anyway need extra logic for signalling `read()` to stop. I\u0027d asked yaq and cuttlefish for general advice, but let me stick old school method.",
+      "parentUuid": "6158ffd4_0bff60ea",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d70e8ec_aed4dfbe",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-13T16:40:42Z",
       "side": 1,
       "message": "should we return error if rf_packet or poll_response isn\u0027t valid? maybe we can use CF_EXPECT for that as well?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8f4c9b_64bbbead",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "Done. Confirmed by henri with chat and returning error looks OK because we don\u0027t share connection.",
+      "parentUuid": "7d70e8ec_aed4dfbe",
       "range": {
         "startLine": 73,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488d04a0_6cc56a38",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717fe641_1466f8e0",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 35
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aefd0e19_e91d1e85",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-13T16:40:42Z",
       "side": 1,
       "message": "can we use ReadExact in shared_buf.cc and rely on std::async\u0027s timeout logic?",
+      "range": {
+        "startLine": 157,
+        "startChar": 65,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95bbbae_207bd118",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aefd0e19_e91d1e85",
       "range": {
         "startLine": 157,
         "startChar": 65,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b138239_85f03dd3",
+        "filename": "host/commands/casimir_control_server/casimir_controller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bdeb13c_81b7bcce",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147699e4_f2c09ffd",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-13T16:40:42Z",
       "side": 1,
       "message": "is it okay to make more than 1 connections to casimir rf port at the same time?",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "a232087c2a2d5e4451e1944aed0b64ce7ee2744e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e814374_a4dfebd4",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2023-11-17T04:59:27Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "147699e4_f2c09ffd",
       "range": {
         "startLine": 65,
         "startChar": 20,
