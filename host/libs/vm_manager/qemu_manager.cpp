@@ -239,7 +239,7 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
       qemu_binary += "/qemu-system-aarch64";
       break;
     case Arch::RiscV64:
-      qemu_binary += "/qemu-system-riscv64";
+      qemu_binary = HostBinaryPath("qemu_system_riscv64");
       break;
     case Arch::X86:
       qemu_binary += "/qemu-system-i386";
