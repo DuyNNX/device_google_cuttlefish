@@ -46,6 +46,30 @@
       },
       "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238b52d4_2ea002a8",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-20T16:24:23Z",
+      "side": 1,
+      "message": "You are correct. I\u0027ve changed the logic now so that the config parser reads the last value of config\u003d from android-info.txt, reads the word after that, and then ignores the rest of the file content after that word.",
+      "parentUuid": "01309223_a41bf4dc",
+      "range": {
+        "startLine": 197,
+        "startChar": 46,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
