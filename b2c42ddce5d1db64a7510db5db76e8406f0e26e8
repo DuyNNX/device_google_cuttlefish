@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75fab7f_a51de8b6",
+        "filename": "host/commands/cvd/server_command/try_acloud.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-20T22:49:12Z",
+      "side": 1,
+      "message": "AOSP is the wrong place to reference an internal only project. The best way to achieve this is by having the translator or cvdr compare the project `acloud` is configured to use with `cvdr`\u0027s and only translate if those match.",
+      "revId": "b2c42ddce5d1db64a7510db5db76e8406f0e26e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
