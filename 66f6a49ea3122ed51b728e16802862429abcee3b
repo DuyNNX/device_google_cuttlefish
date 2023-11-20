@@ -16,6 +16,24 @@
       "message": "(+cc @sorama@google.com @schuffelen@google.com who are in `cvd_send_sms` history and might want to run with `cpp_std: \"gnu++20\"` and fix the errors)",
       "revId": "66f6a49ea3122ed51b728e16802862429abcee3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473cb306_f6692f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2023-11-20T19:57:44Z",
+      "side": 1,
+      "message": "Thanks Jason, created b/312236858.",
+      "parentUuid": "ca3dc8b0_260665b8",
+      "revId": "66f6a49ea3122ed51b728e16802862429abcee3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
