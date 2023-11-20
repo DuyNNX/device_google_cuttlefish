@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd2b565_78598cf4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-20T14:36:59Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "423f81e5_f1486da2",
+      "range": {
+        "startLine": 1898,
+        "startChar": 0,
+        "endLine": 1899,
+        "endChar": 72
+      },
+      "revId": "d5e74c7ab876d3d03cfc334cf003cdeb34d09ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6257368_d1f85f15",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-14T01:18:03Z",
       "side": 1,
       "message": "nit: Can this be added to `ReadGuestConfig()` since that is where the existing `GuestConfig()` members are being set and the rest of the function seems to be more of \"set defaults based on the found guest configs\"?",
+      "range": {
+        "startLine": 1984,
+        "startChar": 2,
+        "endLine": 2000,
+        "endChar": 3
+      },
+      "revId": "d5e74c7ab876d3d03cfc334cf003cdeb34d09ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6610f010_33ccea68",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-20T14:36:59Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "d6257368_d1f85f15",
       "range": {
         "startLine": 1984,
         "startChar": 2,
