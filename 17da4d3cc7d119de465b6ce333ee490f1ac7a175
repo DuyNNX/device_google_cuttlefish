@@ -195,6 +195,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe17bd7_79c4a80a",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-20T13:48:57Z",
+      "side": 1,
+      "message": "Tested locally for cf phone x86_64 with all three changes in this topic - https://r.android.com/q/topic:%22cuttlefish_gen%22\n\nDevice boots.",
+      "parentUuid": "29cd69be_42f850b0",
+      "range": {
+        "startLine": 423,
+        "startChar": 4,
+        "endLine": 423,
+        "endChar": 42
+      },
+      "revId": "17da4d3cc7d119de465b6ce333ee490f1ac7a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a673e6_fd32aba3",
