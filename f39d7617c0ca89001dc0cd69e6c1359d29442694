@@ -34,6 +34,24 @@
       "parentUuid": "90d0bee6_09f081a5",
       "revId": "f39d7617c0ca89001dc0cd69e6c1359d29442694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade750f2_5f78f226",
+        "filename": "host/commands/cvd/metrics/cvd_metrics_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-11-20T16:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6953568_b6a9b5aa",
+      "revId": "f39d7617c0ca89001dc0cd69e6c1359d29442694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
