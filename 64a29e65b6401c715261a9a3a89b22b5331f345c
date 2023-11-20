@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170dc5b5_360fa870",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-11-20T19:58:08Z",
+      "side": 1,
+      "message": "To unblock folks from enabling CI, how would we feel about temporarily introducing a flag \"--experimental_qemu_host_binary_dir\" that is guaranteed to point at our local QEMU binary dir? This flag could be removed as soon as the default gets switched?",
+      "revId": "64a29e65b6401c715261a9a3a89b22b5331f345c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
