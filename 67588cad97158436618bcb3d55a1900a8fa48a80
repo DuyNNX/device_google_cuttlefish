@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801bf174_a1b64c50",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-20T20:07:22Z",
+      "side": 1,
+      "message": "If `tcgetattr` is successful then `errno_` is probably `0` at this point, can this artificially put in an [error code](https://man7.org/linux/man-pages/man3/errno.3.html) here like `EPROTO` or `EIO`?",
+      "range": {
+        "startLine": 931,
+        "startChar": 4,
+        "endLine": 931,
+        "endChar": 14
+      },
+      "revId": "67588cad97158436618bcb3d55a1900a8fa48a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
