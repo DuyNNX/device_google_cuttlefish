@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9a6407_cace3b71",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-20T21:35:53Z",
+      "side": 1,
+      "message": "Following [abseil.io/tips/117](https://abseil.io/tips/117) this should accept `name` as a `std::string` and `std::move` it in.",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "27e97adec4b943554fdfd775aded324dd9e9549e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad816268_a9957430",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-20T21:35:53Z",
+      "side": 1,
+      "message": "Uninitialized `bool`s are [undefined behavior](https://abseil.io/tips/182), this should be `\u003d false`.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "27e97adec4b943554fdfd775aded324dd9e9549e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4992380_2d5f8270",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-20T21:35:53Z",
+      "side": 1,
+      "message": "`ParseFlags` [returns a `Result`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d138;drc\u003d81a6145a9d7c2aff1383fd3e0eefe248c24f28d4), this should be wrapped in `CF_EXPECT`.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "27e97adec4b943554fdfd775aded324dd9e9549e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
