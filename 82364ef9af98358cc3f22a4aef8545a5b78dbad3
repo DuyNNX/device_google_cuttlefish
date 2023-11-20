@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeaf57be_07015f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-20T23:05:22Z",
+      "side": 1,
+      "message": "Ideally this would be submitted after aosp/2760825, but if you feel being in a hurry, please at least verify these two changes build together.",
+      "revId": "82364ef9af98358cc3f22a4aef8545a5b78dbad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
