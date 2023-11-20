@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6543ce_e3520122",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-20T20:57:47Z",
+      "side": 1,
+      "message": "nit: do some of these properties need distinct variables when they are only used once?\n```\nconst auto\u0026 command_req \u003d request.Message().command_request();\n...\n{\n      .envs \u003d cvd_common::ConvertToEnvs(command_req.env())\n      .selector_args \u003d cvd_common::ConvertToArgs(command_req.selector_opts()),\n      .working_dir \u003d command_req.working_directory(),\n}\n```",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 33
+      },
+      "revId": "4bee67c825fd94ef2bed9a86b52d84c35c9d5382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9129d72d_2b21524c",
+        "filename": "host/commands/cvd/server_command/status.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-20T20:57:47Z",
+      "side": 1,
+      "message": "Can `kHelpMessage` be a `std::string_view`? Then this code doesn\u0027t need `kHighEnough` and can instead use `.size()`.\n\nAlternatively, `sizeof(kHelpMessage) - 1` works for a `char[]`.",
+      "range": {
+        "startLine": 240,
+        "startChar": 23,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "revId": "4bee67c825fd94ef2bed9a86b52d84c35c9d5382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
