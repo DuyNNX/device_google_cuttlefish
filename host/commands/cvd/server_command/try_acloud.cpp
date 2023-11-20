@@ -132,6 +132,7 @@ Result<cvd::Response> TryAcloudCommand::VerifyWithCvdRemote(
   auto filename = CF_EXPECT(GetDefaultConfigFile(uid));
   auto config = CF_EXPECT(LoadAcloudConfig(filename, uid));
   CF_EXPECT(config.use_legacy_acloud == false);
+  CF_EXPECT(config.project == "google.com:android-treehugger-developer");
   CF_EXPECT(CheckIfCvdrExist());
   auto args = ParseInvocation(request.Message()).arguments;
   CF_EXPECT(acloud_impl::CompileFromAcloudToCvdr(args));

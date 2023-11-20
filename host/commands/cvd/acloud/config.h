@@ -35,6 +35,8 @@ class AcloudConfig {
   // UserConfig/user_config.proto members
   std::string launch_args;
 
+  std::string project;
+
   bool use_legacy_acloud;
 
   // InternalConfig/internal_config.proto members
