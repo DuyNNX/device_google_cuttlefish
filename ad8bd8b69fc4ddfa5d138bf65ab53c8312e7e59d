@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f04d5f_739917ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T22:03:51Z",
+      "side": 1,
+      "message": "Awesome!",
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9167d62c_45c767cd",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T22:03:51Z",
+      "side": 1,
+      "message": "If `client-\u003eRead(buf, sizeof(buf))` actually reads up to `sizeof(buf)`, then this is not safe. From [cppreference\u0027s page on `strcmp`](https://en.cppreference.com/w/cpp/string/byte/strcmp)\n\n\u003e The behavior is undefined if `lhs` or `rhs` are not pointers to null-terminated strings.\n\nIt would be safer to define `buf` to be one character larger and read up to `sizeof(buf) - 1` to guarantee it is null terminated., or use [`strncmp`](https://en.cppreference.com/w/cpp/string/byte/strncmp) with a length of `sizeof(buf)`.",
+      "range": {
+        "startLine": 726,
+        "startChar": 8,
+        "endLine": 726,
+        "endChar": 14
+      },
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57917d97_7cd97201",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T22:03:51Z",
+      "side": 1,
+      "message": "Please add validation here that `vhost_user_vsock` is only used with `--vm_manager\u003dcrosvm`.",
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3124bcf6_c71caa5a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T22:03:51Z",
+      "side": 1,
+      "message": "nit:\n```\n      auto path \u003d fmt::format(\"/tmp/vhost/{}.socket,max-queue-size\u003d256\",\n                              instance.vsock_guest_cid());\n```",
+      "range": {
+        "startLine": 573,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 34
+      },
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
