@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e76cfff_e3f4e041",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T21:46:40Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 1777,
+        "startChar": 28,
+        "endLine": 1777,
+        "endChar": 29
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c07f1d8_ed2b4150",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T21:46:40Z",
+      "side": 1,
+      "message": "nit: please put `\u003cunordered_set\u003e` and `\u003cvector\u003e` in a group before, as the \"5. C++ standard library headers group\" in the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)\n\n`host/commands/run_cvd/launch/launch.h` should also be a group by itself first, as the \"related header\".",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f68387_6c53d557",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T21:46:40Z",
+      "side": 1,
+      "message": "nit: could be reversed to look like a [guard](https://en.wikipedia.org/wiki/Guard_(computer_science)), similar to the other methods.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb018d4b_c0e32016",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T21:46:40Z",
+      "side": 1,
+      "message": "Should this be inside `InstanceSpecific`? It seems like a MCU device is launched per instance in `run_cvd/launch/mcu.cpp`, so each instance could have a different configuration is shared for it.\n\nAlternatively, if the MCU device is intended to be shared between all instances launched together in a group, the code in `run_cvd/launch/mcu.cpp` should launch it only for the first instance, similar to the logic in [`netsim_server.cpp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/netsim_server.cpp;l\u003d161;drc\u003d4e632d0250dc2fdb6d0536954d93959d3a7331a9).",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 27
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf79666_ffa7c945",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T21:46:40Z",
+      "side": 1,
+      "message": "Can this return a `const Json::Value\u0026` since it is a `const` method?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 27
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
