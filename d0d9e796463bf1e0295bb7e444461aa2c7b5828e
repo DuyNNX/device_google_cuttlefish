@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad3af24_4d46bb8f",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T01:47:43Z",
+      "side": 1,
+      "message": "Please check the [return value of `ReadFileToString`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/file.h;l\u003d82;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d) which indicates if there was an error reading the file.",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 47
+      },
+      "revId": "d0d9e796463bf1e0295bb7e444461aa2c7b5828e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

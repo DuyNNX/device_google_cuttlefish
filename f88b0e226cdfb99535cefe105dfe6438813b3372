@@ -70,6 +70,30 @@
       },
       "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fcede1_f6537900",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-21T01:47:43Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t go back for this CL, but this logic also similar to the `ParseMiscInfo` logic used in aosp/2829210.\n\n\u003e reads the word after that\n\nIsn\u0027t it more like reading the rest of the line? It splits on the `\\n` only now. That behavior seems fine with me, just want to make sure it is intended.",
+      "parentUuid": "238b52d4_2ea002a8",
+      "range": {
+        "startLine": 197,
+        "startChar": 46,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
