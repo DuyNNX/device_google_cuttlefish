@@ -22,6 +22,30 @@
       },
       "revId": "d25ac9a4e610148b12039807e928c6aa9a374e24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1b3412_6779c2c4",
+        "filename": "shared/sepolicy/vendor/vendor_init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-21T13:20:21Z",
+      "side": 1,
+      "message": "We don\u0027t need this if adb_secure_prop is system_vendor_config_prop. You may check b/311570034#comment21 for the reason why I\u0027m not setting adb_secure_prop as system_vendor_config_prop.",
+      "parentUuid": "bdcf0761_1d188510",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "d25ac9a4e610148b12039807e928c6aa9a374e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
