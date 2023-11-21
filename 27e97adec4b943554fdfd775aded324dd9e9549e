@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de66ffbf_a8568ed0",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-21T03:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc9a6407_cace3b71",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "27e97adec4b943554fdfd775aded324dd9e9549e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad816268_a9957430",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3652c40f_cac99eb6",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-21T03:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad816268_a9957430",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "27e97adec4b943554fdfd775aded324dd9e9549e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4992380_2d5f8270",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-20T21:35:53Z",
       "side": 1,
       "message": "`ParseFlags` [returns a `Result`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d138;drc\u003d81a6145a9d7c2aff1383fd3e0eefe248c24f28d4), this should be wrapped in `CF_EXPECT`.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "27e97adec4b943554fdfd775aded324dd9e9549e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abc12b9_af67c0ca",
+        "filename": "host/commands/cvd/server_command/status_fetcher.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-21T03:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4992380_2d5f8270",
       "range": {
         "startLine": 73,
         "startChar": 2,
