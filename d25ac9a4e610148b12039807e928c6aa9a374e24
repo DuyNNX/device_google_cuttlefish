@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdcf0761_1d188510",
+        "filename": "shared/sepolicy/vendor/vendor_init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-21T13:00:45Z",
+      "side": 1,
+      "message": "i am not sure if it is necessary if adb_secure_prop is system_vendor_config_prop",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "d25ac9a4e610148b12039807e928c6aa9a374e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
