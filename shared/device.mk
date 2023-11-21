@@ -76,13 +76,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.fuse.passthrough.enable=true \
     remote_provisioning.tee.rkp_only=1
 
-# Until we support adb keys on user builds, and fix logcat over serial,
-# spawn adbd by default without authorization for "adb logcat"
-ifeq ($(TARGET_BUILD_VARIANT),user)
-PRODUCT_PRODUCT_PROPERTIES += \
+# Bypass adb authorization to allow test automation on virtual devices.
+PRODUCT_VENDOR_PROPERTIES += \
     ro.adb.secure=0 \
     ro.debuggable=1
-endif
 
 # Explanation of specific properties:
 #   ro.hardware.keystore_desede=true needed for CtsKeystoreTestCases
