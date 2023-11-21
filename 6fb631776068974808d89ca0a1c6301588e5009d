@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec407284_4ae5b1c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2023-11-21T12:44:09Z",
+      "side": 1,
+      "message": "Need Owner review,\nHello, this patch required additional OWNER review. The patch adds nonsecure implementation of Secretkeeper HAL as per recommended in go/hal-checklist.",
+      "revId": "6fb631776068974808d89ca0a1c6301588e5009d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
