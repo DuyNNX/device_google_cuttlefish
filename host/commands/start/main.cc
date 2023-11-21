@@ -453,6 +453,7 @@ int main(int argc, char** argv) {
     LOG(DEBUG) << "assemble_cvd exited successfully.";
   }
 
+  std::vector<cuttlefish::Subprocess> runners;
   {
     cuttlefish::SharedFD env_stdin_in, env_stdin_out;
     cuttlefish::SharedFD::Pipe(&env_stdin_out, &env_stdin_in);
@@ -460,6 +461,7 @@ int main(int argc, char** argv) {
     auto env_proc = StartEnv(std::move(env_stdin_out),
                              fmt::format("env-{}", (*instance_nums)[0]),
                              forwarder.ArgvForSubprocess(kRunEnvBin));
+    runners.push_back(std::move(env_proc));
     if (cuttlefish::WriteAll(env_stdin_in, assembler_output) < 0) {
       int error_num = errno;
       LOG(ERROR) << "Could not write to run_env: " << strerror(error_num);
@@ -467,7 +469,6 @@ int main(int argc, char** argv) {
     }
   }
 
-  std::vector<cuttlefish::Subprocess> runners;
   for (const auto& instance_num : *instance_nums) {
     cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
     cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
