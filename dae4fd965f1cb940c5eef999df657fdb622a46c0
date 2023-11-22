@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adb707a_39a15d1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T23:00:08Z",
+      "side": 1,
+      "message": "IIUC, for binding in vsock, svm_cid  from `cid` param would be either VMADDR_CID_ANY, VMADDR_CID_LOCAL, VMADDR_CID_HOST or their own CID, and it is used for indicating connections which it accepts from.\n\n* VMADDR_CID_ANY: accept from any\n* VMADDR_CID_LOCAL: accept from local\n* VMADDR_CID_HOST: accept from child vm\n* their own CID: accept from parent vm\n\nWith vhost-user-vsock, it is basically similar to `VMADDR_CID_HOST`, but for now it has limitation that it should bind to specific socket file which is for certain cid. so for vhost-user-vsock, we need to specify the expected client\u0027s cid.\n\nIt could be solved and the cid value could be matched if vhost-user-vsock has socket file for VMADDR_CID_HOST, but it doesn\u0027t exist for now.",
+      "parentUuid": "2b74db7e_5b7cd736",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "dae4fd965f1cb940c5eef999df657fdb622a46c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d9e6b35_0a050bb3",
