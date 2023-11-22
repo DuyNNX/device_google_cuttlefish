@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f83d27b_6261d3ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "Sorry this is on me for taking so long to review, but there may be some conflicts with aosp/2775787. Let me know if you want me to deal with the merge conflicts.\n\nThe main difference is that host-side vsock server sockets become unix server sockets instead at a specific filepath.",
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74cef36_85e03411",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "The original behavior for this would be an infinite timeout or to run this in a `while` loop.",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 716,
+        "endChar": 60
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424f0489_bbeffbf8",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "Since this is pass-through, should `DisconnectInternal` be the public `Disconnect` instead?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c10273e_6b31b9eb",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "It looks like it always acquires locks, and no behavior is different in the destructor.",
+      "range": {
+        "startLine": 69,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2b654c_40c7ffaf",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "It\u0027s also possible that this returns -1 and sets `errno` with nothing in any set and before the timeout, is `kTimedOut` still acceptable in this case?\n\nIn particular `VsockServer::AcceptConnection` could get stuck in an error loop if `IsRunning()` is `true` but the `Select` call consistently errors.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 48
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ba8f3b_6e8c4953",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "nit: It\u0027s kind of arbitrary that `Read()` and `ReadInternal()` produce `int32_t` values, read in machine byte order. Can they be `ReadInt32()` and `ReadInternalInt32()`?\n\nAlternatively, a fancy version would be something like\n\n```c++\ntemplate\u003ctypename T\u003e\nstd::enable_if_t\u003cstd::is_pod\u003cT\u003e, Result\u003cT\u003e\u003e Read() {\n...\n}\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 1
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b1badb_ee27bbb3",
+        "filename": "common/libs/utils/vsock_connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "fyi, I believe the `std::mutex` members will already make this class non-movable and non-copyable.\n\nIf the class still needs to be movable, wrap the `std::mutex`es in `std::unique_ptr`s.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ef5ce8_f7a3307f",
+        "filename": "common/libs/utils/vsock_connection_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this works. From [vsock(7)](https://man7.org/linux/man-pages/man7/vsock.7.html) should this use `VMADDR_CID_LOCAL` / `1`?",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc9c918_c8aefa7b",
+        "filename": "common/libs/utils/vsock_connection_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "nit: `fmt::format(\"{}:{}\", port, cid)`",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84e7e74_7389eb44",
+        "filename": "guest/hals/camera/vsock_camera_server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:24:40Z",
+      "side": 1,
+      "message": "nit: may be more discoverable with `__PRETTY_FUNCTION__`",
+      "range": {
+        "startLine": 94,
+        "startChar": 43,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
