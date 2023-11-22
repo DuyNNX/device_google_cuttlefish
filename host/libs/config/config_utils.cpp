@@ -18,6 +18,7 @@
 
 #include <iomanip>
 #include <sstream>
+#include <string.h>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
