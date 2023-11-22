@@ -624,6 +624,7 @@ ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
 PRODUCT_PACKAGES += \
     com.android.hardware.threadnetwork \
     ot-ctl
+PRODUCT_COPY_FILES += external/openthread/src/posix/platform/openthread.conf.example:$(TARGET_COPY_OUT_VENDOR)/etc/threadnetwork/openthread.conf
 endif # RELEASE_AIDL_USE_UNFROZEN
 
 PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
