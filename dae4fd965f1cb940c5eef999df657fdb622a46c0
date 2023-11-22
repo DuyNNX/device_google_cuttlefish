@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b74db7e_5b7cd736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T22:06:48Z",
+      "side": 1,
+      "message": "Sorry can you please explain what the difference is? I see in `SharedFD::VsockServer` there are now two `cid` arguments for both the vhost-user and vhost implementations, but it\u0027s not clear to me why these need to be distinct. If we\u0027re free to use whatever cids we want in the vhost-user implementation, can we make them match?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "dae4fd965f1cb940c5eef999df657fdb622a46c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d9e6b35_0a050bb3",
