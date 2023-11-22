@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ac115a_d897b151",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:56:17Z",
+      "side": 1,
+      "message": "Looks reasonable.",
+      "parentUuid": "15dacb21_daeda827",
+      "range": {
+        "startLine": 139,
+        "startChar": 7,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9a980d_8619f139",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Agree with that, but amount of proxy pairs spawned can be huge, so it\u0027s important to be able to detect and unwatch finished copying thread. I introduced `ProxyPair` entity which can help us with that. What do you think?",
       "parentUuid": "fa9a980d_8619f139",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c77c51d_8cf8ae49",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-22T01:56:17Z",
+      "side": 1,
+      "message": "Not sure about reusing the same `eventfd` between multiple `poll` calls: [`poll`](https://man7.org/linux/man-pages/man2/poll.2.html) refers to [`select`](https://man7.org/linux/man-pages/man2/select.2.html) which only covers what happens when a file descriptor is closed by another thread. Would it be reasonable to have each `ProxyPair` create its own eventfd?",
+      "parentUuid": "1a2bc8ac_431bf68d",
       "range": {
         "startLine": 147,
         "startChar": 6,
