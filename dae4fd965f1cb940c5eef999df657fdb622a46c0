@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed1c791_9837b17c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T23:07:41Z",
+      "side": 1,
+      "message": "i may need to add more comments in the code, and better param names until then..",
+      "parentUuid": "3adb707a_39a15d1d",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "dae4fd965f1cb940c5eef999df657fdb622a46c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d9e6b35_0a050bb3",
