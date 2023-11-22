@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481fddee_7ee97c76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-22T23:25:35Z",
+      "side": 1,
+      "message": "this is basically reverting https://r.android.com/1701925\n\nprobably need a software gatekeeper impl still\n\neven though presubmit passes, `VtsAidlKeyMintTargetTest` fails. i\u0027m trying to figure out how much else is failing",
+      "revId": "6811ef8f47ca7d85f673b2162c64f27c5c86ebbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
