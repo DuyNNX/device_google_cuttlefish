@@ -16,6 +16,24 @@
       "message": "Can we enable this as a runtime flag? To keep backwards compatibility working with a number of other guests, we need this support to be toggle-able.",
       "revId": "36154ddd7bcc9ebb0dcf171059ae236641631bad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dc45b3_666acc21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T16:37:14Z",
+      "side": 1,
+      "message": "actually, it has been. this CL and reverted CL doesn\u0027t enable vhost-user-vsock yet.\n\nb/312683356 happened because socket_vsock_proxy was supposed to be used in only guest, but it is actually used in the host as well. (it\u0027s regression during some refactoring which is included)",
+      "parentUuid": "74088a25_852fbf4d",
+      "revId": "36154ddd7bcc9ebb0dcf171059ae236641631bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
