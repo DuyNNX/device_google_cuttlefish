@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4773ea59_52ca5038",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T04:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9167d62c_45c767cd",
+      "range": {
+        "startLine": 726,
+        "startChar": 8,
+        "endLine": 726,
+        "endChar": 14
+      },
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57917d97_7cd97201",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbaf1b7_0b5507dc",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T04:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57917d97_7cd97201",
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3124bcf6_c71caa5a",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-11-21T22:03:51Z",
       "side": 1,
       "message": "nit:\n```\n      auto path \u003d fmt::format(\"/tmp/vhost/{}.socket,max-queue-size\u003d256\",\n                              instance.vsock_guest_cid());\n```",
+      "range": {
+        "startLine": 573,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 34
+      },
+      "revId": "ad8bd8b69fc4ddfa5d138bf65ab53c8312e7e59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93daf91a_50d7a317",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T04:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3124bcf6_c71caa5a",
       "range": {
         "startLine": 573,
         "startChar": 6,
