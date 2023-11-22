@@ -78,6 +78,8 @@ namespace cuttlefish {
 struct PollSharedFd;
 class Epoll;
 class FileInstance;
+struct VhostUserVsockCid;
+struct VsockCid;
 
 /**
  * Counted reference to a FileInstance.
@@ -169,9 +171,11 @@ class SharedFD {
 
 #ifdef __linux__
   static SharedFD VsockServer(unsigned int port, int type,
+                              std::optional<int> vhost_user_cid,
                               unsigned int cid = VMADDR_CID_ANY);
-  static SharedFD VsockServer(int type);
-  static SharedFD VsockClient(unsigned int cid, unsigned int port, int type);
+  static SharedFD VsockServer(int type, std::optional<int> vhost_user_cid);
+  static SharedFD VsockClient(unsigned int cid, unsigned int port, int type,
+                              bool vhost_user);
 #endif
 
   bool operator==(const SharedFD& rhs) const { return value_ == rhs.value_; }
