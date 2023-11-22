@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9e6b35_0a050bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-22T17:16:30Z",
+      "side": 1,
+      "message": "I confirm that the bug isn\u0027t reproducible with this CL (https://android-build.corp.google.com/abtd/run/L48800030000428173)",
+      "revId": "dae4fd965f1cb940c5eef999df657fdb622a46c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
