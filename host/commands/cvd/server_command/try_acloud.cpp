@@ -30,6 +30,8 @@
 #include "host/commands/cvd/server_command/utils.h"
 #include "host/commands/cvd/types.h"
 
+#define ENABLE_CVDR_TRANSLATION 0
+
 namespace cuttlefish {
 
 class TryAcloudCommand : public CvdServerHandler {
@@ -51,15 +53,21 @@ class TryAcloudCommand : public CvdServerHandler {
    * - `cvd` for local instance management, determined by flag
    * `--local-instance`.
    *
-   * - Or `cvdr` for remote instance management.
+   * - Or `cvdr` for remote instance management (#if ENABLE_CVDR_TRANSLATION).
    *
    * If the test fails, the command will be handed to the `python acloud CLI`.
    *
    */
+#if ENABLE_CVDR_TRANSLATION
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     auto res = VerifyWithCvdRemote(request);
     return res.ok() ? res : VerifyWithCvd(request);
   }
+#else
+  Result<cvd::Response> Handle(const RequestWithStdio& request) override {
+    return VerifyWithCvd(request);
+  }
+#endif
 
   Result<void> Interrupt() override {
     std::lock_guard interrupt_lock(interrupt_mutex_);
