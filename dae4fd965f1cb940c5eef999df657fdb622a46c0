@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3ba4ba_3a7a52ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-23T00:39:26Z",
+      "side": 1,
+      "message": "Thanks, appreciate the explanation, that makes sense. Would appreciate that in the code somewhere, or in a `.md` file in the source tree. Parameter names sound good too.",
+      "parentUuid": "0ed1c791_9837b17c",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "dae4fd965f1cb940c5eef999df657fdb622a46c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d9e6b35_0a050bb3",
