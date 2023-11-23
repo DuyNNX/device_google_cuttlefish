@@ -1,3 +1,5 @@
+<<<<<<< PATCH SET (3faa13 SELinux: remove unused sepolicy)
+=======
 gpu_access(platform_app)
 
 allow platform_app broadcastradio_service:service_manager find;
@@ -11,3 +13,4 @@ dontaudit platform_app default_android_service:service_manager find;
 # WLC
 allow platform_app hal_wireless_charger_service:service_manager find;
 binder_call(platform_app, hal_wireless_charger)
+>>>>>>> BASE      (65067a SELinux: fix the wireless_charger denials)
