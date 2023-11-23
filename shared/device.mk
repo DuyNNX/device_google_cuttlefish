@@ -447,6 +447,8 @@ PRODUCT_COPY_FILES += \
 endif
 
 # Trusty VM
+TRUSTY_KEYMINT_IMPL ?= rust
+
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
 $(call inherit-product, system/core/trusty/trusty-base.mk)
 $(call inherit-product, system/core/trusty/trusty-storage.mk)
