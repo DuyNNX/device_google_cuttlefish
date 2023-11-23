@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f04804_bb1cabb0",
+        "filename": "host/commands/cvd/server_command/try_acloud.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-11-23T00:57:44Z",
+      "side": 1,
+      "message": "nit:\n```\nResult\u003ccvd::Response\u003e Handle(const RequestWithStdio\u0026 request) override {\n#if ENABLE_CVDR_TRANSLATION\n  auto res \u003d VerifyWithCvdRemote(request)\n  if (res.ok()) return res;\n#endif\n  VerifyWithCvd(request);\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "0050d29264f8290c0badfee5ab71a715853dbd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
