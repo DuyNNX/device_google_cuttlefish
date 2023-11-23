@@ -94,6 +94,30 @@
       },
       "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262d86a1_502bec7e",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-23T14:54:02Z",
+      "side": 1,
+      "message": "Good clarification. Yes - it reads the rest of the line.\n\nAs for `ParseMiscInfo` - I decided not to use that because of some link errors I couldn\u0027t work around related to that logic being in assemble_cvd and this being part of run_cvd. I labelled that bit of code as a TODO however so I can come back to it later.",
+      "parentUuid": "28fcede1_f6537900",
+      "range": {
+        "startLine": 197,
+        "startChar": 46,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "f88b0e226cdfb99535cefe105dfe6438813b3372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
