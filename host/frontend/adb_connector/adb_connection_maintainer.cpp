@@ -58,6 +58,8 @@ std::string MakeDisconnectMessage(const std::string& address) {
 constexpr char kAdbOkayStatusResponse[] = "OKAY";
 constexpr std::size_t kAdbStatusResponseLength =
     sizeof kAdbOkayStatusResponse - 1;
+constexpr char kAdbUnauthorized[] = "device unauthorized.";
+constexpr std::size_t kAdbUnauthorizedLength = sizeof kAdbUnauthorized - 1;
 // adb sends the length of what is to follow as a 4 characters string of hex
 // digits
 constexpr std::size_t kAdbMessageLengthLength = 4;
@@ -140,6 +142,23 @@ int RecvUptimeResult(const SharedFD& sock) {
   return std::stoi(uptime_str);
 }
 
+bool IsAdbUnauthorized(const std::string& address) {
+  auto sock = SharedFD::SocketLocalClient(kAdbDaemonPort, SOCK_STREAM);
+  // socket isn't open, so we are not checking for authorization.
+  if (!sock->IsOpen()) {
+    return false;
+  }
+
+  if (AdbSendMessage(sock, MakeTransportMessage(address))) {
+    return false;
+  }
+  auto response = RecvAdbResponse(sock);
+  if (response.size() < kAdbUnauthorizedLength) {
+    return false;
+  }
+  return response.compare(0, kAdbUnauthorizedLength, kAdbUnauthorized) == 0;
+}
+
 // There needs to be a gap between the adb commands, the daemon isn't able to
 // handle the avalanche of requests we would be sending without a sleep. Five
 // seconds is much larger than seems necessary so we should be more than okay.
@@ -151,6 +170,13 @@ void EstablishConnection(const std::string& address) {
     sleep(kAdbCommandGapTime);
   }
   LOG(DEBUG) << "adb connect message for " << address << " successfully sent";
+  sleep(kAdbCommandGapTime);
+
+  while (IsAdbUnauthorized(address)) {
+    LOG(WARNING) << "Adb unauthorized, retrying";
+    sleep(kAdbCommandGapTime);
+  }
+  LOG(DEBUG) << "adb connected";
   sleep(kAdbCommandGapTime);
 }
 
