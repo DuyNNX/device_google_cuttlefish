@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb13115_60c4af64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-23T13:42:22Z",
+      "side": 1,
+      "message": "I tested QEMU8 binary with every GPU mode on internal repo, and it works as expected.",
+      "revId": "4181baee99feda4aa7cd2e8a1ea63978c52ad50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
