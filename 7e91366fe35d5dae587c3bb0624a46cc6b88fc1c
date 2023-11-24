@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871ead98_e6fcb350",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-24T15:28:35Z",
+      "side": 1,
+      "message": "out of curiosity, transport message doesn\u0027t cause authorization pop up? or connect msg matters?",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c911a36a_a1e65416",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-11-24T15:28:35Z",
+      "side": 1,
+      "message": "```suggestion\n  if (AdbSendMessage(MakeTransportMessage(address))) {\n```\n\nit could become simpler",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 60
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
