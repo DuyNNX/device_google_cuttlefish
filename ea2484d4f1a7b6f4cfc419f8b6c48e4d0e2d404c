@@ -51,6 +51,24 @@
       "parentUuid": "7eef12bb_b889e439",
       "revId": "ea2484d4f1a7b6f4cfc419f8b6c48e4d0e2d404c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a29b24_eff1233b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118600
+      },
+      "writtenOn": "2023-11-24T12:23:43Z",
+      "side": 1,
+      "message": "Hi Alistair,\n\nYes, in our case, we specify \"android.console\u003dhvc0\".  I will abandon this patch as we can try to enable hvc1 for kernel console for Xen virtual machine.",
+      "parentUuid": "73304bb2_2054dac2",
+      "revId": "ea2484d4f1a7b6f4cfc419f8b6c48e4d0e2d404c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
