@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd9bdda_a1f0193c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2023-11-24T17:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e60ea2_e9cbc5a2",
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9a90e87_c019eb78",
@@ -153,6 +171,24 @@
       "writtenOn": "2023-11-14T18:19:11Z",
       "side": 1,
       "message": "cp: cannot stat \u0027/usr/local/google/home/weihsu/server-live-kernel/l156/*.deb\u0027: No such file or directory\n\nPlease fix this line of code. Thanks!",
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7069fe_b0885a5c",
+        "filename": "tools/gigabyte-ampere-cuttlefish-installer/kernel_build_deb_qemu.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2023-11-24T17:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e3ca5d_29d3bbec",
       "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

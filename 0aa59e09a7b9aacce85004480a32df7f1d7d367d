@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abe8b73_6a6bfc75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2023-11-24T17:55:29Z",
+      "side": 1,
+      "message": "kernel configs are already upstreamed to the kernel repo.\nbuilding kernel with qemu has been updated.",
+      "revId": "0aa59e09a7b9aacce85004480a32df7f1d7d367d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
