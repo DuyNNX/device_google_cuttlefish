@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6dd632b_32ec44c9",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-27T17:41:59Z",
+      "side": 1,
+      "message": "if you fail to connect, then you skip the authorized check? is that intended?\n\nsame question for the rest of the `return false` below. i\u0027d think that you\u0027d want to `return true` in all the error cases so that you keep retrying until you see a message from adb *and* confirm it isn\u0027t an unauthorized error",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "871ead98_e6fcb350",
         "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
         "patchSetId": 3
@@ -138,6 +161,46 @@
         "startChar": 2,
         "endLine": 152,
         "endChar": 60
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a08b20_8df80636",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-27T17:41:59Z",
+      "side": 1,
+      "message": "`AdbSendMessage` returns `true` on success. i think you want the check to be `if (!AdbSendMessage(sock, MakeTransportMessage(address))) { return ...; }` so that you early out when it fails\n\nor, are you expecting a non-`OKAY` status? if so, maybe don\u0027t use `AdbSendMessage` and instead make the check something like\n\n```\n  if (!SendAll(sock, MakeTransportMessage(address))) {\n    LOG(WARNING) \u003c\u003c \"failed to send all bytes to adb daemon\";\n    return true;  // basic error \u003d\u003e assume unauthorized\n  }\n  const std::string status \u003d RecvAll(sock, kAdbStatusResponseLength);\n  if (status \u003d\u003d kAdbOkayStatusResponse) {\n    return false; // OKAY response \u003d\u003e assume authorized\n  }\n  // read the error message\n  auto response \u003d RecvAdbResponse(sock);\n  if (response.empty()) {\n    return true; // basic error \u003d\u003e assume unauthorized\n  }\n  if (response \u003d\u003d kAdbUnauthorizedMsg) {\n    return true; // explicitly unauthorized\n  }\n  return ??; // some other kind of error, unclear what to do\n```",
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c514bc47_cc459a80",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-11-27T17:41:59Z",
+      "side": 1,
+      "message": "this is mixing up error handling and business logic. `RecvAdbResponse` is already mixing things up in its return value unfortunately, so ideally we\u0027d fix that directly, but if we don\u0027t want to, then maybe do something like\n\n```\n  auto response \u003d RecvAdbResponse(sock);\n  if (response.empty()) {\n    return true;\n  }\n  return response \u003d\u003d kAdbUnauthorizedMsg;\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 79
       },
       "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
