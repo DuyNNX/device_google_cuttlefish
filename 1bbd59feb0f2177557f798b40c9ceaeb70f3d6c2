@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c9a3715_7ee3e440",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-27T22:16:00Z",
+      "side": 1,
+      "message": "Rather than `PRODUCT_VENDOR_PROPERTIES` is it possible to set this using `PRODUCT_DEFAULT_PROPERTY_OVERRIDES` for CHD specifically? [`bootable/recovery/README.md` claims](https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/README.md;l\u003d143;drc\u003da3954457b0f3821d3f989fcc4700aa6c1054e875)\n\n\u003e Although `ro.adb.secure` is a runtime property, its value is set at build time (written into `/prop.default`). It defaults to `1` on `-user` builds, and `0` for other build variants. The value is overridable via `PRODUCT_DEFAULT_PROPERTY_OVERRIDES`.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "1bbd59feb0f2177557f798b40c9ceaeb70f3d6c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43d8a010_3591369f",
         "filename": "shared/device.mk",
         "patchSetId": 2
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "Right now we need this for userdebug as well because some system images set `ro.adb.secure\u003d1` on userdebug builds, so I was thinking about overriding the system setting at cuttlefish vendor. But there are some discussions ongoing at b/311570034. I\u0027ll update this cl later once we got the conclusion.",
       "parentUuid": "43d8a010_3591369f",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "1bbd59feb0f2177557f798b40c9ceaeb70f3d6c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4629f00_76e0032b",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-27T22:16:00Z",
+      "side": 1,
+      "message": "@rammuthiah@google.com - \"only added for user builds\" is already the state before this CL.\n```\nifeq ($(TARGET_BUILD_VARIANT),user)\nPRODUCT_PRODUCT_PROPERTIES +\u003d \\\n    ro.adb.secure\u003d0 \\\n    ro.debuggable\u003d1\nendif\n```",
+      "parentUuid": "523565e9_3a6758f0",
       "range": {
         "startLine": 86,
         "startChar": 0,
