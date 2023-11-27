@@ -45,6 +45,54 @@
       },
       "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517cd5cb_ec44759f",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-27T02:52:22Z",
+      "side": 1,
+      "message": "Yes, according to my testing, only adb connect pops up the authorization window.",
+      "parentUuid": "871ead98_e6fcb350",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7edbed_83b60f72",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-27T02:52:22Z",
+      "side": 1,
+      "message": "My original thought was to skip checking adb authentication when `!sock-\u003eIsOpen()`. That\u0027s why I explicitly returned `false` at line#149 for this case. Do we want to relay on the current behavior of `RecvAdbResponse()`, which returns an empty string when `!sock-\u003eIsOpen()`?",
+      "parentUuid": "c911a36a_a1e65416",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 60
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
