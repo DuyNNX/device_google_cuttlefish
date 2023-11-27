@@ -16,6 +16,29 @@
       "message": "We are still interested in seeing this change landing. Thanks.",
       "revId": "33545328b8fe9150ac071c10cb05520597dba256",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fe9bd1_f0351058",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-27T17:25:56Z",
+      "side": 1,
+      "message": "Carry over from ag/25235904:\n\nIIUC, we only have `device/google/cuttlefish_vmm/qemu/x86_64-linux-gnu` so far and not `device/google/cuttlefish_vmm/qemu/aarch64-linux-gnu`.\n\nI believe this needs to also check the host arch since the host package does not include an aarch64 QEMU prebuilt.",
+      "range": {
+        "startLine": 75,
+        "startChar": 36,
+        "endLine": 75,
+        "endChar": 67
+      },
+      "revId": "33545328b8fe9150ac071c10cb05520597dba256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
