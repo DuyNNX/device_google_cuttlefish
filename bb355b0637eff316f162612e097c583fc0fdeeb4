@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1dda54_88239d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2023-11-27T08:27:16Z",
+      "side": 1,
+      "message": "Hi Ram, is this CL good enough for our purpose or do we want to back port aosp/2622720 properly?",
+      "revId": "bb355b0637eff316f162612e097c583fc0fdeeb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
