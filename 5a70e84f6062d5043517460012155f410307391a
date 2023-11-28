@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c34e679_cc6dbc88",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-11-28T12:21:12Z",
+      "side": 1,
+      "message": "Minor nit - make these an enum or move them to a header file?",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 60
+      },
+      "revId": "5a70e84f6062d5043517460012155f410307391a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
