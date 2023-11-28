@@ -24,21 +24,23 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
 #include "host/libs/config/inject.h"
+#include "host/libs/config/kernel_log_pipe_provider.h"
 
 namespace cuttlefish {
 
 ServerLoop::~ServerLoop() = default;
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific,
-                                 AutoSecureEnvFiles::Type,
-                                 WebRtcRecorder>,
-                 ServerLoop>
+fruit::Component<
+    fruit::Required<
+        const CuttlefishConfig, const CuttlefishConfig::InstanceSpecific,
+        AutoSecureEnvFiles::Type, WebRtcRecorder, KernelLogPipeProvider>,
+    ServerLoop>
 serverLoopComponent() {
   using run_cvd_impl::ServerLoopImpl;
   return fruit::createComponent()
       .bind<ServerLoop, ServerLoopImpl>()
       .addMultibinding<LateInjected, ServerLoopImpl>()
+      .addMultibinding<KernelLogPipeConsumer, ServerLoopImpl>()
       .addMultibinding<SetupFeature, ServerLoopImpl>();
 }
 

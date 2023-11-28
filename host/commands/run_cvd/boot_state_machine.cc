@@ -25,6 +25,7 @@
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
@@ -50,19 +51,18 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
   }
   auto pid = fork();
   if (pid) {
+    // Check if restoring a snapshot. If restoring a snapshot, wait for the
+    // files to be copied before attempting to read.
+    if (!config.snapshot_path().empty()) {
+      // While kernel.log in cuttlefish dir does not exist, keep looping.
+      while (!FileExists(instance.kernel_log_path())) {
+      }
+      LOG(INFO) << "Kernel file copied successfully";
+    }
     // Explicitly close here, otherwise we may end up reading forever if the
     // child process dies.
     write_end->Close();
     RunnerExitCodes exit_code;
-    // Temporary solution for restore. Restore does not print out the boot
-    // successful message, and as such READ would indefinitely block. Instead,
-    // exit the process early to have it running in the background until a
-    // proper solution is implemented. This is needed to keep the daemon
-    // behavior while restoring. Tracking actual fix in b/309006171
-    if (!config.snapshot_path().empty()) {
-      exit_code = RunnerExitCodes::kSuccess;
-      std::exit(exit_code);
-    }
     auto bytes_read = read_end->Read(&exit_code, sizeof(exit_code));
     if (bytes_read != sizeof(exit_code)) {
       LOG(ERROR) << "Failed to read a complete exit code, read " << bytes_read
@@ -70,6 +70,8 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
       exit_code = RunnerExitCodes::kPipeIOError;
     } else if (exit_code == RunnerExitCodes::kSuccess) {
       LOG(INFO) << "Virtual device booted successfully";
+    } else if (exit_code == RunnerExitCodes::kRestoreSuccess) {
+      LOG(INFO) << "Virtual device restored successfully";
     } else if (exit_code == RunnerExitCodes::kVirtualDeviceBootFailed) {
       LOG(ERROR) << "Virtual device failed to boot";
     } else {

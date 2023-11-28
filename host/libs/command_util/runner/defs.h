@@ -50,6 +50,7 @@ enum RunnerExitCodes : int {
   kTpmPassthroughError = 24,
   kModemSimulatorServerError = 25,
   kSocketProxyServerError = 26,
+  kRestoreSuccess = 27,
 };
 
 // Actions supported by the launcher server

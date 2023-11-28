@@ -377,6 +377,7 @@ class CuttlefishConfig {
 
     std::string console_path() const;
 
+    std::string kernel_log_path() const;
     std::string logcat_path() const;
 
     std::string kernel_log_pipe_name() const;

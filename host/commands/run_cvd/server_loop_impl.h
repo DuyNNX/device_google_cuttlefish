@@ -35,6 +35,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
 #include "host/libs/config/inject.h"
+#include "host/libs/config/kernel_log_pipe_provider.h"
 #include "host/libs/process_monitor/process_monitor.h"
 
 namespace cuttlefish {
@@ -42,12 +43,14 @@ namespace run_cvd_impl {
 
 class ServerLoopImpl : public ServerLoop,
                        public SetupFeature,
+                       public KernelLogPipeConsumer,
                        public LateInjected {
  public:
   INJECT(ServerLoopImpl(const CuttlefishConfig& config,
                         const CuttlefishConfig::InstanceSpecific& instance,
                         AutoSecureEnvFiles::Type& secure_env_files,
-                        WebRtcRecorder& webrtc_recorder));
+                        WebRtcRecorder& webrtc_recorder,
+                        KernelLogPipeProvider& kernel_log_pipe_provider));
 
   Result<void> LateInject(fruit::Injector<>& injector) override;
 
@@ -66,7 +69,10 @@ class ServerLoopImpl : public ServerLoop,
  private:
   bool Enabled() const override { return true; }
   std::unordered_set<SetupFeature*> Dependencies() const override {
-    return {&secure_env_files_};
+    return {
+        static_cast<SetupFeature*>(&kernel_log_pipe_provider_),
+        &secure_env_files_,
+    };
   }
   Result<void> ResultSetup() override;
   Result<void> HandleExtended(const LauncherActionInfo& action_info,
@@ -108,8 +114,10 @@ class ServerLoopImpl : public ServerLoop,
    */
   AutoSecureEnvFiles::Type& secure_env_files_;
   WebRtcRecorder& webrtc_recorder_;
+  KernelLogPipeProvider& kernel_log_pipe_provider_;
   std::vector<CommandSource*> command_sources_;
   SharedFD server_;
+  SharedFD kernel_log_pipe_fd_;
   // mapping from the name of vm_manager to control_sock path
   std::unordered_map<std::string, std::string> vm_name_to_control_sock_;
   std::atomic<DeviceStatus> device_status_;

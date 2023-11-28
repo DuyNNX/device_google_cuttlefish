@@ -173,6 +173,11 @@ Result<void> ServerLoopImpl::HandleResume(const std::string& serialized_data,
   LOG(DEBUG) << "Resuming the guest..";
   CF_EXPECT(ResumeGuest());
   LOG(DEBUG) << "The guest resumed.";
+
+  if (!config_.snapshot_path().empty()) {
+    RunnerExitCodes exit_code = RunnerExitCodes::kRestoreSuccess;
+    kernel_log_pipe_fd_->Write(&exit_code, sizeof(exit_code));
+  }
   return {};
 }
 
