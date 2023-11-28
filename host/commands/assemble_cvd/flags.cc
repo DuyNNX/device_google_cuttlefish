@@ -829,6 +829,112 @@ Result<std::vector<std::string>> GetFlagStrValueForInstances(
   return value_vec;
 }
 
+<<<<<<< PATCH SET (87a1a0 Revert "Force swiftshader gfx on Android T guests")
+#ifndef __APPLE__
+Result<std::string> SelectGpuMode(
+    const std::string& gpu_mode_arg, const std::string& vm_manager,
+    const GuestConfig& guest_config,
+    const GraphicsAvailability& graphics_availability) {
+  if (gpu_mode_arg != kGpuModeAuto && gpu_mode_arg != kGpuModeDrmVirgl &&
+      gpu_mode_arg != kGpuModeGfxstream &&
+      gpu_mode_arg != kGpuModeGfxstreamGuestAngle &&
+      gpu_mode_arg != kGpuModeGfxstreamGuestAngleHostSwiftShader &&
+      gpu_mode_arg != kGpuModeGuestSwiftshader &&
+      gpu_mode_arg != kGpuModeNone) {
+    return CF_ERR("Invalid gpu_mode: " << gpu_mode_arg);
+  }
+
+  if (gpu_mode_arg == kGpuModeAuto) {
+    if (vm_manager == QemuManager::name() &&
+        !IsHostCompatible(guest_config.target_arch)) {
+      LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
+      return kGpuModeDrmVirgl;
+    }
+
+    if (ShouldEnableAcceleratedRendering(graphics_availability)) {
+      LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
+                << "rendering support.";
+      if (vm_manager == QemuManager::name()) {
+        LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
+        return kGpuModeDrmVirgl;
+      } else {
+        LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
+        return kGpuModeGfxstream;
+      }
+    } else {
+      LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
+                   "accelerated rendering support, enabling "
+                   "--gpu_mode=guest_swiftshader.";
+      return kGpuModeGuestSwiftshader;
+    }
+  }
+
+  if (gpu_mode_arg == kGpuModeGfxstream ||
+      gpu_mode_arg == kGpuModeGfxstreamGuestAngle ||
+      gpu_mode_arg == kGpuModeDrmVirgl) {
+    if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
+      LOG(ERROR) << "--gpu_mode=" << gpu_mode_arg
+                 << " was requested but the prerequisites for accelerated "
+                    "rendering were not detected so the device may not "
+                    "function correctly. Please consider switching to "
+                    "--gpu_mode=auto or --gpu_mode=guest_swiftshader.";
+    }
+  }
+
+  return gpu_mode_arg;
+}
+#endif
+
+Result<std::string> InitializeGpuMode(
+    const std::string& gpu_mode_arg, const bool gpu_vhost_user_arg,
+    const std::string& vm_manager, const GuestConfig& guest_config,
+    CuttlefishConfig::MutableInstanceSpecific* instance) {
+#ifdef __APPLE__
+  (void)vm_manager;
+  (void)guest_config;
+  CF_EXPECT(gpu_mode_arg == kGpuModeAuto ||
+            gpu_mode_arg == kGpuModeGuestSwiftshader ||
+            gpu_mode_arg == kGpuModeDrmVirgl || gpu_mode_arg == kGpuModeNone);
+  std::string gpu_mode = gpu_mode_arg;
+  if (gpu_mode == kGpuModeAuto) {
+    gpu_mode = kGpuModeGuestSwiftshader;
+  }
+  instance->set_gpu_mode(gpu_mode);
+#else
+  const GraphicsAvailability graphics_availability =
+      GetGraphicsAvailabilityWithSubprocessCheck();
+  LOG(DEBUG) << graphics_availability;
+
+  const std::string gpu_mode = CF_EXPECT(SelectGpuMode(
+      gpu_mode_arg, vm_manager, guest_config, graphics_availability));
+
+  const auto angle_features = CF_EXPECT(GetNeededAngleFeatures(
+      CF_EXPECT(GetRenderingMode(gpu_mode)), graphics_availability));
+  instance->set_gpu_angle_feature_overrides_enabled(
+      angle_features.angle_feature_overrides_enabled);
+  instance->set_gpu_angle_feature_overrides_disabled(
+      angle_features.angle_feature_overrides_disabled);
+
+  if (gpu_vhost_user_arg) {
+    const auto gpu_vhost_user_features =
+        CF_EXPECT(GetNeededVhostUserGpuHostRendererFeatures(
+            CF_EXPECT(GetRenderingMode(gpu_mode)), graphics_availability));
+    instance->set_enable_gpu_external_blob(
+        gpu_vhost_user_features.external_blob);
+    instance->set_enable_gpu_system_blob(gpu_vhost_user_features.system_blob);
+  } else {
+    instance->set_enable_gpu_external_blob(false);
+    instance->set_enable_gpu_system_blob(false);
+  }
+
+#endif
+  instance->set_gpu_mode(gpu_mode);
+  instance->set_enable_gpu_vhost_user(gpu_vhost_user_arg);
+  return gpu_mode;
+}
+
+=======
+>>>>>>> BASE      (f6c712 Merge changes I260b72de,Ib939371f into main)
 Result<void> CheckSnapshotCompatible(
     const bool must_be_compatible,
     const std::map<int, std::string>& calculated_gpu_mode) {
