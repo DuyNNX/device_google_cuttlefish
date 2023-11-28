@@ -1098,6 +1098,10 @@ std::string CuttlefishConfig::InstanceSpecific::console_path() const {
   return AbsolutePath(PerInstancePath("console"));
 }
 
+std::string CuttlefishConfig::InstanceSpecific::kernel_log_path() const {
+  return AbsolutePath(PerInstanceLogPath("kernel.log"));
+}
+
 std::string CuttlefishConfig::InstanceSpecific::logcat_path() const {
   return AbsolutePath(PerInstanceLogPath("logcat"));
 }

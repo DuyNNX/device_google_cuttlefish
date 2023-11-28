@@ -63,12 +63,13 @@ bool ServerLoopImpl::CreateQcowOverlay(const std::string& crosvm_path,
 ServerLoopImpl::ServerLoopImpl(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance,
-    AutoSecureEnvFiles::Type& secure_env_files,
-    WebRtcRecorder& webrtc_recorder)
+    AutoSecureEnvFiles::Type& secure_env_files, WebRtcRecorder& webrtc_recorder,
+    KernelLogPipeProvider& kernel_log_pipe_provider)
     : config_(config),
       instance_(instance),
       secure_env_files_(secure_env_files),
       webrtc_recorder_(webrtc_recorder),
+      kernel_log_pipe_provider_(kernel_log_pipe_provider),
       vm_name_to_control_sock_{InitializeVmToControlSockPath(instance)},
       device_status_{DeviceStatus::kUnknown} {}
 
@@ -95,6 +96,11 @@ Result<void> ServerLoopImpl::Run() {
                                  channel_to_secure_env);
 
   CF_EXPECT(process_monitor.StartAndMonitorProcesses());
+
+  if (!config_.snapshot_path().empty()) {
+    RunnerExitCodes exit_code = RunnerExitCodes::kRestoreSuccess;
+    kernel_log_pipe_fd_->Write(&exit_code, sizeof(exit_code));
+  }
   device_status_ = DeviceStatus::kActive;
 
   while (true) {
@@ -137,6 +143,12 @@ Result<void> ServerLoopImpl::ResultSetup() {
   auto launcher_monitor_path = instance_.launcher_monitor_socket_path();
   server_ = SharedFD::SocketLocalServer(launcher_monitor_path.c_str(), false,
                                         SOCK_STREAM, 0666);
+  if (!config_.snapshot_path().empty()) {
+    kernel_log_pipe_fd_ = kernel_log_pipe_provider_.KernelLogPipe();
+    CF_EXPECTF(kernel_log_pipe_fd_->IsOpen(),
+               "Could not get boot events pipe: {}",
+               kernel_log_pipe_fd_->StrError());
+  }
   CF_EXPECTF(server_->IsOpen(), "Error when opening launcher server: {}",
              server_->StrError());
   return {};
