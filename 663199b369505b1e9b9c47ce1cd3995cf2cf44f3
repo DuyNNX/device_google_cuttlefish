@@ -16,6 +16,46 @@
       "message": "Thanks. PTAL.\nI couldn\u0027t test it on an ARM machine. Let me know if there is anything I can do to help.",
       "revId": "663199b369505b1e9b9c47ce1cd3995cf2cf44f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94706c8_1ad5fc60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-28T17:04:39Z",
+      "side": 1,
+      "message": "LGTM but I want @weihsu@google.com to confirm this is okay.",
+      "revId": "663199b369505b1e9b9c47ce1cd3995cf2cf44f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d437b04f_56632193",
+        "filename": "host/libs/config/config_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-11-28T17:04:39Z",
+      "side": 1,
+      "message": "```suggestion\n  if (HostArch() \u003d\u003d Arch::X86_64) {\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "663199b369505b1e9b9c47ce1cd3995cf2cf44f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
