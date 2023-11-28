@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8085273b_be24a632",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-28T20:13:26Z",
+      "side": 1,
+      "message": "The other half of the `std::string_view` change is using a `\u003d\u003d` comparison here.\n\nhttps://godbolt.org/z/a94qYhd86\n\n```\nreturn RecvAdbResponse(sock) \u003d\u003d kAdbUnauthorizedMsg;\n```",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
