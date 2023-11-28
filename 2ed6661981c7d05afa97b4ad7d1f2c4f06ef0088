@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e867cd0_6c7801a5",
+        "filename": "tools/gigabyte-ampere-cuttlefish-installer/addpreseed.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2023-11-28T21:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab458527_c857ea57",
+      "revId": "2ed6661981c7d05afa97b4ad7d1f2c4f06ef0088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d761bc5_358de148",
