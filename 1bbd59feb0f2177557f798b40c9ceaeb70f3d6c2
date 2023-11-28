@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c4b5c38_76687e50",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-28T03:09:59Z",
+      "side": 1,
+      "message": "The problem of CHD is that some SSI set `ro.adb.secure\u003d1` as a system property, so we need to override that configuration by cuttlefish vendor. That\u0027s why I didn\u0027t use `PRODUCT_DEFAULT_PROPERTY_OVERRIDES` here.\n\nBut I\u0027m going to abandon this cl because according to the discussion at aosp/2839717, `ro.adb.secure` should not be configurable at /vendor. I\u0027ll try to use debug ramdisk for CHD.",
+      "parentUuid": "5c9a3715_7ee3e440",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "1bbd59feb0f2177557f798b40c9ceaeb70f3d6c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43d8a010_3591369f",
         "filename": "shared/device.mk",
         "patchSetId": 2
