@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c66054_9526dc96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-29T20:43:39Z",
+      "side": 1,
+      "message": "Please find one bash process pid, and try:\n```\ncat /proc/\u003cpid\u003e/status | egrep \"Uids:\"\n```\n\nThis will show 4 uids separated by, normally a `tab`. We will save the first two, and use the first one as the owner of the process.",
+      "revId": "bf3f6cb17eb97362bb7162724f0a077a4264dfb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
