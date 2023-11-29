@@ -46,6 +46,30 @@
       },
       "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f29ad0_72208593",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-29T06:32:03Z",
+      "side": 1,
+      "message": "And the reason why I check `response.empty()` before `response.size() \u003c kAdbUnauthMsgLength` is to separate the error handling logic and business logic.\n```\nif (response.empty()) {\n  return false;  // do not wait for adb authorization because failed to receive adb response\n}\n\nif (response.size() \u003c kAdbUnauthMsgLength) {\n  return false;  // do not wait for adb authorization because the get-state error is not \"device unauthorized\"\n}\n```\n\nOr do you think we should merge them?",
+      "parentUuid": "d5a81fb4_9262e625",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
