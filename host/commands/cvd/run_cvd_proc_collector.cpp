@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cstdio>
 #include <unordered_set>
 
 #include "common/libs/utils/contains.h"
@@ -180,12 +181,22 @@ RunCvdProcessCollector::CollectInfo() {
     }
     // this is the other run_cvd process under the same instance i
     id_instance_map[run_cvd_info.id_].pids_.insert(run_cvd_info.pid_);
+    CF_EXPECT_LE(id_instance_map[run_cvd_info.id_].pids_.size(), 2);
+    if (id_instance_map[run_cvd_info.id_].pids_.size() == 1) {
+      id_instance_map[run_cvd_info.id_].parent_run_cvd_pid_ = run_cvd_info.pid_;
+      continue;
+    }
+    auto first_pid = *(id_instance_map[run_cvd_info.id_].pids_.begin());
+    auto second_pid = *(id_instance_map[run_cvd_info.id_].pids_.rbegin());
+    id_instance_map[run_cvd_info.id_].parent_run_cvd_pid_ =
+        (first_pid == CF_EXPECT(Ppid(second_pid))) ? first_pid : second_pid;
   }
   std::vector<GroupProcInfo> output;
   output.reserve(groups.size());
   for (auto& [_, group] : groups) {
     output.push_back(std::move(group));
   }
+
   return output;
 }
 
