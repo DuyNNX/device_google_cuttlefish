@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6670f8aa_a78bef5f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-11-29T23:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e76cfff_e3f4e041",
+      "range": {
+        "startLine": 1777,
+        "startChar": 28,
+        "endLine": 1777,
+        "endChar": 29
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c07f1d8_ed2b4150",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2358bba1_fef394f9",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-11-29T23:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c07f1d8_ed2b4150",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6f68387_6c53d557",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-21T21:46:40Z",
       "side": 1,
       "message": "nit: could be reversed to look like a [guard](https://en.wikipedia.org/wiki/Guard_(computer_science)), similar to the other methods.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122e133a_80c9c5fa",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-11-29T23:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f68387_6c53d557",
       "range": {
         "startLine": 91,
         "startChar": 4,
@@ -106,6 +178,54 @@
       "writtenOn": "2023-11-21T21:46:40Z",
       "side": 1,
       "message": "Can this return a `const Json::Value\u0026` since it is a `const` method?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 27
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6bf3fa_c319b75f",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-11-29T23:55:56Z",
+      "side": 1,
+      "message": "I reworked it to be instance specific and converted mcu_config_path to a vector to allow per instance configurations.",
+      "parentUuid": "cb018d4b_c0e32016",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 27
+      },
+      "revId": "0c05ab1a02e974e139138ae80853d3eea0978c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2f455f_d323bc57",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-11-29T23:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf79666_ffa7c945",
       "range": {
         "startLine": 230,
         "startChar": 2,
