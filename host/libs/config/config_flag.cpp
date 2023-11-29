@@ -177,7 +177,11 @@ class ConfigFlagImpl : public ConfigFlag {
     return {};
   }
   std::optional<std::string> FindAndroidInfoConfig() const {
-    auto info_path = system_image_dir_flag_.Path() + "/android-info.txt";
+    std::istringstream image_dir_paths(system_image_dir_flag_.Path());
+    auto info_path = std::string();
+    std::getline(image_dir_paths, info_path, ',');
+    info_path += "/android-info.txt";
+
     LOG(INFO) << "Reading --config option from: " << info_path;
     if (!FileExists(info_path)) {
       return {};
