@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0349e458_386c830a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-29T20:48:20Z",
+      "side": 1,
+      "message": "Won\u0027t submit this yet until we fix the `stop_cvd` issue.",
+      "revId": "7da52c2f4f45ae759e78036a5edf58f651cdd721",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
