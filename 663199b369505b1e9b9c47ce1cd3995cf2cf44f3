@@ -35,6 +35,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d672f9_97f6d225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-29T09:58:37Z",
+      "side": 1,
+      "message": "Thank you. Wei-chung PTAL.",
+      "revId": "663199b369505b1e9b9c47ce1cd3995cf2cf44f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf3adf6_e18aaf55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-29T09:58:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a94706c8_1ad5fc60",
+      "revId": "663199b369505b1e9b9c47ce1cd3995cf2cf44f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d437b04f_56632193",
@@ -48,6 +83,30 @@
       "writtenOn": "2023-11-28T17:04:39Z",
       "side": 1,
       "message": "```suggestion\n  if (HostArch() \u003d\u003d Arch::X86_64) {\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "663199b369505b1e9b9c47ce1cd3995cf2cf44f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f439d62b_dd14b0ef",
+        "filename": "host/libs/config/config_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-11-29T09:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d437b04f_56632193",
       "range": {
         "startLine": 115,
         "startChar": 4,
