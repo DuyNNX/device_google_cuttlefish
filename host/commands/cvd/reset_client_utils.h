@@ -35,6 +35,8 @@ class RunCvdProcessManager {
   static Result<RunCvdProcessManager> Get();
   Result<void> KillAllCuttlefishInstances(const bool cvd_server_children_only,
                                           const bool clear_runtime_dirs);
+  void ForcefullyStopGroup(const bool cvd_server_children_only,
+                           const GroupProcInfo& group);
 
  private:
   RunCvdProcessManager() = delete;
@@ -43,8 +45,10 @@ class RunCvdProcessManager {
                                  const bool clear_runtime_dirs);
   Result<void> RunStopCvdAll(const bool cvd_server_children_only,
                              const bool clear_runtime_dirs);
-  Result<void> SendSignals(const bool cvd_server_children_only);
-  void DeleteLockFiles(const bool cvd_server_children_only);
+  Result<void> SendSignal(const bool cvd_server_children_only,
+                          const GroupProcInfo&);
+  void DeleteLockFile(const bool cvd_server_children_only,
+                      const GroupProcInfo&);
 
   RunCvdProcessCollector run_cvd_process_collector_;
 };
