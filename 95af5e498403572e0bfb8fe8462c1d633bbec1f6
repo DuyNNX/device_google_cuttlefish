@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e2c6b5_58ec3a6a",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-29T20:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b903699_ee7dba70",
+      "revId": "95af5e498403572e0bfb8fe8462c1d633bbec1f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d12290_f3f86055",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-29T20:00:08Z",
       "side": 1,
       "message": "nit:\n```\nauto info_path \u003d android::base::Split(system_image_dir_flag_.Path(), \",\")[0] + \"/android-info.txt\";\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 50
+      },
+      "revId": "95af5e498403572e0bfb8fe8462c1d633bbec1f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b3d690_885cb0a3",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-11-29T20:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d12290_f3f86055",
       "range": {
         "startLine": 180,
         "startChar": 4,
