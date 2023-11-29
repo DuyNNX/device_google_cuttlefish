@@ -722,13 +722,13 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type,
     SendAll(client, msg);
 
     const std::string expected_res = fmt::format("OK {}\n", port);
-    char buf[64] = {0};
-    if (client->Read(buf, sizeof(buf)) <= 0) {
+    std::string buf(expected_res.length(), ' ');
+    if (ReadExact(client, &buf) <= 0) {
       client->Close();
       LOG(ERROR) << "cannot connect to " << cid << ":" << port;
       return client;
     }
-    if (strncmp(buf, expected_res.c_str(), sizeof(buf))) {
+    if (buf != expected_res) {
       client->Close();
       LOG(ERROR) << "response from server: " << buf << ", but expect "
                  << expected_res;
