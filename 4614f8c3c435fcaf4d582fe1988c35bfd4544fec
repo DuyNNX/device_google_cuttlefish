@@ -22,6 +22,30 @@
       },
       "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a81fb4_9262e625",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-29T06:26:33Z",
+      "side": 1,
+      "message": "Actually I\u0027m only checking the prefix of `response`. When adb get-state fails due to device unauthorized, the entire error message is:\n```\ndevice unauthorized.\nThis adb server\u0027s $ADB_VENDOR_KEYS is not set\nTry \u0027adb kill-server\u0027 if that seems wrong.\nOtherwise check for a confirmation dialog on your device.\n```\n\nAnd I think I should not use `starts_with` because this requries C++20.",
+      "parentUuid": "8085273b_be24a632",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

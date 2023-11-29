@@ -160,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d86f6ec_03bff210",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-29T06:26:33Z",
+      "side": 1,
+      "message": "Yes, you\u0027re correct.",
+      "parentUuid": "e47edda7_0019a736",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "7e91366fe35d5dae587c3bb0624a46cc6b88fc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "871ead98_e6fcb350",
