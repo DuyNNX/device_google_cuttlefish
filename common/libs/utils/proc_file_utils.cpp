@@ -319,4 +319,25 @@ Result<ProcInfo> ExtractProcInfo(const pid_t pid) {
                   .args_ = CF_EXPECT(GetCmdArgs(pid))};
 }
 
+Result<pid_t> Ppid(const pid_t pid) {
+  // parse from /proc/<pid>/status
+  std::regex uid_pattern(R"(PPid:\s*[0-9]+)");
+  std::string status_path = fmt::format("/proc/{}/status", pid);
+  std::ifstream status_file(status_path, std::ifstream::in);
+  CF_EXPECTF(!status_file.fail(), "Failed to open /proc/{}/status", pid);
+  std::string line;
+  while (getline(status_file, line)) {
+    if (!std::regex_match(line, uid_pattern)) {
+      continue;
+    }
+    std::smatch num_match;
+    std::regex num_pattern{"[0-9]+"};
+    CF_EXPECT(std::regex_search(line, num_match, num_pattern));
+    int ppid;
+    CF_EXPECT(android::base::ParseInt(num_match[0], &ppid));
+    return static_cast<pid_t>(ppid);
+  }
+  return CF_ERR("Status file does not have PPid: line in the right format");
+}
+
 }  // namespace cuttlefish
