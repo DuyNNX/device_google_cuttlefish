@@ -902,6 +902,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
         vm_manager_vec[0] == vm_manager_vec[i],
         "All instances should have same vm_manager, " << FLAGS_vm_manager);
   }
+  CF_EXPECT_GT(vm_manager_vec.size(), 0);
+  while (vm_manager_vec.size() < FLAGS_num_instances) {
+    vm_manager_vec.emplace_back(vm_manager_vec[0]);
+  }
 
   // TODO(weihsu), b/250988697: moved bootconfig_supported and hctr2_supported
   // into each instance, but target_arch is still in todo
