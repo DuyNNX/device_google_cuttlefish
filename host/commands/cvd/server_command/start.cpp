@@ -16,6 +16,7 @@
 
 #include "host/commands/cvd/server_command/start.h"
 
+#include <signal.h>
 #include <sys/types.h>
 
 #include <array>
@@ -35,6 +36,7 @@
 
 #include <android-base/strings.h>
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
@@ -43,6 +45,7 @@
 #include "cvd_server.pb.h"
 #include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/common_utils.h"
+#include "host/commands/cvd/reset_client_utils.h"
 #include "host/commands/cvd/server_command/server_handler.h"
 #include "host/commands/cvd/server_command/subprocess_waiter.h"
 #include "host/commands/cvd/server_command/utils.h"
@@ -148,8 +151,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
    * response.
    */
   Result<cvd::Response> PostStartExecutionActions(
-      std::optional<selector::GroupCreationInfo>& group_creation_info,
-      const uid_t uid);
+      selector::GroupCreationInfo& group_creation_info, const uid_t uid,
+      SharedFD client_err);
   Result<void> AcloudCompatActions(
       const selector::GroupCreationInfo& group_creation_info,
       const RequestWithStdio& request);
@@ -706,16 +709,57 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     LOG(ERROR) << "AcloudCompatActions() failed"
                << " but continue as they are minor errors.";
   }
-  return PostStartExecutionActions(group_creation_info, uid);
+  return PostStartExecutionActions(*group_creation_info, uid, request.Err());
+}
+
+static constexpr char kCollectorFailure[] = R"(
+  Consider running:
+     cvd reset -y
+
+  cvd start failed. While we should collect run_cvd processes to manually
+  clean them up, collecting run_cvd failed.
+)";
+static constexpr char kStopFailure[] = R"(
+  Consider running:
+     cvd reset -y
+
+  cvd start failed, and stopping run_cvd processes failed.
+)";
+static Result<cvd::Response> CvdResetGroup(
+    const selector::GroupCreationInfo& group_creation_info,
+    SharedFD client_err) {
+  auto run_cvd_process_manager = RunCvdProcessManager::Get();
+  if (!run_cvd_process_manager.ok()) {
+    WriteAll(client_err, kCollectorFailure, sizeof(kCollectorFailure) - 1);
+    return CommandResponse(cvd::Status::INTERNAL, "cannot collect run_cvd");
+  }
+  // We can't run stop_cvd here. It may hang forever, and doesn't make sense
+  // to interrupt it.
+  const auto& instances = group_creation_info.instances;
+  CF_EXPECT(!instances.empty());
+  const auto& first_instance = instances.front();
+  auto stop_result = run_cvd_process_manager->ForcefullyStopGroup(
+      /* cvd_server_children_only */ true, first_instance.instance_id_);
+  if (!stop_result.ok()) {
+    LOG(DEBUG) << stop_result.error().Trace();
+    WriteAll(client_err, kStopFailure, sizeof(kStopFailure) - 1);
+    return CommandResponse(cvd::Status::INTERNAL,
+                           "cannot SIGKILL run_cvd or clean up lockfiles");
+  }
+  return CommandResponse(cvd::Status::OK, "");
 }
 
 Result<cvd::Response> CvdStartCommandHandler::PostStartExecutionActions(
-    std::optional<selector::GroupCreationInfo>& group_creation_info,
-    const uid_t uid) {
+    selector::GroupCreationInfo& group_creation_info, const uid_t uid,
+    SharedFD client_err) {
   auto infop = CF_EXPECT(subprocess_waiter_.Wait());
   if (infop.si_code != CLD_EXITED || infop.si_status != EXIT_SUCCESS) {
     // perhaps failed in launch
-    instance_manager_.RemoveInstanceGroup(uid, group_creation_info->home);
+    auto response = CF_EXPECT(CvdResetGroup(group_creation_info, client_err));
+    instance_manager_.RemoveInstanceGroup(uid, group_creation_info.home);
+    if (response.status().code() != cvd::Status::OK) {
+      return response;
+    }
   }
   auto final_response = ResponseFromSiginfo(infop);
   if (!final_response.has_status() ||
@@ -723,11 +767,10 @@ Result<cvd::Response> CvdStartCommandHandler::PostStartExecutionActions(
     return final_response;
   }
 
-  MarkLockfilesInUse(*group_creation_info);
+  MarkLockfilesInUse(group_creation_info);
 
   // group_creation_info is nullopt only if is_help is false
-  return FillOutNewInstanceInfo(std::move(final_response),
-                                *group_creation_info);
+  return FillOutNewInstanceInfo(std::move(final_response), group_creation_info);
 }
 
 Result<void> CvdStartCommandHandler::Interrupt() {
