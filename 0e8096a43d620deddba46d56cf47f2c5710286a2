@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1751b28_5b934464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-11-29T20:49:45Z",
+      "side": 1,
+      "message": "The CLs below this might not be relevant to the daemonization issues. It\u0027s either status/fleet, or re-structuring `cvd reset` to make some code there sharable with `cvd start` server handler.",
+      "revId": "0e8096a43d620deddba46d56cf47f2c5710286a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
