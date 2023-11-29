@@ -16,6 +16,29 @@
       "message": "(friendly post vacation bump)",
       "revId": "464577dd24a2d5cd45db9478dae829cae2041e86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45beccc_825c6405",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-29T01:47:07Z",
+      "side": 1,
+      "message": "[`FormatForEnv`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result.h;l\u003d367;drc\u003ddac09523ed2b76a59917d1d193baf43e6f64adb6) maybe?",
+      "range": {
+        "startLine": 384,
+        "startChar": 54,
+        "endLine": 384,
+        "endChar": 64
+      },
+      "revId": "464577dd24a2d5cd45db9478dae829cae2041e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
