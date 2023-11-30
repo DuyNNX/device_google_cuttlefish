@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16025a51_93d7cb8e",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2023-11-30T01:55:52Z",
+      "side": 1,
+      "message": "How about checking ReadExact\u0027s return value with expected_res.length() since ReadExact only returns the size of read data.",
+      "revId": "08c7fe0905c55fbefb6d8d96650c0476a42c8ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
