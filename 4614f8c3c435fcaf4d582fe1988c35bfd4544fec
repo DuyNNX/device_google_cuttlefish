@@ -70,6 +70,30 @@
       },
       "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0969b46b_4cacef0a",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-11-30T06:16:06Z",
+      "side": 1,
+      "message": "upload patch set#5 with more comments to make it less confusing.",
+      "parentUuid": "59f29ad0_72208593",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
