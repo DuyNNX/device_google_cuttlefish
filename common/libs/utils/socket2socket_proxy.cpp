@@ -34,14 +34,12 @@ namespace {
 
 void Forward(const std::string& label, SharedFD from, SharedFD to) {
   LOG(DEBUG) << label << ": Proxy thread started. Starting copying data";
-  auto success = to->CopyAllFrom(*from);
-  if (!success) {
-    if (from->GetErrno()) {
-      LOG(ERROR) << label << ": Error reading: " << from->StrError();
-    }
-    if (to->GetErrno()) {
-      LOG(ERROR) << label << ": Error writing: " << to->StrError();
-    }
+  to->CopyAllFrom(*from);
+  if (from->GetErrno()) {
+    LOG(ERROR) << label << ": Error reading: " << from->StrError();
+  }
+  if (to->GetErrno()) {
+    LOG(ERROR) << label << ": Error writing: " << to->StrError();
   }
   to->Shutdown(SHUT_WR);
   LOG(DEBUG) << label << ": Proxy thread completed";

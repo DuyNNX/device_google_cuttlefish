@@ -131,11 +131,13 @@ bool FileInstance::CopyFrom(FileInstance& in, size_t length) {
     if (pollfds[OUT].revents != 0) {
       // destination was either closed, invalid or errored, either way there is no
       // point in continuing.
+      LOG(ERROR) << "pollfds[OUT].revents != 0";
       return false;
     }
 
     ssize_t num_read = in.Read(buffer.data(), std::min(buffer.size(), length));
     if (num_read <= 0) {
+      LOG(ERROR) << "num_read <= 0";
       return false;
     }
     length -= num_read;
@@ -147,6 +149,8 @@ bool FileInstance::CopyFrom(FileInstance& in, size_t length) {
       auto res = Write(buffer.data(), num_read);
       if (res <= 0) {
         // The caller will have to log an appropriate message.
+
+        LOG(ERROR) << "res <= 0";
         return false;
       }
       written += res;
