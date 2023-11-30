@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c486742b_b025ac4f",
+        "filename": "host/commands/cvd/common_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-30T22:24:01Z",
+      "side": 1,
+      "message": "nit: since `status.message()` should always be empty to begin with, seems fine to unconditionally call `status.set_message`.\n\nAdditionally, should be `status.set_message(std::move(message));` to follow [abseil.io/tips/77](https://abseil.io/tips/77)",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "1f4ba8c791c4b0e433852ffa7afe42ba84cfe3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
