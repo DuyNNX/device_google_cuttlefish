@@ -94,6 +94,30 @@
       },
       "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495bf95c_edb3c386",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-11-30T22:18:51Z",
+      "side": 1,
+      "message": "If the issue is missing `starts_with` since we\u0027re on C++17, there is still [`android::base::StartsWith`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d118;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c).",
+      "parentUuid": "0969b46b_4cacef0a",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
