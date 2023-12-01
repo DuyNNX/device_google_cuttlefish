@@ -26,6 +26,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/parser/load_configs_parser.h"
@@ -141,6 +142,11 @@ class LoadConfigsCommand : public CvdServerHandler {
     launch_cmd.add_args("cvd");
     launch_cmd.add_args("start");
     launch_cmd.add_args("--daemon");
+
+    if (CF_DEFAULTS_VHOST_USER_VSOCK) {
+      launch_cmd.add_args("--vhost_user_vsock=true");
+    }
+
     for (const auto& parsed_flag : cvd_flags.launch_cvd_flags) {
       launch_cmd.add_args(parsed_flag);
     }
