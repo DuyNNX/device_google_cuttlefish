@@ -65,11 +65,13 @@ fi
 
 web_ui_port=$((8443+$base_instance_num-1))
 adb_port_forwarding=""
+print_launcher_logs=""
 instance_id=$(uuidgen)
 for instance_num in $(seq $base_instance_num $(($base_instance_num+$num_instances-1))); do
   adb_port=$((6520+$instance_num-1))
   echo "Device-$instance_num is using adb port $adb_port (adb connect 127.0.0.1:$adb_port if you want to connect to this device)"
   adb_port_forwarding+="-L $adb_port:127.0.0.1:$adb_port "
+  print_launcher_logs+="tail -f ~/$cvd_home_dir/cuttlefish/instances/cvd-$instance_num/logs/launcher.log | sed 's/^/[cvd-$instance_num] /' &"
 done
 
 trap cleanup SIGINT
@@ -93,9 +95,8 @@ ports_forwarding="-L 2443:127.0.0.1:1443 \
 daemon_flag="--daemon=true"
 instance_ids_flag="--base_instance_num=$base_instance_num \
   --num_instances=$num_instances"
-ssh $server $ports_forwarding \
+ssh $server \
   -t "cd ~/$cvd_home_dir && HOME=~/$cvd_home_dir bin/launch_cvd $instance_ids_flag $daemon_flag"
 
 echo "Set up ssh ports forwarding: $ports_forwarding"
-echo "Please stop the running instances by ctrl+c"
-ssh -N $server $ports_forwarding
+ssh $server $ports_forwarding $print_launcher_logs
