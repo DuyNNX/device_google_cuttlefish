@@ -118,6 +118,30 @@
       },
       "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa61279_3c2b355e",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-12-01T02:13:56Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "495bf95c_edb3c386",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "4614f8c3c435fcaf4d582fe1988c35bfd4544fec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
