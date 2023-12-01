@@ -3,6 +3,236 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec4fbddd_d5fc0aca",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "Accepting a `std::string` argument rather than `const std::string\u0026` argument would allow mutating it in place.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b95e1c_12236423",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "It\u0027s the same number of lines, but less iterator boilerplate to write\n```c++\nfor (char\u0026 c : value_in_lower_case) {\n  c \u003d std::tolower(static_cast\u003cunsigned char\u003e(c));\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 66
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14a8ba8_201888d9",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "Am I understanding this correctly that the output `RunCvdProcInfo` comes out with these properties:\n\n - `android_host_out_` being present or missing represents the _original_ state of whether either the `kAndroidHostOut` or `kAndroidSoongHostOut` environment variables are present\n - if _both_ the `kAndroidHostOut` and `kAndroidSoongHostOut` environment variables are missing then they will be set to `android::base::Dirname(android::base::GetExecutableDirectory())`, but if only one is missing it\u0027s not filled in\n\nIt seems like a simpler representation would be something like\n\n - If `kAndroidHostOut` or `kAndroidSoongHostOut` is missing, it\u0027s defined to `android::base::Dirname(android::base::GetExecutableDirectory())`\n - `android_host_out_` isn\u0027t a property at all, but a function `std::string AndroidHostOut(const RunCvdProcInfo\u0026)` that returns one of the two environment variables with some precedence.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14145ae5_e405cf34",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "Rather than starting with an `id` and `static_cast\u003cunsigned\u003e`ing later, can this use [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d80;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)? That will explicitly fail on negative numbers, while `static_cast\u003cunsigned\u003e` will convert the two\u0027s complement representation to unsigned bits.",
+      "range": {
+        "startLine": 78,
+        "startChar": 27,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9c8395_b8486d4f",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "It is a bit odd to test `Contains(info.envs_, kAndroidHostOut)` after assigning `info.envs_[kAndroidHostOut] \u003d server_host_out;` above, though the way the assignment above is written this is technically reachable if `info.envs_` has a `kAndroidSoongHostOut` member but no `kAndroidHostOut` member.\n\nWhat do you think of writing the assignment above as something like\n\n```c++\nconst std::string server_host_out \u003d\n    android::base::Dirname(android::base::GetExecutableDirectory());\nif (!Contains(info.envs_, kAndroidHostOut)) {\n  info.envs[kAndroidHostOut] \u003d server_host_out;\n}\nif (!Contains(info.envs_, kAndroidSoongHostOut)) {\n  info.envs[kAndroidSoongHostOut] \u003d server_host_out;\n}\n```\n\nthen this conditional isn\u0027t necessary.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e572521_bb4fda43",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "There is a possible `abort` here in `at` (because Android compiles with `-fno-exceptions`) if the process has `kAndroidHostOut` defined but not `kAndroidSoongHostOut`.",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1eb493_52ec2974",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "Because this property is entirely derived from `info.envs_` my personal preference would be to make it calculated by a function like `Result\u003cstd::string\u003e StopCvdPath(const RunCvdProcInfo\u0026) { ... }`\n\nEither way, it\u0027s possible to write this as a nested loop rather than two loops:\n\n```c++\nstd::optional\u003cstd::string\u003e StopCvdPath(const RunCvdProcInfo\u0026 info) {\n  for (const auto\u0026 env_prefix : {kAndroidHostOut, kAndroidSoongHostOut}) {\n    auto env_it \u003d info.envs_.find(env_prefix);\n    if (env_it \u003d\u003d info.envs_.end()) { continue; }\n    for (const auto\u0026 stop_bin : {\"cvd_internal_stop\", \"stop_cvd\"}) {\n      auto candidate \u003d fmt::format(\"{}/bin/{}\", env_it-\u003esecond, stop_bin);\n      if (FileExists(candidate)) { return candidate; }\n    }\n  }\n  return {};\n}\n```\n\n[Compiler explorer demonstration](https://godbolt.org/z/qGnM1Gx8Y)\n\nIf the environment variables are guaranteed to be present, it becomes even shorter:\n```c++\nstd::optional\u003cstd::string\u003e StopCvdPath(const RunCvdProcInfo\u0026 info) {\n  for (const auto\u0026 env_var : {kAndroidHostOut, kAndroidSoongHostOut}) {\n    for (const auto\u0026 stop_bin : {\"cvd_internal_stop\", \"stop_cvd\"}) {\n      auto candidate \u003d fmt::format(\"{}/bin/{}\", info.envs_[env_var], stop_bin);\n      if (FileExists(candidate)) { return candidate; }\n    }\n  }\n  return {};\n}\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04ed60c_1640499d",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "nit: `emplace_back` saves a default constructor",
+      "range": {
+        "startLine": 139,
+        "startChar": 25,
+        "endLine": 139,
+        "endChar": 34
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecd112f_21b873d5",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "nit: This could also be written as\n```c++\nauto\u0026 group \u003d groups[home] \u003d GroupProcInfo{};\ngroup.home_ \u003d home;\n...\n```\n\n[Compiler explorer demonstration](https://godbolt.org/z/qajz1d587)",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4dee29_a2ba8398",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "nit: `emplace_back` saves a default constructor",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 20
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac3fb563_52f0ac29",
         "filename": "host/commands/cvd/run_cvd_proc_collector.h",
         "patchSetId": 3
@@ -43,6 +273,29 @@
         "startChar": 2,
         "endLine": 52,
         "endChar": 75
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376b16fb_2bfd533c",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T05:55:54Z",
+      "side": 1,
+      "message": "Can this be `static`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 51
       },
       "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
