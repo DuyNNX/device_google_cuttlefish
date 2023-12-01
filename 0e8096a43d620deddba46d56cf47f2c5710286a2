@@ -63,6 +63,30 @@
       },
       "revId": "0e8096a43d620deddba46d56cf47f2c5710286a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea1c6bb_d9da7dea",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T01:04:35Z",
+      "side": 1,
+      "message": "nit: Still uses `CF_EXPECT` instead of `CF_EXPECTF`",
+      "parentUuid": "2e7464f4_3e45814a",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 50
+      },
+      "revId": "0e8096a43d620deddba46d56cf47f2c5710286a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
