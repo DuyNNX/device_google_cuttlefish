@@ -70,6 +70,7 @@ class SnapshotCommandHandler {
   Result<ExtendedActionType> ReadRunCvdSnapshotCmd() const;
   void Join();
 
+  bool cf_suspended = false;
   SharedFD channel_to_run_cvd_;
   SnapshotSockets snapshot_sockets_;
   std::thread handler_thread_;
