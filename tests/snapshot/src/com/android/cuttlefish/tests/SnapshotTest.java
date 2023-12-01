@@ -69,14 +69,16 @@ public class SnapshotTest extends BaseHostJUnit4Test {
       long start = System.currentTimeMillis();
       // We don't usually expect tests to use our feature server, but in this case we are
       // validating the feature itself so it's fine
-      boolean restoreRes = false;
+      String restoreRes = "";
       try {
         restoreRes = handler.restoreSnapshotDevice(getDevice(), "snapshot_img");
       } catch (DeviceNotAvailableException e) {
         CLog.e(e);
+        assertTrue(
+            String.format("Restore snapshot for device reset failed during attempt #%d: %s", i, e), false);
       }
       assertTrue(
-          String.format("Restore snapshot for device reset failed during attempt #%d", i), restoreRes);
+          String.format("Restore snapshot for device reset failed during attempt #%d: %s", i, restoreRes), restoreRes == "");
       long duration = System.currentTimeMillis() - start;
       CLog.d("Restore snapshot took %dms to finish", duration);
     }
