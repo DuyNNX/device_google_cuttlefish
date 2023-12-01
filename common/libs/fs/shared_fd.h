@@ -211,6 +211,8 @@ class SharedFD {
 
   FileInstance& operator*() { return *value_; }
 
+  operator bool() const { return !!value_; }
+
  private:
   static SharedFD ErrorFD(int error);
 
