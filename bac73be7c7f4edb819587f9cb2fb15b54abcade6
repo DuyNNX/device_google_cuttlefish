@@ -22,6 +22,30 @@
       },
       "revId": "bac73be7c7f4edb819587f9cb2fb15b54abcade6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979fc9b6_21151159",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-12-01T20:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e832d9_31b563e5",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "bac73be7c7f4edb819587f9cb2fb15b54abcade6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
