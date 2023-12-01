@@ -22,6 +22,30 @@
       },
       "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af766b5_3d07bcc1",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-01T01:18:17Z",
+      "side": 1,
+      "message": "Thank you for the comments! I am planning to expand the use of this class. One example would be to find the `run_cvd` processes that were not started by the cvd server. We could consider to re-instate them in the future.",
+      "parentUuid": "ac3fb563_52f0ac29",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
