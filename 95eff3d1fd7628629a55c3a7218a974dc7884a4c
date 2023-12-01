@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95b6003_d726c627",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-01T19:15:15Z",
+      "side": 1,
+      "message": "No, it\u0027s not.\nThis cl doesn\u0027t fix or make that worse though, it just leaves it as it was.",
+      "parentUuid": "93354146_25030fcb",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "95eff3d1fd7628629a55c3a7218a974dc7884a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12e7222_3a70edae",
