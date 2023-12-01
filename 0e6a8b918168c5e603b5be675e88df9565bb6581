@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0627f70c_0f243d80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T23:57:28Z",
+      "side": 1,
+      "message": "A way to make this class safer to use would be to guarantee that `value_` is always valid.\n\nFor example writing move assignment constructor and move assignment operators for `SharedFD` like\n\n```\nSharedFD::SharedFD(SharedFD\u0026\u0026 other) {\n  value_ \u003d std::move(other.value_);\n  other.value_.reset(new FileInstance(-1, EBADFD));\n}\n\nSharedFD\u0026 SharedFD::operator\u003d(SharedFD\u0026\u0026 other) {\n  value_ \u003d std::move(other.value_);\n  other.value_.reset(new FileInstance(-1, EBADFD));\n}\n```\n\nThen the caller can check `IsOpen()` for whether it represents a bad file descriptor, and the other operations will result in errors rather than segmentation faults even when `IsOpen()` is `false`.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "0e6a8b918168c5e603b5be675e88df9565bb6581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
