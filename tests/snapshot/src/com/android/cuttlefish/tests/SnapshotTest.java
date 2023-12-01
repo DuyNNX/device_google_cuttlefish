@@ -50,7 +50,11 @@ public class SnapshotTest extends BaseHostJUnit4Test {
     // Snapshot the device
     DeviceSnapshotHandler handler = new DeviceSnapshotHandler(getInvocationContext());
     boolean snapshotRes = false;
-    snapshotRes = handler.snapshotDevice(getDevice(), "snapshot_img");
+    snapshotRes = handler.snapshotDevice(getDevice(), String.format("snapshot_img%d", mTestCount));
+
+    if (!snapshotRes) {
+      CLog.e("failed to snapshot");
+    }
 
     // Create a file in tmp directory
     final String tmpFile = "/data/local/tmp/snapshot_tmp";
