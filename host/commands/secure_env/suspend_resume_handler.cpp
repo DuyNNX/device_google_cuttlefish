@@ -91,6 +91,8 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
   switch (snapshot_cmd) {
     case ExtendedActionType::kSuspend: {
       LOG(DEBUG) << "Handling suspended...";
+      if (!cf_suspended) {
+        cf_suspended = true;
       // Request all worker threads to suspend.
       CF_EXPECT(WriteSuspendRequest(snapshot_sockets_.rust));
       CF_EXPECT(WriteSuspendRequest(snapshot_sockets_.keymaster));
@@ -101,6 +103,7 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
       CF_EXPECT(ReadSuspendAck(snapshot_sockets_.keymaster));
       CF_EXPECT(ReadSuspendAck(snapshot_sockets_.gatekeeper));
       CF_EXPECT(ReadSuspendAck(snapshot_sockets_.oemlock));
+      }
       // Write response to run_cvd.
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
@@ -110,11 +113,14 @@ Result<void> SnapshotCommandHandler::SuspendResumeHandler() {
     };
     case ExtendedActionType::kResume: {
       LOG(DEBUG) << "Handling resume...";
+      if (cf_suspended) {
+        cf_suspended = false;
       // Request all worker threads to resume.
       CF_EXPECT(WriteResumeRequest(snapshot_sockets_.rust));
       CF_EXPECT(WriteResumeRequest(snapshot_sockets_.keymaster));
       CF_EXPECT(WriteResumeRequest(snapshot_sockets_.gatekeeper));
       CF_EXPECT(WriteResumeRequest(snapshot_sockets_.oemlock));
+      }
       // Write response to run_cvd.
       auto response = LauncherResponse::kSuccess;
       const auto n_written =
