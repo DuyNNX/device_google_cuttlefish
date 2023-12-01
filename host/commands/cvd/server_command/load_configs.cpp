@@ -141,6 +141,11 @@ class LoadConfigsCommand : public CvdServerHandler {
     launch_cmd.add_args("cvd");
     launch_cmd.add_args("start");
     launch_cmd.add_args("--daemon");
+
+    if (flags.vhost_user_vsock == "true") {
+      launch_cmd.add_args("--vhost_user_vsock=true");
+    }
+
     for (const auto& parsed_flag : cvd_flags.launch_cvd_flags) {
       launch_cmd.add_args(parsed_flag);
     }

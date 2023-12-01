@@ -22,9 +22,16 @@ namespace cuttlefish {
 Result<std::vector<MonitorCommand>> VhostDeviceVsock(
     LogTeeCreator& log_tee,
     const CuttlefishConfig::InstanceSpecific& instance) {
-  if (!instance.vhost_user_vsock()) {
+  auto cfg = CuttlefishConfig::Get();
+  auto instances = cfg->Instances();
+
+  // In case of multi-vd, we ensure that one vsock process runs
+  // to enable sibling comms
+  if (!instance.vhost_user_vsock() ||
+      (instance.serial_number() != instances[0].serial_number())) {
     return {};
   }
+
   Command command(ProcessRestarterBinary());
   command.AddParameter("-when_killed");
   command.AddParameter("-when_dumped");
@@ -33,12 +40,16 @@ Result<std::vector<MonitorCommand>> VhostDeviceVsock(
   command.AddParameter(HostBinaryPath("vhost_device_vsock"));
   command.AddEnvironmentVariable("RUST_BACKTRACE", "1");
   command.AddEnvironmentVariable("RUST_LOG", "debug");
-  auto param = fmt::format(
-      "guest-cid={0},socket=/tmp/vhost{0}.socket,uds-path=/tmp/vm{0}.vsock",
-      instance.vsock_guest_cid());
 
-  command.AddParameter("--vm");
-  command.AddParameter(param);
+  int cid_idx = 0;
+  for (auto i : instances) {
+    auto param = fmt::format(
+        "guest-cid={0},socket=/tmp/vhost{0}.socket,uds-path=/tmp/vm{0}.vsock",
+        instance.vsock_guest_cid() + cid_idx++);
+    command.AddParameter("--vm");
+    command.AddParameter(param);
+  }
+
   std::vector<MonitorCommand> commands;
   commands.emplace_back(std::move(
       CF_EXPECT(log_tee.CreateLogTee(command, "vhost_device_vsock"))));

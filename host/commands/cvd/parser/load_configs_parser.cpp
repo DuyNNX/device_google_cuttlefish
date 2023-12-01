@@ -158,6 +158,8 @@ std::vector<Flag> GetFlagsVector(LoadFlags& load_flags) {
   flags.emplace_back(
       GflagsCompatFlag("credential_source", load_flags.credential_source));
   flags.emplace_back(
+      GflagsCompatFlag("vhost_user_vsock", load_flags.vhost_user_vsock));
+  flags.emplace_back(
       GflagsCompatFlag("base_directory", load_flags.base_dir)
           .Help("Parent directory for artifacts and runtime files. Defaults to "
                 "/tmp/cvd/<uid>/<timestamp>."));
