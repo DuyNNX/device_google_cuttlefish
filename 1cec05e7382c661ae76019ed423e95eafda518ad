@@ -39,6 +39,30 @@
       },
       "revId": "1cec05e7382c661ae76019ed423e95eafda518ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4219f2b0_6a09618d",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-01T00:45:15Z",
+      "side": 1,
+      "message": "Thank you! I have removed the assumption as we often have 3. Besides, now the `parent_run_cvd_pids_` can be multiple (generally, 2 or 1)",
+      "parentUuid": "373f8133_ca839278",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "1cec05e7382c661ae76019ed423e95eafda518ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
