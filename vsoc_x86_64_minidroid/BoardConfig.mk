@@ -24,3 +24,5 @@ TARGET_ARCH_VARIANT := silvermont
 TARGET_CPU_ABI := x86_64
 
 -include device/google/cuttlefish/shared/minidroid/BoardConfig.mk
+
+$(call soong_config_append,cvdhost,vhost_user_vsock_by_default,true)
