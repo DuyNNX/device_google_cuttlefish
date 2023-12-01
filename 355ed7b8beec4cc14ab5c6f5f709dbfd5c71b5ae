@@ -141,6 +141,30 @@
       },
       "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5611d8c5_13b3c685",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-12-01T22:13:46Z",
+      "side": 1,
+      "message": "\u003e Would it be reasonable to have each ProxyPair create its own eventfd?\n\nI\u0027ve done some local testing about this case, but I\u0027m agree having a separate one should be safer. Thank you!",
+      "parentUuid": "6c77c51d_8cf8ae49",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "355ed7b8beec4cc14ab5c6f5f709dbfd5c71b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
