@@ -16,6 +16,29 @@
       "message": "The CLs below this might not be relevant to the daemonization issues. It\u0027s either status/fleet, or re-structuring `cvd reset` to make some code there sharable with `cvd start` server handler.",
       "revId": "0e8096a43d620deddba46d56cf47f2c5710286a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57726ca4_d5e88dfc",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T00:18:40Z",
+      "side": 1,
+      "message": "nit:\n```c++\nCF_EXPECTF(failed_pids.empty(),\n           \"Some run_cvd processes were not killed: [{}]\",\n           fmt::join(failed_pids, \", \"));\n```\nthen `Join` isn\u0027t needed.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 50
+      },
+      "revId": "0e8096a43d620deddba46d56cf47f2c5710286a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
