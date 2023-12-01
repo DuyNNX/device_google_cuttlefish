@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a38db00_fd6a9561",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T06:12:15Z",
+      "side": 1,
+      "message": "An alternative to `std::ifstream` is to use [`android::base::ReadFileToString`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/file.h;l\u003d82;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d), e.g.\n\n```c++\nstd::string status_content;\nCF_EXPECT(android::base::ReadFileToString(status_path, \u0026status_content));\nfor (const std::string\u0026 line : android::base::Split(status_content, \"\\n\")) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 329,
+        "endChar": 38
+      },
+      "revId": "15990c5c295edb8557baae72d40494869dfdcbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bd78de_6efdc914",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T06:12:15Z",
+      "side": 1,
+      "message": "If `uid_pattern` pattern was instead defined as `R\"(PPid:\\s*([0-9]+))\"` then `num_match` could be used with the first `std::regex_match`, i.e.\n```\nstd::smatch matches;\nif (!std::regex_match(line, matches, uid_pattern)) {\n  continue;\n}\npid_t ppid;\nCF_EXPECT(android::base::ParseUint(num_match[1], \u0026ppid));\nreturn ppid;\n```\n\n`num_match[1]` would hold the first sub-pattern match, i.e. the `[0-9]+` part in parentheses. That can be used directly instead of the additional `std::regex_search`.\n\nSee [`std::match_results`](https://en.cppreference.com/w/cpp/regex/match_results).",
+      "range": {
+        "startLine": 333,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 26
+      },
+      "revId": "15990c5c295edb8557baae72d40494869dfdcbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61520bb9_62f50eac",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T06:12:15Z",
+      "side": 1,
+      "message": "[`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) seems more appropriate here, and it can parse directly into the `pid_t` type.",
+      "range": {
+        "startLine": 337,
+        "startChar": 29,
+        "endLine": 337,
+        "endChar": 37
+      },
+      "revId": "15990c5c295edb8557baae72d40494869dfdcbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
