@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6385af_cc032ae3",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "nit: could be `const std::string\u0026` or `std::string_view`",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 70
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3465a4a7_1150f4a8",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "Rather than using `find_first_not_of` and recursing, can this use [`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)? If the issue is possible mixed space and tab characters, note that the second argument is not a full string delimiter to split by, but actually a string full of characters used as single-character delimiters.",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1385478_1367aeb7",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "```\nuid_t uid;\nCF_EXPECT(android::base::ParseUint(token, \u0026uid));\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bbb7bb_912ede7e",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "Similar to [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2850646/comment/0a38db00_fd6a9561/), this could use `android::base::ReadFileToString`.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb11e68_4d27f197",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "If this used regex sub-matches (as in [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2850646/comment/58bd78de_6efdc914/)) with the regex using four groups like `([0-9]+)` instead of `[0-9]+` then it would be possible to iterate through the [`std::match_results`](https://en.cppreference.com/w/cpp/regex/match_results) through entries [1,4] to get the numbers already split out by whitespace. Then it is possible to call `android::base::ParseUint` directly.",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db2afbc_7e4fd345",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "At the moment there are only callers with fixed string literal arguments, but this looks like [regex injection](https://www.hacksplaining.com/prevention/regex-injection).\n\nAn alternative to using regexes here would be to create a `std::string_view` of the line, and use [`android::base::ConsumePrefix`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d132;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)\n\n```\nstd::string_view line_view(line);\nif (!android::base::ConsumePrefix(\u0026line_view, \"Name:\")) { continue; }\nauto trimmed_line \u003d android::base::Trim(line);\nfound |\u003d trimmed_line \u003d\u003d exec_name;\n```",
+      "range": {
+        "startLine": 216,
+        "startChar": 19,
+        "endLine": 216,
+        "endChar": 36
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68f4bee_e3a7c9c8",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T19:48:43Z",
+      "side": 1,
+      "message": "Similar to [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2850646/comment/0a38db00_fd6a9561/), this could use `android::base::ReadFileToString`.\n\nThere are multiple instances here of \"read file in format `\u003ckey\u003e:\u003cvalue\u003e` and parse it\", but we have something very similar [implemented already with `\u003d` instead of `:`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/misc_info.cc;l\u003d26;drc\u003d47234ec49095a72b2ab2d46383747abcd2541a84), maybe someday these can be reconciled.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 66
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
