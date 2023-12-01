@@ -22,6 +22,30 @@
       },
       "revId": "0e6a8b918168c5e603b5be675e88df9565bb6581",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71340bb2_7abb308a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T23:59:24Z",
+      "side": 1,
+      "message": "Forgot the\n\n```\nreturn *this;\n```\n\nin the `operator\u003d` definition.\n\nThe point is that this would be an alternative to the `operator bool() const { return !!value_; }` implementation, and would make the usage mentioned above fail less catastrophically if the instances are mishandled.",
+      "parentUuid": "0627f70c_0f243d80",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "0e6a8b918168c5e603b5be675e88df9565bb6581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
