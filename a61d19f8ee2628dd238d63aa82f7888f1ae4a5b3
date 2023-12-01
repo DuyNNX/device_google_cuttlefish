@@ -33,6 +33,24 @@
       "message": "Line 116 will break ARM target (guest) architecture. Because arm qemu binary inside local built version can\u0027t exeute. arm qemu needs binary inside /usr/bin. These are my test commands:\n[hi on] weihsu@weihsu:/scratch/riscv_test/aosp$ /scratch/riscv_test/aosp/out/host/linux-x86/bin/qemu-system-aarch64 -version\nSegmentation fault\n[hi on] weihsu@weihsu:/scratch/riscv_test/aosp$ /usr/bin/qemu-system-aarch64 -version -version\nQEMU emulator version 8.1.1 (Debian 1:8.1.1+ds-1)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers\n[hi on] weihsu@weihsu:/scratch/riscv_test/aosp$ \n\nPlease change line 116 to the following codes:\n    const std::string target_prod_str \u003d StringFromEnv(\"TARGET_PRODUCT\", \"\");\n    if (target_prod_str.find(\"arm\") \u003d\u003d std::string::npos) {\n      return HostBinaryDir();\n    }",
       "revId": "a61d19f8ee2628dd238d63aa82f7888f1ae4a5b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6b5b07_25c670b2",
+        "filename": "host/libs/config/config_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1994565
+      },
+      "writtenOn": "2023-12-01T14:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "675f9eba_c5a38446",
+      "revId": "a61d19f8ee2628dd238d63aa82f7888f1ae4a5b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
