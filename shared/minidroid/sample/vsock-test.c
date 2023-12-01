@@ -1,0 +1,143 @@
+#include <errno.h>
+#include <fcntl.h>
+#include <netdb.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/select.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <unistd.h>
+
+#include <linux/vm_sockets.h>
+
+// This is a simple vsock 'sibling' tester. It's used to verify
+// vsock communications between two VMs on a host.
+
+char buf[1024];  // for storing some temp strings for testing
+
+// Checks a socket handle, and prints error / quits if failure
+int check_socket(char *name, int fd) {
+  if (fd < 0) {
+    fprintf(stderr, "error initializing socket: %s\n", name);
+    exit(0);
+  }
+  return fd;
+}
+
+// Checks error code is nonzero, and if so, print a message,
+// closing a socket handle if provided as well.
+int check_error(char *operation, int result, int fd) {
+  if (result != 0) {
+    fprintf(stderr, "error for operation %s\n", operation);
+    if (fd != -1) close(fd);
+    exit(0);
+  }
+  return result;
+}
+
+// Main execution path for server test mode. This mode runs
+// a listener for vsock socket on the specified port, then
+// prints the value recieved before echoing the same value
+// back to the client for testing.
+int main_server(int port) {
+  int listen_fd;
+  int client_fd;
+  struct sockaddr_vm sa_listen = {
+      .svm_family = AF_VSOCK,
+      .svm_cid = VMADDR_CID_ANY,
+  };
+  struct sockaddr_vm sa_client;
+  socklen_t socklen_client = sizeof(sa_client);
+
+  sa_listen.svm_port = port;
+
+  printf("Listening on port %d\n", port);
+
+  listen_fd = check_socket("listen_fd", socket(AF_VSOCK, SOCK_STREAM, 0));
+
+  check_error("binding main listen socket",
+              bind(listen_fd, (struct sockaddr *)&sa_listen, sizeof(sa_listen)),
+              listen_fd);
+
+  check_error("listen on main socket", listen(listen_fd, 1), listen_fd);
+
+  client_fd = accept(listen_fd, (struct sockaddr *)&sa_client, &socklen_client);
+
+  check_error("accept() on main socket", client_fd < 0, listen_fd);
+
+  fprintf(stderr, "Connection from cid %u port %u...\n", sa_client.svm_cid,
+          sa_client.svm_port);
+
+  close(listen_fd);
+
+  int len = read(client_fd, buf, sizeof(buf));
+
+  printf("Read %d bytes, str is '%s':\n", len, buf);
+
+  printf("Echoing back data...\n");
+
+  write(client_fd, buf, len);
+
+  printf("Data sent.\n");
+
+  close(client_fd);
+
+  return 0;
+}
+
+// Main execution path for 'client' test mode. This mode
+// connects to specified vsock cid and port, and sends a string
+// to a 'server', which is a peer listening on specified vsock port.
+// Client mode also waits for server to echo back the same
+// value and prints this when recieved.
+int main_client(int cid, int port, char *str) {
+  int fd;
+  struct sockaddr_vm sa = {.svm_family = AF_VSOCK,
+                           .svm_flags = VMADDR_FLAG_TO_HOST};
+
+  sa.svm_cid = cid;
+  sa.svm_port = port;
+
+  printf("Connecting to cid %d port %d\n", cid, port);
+
+  fd = check_socket("main socket", socket(AF_VSOCK, SOCK_STREAM, 0));
+
+  check_error("connect", connect(fd, (struct sockaddr *)&sa, sizeof(sa)), fd);
+
+  printf("Connected, sending data '%s' to server...\n", str);
+
+  write(fd, str, strlen(str));
+
+  printf("Data sent.  Waiting for response...\n");
+
+  int len = read(fd, buf, sizeof(buf));
+
+  printf("Read %d bytes back from server, str is '%s':\n", len, buf);
+
+  close(fd);
+
+  return 0;
+}
+
+int main(int argc, char *argv[]) {
+  if (argc == 2) {
+    main_server(atoi(argv[1]));
+  } else if (argc == 4) {
+    main_client(atoi(argv[1]), atoi(argv[2]), argv[3]);
+  } else {
+    printf(
+        "Welcome to vsock-test! This utility helps test/verify "
+        "'sibling' (vm to vm) vsock comms.\n\n"
+        "Please run this command via one of the 2 following forms:\n\n"
+        "\tvsock-test [port]\n"
+        "\t\tThis format runs a vsock server, where [port] is the "
+        "vsock port to listen on.\n\n"
+        "\tvsock-test [cid] [port] [str]\n"
+        "\t\tThis format runs a vsock client, where:\n"
+        "\t\t\t[cid] is the CID of server to connect to\n"
+        "\t\t\t[port] is vsock port to connect to\n"
+        "\t\t\t[str] is any string to send from client for testing\n\n");
+  }
+}
