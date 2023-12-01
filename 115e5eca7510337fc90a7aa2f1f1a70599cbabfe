@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcbd9e8_8d6c17d1",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T01:23:32Z",
+      "side": 1,
+      "message": "nit: please put the \"positive\" / successful case first ( go/tott/685 )",
+      "range": {
+        "startLine": 173,
+        "startChar": 10,
+        "endLine": 173,
+        "endChar": 48
+      },
+      "revId": "115e5eca7510337fc90a7aa2f1f1a70599cbabfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d03454d_75b9e784",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T01:23:32Z",
+      "side": 1,
+      "message": "nit: `FormatForEnv`",
+      "range": {
+        "startLine": 285,
+        "startChar": 35,
+        "endLine": 285,
+        "endChar": 40
+      },
+      "revId": "115e5eca7510337fc90a7aa2f1f1a70599cbabfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
