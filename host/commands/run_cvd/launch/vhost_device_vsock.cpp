@@ -22,9 +22,27 @@ namespace cuttlefish {
 Result<std::vector<MonitorCommand>> VhostDeviceVsock(
     LogTeeCreator& log_tee,
     const CuttlefishConfig::InstanceSpecific& instance) {
-  if (!instance.vhost_user_vsock()) {
+  LOG(INFO) << "****** booting into: VhostDeviceVsock ";
+
+  auto cfg = CuttlefishConfig::Get();
+
+  auto instances = cfg->Instances();
+
+  for (auto i : instances) {
+    LOG(INFO) << "\t****** VhostDeviceVsock intance:" << i.serial_number();
+    LOG(INFO) << "\t\t****** VhostDeviceVsock cid:"
+              << instance.vsock_guest_cid();
+    LOG(INFO) << "\t\t****** this:" << instance.serial_number()
+              << " i:" << i.serial_number();
+  }
+
+  if (!instance.vhost_user_vsock() ||
+      (instance.serial_number() != instances[0].serial_number())) {
+    LOG(INFO) << "****** exit due to:" << instance.serial_number()
+              << " != " << instances[0].serial_number();
     return {};
   }
+
   Command command(ProcessRestarterBinary());
   command.AddParameter("-when_killed");
   command.AddParameter("-when_dumped");
@@ -33,12 +51,17 @@ Result<std::vector<MonitorCommand>> VhostDeviceVsock(
   command.AddParameter(HostBinaryPath("vhost_device_vsock"));
   command.AddEnvironmentVariable("RUST_BACKTRACE", "1");
   command.AddEnvironmentVariable("RUST_LOG", "debug");
-  auto param = fmt::format(
-      "guest-cid={0},socket=/tmp/vhost{0}.socket,uds-path=/tmp/vm{0}.vsock",
-      instance.vsock_guest_cid());
 
-  command.AddParameter("--vm");
-  command.AddParameter(param);
+  int cid_idx = 0;
+  for (auto i : instances) {
+    auto param = fmt::format(
+        "guest-cid={0},socket=/tmp/vhost{0}.socket,uds-path=/tmp/vm{0}.vsock",
+        instance.vsock_guest_cid() + cid_idx++);
+    LOG(INFO) << "****** VhostDeviceVsock param:" << param;
+    command.AddParameter("--vm");
+    command.AddParameter(param);
+  }
+
   std::vector<MonitorCommand> commands;
   commands.emplace_back(std::move(
       CF_EXPECT(log_tee.CreateLogTee(command, "vhost_device_vsock"))));
