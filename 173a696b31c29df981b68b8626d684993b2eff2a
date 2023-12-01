@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05297973_c18e5102",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T20:24:30Z",
+      "side": 1,
+      "message": "Sorry, missed this the first time.\n\nOptional: this could use [`android::base::StringReplace`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d148;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)\n\n```\nauto param \u003d start[i].asString();\nparam \u003d android::base::StringReplace(param, \"${wdir}\", mcu_dir, true);\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "173a696b31c29df981b68b8626d684993b2eff2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
