@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3fb563_52f0ac29",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-01T01:11:56Z",
+      "side": 1,
+      "message": "If `RunCvdProcessCollector` exists only to produce this output, can the class be replaced with a single function? So the header would look like\n\n```c++\nstruct GroupProcInfo {\n  ...\n};\nResult\u003cstd::vector\u003cGroupProcInfo\u003e\u003e CollectRunCvdProcesses();\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
