@@ -52,6 +52,7 @@ struct LoadFlags {
   std::vector<Override> overrides;
   std::string config_path;
   std::string credential_source;
+  std::string vhost_user_vsock;
   std::string base_dir;
 };
 
