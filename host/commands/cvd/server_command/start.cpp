@@ -355,8 +355,19 @@ CvdStartCommandHandler::UpdateInstanceArgsAndEnvs(
     new_args.emplace_back("--num_instances=" + std::to_string(ids.size()));
   }
   cvd_common::Envs new_envs{std::move(envs)};
-  if (check_flag("base_instance_num").ok()) {
-    new_args.emplace_back("--base_instance_num=" + std::to_string(min));
+
+  bool found = false;
+  for (auto &each_arg : new_args) {
+    if (each_arg.find("base-instance-num") != std::string::npos ||
+        each_arg.find("base_instance_num") != std::string::npos) {
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    if (check_flag("base_instance_num").ok()) {
+      new_args.emplace_back("--base_instance_num=" + std::to_string(min));
+    }
   }
   new_envs[kCuttlefishInstanceEnvVarName] = std::to_string(min);
   return UpdatedArgsAndEnvs{.args = std::move(new_args),
