@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b421301_046494ab",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-01T21:14:19Z",
+      "side": 1,
+      "message": "Could we refer the device as `cvd_$base_instance_num-$instance_num`? That will be how the `cvd fleet` and (as I believe it) `acloud list` will recognize as the device names.",
+      "revId": "1711dadbb98a473688a7cfb8e28662af357f6e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec2477f_5b0c7622",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-01T21:14:19Z",
+      "side": 1,
+      "message": "Could we now move lines 86 and 87+ just before line 101? \n\nI guess `Web UI` isn\u0027t going to be available until we run the `tail -f` command -- i.e. not until `launch_cvd` in the daemon mode terminates. Perhaps, we are giving the `Web UI` too early. I guess we better say \"Wait. We are booting your device\" or so instead.",
+      "revId": "1711dadbb98a473688a7cfb8e28662af357f6e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
