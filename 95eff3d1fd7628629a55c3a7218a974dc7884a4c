@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09165ea2_96029e0b",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-02T00:39:48Z",
+      "side": 1,
+      "message": "It\u0027s not \"guaranteed\", but it requires actual intention to do it wrong. If all call sites pass `this` as they are expected to do there won\u0027t be any collisions (except in the case of dealloc + reuse addr). If the passed value is an integer there is a chance to introduce collisions later inadvertently.",
+      "parentUuid": "d936c59a_922e1f5c",
+      "range": {
+        "startLine": 95,
+        "startChar": 41,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "95eff3d1fd7628629a55c3a7218a974dc7884a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93354146_25030fcb",
         "filename": "host/frontend/webrtc/html_client/js/touch.js",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "writtenOn": "2023-12-01T03:51:53Z",
       "side": 1,
       "message": "Can this be `private` now that `TouchDevice` is a `class`?\n\nSee https://google.github.io/styleguide/cppguide.html#Access_Control",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "95eff3d1fd7628629a55c3a7218a974dc7884a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c50af9_1afa781a",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-02T00:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12e7222_3a70edae",
       "range": {
         "startLine": 132,
         "startChar": 2,
