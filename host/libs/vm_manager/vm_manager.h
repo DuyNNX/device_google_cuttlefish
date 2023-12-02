@@ -60,9 +60,7 @@ class VmManager {
   // - /dev/hvc11 = keymint
   // - /dev/hvc12 = NFC
   // - /dev/hvc13 = sensors
-  // - /dev/hvc14 = MCU control
-  // - /dev/hvc15 = MCU UART
-  static const int kDefaultNumHvcs = 16;
+  static const int kDefaultNumHvcs = 14;
 
   // This is the number of virtual disks (block devices) that should be
   // configured by the VmManager. Related to the description above regarding
