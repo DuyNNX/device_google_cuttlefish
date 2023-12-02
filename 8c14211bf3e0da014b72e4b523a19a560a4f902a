@@ -69,6 +69,24 @@
       "parentUuid": "51c5e3bc_81253b0b",
       "revId": "8c14211bf3e0da014b72e4b523a19a560a4f902a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b770ae24_3eb66122",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-02T20:49:38Z",
+      "side": 1,
+      "message": "I\u0027d suggest that we should add comment before line 326, which says the CL has dependency on the new CLs of @schuffelen\u0027s. What I referred to here is that the `flag_parser.h` parsing changes to recognize `-` as `_` in the middle of a flag.",
+      "parentUuid": "a16c87fa_12cfebe6",
+      "revId": "8c14211bf3e0da014b72e4b523a19a560a4f902a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
