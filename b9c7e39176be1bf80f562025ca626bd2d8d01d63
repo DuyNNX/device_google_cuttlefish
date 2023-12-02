@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74695b7_6bc11e88",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-02T00:51:28Z",
+      "side": 1,
+      "message": "nit: to be comprehensive this needs to check `base-instance_num` and `base_instance-num` as well",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 66
+      },
+      "revId": "b9c7e39176be1bf80f562025ca626bd2d8d01d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03938ca0_5dd82d70",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-02T00:51:28Z",
+      "side": 1,
+      "message": "nit: `if (!found \u0026\u0026 check_flag(\"base_instance_num\").ok()) { ... }`",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 47
+      },
+      "revId": "b9c7e39176be1bf80f562025ca626bd2d8d01d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
