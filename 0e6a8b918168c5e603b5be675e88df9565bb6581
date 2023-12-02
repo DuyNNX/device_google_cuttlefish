@@ -46,6 +46,54 @@
       },
       "revId": "0e6a8b918168c5e603b5be675e88df9565bb6581",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c84477_b4274d55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-12-02T02:16:03Z",
+      "side": 1,
+      "message": "Huge thanks Cody for proposing this. It\u0027s much smarter then the approach I proposed. Appreciate your knowledge and observation. A small detail is that I decided to use EBADF instead of EBADFD which is more widely used since it\u0027s POSIX",
+      "parentUuid": "71340bb2_7abb308a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "0e6a8b918168c5e603b5be675e88df9565bb6581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c53cbb6_99dfd524",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-12-02T02:16:03Z",
+      "side": 1,
+      "message": "Huge thanks Cody for proposing this. It\u0027s much smarter then the approach I proposed. Appriciate your knowladge and observation.",
+      "parentUuid": "71340bb2_7abb308a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "0e6a8b918168c5e603b5be675e88df9565bb6581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
