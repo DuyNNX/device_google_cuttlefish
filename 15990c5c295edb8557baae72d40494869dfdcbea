@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580acb59_22fd5aff",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T21:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a38db00_fd6a9561",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 329,
+        "endChar": 38
+      },
+      "revId": "15990c5c295edb8557baae72d40494869dfdcbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58bd78de_6efdc914",
