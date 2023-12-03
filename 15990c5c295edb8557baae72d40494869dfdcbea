@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f67a7d_83399a40",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T21:05:51Z",
+      "side": 1,
+      "message": "Thank you, done! By the way, `pid_t pid` seems to still cause a compilation error that `ParseUint` doesn\u0027t like it.",
+      "parentUuid": "58bd78de_6efdc914",
+      "range": {
+        "startLine": 333,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 26
+      },
+      "revId": "15990c5c295edb8557baae72d40494869dfdcbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61520bb9_62f50eac",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-12-01T06:12:15Z",
       "side": 1,
       "message": "[`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) seems more appropriate here, and it can parse directly into the `pid_t` type.",
+      "range": {
+        "startLine": 337,
+        "startChar": 29,
+        "endLine": 337,
+        "endChar": 37
+      },
+      "revId": "15990c5c295edb8557baae72d40494869dfdcbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169919c1_3253a60a",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T21:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61520bb9_62f50eac",
       "range": {
         "startLine": 337,
         "startChar": 29,
