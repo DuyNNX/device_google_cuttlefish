@@ -250,7 +250,7 @@ Result<void> InstanceManager::IssueStopCommand(
   for (const auto& instance : group.Instances()) {
     auto lock = lock_manager_.TryAcquireLock(instance->InstanceId());
     if (lock.ok() && (*lock)) {
-      (*lock)->Status(InUseState::kNotInUse);
+      CF_EXPECT((*lock)->Status(InUseState::kNotInUse));
       continue;
     }
     WriteAll(err, "InstanceLockFileManager failed to acquire lock");
