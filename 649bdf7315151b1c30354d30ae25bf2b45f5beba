@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b47899_5fe7e499",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4fbddd_d5fc0aca",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b95e1c_12236423",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-01T05:55:54Z",
       "side": 1,
       "message": "It\u0027s the same number of lines, but less iterator boilerplate to write\n```c++\nfor (char\u0026 c : value_in_lower_case) {\n  c \u003d std::tolower(static_cast\u003cunsigned char\u003e(c));\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 66
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896dc0ce_aed39ac2",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b95e1c_12236423",
       "range": {
         "startLine": 53,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95de5d24_0e09bbd2",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Thank you for the review.. There were a bunch of incorrect left over or so. \n\nThe intention is to use ANDROID_HOST_OUT and then ANDROID_SOONG_HOST_OUT to stop the `run_cvd` gracefully. If they are not available, we may try to use the cvd directory; actually, this should be figured out from `/proc/\u003crun_cvd pid\u003e/exe` but I don\u0027t have time for that now.",
+      "parentUuid": "c14a8ba8_201888d9",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14145ae5_e405cf34",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-01T05:55:54Z",
       "side": 1,
       "message": "Rather than starting with an `id` and `static_cast\u003cunsigned\u003e`ing later, can this use [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d80;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)? That will explicitly fail on negative numbers, while `static_cast\u003cunsigned\u003e` will convert the two\u0027s complement representation to unsigned bits.",
+      "range": {
+        "startLine": 78,
+        "startChar": 27,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c058c8a_82e6be53",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14145ae5_e405cf34",
       "range": {
         "startLine": 78,
         "startChar": 27,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d454489_a1cc0f62",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9c8395_b8486d4f",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e572521_bb4fda43",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-01T05:55:54Z",
       "side": 1,
       "message": "There is a possible `abort` here in `at` (because Android compiles with `-fno-exceptions`) if the process has `kAndroidHostOut` defined but not `kAndroidSoongHostOut`.",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444f10ed_f098d41a",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e572521_bb4fda43",
       "range": {
         "startLine": 109,
         "startChar": 33,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35013eb_c9cebdb4",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Re-wrote the code, so this part is gone.",
+      "parentUuid": "5c1eb493_52ec2974",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e04ed60c_1640499d",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-12-01T05:55:54Z",
       "side": 1,
       "message": "nit: `emplace_back` saves a default constructor",
+      "range": {
+        "startLine": 139,
+        "startChar": 25,
+        "endLine": 139,
+        "endChar": 34
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb89aab4_4b67f785",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e04ed60c_1640499d",
       "range": {
         "startLine": 139,
         "startChar": 25,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b7d34b_5cc91ce4",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ecd112f_21b873d5",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4dee29_a2ba8398",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-12-01T05:55:54Z",
       "side": 1,
       "message": "nit: `emplace_back` saves a default constructor",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 20
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997ee69a_e189f57b",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4dee29_a2ba8398",
       "range": {
         "startLine": 187,
         "startChar": 11,
@@ -291,6 +531,30 @@
       "writtenOn": "2023-12-01T05:55:54Z",
       "side": 1,
       "message": "Can this be `static`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 51
+      },
+      "revId": "649bdf7315151b1c30354d30ae25bf2b45f5beba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40bc3aa_8ca3f0c3",
+        "filename": "host/commands/cvd/run_cvd_proc_collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376b16fb_2bfd533c",
       "range": {
         "startLine": 60,
         "startChar": 2,
