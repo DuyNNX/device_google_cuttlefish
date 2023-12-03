@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19026c9_6a04084e",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-03T20:21:00Z",
+      "side": 1,
+      "message": "What do you think of printing an error on `!ok()` but continue?",
+      "revId": "a0c99107e62e057f68f24f20314e69bdc97ee52c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
