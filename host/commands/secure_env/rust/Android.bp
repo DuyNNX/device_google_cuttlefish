@@ -35,6 +35,7 @@ rust_library_host {
         "libkmr_crypto_boring",
         "libkmr_proto_rust",
         "libkmr_ta",
+        "libkmr_ta_nonsecure",
         "libkmr_wire",
         "liblibc",
         "liblog_rust",
