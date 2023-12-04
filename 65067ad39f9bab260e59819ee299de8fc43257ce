@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e8cf1b_ff5a8b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-12-04T18:22:18Z",
+      "side": 1,
+      "message": "This policy should not have been merged, and also it should have raised a flag to define a generic-seeming type like hal_wireless_charger in device-specific sepolicy. See b/265466364#comment33.",
+      "revId": "65067ad39f9bab260e59819ee299de8fc43257ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
