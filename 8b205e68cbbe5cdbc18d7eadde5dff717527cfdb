@@ -22,6 +22,29 @@
       },
       "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868a9937_e50fbd04",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-04T21:45:01Z",
+      "side": 1,
+      "message": "Is this supposed to be completely standalone C code or can it be c++ code using e.g. [`SharedFD::VsockServer`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d187;drc\u003d0e43bf969957ad1c43d47ee1f8b43da8dca2ef6d)",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
