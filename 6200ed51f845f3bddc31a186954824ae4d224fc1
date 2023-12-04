@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cb2923_db8e9a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-04T17:31:05Z",
+      "side": 1,
+      "message": "Hi Jorge, we are finally officially enabling support for AIDL audio HAL. We have found that it\u0027s more fair to declare that AVD is not a low latency device, and use a large buffer for the HAL I/O.",
+      "revId": "6200ed51f845f3bddc31a186954824ae4d224fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
