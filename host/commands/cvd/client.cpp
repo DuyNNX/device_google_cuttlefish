@@ -440,9 +440,11 @@ Result<void> CvdClient::CheckStatus(const cvd::Status& status,
   if (status.code() == cvd::Status::OK) {
     return {};
   }
-  return CF_ERR("Received error response for \"" << rpc << "\":\n"
-                                                 << status.message()
-                                                 << "\nIn client");
+  std::string error_message =
+      fmt::format("Received error response for \"{}\"\n{}\n\n{}\n{}", rpc,
+                  "*** Client Stack Trace ***", status.message(),
+                  "*** Server Stack Trace/Error ***");
+  return CF_ERR(error_message);
 }
 
 Result<void> CvdClient::HandleAcloud(
