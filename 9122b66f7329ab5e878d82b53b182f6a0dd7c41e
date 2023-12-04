@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82e0614_c4836ab3",
+        "filename": "host/commands/secure_env/suspend_resume_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T22:42:24Z",
+      "side": 1,
+      "message": "I think this should be done with the following field in the `run_cvd` loop:\n https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.h;l\u003d115;bpv\u003d1;bpt\u003d0\n\nHow about calling `HandleSuspend` only if the device status is active?",
+      "revId": "9122b66f7329ab5e878d82b53b182f6a0dd7c41e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
