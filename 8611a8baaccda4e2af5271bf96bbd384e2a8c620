@@ -69,6 +69,24 @@
       "parentUuid": "f60601b8_ff9c1fb6",
       "revId": "8611a8baaccda4e2af5271bf96bbd384e2a8c620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fe7fc1_492b45ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118600
+      },
+      "writtenOn": "2023-12-04T02:02:22Z",
+      "side": 1,
+      "message": "Hi Xin,\n\nI have rebased this patch!  This patch is still needed for booting Android Cuttlefish on Xen virtual machine.",
+      "parentUuid": "f58183e3_b82088bb",
+      "revId": "8611a8baaccda4e2af5271bf96bbd384e2a8c620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
