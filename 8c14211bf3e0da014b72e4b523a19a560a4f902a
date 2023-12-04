@@ -105,6 +105,24 @@
       "parentUuid": "b770ae24_3eb66122",
       "revId": "8c14211bf3e0da014b72e4b523a19a560a4f902a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b977f4ff_76a3699d",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:52:42Z",
+      "side": 1,
+      "message": "It seems like @schuffelen@google.com\u0027s patch has been applied:\n\n```\n$ launch_cvd --base-instance-num\u003d6\nexe E 12-04 11:45:37 854017 854026 start.cpp:478] launcher command: HOME\u003d\"/tmp/759919/cvd_6\" ANDROID_HOST_OUT\u003d\"/usr/local/google/home/kwstephenkim/workspace/aosp-main/out/host/linux-x86\" ANDROID_SOONG_HOST_OUT\u003d\"/usr/local/google/home/kwstephenkim/workspace/aosp-main/out/host/linux-x86\" ANDROID_PRODUCT_OUT\u003d\"/usr/local/google/home/kwstephenkim/workspace/aosp-main/out/target/product/vsoc_x86_64\" CUTTLEFISH_INSTANCE\u003d\"6\"  /usr/local/google/home/kwstephenkim/workspace/aosp-main/out/host/linux-x86/bin/cvd_internal_start --daemon\u003dtrue --webrtc_device_id\u003dcvd_6-6 --base_instance_num\u003d6 --group_id\u003dcvd_6\n```\n\nI believe the extra check is redundant and incomplete. The real issue was that the line 326 did not filter the old flags out. It had to. Now, it does. \n\nWhen the control flow comes to line 326, the instance IDs have already been figured out by `cvd` `creation_analyzer`. Thus, it must remove all the flags and add new flags that `cvd` creates.",
+      "parentUuid": "dd0b813e_2f6a3204",
+      "revId": "8c14211bf3e0da014b72e4b523a19a560a4f902a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
