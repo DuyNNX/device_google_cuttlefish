@@ -17,12 +17,15 @@
 #include <iostream>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 
 #include "common/libs/utils/contains.h"
+#include "common/libs/utils/environment.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/client.h"
 #include "host/commands/cvd/common_utils.h"
@@ -134,6 +137,29 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
   return {};
 }
 
+static std::string GetColorFormat() {
+  auto ls_colors = StringFromEnv("LS_COLORS", "");
+  const std::string default_value = "\033[01;31m";
+  if (ls_colors.empty()) {
+    return default_value;
+  }
+  std::vector<std::string> colors = android::base::Tokenize(ls_colors, ":");
+  if (colors.empty()) {
+    return default_value;
+  }
+  for (const auto& color : colors) {
+    std::string_view color_view(color);
+    if (!android::base::StartsWith(color_view, "*.deb=")) {
+      continue;
+    }
+    if (!android::base::ConsumePrefix(&color_view, "*.deb=")) {
+      continue;
+    }
+    return "\033[" + std::string(color_view) + "m";
+  }
+  return default_value;
+}
+
 }  // namespace
 }  // namespace cuttlefish
 
@@ -148,7 +174,20 @@ int main(int argc, char** argv, char** envp) {
   if (result.ok()) {
     return 0;
   } else {
+    // TODO: we should not print the stack trace, instead, we should rely on
+    // each handler to print the error message directly in the client's
+    // std::cerr. We print the stack trace only in the verbose mode.
     std::cerr << result.error().FormatForEnv() << std::endl;
+    // TODO(kwstephenkim): better coloring
+    constexpr char kUserReminder[] =
+        R"(    If the error above is unclear, please copy the text into an issue at:)";
+    constexpr char kCuttlefishBugUrl[] = "https://go/cuttlefish-bug";
+    std::cerr << std::endl << kUserReminder << std::endl;
+    std::cerr << "        "
+              << fmt::format("{}{}", cuttlefish::GetColorFormat(),
+                             kCuttlefishBugUrl)
+              << std::endl
+              << std::endl;
     return -1;
   }
 }
