@@ -891,6 +891,78 @@ class DeviceControlApp {
         .forEach(b => b.disabled = true);
   }
 
+  #initializeTouchpads() {
+    const deviceTouchpads = document.getElementById('device-touchpads');
+
+    for (const touchpad of this.#deviceConnection.description.touchpads) {
+      console.log(touchpad);
+
+      let touchpadFragment = document.querySelector('#touchpad-template').content.cloneNode(true);
+      let touchPadElem = touchpadFragment.querySelector('.touchpad');
+      touchPadElem.style.width = touchpad.x_res + "px";
+      touchPadElem.style.height = touchpad.y_res + "px";
+      touchPadElem.id = touchpad.label;
+      this.#addMouseTracking(touchPadElem);
+      deviceTouchpads.appendChild(touchpadFragment);
+    }
+    // const MAX_TOUCHPADS = 16;
+    // for (let i = 0; i < MAX_DISPLAYS; i++) {
+    //   const stream_id = 'display_' + i.toString();
+    //   const stream = this.#deviceConnection.getStream(stream_id);
+
+    //   let deviceDisplayVideo = document.querySelector('#' + stream_id);
+    //   const deviceDisplayIsPresent = deviceDisplayVideo != null;
+    //   const deviceDisplayStreamIsActive = stream != null && stream.active;
+    //   if (deviceDisplayStreamIsActive == deviceDisplayIsPresent) {
+    //       continue;
+    //   }
+
+    //   if (deviceDisplayStreamIsActive) {
+    //     console.debug('Adding display', i);
+
+    //     let displayFragment =
+    //         document.querySelector('#display-template').content.cloneNode(true);
+
+    //     this.#addMouseTracking(deviceDisplayVideo);
+    //     let deviceDisplayInfo =
+    //         displayFragment.querySelector('.device-display-info');
+    //     deviceDisplayInfo.id = stream_id + '_info';
+
+    //     deviceDisplayVideo = displayFragment.querySelector('video');
+    //     deviceDisplayVideo.id = stream_id;
+    //     deviceDisplayVideo.srcObject = stream;
+    //     deviceDisplayVideo.addEventListener('loadeddata', (evt) => {
+    //       if (!anyDisplayLoaded) {
+    //         anyDisplayLoaded = true;
+    //         this.#onDeviceDisplayLoaded();
+    //       }
+    //     });
+    //     deviceDisplayVideo.addEventListener('loadedmetadata', (evt) => {
+    //       this.#updateDeviceDisplaysInfo();
+    //     });
+
+    //     this.#addMouseTracking(deviceDisplayVideo);
+
+    //     deviceDisplays.appendChild(displayFragment);
+
+    //     // Confusingly, events for adding tracks occur on the peer connection
+    //     // but events for removing tracks occur on the stream.
+    //     stream.addEventListener('removetrack', evt => {
+    //       this.#updateDeviceDisplays();
+    //     });
+    //   } else {
+    //     console.debug('Removing display', i);
+
+    //     let deviceDisplay = deviceDisplayVideo.closest('.device-display');
+    //     if (deviceDisplay == null) {
+    //       console.error('Failed to find device display for ', stream_id);
+    //     } else {
+    //       deviceDisplays.removeChild(deviceDisplay);
+    //     }
+    //   }
+    // }
+  }
+
   #onDeviceDisplayLoaded() {
     if (!this.#adbConnected) {
       // ADB may have connected before, don't show this message in that case
@@ -902,6 +974,8 @@ class DeviceControlApp {
     for (const deviceDisplay of deviceDisplayList) {
       deviceDisplay.style.visibility = 'visible';
     }
+
+    this.#initializeTouchpads();
 
     // Start the adb connection if it is not already started.
     this.#initializeAdb();
@@ -964,7 +1038,7 @@ class DeviceControlApp {
     }
   }
 
-  #addMouseTracking(displayDeviceVideo) {
+  #addMouseTracking(touchElem) {
     let $this = this;
     let mouseIsDown = false;
     let mouseCtx = {
@@ -1001,17 +1075,17 @@ class DeviceControlApp {
     }
 
     if (window.PointerEvent) {
-      displayDeviceVideo.addEventListener('pointerdown', onStartDrag);
-      displayDeviceVideo.addEventListener('pointermove', onContinueDrag);
-      displayDeviceVideo.addEventListener('pointerup', onEndDrag);
+      touchElem.addEventListener('pointerdown', onStartDrag);
+      touchElem.addEventListener('pointermove', onContinueDrag);
+      touchElem.addEventListener('pointerup', onEndDrag);
     } else if (window.TouchEvent) {
-      displayDeviceVideo.addEventListener('touchstart', onStartDrag);
-      displayDeviceVideo.addEventListener('touchmove', onContinueDrag);
-      displayDeviceVideo.addEventListener('touchend', onEndDrag);
+      touchElem.addEventListener('touchstart', onStartDrag);
+      touchElem.addEventListener('touchmove', onContinueDrag);
+      touchElem.addEventListener('touchend', onEndDrag);
     } else if (window.MouseEvent) {
-      displayDeviceVideo.addEventListener('mousedown', onStartDrag);
-      displayDeviceVideo.addEventListener('mousemove', onContinueDrag);
-      displayDeviceVideo.addEventListener('mouseup', onEndDrag);
+      touchElem.addEventListener('mousedown', onStartDrag);
+      touchElem.addEventListener('mousemove', onContinueDrag);
+      touchElem.addEventListener('mouseup', onEndDrag);
     }
   }
 
@@ -1019,16 +1093,23 @@ class DeviceControlApp {
     let eventType = e.type.substring(0, 5);
 
     // The <video> element:
-    const deviceDisplay = e.target;
+    const deviceTouchElem = e.target;
 
-    // Before the first video frame arrives there is no way to know width and
-    // height of the device's screen, so turn every click into a click at 0x0.
-    // A click at that position is not more dangerous than anywhere else since
-    // the user is clicking blind anyways.
-    const videoWidth = deviceDisplay.videoWidth ? deviceDisplay.videoWidth : 1;
-    const elementWidth =
-        deviceDisplay.offsetWidth ? deviceDisplay.offsetWidth : 1;
-    const scaling = videoWidth / elementWidth;
+
+    let scaling;
+    if (deviceTouchElem.nodeName == "VIDEO") {
+      // Before the first video frame arrives there is no way to know width and
+      // height of the device's screen, so turn every click into a click at 0x0.
+      // A click at that position is not more dangerous than anywhere else since
+      // the user is clicking blind anyways.
+      const videoWidth = deviceTouchElem.videoWidth ? deviceTouchElem.videoWidth : 1;
+      const elementWidth =
+          deviceTouchElem.offsetWidth ? deviceTouchElem.offsetWidth : 1;
+      scaling = videoWidth / elementWidth;
+    } else {
+      // If this is a touchpad device, then we do not do any scaling.
+      scaling = 1;
+    }
 
     let xArr = [];
     let yArr = [];

@@ -55,8 +55,12 @@
             <button id='rotation-modal-button' title='Rotation sensors' class='material-icons'>more_vert</button>
           </div>
           <div id='control-panel-custom-buttons' class='control-panel-column'></div>
-          <!-- tabindex="-1" allows this element to capture keyboard events -->
-          <div id='device-displays' tabindex="-1">
+          <div id="device-display-column">
+            <!-- tabindex="-1" allows this element to capture keyboard events -->
+            <div id='device-displays' tabindex="-1">
+            </div>
+            <div id='device-touchpads'>
+            </div>
           </div>
         </div>
       </section>
@@ -261,5 +265,8 @@
            </div>
          </div>
        </template>
+       <template id="touchpad-template">
+        <div class="touchpad"></div>
+      </template>
     </body>
 </html>

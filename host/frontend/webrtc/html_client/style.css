@@ -327,6 +327,8 @@ body {
 }
 
 #device-displays {
+  /* Don't show an outline when using the keyboard */
+  outline: 0px solid transparent;
   /* Take up the remaining width of the window.*/
   flex-grow: 1;
   /* Don't grow taller than the window.*/
@@ -335,8 +337,13 @@ body {
   position: relative;
   display: flex;
   flex-direction: row;
-  /* Don't show an outline when using the keyboard */
-  outline: 0px solid transparent;
+}
+
+#device-display-column {
+  /* Allows child elements to be positioned relative to this element. */
+  position: relative;
+  display: flex;
+  flex-direction: row;
 }
 
 /*
@@ -379,4 +386,26 @@ body {
   max-height: 100%;
   touch-action: none;
   border: var(--display-border);
+}
+
+#device-touchpads {
+  /* Allows child elements to be positioned relative to this element. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Don't show an outline when using the keyboard */
+  outline: 0px solid transparent;
+}
+
+.touchpad {
+  background-color: var(--button-fg);
+  touch-action: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+}
+
+.touchpad:active {
+  background-color: var(--button-pressed-bg);
 }
