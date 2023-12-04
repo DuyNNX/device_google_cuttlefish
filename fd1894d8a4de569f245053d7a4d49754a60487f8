@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d45749_de60caaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f83d27b_6261d3ef",
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74cef36_85e03411",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-22T01:24:40Z",
       "side": 1,
       "message": "The original behavior for this would be an infinite timeout or to run this in a `while` loop.",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 716,
+        "endChar": 60
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b432e70_04e4cf28",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74cef36_85e03411",
       "range": {
         "startLine": 716,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86231aa7_25c64e62",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "I added a comment to make it a bit clearer, but this function is a bit different than DisconnectInternal as I don\u0027t want users of the library to have access to the internal locks and this drops them immediately after disconnecting by not storing the lock guard.",
+      "parentUuid": "424f0489_bbeffbf8",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c10273e_6b31b9eb",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-11-22T01:24:40Z",
       "side": 1,
       "message": "It looks like it always acquires locks, and no behavior is different in the destructor.",
+      "range": {
+        "startLine": 69,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3591257d_7a750965",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c10273e_6b31b9eb",
       "range": {
         "startLine": 69,
         "startChar": 29,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "571a94f0_dd03fdf3",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Yeah that seems a bit misleading/vague. I think I was relying on the assumption that if Select errors, then that indicates the socket was closed, but looking at the manpage for Select further that\u0027s not the only situation it\u0027ll return -1.\n\nI updated it to return kDisconnect if Select returns an error so we just disconnect the socket to be safe and then users can attempt a reconnection.",
+      "parentUuid": "ba2b654c_40c7ffaf",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 48
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9ba8f3b_6e8c4953",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-11-22T01:24:40Z",
       "side": 1,
       "message": "nit: It\u0027s kind of arbitrary that `Read()` and `ReadInternal()` produce `int32_t` values, read in machine byte order. Can they be `ReadInt32()` and `ReadInternalInt32()`?\n\nAlternatively, a fancy version would be something like\n\n```c++\ntemplate\u003ctypename T\u003e\nstd::enable_if_t\u003cstd::is_pod\u003cT\u003e, Result\u003cT\u003e\u003e Read() {\n...\n}\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 1
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c5feea_04ea9db0",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ba8f3b_6e8c4953",
       "range": {
         "startLine": 179,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d89416a_f4bf3b16",
+        "filename": "common/libs/utils/vsock_connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b1badb_ee27bbb3",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ef5ce8_f7a3307f",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-11-22T01:24:40Z",
       "side": 1,
       "message": "I\u0027m surprised that this works. From [vsock(7)](https://man7.org/linux/man-pages/man7/vsock.7.html) should this use `VMADDR_CID_LOCAL` / `1`?",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68172f6_7cbaff44",
+        "filename": "common/libs/utils/vsock_connection_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "These values aren\u0027t actually used except as placeholders to match the VsockConnection API that I am faking here with normal local sockets so the precise values don\u0027t matter here. I updated it to match VMADDR_CID_LOCAL for consistency though.",
+      "parentUuid": "80ef5ce8_f7a3307f",
       "range": {
         "startLine": 43,
         "startChar": 23,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f76236_4932685a",
+        "filename": "common/libs/utils/vsock_connection_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dc9c918_c8aefa7b",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84e7e74_7389eb44",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-11-22T01:24:40Z",
       "side": 1,
       "message": "nit: may be more discoverable with `__PRETTY_FUNCTION__`",
+      "range": {
+        "startLine": 94,
+        "startChar": 43,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "fd1894d8a4de569f245053d7a4d49754a60487f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d42e66a_46f9497b",
+        "filename": "guest/hals/camera/vsock_camera_server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2023-12-04T23:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84e7e74_7389eb44",
       "range": {
         "startLine": 94,
         "startChar": 43,
