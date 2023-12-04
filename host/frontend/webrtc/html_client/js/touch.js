@@ -58,14 +58,20 @@ function sendEventUpdate(dc, deviceDisplay, evs /*[{x, y, id}]*/, down) {
     return;
   }
 
-  // Before the first video frame arrives there is no way to know width and
-  // height of the device's screen, so turn every click into a click at 0x0.
-  // A click at that position is not more dangerous than anywhere else since
-  // the user is clicking blind anyways.
-  const videoWidth = deviceDisplay.videoWidth ? deviceDisplay.videoWidth : 1;
-  const elementWidth =
-      deviceDisplay.offsetWidth ? deviceDisplay.offsetWidth : 1;
-  const scaling = videoWidth / elementWidth;
+  let scaling;
+  if (deviceDisplay.nodeName == "VIDEO") {
+    // Before the first video frame arrives there is no way to know width and
+    // height of the device's screen, so turn every click into a click at 0x0.
+    // A click at that position is not more dangerous than anywhere else since
+    // the user is clicking blind anyways.
+    const videoWidth = deviceDisplay.videoWidth ? deviceDisplay.videoWidth : 1;
+    const elementWidth =
+    deviceDisplay.offsetWidth ? deviceDisplay.offsetWidth : 1;
+    scaling = videoWidth / elementWidth;
+  } else {
+    // If this is a touchpad device, then we do not do any scaling.
+    scaling = 1;
+  }
 
   let xArr = [];
   let yArr = [];

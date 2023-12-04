@@ -891,6 +891,22 @@ class DeviceControlApp {
         .forEach(b => b.disabled = true);
   }
 
+  #initializeTouchpads() {
+    const deviceTouchpads = document.getElementById('device-touchpads');
+
+    for (const touchpad of this.#deviceConnection.description.touchpads) {
+      console.log(touchpad);
+
+      let touchpadFragment = document.querySelector('#touchpad-template').content.cloneNode(true);
+      let touchPadElem = touchpadFragment.querySelector('.touchpad');
+      touchPadElem.style.width = touchpad.x_res + "px";
+      touchPadElem.style.height = touchpad.y_res + "px";
+      touchPadElem.id = touchpad.label;
+      this.#addMouseTracking(touchPadElem);
+      deviceTouchpads.appendChild(touchpadFragment);
+    }
+  }
+
   #onDeviceDisplayLoaded() {
     if (!this.#adbConnected) {
       // ADB may have connected before, don't show this message in that case
@@ -902,6 +918,8 @@ class DeviceControlApp {
     for (const deviceDisplay of deviceDisplayList) {
       deviceDisplay.style.visibility = 'visible';
     }
+
+    this.#initializeTouchpads();
 
     // Start the adb connection if it is not already started.
     this.#initializeAdb();
