@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4ece96_df21e9ef",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Thank you for the review! Removed the function, and inlined. Changed the implementation to use `std::smatch` and `std::regex_match`.",
+      "parentUuid": "6a6385af_cc032ae3",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 70
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3465a4a7_1150f4a8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-01T19:48:43Z",
       "side": 1,
       "message": "Rather than using `find_first_not_of` and recursing, can this use [`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)? If the issue is possible mixed space and tab characters, note that the second argument is not a full string delimiter to split by, but actually a string full of characters used as single-character delimiters.",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc1b87e_18dbf6f0",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Changed the code to use `regex`, `std::smatch` and `std::regex_match`.",
+      "parentUuid": "3465a4a7_1150f4a8",
       "range": {
         "startLine": 51,
         "startChar": 24,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9e7530_0010cd4e",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1385478_1367aeb7",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89bbb7bb_912ede7e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-01T19:48:43Z",
       "side": 1,
       "message": "Similar to [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2850646/comment/0a38db00_fd6a9561/), this could use `android::base::ReadFileToString`.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f40c77_5f5e8a91",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bbb7bb_912ede7e",
       "range": {
         "startLine": 83,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f335d8b7_02b7eb4e",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fb11e68_4d27f197",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0db2afbc_7e4fd345",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f32a87_a9fd4d3d",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0db2afbc_7e4fd345",
+      "range": {
+        "startLine": 216,
+        "startChar": 19,
+        "endLine": 216,
+        "endChar": 36
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d68f4bee_e3a7c9c8",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-12-01T19:48:43Z",
       "side": 1,
       "message": "Similar to [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2850646/comment/0a38db00_fd6a9561/), this could use `android::base::ReadFileToString`.\n\nThere are multiple instances here of \"read file in format `\u003ckey\u003e:\u003cvalue\u003e` and parse it\", but we have something very similar [implemented already with `\u003d` instead of `:`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/misc_info.cc;l\u003d26;drc\u003d47234ec49095a72b2ab2d46383747abcd2541a84), maybe someday these can be reconciled.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 66
+      },
+      "revId": "24705347d0f6440f872ca6fad08bab8fe54bd45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7652adb0_90c12518",
+        "filename": "common/libs/utils/proc_file_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-04T19:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68f4bee_e3a7c9c8",
       "range": {
         "startLine": 218,
         "startChar": 2,
