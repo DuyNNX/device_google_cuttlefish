@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9a5b9f6_e60034d9",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-05T21:53:08Z",
+      "side": 1,
+      "message": "PTAL at newest version - I took a chance at adding the vhost_user_vsock flag to cvd load command altogether, so it\u0027s flagged away in the same manner as cvd.  By default now this is disabled unless explicitly turned on. WDYT? Is this a good option? I\u0027m happy to refactor further, wanted to push this just to discuss the option a bit first.",
+      "parentUuid": "e18965c4_724b9e1b",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609fb5e0_4d0d9e16",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79f1e4f7_3060acc6",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-05T21:53:08Z",
+      "side": 1,
+      "message": "Do you feel OK to push this as-is (to unblock some delivery we have) and I can do a follow-up CL to enable some sort of inter-cluster configuration? I think it is doable just needs a bit of design.  If you feel OK here I will create the backlog item for followup here.",
+      "parentUuid": "609fb5e0_4d0d9e16",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b30bbc0_9ff932cd",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-05T10:46:04Z",
       "side": 1,
       "message": "maybe we\u0027d better introduce start_vhost_user_vsock for this condition like rootcanal or wmediumd.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491f5438_28a94662",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-05T21:53:08Z",
+      "side": 1,
+      "message": "If I understand correctly this would require user to specify the flag for which instance boots process, correct? I would also need to pass this from `cvd load` via vectorized params.  LMK if I am capturing the suggestion here properly, I can look into it.",
+      "parentUuid": "6b30bbc0_9ff932cd",
       "range": {
         "startLine": 31,
         "startChar": 7,
@@ -118,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eba2a396_0b8fadae",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-05T21:53:08Z",
+      "side": 1,
+      "message": "Have you tried that util with vsock by any chance? I took a quick peek at the source in our tree and don\u0027t see any vsock support, also tried to fiddle over adb shell a bit with no success. But maybe error on my part, if so I\u0027m happy to delete this altogether and use the existing solution! LMK thoughts.",
+      "parentUuid": "e6e3a2a6_fe4898a5",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1941e18a_b42461ea",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
@@ -129,6 +225,24 @@
       "writtenOn": "2023-12-05T10:27:56Z",
       "side": 1,
       "message": "(super nit)Remove this commented code as it is not needed (a few times in the file).",
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19422b2_56895641",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-05T21:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1941e18a_b42461ea",
       "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
