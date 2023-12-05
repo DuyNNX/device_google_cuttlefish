@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1ff66d_5735864a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2023-12-05T03:22:14Z",
+      "side": 1,
+      "message": "Fix for the root cause is here:\n\nhttps://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2856806?tab\u003dchecks\n\nIt passes presubmit and the ABDT test, please consider merging that instead of reverting.",
+      "revId": "473b4330aab1ad7cd0338de87151535ef53a8041",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
