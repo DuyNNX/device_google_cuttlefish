@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1999d76_c4eb8b11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007131
+      },
+      "writtenOn": "2023-12-05T00:33:11Z",
+      "side": 1,
+      "message": "Approved revert as part of DroidMonitor.",
+      "revId": "4cbf90cc913822a4e6370929fe21868d249f4bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
