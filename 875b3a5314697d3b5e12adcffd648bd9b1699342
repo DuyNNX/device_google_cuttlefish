@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdeac16e_773b0e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-05T01:32:26Z",
+      "side": 1,
+      "message": "Intend to pass to `InstanceManager`. `InstanceManager` in `SelectGroup()` will call this function when it can\u0027t find the right group and there are groups. Effectively, these lines will be affected:\n https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/selector/group_selector.cpp;l\u003d98;drc\u003dd4035b6eb1192f71af7adae47bf17d22c7356fa1;bpv\u003d1;bpt\u003d0\n\nThe function is only called by `InstanceManager`.",
+      "revId": "875b3a5314697d3b5e12adcffd648bd9b1699342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
