@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae733be_540c0297",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T23:30:50Z",
+      "side": 1,
+      "message": "`CF_EXPECT`",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "dd06f6a2cf29c3984deaf914c6e1dc0ca4fc9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5448550_540aa936",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T23:30:50Z",
+      "side": 1,
+      "message": "`CF_EXPECT`",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "dd06f6a2cf29c3984deaf914c6e1dc0ca4fc9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf944cb_c187ac92",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T23:30:50Z",
+      "side": 1,
+      "message": "`CF_EXPECT`",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 10
+      },
+      "revId": "dd06f6a2cf29c3984deaf914c6e1dc0ca4fc9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
