@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bf7325_4bdc3cf1",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-05T23:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cae733be_540c0297",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "dd06f6a2cf29c3984deaf914c6e1dc0ca4fc9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5448550_540aa936",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4e3b6f_9d937bb7",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-05T23:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5448550_540aa936",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "dd06f6a2cf29c3984deaf914c6e1dc0ca4fc9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf944cb_c187ac92",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-05T23:30:50Z",
       "side": 1,
       "message": "`CF_EXPECT`",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 10
+      },
+      "revId": "dd06f6a2cf29c3984deaf914c6e1dc0ca4fc9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df69b409_702ff268",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-05T23:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf944cb_c187ac92",
       "range": {
         "startLine": 113,
         "startChar": 4,
