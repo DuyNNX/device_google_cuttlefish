@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ca0cc6_bd86c833",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T22:32:56Z",
+      "side": 1,
+      "message": "From go/totw/169\n\n\u003e Note: C++ lacks a placeholder for indicating that we don\u0027t need a binding. Don\u0027t use an underscore (\"`_`\") for this purpose; prefer `unused` as the binding name or as a prefix of it.",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "433e60c55f3bef6ec6b21559c520c8848f9275b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16180a1b_be4810d0",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T22:32:56Z",
+      "side": 1,
+      "message": "Can be left out, it\u0027s the end of the function already.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "433e60c55f3bef6ec6b21559c520c8848f9275b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfea1ac_2453e56c",
+        "filename": "host/commands/cvd/reset_client_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T22:32:56Z",
+      "side": 1,
+      "message": "`const` is not recommended for function arguments passed by value.\n\nSee the [style guide](https://google.github.io/styleguide/cppguide.html#Use_of_const)\n\n\u003e For a function parameter passed by value, const has no effect on the caller, thus is not recommended in function declarations. See [TotW #109](https://abseil.io/tips/109).",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "433e60c55f3bef6ec6b21559c520c8848f9275b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
