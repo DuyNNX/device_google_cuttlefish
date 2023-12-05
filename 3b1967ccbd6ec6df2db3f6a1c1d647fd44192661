@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb3f35d_96ac1188",
+        "filename": "vsoc_arm64_pgagnostic/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-12-05T19:30:37Z",
+      "side": 1,
+      "message": "could we move it after ramjiyani@ so it continue sorted alphatically?",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "3b1967ccbd6ec6df2db3f6a1c1d647fd44192661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d65b6ea_8a05a263",
+        "filename": "vsoc_x86_64_pgagnostic/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-12-05T19:30:37Z",
+      "side": 1,
+      "message": "same as my previous comment.",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 10
+      },
+      "revId": "3b1967ccbd6ec6df2db3f6a1c1d647fd44192661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
