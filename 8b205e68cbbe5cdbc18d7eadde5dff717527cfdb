@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1941e18a_b42461ea",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2023-12-05T10:27:56Z",
+      "side": 1,
+      "message": "(super nit)Remove this commented code as it is not needed (a few times in the file).",
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "868a9937_e50fbd04",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
@@ -42,6 +59,29 @@
         "startChar": 2,
         "endLine": 53,
         "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a0a9d0_edaa13ef",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2023-12-05T10:27:56Z",
+      "side": 1,
+      "message": "I wonder if we should output the returned error codes throughout the file, they may have useful information on what went wrong.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 19
       },
       "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
