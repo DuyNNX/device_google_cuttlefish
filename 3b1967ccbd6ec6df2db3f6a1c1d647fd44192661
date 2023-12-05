@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab2c92ed_ad5a0097",
+        "filename": "vsoc_arm64_pgagnostic/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-12-05T19:32:07Z",
+      "side": 1,
+      "message": "oops :) \n\nanyway - should be a bug on owners team to autofix these on upload if we do want that.\n\nI usually don\u0027t alphabetize owners btw, because usually systems or people will assign bugs to first person in the file, so I\u0027d recommend putting OWNERS files in the order that things should be triaged.",
+      "parentUuid": "bbb3f35d_96ac1188",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "3b1967ccbd6ec6df2db3f6a1c1d647fd44192661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d65b6ea_8a05a263",
         "filename": "vsoc_x86_64_pgagnostic/OWNERS",
         "patchSetId": 1
