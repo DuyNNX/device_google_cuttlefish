@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e08ec71_918420a4",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-12-05T08:53:38Z",
+      "side": 1,
+      "message": "Done. But I would like to confirm that should $instance_num starts from 0 or 1?",
+      "parentUuid": "0b421301_046494ab",
+      "revId": "1711dadbb98a473688a7cfb8e28662af357f6e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec2477f_5b0c7622",
         "filename": "tools/launch_cvd_arm64_server.sh",
         "patchSetId": 1
