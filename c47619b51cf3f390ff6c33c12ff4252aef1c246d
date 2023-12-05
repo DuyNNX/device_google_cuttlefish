@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a29c34_d43ffa2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-05T22:58:04Z",
+      "side": 1,
+      "message": "[fmt.dev advertises](https://fmt.dev/latest/api.html#standard-library-types-formatting) that `fmt/std.h` has formatters for `std::thread::id` and `std::optional` but that file is [missing from AOSP](https://cs.android.com/android/platform/superproject/main/+/main:external/fmtlib/include/fmt/) so not really sure how this works today.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "c47619b51cf3f390ff6c33c12ff4252aef1c246d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
