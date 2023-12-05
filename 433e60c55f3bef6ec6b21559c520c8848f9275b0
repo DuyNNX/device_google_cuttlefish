@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "360d4274_5d5bf7e8",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-05T23:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ca0cc6_bd86c833",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "433e60c55f3bef6ec6b21559c520c8848f9275b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16180a1b_be4810d0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f168c723_b7ea6f43",
+        "filename": "host/commands/cvd/reset_client_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-05T23:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16180a1b_be4810d0",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "433e60c55f3bef6ec6b21559c520c8848f9275b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cfea1ac_2453e56c",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-05T22:32:56Z",
       "side": 1,
       "message": "`const` is not recommended for function arguments passed by value.\n\nSee the [style guide](https://google.github.io/styleguide/cppguide.html#Use_of_const)\n\n\u003e For a function parameter passed by value, const has no effect on the caller, thus is not recommended in function declarations. See [TotW #109](https://abseil.io/tips/109).",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "433e60c55f3bef6ec6b21559c520c8848f9275b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91494be4_4b8582aa",
+        "filename": "host/commands/cvd/reset_client_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-05T23:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cfea1ac_2453e56c",
       "range": {
         "startLine": 38,
         "startChar": 27,
