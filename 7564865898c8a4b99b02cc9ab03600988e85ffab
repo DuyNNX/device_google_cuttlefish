@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6feb9250_6685bc4b",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-05T23:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "707eadf8_3f8dd19b",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 79
+      },
+      "revId": "7564865898c8a4b99b02cc9ab03600988e85ffab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa8de4b_810b4159",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T22:21:54Z",
       "side": 1,
       "message": "nit: maybe `CreateSink` or `MakeSink` since it\u0027s a new instance every time?",
+      "range": {
+        "startLine": 117,
+        "startChar": 61,
+        "endLine": 117,
+        "endChar": 68
+      },
+      "revId": "7564865898c8a4b99b02cc9ab03600988e85ffab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75968570_b20f5b1a",
+        "filename": "host/libs/confui/host_virtual_input.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-05T23:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa8de4b_810b4159",
       "range": {
         "startLine": 117,
         "startChar": 61,
