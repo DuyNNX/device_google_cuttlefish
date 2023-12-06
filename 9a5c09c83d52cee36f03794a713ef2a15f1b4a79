@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715a21af_79f70eaf",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-06T01:54:03Z",
+      "side": 1,
+      "message": "It would be nice to manage this from the `android-info.txt` file. @rammuthiah@google.com is this a requirement today or is it possible to postpone that and leave a `TODO` here?",
+      "range": {
+        "startLine": 112,
+        "startChar": 34,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "9a5c09c83d52cee36f03794a713ef2a15f1b4a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
