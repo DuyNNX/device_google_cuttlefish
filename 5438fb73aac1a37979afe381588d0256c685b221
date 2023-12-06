@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa60dc4_83911fd6",
+        "filename": "shared/config/input/apex_manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-12-06T08:15:40Z",
+      "side": 1,
+      "message": "Optional. This only affects how the apex is mounted (no MS_NOEXEC flag).",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "5438fb73aac1a37979afe381588d0256c685b221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
