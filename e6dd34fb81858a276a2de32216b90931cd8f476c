@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d4ffeb_b4ca2e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-12-06T19:34:24Z",
+      "side": 1,
+      "message": "Adding rammuthiah@ since Sergio is OOO for owner approval.",
+      "revId": "e6dd34fb81858a276a2de32216b90931cd8f476c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
