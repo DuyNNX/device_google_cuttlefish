@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71033179_f2ff9996",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-06T08:51:30Z",
+      "side": 1,
+      "message": "are these necessary?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "d17bfbc4d8538fbe60a49506c0858cb8b795ea93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

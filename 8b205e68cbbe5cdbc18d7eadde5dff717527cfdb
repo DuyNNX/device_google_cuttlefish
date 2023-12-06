@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc41b89_286685ab",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-06T08:51:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79f1e4f7_3060acc6",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b30bbc0_9ff932cd",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "If I understand correctly this would require user to specify the flag for which instance boots process, correct? I would also need to pass this from `cvd load` via vectorized params.  LMK if I am capturing the suggestion here properly, I can look into it.",
       "parentUuid": "6b30bbc0_9ff932cd",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80eef4d0_91105164",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-06T08:51:30Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1583?q\u003ddevice%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2Fassemble_cvd%2Fflags.cc\nI meant something like that, a user sets --vhost-user-vsock, and set start_vhost_device_vsock only if it is a primary instance in assemble_cvd.",
+      "parentUuid": "491f5438_28a94662",
       "range": {
         "startLine": 31,
         "startChar": 7,
@@ -202,6 +250,30 @@
       "side": 1,
       "message": "Have you tried that util with vsock by any chance? I took a quick peek at the source in our tree and don\u0027t see any vsock support, also tried to fiddle over adb shell a bit with no success. But maybe error on my part, if so I\u0027m happy to delete this altogether and use the existing solution! LMK thoughts.",
       "parentUuid": "e6e3a2a6_fe4898a5",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ada0dd_3754f9f6",
+        "filename": "shared/minidroid/sample/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-06T08:51:30Z",
+      "side": 1,
+      "message": "you\u0027re right, i was confused with linux\u0027s ncat, sorry!",
+      "parentUuid": "eba2a396_0b8fadae",
       "range": {
         "startLine": 44,
         "startChar": 11,
