@@ -22,6 +22,30 @@
       },
       "revId": "9a5c09c83d52cee36f03794a713ef2a15f1b4a79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b333dd6_472ea0ae",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-06T15:00:01Z",
+      "side": 1,
+      "message": "That\u0027s a requirement now. The presubmits for all the backwards host compat will start failing if this is landed.\n\nHappy to make the modification next week if Daniel can wait. If not - please let me know.",
+      "parentUuid": "715a21af_79f70eaf",
+      "range": {
+        "startLine": 112,
+        "startChar": 34,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "9a5c09c83d52cee36f03794a713ef2a15f1b4a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
