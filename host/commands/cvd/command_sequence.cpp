@@ -89,7 +89,8 @@ Result<void> CommandSequenceExecutor::Interrupt() {
 }
 
 Result<std::vector<cvd::Response>> CommandSequenceExecutor::Execute(
-    const std::vector<RequestWithStdio>& requests, SharedFD report) {
+    const std::vector<RequestWithStdio>& requests, SharedFD report,
+    const bool dry_run) {
   std::unique_lock interrupt_lock(interrupt_mutex_);
   CF_EXPECT(!interrupted_, "Interrupted");
 
@@ -100,6 +101,10 @@ Result<std::vector<cvd::Response>> CommandSequenceExecutor::Execute(
       auto& command = inner_proto.command_request();
       std::string str = FormattedCommand(command);
       CF_EXPECT(WriteAll(report, str) == str.size(), report->StrError());
+    }
+    if (dry_run) {
+      // stop after displaying the command request, no execution
+      continue;
     }
 
     auto handler = CF_EXPECT(RequestHandler(request, server_handlers_));
