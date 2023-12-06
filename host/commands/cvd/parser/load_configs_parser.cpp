@@ -155,6 +155,9 @@ Json::Value OverrideToJson(const std::string& key,
 std::vector<Flag> GetFlagsVector(LoadFlags& load_flags) {
   std::vector<Flag> flags;
   flags.emplace_back(GflagsCompatFlag("help", load_flags.help));
+  flags.emplace_back(GflagsCompatFlag("dry_run", load_flags.dry_run)
+                         .Help("Generates subcommands to invoke from the given "
+                               "config, but does NOT run them."));
   flags.emplace_back(
       GflagsCompatFlag("credential_source", load_flags.credential_source));
   flags.emplace_back(

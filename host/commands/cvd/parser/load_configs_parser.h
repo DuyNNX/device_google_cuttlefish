@@ -50,6 +50,7 @@ std::ostream& operator<<(std::ostream& out, const Override& override);
 
 struct LoadFlags {
   bool help = false;
+  bool dry_run = false;
   std::vector<Override> overrides;
   std::string config_path;
   std::string credential_source;

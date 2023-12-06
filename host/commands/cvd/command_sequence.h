@@ -32,7 +32,8 @@ class CommandSequenceExecutor {
 
   Result<void> Interrupt();
   Result<std::vector<cvd::Response>> Execute(
-      const std::vector<RequestWithStdio>&, SharedFD report);
+      const std::vector<RequestWithStdio>&, SharedFD report,
+      const bool dry_run = false);
   Result<cvd::Response> ExecuteOne(const RequestWithStdio&, SharedFD report);
 
   std::vector<std::string> CmdList() const;
