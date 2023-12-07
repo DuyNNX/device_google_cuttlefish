@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc2006a_2e93eb31",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-07T20:54:26Z",
+      "side": 1,
+      "message": "Filed as b/315356037",
+      "parentUuid": "fcc41b89_286685ab",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b30bbc0_9ff932cd",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1583?q\u003ddevice%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2Fassemble_cvd%2Fflags.cc\nI meant something like that, a user sets --vhost-user-vsock, and set start_vhost_device_vsock only if it is a primary instance in assemble_cvd.",
       "parentUuid": "491f5438_28a94662",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb79e28a_b7b5c663",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-07T20:54:26Z",
+      "side": 1,
+      "message": "Got it.  I did some investigation and it does seem viable, if possible I\u0027d like to add as a follow up CL.  To track this I filed: b/315356626 with details. LMK if OK to go with this CL as is for now.",
+      "parentUuid": "80eef4d0_91105164",
       "range": {
         "startLine": 31,
         "startChar": 7,
@@ -344,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eee3847a_9beaef4e",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-07T20:54:26Z",
+      "side": 1,
+      "message": "This is intended to be a utililty that emulates nc.  So using nc or nc-vsock one could test standard or vsock sockets equivalently via command line.  LMK if you think OK to go with as is. I\u0027m happy to refactor or move this to a location more appropriate.",
+      "parentUuid": "868a9937_e50fbd04",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
@@ -355,6 +427,30 @@
       "writtenOn": "2023-12-05T10:27:56Z",
       "side": 1,
       "message": "I wonder if we should output the returned error codes throughout the file, they may have useful information on what went wrong.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef93fb2_1accdac9",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-07T20:54:26Z",
+      "side": 1,
+      "message": "This file is actually a LGPL utility (not written by me) that intends to emulate netcat but with vsock. It keeps compatibility with nc for stderror/stdin/etc.  Let me know if you feel I should fork or customize, but I thought it might be good to keep this util for consistency.   Note the process exit code should have the failure as well as stderror with the log messages in the file. I can also add some debugging statements if we think this is insufficient for sure, but I thought to keep nc and nc-vsock behavior similair for testing congruency. WDYT?",
+      "parentUuid": "44a0a9d0_edaa13ef",
       "range": {
         "startLine": 60,
         "startChar": 4,
