@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e18a13_b2d8eaa4",
+        "filename": "apex/com.google.aosp_cf_phone.hardware.core_permissions/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-12-07T08:06:17Z",
+      "side": 0,
+      "message": "This should have been deleted with aosp/2214743, but missed then.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "1832bcec9a70944722ffdd250194a9e7c78b3111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

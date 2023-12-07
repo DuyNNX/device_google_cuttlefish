@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abac225f_1d817e51",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-12-07T08:06:17Z",
+      "side": 1,
+      "message": "merge/sort\u0027ed.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 124
+      },
+      "revId": "acda630b93e7b33fb8bfc373f9d92cd351355739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
