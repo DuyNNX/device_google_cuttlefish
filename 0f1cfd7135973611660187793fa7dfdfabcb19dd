@@ -22,6 +22,30 @@
       },
       "revId": "0f1cfd7135973611660187793fa7dfdfabcb19dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f897e349_4e3a8258",
+        "filename": "host/commands/cvd/interruptible_terminal.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T19:44:28Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Done. Also, have change the code a bit. Now, the `event_fd` is checked first.",
+      "parentUuid": "1b6d0945_797c237c",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "0f1cfd7135973611660187793fa7dfdfabcb19dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
