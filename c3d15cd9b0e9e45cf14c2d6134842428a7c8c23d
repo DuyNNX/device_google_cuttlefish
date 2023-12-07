@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecf778a_f4649d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T22:21:29Z",
+      "side": 1,
+      "message": "Removed `Write(client_err, error_messages)` lines. This CL can land before we default the `daemon` mode in `cvd`.",
+      "revId": "c3d15cd9b0e9e45cf14c2d6134842428a7c8c23d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
