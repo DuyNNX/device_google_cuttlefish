@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a635c744_0fdd84a1",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T03:06:34Z",
+      "side": 1,
+      "message": "Can this check `isatty(2)` instead?",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "2a9e7b0b7c589a4e01a81ca67399025dd81fb523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3930ec79_72f194f2",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T03:06:34Z",
+      "side": 1,
+      "message": "This will produce `false` if the prefix is incorrect, so the previous `StartsWith` check is redundant.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "2a9e7b0b7c589a4e01a81ca67399025dd81fb523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
