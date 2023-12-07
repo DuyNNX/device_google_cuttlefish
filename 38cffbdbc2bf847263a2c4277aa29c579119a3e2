@@ -114,6 +114,30 @@
       },
       "revId": "38cffbdbc2bf847263a2c4277aa29c579119a3e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53c0062_d6551b99",
+        "filename": "host/commands/cvd/interruptible_terminal.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T01:55:49Z",
+      "side": 1,
+      "message": "I changed the code a bit. The code will read 1 char a time, and continue to the while loop . I think if read_set has something to read, it should be read -- to flush even in case of event_fd. Thus, I\u0027d give priority to read than event.",
+      "parentUuid": "fdc69665_cf99933f",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "38cffbdbc2bf847263a2c4277aa29c579119a3e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
