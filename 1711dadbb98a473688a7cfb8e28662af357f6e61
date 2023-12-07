@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c066dbc_6e8b874b",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T00:39:34Z",
+      "side": 1,
+      "message": "My understanding is it starts with 1 if you are referring to the number we pass through `--base_instance_num\u003d`.",
+      "parentUuid": "9e08ec71_918420a4",
+      "revId": "1711dadbb98a473688a7cfb8e28662af357f6e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec2477f_5b0c7622",
         "filename": "tools/launch_cvd_arm64_server.sh",
         "patchSetId": 1
