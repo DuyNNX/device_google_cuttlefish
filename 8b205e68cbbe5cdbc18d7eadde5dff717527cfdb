@@ -459,6 +459,30 @@
       },
       "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6012aeb_31335e31",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T21:28:12Z",
+      "side": 1,
+      "message": "I missed the license declaration. It looks like this is GPLv2, not LGPL?\n\n```\n * This program is free software; you can redistribute it and/or modify\n * it under the terms of the GNU General Public License as published by\n * the Free Software Foundation; either version 2 of the License, or\n * (at your option) any later version.\n```\n\nIncluding GPL code is problematic, see go/thirdpartylicenses#different\n\nSee also go/android3p#where-can-third-party-code-be-stored",
+      "parentUuid": "6ef93fb2_1accdac9",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
