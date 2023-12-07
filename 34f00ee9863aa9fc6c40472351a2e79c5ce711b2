@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b256622_2953988a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-07T23:54:21Z",
+      "side": 1,
+      "message": "Same as https://r.android.com/2812584, re-applying.",
+      "revId": "34f00ee9863aa9fc6c40472351a2e79c5ce711b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
