@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b114b1_e5691805",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T01:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80cd39b8_840f89b6",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 1
+      },
+      "revId": "38cffbdbc2bf847263a2c4277aa29c579119a3e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee492c6f_d3d052e5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T23:17:05Z",
       "side": 1,
       "message": "It would be safer to make `read_set_` into a local variable of this function, especially considering `Select` [mutates the sets given as inputs](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_select.h;l\u003d73;drc\u003dc3a522a5b0eed647e85141953d4ede61fc9755f1):\n\n\u003e `read_set`, `write_set`, and `timeout` are in/out parameters. This caller should keep a copy of the original values if it wants to preserve them.",
+      "range": {
+        "startLine": 57,
+        "startChar": 26,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "38cffbdbc2bf847263a2c4277aa29c579119a3e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8ef5e4_5fdb5924",
+        "filename": "host/commands/cvd/interruptible_terminal.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T01:56:39Z",
+      "side": 1,
+      "message": "Thank you for the code review, done.",
+      "parentUuid": "ee492c6f_d3d052e5",
       "range": {
         "startLine": 57,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f75d97f_c5194ea0",
+        "filename": "host/commands/cvd/interruptible_terminal.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T01:56:39Z",
+      "side": 1,
+      "message": "Sorry. Perhaps copy-and-paste or rebase/cherry-picking error in my local machine.",
+      "parentUuid": "64fa1b8a_b7c9f825",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "38cffbdbc2bf847263a2c4277aa29c579119a3e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91744e1e_5339c146",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-05T23:17:05Z",
       "side": 1,
       "message": "This is not sound by the specification of `Select`: `stdin_fd_` will have data, but it might not have enough data for a newline.\n\nIn practice with a terminal / tty this is probably safe, but it can be defeated with an input like `echo \"hello\" \u0026\u0026 sleep 100d | cvd ...`",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "38cffbdbc2bf847263a2c4277aa29c579119a3e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df2d043_a4e970f7",
+        "filename": "host/commands/cvd/interruptible_terminal.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T01:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91744e1e_5339c146",
       "range": {
         "startLine": 75,
         "startChar": 6,
