@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984d5031_445ff5ff",
+        "filename": "host/commands/cvd/server_command/help.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T00:37:38Z",
+      "side": 1,
+      "message": "The current approach was if `cvd` or `cvd help` or `cvd --help`, the request ends up being here. Otherwise, the request is sent to the right handler, and each handler was implementing (or not implementing) `cvd [subcmd] \u003csome flags maybe\u003e --help \u003cother flags maybe\u003e`. In implementing those, each handler may or may not forward the output from the `subtool --help`. For example, `cvd start` handler implemented `cvd start --help`. It may or may not run `cvd_internal_start --help`, (I don\u0027t remember). The reason was partially the `help` message is different from Android build to Android build. Whether it is or not may depend on the subcommand.\n\nThus, I guess, the `help` handler could still handle the `top-level` help case. But, we enforce each handler to implement `DetailedHelp` as you do, and find where the `help` is handled in each handler, and fix there individually. \n\nWhat\u0027d be your thoughts?",
+      "revId": "f8b76efde9e1b0b17dcbc32cf6855327b32e7d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
