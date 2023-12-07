@@ -16,6 +16,23 @@
       "message": "Adding rammuthiah@ since Sergio is OOO for owner approval.",
       "revId": "e6dd34fb81858a276a2de32216b90931cd8f476c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec10740_0ee39bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-07T18:23:29Z",
+      "side": 1,
+      "message": "Let\u0027s land for now. We can revert if Sergio has a better suggestion once he\u0027s back if everyone\u0027s ok with that?",
+      "revId": "e6dd34fb81858a276a2de32216b90931cd8f476c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
