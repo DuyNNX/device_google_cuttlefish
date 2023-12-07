@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db9dff1_e4a13ac2",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T20:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f76673f_6ea5d1c8",
+      "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c7096e_cbe271b6",
