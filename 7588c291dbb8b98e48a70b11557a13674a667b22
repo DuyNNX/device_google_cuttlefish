@@ -68,6 +68,24 @@
       "message": "VERY NIT: moving `CuttlefishConfig::InstanceSpecific::BootFlow::AndroidEfiLoader` to `335` would make the whole statement look better",
       "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073b57b4_bd3a043e",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T21:07:44Z",
+      "side": 1,
+      "message": "That would make the line longer than 80 characters, annoying `clang-format`.\n\nIntroduced a `using` declaration instead to make this shorter overall.",
+      "parentUuid": "f3c7096e_cbe271b6",
+      "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
