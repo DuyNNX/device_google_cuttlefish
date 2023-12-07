@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0303ff_e7ddbe9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T15:36:11Z",
+      "side": 1,
+      "message": "let us know any time the glibc sysroot is missing something so we can fix it instead (like i\u0027ve done here with https://android-review.git.corp.google.com/c/platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/+/2860476)...",
+      "revId": "e13c14f3913270bb93d089cbad542a103c0a60d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
