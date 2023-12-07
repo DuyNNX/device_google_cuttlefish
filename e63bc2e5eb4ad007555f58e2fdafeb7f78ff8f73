@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a62064a_475dd8f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-07T01:58:21Z",
+      "side": 1,
+      "message": "For the URL, just wanted to use any color that isn\u0027t going to be unfortunately the background color in some users\u0027 terminal. Thus, I take any file format (i.e. `.deb`, and used the color of the file name in `ls`)",
+      "revId": "e63bc2e5eb4ad007555f58e2fdafeb7f78ff8f73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
