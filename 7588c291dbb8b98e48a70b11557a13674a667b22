@@ -16,6 +16,40 @@
       "message": "FYI: not sure we want to go with this strategy. It\u0027s still deficient compared to passing in the entire disk image produced by the ChromeOS build system.",
       "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f76673f_6ea5d1c8",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-12-07T13:11:40Z",
+      "side": 1,
+      "message": "Potentially could reuse `WriteEFIEnvironment` by passing custom partition number as an argument. What do you think?",
+      "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c7096e_cbe271b6",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2023-12-07T13:11:40Z",
+      "side": 1,
+      "message": "VERY NIT: moving `CuttlefishConfig::InstanceSpecific::BootFlow::AndroidEfiLoader` to `335` would make the whole statement look better",
+      "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
