@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6d0945_797c237c",
+        "filename": "host/commands/cvd/interruptible_terminal.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T03:12:46Z",
+      "side": 1,
+      "message": "This needs to be inside the `while` loop, set before every call to `Select`.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "0f1cfd7135973611660187793fa7dfdfabcb19dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
