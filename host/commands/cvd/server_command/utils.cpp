@@ -204,4 +204,26 @@ Result<bool> IsHelpSubcmd(const std::vector<std::string>& args) {
   return (args.size() != copied_args.size());
 }
 
+static std::string NoGroupRunningMessage(const std::string& operation,
+                                         uid_t uid) {
+  return fmt::format("No Cuttlefish device is to {} for you (uid: \"{}\")",
+                     operation, uid);
+}
+
+Result<cvd::Response> HandleNoGroupCase(const RequestWithStdio& request) {
+  cvd::Response response;
+  response.mutable_command_response();
+  response.mutable_status()->set_code(cvd::Status::OK);
+
+  auto [subcmd, unused] = ParseInvocation(request.Message());
+  CF_EXPECT(request.Credentials() != std::nullopt);
+  const uid_t uid = request.Credentials()->uid;
+
+  auto notice = NoGroupRunningMessage(subcmd, uid);
+  CF_EXPECT_EQ(WriteAll(request.Out(), notice + "\n"), notice.size() + 1);
+
+  response.mutable_status()->set_message(notice);
+  return response;
+}
+
 }  // namespace cuttlefish
