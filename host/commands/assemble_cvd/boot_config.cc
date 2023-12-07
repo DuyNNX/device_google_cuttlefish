@@ -73,6 +73,14 @@ void WriteAndroidEnvironment(
   env << '\0';
 }
 
+void WriteChromeOsEFIEnvironment(
+    std::ostream& env, const CuttlefishConfig::InstanceSpecific& instance) {
+  WritePausedEntrypoint(env,
+                        "load virtio 0:2 ${loadaddr} efi/boot/bootia32.efi && "
+                        "bootefi ${loadaddr} ${fdtcontroladdr};",
+                        instance);
+}
+
 void WriteEFIEnvironment(
     std::ostream& env, const CuttlefishConfig::InstanceSpecific& instance) {
   WritePausedEntrypoint(
@@ -107,6 +115,9 @@ size_t WriteEnvironment(const CuttlefishConfig::InstanceSpecific& instance,
     case CuttlefishConfig::InstanceSpecific::BootFlow::Linux:
     case CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia:
       WriteEFIEnvironment(env, instance);
+      break;
+    case CuttlefishConfig::InstanceSpecific::BootFlow::ChromeOs:
+      WriteChromeOsEFIEnvironment(env, instance);
       break;
   }
 
