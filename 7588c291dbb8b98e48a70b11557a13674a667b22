@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067f4cfb_ce46820a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-07T06:46:44Z",
+      "side": 1,
+      "message": "FYI: not sure we want to go with this strategy. It\u0027s still deficient compared to passing in the entire disk image produced by the ChromeOS build system.",
+      "revId": "7588c291dbb8b98e48a70b11557a13674a667b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
