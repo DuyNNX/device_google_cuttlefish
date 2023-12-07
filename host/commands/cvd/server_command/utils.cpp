@@ -204,4 +204,18 @@ Result<bool> IsHelpSubcmd(const std::vector<std::string>& args) {
   return (args.size() != copied_args.size());
 }
 
+Result<cvd::Response> NoGroupResponse(const RequestWithStdio& request) {
+  cvd::Response response;
+  response.mutable_command_response();
+  response.mutable_status()->set_code(cvd::Status::OK);
+  const uid_t uid = CF_EXPECT(request.Credentials()).uid;
+  auto notice =
+      fmt::format("Command `{}` failed: no device (uid: '{}')",
+                  fmt::join(request.Message().command_request().args()), uid);
+  CF_EXPECT_EQ(WriteAll(request.Out(), notice + "\n"), notice.size() + 1);
+
+  response.mutable_status()->set_message(notice);
+  return response;
+}
+
 }  // namespace cuttlefish
