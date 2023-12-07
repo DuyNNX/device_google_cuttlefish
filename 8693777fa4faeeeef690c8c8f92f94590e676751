@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5580c84_20fd239c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-07T19:31:03Z",
+      "side": 1,
+      "message": "Thank you!",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "8693777fa4faeeeef690c8c8f92f94590e676751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179bfdd9_b2e8b89c",
+        "filename": "host/commands/cvd/server_command/help.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-07T19:31:03Z",
+      "side": 1,
+      "message": "If `request.Out()` is a `SharedFD` it will have a useful error message in its `StrError()` function that could be added here.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "8693777fa4faeeeef690c8c8f92f94590e676751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
