@@ -17,6 +17,7 @@
 #include "host/commands/cvd/server_command/utils.h"
 
 #include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
@@ -202,6 +203,15 @@ Result<bool> IsHelpSubcmd(const std::vector<std::string>& args) {
   CF_EXPECT(ParseFlags(flags, copied_args));
   // if there was any match, some in copied_args were consumed.
   return (args.size() != copied_args.size());
+}
+
+Result<cvd::Response> WriteToFd(SharedFD fd, const std::string& output) {
+  cvd::Response response;
+  auto written_size = WriteAll(fd, output);
+  CF_EXPECT_EQ(output.size(), written_size, fd->StrError());
+  response.mutable_command_response();  // Sets oneof member
+  response.mutable_status()->set_code(cvd::Status::OK);
+  return response;
 }
 
 }  // namespace cuttlefish

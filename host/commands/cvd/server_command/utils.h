@@ -25,6 +25,7 @@
 
 #include "cvd_server.pb.h"
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/server_client.h"
@@ -76,5 +77,7 @@ Result<Command> ConstructCvdGenericNonHelpCommand(
 
 // e.g. cvd start --help, cvd stop --help
 Result<bool> IsHelpSubcmd(const std::vector<std::string>& args);
+
+Result<cvd::Response> WriteToFd(SharedFD fd, const std::string& output);
 
 }  // namespace cuttlefish
