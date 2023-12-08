@@ -20,6 +20,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "host/commands/cvd/request_context.h"
 #include "host/commands/cvd/server_client.h"
+#include "host/commands/cvd/server_command/utils.h"
 #include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
@@ -106,6 +107,7 @@ Result<std::vector<cvd::Response>> CommandSequenceExecutor::Execute(
     handler_stack_.push_back(handler);
     interrupt_lock.unlock();
     auto response = CF_EXPECT(handler->Handle(request));
+
     interrupt_lock.lock();
     handler_stack_.pop_back();
 
@@ -135,6 +137,11 @@ std::vector<std::string> CommandSequenceExecutor::CmdList() const {
   }
   // duplication removed
   return std::vector<std::string>{subcmds.begin(), subcmds.end()};
+}
+
+Result<CvdServerHandler*> CommandSequenceExecutor::GetHandler(
+    const RequestWithStdio& request) {
+  return CF_EXPECT(RequestHandler(request, server_handlers_));
 }
 
 }  // namespace cuttlefish
