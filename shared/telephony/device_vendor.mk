@@ -30,7 +30,17 @@ PRODUCT_VENDOR_PROPERTIES += \
 # If downstream target provides its own RILD, set TARGET_USES_CF_RILD := false
 TARGET_USES_CF_RILD ?= true
 ifeq ($(TARGET_USES_CF_RILD),true)
+ifeq (1,0)
     PRODUCT_PACKAGES += com.google.cf.rild
+else
+    PRODUCT_PACKAGES += android.hardware.radio-service.minradio-example
+endif
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.data.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.data.xml
+#    frameworks/native/data/etc/android.hardware.telephony.subscription.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.subscription.xml
+# TODO: android.hardware.telephony.gsm.prebuilt.xml for IMEI
+else
+$(error Minimal Automotive Telephony requires Cuttlefish rild)
 endif
 
 endif # if not TARGET_NO_TELEPHONY

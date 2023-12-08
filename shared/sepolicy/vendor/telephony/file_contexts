@@ -1,1 +1,2 @@
 /vendor/bin/hw/libcuttlefish-rild  u:object_r:libcuttlefish_rild_exec:s0
+/vendor/bin/hw/android.hardware.radio-service.minradio-.*  u:object_r:libcuttlefish_rild_exec:s0

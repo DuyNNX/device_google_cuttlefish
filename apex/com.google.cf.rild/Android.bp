@@ -45,8 +45,6 @@ apex {
         "libcuttlefish-ril-2",
     ],
     prebuilts: [
-        "android.hardware.telephony.gsm.prebuilt.xml",
-        "android.hardware.telephony.ims.prebuilt.xml",
         "com.google.cf.rild.rc",
         "com.google.cf.rild.xml",
     ],
