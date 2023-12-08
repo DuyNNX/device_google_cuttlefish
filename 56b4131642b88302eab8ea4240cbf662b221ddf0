@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a493d59_932693ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-08T17:59:04Z",
+      "side": 1,
+      "message": "I was curious if we still have plans to merge this CL , or we put it on hold for a blocking reason ?",
+      "revId": "56b4131642b88302eab8ea4240cbf662b221ddf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12518c6b_7e7a5d04",
