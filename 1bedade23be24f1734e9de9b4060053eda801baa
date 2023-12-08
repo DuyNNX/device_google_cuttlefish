@@ -22,6 +22,30 @@
       },
       "revId": "1bedade23be24f1734e9de9b4060053eda801baa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cb26bb_887ef56e",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-08T17:48:34Z",
+      "side": 1,
+      "message": "That depends on whether the apex is device-specific. These audio configuration files are per device. Even on CF different flavors use different files, this is one for the auto target, for example: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/auto/audio_policy_configuration.xml.",
+      "parentUuid": "1fcdd693_d28790ee",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 122
+      },
+      "revId": "1bedade23be24f1734e9de9b4060053eda801baa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
