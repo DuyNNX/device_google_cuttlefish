@@ -20,6 +20,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "host/commands/cvd/request_context.h"
 #include "host/commands/cvd/server_client.h"
+#include "host/commands/cvd/server_command/utils.h"
 #include "host/commands/cvd/types.h"
 
 namespace cuttlefish {
@@ -105,10 +106,18 @@ Result<std::vector<cvd::Response>> CommandSequenceExecutor::Execute(
     auto handler = CF_EXPECT(RequestHandler(request, server_handlers_));
     handler_stack_.push_back(handler);
     interrupt_lock.unlock();
-    auto response = CF_EXPECT(handler->Handle(request));
+
+    cvd::Response response;
+    auto args = ParseInvocation(request.Message()).arguments;
+    if (CF_EXPECT(IsHelpSubcmd(args)) && handler->ShouldInterceptHelp()) {
+      std::string output = CF_EXPECT(handler->DetailedHelp(args)) + "\n";
+      response = CF_EXPECT(WriteToFd(request.Out(), output));
+    } else {
+      response = CF_EXPECT(handler->Handle(request));
+    }
+
     interrupt_lock.lock();
     handler_stack_.pop_back();
-
     CF_EXPECT(interrupted_ == false, "Interrupted");
     CF_EXPECT(response.status().code() == cvd::Status::OK,
               "Reason: \"" << response.status().message() << "\"");
