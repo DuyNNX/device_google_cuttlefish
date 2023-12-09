@@ -16,6 +16,24 @@
       "message": "The current approach was if `cvd` or `cvd help` or `cvd --help`, the request ends up being here. Otherwise, the request is sent to the right handler, and each handler was implementing (or not implementing) `cvd [subcmd] \u003csome flags maybe\u003e --help \u003cother flags maybe\u003e`. In implementing those, each handler may or may not forward the output from the `subtool --help`. For example, `cvd start` handler implemented `cvd start --help`. It may or may not run `cvd_internal_start --help`, (I don\u0027t remember). The reason was partially the `help` message is different from Android build to Android build. Whether it is or not may depend on the subcommand.\n\nThus, I guess, the `help` handler could still handle the `top-level` help case. But, we enforce each handler to implement `DetailedHelp` as you do, and find where the `help` is handled in each handler, and fix there individually. \n\nWhat\u0027d be your thoughts?",
       "revId": "f8b76efde9e1b0b17dcbc32cf6855327b32e7d32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb853c2_d15a0b40",
+        "filename": "host/commands/cvd/server_command/help.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-09T00:03:39Z",
+      "side": 1,
+      "message": "I agree that this CL desyncs `cvd help \u003csubcommand\u003e` and `cvd \u003csubcommand\u003e --help`, and that we want those to align without much added work.  \n\nHowever, I think delegating to the handlers entirely for detailed help and adding flag parsing for a `--help` flag in every handler is unnecessary boilerplate that adds complexity to the `Handle` implementations.  I want to make the help handling explicit and simple for new handlers to add help text, while also encapsulating those details from the main `Handle` logic.\n\nCan you take a look at the follow-up CL I sent you for review, aosp/2864878, and see if that addresses enough of your concerns?  \n\nIntercepting help subcommands keeps all the help pathways synced, but the new flag also give us a mechanism to opt handlers into the new system as add help text.  I even have a couple of follow-up CLs for `cvd fetch` and `cvd load` utilizing these as examples of outputting help from a subtool binary and one contained in the `cvd` server itself.",
+      "parentUuid": "984d5031_445ff5ff",
+      "revId": "f8b76efde9e1b0b17dcbc32cf6855327b32e7d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
