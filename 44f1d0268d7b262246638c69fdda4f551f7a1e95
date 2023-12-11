@@ -46,6 +46,30 @@
       },
       "revId": "44f1d0268d7b262246638c69fdda4f551f7a1e95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71de642e_8ff2c0dc",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-12-11T06:15:11Z",
+      "side": 0,
+      "message": "To keep the RRO list for other devices, I re-organized as follows:\n- keep a single/shared RRO APEX. Install it to every CF-derived device.\n- device-specific RROs are installed via PRODUCT_PACKAGES",
+      "parentUuid": "ad7c9567_1261d3fa",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "44f1d0268d7b262246638c69fdda4f551f7a1e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
