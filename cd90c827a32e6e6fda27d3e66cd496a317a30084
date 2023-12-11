@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c96f29_b5b386fc",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-12-11T17:56:54Z",
+      "side": 1,
+      "message": "using `std::unique_lock` and `std::mutex` for a cleaner and more standard approach?",
+      "range": {
+        "startLine": 44,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
