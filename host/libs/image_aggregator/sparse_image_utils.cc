@@ -17,6 +17,7 @@
 #include "host/libs/image_aggregator/sparse_image_utils.h"
 
 #include <string.h>
+#include <sys/file.h>
 
 #include <fstream>
 
@@ -41,10 +42,35 @@ bool IsSparseImage(const std::string& image_path) {
 }
 
 bool ConvertToRawImage(const std::string& image_path) {
-  if (!IsSparseImage(image_path)) {
-    LOG(DEBUG) << "Skip non-sparse image " << image_path;
-    return false;
-  }
+  bool locked = false;
+  std::string tmp_lock_image_path = image_path + ".lock";
+  do {
+    if (!IsSparseImage(image_path)) {
+      LOG(DEBUG) << "Skip non-sparse image " << image_path;
+      return false;
+    }
+
+    std::ifstream lock_file(tmp_lock_image_path);
+    if (lock_file.is_open()) {
+      lock_file.close();
+      locked = true;
+      sleep(1);
+    } else {
+      // create lock file
+      mode_t m = umask( 0 );
+      int fd = open( tmp_lock_image_path.c_str(), O_RDWR|O_CREAT, 0666 );
+      umask( m );
+      if( fd >= 0 && flock( fd, LOCK_EX | LOCK_NB ) < 0 ) {
+        // fail
+        fd = -1;
+        locked = true;
+        sleep(1);
+      } else {
+        locked = false;
+      }
+      close( fd );
+    }
+  } while(locked);
 
   auto simg2img_path = HostBinaryPath("simg2img");
   Command simg2img_cmd(simg2img_path);
@@ -54,6 +80,7 @@ bool ConvertToRawImage(const std::string& image_path) {
 
   // Use simg2img to convert sparse image to raw image.
   int success = simg2img_cmd.Start().Wait();
+  remove( tmp_lock_image_path.c_str() );
   if (success != 0) {
     LOG(FATAL) << "Unable to convert Android sparse image " << image_path
                << " to raw image. " << success;
