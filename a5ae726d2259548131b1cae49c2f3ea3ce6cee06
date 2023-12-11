@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3a60c0_aeddc352",
+        "filename": "host/commands/cvd/server_command/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-11T21:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632c1d24_8dec7f12",
+      "range": {
+        "startLine": 209,
+        "startChar": 21,
+        "endLine": 209,
+        "endChar": 74
+      },
+      "revId": "a5ae726d2259548131b1cae49c2f3ea3ce6cee06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61f8c3c_657327f5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-08T20:33:22Z",
       "side": 1,
       "message": "nit: `NoGroupResponse` might be more descriptive?",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "a5ae726d2259548131b1cae49c2f3ea3ce6cee06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feaa23d_77f154ca",
+        "filename": "host/commands/cvd/server_command/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-11T21:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a61f8c3c_657327f5",
       "range": {
         "startLine": 82,
         "startChar": 22,
