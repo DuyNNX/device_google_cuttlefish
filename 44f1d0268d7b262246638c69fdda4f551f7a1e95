@@ -22,6 +22,30 @@
       },
       "revId": "44f1d0268d7b262246638c69fdda4f551f7a1e95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7c9567_1261d3fa",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-12-11T05:50:33Z",
+      "side": 0,
+      "message": "Good catch!\n\nGiven that list of RROs for each target can vary, we\u0027d better remove RRO apexes and rely on plain PRODUCT_PACKAGES. (Otherwise, we might need to create RRO APEX for each target!)",
+      "parentUuid": "1576105b_e0158d9b",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "44f1d0268d7b262246638c69fdda4f551f7a1e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
