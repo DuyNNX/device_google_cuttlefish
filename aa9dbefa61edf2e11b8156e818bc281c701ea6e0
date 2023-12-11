@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6580ed_b5a2cbf9",
+        "filename": "host/commands/cvd/command_sequence.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-11T17:59:19Z",
+      "side": 1,
+      "message": "Firstly, would this be reached if the user said:\n `launch_cvd`\n\n`launch_cvd` won\u0027t pass through the handler proxy, and thus will not go through command sequence executor. \n\nThus, I believe what we should do here might be:\n 1. In each handlers `CanHandle`, we also check if the command is `help` and the handler should intercept it. \n 2. In help handler, if finds the right handler (i.e. looping over the handlers calling `CanHandle`), and see if it should be intercepted.",
+      "revId": "aa9dbefa61edf2e11b8156e818bc281c701ea6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f47c63_df3d0bcc",
+        "filename": "host/commands/cvd/server_command/server_handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-11T17:59:19Z",
+      "side": 1,
+      "message": "I think line 38 makes some sense to me. However, line 41 may be discouraged by the coding style guide:\n https://google.github.io/styleguide/cppguide.html#Inheritance\n\nThis should be abstract virtual function, I guess.",
+      "revId": "aa9dbefa61edf2e11b8156e818bc281c701ea6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
