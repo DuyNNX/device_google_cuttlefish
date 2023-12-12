@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8124ef40_4e0105f1",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-12-12T19:57:52Z",
+      "side": 1,
+      "message": "I will use method 2, flock.\nBut we don\u0027t need every CF enter the critical section which is simg2img (write access). Only one CF executes simg2img is enough and other CF will reuse the converted image file.\nThat\u0027s why my code check sparse image type in every do while loop interation.",
+      "parentUuid": "763d2cff_8158e1e1",
+      "range": {
+        "startLine": 61,
+        "startChar": 57,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fba4663e_2553af85",
