@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0674695_e7cca6b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-12T11:52:14Z",
+      "side": 1,
+      "message": "Dan, landing https://r.android.com/2867114 should be sufficient to disable this feature.\n\nThere are still folks working on this feature actively who would benefit from it being left in source.",
+      "revId": "430f923062056ce609223c87b297bd8bdf0c4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
