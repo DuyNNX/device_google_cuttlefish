@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fbdc49c_d156313c",
+        "filename": "host/commands/cvd/command_sequence.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-12T22:25:37Z",
+      "side": 1,
+      "message": "To your first point, trying to catch invocations for `launch_cvd` or other non-directly `cvd` invocations was not in my intended scope for these changes (though perhaps it should be).  \n\nMy goal was to improve the top-level help for `cvd` and also enable identical handling of the subcommands in both the `cvd help \u003csubcommand\u003e` format and `cvd \u003csubcommand\u003e --help`, providing a clear location for handlers to put their help text logic outside of the `Handle` implementation (so it can stay entirely focused on the actual subcommand logic). \n\nI\u0027m not totally clear on your proposal steps.  If we leave it to the `CanHandle` method to decide, is your goal still to have `cvd help \u003csubcommand\u003e` and `cvd \u003csubcommand\u003e --help` be implemented in `Handle`?  I think we benefit in clarity by having that logic in a separate logic path and in complexity by removing any need for `help` flag handling in every `CvdServerHandler` implementation.  \n\nI will agree I do not think the `CommandSequenceExecutor` is the best place for this code in the long term, it just seemed to me the best spot right now given the current architecture of `cvd` (and also given my stated goal of avoiding the `CvdServerHandler::Handle` method).  \n\n\nAll of the above said, my understanding is that this is a pretty low priority issue and I do not have much more time to spend on it.  A few other team members have expressed they think these changes are worthwhile to add.\n\nDo you think this is a good enough step in a positive direction that we can update the bug with ideas about future design, iterating on it later, or would you rather this not get merged as is?",
+      "parentUuid": "8b6580ed_b5a2cbf9",
+      "revId": "aa9dbefa61edf2e11b8156e818bc281c701ea6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8f47c63_df3d0bcc",
         "filename": "host/commands/cvd/server_command/server_handler.h",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-11T17:59:19Z",
       "side": 1,
       "message": "I think line 38 makes some sense to me. However, line 41 may be discouraged by the coding style guide:\n https://google.github.io/styleguide/cppguide.html#Inheritance\n\nThis should be abstract virtual function, I guess.",
+      "revId": "aa9dbefa61edf2e11b8156e818bc281c701ea6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e57e32_38df48a4",
+        "filename": "host/commands/cvd/server_command/server_handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-12T22:25:37Z",
+      "side": 1,
+      "message": "I think in the long run we want all three of these newer help methods to be pure virtual, I was just trying to avoid extra churn in the CL while we introduced it.  \n\nMy thought was that we would quickly follow-up with a series of CLs for each `CvdServerHandler` implementations soon after these changes are merged to add at least `SummaryHelp` and `ShouldInterceptHelp` overrides, moving towards making those both abstract in the near future.  \n\nIf you would rather `ShouldInterceptHelp` be abstract from the start, I can add a follow-up CL to this one in the same topic that makes that change.",
+      "parentUuid": "c8f47c63_df3d0bcc",
       "revId": "aa9dbefa61edf2e11b8156e818bc281c701ea6e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
