@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e670439_80a8d801",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2023-12-12T09:40:33Z",
+      "side": 1,
+      "message": "I was asking the name from `cvd fleet`. For example, what is the instances name of `cvd start --base_instance_num\u003d5 --num_instances\u003d2`?\n\nI just checked it, and it looks like the instance name is the combination of `group_id` and `instance_id`. They are `cvd_5-5 \u0026 cvd_5-6`, so I modified this cl to align this name.",
+      "parentUuid": "9c066dbc_6e8b874b",
+      "revId": "1711dadbb98a473688a7cfb8e28662af357f6e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec2477f_5b0c7622",
