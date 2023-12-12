@@ -144,6 +144,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "18fc53b0_c9f42897",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-12-12T22:15:30Z",
+      "side": 1,
+      "message": "I changed my mind and choose the method 1, Existence of .lock file.\n\nIn addition, inside the while loop, it keeps checking the IsSparseImage, once it is true which means one of the CF converted the image already, then other CFs got IsSparseImage return false and then return.\n\nThis means we only need one CF to convert the image.",
+      "parentUuid": "8124ef40_4e0105f1",
+      "range": {
+        "startLine": 61,
+        "startChar": 57,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fba4663e_2553af85",
         "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
         "patchSetId": 2
