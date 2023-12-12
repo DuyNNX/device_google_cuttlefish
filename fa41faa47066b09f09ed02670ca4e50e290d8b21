@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4fbdc3_4d76b89c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118600
+      },
+      "writtenOn": "2023-12-12T09:04:47Z",
+      "side": 1,
+      "message": "Gentle ping ...  @adelva@google.com @delphij@google.com",
+      "revId": "fa41faa47066b09f09ed02670ca4e50e290d8b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
