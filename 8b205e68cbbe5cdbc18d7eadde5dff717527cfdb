@@ -656,6 +656,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af715b97_cbd33f44",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T21:03:44Z",
+      "side": 1,
+      "message": "One question here, is there another \u0027convenient\u0027 place I can put a test binary like this that isn\u0027t part of a guest image? I wanted to make it super easy for someone to test the feature - but really didn\u0027t want to modify microdroid unless it was a self contained ~6kb-ish binary, just to be sensitive to keeping the bloat down (and avoid making the image more noisy for those that are debugging on it / etc).",
+      "parentUuid": "58f08964_028a61dd",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
