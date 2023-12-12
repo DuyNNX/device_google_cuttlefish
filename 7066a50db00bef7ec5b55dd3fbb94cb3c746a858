@@ -34,6 +34,24 @@
       "parentUuid": "e3400387_bea79749",
       "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee46edea_309c3797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-12T12:02:30Z",
+      "side": 1,
+      "message": "by casimir landing I mean enabling of the NFC hal for cuttlefish.",
+      "parentUuid": "6b0e34ec_3101075e",
+      "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
