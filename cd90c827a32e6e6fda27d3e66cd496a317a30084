@@ -46,6 +46,30 @@
       },
       "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3323db_453d592f",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-12-12T00:41:56Z",
+      "side": 1,
+      "message": "using semaphore for inter-process sync? up to you to make the decision",
+      "parentUuid": "fc45d257_548c6c34",
+      "range": {
+        "startLine": 44,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
