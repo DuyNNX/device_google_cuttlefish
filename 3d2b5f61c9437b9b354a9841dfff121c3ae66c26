@@ -305,6 +305,30 @@
       },
       "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974f78de_35a5f6b0",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T04:52:47Z",
+      "side": 1,
+      "message": "I switched from atoi to strtol here. LMK any other concerns at all, appreciate all the detail you\u0027ve given here. thanks.",
+      "parentUuid": "0bab8795_14c6e462",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

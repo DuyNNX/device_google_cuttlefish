@@ -608,6 +608,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ebb4255_7c68cd9d",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T04:52:47Z",
+      "side": 1,
+      "message": "I just meant more in general - C++ can jump from KBs to MBs due to wrong compiler flag or including a lib.  I thought to safeguard minidroid a bit by tying the logic up in C.  Also wanted some barebones socket code folks could copy/paste out without needing any deps (I\u0027m anticipating a lot to be built over this stack once ready).\n\nBut there are many other ways around this (I could pull the binary out completely and into a test?). Tests are probably a better approach than adding noise to minidroid arguably ?\n\nTotally up for ideas here, LMK any thoughts at all! Thanks.",
+      "parentUuid": "7f1113cf_be5173f1",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
