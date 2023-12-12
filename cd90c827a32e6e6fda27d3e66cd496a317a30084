@@ -70,6 +70,75 @@
       },
       "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6598b48b_64e2f483",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-12T10:47:46Z",
+      "side": 1,
+      "message": "IsSparseImage and mv should be in the critical section.\n\nConsider two processes, P1 and P2:\n\nP1 calls IsSparseImage\nP1 gets the lock and calls simg2img\nP2 calls IsSparseImage\nP1 unlocks\nP2 gets the lock and calls simg2img\nP2 unlocks\nP1 deletes the .img and calls mv\nP2 deletes the .img. Both images are deleted.",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "763d2cff_8158e1e1",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-12T10:47:46Z",
+      "side": 1,
+      "message": "There are two methods to lock the image. You just need one of them:\n\n1.\nExistence of .lock file\n\n```\nwhile (true) {\n  fd \u003d open(tmp_lock_image_path.c_str(), O_RDWR|O_CREAT|O_EXCL, 0666);\n  if (fd \u003e\u003d 0) break;\n  // May need a timeout.\n  sleep(1);\n}\n// IsSparseImage, simg2img, mv\nremove(tmp_lock_image_path.c_str());\n```\n\n2.\nflock\n\n```\nint fd \u003d open(tmp_lock_image_path.c_str(), O_RDWR|O_CREAT, 0666);\nif (fd \u003c 0) {\n  return false; // error\n}\nif (flock(fd, LOCK_EX) \u003c 0) { // Block until the image is converted.\n  close(fd);\n  return false; // error\n}\nbool success \u003d IsSparseImage(...);\nif (success) {\n  // simg2img, mv\n}\nclose(fd);\nremove(tmp_lock_image_path.c_str());\nreturn success;\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 57,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba4663e_2553af85",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-12T10:47:46Z",
+      "side": 1,
+      "message": "Closing the fd unlocks the file. \nPlease keep it open until the image is converted.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "cd90c827a32e6e6fda27d3e66cd496a317a30084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
