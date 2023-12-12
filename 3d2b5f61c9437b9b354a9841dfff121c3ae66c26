@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3003d0ef_f72d26f3",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:35:54Z",
+      "side": 1,
+      "message": "I moved this to a local, LMK any other style ideas to keep this clean! Thanks.",
+      "parentUuid": "b2e32ea0_e1ff5002",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564bbea5_3941d9ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-12T01:01:34Z",
       "side": 1,
       "message": "Do these all need to be declared up front? The [style guide](https://google.github.io/styleguide/cppguide.html#Local_Variables) writes\n\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in a scope as local as possible, and as close to the first use as possible. This makes it easier for the reader to find the declaration and see what type the variable is and what it was initialized to.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0308f6ba_4803076a",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:35:54Z",
+      "side": 1,
+      "message": "I was following C89 style, but I swapped to C99 (which is more like C++ for declarations.) Also quick call out the file extension is \u0027.c\u0027 - it isn\u0027t actually C++ code, I was going for super lightweight, tiny C binary.  Since its in the minidroid instance I wanted to keep bloat down (avoid rtti, stl, etc.).   We have also discussed running multiple copies of minidroid for emulating some devices as guests.\n\nBut LMK thoughts. Maybe going old-school C is overkill here, but it is intended to be a simple test binary, not actual production code here.  I can port it to C++ if you feel its much more suitable.",
+      "parentUuid": "564bbea5_3941d9ac",
       "range": {
         "startLine": 45,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7e8cf3_195d5137",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:35:54Z",
+      "side": 1,
+      "message": "this should be correct, 1 in this case is an error condition. (\u003c 0 should be invalid socket).",
+      "parentUuid": "edd77502_f99281ed",
+      "range": {
+        "startLine": 68,
+        "startChar": 41,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "912c43ba_a9c29577",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-12T01:01:34Z",
       "side": 1,
       "message": "This assumes that `buf` is null terminated, which is not guaranteed by `read`. It likely works now because globals are zero-initialized. However if `read` produces `sizeof(buf)` bytes this will go over the edge.",
+      "range": {
+        "startLine": 77,
+        "startChar": 47,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e74a18e_fbf36a03",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:35:54Z",
+      "side": 1,
+      "message": "I added a forced read limit smaller than BUFSIZE now, should prevent any overrun. LMK thoughts.",
+      "parentUuid": "912c43ba_a9c29577",
       "range": {
         "startLine": 77,
         "startChar": 47,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9f565b_a423cae5",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:35:54Z",
+      "side": 1,
+      "message": "I added forced memset now so buffer is zeroed. PTAL",
+      "parentUuid": "9183ed2a_938d94d4",
+      "range": {
+        "startLine": 117,
+        "startChar": 64,
+        "endLine": 117,
+        "endChar": 67
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e4b5895_a257d6bf",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-12T01:01:34Z",
       "side": 1,
       "message": "[`atoi` returns `0`](https://en.cppreference.com/w/c/string/byte/atoi) when it fails to convert to an integer, does this need to be handled?\n\nAlso fun is this piece:\n\n\u003e If the value of the result cannot be represented, i.e. the converted value falls out of range of the corresponding return type, the behavior is undefined.",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bb0de4_139aea8f",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:35:54Z",
+      "side": 1,
+      "message": "As this is a testing util, if the user gives a typo you\u0027re right, the integer will be undefined value. I added print statements to log what the value is though so it should be obvious to user if any problem. LMK thoughts on this! thanks.",
+      "parentUuid": "1e4b5895_a257d6bf",
       "range": {
         "startLine": 126,
         "startChar": 16,
