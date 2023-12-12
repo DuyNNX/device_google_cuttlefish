@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3400387_bea79749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-12T11:58:13Z",
+      "side": 1,
+      "message": "the root cause might be a process occupying casimir\u0027s port. do you want to submit this revert?",
+      "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
