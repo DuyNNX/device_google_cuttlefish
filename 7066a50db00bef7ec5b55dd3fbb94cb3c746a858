@@ -52,6 +52,24 @@
       "parentUuid": "6b0e34ec_3101075e",
       "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4ee22a_3bb2432e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-12T12:11:09Z",
+      "side": 1,
+      "message": "dshi@google.com already manually killed the problematic process in the arm server (b/315126493#comment22) to fix casimir failure.",
+      "parentUuid": "ee46edea_309c3797",
+      "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
