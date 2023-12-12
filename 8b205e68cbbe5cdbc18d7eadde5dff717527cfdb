@@ -584,6 +584,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f1113cf_be5173f1",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T03:23:47Z",
+      "side": 1,
+      "message": "What does \"lean\" mean in this context?\n\n- Number of lines: helper libraries should reduce line count\n- File size of executable: [`libcuttlefish_fs`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/Android.bp;l\u003d21;drc\u003d4071fd38693bd9d0a5a98750209d92743362226b) is already built as a shared library on device. [`-fno-rtti` is a default build flag for c++ code](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/cc/compiler.go;l\u003d514;drc\u003d41cbb5e9b598bc94092e9896fbce97b313cfa670). `libc++` is also linked dynamically. Can\u0027t comment on the STL specifically, though that probably does include template expansions in the executable\n- Minimal dependencies: no argument there",
+      "parentUuid": "979b5e82_8a0cf57f",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2

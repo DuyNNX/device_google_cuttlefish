@@ -281,6 +281,30 @@
       },
       "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bab8795_14c6e462",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T03:23:47Z",
+      "side": 1,
+      "message": "The documentation says it produces `0` on non-numeric input.\n\n\u003e If no conversion can be performed, ​`0` is returned.\n\nBut in the other case,\n\n\u003e if the user gives a typo you\u0027re right, the integer will be undefined value\n\n\"Undefined behavior\" has a [specific meaning in the C99 standard](https://busybox.net/~landley/c99-draft.html#3.18)\n\n\u003e NOTE Possible undefined behavior ranges from ignoring the situation completely with unpredictable results, to behaving during translation or program execution in a documented manner characteristic of the environment (with or without the issuance of a diagnostic message), to terminating a translation or execution (with the issuance of a diagnostic message).\n\nwhich may include \"return an unknown value\" but may also include \"do something entirely unexpected\". See also the [wikipedia article on undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), including this [colorful example](http://catb.org/jargon/html/N/nasal-demons.html).\n\nFor [`atoi` specifically](https://busybox.net/~landley/c99-draft.html#J.2)\n\n\u003e The behavior is undefined in the following circumstances:\n\u003e ...\n\u003e The value of the result of converting a string to a number by the atof, atoi, atol, or atoll function cannot be represented (7.20.1).\n\nIf this needs to be C, [`strtol`](https://en.cppreference.com/w/c/string/byte/strtol) is safer because it doesn\u0027t have undefined behavior at the extremes. From [the C99 standard](https://busybox.net/~landley/c99-draft.html#7.20.1.4)\n\n\u003e The `strtol`, `strtoll`, `strtoul`, and `strtoull` functions return the converted value, if any. If no conversion could be performed, zero is returned. If the correct value is outside the range of representable values, `LONG_MIN`, `LONG_MAX`, `LLONG_MIN`, `LLONG_MAX`, `ULONG_MAX`, or `ULLONG_MAX` is returned (according to the return type and sign of the value, if any), and the value of the macro `ERANGE` is stored in `errno`.",
+      "parentUuid": "83bb0de4_139aea8f",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
