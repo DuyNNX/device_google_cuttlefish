@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5899d31c_6ae10305",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T22:46:31Z",
+      "side": 1,
+      "message": "This can use [`std::min`](https://en.cppreference.com/w/cpp/algorithm/min)\n\n```c++\nsmallest_id \u003d std::min(smallest_id, instance.instance_id_);\n```",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 554,
+        "endChar": 5
+      },
+      "revId": "7d01d233617a1e02a134aef72cb682f16d7c175f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fac4da_2945d13d",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T22:46:31Z",
+      "side": 1,
+      "message": "Can this also use `EnsureSymlink`? It looks susceptible to a similar issue that this CL fixes when `cuttlefish` is already a directory, as this only checks if `cuttlefish` is a file.",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 582,
+        "endChar": 53
+      },
+      "revId": "7d01d233617a1e02a134aef72cb682f16d7c175f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
