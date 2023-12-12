@@ -632,6 +632,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58f08964_028a61dd",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T20:02:24Z",
+      "side": 1,
+      "message": "I tried building this locally with\n```\n    shared_libs: [\n        \"libbase\",\n        \"libcuttlefish_fs\",\n        \"liblog\",\n    ],\n\n```\nwhich introduced `/system/bin/libcuttlefish_fs.so`.\n```\n$ du -h /system/lib64/libcuttlefish_fs.so\n120K    /system/lib64/libcuttlefish_fs.so\n```\nis 120kb significant here?\n\nRelated to build flags, device libraries and executables are [mostly stripped by default](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/cc/strip.go;l\u003d27;drc\u003d8ff105860d20f2ccbb8d8044bf562f94100b7f6a).",
+      "parentUuid": "9ebb4255_7c68cd9d",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
