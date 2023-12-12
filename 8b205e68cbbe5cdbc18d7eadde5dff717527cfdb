@@ -262,6 +262,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0381d679_974c6e1b",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T00:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb79e28a_b7b5c663",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db57c6c_11dc0beb",
@@ -476,6 +500,30 @@
       "side": 1,
       "message": "As mentioned in other comment I refactored the entire utility. LMK thoughts.",
       "parentUuid": "eee3847a_9beaef4e",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9713645b_235dbe7d",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T00:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27bc968a_9286d744",
       "range": {
         "startLine": 53,
         "startChar": 2,
