@@ -70,6 +70,23 @@
       "parentUuid": "ee46edea_309c3797",
       "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bba6aa_996d0b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2023-12-12T17:55:21Z",
+      "side": 1,
+      "message": "I will clean up the netdata issue, and report the update in the bug.",
+      "revId": "7066a50db00bef7ec5b55dd3fbb94cb3c746a858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
