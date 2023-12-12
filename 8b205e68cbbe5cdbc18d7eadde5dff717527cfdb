@@ -536,6 +536,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3362dac2_bc0fca1f",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "So can it use our c++ helper libraries now then?",
+      "parentUuid": "9713645b_235dbe7d",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2

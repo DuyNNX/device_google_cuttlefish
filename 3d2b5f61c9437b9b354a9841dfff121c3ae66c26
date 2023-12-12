@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e32ea0_e1ff5002",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "Not clear why this needs to be global. From the [style guide](https://google.github.io/styleguide/cppguide.html#Variable_Comments)\n\n\u003e All global variables should have a comment describing what they are, what they are used for, and (if unclear) why they need to be global.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564bbea5_3941d9ac",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "Do these all need to be declared up front? The [style guide](https://google.github.io/styleguide/cppguide.html#Local_Variables) writes\n\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in a scope as local as possible, and as close to the first use as possible. This makes it easier for the reader to find the declaration and see what type the variable is and what it was initialized to.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd77502_f99281ed",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "`check_error` validates that `result \u003d\u003d 0`, erroring when `result !\u003d 0`. This doesn\u0027t seem like it will do the right thing with a boolean operator, where `true` is `1`.",
+      "range": {
+        "startLine": 68,
+        "startChar": 41,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912c43ba_a9c29577",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "This assumes that `buf` is null terminated, which is not guaranteed by `read`. It likely works now because globals are zero-initialized. However if `read` produces `sizeof(buf)` bytes this will go over the edge.",
+      "range": {
+        "startLine": 77,
+        "startChar": 47,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9183ed2a_938d94d4",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "This assumes that `buf` is null terminated, which is not guaranteed by `read`. It likely works now because globals are zero-initialized. However if `read` produces `sizeof(buf)` bytes this will go over the edge.",
+      "range": {
+        "startLine": 117,
+        "startChar": 64,
+        "endLine": 117,
+        "endChar": 67
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4b5895_a257d6bf",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-12T01:01:34Z",
+      "side": 1,
+      "message": "[`atoi` returns `0`](https://en.cppreference.com/w/c/string/byte/atoi) when it fails to convert to an integer, does this need to be handled?\n\nAlso fun is this piece:\n\n\u003e If the value of the result cannot be represented, i.e. the converted value falls out of range of the corresponding return type, the behavior is undefined.",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "3d2b5f61c9437b9b354a9841dfff121c3ae66c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
