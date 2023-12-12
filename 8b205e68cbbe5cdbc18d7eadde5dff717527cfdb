@@ -558,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979b5e82_8a0cf57f",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-12T02:39:00Z",
+      "side": 1,
+      "message": "Not quite yet as it\u0027s a C file still, but I did this to keep bloat down on minidroid - I don\u0027t know if the \u0027sample\u0027 folder is permanent fixture so I thought to keep all binaries here super lean (avoid C++/rtti/stl type bits in the binary).  \n\nBut this is super minor thing, if you feel strongly I can move to C++ and include any libs. LMK thoughts here.",
+      "parentUuid": "3362dac2_bc0fca1f",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a0a9d0_edaa13ef",
