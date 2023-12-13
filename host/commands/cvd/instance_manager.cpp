@@ -375,4 +375,23 @@ std::vector<InstanceManager::GroupSummary> InstanceManager::AllGroupSummary(
   return db.AllGroupSummary();
 }
 
+std::string InstanceManager::GroupSummaryMenu(
+    const std::vector<GroupSummary>& summaries) {
+  std::stringstream ss;
+  ss << "List of Cuttlefish Instance Groups:" << std::endl;
+  for (int i = 0; i < summaries.size(); i++) {
+    ss << "  [" << i << "] : " << summaries.at(i).group_name
+       << " (created: " << selector::Format(summaries.at(i).start_time) << ")"
+       << std::endl;
+    ss << "    instances:" << std::endl;
+    char inst_cnt = 'a';
+    for (auto& instance : summaries.at(i).instance_info_list) {
+      ss << "        <" << inst_cnt << ">: " << instance.device_name
+         << std::endl;
+      ++inst_cnt;
+    }
+  }
+  return ss.str();
+}
+
 }  // namespace cuttlefish

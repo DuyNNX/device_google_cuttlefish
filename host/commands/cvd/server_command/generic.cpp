@@ -22,6 +22,7 @@
 #include <mutex>
 
 #include <android-base/file.h>
+#include <android-base/parseint.h>
 #include <android-base/scopeguard.h>
 
 #include "common/libs/fs/shared_buf.h"
@@ -35,6 +36,7 @@
 #include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/common_utils.h"
 #include "host/commands/cvd/instance_manager.h"
+#include "host/commands/cvd/interruptible_terminal.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/server_command/host_tool_target_manager.h"
 #include "host/commands/cvd/server_command/server_handler.h"
@@ -72,7 +74,7 @@ class CvdGenericCommandHandler : public CvdServerHandler {
     std::optional<selector::LocalInstanceGroup> group;
     bool is_non_help_cvd;
   };
-  Result<ExtractedInfo> ExtractInfo(const RequestWithStdio& request) const;
+  Result<ExtractedInfo> ExtractInfo(const RequestWithStdio& request);
   Result<std::string> GetBin(const std::string& subcmd) const;
   Result<std::string> GetBin(const std::string& subcmd,
                              const std::string& host_artifacts_path) const;
@@ -100,6 +102,7 @@ class CvdGenericCommandHandler : public CvdServerHandler {
   using BinGeneratorType = std::function<Result<std::string>(
       const std::string& host_artifacts_path)>;
   std::map<std::string, std::string> command_to_binary_map_;
+  std::unique_ptr<InterruptibleTerminal> terminal_ = nullptr;
 
   static constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
   static constexpr char kLnBin[] = "ln";
@@ -134,6 +137,12 @@ Result<bool> CvdGenericCommandHandler::CanHandle(
 Result<void> CvdGenericCommandHandler::Interrupt() {
   std::scoped_lock interrupt_lock(interruptible_);
   interrupted_ = true;
+  if (terminal_) {
+    auto terminal_interrupt_result = terminal_->Interrupt();
+    if (!terminal_interrupt_result.ok()) {
+      LOG(ERROR) << "Failed to interrupt terminal";
+    }
+  }
   CF_EXPECT(subprocess_waiter_.Interrupt());
   return {};
 }
@@ -141,9 +150,7 @@ Result<void> CvdGenericCommandHandler::Interrupt() {
 Result<cvd::Response> CvdGenericCommandHandler::Handle(
     const RequestWithStdio& request) {
   std::unique_lock interrupt_lock(interruptible_);
-  if (interrupted_) {
-    return CF_ERR("Interrupted");
-  }
+  CF_EXPECT(!interrupted_, "Interrupted");
   CF_EXPECT(CanHandle(request));
   CF_EXPECT(request.Credentials() != std::nullopt);
   const uid_t uid = request.Credentials()->uid;
@@ -158,8 +165,13 @@ Result<cvd::Response> CvdGenericCommandHandler::Handle(
         precondition_verified.error().Message());
     return response;
   }
+
+  interrupt_lock.unlock();
   auto [invocation_info, group_opt, is_non_help_cvd] =
       CF_EXPECT(ExtractInfo(request));
+
+  interrupt_lock.lock();
+  CF_EXPECT(!interrupted_, "Interrupted");
   if (invocation_info.bin == kClearBin) {
     *response.mutable_status() =
         instance_manager_.CvdClear(request.Out(), request.Err());
@@ -278,7 +290,7 @@ CvdGenericCommandHandler::CvdHelpBinPath(const std::string& subcmd,
  *
  */
 Result<CvdGenericCommandHandler::ExtractedInfo>
-CvdGenericCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
+CvdGenericCommandHandler::ExtractInfo(const RequestWithStdio& request) {
   auto result_opt = request.Credentials();
   CF_EXPECT(result_opt != std::nullopt);
   const uid_t uid = result_opt->uid;
@@ -318,11 +330,44 @@ CvdGenericCommandHandler::ExtractInfo(const RequestWithStdio& request) const {
       instance_manager_.SelectGroup(selector_args, envs, uid);
   ExtractedInfo extracted_info;
   extracted_info.is_non_help_cvd = true;
+  std::string chosen_group_name;
   if (!instance_group_result.ok()) {
-    CF_EXPECT(!instance_manager_.HasInstanceGroups(uid),
-              instance_group_result.error().FormatForEnv());
-    return extracted_info;
+    if (!instance_manager_.HasInstanceGroups(uid)) {
+      return extracted_info;
+    }
+
+    std::unique_lock lock(interruptible_);
+    CF_EXPECT(!interrupted_, "Interrupted");
+    // show the menu and let the user choose
+    auto group_summaries = instance_manager_.AllGroupSummary(uid);
+    auto group_summary_menu =
+        InstanceManager::GroupSummaryMenu(group_summaries);
+    CF_EXPECT_EQ(WriteAll(request.Out(), group_summary_menu + "\n"),
+                 group_summary_menu.size() + 1);
+    std::string question = fmt::format(
+        "{} {}? ", "For which instance group would you like to run ", subcmd);
+    CF_EXPECT_EQ(WriteAll(request.Out(), question), question.size());
+    terminal_ = std::make_unique<InterruptibleTerminal>(request.In());
+    lock.unlock();
+
+    std::string input_line = CF_EXPECT(terminal_->ReadLine());
+    int selection = -1;
+    if (android::base::ParseInt(input_line, &selection)) {
+      CF_EXPECTF(group_summaries.size() > selection && selection >= 0,
+                 "Selection {} is beyond the range [0, {}]", selection,
+                 group_summaries.size() - 1);
+      chosen_group_name = group_summaries.at(selection).group_name;
+    } else {
+      chosen_group_name = android::base::Trim(input_line);
+    }
+    InstanceManager::Queries extra_queries{
+        {selector::kGroupNameField, chosen_group_name}};
+    instance_group_result =
+        instance_manager_.SelectGroup(selector_args, extra_queries, envs, uid);
+    CF_EXPECT(instance_group_result.ok(),
+              "Failed to find group name " + chosen_group_name);
   }
+
   auto& instance_group = *instance_group_result;
   auto android_host_out = instance_group.HostArtifactsPath();
   auto home = instance_group.HomeDir();

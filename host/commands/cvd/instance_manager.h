@@ -107,6 +107,7 @@ class InstanceManager {
   Result<void> LoadFromJson(const uid_t uid, const Json::Value&);
   std::vector<std::string> AllGroupNames(uid_t uid) const;
   std::vector<GroupSummary> AllGroupSummary(uid_t uid) const;
+  static std::string GroupSummaryMenu(const std::vector<GroupSummary>&);
 
  private:
   Result<void> IssueStopCommand(const SharedFD& out, const SharedFD& err,
