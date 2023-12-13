@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7674c14_ff4309eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-13T16:02:59Z",
+      "side": 1,
+      "message": "This is an initial attempt at per-instance bootparams.  I\u0027ve tested and all seems to be working well, but could use some extra eyes on the implementation. Due to all the special chars in bootprops, I had to base64 encode the params so as not to trip up all the parsers.   LMK thoughts, thanks.",
+      "revId": "d7f8cf02e52b265ee6e91182b875e0745dd01410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
