@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7be5751_06251a78",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "Does this need to be a `static` member of `InstanceManager`? Can it be a freestanding function instead?",
+      "range": {
+        "startLine": 378,
+        "startChar": 12,
+        "endLine": 378,
+        "endChar": 27
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8c1fbe_0c235841",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "The difference between `at` and `operator[]` is that `at` can throw a `std::out_of_range` exception. But there is already a bounds check against `summaries.size()`, and [exceptions are not used anyway](https://google.github.io/styleguide/cppguide.html#Exceptions).\n\nSo can this use `operator[]`?",
+      "range": {
+        "startLine": 383,
+        "startChar": 43,
+        "endLine": 383,
+        "endChar": 49
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2b7d5a_3c5f4bd9",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "[`fmt::print`](https://fmt.dev/latest/api.html#std-ostream-support) can write to a `std::ostream\u0026`.\n\nSo this could be written as\n```\nconst auto\u0026 group \u003d summaries[i];\nfmt::print(ss, \"[{}]: (created: {:%b-%d-%Y %H:%M:%S}})\\n\",\n           group.group_name, group.start_time);\n```",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 385,
+        "endChar": 20
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f61228_ad543300",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "Can this be a `InterruptibleTerminal` member without the `std::unique_ptr`?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 61
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcaefc3_612b299a",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "I\u0027ve filed b/316202887 to track having a proper multi-`CF_EXPECT`. Please add a `TODO(b/316202887)` comment here for future reference.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a446bf7_6f802014",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "Since the first `{}` is a fixed string, it would be shorter to write\n\n```\n    std::string question \u003d fmt::format(\n        \"For which instance group would you like to run {}? \", subcmd);\n```",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 78
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d7798e_90960e40",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "[`android::base::ParseInt`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d101;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) accepts optional `min` and `max` arguments that would cause the original call to fail without needing this additional validation.\n\nBecause this would pass `0` as `min` anyway, it would also be possible to use [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) which does that automatically, then this code only has to supply the `max`.",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3e9085_286fdfc0",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T22:13:47Z",
+      "side": 1,
+      "message": "This loses the rest of the stack trace because `ok()` only produces a boolean.",
+      "range": {
+        "startLine": 367,
+        "startChar": 14,
+        "endLine": 367,
+        "endChar": 39
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
