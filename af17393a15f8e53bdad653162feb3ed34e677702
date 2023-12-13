@@ -16,6 +16,23 @@
       "message": "Hi Jorge! Since the attempt to land a full topic to switch CF to AIDL HAL did not succeed again, this time due to BT HAL module issues, at least let\u0027s land in the short term safe fixes for problems that we have found the last time. This is the same as aosp/2862770.",
       "revId": "af17393a15f8e53bdad653162feb3ed34e677702",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286644d9_327d0a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-13T17:44:56Z",
+      "side": 1,
+      "message": "Jorge, could you PTAL?",
+      "revId": "af17393a15f8e53bdad653162feb3ed34e677702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
