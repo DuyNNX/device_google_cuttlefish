@@ -799,6 +799,27 @@ void CuttlefishConfig::MutableInstanceSpecific::set_enable_bootanimation(
   (*Dictionary())[kEnableBootAnimation] = enable_bootanimation;
 }
 
+static constexpr char kExtraBootconfigArgsInstanced[] =
+    "extra_bootconfig_args_base64";
+std::vector<std::string>
+CuttlefishConfig::InstanceSpecific::extra_bootconfig_args_base64() const {
+  std::string extra_bootconfig_args_base64_str =
+      (*Dictionary())[kExtraBootconfigArgsInstanced].asString();
+  std::vector<std::string> bootconfig;
+  if (extra_bootconfig_args_base64_str.length() > 0) {
+    for (const auto& arg :
+         android::base::Split(extra_bootconfig_args_base64_str, " ")) {
+      bootconfig.push_back(arg);
+    }
+  }
+  return bootconfig;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::
+    set_extra_bootconfig_args_base64(const std::string& transport) {
+  (*Dictionary())[kExtraBootconfigArgsInstanced] = transport;
+}
+
 static constexpr char kRecordScreen[] = "record_screen";
 void CuttlefishConfig::MutableInstanceSpecific::set_record_screen(
     bool record_screen) {

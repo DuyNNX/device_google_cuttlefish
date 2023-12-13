@@ -191,7 +191,16 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
     bootconfig_args["androidboot.ramdisk_hotswapped"] = "1";
   }
 
-  for (const std::string& kv : config.extra_bootconfig_args()) {
+  LOG(DEBUG) << "Parsing extra_bootconfig_args of size:"
+             << config.extra_bootconfig_args().size();
+
+  std::vector<std::string> args = config.extra_bootconfig_args();
+  if (instance.extra_bootconfig_args_base64().size() > 0)
+    args = instance.extra_bootconfig_args_base64();
+
+  LOG(DEBUG) << "Parsing args of size:" << args.size();
+
+  for (const std::string& kv : args) {
     if (kv.empty()) {
       continue;
     }
