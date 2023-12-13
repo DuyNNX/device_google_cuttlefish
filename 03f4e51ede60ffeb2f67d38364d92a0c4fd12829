@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78eb2837_fa1a50af",
+        "filename": "host/commands/cvd/selector/instance_database.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T19:59:54Z",
+      "side": 1,
+      "message": "From aosp/2871431 I assume that the added value is that these types can persist outside of the mutex lock that `InstanceManager` holds over `InstanceDatabase`.\n\n...but isn\u0027t that problem already solved with `LocalInstance::Copy()`?",
+      "parentUuid": "c6955236_43bf47b1",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "03f4e51ede60ffeb2f67d38364d92a0c4fd12829",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a9e0ce6_a442ca4f",
         "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
         "patchSetId": 1
