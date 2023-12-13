@@ -45,16 +45,11 @@ class GroupSelector {
       const InstanceDatabase& instance_database);
 
  private:
-  GroupSelector(const uid_t uid, const Queries& queries)
-      : client_uid_{uid}, queries_{queries} {}
+  GroupSelector(const Queries& queries) : queries_{queries} {}
 
   // used by Select()
   static bool IsHomeOverridden(const SelectorCommonParser& common_parser);
 
-  Result<LocalInstanceGroup> FindDefaultGroup(
-      const InstanceDatabase& instance_database);
-
-  const uid_t client_uid_;
   const Queries queries_;
 };
 

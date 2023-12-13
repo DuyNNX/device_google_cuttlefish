@@ -19,7 +19,6 @@
 #include <android-base/parseint.h>
 
 #include "common/libs/utils/contains.h"
-#include "host/commands/cvd/selector/device_selector_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/libs/config/config_constants.h"
 
@@ -79,7 +78,7 @@ Result<GroupSelector> GroupSelector::GetSelector(
     queries.push_back(extra_query);
   }
 
-  GroupSelector group_selector(uid, queries);
+  GroupSelector group_selector(queries);
   return group_selector;
 }
 
@@ -95,18 +94,17 @@ bool GroupSelector::IsHomeOverridden(
 Result<LocalInstanceGroup> GroupSelector::FindGroup(
     const InstanceDatabase& instance_database) {
   if (queries_.empty()) {
-    auto default_group = CF_EXPECT(FindDefaultGroup(instance_database));
-    return default_group;
+    const auto& groups = instance_database.InstanceGroups();
+    CF_EXPECT(!groups.empty(), "No group of Cuttlefish devices is running.");
+    CF_EXPECTF(groups.size() == 1,
+               "No query to select the device group was given but there are "
+               "more than 1 groups of Cuttlefish devices: {}",
+               groups.size());
+    return *(groups.front());
   }
   auto groups = CF_EXPECT(instance_database.FindGroups(queries_));
   CF_EXPECT(groups.size() == 1, "groups.size() = " << groups.size());
   return *(groups.cbegin());
-}
-
-Result<LocalInstanceGroup> GroupSelector::FindDefaultGroup(
-    const InstanceDatabase& instance_database) {
-  auto group = CF_EXPECT(GetDefaultGroup(instance_database, client_uid_));
-  return group;
 }
 
 }  // namespace selector

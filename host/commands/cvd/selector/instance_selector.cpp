@@ -18,7 +18,6 @@
 
 #include <android-base/parseint.h>
 
-#include "host/commands/cvd/selector/device_selector_utils.h"
 #include "host/commands/cvd/selector/instance_database_types.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/libs/config/config_constants.h"
@@ -82,7 +81,7 @@ Result<InstanceSelector> InstanceSelector::GetSelector(
     queries.push_back(extra_query);
   }
 
-  InstanceSelector instance_selector(uid, queries);
+  InstanceSelector instance_selector(queries);
   return instance_selector;
 }
 
@@ -110,7 +109,11 @@ Result<LocalInstance::Copy> InstanceSelector::FindInstance(
 
 Result<LocalInstance::Copy> InstanceSelector::FindDefaultInstance(
     const InstanceDatabase& instance_database) {
-  auto group = CF_EXPECT(GetDefaultGroup(instance_database, client_uid_));
+  const auto& groups = instance_database.InstanceGroups();
+  CF_EXPECT_EQ(groups.size(), 1,
+               "No query to select the device was given but there are "
+               "more than 1 instance group.");
+  auto group = *(groups.front());
   const auto instances = CF_EXPECT(group.FindAllInstances());
   CF_EXPECT_EQ(instances.size(), 1,
                "Default instance is the single instance in the default group.");
