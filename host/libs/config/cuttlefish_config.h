@@ -545,6 +545,7 @@ class CuttlefishConfig {
     bool enable_audio() const;
     bool enable_gnss_grpc_proxy() const;
     bool enable_bootanimation() const;
+    std::vector<std::string> extra_bootconfig_args_instanced() const;
     bool record_screen() const;
     std::string gem5_debug_file() const;
     bool protected_vm() const;
@@ -743,6 +744,8 @@ class CuttlefishConfig {
     void set_enable_audio(bool enable);
     void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
     void set_enable_bootanimation(const bool enable_bootanimation);
+    void set_extra_bootconfig_args_instanced(
+        const std::string& extra_bootconfig_args_instanced);
     void set_record_screen(bool record_screen);
     void set_gem5_debug_file(const std::string& gem5_debug_file);
     void set_protected_vm(bool protected_vm);

@@ -292,6 +292,11 @@ DEFINE_vec(enable_bootanimation,
            fmt::format("{}", CF_DEFAULTS_ENABLE_BOOTANIMATION),
            "Whether to enable the boot animation.");
 
+DEFINE_vec(extra_bootconfig_args_instanced, CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS,
+           "This is base64 encoded version of extra_bootconfig_args"
+           "Use for instance clusters. Do not modify directly,"
+           "it is intended this param is set by 'cvd load'.");
+
 DEFINE_string(qemu_binary_dir, CF_DEFAULTS_QEMU_BINARY_DIR,
               "Path to the directory containing the qemu binary to use");
 DEFINE_string(crosvm_binary, CF_DEFAULTS_CROSVM_BINARY,
@@ -1047,6 +1052,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       start_gnss_proxy));
   std::vector<bool> enable_bootanimation_vec =
       CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_bootanimation));
+
+  std::vector<std::string> extra_bootconfig_args_instanced_vec =
+      CF_EXPECT(GET_FLAG_STR_VALUE(extra_bootconfig_args_instanced));
+
   std::vector<bool> record_screen_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
       record_screen));
   std::vector<std::string> gem5_debug_file_vec =
@@ -1251,6 +1260,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_enable_audio(enable_audio_vec[instance_index]);
     instance.set_enable_gnss_grpc_proxy(start_gnss_proxy_vec[instance_index]);
     instance.set_enable_bootanimation(enable_bootanimation_vec[instance_index]);
+
+    if (extra_bootconfig_args_instanced_vec[instance_index].length() > 0) {
+      std::vector<uint8_t> decoded_args;
+      DecodeBase64(extra_bootconfig_args_instanced_vec[instance_index],
+                   &decoded_args);
+      std::string decoded_args_str(decoded_args.begin(), decoded_args.end());
+      instance.set_extra_bootconfig_args_instanced(decoded_args_str);
+    }
+
     instance.set_record_screen(record_screen_vec[instance_index]);
     instance.set_gem5_debug_file(gem5_debug_file_vec[instance_index]);
     instance.set_protected_vm(protected_vm_vec[instance_index]);
