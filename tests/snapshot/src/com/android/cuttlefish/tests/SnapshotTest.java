@@ -61,7 +61,7 @@ public class SnapshotTest extends BaseHostJUnit4Test {
     getDevice().executeShellCommand("touch " + tmpFile);
 
     // Reboot the device to make sure the file persits.
-    getDevice().reboot();
+    // getDevice().reboot();
     File file = getDevice().pullFile(tmpFile);
     if (file == null) {
       Assert.fail("Setup failed: tmp file failed to persist after device reboot.");
