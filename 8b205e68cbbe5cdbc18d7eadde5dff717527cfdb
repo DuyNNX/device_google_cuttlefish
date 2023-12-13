@@ -680,6 +680,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cb04ca2_22e0588a",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T02:48:52Z",
+      "side": 1,
+      "message": "One way to accomplish that is to leave it out of `PRODUCT_PACKAGES` but keep the `Android.bp` target. I was able to patch this CL and get run the executable on a phone device using\n\n```bash\n$ m \u0026\u0026 m vsock-test\n$ adb root\n$ adb push out/target/product/vsoc_x86_64/system/bin/vsock-test /data\n$ adb shell /data/vsock-test\n```\n\neven though the phone doesn\u0027t include it in `PRODUCT_PACKAGES` at all. This relies a bit more heavily on making sure all dynamic dependencies are already on the device.",
+      "parentUuid": "af715b97_cbd33f44",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
