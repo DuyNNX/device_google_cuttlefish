@@ -30,6 +30,18 @@
 namespace cuttlefish {
 namespace selector {
 
+struct InstanceSummary {
+  // TODO: add more stuff
+  std::string internal_name;
+  std::string device_name;
+};
+
+struct GroupSummary {
+  std::string group_name;
+  TimeStamp start_time;
+  std::vector<InstanceSummary> instance_info_list;
+};
+
 // TODO(kwstephenkim): make this per-user instance database
 class InstanceDatabase {
   template <typename T>
@@ -59,6 +71,8 @@ class InstanceDatabase {
 
   Json::Value Serialize() const;
   Result<void> LoadFromJson(const Json::Value&);
+
+  std::vector<GroupSummary> AllGroupSummary() const;
 
   /**
    * Adds instance to the group.
@@ -146,6 +160,9 @@ class InstanceDatabase {
   Result<LocalInstanceGroup*> FindMutableGroup(const std::string& group_name);
 
   Result<void> LoadGroupFromJson(const Json::Value& group_json);
+
+  GroupSummary GetGroupSummary(
+      const std::unique_ptr<LocalInstanceGroup>& group) const;
 
   std::vector<std::unique_ptr<LocalInstanceGroup>> local_instance_groups_;
   Map<FieldName, ConstGroupHandler> group_handlers_;

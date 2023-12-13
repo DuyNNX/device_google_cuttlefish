@@ -351,5 +351,31 @@ Result<void> InstanceDatabase::LoadFromJson(const Json::Value& db_json) {
   return {};
 }
 
+std::vector<GroupSummary> InstanceDatabase::AllGroupSummary() const {
+  std::vector<GroupSummary> group_summaries;
+  group_summaries.reserve(local_instance_groups_.size());
+  for (const auto& group : local_instance_groups_) {
+    group_summaries.emplace_back(GetGroupSummary(group));
+  }
+  return group_summaries;
+}
+
+GroupSummary InstanceDatabase::GetGroupSummary(
+    const std::unique_ptr<LocalInstanceGroup>& group) const {
+  GroupSummary group_summary{
+      .group_name = group->GroupName(),
+      .start_time = group->StartTime(),
+      .instance_info_list = {},
+  };
+  const auto& instances = group->Instances();
+  for (const auto& instance : instances) {
+    group_summary.instance_info_list.push_back(InstanceSummary{
+        .internal_name = instance->InternalName(),
+        .device_name = instance->DeviceName(),
+    });
+  }
+  return group_summary;
+}
+
 }  // namespace selector
 }  // namespace cuttlefish
