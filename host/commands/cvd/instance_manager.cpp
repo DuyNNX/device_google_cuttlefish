@@ -350,7 +350,7 @@ Result<InstanceManager::LocalInstanceGroup> InstanceManager::FindGroup(
   return *(output.begin());
 }
 
-std::vector<std::string> InstanceManager::AllGroupNames(const uid_t uid) const {
+std::vector<std::string> InstanceManager::AllGroupNames(uid_t uid) const {
   std::lock_guard lock(instance_db_mutex_);
   if (!Contains(instance_dbs_, uid)) {
     return {};
@@ -363,6 +363,16 @@ std::vector<std::string> InstanceManager::AllGroupNames(const uid_t uid) const {
     group_names.push_back(group->GroupName());
   }
   return group_names;
+}
+
+std::vector<InstanceManager::GroupSummary> InstanceManager::AllGroupSummary(
+    uid_t uid) const {
+  std::lock_guard lock(instance_db_mutex_);
+  if (!Contains(instance_dbs_, uid)) {
+    return {};
+  }
+  const auto& db = instance_dbs_.at(uid);
+  return db.AllGroupSummary();
 }
 
 }  // namespace cuttlefish
