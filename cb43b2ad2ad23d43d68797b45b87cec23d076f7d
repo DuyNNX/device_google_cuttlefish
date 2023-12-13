@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1472d4b_1e00695a",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-13T05:14:12Z",
+      "side": 1,
+      "message": "\"mv\" should be in the critical section. Please see the example in the other comment on Patchset 2.",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "cb43b2ad2ad23d43d68797b45b87cec23d076f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
