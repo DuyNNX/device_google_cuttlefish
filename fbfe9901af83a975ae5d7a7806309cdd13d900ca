@@ -16,6 +16,144 @@
       "message": "A bit more context was added to: b/315325077 on this change.",
       "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eac7b3e_7a381918",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T21:23:49Z",
+      "side": 1,
+      "message": "Rather than resolve precedence here, would it be possible to resolve precedence at the flag parsing level? Then we can drop the original [`extra_bootconfig_args`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/cuttlefish_config.h;l\u003d198;drc\u003db0ec6e4df1126fd4045ce32bbfcedb79f25bd5bc) from the config.\n\nThe instance-specific one can then be called `extra_bootconfig_args` rather than `extra_bootconfig_args_instanced` since there is only one definition.",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525323e7_fc3a4f60",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T21:23:49Z",
+      "side": 1,
+      "message": "This needs to be wrapped in `CF_EXPECT()` (which can handle booleans) because `DecodeBase64` returns a `bool` representing whether the operation was successful.",
+      "range": {
+        "startLine": 1266,
+        "startChar": 6,
+        "endLine": 1266,
+        "endChar": 18
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a28df33_bff3c9fd",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T21:23:49Z",
+      "side": 1,
+      "message": "nit: \"produce\" or \"create\" would be more accurate than \"get\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 38,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514fcf63_f37d214a",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T21:23:49Z",
+      "side": 1,
+      "message": "This should be wrapped in `CF_EXPECT`: `EncodeBase64` returns a `bool` declaring whether the operation was successful.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3156b9e_b6cb069e",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T21:23:49Z",
+      "side": 1,
+      "message": "Maybe `Base64EncodeGflag`? \"Encoded\" is not that specific.",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1e037a_efb3f6be",
+        "filename": "host/commands/cvd/parser/instance/cf_boot_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T21:23:49Z",
+      "side": 1,
+      "message": "`_instanced` isn\u0027t meaningful to a user, can it be dropped? This part of the config is already in the \"instance-specific\" section.",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
