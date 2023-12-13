@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d9bbc0_2fa1e33f",
+        "filename": "host/commands/cvd/selector/instance_group_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T01:48:45Z",
+      "side": 1,
+      "message": "Can this use `fmt::format`\u0027s [`std::chrono::time_point` formatting](https://fmt.dev/latest/api.html#chrono-api)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "94fb23b8065b5464786313fb53acc73123c0727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
