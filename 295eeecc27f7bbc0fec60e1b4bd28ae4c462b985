@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78bc69e_2e2a8742",
+        "filename": "host/commands/cvd/instance_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T20:07:04Z",
+      "side": 1,
+      "message": "What is the additional value here over using `FindGroups`? Is it not possible to write a match-all query to produce the information for all instances?\n\nIntroduce a new \"all\" `Query` type would make the existing methods more powerful and not require introducing new methods.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 61
+      },
+      "revId": "295eeecc27f7bbc0fec60e1b4bd28ae4c462b985",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
