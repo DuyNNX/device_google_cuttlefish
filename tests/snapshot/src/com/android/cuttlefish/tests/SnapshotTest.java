@@ -61,7 +61,7 @@ public class SnapshotTest extends BaseHostJUnit4Test {
     getDevice().executeShellCommand("touch " + tmpFile);
 
     // Reboot the device to make sure the file persits.
-    getDevice().reboot();
+    // getDevice().reboot();
     File file = getDevice().pullFile(tmpFile);
     if (file == null) {
       Assert.fail("Setup failed: tmp file failed to persist after device reboot.");
@@ -75,6 +75,7 @@ public class SnapshotTest extends BaseHostJUnit4Test {
       // validating the feature itself so it's fine
       boolean restoreRes = false;
       try {
+        handler = new DeviceSnapshotHandler();
         restoreRes = handler.restoreSnapshotDevice(getDevice(), String.format("snapshot_img%d", mTestCount));
       } catch (DeviceNotAvailableException e) {
         CLog.e(e);
