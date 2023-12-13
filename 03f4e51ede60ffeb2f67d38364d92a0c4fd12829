@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6955236_43bf47b1",
+        "filename": "host/commands/cvd/selector/instance_database.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T19:54:47Z",
+      "side": 1,
+      "message": "What\u0027s the additional value provided by this method over `InstanceGroups`? Using the two methods would look like:\n\n```\nfor (const auto\u0026 group : instance_database.AllGroupSummary()) {\n  for (const auto\u0026 instance : group.instance_info_list) {\n    LOG(INFO) \u003c\u003c instance.device_name;\n  }\n}\n```\nversus\n```\nfor (const auto\u0026 group : instance_database.InstanceGroups()) {\n  for (const auto\u0026 instance : Instances()) {\n    LOG(INFO) \u003c\u003c instance-\u003eDeviceName();\n  }\n}\n```\n\nSo can callers instead use the existing `InstanceGroups()` method and types rather than implementing this new method and new types?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "03f4e51ede60ffeb2f67d38364d92a0c4fd12829",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9e0ce6_a442ca4f",
+        "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T19:54:47Z",
+      "side": 1,
+      "message": "Rather than `std::unique_ptr\u003cT\u003e\u0026` types, prefer the `\u0026T` versions. See the [c++ primer](go/cpp-primer#prefer-to-pass-and-return-unique-ptr-values-not-pointers-or-references-to-unique-ptr).\n\nSo this should be `const LocalInstanceGroup\u0026`.",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 364,
+        "endChar": 46
+      },
+      "revId": "03f4e51ede60ffeb2f67d38364d92a0c4fd12829",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
