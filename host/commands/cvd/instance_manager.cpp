@@ -119,8 +119,12 @@ Result<InstanceManager::LocalInstanceGroup> InstanceManager::SelectGroup(
   auto& instance_db = GetInstanceDB(uid);
   auto group_selector = CF_EXPECT(
       GroupSelector::GetSelector(selector_args, extra_queries, envs, uid));
-  auto group = CF_EXPECT(group_selector.FindGroup(instance_db));
-  return group;
+  auto groups = CF_EXPECT(group_selector.FindGroup(instance_db));
+  CF_EXPECTF(groups.size() == 1,
+             "The given device selector queries we found {} device groups "
+             "while we were supposed to find 1",
+             groups.size());
+  return groups.front();
 }
 
 Result<InstanceManager::LocalInstance::Copy> InstanceManager::SelectInstance(

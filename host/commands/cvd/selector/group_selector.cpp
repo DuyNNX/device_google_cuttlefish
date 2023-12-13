@@ -91,20 +91,20 @@ bool GroupSelector::IsHomeOverridden(
   return *home_overridden_result;
 }
 
-Result<LocalInstanceGroup> GroupSelector::FindGroup(
+Result<std::vector<LocalInstanceGroup>> GroupSelector::FindGroup(
     const InstanceDatabase& instance_database) {
+  std::vector<LocalInstanceGroup> groups;
   if (queries_.empty()) {
-    const auto& groups = instance_database.InstanceGroups();
-    CF_EXPECT(!groups.empty(), "No group of Cuttlefish devices is running.");
-    CF_EXPECTF(groups.size() == 1,
-               "No query to select the device group was given but there are "
-               "more than 1 groups of Cuttlefish devices: {}",
-               groups.size());
-    return *(groups.front());
+    for (const auto& group : instance_database.InstanceGroups()) {
+      groups.push_back(*group);
+    }
+    return groups;
   }
-  auto groups = CF_EXPECT(instance_database.FindGroups(queries_));
-  CF_EXPECT(groups.size() == 1, "groups.size() = " << groups.size());
-  return *(groups.cbegin());
+  for (const auto& group_ref :
+       CF_EXPECT(instance_database.FindGroups(queries_))) {
+    groups.push_back(group_ref.Get());
+  }
+  return groups;
 }
 
 }  // namespace selector

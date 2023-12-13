@@ -18,6 +18,8 @@
 
 #include <sys/types.h>
 
+#include <vector>
+
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/users.h"
 #include "host/commands/cvd/selector/instance_database.h"
@@ -34,14 +36,12 @@ class GroupSelector {
       const cvd_common::Args& selector_args, const Queries& extra_queries,
       const cvd_common::Envs& envs, const uid_t uid);
   /*
-   * If default, try running single instance group. If multiple, try to find
-   * HOME == SystemWideUserHome. If not exists, give up.
+   * Returns the list of groups based on the queries_
    *
-   * If group given, find group, and check if all instance names are included
+   * If no query is given at all, returns all the groups.
    *
-   * If group not given, not yet supported. Will be in next CLs
    */
-  Result<LocalInstanceGroup> FindGroup(
+  Result<std::vector<LocalInstanceGroup>> FindGroup(
       const InstanceDatabase& instance_database);
 
  private:
