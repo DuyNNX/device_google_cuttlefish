@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46269b0e_089f23d3",
+        "filename": "host/commands/cvd/selector/instance_database_types.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T19:42:43Z",
+      "side": 1,
+      "message": "`libfmt` also [has supported for `std::chrono::duration`](https://fmt.dev/latest/api.html#chrono-api)",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "697080cbbbc5ad5fd3e0852942bc077f8e68b7f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd68b848_4ddaba8e",
+        "filename": "host/commands/cvd/selector/instance_database_types.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-13T19:42:43Z",
+      "side": 1,
+      "message": "Does this need to be a public function in `instance_database_types.h` when `DeserializeTimePoint` is the only caller? Can it be inlined into `DeserializeTimePoint`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "697080cbbbc5ad5fd3e0852942bc077f8e68b7f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
