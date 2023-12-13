@@ -704,6 +704,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c80286b3_488dc7d2",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-13T03:33:27Z",
+      "side": 1,
+      "message": "you can use PRODUCT_PACKAGES_DEBUG to include the package only if it is userdebug image",
+      "parentUuid": "1cb04ca2_22e0588a",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a0a9d0_edaa13ef",
         "filename": "shared/minidroid/sample/nc-vsock.c",
         "patchSetId": 2
