@@ -22,6 +22,30 @@
       },
       "revId": "ccd99f592acb7555ed535d3eaeda284ab2300dd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf83985_5937282b",
+        "filename": "vsoc_x86_64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2023-12-14T20:25:10Z",
+      "side": 1,
+      "message": "Hi Steven, these should be able to be overridden (from cmdline). IIRC that was allowed for dragonboard so I follow the same here and in the arm64 target.",
+      "parentUuid": "10396689_5754b415",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "ccd99f592acb7555ed535d3eaeda284ab2300dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
