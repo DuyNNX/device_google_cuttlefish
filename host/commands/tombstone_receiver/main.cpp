@@ -48,8 +48,14 @@ static std::string next_tombstone_path(const std::string& dir) {
   return retval;
 }
 
+<<<<<<< PATCH SET (133638 DONOTREVIEW - tombstone test)
+static constexpr size_t CHUNK_RECV_MAX_LEN = 4096;
+||||||| BASE
+static constexpr size_t CHUNK_RECV_MAX_LEN = 1024;
+=======
 static constexpr size_t CHUNK_RECV_MAX_LEN = 1024;
 static constexpr size_t TIMEOUT_SEC = 3;
+>>>>>>> BASE      (8bc76b Merge "CUTTLEFISH: cf_arm64_desktop builds use AL kernel" in)
 
 int TombstoneReceiverMain(int argc, char** argv) {
   DefaultSubprocessLogging(argv);
@@ -81,6 +87,7 @@ int TombstoneReceiverMain(int argc, char** argv) {
 
   // Server loop
   while (true) {
+    LOG(DEBUG) << "Ready";
     auto conn = SharedFD::Accept(*server_fd);
     std::ofstream file(next_tombstone_path(tombstone_dir),
                        std::ofstream::out | std::ofstream::binary);
@@ -93,14 +100,46 @@ int TombstoneReceiverMain(int argc, char** argv) {
     SharedFDSet error_set;
     error_set.Set(conn);
     while (file.is_open()) {
+<<<<<<< PATCH SET (133638 DONOTREVIEW - tombstone test)
+      struct timeval timeout = {1, 0};
+      LOG(DEBUG) << "select";
+      auto val = Select(&read_set, nullptr, &error_set, &timeout);
+      LOG(DEBUG) << "select: " << val;
+      if (val <= 0) {
+        LOG(DEBUG) << "error: " << val;
+||||||| BASE
+      char buff[CHUNK_RECV_MAX_LEN];
+      auto bytes_read = conn->Read(buff, sizeof(buff));
+      if (bytes_read <= 0) {
+        // reset the other side if it's still connected
+=======
       struct timeval timeout = {TIMEOUT_SEC, 0};
       auto val = Select(&read_set, nullptr, &error_set, &timeout);
       if (val == 0) {
         LOG(DEBUG) << "timeout";
+>>>>>>> BASE      (8bc76b Merge "CUTTLEFISH: cf_arm64_desktop builds use AL kernel" in)
         break;
       }
       if (read_set.IsSet(conn)) {
         char buff[CHUNK_RECV_MAX_LEN];
+<<<<<<< PATCH SET (133638 DONOTREVIEW - tombstone test)
+        LOG(DEBUG) << "ready to read";
+        auto bytes_read = conn->Recv(buff, sizeof(buff), 0);
+        acc += bytes_read;
+        LOG(DEBUG) << "read done: " << acc << " / " << bytes_read;
+        if (bytes_read <= 0) {
+          // reset the other side if it's still connected
+          break;
+        } else {
+          file.write(buff, bytes_read);
+          cnt++;
+        }
+      }
+
+      if (error_set.IsSet(conn)) {
+        LOG(DEBUG) << "error!";
+||||||| BASE
+=======
         auto bytes_read = conn->Recv(buff, sizeof(buff), 0);
         acc += bytes_read;
         if (bytes_read <= 0) {
@@ -114,10 +153,16 @@ int TombstoneReceiverMain(int argc, char** argv) {
 
       if (error_set.IsSet(conn)) {
         LOG(DEBUG) << "error";
+>>>>>>> BASE      (8bc76b Merge "CUTTLEFISH: cf_arm64_desktop builds use AL kernel" in)
         break;
       }
     }
+<<<<<<< PATCH SET (133638 DONOTREVIEW - tombstone test)
+    LOG(DEBUG) << "read result: " << acc << " via " << cnt;
+||||||| BASE
+=======
     LOG(DEBUG) << "done: " << acc << " bytes via " << cnt;
+>>>>>>> BASE      (8bc76b Merge "CUTTLEFISH: cf_arm64_desktop builds use AL kernel" in)
   }
 
   return 0;
