@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b958913_87089ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-14T15:18:25Z",
+      "side": 1,
+      "message": "Note this will disable metrics collection for all infrastructure use cases since those accounts usually do not have git configs setup.",
+      "revId": "5352e56adcd907f4bad6870e93c64cca9fdeb343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
