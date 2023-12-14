@@ -46,6 +46,30 @@
       },
       "revId": "ccd99f592acb7555ed535d3eaeda284ab2300dd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482e2716_1524fb5d",
+        "filename": "vsoc_x86_64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-12-14T21:43:47Z",
+      "side": 1,
+      "message": "Are environment variables lifted by the build system and copied into the makefiles? hmm",
+      "parentUuid": "9cf83985_5937282b",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "ccd99f592acb7555ed535d3eaeda284ab2300dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
