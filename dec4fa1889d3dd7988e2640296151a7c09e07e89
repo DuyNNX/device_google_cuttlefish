@@ -16,6 +16,24 @@
       "message": "+jdesprez\n\nI\u0027m not sure if this can be a design improvement on handler? or it should implement AutoCloseable",
       "revId": "dec4fa1889d3dd7988e2640296151a7c09e07e89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a26509_5b23a249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2023-12-14T18:00:58Z",
+      "side": 1,
+      "message": "It depends of each handlers internal implementation. Usually the underlying client connection is single use, but yes if the handler itself is made AutoCloseable you could reuse the connection. It\u0027s not super-common. But you can modify the handler to be that way.",
+      "parentUuid": "75faf928_3ef2e116",
+      "revId": "dec4fa1889d3dd7988e2640296151a7c09e07e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
