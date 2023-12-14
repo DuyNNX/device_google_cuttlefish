@@ -16,6 +16,24 @@
       "message": "Note this will disable metrics collection for all infrastructure use cases since those accounts usually do not have git configs setup.",
       "revId": "5352e56adcd907f4bad6870e93c64cca9fdeb343",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3e5ec4_9e85b64a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-14T15:34:34Z",
+      "side": 1,
+      "message": "You\u0027re right that relying solely on git configs would disable metrics collection for infrastructure use cases. However, there is a secondary check based on hostname as a fallback, though its reliability needs further verification.\n\nThis solution is based on the approach adopted by the attest team, leveraging a similar mechanism documented here: https://source.corp.google.com/h/android/platform/superproject/main/+/main:tools/asuite/atest/metrics/metrics_base.py;drc\u003d23f2bdd62d299576456af372469b33097340fc61;l\u003d49\n\nI shared your concerns and previously discussed them with @schufflen. Currently, no specific API or identifier exists to definitively differentiate between internal and external users. Therefore, we decided to implement the attest team\u0027s approach as a temporary solution until a more robust and universally acceptable solution is available for both Cuttlefish and the attest team.\n\nWe recognize the limitations of this approach and are actively exploring alternative strategies for a more accurate and comprehensive user classification system.",
+      "parentUuid": "9b958913_87089ddb",
+      "revId": "5352e56adcd907f4bad6870e93c64cca9fdeb343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
