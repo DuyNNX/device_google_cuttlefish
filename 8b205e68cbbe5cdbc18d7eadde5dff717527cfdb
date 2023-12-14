@@ -726,6 +726,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc16c924_eb663713",
+        "filename": "shared/minidroid/sample/nc-vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T16:48:22Z",
+      "side": 1,
+      "message": "@jeongik that sounds like a great option!\n@schuffelen@google.com I can move the util to the PRODUCT_PACKAGES_DEBUG configuration and then we can refactor into a C++ util that uses more standard deps.  I did notice the other minidroid test utils out of the DEBUG package though so I left it as-is for now, since the binary is around ~6KB as is I don\u0027t think it\u0027ll be too much burden.  But if you feel necessary feel free to update this CL with recommendations for the refactor and I\u0027ll make the move! Thanks for all the help here.",
+      "parentUuid": "c80286b3_488dc7d2",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a0a9d0_edaa13ef",
