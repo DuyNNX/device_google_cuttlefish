@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143a08e3_b5d9fcdc",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-14T09:58:00Z",
+      "side": 1,
+      "message": "I tested again. The parallel processes sometimes aborts at line 35 due to the fatal log.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/logging.h;l\u003d218?q\u003dsystem%2Flibbase%2Finclude%2Fandroid-base%2Flogging.h\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain\n\nI think it\u0027s caused by the following execution order:\nP1 calls IsSparseImage\nP1 gets the lock, calls simg2img, unlink .img\nP2 calls IsSparseImage and fails\n\nWould you remove the unlink at line 81 ?",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
