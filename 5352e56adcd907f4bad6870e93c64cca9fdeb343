@@ -34,6 +34,24 @@
       "parentUuid": "9b958913_87089ddb",
       "revId": "5352e56adcd907f4bad6870e93c64cca9fdeb343",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece1f8d7_4c346267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-14T15:37:24Z",
+      "side": 1,
+      "message": "Very good compromise. I didn\u0027t realize it was based off the atest approach. Thanks for pointing that out.",
+      "parentUuid": "ee3e5ec4_9e85b64a",
+      "revId": "5352e56adcd907f4bad6870e93c64cca9fdeb343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
