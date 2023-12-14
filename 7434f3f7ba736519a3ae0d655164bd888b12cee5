@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69d4f42_11d666c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956242
+      },
+      "writtenOn": "2023-12-14T19:07:50Z",
+      "side": 1,
+      "message": "Hi @malchev@google.com, @chadreynolds@google.com, @jeongik@google.com, could any of you help with owner review pls? Thanks",
+      "revId": "7434f3f7ba736519a3ae0d655164bd888b12cee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed11bf81_cb50883b",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "The reason we have some lvm libraries suffix with aidl is because there was hidl version libraries exist.\nThis is not the case for these `sw` libraries because we did not have individual hidl version libraries, so there is no alignment on this.\nBut thanks for the suggestion!",
       "parentUuid": "ed11bf81_cb50883b",
+      "revId": "7434f3f7ba736519a3ae0d655164bd888b12cee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33318359_687d265b",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1956242
+      },
+      "writtenOn": "2023-12-14T19:07:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9418e71a_6873ed1e",
       "revId": "7434f3f7ba736519a3ae0d655164bd888b12cee5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
