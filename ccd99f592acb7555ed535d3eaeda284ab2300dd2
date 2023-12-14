@@ -70,6 +70,30 @@
       },
       "revId": "ccd99f592acb7555ed535d3eaeda284ab2300dd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11773869_6c557b2b",
+        "filename": "vsoc_x86_64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2023-12-14T21:53:40Z",
+      "side": 1,
+      "message": "For instance you can do:\n\n```\nm TARGET_KERNEL_USE\u003dmainline -j`nproc`\u0027\n```",
+      "parentUuid": "482e2716_1524fb5d",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "ccd99f592acb7555ed535d3eaeda284ab2300dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
