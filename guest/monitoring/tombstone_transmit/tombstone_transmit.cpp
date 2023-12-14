@@ -62,9 +62,14 @@ DEFINE_uint32(port,
 DEFINE_uint32(cid, 2, "VSOCK CID to send logcat output to");
 DEFINE_bool(remove_tombstones_after_transmitting, false,
             "Whether to remove the tombstone from VM after transmitting it");
-#define TOMBSTONE_BUFFER_SIZE (1024)
-
+#define TOMBSTONE_BUFFER_SIZE (4096)
+<<<<<<<
+static void tombstone_send_to_host(const std::string& ts_path, int flags) {
+|||||||
 static void tombstone_send_to_host(const std::string& ts_path) {
+=======
+static int tombstone_send_to_host(const std::string& ts_path) {
+>>>>>>>
   auto log_fd = cuttlefish::SharedFD::VsockClient(
       FLAGS_cid, FLAGS_port, SOCK_STREAM, false /* it's guest */);
   std::ifstream ifs(ts_path);
@@ -74,15 +79,23 @@ static void tombstone_send_to_host(const std::string& ts_path) {
   while (log_fd->IsOpen() && ifs.is_open() && !ifs.eof()) {
     ifs.read(buffer, sizeof(buffer));
     num_bytes_read += ifs.gcount();
+    // LOG(INFO) << num_bytes_read << " bytes read";
     log_fd->Write(buffer, ifs.gcount());
     num_transfers++;
   }
 
   if (!log_fd->IsOpen()) {
     auto error = log_fd->StrError();
+
+    LOG(INFO) << num_bytes_read << " bytes transferred from " << ts_path.c_str()
+              << " over " << num_transfers << " " << TOMBSTONE_BUFFER_SIZE
+              << " byte sized transfers";
     ALOGE("Unable to connect to vsock:%u:%u: %s", FLAGS_cid, FLAGS_port,
           error.c_str());
   } else if (!ifs.is_open()) {
+    LOG(INFO) << num_bytes_read << " bytes transferred from " << ts_path.c_str()
+              << " over " << num_transfers << " " << TOMBSTONE_BUFFER_SIZE
+              << " byte sized transfers";
     ALOGE("%s closed in the middle of readout.", ts_path.c_str());
   } else {
     LOG(INFO) << num_bytes_read << " bytes transferred from "
