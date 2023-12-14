@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c77719_7968af25",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T18:13:41Z",
+      "side": 1,
+      "message": "Agreed, I think removing `extra_bootconfig_args_instanced` and dropping the global version gives a better user experience.\n\nI went ahead and did this, and tested, all looks good.  There is no longer a `extra_bootconfig_args_instanced` flag.  Now the config param is `extra_bootconfig_args`\n\nNote however internally, the extra_bootconfig_args param to `cvd` commands still expect non-base64 version, so what I did is retained an \u0027internal-only\u0027 (non user visible) param called `extra_bootconfig_args_base64`.  It\u0027s used just for passing around the encoded params.  But users don\u0027t see this and shouldn\u0027t ever need to modify, it\u0027s purely to get around the special character parsing issues.  (Looks like a few other `cvd` commands use some encoding so hopefully this is OK).",
+      "parentUuid": "0eac7b3e_7a381918",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525323e7_fc3a4f60",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-13T21:23:49Z",
       "side": 1,
       "message": "This needs to be wrapped in `CF_EXPECT()` (which can handle booleans) because `DecodeBase64` returns a `bool` representing whether the operation was successful.",
+      "range": {
+        "startLine": 1266,
+        "startChar": 6,
+        "endLine": 1266,
+        "endChar": 18
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5926be85_a9cdf800",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T18:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525323e7_fc3a4f60",
       "range": {
         "startLine": 1266,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c8a0e7_2fb676af",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T18:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a28df33_bff3c9fd",
+      "range": {
+        "startLine": 99,
+        "startChar": 38,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "514fcf63_f37d214a",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-13T21:23:49Z",
       "side": 1,
       "message": "This should be wrapped in `CF_EXPECT`: `EncodeBase64` returns a `bool` declaring whether the operation was successful.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601c102d_1590d84f",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T18:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514fcf63_f37d214a",
       "range": {
         "startLine": 102,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38272998_7d5136f2",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T18:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3156b9e_b6cb069e",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1e037a_efb3f6be",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-12-13T21:23:49Z",
       "side": 1,
       "message": "`_instanced` isn\u0027t meaningful to a user, can it be dropped? This part of the config is already in the \"instance-specific\" section.",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfb1744_81320845",
+        "filename": "host/commands/cvd/parser/instance/cf_boot_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-14T18:13:41Z",
+      "side": 1,
+      "message": "Agreed here! I went ahead and refactored to remove the suffix. Also see other comment around refactoring other references in code globally.",
+      "parentUuid": "1d1e037a_efb3f6be",
       "range": {
         "startLine": 34,
         "startChar": 35,
