@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbecf37_7435260b",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Changed the method to use its internal data structures.",
+      "parentUuid": "d7be5751_06251a78",
+      "range": {
+        "startLine": 378,
+        "startChar": 12,
+        "endLine": 378,
+        "endChar": 27
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8c1fbe_0c235841",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-13T22:13:47Z",
       "side": 1,
       "message": "The difference between `at` and `operator[]` is that `at` can throw a `std::out_of_range` exception. But there is already a bounds check against `summaries.size()`, and [exceptions are not used anyway](https://google.github.io/styleguide/cppguide.html#Exceptions).\n\nSo can this use `operator[]`?",
+      "range": {
+        "startLine": 383,
+        "startChar": 43,
+        "endLine": 383,
+        "endChar": 49
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b50777_7b444afe",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "Changed the code so neither is used.",
+      "parentUuid": "9e8c1fbe_0c235841",
       "range": {
         "startLine": 383,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fa2525_9e02fa1f",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a2b7d5a_3c5f4bd9",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 385,
+        "endChar": 20
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f61228_ad543300",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-13T22:13:47Z",
       "side": 1,
       "message": "Can this be a `InterruptibleTerminal` member without the `std::unique_ptr`?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 61
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b72be1_a1e3e1a7",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "`InterruptibleTerminal` at the moments requires the `stdin` on construction. The handler does not have it on construction. Thus, the terminal object should be created at some point after the construction of the handler object.",
+      "parentUuid": "f7f61228_ad543300",
       "range": {
         "startLine": 105,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e90c8ff_d3be3e49",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcaefc3_612b299a",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a446bf7_6f802014",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-13T22:13:47Z",
       "side": 1,
       "message": "Since the first `{}` is a fixed string, it would be shorter to write\n\n```\n    std::string question \u003d fmt::format(\n        \"For which instance group would you like to run {}? \", subcmd);\n```",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 78
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b357abd_db9494d7",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a446bf7_6f802014",
       "range": {
         "startLine": 347,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e402f04c_4299d18d",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "I guess, if `ParseInt` fails, we still should check a condition: whether the token is a number or not. If not, we regard it as a group name. If it was a number, it means the number is out of range. Thus, anyway, we will have three checks.",
+      "parentUuid": "f7d7798e_90960e40",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3e9085_286fdfc0",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-12-13T22:13:47Z",
       "side": 1,
       "message": "This loses the rest of the stack trace because `ok()` only produces a boolean.",
+      "range": {
+        "startLine": 367,
+        "startChar": 14,
+        "endLine": 367,
+        "endChar": 39
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaa622d_873a7104",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-14T08:00:35Z",
+      "side": 1,
+      "message": "This was intentional, in order not to propagate the stack trace/error messages to the user. The user should see the error message in line 368 on the bottom.",
+      "parentUuid": "4f3e9085_286fdfc0",
       "range": {
         "startLine": 367,
         "startChar": 14,
