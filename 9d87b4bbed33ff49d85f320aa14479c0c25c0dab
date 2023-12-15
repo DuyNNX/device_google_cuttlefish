@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d6a59e_ef1fdcc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T22:34:46Z",
+      "side": 1,
+      "message": "We are writing to `stderr`. Thus, the coloring should be based on that. (or based on both `stdin` AND `stderr`)",
+      "revId": "9d87b4bbed33ff49d85f320aa14479c0c25c0dab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
