@@ -46,6 +46,30 @@
       },
       "revId": "1bedade23be24f1734e9de9b4060053eda801baa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c63bbfa_24233f77",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-12-15T05:08:31Z",
+      "side": 1,
+      "message": "Thanks Mikhail, Then, we\u0027d better leave these configuration files to .mk files.\n\nHey Deyao, please make sure these are consumed by the audio hal correctly even if they are installed in /vendor/etc, not in apex.",
+      "parentUuid": "a5cb26bb_887ef56e",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 122
+      },
+      "revId": "1bedade23be24f1734e9de9b4060053eda801baa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
