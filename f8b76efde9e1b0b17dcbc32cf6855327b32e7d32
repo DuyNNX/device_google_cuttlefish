@@ -34,6 +34,24 @@
       "parentUuid": "984d5031_445ff5ff",
       "revId": "f8b76efde9e1b0b17dcbc32cf6855327b32e7d32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eace50a5_345e3f50",
+        "filename": "host/commands/cvd/server_command/help.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:01:39Z",
+      "side": 1,
+      "message": "Discussed and handled sufficiently in the follow-up CL.",
+      "parentUuid": "6fb853c2_d15a0b40",
+      "revId": "f8b76efde9e1b0b17dcbc32cf6855327b32e7d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
