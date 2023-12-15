@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af8c3b49_ff538f24",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T01:10:06Z",
+      "side": 1,
+      "message": "This still leaves the original `extra_bootconfig_args` in the outer `CuttlefishConfig` class.\n\nCan `flags.cc` do the also choose between the two arguments, leaving only an `extra_bootconfig_args` in `CuttlefishConfig::InstanceSpecific` and nothing in `CuttlefishConfig`?",
+      "parentUuid": "f8c77719_7968af25",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "525323e7_fc3a4f60",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
