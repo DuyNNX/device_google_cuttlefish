@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f40d2d_6d42d70d",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:30:06Z",
+      "side": 1,
+      "message": "NIT: If we are going to leave in `DEBUG` messages, maybe a more detailed message including the values in `args` would be better?",
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab0fe5a_a8f48054",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:30:06Z",
+      "side": 1,
+      "message": "We should not be referencing `cvd load`, since it is technically deprecated and will eventually disappear.  \n\nI think we could leave off the entire third line, but if you feel we need to provide a \"why\", I would say something like the flag is intended to be set by environment configuration processing.",
+      "range": {
+        "startLine": 298,
+        "startChar": 53,
+        "endLine": 298,
+        "endChar": 57
+      },
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d2aa4b_4d03402b",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:30:06Z",
+      "side": 1,
+      "message": "Since we removed the rest of the processing for this flag, we should also remove this line from the validation structure.",
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d289bc1f_078895ce",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:30:06Z",
+      "side": 1,
+      "message": "NIT: `if (!extra_bootconfig_args_str.empty()) {`\n\nhttps://en.cppreference.com/w/cpp/string/basic_string/empty",
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
