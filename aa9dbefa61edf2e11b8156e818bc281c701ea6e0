@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25760144_7abfd907",
+        "filename": "host/commands/cvd/command_sequence.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:01:05Z",
+      "side": 1,
+      "message": "All of the non-`cvd \u003csomething` form commands were out of scope for these changes.  If those are not phased out in the future we can revisit them.  I took your suggestion and moved these changes up a level to `handler_proxy.cpp`",
+      "parentUuid": "1a0ff30e_c66493d1",
+      "revId": "aa9dbefa61edf2e11b8156e818bc281c701ea6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8f47c63_df3d0bcc",
