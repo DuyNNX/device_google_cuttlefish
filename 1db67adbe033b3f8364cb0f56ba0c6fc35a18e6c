@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e951c2_0982b38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T22:32:02Z",
+      "side": 1,
+      "message": "Alternatively, we should set the environment variable across the process as it seems. It\u0027s okay for the `cvd` client but might have limitation if we want to control this differently within a process.",
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
