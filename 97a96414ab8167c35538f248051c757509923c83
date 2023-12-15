@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "641f3b4f_e745cbd1",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T00:56:35Z",
+      "side": 1,
+      "message": "Good point, missed that.",
+      "parentUuid": "f4b72be1_a1e3e1a7",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 61
+      },
+      "revId": "97a96414ab8167c35538f248051c757509923c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbcaefc3_612b299a",

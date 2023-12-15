@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607af62b_47cd49b5",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T00:56:35Z",
+      "side": 1,
+      "message": "nit: `operator[]`?",
+      "range": {
+        "startLine": 372,
+        "startChar": 32,
+        "endLine": 372,
+        "endChar": 36
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50472fe_b89173dd",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T00:56:35Z",
+      "side": 1,
+      "message": "[`fmt::print`](https://fmt.dev/latest/api.html#std-ostream-support) can write to a `std::ostream\u0026`.\n\nSo this could be written as\n\n```\nfmt::print(ss, \"[{}]: (created: {:%b-%d-%Y %H:%M:%S}})\\n\",\n           group-\u003eGroupName(), group-\u003eStartTime());\n```",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 20
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f21fac2_19b30057",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T00:56:35Z",
+      "side": 1,
+      "message": "FYI, even without the change to `fmt::print`, `std::endl` is not contributing here over `\\n`. The behavior of `std::endl` is to write a `\\n` and then call `flush` on the `std::ostream`. ([cppreference](https://en.cppreference.com/w/cpp/io/manip/endl), [standard](https://timsong-cpp.github.io/cppwp/n3337/ostream.manip#endl)).\n\nApparently there are [performance implications](https://stackoverflow.com/questions/12675273/why-does-using-stdendl-with-ostringstream-affect-output-speed) of using `std::endl` as well, `flush()` isn\u0027t free on a `std::stringstream`.\n\nIf this is about writing \"platform-independent newlines\", as far as I know the stream implementations when not given a [`std::ios_base::openmode::binary`](https://en.cppreference.com/w/cpp/io/ios_base/openmode) setting will make the translation internally.",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 20
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84cf317_0e85c617",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T00:56:35Z",
+      "side": 1,
+      "message": "Optional:\n```\n      fmt::print(ss, \"    \u003c{}\u003e {} (id : {})\\n\", instance_idx++, \n                 instance.Get().DeviceName(), instance.Get().InstanceId());\n```",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 72
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
