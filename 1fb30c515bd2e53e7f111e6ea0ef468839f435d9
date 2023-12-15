@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81dfcbb_2241b5d9",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-15T11:30:30Z",
+      "side": 1,
+      "message": "```suggestion\n#include \u003cstring.h\u003e\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "1fb30c515bd2e53e7f111e6ea0ef468839f435d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       },
       "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4185c97a_31a7bf3f",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2023-12-15T11:30:30Z",
+      "side": 1,
+      "message": "Patchset 6 works.\n\nhttps://man7.org/linux/man-pages/man1/mv.1p.html\nhttps://man7.org/linux/man-pages/man2/rename.2.html\n\"mv\" in a file system is equivalent to \"rename\". It atomically replaces an existing file.",
+      "parentUuid": "3167c5a3_168562d8",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
