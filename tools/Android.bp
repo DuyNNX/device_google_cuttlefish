@@ -21,3 +21,8 @@ blueprint_go_binary {
     name: "create_base_image",
     srcs: ["create_base_image.go"],
 }
+
+blueprint_go_binary {
+    name: "cvd_uncolor_text",
+    srcs: ["cvd_uncolor_text.go"],
+}
