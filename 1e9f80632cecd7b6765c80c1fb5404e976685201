@@ -16,6 +16,24 @@
       "message": "To make texts something like this readable:\n https://b.corp.google.com/issues/316355806",
       "revId": "1e9f80632cecd7b6765c80c1fb5404e976685201",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615b91b2_b92caf2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T22:34:05Z",
+      "side": 1,
+      "message": "Also. I guess once upon a time, @adelva asked the team to use Go for scripting (as opposed to `python` or `bash`)",
+      "parentUuid": "891ae09b_4cd3df1c",
+      "revId": "1e9f80632cecd7b6765c80c1fb5404e976685201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
