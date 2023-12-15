@@ -22,6 +22,30 @@
       },
       "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3167c5a3_168562d8",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-12-15T00:36:11Z",
+      "side": 1,
+      "message": "Thanks for catching this corner case. But I have concern that line 91 moving raw file to original image file may still hit this corner case. For example, P1 mv raw to original image file, but it han\u0027t finished yet. And then P2 calls IsSparseImage, it may get FATAL error at line 35 again, because the original image file is in the middle of replacing/mv processing.\n\nI moved IsSparseImage inside critical section to make sure process call IsSparseImage when no other process access this image file.\n\nPlease try my change and let me know if it works for you. If NOT, I will try your suggested method \u003d\u003e remove unlink at line 81 in the next change. Thanks!",
+      "parentUuid": "143a08e3_b5d9fcdc",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
