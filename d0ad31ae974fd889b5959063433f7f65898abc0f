@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0c61c0_ff6b2684",
+        "filename": "host/commands/cvd/instance_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T00:58:01Z",
+      "side": 1,
+      "message": "The justification of this one is that we will call `GroupSummaryMenu` potentially from multiple callers. I assume that there should be one utility function that does:\n\n 1. Show the menu (with the list of groups, devices, one line info)\n 2. When the user chose the \"number,\" map the number to the instance group\n\nI think a best place to form the string, iterating over the groups might be `InstanceManager` regarding its mutex. \n\nWe can either give the map from the index to the copy of group, or the index to the group name (so the handler will look up the `InstanceManager` one more time if needed).",
+      "revId": "d0ad31ae974fd889b5959063433f7f65898abc0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34be57d0_d1f504cf",
