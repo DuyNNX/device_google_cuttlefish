@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d56939_e148d89f",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-15T01:02:35Z",
+      "side": 1,
+      "message": "This comment would have been more appropriate on aosp/2854369, but would it be possible to control the default based on the host architecture and VMM rather than override the user-provided value?\n\nIt seems less surprising to have more helpful defaults. In comparison overriding the user input could misrepresent invalid settings as being correct.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "2a6235191540e467cbd76f8dad19983998bff3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
