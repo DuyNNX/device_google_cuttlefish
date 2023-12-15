@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9577b8c2_74bbc9f3",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T03:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607af62b_47cd49b5",
+      "range": {
+        "startLine": 372,
+        "startChar": 32,
+        "endLine": 372,
+        "endChar": 36
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d50472fe_b89173dd",
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f58ac6_dfc038a9",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T03:28:35Z",
+      "side": 1,
+      "message": "I\u0027ll change the code to use `fmt::print`. I guess, however, I want to use the same time-print format across `cvd`. Perhaps, I prefer using `Format(group-\u003eStartTime())`, which internally calls `fmt::format` on `time_point`.",
+      "parentUuid": "d50472fe_b89173dd",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 20
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1130a4_2fb64501",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T03:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f21fac2_19b30057",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 20
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a84cf317_0e85c617",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-15T00:56:35Z",
       "side": 1,
       "message": "Optional:\n```\n      fmt::print(ss, \"    \u003c{}\u003e {} (id : {})\\n\", instance_idx++, \n                 instance.Get().DeviceName(), instance.Get().InstanceId());\n```",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 72
+      },
+      "revId": "80a3fd84f7ac01556962e8faae1736b43dbd4bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2b7e8f_44622818",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T03:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84cf317_0e85c617",
       "range": {
         "startLine": 390,
         "startChar": 6,
