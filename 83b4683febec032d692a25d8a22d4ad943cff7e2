@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a97c42ec_ebb9ce34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2023-12-15T23:31:28Z",
+      "side": 1,
+      "message": "Can you provide a branch/target for this?  Even better, an example JSON config from your own local testing?",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95f40d2d_6d42d70d",
         "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
         "patchSetId": 4
