@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55f8198_09bc82b0",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-15T17:55:45Z",
+      "side": 1,
+      "message": "This is a great idea Cody. \n\nI was a bit worried about regression here so thought initially to add a separate code path, but proceeding as you recommended (keep the flag, but remove the internal duplication) seems to work out well.\n\nI went ahead and made this change and tested, looks to be working well. LMK any thoughts.",
+      "parentUuid": "af8c3b49_ff538f24",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "fbfe9901af83a975ae5d7a7806309cdd13d900ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525323e7_fc3a4f60",

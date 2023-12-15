@@ -22,6 +22,30 @@
       },
       "revId": "24ea2930494881446be7c099c3772b59277b0743",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2016865c_ed7e0bc7",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-15T17:55:45Z",
+      "side": 1,
+      "message": "Agreed, I renamed this per the other comment, and refactored the code so we only have one per-instance `extra_bootconfig_args` now.  Thanks for suggesting this.  It feels cleaner.",
+      "parentUuid": "03b0b3b3_379863d6",
+      "range": {
+        "startLine": 548,
+        "startChar": 29,
+        "endLine": 548,
+        "endChar": 57
+      },
+      "revId": "24ea2930494881446be7c099c3772b59277b0743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
