@@ -70,6 +70,30 @@
       },
       "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2615199_b09d9a4c",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2023-12-15T15:54:36Z",
+      "side": 1,
+      "message": "A bit more context: this is intended for doing \u0027rm, then mv\u0027.\n\naosp/2470523",
+      "parentUuid": "4185c97a_31a7bf3f",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "c08d5c25be73f039026126410d11b44a36cc2d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
