@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891ae09b_4cd3df1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-15T22:33:21Z",
+      "side": 1,
+      "message": "To make texts something like this readable:\n https://b.corp.google.com/issues/316355806",
+      "revId": "1e9f80632cecd7b6765c80c1fb5404e976685201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
