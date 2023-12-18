@@ -16,6 +16,52 @@
       "message": "Alternatively, we should set the environment variable across the process as it seems. It\u0027s okay for the `cvd` client but might have limitation if we want to control this differently within a process.",
       "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19155b3f_0ca15a6e",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-18T22:59:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 234,
+        "startChar": 10,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593b66cb_a6b88251",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-18T22:59:47Z",
+      "side": 1,
+      "message": "Rather than a boolean argument, can this check `isatty(STDERR_FILENO))` until we have a caller that needs to make this distinction?",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
