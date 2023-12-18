@@ -33,6 +33,29 @@
       "message": "anyone could help with the code owner review?",
       "revId": "917e6d1ec33578c9916802f8b0bf157c06432b9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812cc4dc_0ba5c343",
+        "filename": "host/commands/modem_simulator/modem_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-18T22:49:11Z",
+      "side": 1,
+      "message": "It looks like some other parts of the program assume `NvramConfig::Get()` returns a non-`nullptr` value. If the validation in `ModemSimulator::LoadNvramConfig` becomes non-fatal, are those places going to start null-dereferencing?\n\n- [`call_service.cpp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/call_service.cpp;l\u003d37;drc\u003dd4035b6eb1192f71af7adae47bf17d22c7356fa1)\n- [`main.cpp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/main.cpp;l\u003d95;drc\u003dd4035b6eb1192f71af7adae47bf17d22c7356fa1)\n- [`network_service.cpp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/network_service.cpp;l\u003d122;drc\u003dd4035b6eb1192f71af7adae47bf17d22c7356fa1)\n- [`sim_service.cpp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/sim_service.cpp;l\u003d372;drc\u003dd4035b6eb1192f71af7adae47bf17d22c7356fa1)\n\nIf the goal is to prevent this validation from aborting, it would be safer instead to make sure that the [singleton global](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/nvram_config.cpp;l\u003d67;drc\u003d53962149e22340a376291dc604438d5184f45369) is initialized correctly. by making sure `InitDefaultNvramConfig()` is always the fallback of [`BuildConfigImpl`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/modem_simulator/nvram_config.cpp;l\u003d60;drc\u003d53962149e22340a376291dc604438d5184f45369) rather than it returning `nullptr`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "917e6d1ec33578c9916802f8b0bf157c06432b9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
