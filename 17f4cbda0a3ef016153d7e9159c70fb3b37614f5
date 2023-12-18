@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541b7ff6_01ad774e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118600
+      },
+      "writtenOn": "2023-12-18T06:53:45Z",
+      "side": 1,
+      "message": "FWIW, Xen documentation gives a summary for how it \"concretes encoding in the VBD interface\" in https://xenbits.xenproject.org/docs/unstable/man/xen-vbd-interface.7.html.  The doc says: \"202 \u003c\u003c 8 | disk \u003c\u003c 4 | partition      xvd, disks and partitions up to 15\".  \n\nHope this is helpful.",
+      "revId": "17f4cbda0a3ef016153d7e9159c70fb3b37614f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
