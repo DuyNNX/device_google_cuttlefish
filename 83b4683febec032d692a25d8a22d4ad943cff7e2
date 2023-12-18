@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22b9a88_296d8b65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-18T20:27:46Z",
+      "side": 1,
+      "message": "Done, see updated CL test instructions.",
+      "parentUuid": "a97c42ec_ebb9ce34",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f40d2d_6d42d70d",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-12-15T23:30:06Z",
       "side": 1,
       "message": "NIT: If we are going to leave in `DEBUG` messages, maybe a more detailed message including the values in `args` would be better?",
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d44fc02_8cd074ce",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-18T20:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95f40d2d_6d42d70d",
       "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ff6ecd_b933d091",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-18T20:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab0fe5a_a8f48054",
+      "range": {
+        "startLine": 298,
+        "startChar": 53,
+        "endLine": 298,
+        "endChar": 57
+      },
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04d2aa4b_4d03402b",
@@ -81,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6cc146_cd53a438",
+        "filename": "host/commands/cvd/parser/cf_flags_validator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-18T20:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d2aa4b_4d03402b",
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d289bc1f_078895ce",
@@ -94,6 +178,24 @@
       "writtenOn": "2023-12-15T23:30:06Z",
       "side": 1,
       "message": "NIT: `if (!extra_bootconfig_args_str.empty()) {`\n\nhttps://en.cppreference.com/w/cpp/string/basic_string/empty",
+      "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a131422d_a2a77d61",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-18T20:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d289bc1f_078895ce",
       "revId": "83b4683febec032d692a25d8a22d4ad943cff7e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
