@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f935d5e9_1b22d348",
+        "filename": "tools/cvd_uncolor_text.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2023-12-18T19:32:42Z",
+      "side": 1,
+      "message": "Add `\"$@\"` at the end of this line, like this:\n```\nsed -E \u0027s|[^[:alnum:]]\\[[^m]+m||g\u0027 \"$@\"\n```\nThat allows the script to be used in more than one way:\n```\n$ echo myunreadablelogs | tools/cvd_uncolor_text.sh \u003emyreadablelogs\n```\nor\n```\n$ tools/cvd_uncolor_text.sh myunreadablelogs \u003emyreadablelogs\n```",
+      "revId": "ed93ba19e831f2af0b06650cbfd9bc1a175719cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
