@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa952fd_2ea82507",
+        "filename": "tools/cvd_uncolor_text.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-18T18:52:44Z",
+      "side": 1,
+      "message": "Thank you for the review! Done. I thought Alistair wanted the new scripts written in Go. It might be partially because we were planning to run Cuttlefish inside Android? Anyway, this script would always run on the host only by the developers. Thus, this being bash would be anyway okay as I see it.",
+      "parentUuid": "2dda1e9a_947f639b",
+      "revId": "1e9f80632cecd7b6765c80c1fb5404e976685201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b470177_b3122980",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-12-15T23:09:54Z",
       "side": 1,
       "message": "This regular expression has some problems:\n* It leaves some non-alphanumeric characters behind\n* It matches things we don\u0027t want to remove, for example it will remove the `[m` substring everywhere it appears.\n\nI played with this a little and came up with this one (in extended notation): `sed -E \u0027s|[^[:alnum:]]\\[[^m]+m||g\u0027`\nThe idea there is to match any non-alphanumeric character, followed by a `[` and then match everything up to the first `m`. It\u0027s probably missing some cases too, but I think it\u0027s a good starting point.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "1e9f80632cecd7b6765c80c1fb5404e976685201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463112f8_4d525845",
+        "filename": "tools/cvd_uncolor_text.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-18T18:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b470177_b3122980",
       "range": {
         "startLine": 17,
         "startChar": 18,
