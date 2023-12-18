@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a83aa09_46f08148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-18T21:19:08Z",
+      "side": 1,
+      "message": "@reviewers quick ping on this, hoping to get approvals as I may take leave for holiday, and this is bit time sensitive.  Some other dependent work could get done while I\u0027m out if I can get approval on this.\n\nLMK any further refactoring needed at all if it helps expedite! I\u0027m happy to. Thanks.",
+      "revId": "5b7abe7f49218ed7d2d210b0daefcca3526470cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
