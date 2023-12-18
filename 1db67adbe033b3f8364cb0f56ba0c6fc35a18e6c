@@ -62,6 +62,30 @@
       },
       "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf9f86c_11a703e2",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-18T23:55:48Z",
+      "side": 1,
+      "message": "Thank you for the review!\n\nThe thing is that it looks like `cvd server` process somehow evaluates the function as `0` while the client process `1`. When I actually made the change and run it, the server stack shows all in red. (The red color might be from the client stack\u0027s formatting)",
+      "parentUuid": "593b66cb_a6b88251",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
