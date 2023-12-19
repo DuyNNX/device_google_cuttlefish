@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a350de74_b8068b07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1279898
+      },
+      "writtenOn": "2023-12-19T19:45:13Z",
+      "side": 1,
+      "message": "There\u0027s one instance of fmt::underlying for this type in qemu_manager.cpp, do we need to switch that one out too?",
+      "revId": "76516f586bfd54453b6c1df8aa96bc8893763c8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
