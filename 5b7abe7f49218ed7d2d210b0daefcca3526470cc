@@ -16,6 +16,52 @@
       "message": "@reviewers quick ping on this, hoping to get approvals as I may take leave for holiday, and this is bit time sensitive.  Some other dependent work could get done while I\u0027m out if I can get approval on this.\n\nLMK any further refactoring needed at all if it helps expedite! I\u0027m happy to. Thanks.",
       "revId": "5b7abe7f49218ed7d2d210b0daefcca3526470cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be851bb_264b27c3",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T04:01:30Z",
+      "side": 1,
+      "message": "Rather than `CuttlefishConfig::Get()`, this can add a `const CuttlefishConfig\u0026` argument to the constructor and member instance, `fruit` will ensure the argument is passed in.",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "5b7abe7f49218ed7d2d210b0daefcca3526470cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f46539_a9d7926e",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T04:01:30Z",
+      "side": 1,
+      "message": "Can these print `strerror(errno)` as well?\n\nUsing [`perror`](https://en.cppreference.com/w/c/io/perror) would work as `perror(\"x\")` is effectively the same as `fprintf(\"x: %s\\n\", strerror(errno))`",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "5b7abe7f49218ed7d2d210b0daefcca3526470cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93ba854a_1289769f",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T04:01:30Z",
+      "side": 1,
+      "message": "FYI without aosp/2874898 this will always be `false`.",
+      "parentUuid": "ae9a846d_b8d8d9a6",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609fb5e0_4d0d9e16",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 2
