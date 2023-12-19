@@ -22,6 +22,29 @@
       },
       "revId": "4916511a29e592fc5f88dad96db8d4e65888fd4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c334ecce_47faafbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-19T22:40:42Z",
+      "side": 1,
+      "message": "b/315881587 is related to data analytics , b/312202522 is the right map to the issue.\n\nNote:\n\nThis specific aspect was initially addressed in b/306486295 ([Test metrics without internet connectivity]), created on October 25th. The solution is planned for upcoming releases, and enabling metrics will necessitate addressing this component as well.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "4916511a29e592fc5f88dad96db8d4e65888fd4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
