@@ -110,6 +110,30 @@
       },
       "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d925af1_64fad98b",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-19T05:26:19Z",
+      "side": 1,
+      "message": "I see. I guess we can use `isatty(STDERR_FILENO) \u003d\u003d 1` as the default value of the `color` parameter to `FormatForEnv(bool color)`. Then, `cvd` server may pass explicitly `isatty(request.Err()) \u003d\u003d 1`?",
+      "parentUuid": "ff66f0de_9d886cd1",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
