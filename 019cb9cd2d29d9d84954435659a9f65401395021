@@ -16,6 +16,24 @@
       "message": "This should use `locked_esys` rather than trying to re-acquire the (already-locked) lock...",
       "revId": "019cb9cd2d29d9d84954435659a9f65401395021",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f54438d_eb29d632",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-19T20:30:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28191297_f84e254e",
+      "revId": "019cb9cd2d29d9d84954435659a9f65401395021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
