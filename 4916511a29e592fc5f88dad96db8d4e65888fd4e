@@ -45,6 +45,30 @@
       },
       "revId": "4916511a29e592fc5f88dad96db8d4e65888fd4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538e8a66_e787cac8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-19T22:46:18Z",
+      "side": 1,
+      "message": "The comment above is applicable if this issue happens for internal users, external users are covered recently at aosp/2874219 as cody mentioned",
+      "parentUuid": "c334ecce_47faafbd",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "4916511a29e592fc5f88dad96db8d4e65888fd4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
