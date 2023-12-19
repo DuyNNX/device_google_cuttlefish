@@ -55,15 +55,17 @@ Result<bool> TpmStorage::HasKey(const std::string& key) const {
 }
 
 Result<ManagedStorageData> TpmStorage::Read(const std::string& key) const {
+  auto locked_esys = resource_manager_.Esys();
+  auto raw_esys = *locked_esys;
   auto handle_optional = CF_EXPECT(GetHandle(key));
   auto handle = CF_EXPECT(handle_optional.value());
-  auto close_tr = [this](ESYS_TR* handle) {
-    Esys_TR_Close(*resource_manager_.Esys(), handle);
+  auto close_tr = [raw_esys](ESYS_TR* handle) {
+    Esys_TR_Close(raw_esys, handle);
     delete handle;
   };
   std::unique_ptr<ESYS_TR, decltype(close_tr)> nv_handle(new ESYS_TR, close_tr);
   auto rc = Esys_TR_FromTPMPublic(
-      /* esysContext */ *resource_manager_.Esys(),
+      /* esysContext */ *locked_esys,
       /* tpm_handle */ handle,
       /* optionalSession1 */ ESYS_TR_NONE,
       /* optionalSession2 */ ESYS_TR_NONE,
@@ -73,11 +75,11 @@ Result<ManagedStorageData> TpmStorage::Read(const std::string& key) const {
              rc, Tss2_RC_Decode(rc));
 
   TPM2B_AUTH auth = { .size = 0, .buffer = {} };
-  Esys_TR_SetAuth(*resource_manager_.Esys(), *nv_handle, &auth);
+  Esys_TR_SetAuth(*locked_esys, *nv_handle, &auth);
 
   TPM2B_NV_PUBLIC* public_area;
   rc = Esys_NV_ReadPublic(
-      /* esysContext */ *resource_manager_.Esys(),
+      /* esysContext */ *locked_esys,
       /* nvIndex */ *nv_handle,
       /* shandle1 */ ESYS_TR_NONE,
       /* shandle2 */ ESYS_TR_NONE,
@@ -90,7 +92,7 @@ Result<ManagedStorageData> TpmStorage::Read(const std::string& key) const {
   std::unique_ptr<TPM2B_NV_PUBLIC, decltype(Esys_Free)*> public_deleter(public_area, Esys_Free);
   TPM2B_MAX_NV_BUFFER* buffer = nullptr;
   rc = Esys_NV_Read(
-      /* esysContext */ *resource_manager_.Esys(),
+      /* esysContext */ *locked_esys,
       /* authHandle */ *nv_handle,
       /* nvIndex */ *nv_handle,
       /* shandle1 */ ESYS_TR_PASSWORD,
@@ -115,8 +117,9 @@ Result<void> TpmStorage::Write(const std::string& key, const StorageData& data) 
   auto handle_optional = CF_EXPECT(GetHandle(key));
   auto handle = CF_EXPECT(handle_optional.value());
   ESYS_TR nv_handle;
+  auto locked_esys = resource_manager_.Esys();
   auto rc = Esys_TR_FromTPMPublic(
-      /* esysContext */ *resource_manager_.Esys(),
+      /* esysContext */ *locked_esys,
       /* tpm_handle */ handle,
       /* optionalSession1 */ ESYS_TR_NONE,
       /* optionalSession2 */ ESYS_TR_NONE,
@@ -126,14 +129,14 @@ Result<void> TpmStorage::Write(const std::string& key, const StorageData& data) 
              rc, Tss2_RC_Decode(rc));
 
   TPM2B_AUTH auth = { .size = 0, .buffer = {} };
-  Esys_TR_SetAuth(*resource_manager_.Esys(), nv_handle, &auth);
+  Esys_TR_SetAuth(*locked_esys, nv_handle, &auth);
 
   TPM2B_MAX_NV_BUFFER buffer;
   buffer.size = data.size;
   std::memcpy(buffer.buffer, data.payload, data.size);
 
   rc = Esys_NV_Write(
-      /* esysContext */ *resource_manager_.Esys(),
+      /* esysContext */ *locked_esys,
       /* authHandle */ nv_handle,
       /* nvIndex */ nv_handle,
       /* shandle1 */ ESYS_TR_PASSWORD,
@@ -141,7 +144,7 @@ Result<void> TpmStorage::Write(const std::string& key, const StorageData& data) 
       /* shandle3 */ ESYS_TR_NONE,
       /* data */ &buffer,
       /* offset */ 0);
-  Esys_TR_Close(*resource_manager_.Esys(), &nv_handle);
+  Esys_TR_Close(*locked_esys, &nv_handle);
   CF_EXPECTF(rc == TSS2_RC_SUCCESS, "Esys_NV_Write failed with return code {} ({})",
              rc, Tss2_RC_Decode(rc));
 
@@ -179,6 +182,7 @@ Result<void> TpmStorage::Allocate(const std::string& key, uint16_t size) {
 
   TPM2_HANDLE handle;
   for (int i = 0; i < MAX_HANDLE_ATTEMPTS; i++) {
+    auto locked_esys = resource_manager_.Esys();
     handle = GenerateRandomHandle();
     TPM2B_NV_PUBLIC public_info = {
       .size = 0,
@@ -191,10 +195,10 @@ Result<void> TpmStorage::Allocate(const std::string& key, uint16_t size) {
       }
     };
     TPM2B_AUTH auth = { .size = 0, .buffer = {} };
-    Esys_TR_SetAuth(*resource_manager_.Esys(), ESYS_TR_RH_OWNER, &auth);
+    Esys_TR_SetAuth(*locked_esys, ESYS_TR_RH_OWNER, &auth);
     ESYS_TR nv_handle;
     auto rc = Esys_NV_DefineSpace(
-        /* esysContext */ *resource_manager_.Esys(),
+        /* esysContext */ *locked_esys,
         /* authHandle */ ESYS_TR_RH_OWNER,
         /* shandle1 */ ESYS_TR_PASSWORD,
         /* shandle2 */ ESYS_TR_NONE,
@@ -206,7 +210,7 @@ Result<void> TpmStorage::Allocate(const std::string& key, uint16_t size) {
       LOG(VERBOSE) << "Esys_NV_DefineSpace failed with TPM2_RC_NV_DEFINED";
       continue;
     } else if (rc == TPM2_RC_SUCCESS) {
-      Esys_TR_Close(*resource_manager_.Esys(), &nv_handle);
+      Esys_TR_Close(*locked_esys, &nv_handle);
       break;
     } else {
       LOG(DEBUG) << "Esys_NV_DefineSpace failed with " << rc << ": "

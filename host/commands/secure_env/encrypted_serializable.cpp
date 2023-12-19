@@ -42,7 +42,8 @@ static bool CreateKey(
     TPM2B_PRIVATE* key_private_out, // out
     TpmObjectSlot* key_slot_out) { // out
   TPM2B_AUTH authValue = {};
-  auto rc = Esys_TR_SetAuth(*resource_manager.Esys(), parent_key, &authValue);
+  auto locked_esys = resource_manager.Esys();
+  auto rc = Esys_TR_SetAuth(*locked_esys, parent_key, &authValue);
   if (rc != TSS2_RC_SUCCESS) {
     LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
                << " (" << Tss2_RC_Decode(rc) << ")";
@@ -113,7 +114,7 @@ static bool CreateKey(
   Esys_Free(key_public);
   Esys_Free(key_private);
   if (key_slot_out) {
-    rc = Esys_TR_SetAuth(*resource_manager.Esys(), raw_handle, &authValue);
+    rc = Esys_TR_SetAuth(*locked_esys, raw_handle, &authValue);
     if (rc != TSS2_RC_SUCCESS) {
       LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
                 << " (" << Tss2_RC_Decode(rc) << ")";
