@@ -149,6 +149,10 @@ ChooseGatekeeperComponent() {
         .registerProvider(
             [](TpmResourceManager& resource_manager,
                TpmGatekeeper& gatekeeper) -> keymaster::KeymasterEnforcement* {
+              fprintf(
+                  stderr,
+                  "@@@@@ invoke closure -> TpmKeymasterEnforcement(rm=%p)\n",
+                  &resource_manager);
               return new TpmKeymasterEnforcement(resource_manager, gatekeeper);
             });
   } else {
@@ -165,6 +169,8 @@ ChooseOemlockComponent() {
         if (FLAGS_oemlock_impl == "software") {
           return new secure_env::InsecureJsonStorage("oemlock_insecure");
         } else if (FLAGS_oemlock_impl == "tpm") {
+          fprintf(stderr, "@@@@@ invoke closure -> TpmStorage(rm=%p)\n",
+                  &resource_manager);
           return new secure_env::TpmStorage(resource_manager, "oemlock_secure");
         } else {
           LOG(FATAL) << "Invalid oemlock implementation: "
@@ -204,14 +210,18 @@ SecureEnvComponent() {
                      << " (" << rc << ")";
         }
         esys.reset(esys_ptr);
+        fprintf(stderr, "@@@@@ Esys_initialize gives=%p\n", esys.get());
         return esys;
       })
       .registerProvider(
           [](std::unique_ptr<ESYS_CONTEXT, void (*)(ESYS_CONTEXT*)>& esys) {
+            fprintf(stderr, "@@@@@ call TpmResourceManager(esys=%p)\n",
+                    esys.get());
             return new TpmResourceManager(
                 esys.get());  // fruit will take ownership
           })
       .registerProvider([](TpmResourceManager& resource_manager) {
+        fprintf(stderr, "@@@@@ call TpmStorage(r_mgr=%p)\n", &resource_manager);
         return new secure_env::TpmStorage(resource_manager, "gatekeeper_secure");
       })
       .registerProvider([]() {
@@ -220,6 +230,8 @@ SecureEnvComponent() {
       .registerProvider([](TpmResourceManager& resource_manager,
                            secure_env::TpmStorage& secure_storage,
                            secure_env::InsecureJsonStorage& insecure_storage) {
+        fprintf(stderr, "@@@@@ call TpmGatekeeper(r_mgr=%p)\n",
+                &resource_manager);
         return new TpmGatekeeper(resource_manager, secure_storage,
                                  insecure_storage);
       })
@@ -239,6 +251,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
                   oemlock::OemLock, keymaster::KeymasterEnforcement>
       injector(SecureEnvComponent);
   TpmResourceManager* resource_manager = injector.get<TpmResourceManager*>();
+  fprintf(stderr, "@@@@@ retrieve from injector r_mgr=%p\n", resource_manager);
   gatekeeper::GateKeeper* gatekeeper = injector.get<gatekeeper::GateKeeper*>();
   oemlock::OemLock* oemlock = injector.get<oemlock::OemLock*>();
   keymaster::KeymasterEnforcement* keymaster_enforcement =
@@ -295,6 +308,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
                         rust_snapshot_socket2 =
                             std::move(rust_snapshot_socket2)]() {
     int snapshot_socket_fd = std::move(rust_snapshot_socket2)->UNMANAGED_Dup();
+    fprintf(stderr, "@@@@@ in thread, call kmr_ta_main(rm=%p)\n", rm);
     kmr_ta_main(keymint_in, keymint_out, security_level, rm,
                 snapshot_socket_fd);
   });
@@ -311,6 +325,10 @@ Result<void> SecureEnvMain(int argc, char** argv) {
     keymaster_context.reset(new keymaster::PureSoftKeymasterContext(
         keymaster::KmVersion::KEYMINT_3, KM_SECURITY_LEVEL_SOFTWARE));
   } else /* KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT */ {
+    fprintf(
+        stderr,
+        "@@@@@ in main thread, set context to new TpmKeymasterContext(rm=%p)\n",
+        resource_manager);
     keymaster_context.reset(
         new TpmKeymasterContext(*resource_manager, *keymaster_enforcement));
   }

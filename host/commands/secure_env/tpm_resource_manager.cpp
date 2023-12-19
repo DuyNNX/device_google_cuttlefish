@@ -24,7 +24,13 @@
 namespace cuttlefish {
 
 EsysLock::EsysLock(ESYS_CONTEXT* esys, std::unique_lock<std::mutex> guard)
-    : esys_(esys), guard_(std::move(guard)) {}
+    : esys_(esys), guard_(std::move(guard)) {
+  fprintf(stderr, "@@@@@     construct guard for %p at %p\n", esys_, this);
+}
+
+EsysLock::~EsysLock() {
+  fprintf(stderr, "@@@@@     destroy guard for %p at %p\n", esys_, this);
+}
 
 TpmResourceManager::ObjectSlot::ObjectSlot(TpmResourceManager* resource_manager)
     : ObjectSlot(resource_manager, ESYS_TR_NONE) {
@@ -62,9 +68,17 @@ TpmResourceManager::TpmResourceManager(ESYS_CONTEXT* esys)
     : esys_(esys), maximum_object_slots_(3), used_slots_(0) {
   // TODO(b/158791154): Find maximum_object_slots dynamically using
   // TPM2_GetCapability. Now equal to MAX_LOADED_OBJECTS from TpmProfile.h.
+  fprintf(stderr,
+          "@@@@@ construct TpmResourceManager with esys=%p at this=%p "
+          "&this->mu_=%p\n",
+          esys, this, &mu_);
 }
 
 TpmResourceManager::~TpmResourceManager() {
+  fprintf(stderr,
+          "@@@@@ destroy TpmResourceManager with esys=%p at this=%p "
+          "&this->mu_=%p\n",
+          esys_, this, &mu_);
   if (used_slots_ > 0) {
     LOG(FATAL) << "Outstanding TpmResourceManager::ObjectSlot instances. "
                   "These hold a dangling pointer to this instance.";
@@ -72,6 +86,10 @@ TpmResourceManager::~TpmResourceManager() {
 }
 
 EsysLock TpmResourceManager::Esys() {
+  fprintf(stderr,
+          "@@@@@  TpmResourceManager::Esys(this=%p) create EsysLock(esys=%p  "
+          "&mu_=%p)\n",
+          this, esys_, &mu_);
   return EsysLock(esys_, std::unique_lock<std::mutex>(mu_));
 }
 

@@ -27,6 +27,7 @@ namespace cuttlefish {
 class EsysLock {
  public:
   ESYS_CONTEXT* operator*() const { return esys_; }
+  ~EsysLock();
 
  private:
   EsysLock(ESYS_CONTEXT*, std::unique_lock<std::mutex>);
