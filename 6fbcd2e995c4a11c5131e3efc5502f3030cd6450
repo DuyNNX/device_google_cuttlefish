@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2973d5f8_b4f327cf",
+        "filename": "host/cvd_test_configs/local_tests/local_bootconfig.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T22:29:47Z",
+      "side": 1,
+      "message": "Based on the [bootconfig kernel documentation](https://docs.kernel.org/admin-guide/bootconfig.html) it looks like there is potentially a whole structure to this configuration. So it would be possible to create a mapping like\n\n```json\n\"extra_bootconfig_args\" : {\n  \"foo\": {\n    \"bar\": {\n      \"baz\": \"value1\",\n      \"qux\": \"value2\"\n    }\n  }\n}\n```\ninto\n```\nfoo.bar.baz\u003dvalue1;foo.bar.qux\u003dvalue2\n```\nThe original premise of these config files was to be more user-friendly than `launch_cvd` flags, but maybe this can be done later.",
+      "parentUuid": "a3720a5b_89a77c98",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df9138b4_632d87e7",
         "filename": "tools/testing/gen_local_configs.sh",
         "patchSetId": 6
