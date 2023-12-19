@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdf66db_79582fe3",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T03:51:09Z",
+      "side": 1,
+      "message": "nit:\n\n`!extra_bootconfig_args_base64_vec[instance_index].empty()`",
+      "range": {
+        "startLine": 1263,
+        "startChar": 8,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89cc02b_738005e2",
+        "filename": "host/cvd_test_configs/local_tests/local_bootconfig.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T03:51:09Z",
+      "side": 1,
+      "message": "@chadreynolds@google.com do you think this would be better as a string array, like\n```\n\"extra_bootconfig_args\": [\n  \"androidboot.W\u003dX\",\n  \"androidboot.Y\u003dZ\",\n],\n```\nor is this something easy to change later?",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9138b4_632d87e7",
+        "filename": "tools/testing/gen_local_configs.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T03:51:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac0a3e4_49287ad4",
+        "filename": "tools/testing/gen_local_configs.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T03:51:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
