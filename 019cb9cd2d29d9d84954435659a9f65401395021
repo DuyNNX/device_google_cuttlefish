@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28191297_f84e254e",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2023-12-19T17:02:59Z",
+      "side": 1,
+      "message": "This should use `locked_esys` rather than trying to re-acquire the (already-locked) lock...",
+      "revId": "019cb9cd2d29d9d84954435659a9f65401395021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
