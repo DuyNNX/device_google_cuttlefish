@@ -134,6 +134,30 @@
       },
       "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e561ab_93e12ed6",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2023-12-19T05:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d925af1_64fad98b",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
