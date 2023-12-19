@@ -86,6 +86,30 @@
       },
       "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff66f0de_9d886cd1",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-19T05:03:08Z",
+      "side": 1,
+      "message": "You\u0027re right that it\u0027s from the formatting in the client stack.\n\nIn [`CvdClient::CheckStatus`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/cvd/client.cpp;l\u003d444;drc\u003d9d7e458d80802fac8c5fda8ee5f452cfd7c3a0b8), the `status.message()` value is the server error message, which is falling under the \"message\" part of one of the client stack trace entries which gets formatted in red.\n\nMy other motivation leaving this comment was hoping for an easy win on fixing b/310977087 without having to update all of the `FormatForEnv` call sites.\n\nIt would be nice if this could \"do the right thing\" automatically, but all I can think of is to make the argument types more gross like `std::optional\u003cbool\u003e` and do the `tty(STDIN_FILENO)` on `std::absent` but that doesn\u0027t feel great either. There\u0027s also b/316626289#comment4 but I don\u0027t see how it would help in this case either.",
+      "parentUuid": "3bf9f86c_11a703e2",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "1db67adbe033b3f8364cb0f56ba0c6fc35a18e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
