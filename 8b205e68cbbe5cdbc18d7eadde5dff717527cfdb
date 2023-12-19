@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b70cc5c_b0931b24",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-19T20:48:55Z",
+      "side": 1,
+      "message": "Thanks for flagging this. I\u0027ll look for a way to test the CL so that this isn\u0027t blocked",
+      "parentUuid": "93ba854a_1289769f",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609fb5e0_4d0d9e16",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 2

@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e5d4a0_71d28f6c",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-19T20:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be851bb_264b27c3",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "5b7abe7f49218ed7d2d210b0daefcca3526470cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16f46539_a9d7926e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-19T04:01:30Z",
       "side": 1,
       "message": "Can these print `strerror(errno)` as well?\n\nUsing [`perror`](https://en.cppreference.com/w/c/io/perror) would work as `perror(\"x\")` is effectively the same as `fprintf(\"x: %s\\n\", strerror(errno))`",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "5b7abe7f49218ed7d2d210b0daefcca3526470cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5e0c87_0c480742",
+        "filename": "shared/minidroid/sample/vsock-test.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-19T20:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f46539_a9d7926e",
       "range": {
         "startLine": 20,
         "startChar": 0,
