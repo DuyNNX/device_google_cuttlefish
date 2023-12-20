@@ -28,6 +28,8 @@ TARGET_NATIVE_BRIDGE_ARCH_VARIANT := armv8-a
 TARGET_NATIVE_BRIDGE_CPU_VARIANT := generic
 TARGET_NATIVE_BRIDGE_ABI := arm64-v8a
 
+<<<<<<< PATCH SET (301bd5 Revert "cf: x86: pgagnostic: Use 16k kernel prebuilts")
+=======
 # Use 16K page size kernel
 TARGET_KERNEL_USE ?= 6.1
 TARGET_KERNEL_ARCH ?= x86_64
@@ -39,6 +41,7 @@ KERNEL_MODULES_PATH ?= \
 TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_RO_FILE_SYSTEM_TYPE := ext4
 
+>>>>>>> BASE      (9fab08 Merge "16k: x86-64: set userdata & RO fs to ext4" into main)
 AUDIOSERVER_MULTILIB := first
 
 -include device/google/cuttlefish/shared/BoardConfig.mk
