@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d63ef8_3eb7487f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-12-20T07:38:34Z",
+      "side": 1,
+      "message": "1. Used SharedFD. Added close before each remove function so that it could make sure lock file is always closed and then deleted.\n2. Added O_CLOEXEC.\n3. Removed sleep function.\nOriginally, I tried to use inotify function, but I found inotify function uses busy waiting to check timeout. Therefore, I follow these codes to implement timeout, instead of using sleep.\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/files.cpp;l\u003d554-558\nAdd comment",
+      "revId": "4c18c272b02db5fc6474a9d3786b2bb3dc69d222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
