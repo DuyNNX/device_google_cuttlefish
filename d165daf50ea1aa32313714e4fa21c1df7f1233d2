@@ -70,6 +70,30 @@
       },
       "revId": "d165daf50ea1aa32313714e4fa21c1df7f1233d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c230defa_87e0a439",
+        "filename": "vsoc_x86_64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-12-20T19:37:43Z",
+      "side": 1,
+      "message": "The board configurations for the different hardware components (gps, camera, bluetooth, telephony, etc) are needed by cuttlefish. If we don\u0027t include them,\ncuttlefish does not boot or there are a lot of errors in the background.",
+      "parentUuid": "13400aa6_70c26bf3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "d165daf50ea1aa32313714e4fa21c1df7f1233d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
