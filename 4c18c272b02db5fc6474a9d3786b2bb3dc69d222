@@ -39,6 +39,53 @@
       },
       "revId": "4c18c272b02db5fc6474a9d3786b2bb3dc69d222",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c7b729_cd8607a2",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-20T23:51:07Z",
+      "side": 1,
+      "message": "+1\n\nb/316972384#comment3 references some logic in [`WaitForFileInternal`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/files.cpp;l\u003d554-558;drc\u003d98557fdbf5843826ab2ffc9989dc67e1078a8e08), but that logic isn\u0027t a busy waiting loop because it blocks on `select`, unlike this implementation. `select` there is given a `struct timeval` so that it doesn\u0027t wait forever. The `targetTime` / `currentTime` logic exists there to distinguish between spurious wakeups and wakeups due to the timeout firing.",
+      "parentUuid": "6d3687a0_f353009d",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "4c18c272b02db5fc6474a9d3786b2bb3dc69d222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad069e2_bb778b5a",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-20T23:51:07Z",
+      "side": 1,
+      "message": "nit: `SharedFD` instances will automatically close the internal file descriptor when they go out of scope, so the explicit `Close()` calls aren\u0027t necessary.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "4c18c272b02db5fc6474a9d3786b2bb3dc69d222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
