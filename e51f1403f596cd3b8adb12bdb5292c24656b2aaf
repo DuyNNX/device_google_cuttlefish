@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9136ae13_40aa52c8",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-20T22:56:19Z",
+      "side": 1,
+      "message": "I\u0027ve implemented the suggested change to align with the \"expectation on the right\" comparison rule. \n\nHowever, I find it interesting to note that in the automotive and safety-critical sectors, this approach is often reversed.\n\nIn these industries, placing constant values on the left side of comparisons is encouraged. This practice helps prevent accidental mis-assignments and unintended code execution.\n\nHere\u0027s an example showcasing the potential risk:\n\n**Bug scenario:**\n\n```c++\nif(x\u003d5) {} // Compiles but contains a bug (assignment instead of comparison)\n\nif(5 \u003dx) {} // Fails to compile, highlighting the missing \"\u003d\u003d\" operator and preventing the bug\n```",
+      "parentUuid": "66f8f281_8e05b2e3",
+      "range": {
+        "startLine": 257,
+        "startChar": 6,
+        "endLine": 257,
+        "endChar": 48
+      },
+      "revId": "e51f1403f596cd3b8adb12bdb5292c24656b2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a31788d4_6fa7818e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4899ffa4_5ee58e41",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-20T22:56:19Z",
+      "side": 1,
+      "message": "Done, Thanks Cody for the review",
+      "parentUuid": "a31788d4_6fa7818e",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 41
+      },
+      "revId": "e51f1403f596cd3b8adb12bdb5292c24656b2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a14a61_bb09edc2",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-20T22:02:11Z",
       "side": 1,
       "message": "nit: can this please be on the right side? see go/noyoda",
+      "range": {
+        "startLine": 273,
+        "startChar": 6,
+        "endLine": 273,
+        "endChar": 48
+      },
+      "revId": "e51f1403f596cd3b8adb12bdb5292c24656b2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c5afef_47507c57",
+        "filename": "host/commands/stop/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-20T22:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a14a61_bb09edc2",
       "range": {
         "startLine": 273,
         "startChar": 6,
