@@ -22,6 +22,30 @@
       },
       "revId": "d165daf50ea1aa32313714e4fa21c1df7f1233d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259a1d6e_8a33c4d5",
+        "filename": "vsoc_x86_64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2023-12-20T19:35:00Z",
+      "side": 1,
+      "message": "What do you mean? I only see 2 line change: 39 to 41.",
+      "parentUuid": "13400aa6_70c26bf3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "d165daf50ea1aa32313714e4fa21c1df7f1233d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
