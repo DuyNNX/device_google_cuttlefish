@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d26537_4f45d0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2023-12-20T21:37:11Z",
+      "side": 1,
+      "message": "Test is passing with the revert: http://android-build/abtd/run/L89500030000945597/",
+      "revId": "83f75cf794dcb70c3ce01f0387941cae244a8488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
