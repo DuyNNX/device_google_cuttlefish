@@ -87,6 +87,10 @@ endif
 # Use AIDL for media.c2 HAL
 PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
 
+# Flag override
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.device_config.aconfig_flags.codec_fwk.com.android.media.codec.flags.aidl_hal=true
+
 # Explanation of specific properties:
 #   ro.hardware.keystore_desede=true needed for CtsKeystoreTestCases
 PRODUCT_VENDOR_PROPERTIES += \
