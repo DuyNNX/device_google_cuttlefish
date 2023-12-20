@@ -22,6 +22,30 @@
       },
       "revId": "2a6235191540e467cbd76f8dad19983998bff3d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbfe93a_5e32d320",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-20T15:36:47Z",
+      "side": 1,
+      "message": "how about making the default option \u0027auto\u0027?\nauto: based on the host arch and VMM\ntrue: on and error if it cannot use it(like QEMU?)\nfalse: off",
+      "parentUuid": "f4d56939_e148d89f",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "2a6235191540e467cbd76f8dad19983998bff3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
