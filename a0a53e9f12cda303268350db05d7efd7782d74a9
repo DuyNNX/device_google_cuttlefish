@@ -16,6 +16,24 @@
       "message": "I think we should copy `new_exec_args` and send that on line 105. In that line, we could check if `responses.front().ok()`.",
       "revId": "a0a53e9f12cda303268350db05d7efd7782d74a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4d85b3_da9fedaa",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2023-12-20T01:24:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc5555bf_1bfaaed6",
+      "revId": "a0a53e9f12cda303268350db05d7efd7782d74a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
