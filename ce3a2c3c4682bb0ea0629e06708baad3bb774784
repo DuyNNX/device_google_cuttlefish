@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf34e94_8051bb9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2023-12-20T21:49:55Z",
+      "side": 1,
+      "message": "i didn\u0027t have any luck with webrtc and qemu even at clean ToT, so not sure how to test qemu in much depth, but, from the guest logs, it seems to recognize and use the GPU",
+      "revId": "ce3a2c3c4682bb0ea0629e06708baad3bb774784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
