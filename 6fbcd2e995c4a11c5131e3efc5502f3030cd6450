@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e6283cd_e5201f7b",
+        "filename": "host/cvd_test_configs/local_tests/local_bootconfig.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2023-12-20T15:59:40Z",
+      "side": 1,
+      "message": "Agreed we could follow up on this. @chadreynolds@google.com LMK thoughts - if you\u0027re OK with this I\u0027ll file a bug to put some proposals together to expand the property later.",
+      "parentUuid": "2973d5f8_b4f327cf",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df9138b4_632d87e7",
         "filename": "tools/testing/gen_local_configs.sh",
         "patchSetId": 6
