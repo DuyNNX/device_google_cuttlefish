@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f8f281_8e05b2e3",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-20T22:02:11Z",
+      "side": 1,
+      "message": "nit: can this please be on the right side? See go/noyoda",
+      "range": {
+        "startLine": 257,
+        "startChar": 6,
+        "endLine": 257,
+        "endChar": 48
+      },
+      "revId": "e51f1403f596cd3b8adb12bdb5292c24656b2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31788d4_6fa7818e",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-20T22:02:11Z",
+      "side": 1,
+      "message": "Can this use the `config` variable already in scope?",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 41
+      },
+      "revId": "e51f1403f596cd3b8adb12bdb5292c24656b2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a14a61_bb09edc2",
+        "filename": "host/commands/stop/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-20T22:02:11Z",
+      "side": 1,
+      "message": "nit: can this please be on the right side? see go/noyoda",
+      "range": {
+        "startLine": 273,
+        "startChar": 6,
+        "endLine": 273,
+        "endChar": 48
+      },
+      "revId": "e51f1403f596cd3b8adb12bdb5292c24656b2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
