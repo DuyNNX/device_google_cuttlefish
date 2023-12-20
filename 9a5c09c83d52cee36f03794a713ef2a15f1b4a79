@@ -46,6 +46,30 @@
       },
       "revId": "9a5c09c83d52cee36f03794a713ef2a15f1b4a79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683b0ac7_53e840f3",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-12-20T00:30:53Z",
+      "side": 1,
+      "message": "Sorry - misread this earlier. Let\u0027s postpone and leave a todo. This won\u0027t break any of our existing backwards compat cases.",
+      "parentUuid": "4b333dd6_472ea0ae",
+      "range": {
+        "startLine": 112,
+        "startChar": 34,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "9a5c09c83d52cee36f03794a713ef2a15f1b4a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
