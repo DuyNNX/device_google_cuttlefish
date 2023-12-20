@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13400aa6_70c26bf3",
+        "filename": "vsoc_x86_64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-12-20T19:33:16Z",
+      "side": 1,
+      "message": "this seems like a lot of stuff to copy-paste. Should there be this much stuff here?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "d165daf50ea1aa32313714e4fa21c1df7f1233d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
