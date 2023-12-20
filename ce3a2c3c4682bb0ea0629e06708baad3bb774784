@@ -16,6 +16,46 @@
       "message": "i didn\u0027t have any luck with webrtc and qemu even at clean ToT, so not sure how to test qemu in much depth, but, from the guest logs, it seems to recognize and use the GPU",
       "revId": "ce3a2c3c4682bb0ea0629e06708baad3bb774784",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288c3ca4_70167238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-12-20T22:01:23Z",
+      "side": 1,
+      "message": "Awesome! Thank you for this change!!!",
+      "revId": "ce3a2c3c4682bb0ea0629e06708baad3bb774784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3c77ba_0696ef17",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-12-20T22:01:23Z",
+      "side": 1,
+      "message": "Do you think we could put this into `vm_manager.h` as like\n\n```\n// LINT.IfChange(virtio_gpu_pci_address)\nstatic constexpr const int kGpuPciBusNum \u003d 0;\nstatic constexpr const int kGpuPciDeviceNum \u003d 2;\n// LINT.ThenChange(shared/sepolicy/vendor/file_contexts:virtio_gpu_pci_address)\n```\n\nupdate `shared/sepolicy/vendor/file_contexts` to have\n\n```\n// LINT.IfChange(virtio_gpu_pci_address)\n...\n// LINT.ThenChange(host/libs/vm_manager/vm_manager.h:virtio_gpu_pci_address)\n```\n\nand then have each VM manager impl have like a \n\n```\nstd::string FormatPciAddress(int bus_num, int device_num);\n```\n\nfunction?",
+      "range": {
+        "startLine": 244,
+        "startChar": 35,
+        "endLine": 244,
+        "endChar": 45
+      },
+      "revId": "ce3a2c3c4682bb0ea0629e06708baad3bb774784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
