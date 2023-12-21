@@ -46,6 +46,30 @@
       },
       "revId": "2a6235191540e467cbd76f8dad19983998bff3d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aec2d1_a85f4102",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-12-21T01:09:22Z",
+      "side": 1,
+      "message": "That works for me.",
+      "parentUuid": "6dbfe93a_5e32d320",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "2a6235191540e467cbd76f8dad19983998bff3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
