@@ -70,6 +70,24 @@
       "parentUuid": "d63b7eaf_a746d7e6",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5dff59_80543bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-12-21T21:40:13Z",
+      "side": 1,
+      "message": "The potential problem on `next` will come from not being able to use the new unfrozen version of the AIDL interface. So as long as this works fine using V1 that was already frozen, then there shouldn\u0027t be a problem.\n\nAre there some tests we can run with a `next` cuttlefish build to verify? I can run them with this topic since I\u0027ve recently built.\n\n(I\u0027m honestly not even sure how much `next` is tested right now, so it might be fine... but I have seen some bugs on `next` because of things like this).",
+      "parentUuid": "54eb86f5_3b520231",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
