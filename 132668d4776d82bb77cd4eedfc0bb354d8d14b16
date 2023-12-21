@@ -88,6 +88,24 @@
       "parentUuid": "54eb86f5_3b520231",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3cdfa7_abc5d8eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-21T22:26:06Z",
+      "side": 1,
+      "message": "\u003e if the framework still tries to use the HIDL HAL if it exists (even when AIDL support is enabled), wouldn\u0027t it be the same behavior as it is today before the AIDL support is enabled?\n\nThe framework tries to find the newest available HAL version. If it detects that AIDL is available, it will use AIDL (it is considered to be newer than HIDL), even if the HIDL service still present.\n\nFor testing, I would recommend start off these two Forrest runs:\n\nhttps://android-build.corp.google.com/builds/abtd/run/L43200030000925625\nhttps://android-build.corp.google.com/builds/abtd/run/L12800030000927555\n\nI\u0027m actually looking into the issues occurred during one of them with this topic.",
+      "parentUuid": "7b5dff59_80543bca",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
