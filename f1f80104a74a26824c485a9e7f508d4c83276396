@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a574b7_5a80a60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2023-12-21T03:54:14Z",
+      "side": 1,
+      "message": "@dshi@google.com, I ran boot test*100(ab/L67100030000907712), and there was no failure.",
+      "revId": "f1f80104a74a26824c485a9e7f508d4c83276396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
