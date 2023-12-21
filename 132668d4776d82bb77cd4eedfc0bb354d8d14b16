@@ -52,6 +52,24 @@
       "parentUuid": "36a3941c_107cb3b1",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eb86f5_3b520231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-12-21T20:07:00Z",
+      "side": 1,
+      "message": "\u003e Devin, I thought that you are going to remove the HIDL service anyway, as part of the \"no HIDL on CF\" effort. Are you postponing that?\n\nIt will only be in effect on `trunk_staging` until we move `next` to Android V vendor level (will start work on that in earnest in Jan).\n\n\u003e I\u0027m not sure what you mean by \"favor.\" \n\nI\u0027m assuming that things are working today with both HIDL/AIDL services installed, because the framework uses the HIDL HAL only.\nEnabling the AIDL support in the framework - if the framework still tries to use the HIDL HAL if it exists (even when AIDL support is enabled), wouldn\u0027t it be the same behavior as it is today before the AIDL support is enabled?",
+      "parentUuid": "d63b7eaf_a746d7e6",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
