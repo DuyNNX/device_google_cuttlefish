@@ -1,0 +1,6 @@
+on post-fs-data
+    start threadnetwork_hal
+
+service threadnetwork_hal /vendor/bin/hw/android.hardware.threadnetwork-service spinel+hdlc+forkpty:///vendor/bin/ot-rcp?forkpty-arg=0
+    class hal
+    user thread_network

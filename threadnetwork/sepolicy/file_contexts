@@ -1,0 +1,2 @@
+/vendor/bin/hw/android\.hardware\.threadnetwork-service            u:object_r:hal_threadnetwork_default_exec:s0
+/vendor/bin/ot-rcp                                                 u:object_r:ot_rcp_exec:s0

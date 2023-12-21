@@ -611,9 +611,20 @@ PRODUCT_COPY_FILES += \
 # RELEASE_AIDL_USE_UNFROZEN is true (in the 'next' release configuration).
 ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
 # Thread Network AIDL HAL, simulation CLI and OT daemon controller
-PRODUCT_PACKAGES += \
+#PRODUCT_PACKAGES += \
     com.android.hardware.threadnetwork \
     ot-ctl
+
+PRODUCT_PACKAGES += \
+    android.hardware.threadnetwork-service \
+    ot-rcp \
+    ot-ctl
+
+DEVICE_MANIFEST_FILE += device/google/cuttlefish/threadnetwork/threadnetwork-default.xml
+BOARD_SEPOLICY_DIRS += device/google/cuttlefish/threadnetwork/sepolicy
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/threadnetwork/threadnetwork-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/threadnetwork-service.rc
+
 endif # RELEASE_AIDL_USE_UNFROZEN
 
 PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
