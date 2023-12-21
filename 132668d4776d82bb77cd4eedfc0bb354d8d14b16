@@ -16,6 +16,24 @@
       "message": "Devin, Jorge, could you please review? We need to remove the HIDL audio HAL from CF at the same time when switching to the AIDL HAL. Otherwise, we end up with two instances of the BT stack adapter, and this unsurprisingly does not work.",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a3941c_107cb3b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-12-21T01:42:58Z",
+      "side": 1,
+      "message": "Nice! That sounds reasonable.\n\nAre there changes to the Android V audio interface that are required to support AIDL?\nThe `-next` release configuration only allows the frozen interfaces to be used. go/hal-trunk-stable-user-guide has some details.\n\nIf so, we might need to keep the HIDL service installed on `next` and could either favor the HIDL impl to avoid the double bt problem, only install the HIDL impl on `next`, or remove the BT module from the HIDL service?\n\nWe can discuss in a meeting/chat tomorrow if it\u0027s not clear!",
+      "parentUuid": "8834e6ab_696c4d4a",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
