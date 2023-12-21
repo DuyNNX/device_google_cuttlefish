@@ -16,6 +16,23 @@
       "message": "Same as aosp/2862769",
       "revId": "9b93a2b8d72071acac1a8867f37e196d1a747d65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a015ee0_f887c80a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-21T00:47:40Z",
+      "side": 1,
+      "message": "Same as aosp/2862769. Another attempt, lessons have been learned 😊",
+      "revId": "9b93a2b8d72071acac1a8867f37e196d1a747d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
