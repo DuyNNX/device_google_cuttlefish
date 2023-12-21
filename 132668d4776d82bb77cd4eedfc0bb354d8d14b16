@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8834e6ab_696c4d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-21T00:46:39Z",
+      "side": 1,
+      "message": "Devin, Jorge, could you please review? We need to remove the HIDL audio HAL from CF at the same time when switching to the AIDL HAL. Otherwise, we end up with two instances of the BT stack adapter, and this unsurprisingly does not work.",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
