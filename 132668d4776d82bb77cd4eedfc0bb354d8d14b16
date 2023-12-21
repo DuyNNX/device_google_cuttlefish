@@ -34,6 +34,24 @@
       "parentUuid": "8834e6ab_696c4d4a",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63b7eaf_a746d7e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-21T19:33:48Z",
+      "side": 1,
+      "message": "Devin, I thought that you are going to remove the HIDL service anyway, as part of the \"no HIDL on CF\" effort. Are you postponing that?\n\n\u003e Are there changes to the Android V audio interface that are required to support AIDL?\n\nWe don\u0027t impose any requirements from our side.\n\n\u003e  could either favor the HIDL impl to avoid the double bt problem\n\nI\u0027m not sure what you mean by \"favor.\" The issue I was observing is that when both the HIDL audio HAL service and AIDL audio HAL service register the BT audio provider factory (see code links below), registration succeeds for both of them, however the AIDL HALs ends up with a non-functioning factory (maybe that depends on a race condition), and this is very confusing.\n\nHIDL: https://cs.android.com/android/platform/superproject/main/+/main:hardware/interfaces/audio/common/all-versions/default/service/service.cpp;l\u003d139;drc\u003db742cdf2a0510661bdb07b121d67a0239d59c0d8\n\nAIDL: https://cs.android.com/android/platform/superproject/main/+/main:hardware/interfaces/audio/aidl/default/bluetooth/ModuleBluetooth.cpp;l\u003d46;drc\u003d0b2b93dccd03c87a622dd10e21a876a86993b95f\n\n\u003e remove the BT module from the HIDL service\n\nBut that will require the AIDL audio HAL service to be installed in order to provide it, or having that BT provider factory moved into its own service (this is what I was advocating for initially).\n\nSure, we can chat about this, but this question seems a bit surprising to me.",
+      "parentUuid": "36a3941c_107cb3b1",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
