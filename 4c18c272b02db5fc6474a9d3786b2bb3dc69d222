@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dacd640_ae53c332",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-12-21T03:58:49Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t notice the inotify+select would have blocking feature. I follow the WaitForFileInternal code to add inotify+select inside the waiting loop. Please help to review it. Thanks!",
+      "parentUuid": "a3c7b729_cd8607a2",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "4c18c272b02db5fc6474a9d3786b2bb3dc69d222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ad069e2_bb778b5a",
         "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
         "patchSetId": 2
@@ -78,6 +102,30 @@
       "writtenOn": "2023-12-20T23:51:07Z",
       "side": 1,
       "message": "nit: `SharedFD` instances will automatically close the internal file descriptor when they go out of scope, so the explicit `Close()` calls aren\u0027t necessary.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "4c18c272b02db5fc6474a9d3786b2bb3dc69d222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a50abc_6316d573",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2023-12-21T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad069e2_bb778b5a",
       "range": {
         "startLine": 61,
         "startChar": 4,
