@@ -124,6 +124,29 @@
       "parentUuid": "5d3cdfa7_abc5d8eb",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6ebdfe_c1ad10c2",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-12-22T00:45:27Z",
+      "side": 1,
+      "message": "suggestion in chat to install AIDL service on all trunk* targets and HIDL service on `next` targets would look like:\n```\nifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)\nPRODUCT_PACKAGES +\u003d \\\n    android.hardware.audio.service-aidl.example \\\n    android.hardware.audio.effect.service-aidl.example\nelse\nPRODUCT_PACKAGES +\u003d \\\n    android.hardware.audio.service \\\n    android.hardware.audio@7.1-impl.ranchu \\\n    android.hardware.audio.effect@7.0-impl\nDEVICE_MANIFEST_FILE +\u003d \\\n    device/google/cuttlefish/guest/hals/audio/effects/manifest.xml\nendif\n```",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 56
+      },
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
