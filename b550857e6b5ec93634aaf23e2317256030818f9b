@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0f1eea_3beac729",
+        "filename": "shared/sepolicy/vendor/platform_app.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1458990
+      },
+      "writtenOn": "2023-12-22T02:07:05Z",
+      "side": 1,
+      "message": "Do you know which app is accessing this service?\nAccording to go/selinux-app-access, it would be better to give it a specific label.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "b550857e6b5ec93634aaf23e2317256030818f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
