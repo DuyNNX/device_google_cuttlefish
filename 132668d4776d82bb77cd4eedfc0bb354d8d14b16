@@ -106,6 +106,24 @@
       "parentUuid": "7b5dff59_80543bca",
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494b1515_2cca9d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-12-22T00:11:12Z",
+      "side": 1,
+      "message": "I can\u0027t figure out how to get the first link to rerun with `aosp_cf_x86_64_phone-next-userdebug`. Under advanced I can add that a \"build target\" but it doesn\u0027t look like it actually uses it for the tests. Maybe we can run those tests locally with `aosp_cf_x86_64_phone-next-userdebug`. Creating a build from git_main with the same CLs here: https://android-build.corp.google.com/builds/abtd/run/L81000030000968103\n\nHere is a link to rerunning the second link with `next`. https://android-build.corp.google.com/builds/abtd/run/L81000030000968103",
+      "parentUuid": "5d3cdfa7_abc5d8eb",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
