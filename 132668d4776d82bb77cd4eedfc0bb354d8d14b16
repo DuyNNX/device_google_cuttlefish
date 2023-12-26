@@ -147,6 +147,30 @@
       },
       "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c72a66_0d1bfc21",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-26T21:18:40Z",
+      "side": 1,
+      "message": "Thanks Devin!",
+      "parentUuid": "fe6ebdfe_c1ad10c2",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 56
+      },
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
