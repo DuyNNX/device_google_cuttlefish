@@ -126,6 +126,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d143bc_d881ece3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-26T21:23:06Z",
+      "side": 1,
+      "message": "OK, I\u0027ve applied the suggested solution to keep the HIDL HAL on \u0027next\u0027 and replace HIDL HAL with AIDL on \u0027staging\u0027.",
+      "parentUuid": "494b1515_2cca9d1c",
+      "revId": "132668d4776d82bb77cd4eedfc0bb354d8d14b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6ebdfe_c1ad10c2",
