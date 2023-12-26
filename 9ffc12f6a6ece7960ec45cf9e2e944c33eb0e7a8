@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3c5e1e_08ff197f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-12-26T21:30:19Z",
+      "side": 1,
+      "message": "Hi Cody, could you PTAL at the CL? I have discussed this switch with Devin and Steven.",
+      "revId": "9ffc12f6a6ece7960ec45cf9e2e944c33eb0e7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
