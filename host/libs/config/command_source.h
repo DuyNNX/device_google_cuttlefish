@@ -18,7 +18,11 @@
 #include <utility>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <fruit/fruit.h>
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+#include <sandboxed_api/sandbox2/policy.h>
+#endif
 
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
@@ -29,6 +33,9 @@ namespace cuttlefish {
 struct MonitorCommand {
   Command command;
   bool is_critical;
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+  std::unique_ptr<sandbox2::Policy> policy;
+#endif
 
   MonitorCommand(Command command, bool is_critical = false)
       : command(std::move(command)), is_critical(is_critical) {}

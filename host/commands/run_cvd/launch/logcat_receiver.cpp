@@ -17,6 +17,11 @@
 
 #include <string>
 
+#ifdef CUTTLEFISH_HOST
+#define ABSL_LOG_CHECK_H_ /* this header fights with android-base/logging.h */
+#include "sandboxed_api/sandbox2/policy.h"
+#include "sandboxed_api/sandbox2/policybuilder.h"
+#endif
 #include <fruit/fruit.h>
 
 #include "common/libs/utils/result.h"
@@ -36,8 +41,17 @@ Result<MonitorCommand> LogcatReceiver(
   // done and the logcat_receiver crashes for some reason the VMM may get
   // SIGPIPE.
   auto log_name = instance.logcat_pipe_name();
-  return Command(LogcatReceiverBinary())
-      .AddParameter("-log_pipe_fd=", CF_EXPECT(SharedFD::Fifo(log_name, 0600)));
+  MonitorCommand cmd =
+      Command(LogcatReceiverBinary())
+          .AddParameter("-log_pipe_fd=",
+                        CF_EXPECT(SharedFD::Fifo(log_name, 0600)));
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+  cmd.policy = sandbox2::PolicyBuilder()
+                   .DangerDefaultAllowAll()
+                   .DisableNamespaces()
+                   .BuildOrDie();
+#endif
+  return cmd;
 }
 
 }  // namespace cuttlefish
