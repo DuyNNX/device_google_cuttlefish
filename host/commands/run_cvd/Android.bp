@@ -108,6 +108,13 @@ cc_binary_host {
                 "libnl",
             ],
         },
+        host_linux: {
+            static_libs: [
+                "libabsl_host",
+                "libcap",
+                "sandboxed_api_sandbox2"
+            ],
+        },
     },
     defaults: [
         "cuttlefish_host",

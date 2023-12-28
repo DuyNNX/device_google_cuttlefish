@@ -64,7 +64,14 @@ cc_library {
                 "socket2socket_proxy.cpp", // TODO(b/285989475): Find eventfd alternative
                 "vsock_connection.cpp",
             ]
-        }
+        },
+        host_linux: {
+            static_libs: [
+                "libabsl_host",
+                "libcap",
+                "sandboxed_api_sandbox2",
+            ],
+        },
     },
     defaults: ["cuttlefish_host"],
     product_available: true,

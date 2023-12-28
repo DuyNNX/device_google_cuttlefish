@@ -18,9 +18,6 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-#include <android-base/logging.h>
-#include <android-base/strings.h>
-
 #include <atomic>
 #include <cstdio>
 #include <cstring>
@@ -34,6 +31,12 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+#include <sandboxed_api/sandbox2/policy.h>
+#endif
 
 #include "common/libs/fs/shared_fd.h"
 
@@ -112,6 +115,10 @@ class SubprocessOptions {
 #ifdef __linux__
   SubprocessOptions& ExitWithParent(bool exit_with_parent) &;
   SubprocessOptions ExitWithParent(bool exit_with_parent) &&;
+#ifdef CUTTLEFISH_HOST
+  SubprocessOptions& SandboxPolicy(std::unique_ptr<sandbox2::Policy>) &;
+  SubprocessOptions SandboxPolicy(std::unique_ptr<sandbox2::Policy>) &&;
+#endif
 #endif
   // The subprocess runs as head of its own process group.
   SubprocessOptions& InGroup(bool in_group) &;

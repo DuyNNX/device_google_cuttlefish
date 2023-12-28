@@ -18,20 +18,28 @@
 #include <utility>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <fruit/fruit.h>
 
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/feature.h"
 
+// Workaround for libcuttlefish_host_config building for device but not sandbox2
+namespace sandbox2 {
+  class Policy;
+}
+
 namespace cuttlefish {
 
 struct MonitorCommand {
   Command command;
   bool is_critical;
+  std::unique_ptr<sandbox2::Policy, void(*)(sandbox2::Policy*)> policy;
 
   MonitorCommand(Command command, bool is_critical = false)
-      : command(std::move(command)), is_critical(is_critical) {}
+      : command(std::move(command)), is_critical(is_critical)
+      , policy(nullptr, [](auto p) { if (p) { LOG(FATAL) << "replace this"; }}) {}
 };
 
 class CommandSource : public virtual SetupFeature {
