@@ -150,6 +150,15 @@ SubprocessOptions SubprocessOptions::InGroup(bool in_group) && {
   return *this;
 }
 
+SubprocessOptions& SubprocessOptions::Strace(std::string s) & {
+  strace_ = std::move(s);
+  return *this;
+}
+SubprocessOptions SubprocessOptions::Strace(std::string s) && {
+  strace_ = std::move(s);
+  return *this;
+}
+
 Subprocess::Subprocess(Subprocess&& subprocess)
     : pid_(subprocess.pid_.load()),
       started_(subprocess.started_),
@@ -369,6 +378,16 @@ Command Command::AddPrerequisite(
 
 Subprocess Command::Start(SubprocessOptions options) const {
   auto cmd = ToCharPointers(command_);
+
+  if (!options.Strace().empty()) {
+    LOG(ERROR) << options.Strace();
+    cmd.insert(cmd.begin(), options.Strace().c_str());
+    cmd.insert(cmd.begin(), "-o");  // Write to separate file
+    cmd.insert(cmd.begin(), "--follow-forks");
+    cmd.insert(cmd.begin(), "--output-separately");  // Add .pid suffix
+    cmd.insert(cmd.begin(), "--daemonize");
+    cmd.insert(cmd.begin(), "/usr/bin/strace");
+  }
 
   if (!validate_redirects(redirects_, inherited_fds_)) {
     return Subprocess(-1, {});
