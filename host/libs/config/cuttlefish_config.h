@@ -935,11 +935,6 @@ class CuttlefishConfig {
   CuttlefishConfig& operator=(const CuttlefishConfig&) = delete;
 };
 
-// Vhost-user-vsock modes
-extern const char* const kVhostUserVsockModeAuto;
-extern const char* const kVhostUserVsockModeTrue;
-extern const char* const kVhostUserVsockModeFalse;
-
 // GPU modes
 extern const char* const kGpuModeAuto;
 extern const char* const kGpuModeDrmVirgl;
