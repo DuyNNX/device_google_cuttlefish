@@ -92,6 +92,9 @@ Result<void> MonitorLoop(const std::atomic_bool& running,
                          std::mutex& properties_mutex,
                          const bool restart_subprocesses,
                          std::vector<MonitorEntry>& monitored) {
+  while (1) {
+    sleep(1);
+  }
   while (running.load()) {
     int wstatus;
     pid_t pid = wait(&wstatus);

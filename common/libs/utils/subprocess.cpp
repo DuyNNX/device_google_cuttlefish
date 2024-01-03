@@ -503,6 +503,8 @@ Subprocess Command::StartSandboxed(SubprocessOptions options) const {
       return Subprocess(-1, subprocess_stopper_);
     }
     executor->set_cwd(*cwd_res);
+  } else {
+    executor->set_cwd("/");
   }
   auto& ipc = *executor->ipc();
   for (const auto& [channel, inner_fd] : redirects_) {
@@ -512,7 +514,22 @@ Subprocess Command::StartSandboxed(SubprocessOptions options) const {
     ipc.MapDupedFd(inner_fd, inner_fd);
   }
   auto sandbox = std::make_unique<sandbox2::Sandbox2>(std::move(executor), options.MoveSandboxPolicy());
-  sandbox->RunAsync();
+  bool success = sandbox->RunAsync();
+  if (options.Verbose()) { // "more verbose", and LOG(DEBUG) > LOG(VERBOSE)
+    LOG(DEBUG) << "Started (pid: " << sandbox->pid() << "): " << executable;
+    for (int i = 1; i < command_.size(); i++) {
+      LOG(DEBUG) << command_[i];
+    }
+  } else {
+    LOG(VERBOSE) << "Started (pid: " << sandbox->pid() << "): " << executable;
+    for (int i = 1; i < command_.size(); i++) {
+      LOG(VERBOSE) << command_[i];
+    }
+  }
+  if (!success) {
+    auto result = sandbox->AwaitResult().ToString();
+    LOG(ERROR) << fmt::format("Failed to run '{}': '{}'", executable, result);
+  }
   return Subprocess(sandbox->pid(), subprocess_stopper_, std::move(sandbox));
 }
 #endif
