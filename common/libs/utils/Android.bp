@@ -66,10 +66,11 @@ cc_library {
             ]
         },
         host_linux: {
+            shared_libs: ["sandboxed_api_sandbox2"],
             static_libs: [
                 "libabsl_host",
                 "libcap",
-                "sandboxed_api_sandbox2",
+                "libprotobuf-cpp-full",
             ],
         },
     },

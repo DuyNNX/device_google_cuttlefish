@@ -92,7 +92,7 @@ Result<std::pair<int, int>> GetQemuVersion(const std::string& qemu_binary) {
       cuttlefish::RunWithManagedStdio(std::move(qemu_version_cmd),
                                       &qemu_version_input,
                                       &qemu_version_output,
-                                      &qemu_version_error, options);
+                                      &qemu_version_error, std::move(options));
   CF_EXPECT(qemu_version_ret == 0,
             qemu_binary << " -version returned unexpected response "
                         << qemu_version_output << ". Stderr was "

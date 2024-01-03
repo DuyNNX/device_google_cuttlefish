@@ -20,26 +20,25 @@
 
 #include <android-base/logging.h>
 #include <fruit/fruit.h>
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+#include <sandboxed_api/sandbox2/policy.h>
+#endif
 
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/feature.h"
-
-// Workaround for libcuttlefish_host_config building for device but not sandbox2
-namespace sandbox2 {
-  class Policy;
-}
 
 namespace cuttlefish {
 
 struct MonitorCommand {
   Command command;
   bool is_critical;
-  std::unique_ptr<sandbox2::Policy, void(*)(sandbox2::Policy*)> policy;
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+  std::unique_ptr<sandbox2::Policy> policy;
+#endif
 
   MonitorCommand(Command command, bool is_critical = false)
-      : command(std::move(command)), is_critical(is_critical)
-      , policy(nullptr, [](auto p) { if (p) { LOG(FATAL) << "replace this"; }}) {}
+      : command(std::move(command)), is_critical(is_critical) {}
 };
 
 class CommandSource : public virtual SetupFeature {

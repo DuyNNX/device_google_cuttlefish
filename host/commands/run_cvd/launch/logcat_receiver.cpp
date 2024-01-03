@@ -43,16 +43,12 @@ Result<MonitorCommand> LogcatReceiver(
   auto log_name = instance.logcat_pipe_name();
   MonitorCommand cmd = Command(LogcatReceiverBinary())
       .AddParameter("-log_pipe_fd=", CF_EXPECT(SharedFD::Fifo(log_name, 0600)));
-#ifdef CUTTLEFISH_HOST
-  auto policy =
+#if defined(CUTTLEFISH_HOST) && defined(__linux__)
+  cmd.policy =
       sandbox2::PolicyBuilder()
-          .AllowDynamicStartup()
-          .AllowOpen()
-          .AllowRead()
-          .AllowWrite()
-          .BuildOrDie()
-          .release();
-  cmd.policy = std::unique_ptr<sandbox2::Policy, void(*)(sandbox2::Policy*)>(policy, [](auto p) { if(p) { delete p; }});
+          .DangerDefaultAllowAll()
+          .DisableNamespaces()
+          .BuildOrDie();
 #endif
   return cmd;
 }
