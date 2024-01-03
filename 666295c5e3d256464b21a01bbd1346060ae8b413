@@ -16,6 +16,24 @@
       "message": "can you confirm we still get coverage for hidl_lazy_test on old branches?",
       "revId": "666295c5e3d256464b21a01bbd1346060ae8b413",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e4aef1_1f0ba41b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-01-03T21:46:44Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll try to find which tests are run on old branches.",
+      "parentUuid": "d308c915_79571cfa",
+      "revId": "666295c5e3d256464b21a01bbd1346060ae8b413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
