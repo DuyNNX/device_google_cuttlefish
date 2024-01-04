@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485fa548_7aac3049",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1156740
+      },
+      "writtenOn": "2024-01-04T20:39:40Z",
+      "side": 1,
+      "message": "nit: newline seems to be unnecessary",
+      "revId": "3c5bb52d8d70ed47fdd10d4c9a5922f24e221a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
