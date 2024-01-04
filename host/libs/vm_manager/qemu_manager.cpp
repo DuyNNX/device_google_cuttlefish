@@ -489,10 +489,16 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
       }
     }
 
+<<<<<<< PATCH SET (a6cb9b Revert "statically configure GPU PCI address + simplify poli)
+    qemu_cmd.AddParameter(gpu_device, ",id=gpu0",
+                          ",xres=", display_config.width,
+                          ",yres=", display_config.height);
+=======
     qemu_cmd.AddParameter(
         gpu_device, ",id=gpu0",
         fmt::format(",addr={:0>2x}.0", VmManager::kGpuPciSlotNum),
         ",xres=", display_config.width, ",yres=", display_config.height);
+>>>>>>> BASE      (ca0e62 Don't stop loop when the early packet is coming)
   }
 
   if (!instance.console()) {
