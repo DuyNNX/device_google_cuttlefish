@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6318a2cb_69eb4438",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T23:31:48Z",
+      "side": 1,
+      "message": "This looks the same as in the header, is it also necessary here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 6
+      },
+      "revId": "a6c0a02e3c1fab6fa5e2428a95b5e272380eda4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef47e5b_fd0ddb8a",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T23:31:48Z",
+      "side": 1,
+      "message": "nit: `executable_.value_or(command_[0])`",
+      "range": {
+        "startLine": 499,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 61
+      },
+      "revId": "a6c0a02e3c1fab6fa5e2428a95b5e272380eda4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4918ddc_1f9efb44",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T23:31:48Z",
+      "side": 1,
+      "message": "in what way? and how does this help with that fight?",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 78
+      },
+      "revId": "a6c0a02e3c1fab6fa5e2428a95b5e272380eda4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72773a9d_ddde3b17",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T23:31:48Z",
+      "side": 1,
+      "message": "nit: This check seems to be repeated many times. Consider doing it once at the beginning of the file and defining something like `CUTTLEFISH_HOST_SANDBOX_ENABLED` there which can be checked against everywhere else.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "a6c0a02e3c1fab6fa5e2428a95b5e272380eda4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4b4d28_05d73654",
+        "filename": "host/commands/run_cvd/launch/logcat_receiver.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T23:31:48Z",
+      "side": 1,
+      "message": "is `\u0026\u0026 defined(__linux__)` not necessary here?",
+      "revId": "a6c0a02e3c1fab6fa5e2428a95b5e272380eda4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
