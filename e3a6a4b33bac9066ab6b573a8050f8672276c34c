@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25850d38_0db53d27",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T22:11:48Z",
+      "side": 1,
+      "message": "left over from debugging?",
+      "range": {
+        "startLine": 383,
+        "startChar": 3,
+        "endLine": 383,
+        "endChar": 35
+      },
+      "revId": "e3a6a4b33bac9066ab6b573a8050f8672276c34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1775f612_e9f8601b",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T22:11:48Z",
+      "side": 1,
+      "message": "nit:\n```\ncmd.insert(cmd.begin(), {\n    \"/usr/bin/strace\",\n    \"--daemonize\",\n    \"--output-separately\",\n    \"--follow-forks\",\n    \"-o\", options.Strace().c_str()\n    });\n```\nI think it\u0027s easier to read in that order.",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 47
+      },
+      "revId": "e3a6a4b33bac9066ab6b573a8050f8672276c34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d0c7b0_14d343a3",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T22:11:48Z",
+      "side": 1,
+      "message": "please add a comment explaining the parameter is the filename for the `strace` output or name the parameter something like `strace_output_path`.",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "e3a6a4b33bac9066ab6b573a8050f8672276c34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1700e1d6_045b91e5",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T22:11:48Z",
+      "side": 1,
+      "message": "nit: accessor functions in lowercase",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "e3a6a4b33bac9066ab6b573a8050f8672276c34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3237109d_adf228e9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T22:11:48Z",
+      "side": 1,
+      "message": "nit: The end result of running this code when the flag is empty is the same as not running it, so you could skip the check for empty string.",
+      "revId": "e3a6a4b33bac9066ab6b573a8050f8672276c34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875a0b85_56d080e8",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-04T22:11:48Z",
+      "side": 1,
+      "message": "nit: accidentally leftover?",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "e3a6a4b33bac9066ab6b573a8050f8672276c34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
