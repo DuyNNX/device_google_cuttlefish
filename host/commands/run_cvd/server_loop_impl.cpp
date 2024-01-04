@@ -95,6 +95,11 @@ Result<void> ServerLoopImpl::Run() {
                                  channel_to_secure_env);
 
   CF_EXPECT(process_monitor.StartAndMonitorProcesses());
+  if (!config_.snapshot_path().empty()) {
+    auto eventfd = instance_.restore_evt_fd();
+    CF_EXPECT(eventfd->IsOpen(), eventfd->StrError());
+    CF_EXPECT(eventfd->EventfdWrite(1) == 0, eventfd->StrError());
+  }
   device_status_ = DeviceStatus::kActive;
 
   while (true) {

@@ -28,6 +28,7 @@
 
 #include <fmt/ostream.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/config/config_constants.h"
@@ -285,6 +286,9 @@ class CuttlefishConfig {
     std::string id_;
     friend InstanceSpecific CuttlefishConfig::ForInstance(int num) const;
     friend std::vector<InstanceSpecific> CuttlefishConfig::Instances() const;
+    SharedFD restore_evt_fd_;
+
+    InstanceSpecific() : restore_evt_fd_(SharedFD::Event()) {}
 
     InstanceSpecific(const CuttlefishConfig* config, const std::string& id)
         : config_(config), id_(id) {}
@@ -388,6 +392,8 @@ class CuttlefishConfig {
     std::string gnss_pipe_prefix() const;
     std::string gnss_in_pipe_name() const;
     std::string gnss_out_pipe_name() const;
+
+    SharedFD restore_evt_fd() const;
 
     std::string logcat_pipe_name() const;
 
