@@ -28,6 +28,7 @@
 
 #include <fmt/ostream.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/config/config_constants.h"
@@ -59,6 +60,7 @@ Result<ExternalNetworkMode> ParseExternalNetworkMode(std::string_view);
 // Holds the configuration of the cuttlefish instances.
 class CuttlefishConfig {
  public:
+  SharedFD restore_evt_fd_;
   static const CuttlefishConfig* Get();
   static std::unique_ptr<const CuttlefishConfig> GetFromFile(
       const std::string& path);
@@ -264,6 +266,8 @@ class CuttlefishConfig {
   void set_snapshot_path(const std::string& snapshot_path);
 
   bool IsCrosvm() const;
+
+  SharedFD restore_evt_fd() const;
 
   class InstanceSpecific;
   class MutableInstanceSpecific;

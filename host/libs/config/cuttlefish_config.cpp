@@ -592,7 +592,8 @@ CuttlefishConfig::GetFromFile(const std::string& path) {
   return FileExists(real_file_path);
 }
 
-CuttlefishConfig::CuttlefishConfig() : dictionary_(new Json::Value()) {}
+CuttlefishConfig::CuttlefishConfig()
+    : restore_evt_fd_(SharedFD::Event()), dictionary_(new Json::Value()) {}
 // Can't use '= default' on the header because the compiler complains of
 // Json::Value being an incomplete type
 CuttlefishConfig::~CuttlefishConfig() = default;
@@ -780,6 +781,11 @@ std::vector<std::string> CuttlefishConfig::environment_dirs() const {
   result.push_back(environment.environment_uds_dir());
 
   return result;
+}
+
+SharedFD CuttlefishConfig::restore_evt_fd() const {
+  LOG(INFO) << "Creating new restore event fd";
+  return restore_evt_fd_;
 }
 
 }  // namespace cuttlefish
