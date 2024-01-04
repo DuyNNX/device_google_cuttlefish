@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b145fce2_cc1c8da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-04T18:40:07Z",
+      "side": 1,
+      "message": "can you try https://r.android.com/2896520 instead of reverting this?",
+      "revId": "36c6e0fd6201d82685354847f57eccd7c68b1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
