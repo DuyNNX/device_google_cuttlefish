@@ -54,12 +54,15 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     // child process dies.
     write_end->Close();
     RunnerExitCodes exit_code;
-    // Temporary solution for restore. Restore does not print out the boot
-    // successful message, and as such READ would indefinitely block. Instead,
-    // exit the process early to have it running in the background until a
-    // proper solution is implemented. This is needed to keep the daemon
-    // behavior while restoring. Tracking actual fix in b/309006171
     if (!config.snapshot_path().empty()) {
+      auto eventfd = instance.restore_evt_fd();
+      if (!eventfd->IsOpen()) {
+        LOG(ERROR) << "The boot state machine's background thread is unable to "
+                      "receive notifications so it can't exit after restore";
+        return {};
+      }
+      eventfd_t evt;
+      (void)eventfd->EventfdRead(&evt);
       exit_code = RunnerExitCodes::kSuccess;
       std::exit(exit_code);
     }
