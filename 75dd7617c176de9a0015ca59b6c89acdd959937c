@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65b7b92_38d0e2cd",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-05T21:13:05Z",
+      "side": 1,
+      "message": "The regex syntax at the end of the path isn\u0027t an issue though?\n\nFrom [Implementing SELinux](https://source.android.com/docs/security/features/selinux/implement#context-files) it looks like the intended distinction is for `file_contexts` to apply to filesystems with extended attributes (so the security attributes are persistent, I assume?). That gives the impression this change is making us win a race more often rather than fixing a race.\n\nSince the leading regex is removed anyway, what do you think of moving this back to `genfs_contexts`? It looks like the [`genfscon` statement](https://selinuxproject.org/page/FileStatements#genfscon) can actually be applied at the directory level, so that could theoretically cover the entire device space if it is recursive.",
+      "range": {
+        "startLine": 82,
+        "startChar": 101,
+        "endLine": 82,
+        "endChar": 107
+      },
+      "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
