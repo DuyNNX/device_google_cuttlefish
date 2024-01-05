@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb5c2c9_6208fc9a",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-05T21:15:37Z",
+      "side": 1,
+      "message": "nit: removing the parameter here would also work instead of the `(void)client` line below.",
+      "range": {
+        "startLine": 1263,
+        "startChar": 65,
+        "endLine": 1263,
+        "endChar": 71
+      },
+      "revId": "d61d4a9e4882dc21c78d2ad6668872ceccb67489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
