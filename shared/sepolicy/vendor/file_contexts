@@ -76,13 +76,20 @@
 
 # virtio-gpu
 # VMM is configured to always assign the GPU to PCI address 00:02.0 (if present).
+# WARNING: Can't use a regex to generalize over the PCI bus paths, it causes a timeout in the emulated riscv64 workflows.
 # LINT.IfChange(virtio_gpu_pci_address)
-/sys/devices/(.*/)?pci0000:00/0000:00:02.0/device(/.*)?           u:object_r:sysfs_gpu:s0
-/sys/devices/(.*/)?pci0000:00/0000:00:02.0/subsystem_device(/.*)? u:object_r:sysfs_gpu:s0
-/sys/devices/(.*/)?pci0000:00/0000:00:02.0/subsystem_vendor(/.*)? u:object_r:sysfs_gpu:s0
-/sys/devices/(.*/)?pci0000:00/0000:00:02.0/uevent(/.*)?           u:object_r:sysfs_gpu:s0
-/sys/devices/(.*/)?pci0000:00/0000:00:02.0/vendor(/.*)?           u:object_r:sysfs_gpu:s0
+# crosvm and qemu (x86)
+/sys/devices/pci0000:00/0000:00:0000:00:02.0/(device|subsystem_device|subsystem_vendor|uevent|vendor)(/.*)? u:object_r:sysfs_gpu:s0
+# crosvm (arm64)
+/sys/devices/platform/10000.pci/pci0000:00/0000:00:0000:00:02.0/(device|subsystem_device|subsystem_vendor|uevent|vendor)(/.*)? u:object_r:sysfs_gpu:s0
+# qemu (arm64)
+/sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:0000:00:02.0/(device|subsystem_device|subsystem_vendor|uevent|vendor)(/.*)? u:object_r:sysfs_gpu:s0
+# qemu (arm)
+/sys/devices/platform/3f000000.pcie/pci0000:00/0000:00:0000:00:02.0/(device|subsystem_device|subsystem_vendor|uevent|vendor)(/.*)? u:object_r:sysfs_gpu:s0
+# qemu (riscv64)
+/sys/devices/platform/soc/30000000.pci/pci0000:00/0000:00:0000:00:02.0/(device|subsystem_device|subsystem_vendor|uevent|vendor)(/.*)? u:object_r:sysfs_gpu:s0
 # LINT.ThenChange(../../../host/libs/vm_manager/vm_manager.h:virtio_gpu_pci_address)
+
 
 #############################
 # Vendor files
