@@ -613,6 +613,7 @@ bool CuttlefishConfig::LoadFromFile(const char* file) {
     LOG(ERROR) << "Could not read config file " << file << ": " << errorMessage;
     return false;
   }
+  LOG(INFO) << "LOAD FROM FILE CONFIG: " << *dictionary_;
   return true;
 }
 bool CuttlefishConfig::SaveToFile(const std::string& file) const {
