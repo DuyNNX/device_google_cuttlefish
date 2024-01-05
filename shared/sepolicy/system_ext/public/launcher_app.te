@@ -1,0 +1,2 @@
+# contents in public folder are the same as global variable. It is accessible from everywhere.
+type launcher_app, domain;

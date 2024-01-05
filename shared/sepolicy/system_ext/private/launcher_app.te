@@ -1,0 +1,6 @@
+# These 2 lines are default permissions for apps:
+app_domain(launcher_app)
+#allow launcher_app app_api_service:service_manager find;
+
+# remove this line after you finish cleaning up avc errors.
+permissive launcher_app;
