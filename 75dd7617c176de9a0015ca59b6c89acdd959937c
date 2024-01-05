@@ -22,6 +22,30 @@
       },
       "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2556dab5_bc6becc5",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-05T22:47:05Z",
+      "side": 1,
+      "message": "Are you thinking `genfs_contexts` is more efficient than `file_contexts`, so we should always prefer it when possible?\n\n\u003e The regex syntax at the end of the path isn\u0027t an issue though?\n\nDoesn\u0027t seem to be in my experimentation. When it uses a wildcard early in the path, maybe it wastes more CPU when unrelated parts of the sysfs tree are accessed. I\u0027m curious to dig into the code, but should probably unbreak riscv first.\n\nI\u0027m OK changing back to genfs_contexts",
+      "parentUuid": "e65b7b92_38d0e2cd",
+      "range": {
+        "startLine": 82,
+        "startChar": 101,
+        "endLine": 82,
+        "endChar": 107
+      },
+      "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
