@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d74f307_9aaf2622",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1070933
+      },
+      "writtenOn": "2024-01-05T07:35:25Z",
+      "side": 1,
+      "message": "I agree with you that sysfs_gpu granting to a non-gpu device file while we using --gpu_mode\u003dnone, it\u0027s another issue won\u0027t break risc-v boot.\nIt looks like the problem caused by new sysfs_gpu granting rule take more time(risc-v guest run on x86_64 host) to match path and it results somewhere timeout in risc-v boot process.",
+      "parentUuid": "2ee76eec_70637d40",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "36c6e0fd6201d82685354847f57eccd7c68b1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b145fce2_cc1c8da0",
