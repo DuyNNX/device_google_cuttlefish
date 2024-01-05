@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "786849a3_16fb78f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-05T20:35:24Z",
+      "side": 1,
+      "message": "Hmm, yeah, it does seem that the path matching is too slow. Can you try https://r.android.com/2899827",
+      "parentUuid": "3d74f307_9aaf2622",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "36c6e0fd6201d82685354847f57eccd7c68b1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b145fce2_cc1c8da0",
