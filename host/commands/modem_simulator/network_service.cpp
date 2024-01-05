@@ -112,6 +112,10 @@ std::vector<CommandHandler> NetworkService::InitializeCommandHandlers() {
                      [this](const Client& client, std::string& cmd) {
                        this->HandleIdentifierDisclosure(client, cmd);
                      }),
+      CommandHandler("+UPDATESECURITYALGORITHM",
+                     [this](const Client& client, std::string& cmd) {
+                       this->HandleSecurityAlgorithmUpdate(client, cmd);
+                     }),
   };
   return (command_handlers);
 }
@@ -1250,9 +1254,16 @@ void NetworkService::HandleReceiveRemoteSignal(const Client& client,
 }
 
 void NetworkService::HandleIdentifierDisclosure(const Client& client,
-                                                std::string& command) {
+                                                const std::string& command) {
   (void)client;
   LOG(INFO) << "Handling disclosure event: " << command;
+  SendUnsolicitedCommand(command.substr(2));
+}
+
+void NetworkService::HandleSecurityAlgorithmUpdate(const Client& client,
+                                                   const std::string& command) {
+  (void)client;
+  LOG(INFO) << "Handling security algorithm update event: " << command;
   SendUnsolicitedCommand(command.substr(2));
 }
 
