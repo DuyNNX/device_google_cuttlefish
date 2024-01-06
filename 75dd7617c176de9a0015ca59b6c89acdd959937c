@@ -94,6 +94,30 @@
       },
       "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd5fb27_8c4944fc",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-06T00:22:36Z",
+      "side": 1,
+      "message": "I see. Seems like a bug if android\u0027s init doesn\u0027t wait for `file_contexts` processing to complete before doing work that depends on it though.",
+      "parentUuid": "1633d1f1_7bda10ba",
+      "range": {
+        "startLine": 82,
+        "startChar": 101,
+        "endLine": 82,
+        "endChar": 107
+      },
+      "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
