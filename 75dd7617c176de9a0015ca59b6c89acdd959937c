@@ -70,6 +70,30 @@
       },
       "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1633d1f1_7bda10ba",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-06T00:10:32Z",
+      "side": 1,
+      "message": "It\u0027s more of an ordering issue than an efficiency issue. The description of [`selinux: enable genfscon labeling for sysfs and pstore files `](https://lore.kernel.org/all/2889285.RovfmeTSFv@sifl/T/) implies to me that the `genfscon` options are applied atomically at mount time, specifically\n\n\u003e The advantages of this approach are that the labels are assigned as soon as the dentry is first instantiated and userspace does not need to walk the sysfs or pstore tree and set the labels on each boot.\n\nI assume \"walking the tree\" is what happens with `file_contexts`. So we create an ordering where the files are always labeled correctly before being accessed, as opposed to winning a race on efficiency.",
+      "parentUuid": "12522182_f6822c57",
+      "range": {
+        "startLine": 82,
+        "startChar": 101,
+        "endLine": 82,
+        "endChar": 107
+      },
+      "revId": "75dd7617c176de9a0015ca59b6c89acdd959937c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
