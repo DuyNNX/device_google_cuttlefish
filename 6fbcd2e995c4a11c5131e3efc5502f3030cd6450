@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af94f52_b47b973d",
+        "filename": "host/cvd_test_configs/local_tests/local_bootconfig.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-01-08T15:46:05Z",
+      "side": 1,
+      "message": "I filed b/319097411 to open more discussion here. Might be better to do as follow up as getting this CL through would help unblock some other priorities in the meantime. LMK thoughts! Thanks.",
+      "parentUuid": "4e6283cd_e5201f7b",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "6fbcd2e995c4a11c5131e3efc5502f3030cd6450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df9138b4_632d87e7",
