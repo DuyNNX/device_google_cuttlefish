@@ -1,5 +1,138 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17e1d32_02165eaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-01-08T05:46:07Z",
+      "side": 1,
+      "message": "though",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "8e5525dd24e2613950909d2e67edfe4048b63aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e2dbaa_b30d4b76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-01-08T05:46:07Z",
+      "side": 1,
+      "message": "It hangs sometimes",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "8e5525dd24e2613950909d2e67edfe4048b63aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11f7495_9b73b1dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-01-08T05:46:07Z",
+      "side": 1,
+      "message": "further breakages? plural at least.",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "8e5525dd24e2613950909d2e67edfe4048b63aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "252dc7b1_897ad435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-01-08T05:46:07Z",
+      "side": 1,
+      "message": "sorry -- I forgot to publish this review. Feel free to ignore if irrelevant.",
+      "revId": "8e5525dd24e2613950909d2e67edfe4048b63aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f4564a_fee5bb19",
+        "filename": "host/commands/tombstone_receiver/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-01-08T05:46:07Z",
+      "side": 1,
+      "message": "Minor question. You may ignore: Is it OK to hardcode value here? We may want to change this via config/cmdline on slower machines.",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "8e5525dd24e2613950909d2e67edfe4048b63aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab27ce2_5f5a0cfc",
+        "filename": "host/commands/tombstone_receiver/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-01-08T05:46:07Z",
+      "side": 1,
+      "message": "Question: What is this for?",
+      "range": {
+        "startLine": 120,
+        "startChar": 54,
+        "endLine": 120,
+        "endChar": 57
+      },
+      "revId": "8e5525dd24e2613950909d2e67edfe4048b63aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
