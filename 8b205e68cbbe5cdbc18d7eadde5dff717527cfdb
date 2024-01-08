@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fd1e6d_032c18e2",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-01-08T15:34:44Z",
+      "side": 1,
+      "message": "Looks like it\u0027s been merged.",
+      "parentUuid": "1b70cc5c_b0931b24",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609fb5e0_4d0d9e16",
