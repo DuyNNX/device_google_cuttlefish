@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49376fa7_1a1eaa80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-08T19:01:43Z",
+      "side": 1,
+      "message": "sorry, could have sworn i tested it manually and also it is surprising the CI didn\u0027t complain",
+      "revId": "7cbaad00a405446cc30c6df32778121838601e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
