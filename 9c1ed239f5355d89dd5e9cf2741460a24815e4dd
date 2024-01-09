@@ -34,6 +34,24 @@
       "parentUuid": "ad25b1e7_573e04d3",
       "revId": "9c1ed239f5355d89dd5e9cf2741460a24815e4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacda5e5_e312d844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2024-01-09T19:36:34Z",
+      "side": 1,
+      "message": "There are still some issues related to lock files after this fix.\n\n\nhttps://android-build.corp.google.com/builds/abtd/run/L93500030001170096\n\n```\n\n2024-01-09 19:19:23,594 |INFO| ssh:119| Running command \"exec /usr/bin/ssh -i /home/shell/.ssh/id_rsa_rockpi -o LogLevel\u003dERROR -o ControlPath\u003dnone -o UserKnownHostsFile\u003d/dev/null -o StrictHostKeyChecking\u003dno -l vsoc-53 10.0.16.71 -t \u0027HOME\u003d$HOME/acloud_cf_53 acloud_cf_53/bin/launch_cvd -daemon -config\u003dphone --base-instance-num\u003d53 -cpus 4 -memory_mb\u003d4096 -undefok\u003dreport_anonymous_usage_stats,config -report_anonymous_usage_stats\u003dy\u0027\"\n3. main.cc:142 | CvdMain | \n2. client.h:67 | HandleCommand | \n1. client.cpp:362 | HandleCommand | \n | device/google/cuttlefish/host/commands/cvd/client.cpp:445\n v Result\u003cvoid\u003e cuttlefish::CvdClient::CheckStatus(const cvd::Status \u0026, const std::string \u0026)\nReceived error response for \"HandleCommand\"\n*** End of Client Stack Trace ***\n\n\u001b[0;33m7\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4mserver.cc\u001b[0m:\u001b[0;33m435\u001b[0m | \u001b[0;36mHandleRequest\u001b[0m | \n\u001b[0;33m6\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4mstart.cpp\u001b[0m:\u001b[0;33m651\u001b[0m | \u001b[0;36mHandle\u001b[0m | \n\u001b[0;33m5\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4mstart.cpp\u001b[0m:\u001b[0;33m417\u001b[0m | \u001b[0;36mGetGroupCreationInfo\u001b[0m | \n\u001b[0;33m4\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4minstance_manager.cpp\u001b[0m:\u001b[0;33m105\u001b[0m | \u001b[0;36mAnalyze\u001b[0m | \n\u001b[0;33m3\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4mcreation_analyzer.cpp\u001b[0m:\u001b[0;33m61\u001b[0m | \u001b[0;36mAnalyze\u001b[0m | \n\u001b[0;33m2\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4mcreation_analyzer.cpp\u001b[0m:\u001b[0;33m303\u001b[0m | \u001b[0;36mAnalyze\u001b[0m | \n\u001b[0;33m1\u001b[0m. \u001b[0;31m\u001b[0m\u001b[0;4mcreation_analyzer.cpp\u001b[0m:\u001b[0;33m228\u001b[0m | \u001b[0;36mAnalyzeInstanceIds\u001b[0m | \n\u001b[0;31m | \u001b[0m\u001b[0;4mdevice/google/cuttlefish/host/commands/cvd/selector/creation_analyzer.cpp\u001b[0m:\u001b[0;33m136\u001b[0;33m\n\u001b[0;31m | \u001b[0m\u001b[0;36mResult\u003cstd::vector\u003cPerInstanceInfo\u003e\u003e cuttlefish::selector::CreationAnalyzer::AnalyzeInstanceIdsInternal(const std::vector\u003cunsigned int\u003e \u0026)\u001b[0m\n\u001b[0;31m v \u001b[0mCF_EXPECT(Contains(id_to_lockfile_map, id))\n\u001b[0;31m\u001b[0m\u001b[0;1;31mInstance ID 53 lock file can\u0027t be locked.\u001b[0m\n*** End of Server Stack Trace/Error ***\n\n    If the error above is unclear, please copy the text into an issue at:\n```",
+      "parentUuid": "373fb6c6_a497b33d",
+      "revId": "9c1ed239f5355d89dd5e9cf2741460a24815e4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
