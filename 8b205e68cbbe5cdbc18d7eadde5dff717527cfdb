@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba66a60f_605f395b",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-09T01:16:11Z",
+      "side": 1,
+      "message": "`CF_DEFAULTS_VHOST_USER_VSOCK` is now defined as [`kVhostUserVsockModeAuto`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d48;drc\u003db389cec16ae25130c71f8fcd42c7cfef12065bef), which is a `const char*`. In the `if (CF_DEFAULTS_VHOST_USER_VSOCK)` statement it will cast to a `bool` and always be `true` for being non-`nullptr`.\n\nThe flag value `\"auto\"` is used to enter some code to [dynamically decide what behavior to use](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2874898/2/host/commands/assemble_cvd/flags.cc) based on host and guest architecture.\n\nEither way, I don\u0027t believe it satisfies the original request of\n\n\u003e This will have to be conditionally enabled if the target is related to the project this has been requested for.\n\nMy understanding is the goal is to enable this specifically for the SDV target, but that implies creating some conditional logic actually related to what target it is.",
+      "parentUuid": "b7fd1e6d_032c18e2",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609fb5e0_4d0d9e16",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 2
