@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f447b6_3c4b3d7c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-09T23:33:25Z",
+      "side": 1,
+      "message": "nit: This can be written as `res_vhost_user_vsock.value_or(\"\") \u003d\u003d \"true\"`",
+      "range": {
+        "startLine": 636,
+        "startChar": 8,
+        "endLine": 636,
+        "endChar": 76
+      },
+      "revId": "eb91dd2148a6210017ff036075c00b66da8a7e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2685ab84_6a422129",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-09T23:33:25Z",
+      "side": 1,
+      "message": "Can this be within the `\u003d\u003d kVhostUserVsockModeAuto` condition so the user still has the capability to override it if desired?",
+      "range": {
+        "startLine": 1304,
+        "startChar": 4,
+        "endLine": 1306,
+        "endChar": 5
+      },
+      "revId": "eb91dd2148a6210017ff036075c00b66da8a7e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
