@@ -16,6 +16,24 @@
       "message": "Please review the following run, which include this cl.\n\nhttps://atp.googleplex.com/test_runs/370495855",
       "revId": "9c1ed239f5355d89dd5e9cf2741460a24815e4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373fb6c6_a497b33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-09T18:15:40Z",
+      "side": 1,
+      "message": "Sorry about the failures. There was a missing `continue` line.",
+      "parentUuid": "ad25b1e7_573e04d3",
+      "revId": "9c1ed239f5355d89dd5e9cf2741460a24815e4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
