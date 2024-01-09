@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29506562_43ae92c5",
+        "filename": "host/commands/cvd/server_command/load_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-01-09T21:31:01Z",
+      "side": 1,
+      "message": "Great catch here, Cody (yet again). I had tested after the merge and the test case erroneously succeeded for the exact reason you mentioned.\n\nBased on our chat I re-implemented the guest config flag instead. I tested both positive and negative cases as well and verified that the flag indeed toggles the vsock service properly.\n\nPTAL and let me know any issues at all.",
+      "parentUuid": "ba66a60f_605f395b",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8b205e68cbbe5cdbc18d7eadde5dff717527cfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609fb5e0_4d0d9e16",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 2
