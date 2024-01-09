@@ -70,6 +70,24 @@
       "parentUuid": "bacda5e5_e312d844",
       "revId": "9c1ed239f5355d89dd5e9cf2741460a24815e4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b4ed64_e9f83cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2024-01-09T21:24:13Z",
+      "side": 1,
+      "message": "I think the \u0027original problem\u0027 you referred to is actually a new problem as well. Additionally, the test runner invokes the `stop_cvd` during test teardown, and attempts to call it again before launching a new instance. I\u0027m curious if `stop_cvd` is effectively terminating the processes as it used to.\n\nhttps://b.corp.google.com/issues/293813655 Could you please check the log to confirm this? It\u0027s okay to address the fix in the follow-up. Thanks!",
+      "parentUuid": "b692cfef_253ed78e",
+      "revId": "9c1ed239f5355d89dd5e9cf2741460a24815e4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
