@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5964d563_189a6303",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-10T23:25:50Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "67f23ac1bc678d5456f0b72190cc955c25357cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139689fc_138efcce",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-10T23:25:50Z",
+      "side": 1,
+      "message": "This should also remove the lock file.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "revId": "67f23ac1bc678d5456f0b72190cc955c25357cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
