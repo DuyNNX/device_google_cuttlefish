@@ -293,6 +293,11 @@ Result<std::optional<InstanceLockFile>> InstanceManager::TryAcquireLock(
   return CF_EXPECT(lock_manager_.TryAcquireLock(instance_num));
 }
 
+Result<void> InstanceManager::RemoveLockFile(int instance_num) {
+  std::lock_guard lock(instance_db_mutex_);
+  return lock_manager_.RemoveLockFile(instance_num);
+}
+
 Result<std::vector<InstanceManager::LocalInstanceGroup>>
 InstanceManager::FindGroups(const uid_t uid, const Query& query) const {
   return CF_EXPECT(FindGroups(uid, Queries{query}));
