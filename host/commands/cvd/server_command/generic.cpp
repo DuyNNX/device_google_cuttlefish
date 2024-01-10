@@ -226,13 +226,12 @@ Result<cvd::Response> CvdGenericCommandHandler::Handle(
       return;
     }
     for (const auto& instance : group_ptr->Instances()) {
-      auto lock = instance_manager_.TryAcquireLock(instance->InstanceId());
-      if (lock.ok() && (*lock)) {
-        (*lock)->Status(InUseState::kNotInUse);
-        continue;
+      auto lock = instance_manager_.RemoveLockFile(instance->InstanceId());
+      if (!lock.ok()) {
+        LOG(ERROR) << "Deleting instance Lock file for ID #"
+                   << instance->InstanceId()
+                   << " failed: " << lock.error().Message();
       }
-      LOG(ERROR) << "InstanceLockFileManager failed to acquire lock for #"
-                 << instance->InstanceId();
     }
   });
 
