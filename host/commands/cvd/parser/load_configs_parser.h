@@ -53,6 +53,7 @@ struct LoadFlags {
   std::string config_path;
   std::string credential_source;
   std::string base_dir;
+  bool dry_run = false;
 };
 
 Result<LoadFlags> GetFlags(std::vector<std::string>& args,

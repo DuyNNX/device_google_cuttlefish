@@ -70,9 +70,13 @@ class LoadConfigsCommand : public CvdServerHandler {
     CF_EXPECT(!interrupted_, "Interrupted");
     CF_EXPECT(CF_EXPECT(CanHandle(request)));
 
-    auto commands = CF_EXPECT(CreateCommandSequence(request));
+    auto args = ParseInvocation(request.Message()).arguments;
+    auto working_directory =
+        request.Message().command_request().working_directory();
+    const LoadFlags flags = CF_EXPECT(GetFlags(args, working_directory));
+    auto commands = CF_EXPECT(CreateCommandSequence(request, flags));
     interrupt_lock.unlock();
-    CF_EXPECT(executor_.Execute(commands, request.Err()));
+    CF_EXPECT(executor_.Execute(commands, request.Err(), flags.dry_run));
 
     cvd::Response response;
     response.mutable_command_response();
@@ -97,11 +101,7 @@ class LoadConfigsCommand : public CvdServerHandler {
   }
 
   Result<std::vector<RequestWithStdio>> CreateCommandSequence(
-      const RequestWithStdio& request) {
-    auto args = ParseInvocation(request.Message()).arguments;
-    auto working_directory =
-        request.Message().command_request().working_directory();
-    const LoadFlags flags = CF_EXPECT(GetFlags(args, working_directory));
+      const RequestWithStdio& request, const LoadFlags& flags) {
     auto cvd_flags = CF_EXPECT(GetCvdFlags(flags));
 
     std::vector<cvd::Request> req_protos;

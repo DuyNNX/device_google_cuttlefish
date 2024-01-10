@@ -163,6 +163,9 @@ std::vector<Flag> GetFlagsVector(LoadFlags& load_flags) {
   flags.emplace_back(GflagsCompatFlagOverride("override", load_flags.overrides)
                          .Help("Use --override=<config_identifier>:<new_value> "
                                "to override config values"));
+  flags.emplace_back(GflagsCompatFlag("dry_run", load_flags.dry_run)
+                         .Help("Generates the subcommands to invoke from the "
+                               "given config, but does NOT execute them."));
   return flags;
 }
 
