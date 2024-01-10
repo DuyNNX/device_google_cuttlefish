@@ -16,6 +16,24 @@
       "message": "Can you put the location of the test for \"no new HIDL HALs\" in the commit message?",
       "revId": "38a439c79f411899481d1e711afbda80feb43753",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7cba22_89ca783d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-01-10T19:24:06Z",
+      "side": 1,
+      "message": "It\u0027s a build-time check in system/tools/hidl which has been there for years",
+      "parentUuid": "59cee652_4fa6ead3",
+      "revId": "38a439c79f411899481d1e711afbda80feb43753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
