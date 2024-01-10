@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07a359a_8e7447ab",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-01-10T16:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f447b6_3c4b3d7c",
+      "range": {
+        "startLine": 636,
+        "startChar": 8,
+        "endLine": 636,
+        "endChar": 76
+      },
+      "revId": "eb91dd2148a6210017ff036075c00b66da8a7e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2685ab84_6a422129",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-09T23:33:25Z",
       "side": 1,
       "message": "Can this be within the `\u003d\u003d kVhostUserVsockModeAuto` condition so the user still has the capability to override it if desired?",
+      "range": {
+        "startLine": 1304,
+        "startChar": 4,
+        "endLine": 1306,
+        "endChar": 5
+      },
+      "revId": "eb91dd2148a6210017ff036075c00b66da8a7e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0184ebe8_589e8f24",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-01-10T16:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2685ab84_6a422129",
       "range": {
         "startLine": 1304,
         "startChar": 4,
