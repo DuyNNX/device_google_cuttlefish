@@ -16,6 +16,24 @@
       "message": "@jeongik@google.com Could you review this? It\u0027s a simple change just for leaving a log.",
       "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5895c7_7e672de4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-11T01:22:02Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "2adb9ee9_02619430",
+      "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
