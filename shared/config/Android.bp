@@ -96,17 +96,46 @@ prebuilt_etc_host {
     sub_dir: "cvd_config",
 }
 
+soong_config_module_type {
+    name: "wpa_supplicant_conf",
+    module_type: "filegroup",
+    config_namespace: "wpa_supplicant_config",
+    value_variables: [
+        "wpa_supplicant_overlay_conf_file",
+        "p2p_supplicant_conf_file",
+    ],
+    properties: ["srcs"],
+}
+
+wpa_supplicant_conf {
+    name: "local_wpa_supplicant_overlay_conf",
+    soong_config_variables: {
+        wpa_supplicant_overlay_conf_file: {
+            srcs: ["%s"],
+        }
+    },
+}
+
 prebuilt_etc {
     name: "wpa_supplicant_overlay.conf.cf",
-    src: "wpa_supplicant_overlay.conf",
+    src: ":local_wpa_supplicant_overlay_conf",
     filename_from_src: true,
     relative_install_path: "wifi",
     installable: false,
 }
 
+wpa_supplicant_conf {
+    name: "local_p2p_supplicant_conf",
+    soong_config_variables: {
+        p2p_supplicant_conf_file: {
+            srcs: ["%s"],
+        }
+    },
+}
+
 prebuilt_etc {
     name: "p2p_supplicant.conf.cf",
-    src: "p2p_supplicant.conf",
+    src: ":local_p2p_supplicant_conf",
     filename_from_src: true,
     relative_install_path: "wifi",
     installable: false,
