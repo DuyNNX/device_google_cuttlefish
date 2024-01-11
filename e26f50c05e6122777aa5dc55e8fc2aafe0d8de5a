@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1240da96_31e9ec20",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-11T19:05:30Z",
+      "side": 1,
+      "message": "Thank you for the review! Done.",
+      "parentUuid": "2daf7901_c27b69df",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 43
+      },
+      "revId": "e26f50c05e6122777aa5dc55e8fc2aafe0d8de5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bdc83d3_c6b46923",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-10T23:08:07Z",
       "side": 1,
       "message": "Does this need to go through `instance_manager_`, or could it interact with `InstanceLockFileManager` directly?",
+      "range": {
+        "startLine": 229,
+        "startChar": 18,
+        "endLine": 229,
+        "endChar": 50
+      },
+      "revId": "e26f50c05e6122777aa5dc55e8fc2aafe0d8de5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8eba7f_52fb1267",
+        "filename": "host/commands/cvd/server_command/generic.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-11T19:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bdc83d3_c6b46923",
       "range": {
         "startLine": 229,
         "startChar": 18,
