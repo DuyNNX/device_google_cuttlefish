@@ -43,6 +43,8 @@ namespace {
 // process waits for boot events to come through the pipe and exits accordingly.
 SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
+  auto restore_pipe_name = instance.restore_pipe_name();
+  auto restore_read_end = SharedFD::Fifo(restore_pipe_name.c_str(), 0600);
   SharedFD read_end, write_end;
   if (!SharedFD::Pipe(&read_end, &write_end)) {
     LOG(ERROR) << "Unable to create pipe";
@@ -54,12 +56,21 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     // child process dies.
     write_end->Close();
     RunnerExitCodes exit_code;
-    // Temporary solution for restore. Restore does not print out the boot
-    // successful message, and as such READ would indefinitely block. Instead,
-    // exit the process early to have it running in the background until a
-    // proper solution is implemented. This is needed to keep the daemon
-    // behavior while restoring. Tracking actual fix in b/309006171
     if (!config.snapshot_path().empty()) {
+      if (!restore_read_end->IsOpen()) {
+        LOG(ERROR) << "Error opening restore pipe: "
+                   << restore_read_end->StrError();
+        std::exit(RunnerExitCodes::kDaemonizationError);
+      }
+      // Try to read from restore pipe. IF successfully reads, that means logcat
+      // has started, and the VM has resumed. Exit the thread.
+      char buff[1024];
+      auto read = restore_read_end->Read(buff, sizeof(buff));
+      if (read <= 0) {
+        LOG(ERROR) << "Could not read restore pipe: "
+                   << restore_read_end->StrError();
+        std::exit(RunnerExitCodes::kDaemonizationError);
+      }
       exit_code = RunnerExitCodes::kSuccess;
       std::exit(exit_code);
     }
