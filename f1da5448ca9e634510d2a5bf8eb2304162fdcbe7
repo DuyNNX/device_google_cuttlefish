@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7284a2_94f07d41",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-11T01:51:13Z",
+      "side": 1,
+      "message": "Do any callers need to be updated now that this is async?\n\nI only found [one caller](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/html_client/js/cf_webrtc.js;l\u003d139;drc\u003dedb863db0550743824e136eabbb6c7c7262c09fe) but is it an issue if the promise is dropped?",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 36
+      },
+      "revId": "f1da5448ca9e634510d2a5bf8eb2304162fdcbe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
