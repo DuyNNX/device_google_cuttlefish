@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa5075a_0c68cc9a",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-11T18:51:42Z",
+      "side": 1,
+      "message": "My guess is that the `/tmp/vsock_...` path is chosen because the instance directory path might be too long for a UDS, otherwise the instance directory would have been chosen.\n\nIf my assumption is correct then we could put the sockets under `/tmp/cvd/{uuid}/sockets/{instance_directory_hash}` and create a symlink from the instance directory to that one and maybe one in the other direction. That would (almost certainly) guarantee that devices launched in different directories would have different paths. The `cvd/{uuid}` part of the path is to reuse the directory we already have for `cvd` stuff.",
+      "range": {
+        "startLine": 697,
+        "startChar": 4,
+        "endLine": 697,
+        "endChar": 68
+      },
+      "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5e2fe0_cd742c12",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-11T18:51:42Z",
+      "side": 1,
+      "message": "What happens if an instance is already running and using that directory?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
