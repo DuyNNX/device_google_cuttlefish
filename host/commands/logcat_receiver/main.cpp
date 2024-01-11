@@ -46,12 +46,21 @@ int main(int argc, char** argv) {
   sigaction(SIGPIPE, &new_action, &old_action);
 
   cuttlefish::SharedFD pipe;
+  cuttlefish::SharedFD restore_pipe;
+  bool restore_daemon =
+      (!config->snapshot_path().empty()) && instance.run_as_daemon();
+
   if (FLAGS_log_pipe_fd < 0) {
     auto log_name = instance.logcat_pipe_name();
     pipe = cuttlefish::SharedFD::Open(log_name.c_str(), O_RDONLY);
   } else {
     pipe = cuttlefish::SharedFD::Dup(FLAGS_log_pipe_fd);
     close(FLAGS_log_pipe_fd);
+  }
+
+  if (restore_daemon) {
+    restore_pipe = cuttlefish::SharedFD::Open(
+        instance.restore_pipe_name().c_str(), O_WRONLY);
   }
 
   if (!pipe->IsOpen()) {
@@ -62,6 +71,28 @@ int main(int argc, char** argv) {
   auto path = instance.logcat_path();
   auto logcat_file =
       cuttlefish::SharedFD::Open(path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+  if (restore_daemon) {
+    if (!restore_pipe->IsOpen()) {
+      LOG(ERROR) << "Error opening restore pipe: " << restore_pipe->StrError();
+      return 2;
+    }
+
+    // If restoring, do an iteration first to detect when logcat is available
+    // before informing boot_state_machine that restore is complete.
+    char buff[1024];
+    auto read = pipe->Read(buff, sizeof(buff));
+    if (read < 0) {
+      LOG(ERROR) << "Could not read logcat: " << pipe->StrError();
+      return 2;
+    }
+    auto written = cuttlefish::WriteAll(logcat_file, buff, read);
+    CHECK(written == read) << "Error writing to log file: "
+                           << logcat_file->StrError()
+                           << ". This is unrecoverable.";
+    CHECK(cuttlefish::WriteAll(restore_pipe, "1") == 1)
+        << "Error writing to restore pipe: " << restore_pipe->StrError()
+        << ". This is unrecoverable.";
+  }
 
   // Server loop
   while (true) {
