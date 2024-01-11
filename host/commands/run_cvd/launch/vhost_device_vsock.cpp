@@ -53,6 +53,13 @@ Result<std::vector<MonitorCommand>> VhostDeviceVsock::Commands() {
   command.AddParameter(HostBinaryPath("vhost_device_vsock"));
   command.AddEnvironmentVariable("RUST_BACKTRACE", "1");
   command.AddEnvironmentVariable("RUST_LOG", "debug");
+<<<<<<< PATCH SET (5a424f Clean up vhost-user-vsock related file before launch)
+  auto param = fmt::format(
+      "guest-cid={0},socket=/tmp/vsock_{0}/vhost.socket,uds-path=/tmp/"
+      "vsock_{0}/vm.vsock",
+      instance_.vsock_guest_cid());
+=======
+>>>>>>> BASE      (1fe3b8 Merge "Add log and comment for restarting OpenWRT" into main)
 
   for (auto i : instances) {
     auto param = fmt::format(
@@ -76,11 +83,21 @@ bool VhostDeviceVsock::Enabled() const { return instance_.vhost_user_vsock(); }
 Result<void> VhostDeviceVsock::WaitForAvailability() const {
   if (Enabled()) {
     CF_EXPECT(WaitForUnixSocket(
-        fmt::format("/tmp/vm{0}.vsock", instance_.vsock_guest_cid()), 30));
+        fmt::format("/tmp/vsock_{0}/vm.vsock", instance_.vsock_guest_cid()),
+        30));
   }
   return {};
 }
 
+Result<void> VhostDeviceVsock::ResultSetup() {
+  auto dir = fmt::format("/tmp/vsock_{0}", instance_.vsock_guest_cid());
+  RecursivelyRemoveDirectory(dir);
+
+  auto default_group = "cvdnetwork";
+  const mode_t default_mode = S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH;
+  CF_EXPECT(EnsureDirectoryExists(dir, default_mode, default_group));
+  return {};
+}
 fruit::Component<fruit::Required<const CuttlefishConfig, LogTeeCreator,
                                  const CuttlefishConfig::InstanceSpecific>>
 VhostDeviceVsockComponent() {
