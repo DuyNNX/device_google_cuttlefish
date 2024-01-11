@@ -44,10 +44,13 @@ Result<MonitorCommand> LogcatReceiver(
   // done and the logcat_receiver crashes for some reason the VMM may get
   // SIGPIPE.
   auto log_name = instance.logcat_pipe_name();
+  auto restore_pipe_name = instance.restore_pipe_name();
   MonitorCommand cmd =
       Command(LogcatReceiverBinary())
           .AddParameter("-log_pipe_fd=",
-                        CF_EXPECT(SharedFD::Fifo(log_name, 0600)));
+                        CF_EXPECT(SharedFD::Fifo(log_name, 0600)))
+          .AddParameter("-restore_pipe_name=",
+                        CF_EXPECT(SharedFD::Fifo(restore_pipe_name, O_RDONLY)));
 #ifdef CUTTLEFISH_LINUX_HOST
   cmd.policy = sandbox2::PolicyBuilder()
                    .DangerDefaultAllowAll()
