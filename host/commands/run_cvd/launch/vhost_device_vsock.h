@@ -48,7 +48,7 @@ class VhostDeviceVsock : public vm_manager::VmmDependencyCommand {
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
-  Result<void> ResultSetup() override { return {}; }
+  Result<void> ResultSetup() override;
 
   LogTeeCreator& log_tee_;
   const CuttlefishConfig::InstanceSpecific& instance_;
