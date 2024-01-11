@@ -22,6 +22,30 @@
       },
       "revId": "f1da5448ca9e634510d2a5bf8eb2304162fdcbe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea8290d_259faf6a",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-11T19:45:12Z",
+      "side": 1,
+      "message": "This function doesn\u0027t return useful information, it didn\u0027t before either, so callers shouldn\u0027t be affected.\n\nDropping the promise is not a problem, the async code will run its course and functionality won\u0027t be affected.",
+      "parentUuid": "5f7284a2_94f07d41",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 36
+      },
+      "revId": "f1da5448ca9e634510d2a5bf8eb2304162fdcbe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
