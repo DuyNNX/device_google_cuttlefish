@@ -62,6 +62,26 @@ int main(int argc, char** argv) {
   auto path = instance.logcat_path();
   auto logcat_file =
       cuttlefish::SharedFD::Open(path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+  if (!config->snapshot_path().empty()) {
+    char buff[1024];
+    auto read = pipe->Read(buff, sizeof(buff));
+    if (read < 0) {
+      LOG(ERROR) << "Could not read logcat: " << pipe->StrError();
+      return 2;
+    }
+    auto written = cuttlefish::WriteAll(logcat_file, buff, read);
+    CHECK(written == read) << "Error writing to log file: "
+                           << logcat_file->StrError()
+                           << ". This is unrecoverable.";
+    char restore_buff[1];
+    auto restore_pipe = cuttlefish::SharedFD::Open(
+        instance.restore_pipe_name().c_str(), O_WRONLY);
+    auto restore_written =
+        cuttlefish::WriteAll(restore_pipe, restore_buff, '1');
+    CHECK(restore_written == '1')
+        << "Error writing to restore pipe: " << restore_pipe->StrError()
+        << ". This is unrecoverable.";
+  }
 
   // Server loop
   while (true) {
