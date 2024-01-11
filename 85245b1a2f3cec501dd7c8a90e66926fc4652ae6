@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47506ebe_96113896",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-01-11T00:16:43Z",
+      "side": 1,
+      "message": "Deyao, is this right?\n\nWhy not\n```\nMerged-In: I4b12d1567370f224d098531235ff0227345eaf4b\nChange-Id: I4b12d1567370f224d098531235ff0227345eaf4b\n```\n\n(And same to other changes in this topic)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "85245b1a2f3cec501dd7c8a90e66926fc4652ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
