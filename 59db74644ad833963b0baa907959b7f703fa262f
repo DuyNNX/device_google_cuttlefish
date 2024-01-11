@@ -34,6 +34,24 @@
       "parentUuid": "fc48762d_fb3019a2",
       "revId": "59db74644ad833963b0baa907959b7f703fa262f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94c8b3a_9069560f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070933
+      },
+      "writtenOn": "2024-01-11T12:51:56Z",
+      "side": 1,
+      "message": "Yes, it works after I rename it.\nmv device/google/cuttlefish_vmm/qemu/x86_64-linux-gnu/bin/libgbm.so.1 device/google/cuttlefish_vmm/qemu/x86_64-linux-gnu/bin/libgbm.so.1.orig\n\nlaunch_cvd -cpus\u003d4 --memory_mb\u003d8192 --gpu_mode\u003ddrm_virgl --vm_manager\u003dqemu_cli -qemu_binary_dir\u003d$ANDROID_BUILD_TOP/device/google/cuttlefish_vmm/qemu/x86_64-linux-gnu/bin/ --daemon -verbosity\u003dVERBOSE -console",
+      "parentUuid": "ab3adb76_d0cefcde",
+      "revId": "59db74644ad833963b0baa907959b7f703fa262f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
