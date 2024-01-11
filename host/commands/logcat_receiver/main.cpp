@@ -29,6 +29,12 @@ DEFINE_int32(log_pipe_fd, -1,
              "read the logs. If -1 is given the socket is created according to "
              "the instance configuration");
 
+DEFINE_int32(restore_pipe_fd, -1,
+             "A file descriptor representing a (UNIX) socket from which to "
+             "read the restore status. If -1 is given the socket is created "
+             "according to "
+             "the instance configuration");
+
 int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   google::ParseCommandLineFlags(&argc, &argv, true);
@@ -46,12 +52,26 @@ int main(int argc, char** argv) {
   sigaction(SIGPIPE, &new_action, &old_action);
 
   cuttlefish::SharedFD pipe;
+  cuttlefish::SharedFD restore_pipe;
+  bool restore_daemon =
+      (!config->snapshot_path().empty()) && instance.run_as_daemon();
+
   if (FLAGS_log_pipe_fd < 0) {
     auto log_name = instance.logcat_pipe_name();
     pipe = cuttlefish::SharedFD::Open(log_name.c_str(), O_RDONLY);
   } else {
     pipe = cuttlefish::SharedFD::Dup(FLAGS_log_pipe_fd);
     close(FLAGS_log_pipe_fd);
+  }
+
+  if (restore_daemon) {
+    if (FLAGS_restore_pipe_fd < 0) {
+      auto restore_name = instance.restore_pipe_name();
+      restore_pipe = cuttlefish::SharedFD::Open(restore_name.c_str(), O_WRONLY);
+    } else {
+      restore_pipe = cuttlefish::SharedFD::Dup(FLAGS_restore_pipe_fd);
+      close(FLAGS_restore_pipe_fd);
+    }
   }
 
   if (!pipe->IsOpen()) {
@@ -62,6 +82,29 @@ int main(int argc, char** argv) {
   auto path = instance.logcat_path();
   auto logcat_file =
       cuttlefish::SharedFD::Open(path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+  if (!config->snapshot_path().empty() && instance.run_as_daemon()) {
+    if (!restore_pipe->IsOpen()) {
+      LOG(ERROR) << "Error opening restore pipe: " << restore_pipe->StrError();
+      return 2;
+    }
+
+    // If restoring, do an iteration first to detect when logcat is available
+    // before informing boot_state_machine that restore is complete.
+    char buff[1024];
+    auto read = pipe->Read(buff, sizeof(buff));
+    if (read < 0) {
+      LOG(ERROR) << "Could not read logcat: " << pipe->StrError();
+      return 2;
+    }
+    auto written = cuttlefish::WriteAll(logcat_file, buff, read);
+    CHECK(written == read) << "Error writing to log file: "
+                           << logcat_file->StrError()
+                           << ". This is unrecoverable.";
+    auto restore_written = cuttlefish::WriteAll(restore_pipe, "1");
+    CHECK(restore_written == 1)
+        << "Error writing to restore pipe: " << restore_pipe->StrError()
+        << ". This is unrecoverable.";
+  }
 
   // Server loop
   while (true) {
