@@ -22,6 +22,30 @@
       },
       "revId": "b550857e6b5ec93634aaf23e2317256030818f9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed82de3d_86db42f2",
+        "filename": "shared/sepolicy/vendor/platform_app.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1991849
+      },
+      "writtenOn": "2024-01-12T14:58:05Z",
+      "side": 1,
+      "message": "Need to replace the platform_app with systemui_app which has not yet defined.\nWould like to submit this CL first then file another bug to sysui team to fix",
+      "parentUuid": "4f0f1eea_3beac729",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "b550857e6b5ec93634aaf23e2317256030818f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
