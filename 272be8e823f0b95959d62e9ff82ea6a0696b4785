@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5324c50_c3551adc",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T23:25:56Z",
+      "side": 1,
+      "message": "nit: `common/libs/fs/shared_select.h`",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "272be8e823f0b95959d62e9ff82ea6a0696b4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbf4145_2fce299d",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T23:25:56Z",
+      "side": 1,
+      "message": "It seems a bit surprising that the default implementation here is to \"push through\" `EWOULDBLOCK`: it makes it not safely usable with an async select loop.\n\nWould it be possible to add this as a separate path?\n\nA `bool` argument would work but preferably that should be behind different naming: \n```\nssize_t WriteAll(SharedFD fd, const char* buf, size_t size) {\n  return WriteAllInternal(fd, buf, size, /* blocking */ false);\n}\nssize_t WriteAllBlocking(SharedFD fd, const char* buf, size_t size) {\n  return WriteAllInternal(fd, buf, size, /* blocking */ true);\n}\n```\n\nIt might be possible to implement `WriteAllBlocking` as a wrapper over `WriteAll` but it seems brittle/finicky. Here\u0027s an attempt with parts copied from this CL but I haven\u0027t fully thought through if this is correct.\n```\nssize_t WriteAllBlocking(SharedFD fd, const char* buf, size_t size) {\n  size_t total_written \u003d 0;\n  do {\n    errno \u003d 0;\n    written \u003d WriteAll(fd, \u0026buf[total_written], size - total_written);\n    if (written \u003e 0) {\n      total_written +\u003d written;\n    }\n    if (total_written \u003c size \u0026\u0026 errno \u003d\u003d EWOULDBLOCK || errno \u003d\u003d EAGAIN) {\n      SharedFDSet wset;\n      wset.Set(fd);\n      if (Select(nullptr, \u0026wset, nullptr, nullptr) \u003c\u003d 0) {\n        break;\n      }\n    }\n    if (written \u003c 0) {\n      break;\n    }\n  } while (total_written \u003c size);\n  return total_written;\n}\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "272be8e823f0b95959d62e9ff82ea6a0696b4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
