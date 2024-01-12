@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <cerrno>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -21,6 +22,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
+#include "shared_select.h"
 
 namespace cuttlefish {
 
@@ -35,6 +37,13 @@ ssize_t WriteAll(SharedFD fd, const char* buf, size_t size) {
   ssize_t written = 0;
   do {
     written = fd->Write((void*)&(buf[total_written]), size - total_written);
+    if (written < 0 && (fd->GetErrno() == EWOULDBLOCK || fd->GetErrno() == EAGAIN)) {
+      SharedFDSet wset;
+      wset.Set(fd);
+      if (Select(nullptr, &wset, nullptr, nullptr) > 0) {
+        continue;
+      }
+    }
     if (written <= 0) {
       if (written < 0) {
         errno = fd->GetErrno();
@@ -52,6 +61,13 @@ ssize_t ReadExact(SharedFD fd, char* buf, size_t size) {
   ssize_t read = 0;
   do {
     read = fd->Read((void*)&(buf[total_read]), size - total_read);
+    if (read < 0 && (fd->GetErrno() == EWOULDBLOCK || fd->GetErrno() == EAGAIN)) {
+      SharedFDSet rset;
+      rset.Set(fd);
+      if (Select(&rset, nullptr, nullptr, nullptr) > 0) {
+        continue;
+      }
+    }
     if (read <= 0) {
       if (read < 0) {
         errno = fd->GetErrno();
@@ -68,10 +84,20 @@ ssize_t ReadAll(SharedFD fd, std::string* buf) {
   char buff[BUFF_SIZE];
   std::stringstream ss;
   ssize_t read;
-  while ((read = fd->Read(buff, BUFF_SIZE - 1)) > 0) {
-    // this is necessary to avoid problems with having a '\0' in the middle of the buffer
-    ss << std::string(buff, read);
-  }
+  do {
+    read = fd->Read(buff, BUFF_SIZE - 1);
+    if (read > 0) {
+      // this is necessary to avoid problems with having a '\0' in the middle of the buffer
+      ss << std::string(buff, read);
+    } else if (fd->GetErrno() == EWOULDBLOCK || fd->GetErrno() == EAGAIN) {
+      SharedFDSet rset;
+      rset.Set(fd);
+      if (Select(&rset, nullptr, nullptr, nullptr) <= 0) {
+        break;
+      }
+    }
+  } while (read > 0 || fd->GetErrno() == EWOULDBLOCK || fd->GetErrno() == EAGAIN);
+
   if (read < 0) {
     errno = fd->GetErrno();
     return read;
@@ -104,6 +130,13 @@ bool SendAll(SharedFD sock, const std::string& msg) {
   while (total_written < static_cast<ssize_t>(msg.size())) {
     auto just_written = sock->Send(msg.c_str() + total_written,
                                    msg.size() - total_written, MSG_NOSIGNAL);
+    if (just_written < 0 && (sock->GetErrno() == EWOULDBLOCK || sock->GetErrno() == EAGAIN)) {
+      SharedFDSet wset;
+      wset.Set(sock);
+      if (Select(nullptr, &wset, nullptr, nullptr) > 0) {
+        continue;
+      }
+    }
     if (just_written <= 0) {
       return false;
     }
@@ -120,6 +153,13 @@ std::string RecvAll(SharedFD sock, const size_t count) {
   std::unique_ptr<char[]> data(new char[count]);
   while (total_read < count) {
     auto just_read = sock->Read(data.get() + total_read, count - total_read);
+    if (just_read < 0 && (sock->GetErrno() == EWOULDBLOCK || sock->GetErrno() == EAGAIN)) {
+      SharedFDSet rset;
+      rset.Set(sock);
+      if (Select(&rset, nullptr, nullptr, nullptr) > 0) {
+        continue;
+      }
+    }
     if (just_read <= 0) {
       return {};
     }
