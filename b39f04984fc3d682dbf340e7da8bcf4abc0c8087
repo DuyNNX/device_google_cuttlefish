@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e69dedd_05ca327b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1458990
+      },
+      "writtenOn": "2024-01-12T15:05:42Z",
+      "side": 1,
+      "message": "Approve first for the urgent bug",
+      "revId": "b39f04984fc3d682dbf340e7da8bcf4abc0c8087",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
