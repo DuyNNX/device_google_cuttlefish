@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c0c97f_8e4949ee",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T05:52:44Z",
+      "side": 1,
+      "message": "This is resolving to the [`ssize_t WriteAll(SharedFD fd, const char* buf, size_t size)`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d141;drc\u003dd3a648eee2ba4e6d999d7b10a68192f7105d6dfb) overload of `WriteAll`. That means it\u0027s trying to write `size` bytes from `buf`, or in this case 49 bytes (ASCII character code `1`) from `restore_buff`, which is an uninitialized 1-element `char` array. It\u0027s writing a byte of uninitialized data and pulling unrelated other data from the stack, overflowing this buffer.\n\nUsing the string overload, i.e. `cuttlefish::WriteAll(restore_pipe, \"1\")` is some simpler code that should satisfy the intended purpose.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48c0efb_85d2d9fe",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T05:52:44Z",
+      "side": 1,
+      "message": "`WriteAll` returns the number of characters written. This is comparing the number of characters written against the ASCII code for the character `1`, which is 49.",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac45ab5_7558fb00",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T05:52:44Z",
+      "side": 1,
+      "message": "This is called `restore_pipe`, but it creates a regular file, not a FIFO/pipe. Was this intending to use [`SharedFD::Fifo`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_fd.cpp;l\u003d484;drc\u003d9b3cf9f212ef222b154ab498cfcdfd2831a15d09)?\n\nSee [mkfifo(3)](https://man7.org/linux/man-pages/man3/mkfifo.3.html), [fifo(7)](https://man7.org/linux/man-pages/man7/fifo.7.html), and [pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html) for more information on FIFOs.",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c98edcf_7f98a588",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T05:52:44Z",
+      "side": 1,
+      "message": "Creating `restore_pipe` should be before the `fork()`. `DaemonizeLauncher` is guaranteed to be invoked and run to completion before `logcat_receiver` is executed from the child, but the code in the parent side of the fork here has no synchronization guarantees with `logcat_receiver`.",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a8fff3_d79679d8",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-12T05:52:44Z",
+      "side": 1,
+      "message": "This busy spins on `read \u003d\u003d 0`, i.e. EOF for regular files. FIFOs instead will block when there is no data to read, so it should be possible to consider `read \u003d\u003d 0` an error there and not need to loop at all.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
