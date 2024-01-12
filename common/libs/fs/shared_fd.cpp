@@ -23,10 +23,12 @@
 #include <poll.h>
 #include <sys/file.h>
 #include <sys/mman.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <cerrno>
 #include <cstddef>
 
 #include <algorithm>
@@ -39,6 +41,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/result.h"
+#include "shared_select.h"
 
 // #define ENABLE_GCE_SHARED_FD_LOGGING 1
 
@@ -715,7 +718,9 @@ SharedFD SharedFD::VsockServer(
                << ")";
     return SharedFD::ErrorFD(vsock->GetErrno());
   }
-  if (type == SOCK_STREAM || type == SOCK_SEQPACKET) {
+  constexpr int SOCK_TYPE_MASK = 0xf;
+  auto socket_type = type & SOCK_TYPE_MASK;
+  if (socket_type == SOCK_STREAM || socket_type == SOCK_SEQPACKET) {
     if (vsock->Listen(4) < 0) {
       LOG(ERROR) << "Port" << port << " Listen failed (" << vsock->StrError()
                  << ")";
@@ -740,13 +745,20 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type,
     auto client = SharedFD::SocketLocalClient(
         fmt::format("/tmp/vm{}.vsock", cid), false /* abstract */, type);
     const std::string msg = fmt::format("connect {}\n", port);
-    SendAll(client, msg);
+    if (!SendAll(client, msg)) {
+      LOG(ERROR) << "Failed to send connect message to " << cid << ":" << port
+                 << " (Error " << client->GetErrno() << ": "
+                 << client->StrError() << ")";
+    }
 
     const std::string expected_res = fmt::format("OK {}\n", port);
     std::string actual_res(expected_res.length(), ' ');
-    if (ReadExact(client, &actual_res) != expected_res.length()) {
+    auto actual_read = ReadExact(client, &actual_res);
+    if (actual_read != expected_res.length()) {
       client->Close();
-      LOG(ERROR) << "cannot connect to " << cid << ":" << port;
+      LOG(ERROR) << "cannot connect to " << cid << ":" << port << ": "
+                 << actual_read << " bytes read but expected "
+                 << expected_res.length();
       return client;
     }
     if (actual_res != expected_res) {
@@ -767,6 +779,17 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type,
   addr.svm_cid = cid;
   auto casted_addr = reinterpret_cast<sockaddr*>(&addr);
   if (vsock->Connect(casted_addr, sizeof(addr)) == -1) {
+    // Wait for connection to be established if socket is nonblocking
+    if (vsock->GetErrno() == EINPROGRESS) {
+      SharedFDSet wset, error_set;
+      wset.Set(vsock);
+      error_set.Set(vsock);
+      if (Select(nullptr, &wset, &error_set, nullptr) > 0) {
+        if (wset.IsSet(vsock)) {
+          return vsock;
+        }
+      }
+    }
     return SharedFD::ErrorFD(vsock->GetErrno());
   }
   return vsock;
