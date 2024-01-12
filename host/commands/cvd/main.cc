@@ -141,6 +141,8 @@ Result<void> CvdMain(int argc, char** argv, char** envp,
             "Unable to ensure cvd_server is running.");
   CF_EXPECT(client.HandleCommand(all_args, env, {}));
 
+  system("ps -ef");
+
   return {};
 }
 
