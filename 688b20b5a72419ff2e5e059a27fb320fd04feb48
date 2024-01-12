@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82bf685c_b4cae91d",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-01-12T08:08:55Z",
+      "side": 1,
+      "message": "To prevent access problem it might be good to have parent directory with UID like\n\nhttps://source.corp.google.com/piper///depot/google3/third_party/android_cuttlefish/cvd/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d646\n\nIf vhost-user-vsock socket is not shared among users.",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f5e2fe0_cd742c12",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 5
