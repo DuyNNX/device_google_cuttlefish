@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0278f9a7_7e83d352",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-15T15:30:24Z",
+      "side": 1,
+      "message": "It looks like `libcuttlefish_fs` itself is a kind of independent lib which doesn\u0027t links with cuttlefish_config, so it\u0027s hard to get instance info here without refactoring the structure.. that\u0027s why I used just /tmp dir here, I think tmp/cvd/{uuid}/... might be good.(as jaeman@ mentioned in the other comment as well)",
+      "parentUuid": "4aa5075a_0c68cc9a",
+      "range": {
+        "startLine": 697,
+        "startChar": 4,
+        "endLine": 697,
+        "endChar": 68
+      },
+      "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82bf685c_b4cae91d",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-01-11T18:51:42Z",
       "side": 1,
       "message": "What happens if an instance is already running and using that directory?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81fe906_ce89f7ab",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-15T15:30:24Z",
+      "side": 1,
+      "message": "let me check, but it might fail to remove that..",
+      "parentUuid": "1f5e2fe0_cd742c12",
       "range": {
         "startLine": 88,
         "startChar": 2,
