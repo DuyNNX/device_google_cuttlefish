@@ -34,6 +34,24 @@
       "parentUuid": "780f209d_54880e66",
       "revId": "ce65124c27e378b2836d34255e47fd8e605d66fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be8a2b3_df7d7fa8",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-01-16T22:01:08Z",
+      "side": 1,
+      "message": "No problem at all Jeongik. Thank you for all the foundational work you\u0027ve done on vsock, it enabled this CL to happen smoothly.  Let me know anything else I can do to help here. (On my end, testing is in progress for now)",
+      "parentUuid": "3d1a263f_892c8e3f",
+      "revId": "ce65124c27e378b2836d34255e47fd8e605d66fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
