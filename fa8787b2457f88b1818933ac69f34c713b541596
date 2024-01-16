@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2139b8c8_e7a1cb72",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T04:51:26Z",
+      "side": 1,
+      "message": "Thanks for explanation.\n\nI\u0027m little curious about how the option `--num-instances` being used. I think the details would be written in the Dockerfile, could you share? If you weren\u0027t ready, just pasting a single line of code would be helpful for understanding.",
+      "parentUuid": "dffd5b2a_4c60a740",
+      "range": {
+        "startLine": 69,
+        "startChar": 95,
+        "endLine": 69,
+        "endChar": 105
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61481ba2_96390352",
         "filename": "tools/launch_cvd_arm64_server_docker.sh",
         "patchSetId": 1
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "it just uses 2443 to avoid conflicts with local web ui, not representing only host orchestrator",
       "parentUuid": "61481ba2_96390352",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d8eb79_850f0d50",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T04:51:26Z",
+      "side": 1,
+      "message": "Okay. Acknowledged.",
+      "parentUuid": "83043be2_c6581035",
       "range": {
         "startLine": 81,
         "startChar": 0,
