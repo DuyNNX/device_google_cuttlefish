@@ -623,14 +623,26 @@ class DeviceControlApp {
     }
 
     document.querySelectorAll('.device-display-video').forEach((v, i) => {
-      const width = v.videoWidth;
-      const height = v.videoHeight;
-      if (!width  || !height) {
-        console.error('Stream dimensions not yet available?', v);
+      const stream = v.srcObject;
+      if (stream == null) {
+        console.error('Missing corresponding device display video stream', l);
         return;
       }
 
-      const aspectRatio = width / height;
+      const streamVideoTracks = stream.getVideoTracks();
+      if (streamVideoTracks == null || streamVideoTracks.length == 0) {
+        return;
+      }
+
+      const streamSettings = stream.getVideoTracks()[0].getSettings();
+      const streamWidth = streamSettings.width;
+      const streamHeight = streamSettings.height;
+      if (streamWidth == 0 || streamHeight == 0) {
+        console.error('Stream dimensions not yet available?', stream);
+        return;
+      }
+
+      const aspectRatio = streamWidth / streamHeight;
 
       let keyFrames = [];
       let from = this.#currentScreenStyles[v.id];
