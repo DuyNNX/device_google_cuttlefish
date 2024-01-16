@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28709748_8d999763",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T04:06:07Z",
+      "side": 1,
+      "message": "Comment sounds different from the code. Shouldn\u0027t the number of arguments be 1 or 2?",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757662b4_85ab102c",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T04:06:07Z",
+      "side": 1,
+      "message": "Could we add a comment on top of this document so that other developers can find how to use? Though we can check via reading whole script, but leaving comment would be better I think.\n\nFor example,\n```\n# $1: ARM server\n# $2: Instance number (Optional, default is 1)\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4083330_4f19a78e",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T04:06:07Z",
+      "side": 1,
+      "message": "What\u0027s for plan for using this docker image tag, in terms of source of Dockerfile?\n\n- https://github.com/google/android-cuttlefish/blob/main/docker/Dockerfile\n- Dockerfile you\u0027ve made manually.\n\nI\u0027ve heard from you offline that this change was tested w/ second one, but I cannot find the source code in code search. Was it just for test purpose in your local machine, and have plan to migrate with first one?",
+      "range": {
+        "startLine": 69,
+        "startChar": 95,
+        "endLine": 69,
+        "endChar": 105
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61481ba2_96390352",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T04:06:07Z",
+      "side": 1,
+      "message": "nit: How about renaming into `host_orchestrator_web_ui_port`, not to confusing with operator webui port?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
