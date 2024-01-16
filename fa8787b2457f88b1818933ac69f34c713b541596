@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "947526b8_71b3eb8f",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-16T04:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28709748_8d999763",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757662b4_85ab102c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-16T04:06:07Z",
       "side": 1,
       "message": "Could we add a comment on top of this document so that other developers can find how to use? Though we can check via reading whole script, but leaving comment would be better I think.\n\nFor example,\n```\n# $1: ARM server\n# $2: Instance number (Optional, default is 1)\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f67981f_717e8a2c",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-16T04:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757662b4_85ab102c",
       "range": {
         "startLine": 29,
         "startChar": 15,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dffd5b2a_4c60a740",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-16T04:36:25Z",
+      "side": 1,
+      "message": "It\u0027s in the local machine for now, I\u0027d like to use the first one, but just use the local one until it is validated.",
+      "parentUuid": "f4083330_4f19a78e",
+      "range": {
+        "startLine": 69,
+        "startChar": 95,
+        "endLine": 69,
+        "endChar": 105
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61481ba2_96390352",
         "filename": "tools/launch_cvd_arm64_server_docker.sh",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-16T04:06:07Z",
       "side": 1,
       "message": "nit: How about renaming into `host_orchestrator_web_ui_port`, not to confusing with operator webui port?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83043be2_c6581035",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-16T04:36:25Z",
+      "side": 1,
+      "message": "it just uses 2443 to avoid conflicts with local web ui, not representing only host orchestrator",
+      "parentUuid": "61481ba2_96390352",
       "range": {
         "startLine": 81,
         "startChar": 0,
