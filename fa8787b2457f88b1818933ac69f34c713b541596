@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66ceee4_f3469826",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-16T05:11:20Z",
+      "side": 1,
+      "message": "Ah, I got that. Now I understood.",
+      "parentUuid": "8ef50a1b_2ed1ad24",
+      "range": {
+        "startLine": 69,
+        "startChar": 95,
+        "endLine": 69,
+        "endChar": 105
+      },
+      "revId": "fa8787b2457f88b1818933ac69f34c713b541596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61481ba2_96390352",
