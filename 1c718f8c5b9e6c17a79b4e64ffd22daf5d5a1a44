@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35b2604_e35dcd81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-16T21:51:27Z",
+      "side": 1,
+      "message": "FYI: The javascript code in this cl doesn\u0027t run on CI tests.",
+      "revId": "1c718f8c5b9e6c17a79b4e64ffd22daf5d5a1a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
