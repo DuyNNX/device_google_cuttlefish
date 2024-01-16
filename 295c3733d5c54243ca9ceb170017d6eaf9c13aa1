@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300ad5d7_305262b3",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-16T22:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c0c97f_8e4949ee",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48c0efb_85d2d9fe",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-12T05:52:44Z",
       "side": 1,
       "message": "`WriteAll` returns the number of characters written. This is comparing the number of characters written against the ASCII code for the character `1`, which is 49.",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb517ef9_38a08666",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-16T22:53:18Z",
+      "side": 1,
+      "message": "Done - now checking the value is 1 instead of 49 (IIUC).",
+      "parentUuid": "e48c0efb_85d2d9fe",
       "range": {
         "startLine": 83,
         "startChar": 29,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dacef0_90327821",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-16T22:53:18Z",
+      "side": 1,
+      "message": "Yes! Fixed, thank you",
+      "parentUuid": "aac45ab5_7558fb00",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c98edcf_7f98a588",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df01bcf_8e24e25b",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-16T22:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c98edcf_7f98a588",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a8fff3_d79679d8",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-01-12T05:52:44Z",
       "side": 1,
       "message": "This busy spins on `read \u003d\u003d 0`, i.e. EOF for regular files. FIFOs instead will block when there is no data to read, so it should be possible to consider `read \u003d\u003d 0` an error there and not need to loop at all.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "295c3733d5c54243ca9ceb170017d6eaf9c13aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f772782_b766c39f",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-16T22:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a8fff3_d79679d8",
       "range": {
         "startLine": 72,
         "startChar": 8,
