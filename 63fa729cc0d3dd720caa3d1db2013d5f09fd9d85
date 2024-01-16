@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80119be3_e248a9e0",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-16T05:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c84cd37_7678699c",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "63fa729cc0d3dd720caa3d1db2013d5f09fd9d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cca6433_6bc32611",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-16T04:51:26Z",
       "side": 1,
       "message": "Ditto, about the usage of this variable.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "63fa729cc0d3dd720caa3d1db2013d5f09fd9d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe2d165_514fb6b3",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-16T05:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cca6433_6bc32611",
       "range": {
         "startLine": 88,
         "startChar": 0,
