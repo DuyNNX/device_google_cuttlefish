@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f6cf9d_12ffbcf1",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-16T23:52:59Z",
+      "side": 1,
+      "message": "can this be merged into the `if (restore_daemon) {` branch below?\n\nright now it is awkwardly between the code that opens `pipe` and the code that checks if opening `pipe` succeeded\n\nif it can be merged, then you can also probably inline the `restore_daemon` variable into the if condition (or at least move it right next to the if condition)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b17463_20ff05c2",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-16T23:52:59Z",
+      "side": 1,
+      "message": "to avoid code duplication, i think we should do this inside the loop\n\n```\n  bool first \u003d true;\n  while (true) {\n    char buff[1024];\n    auto read \u003d pipe-\u003eRead(buff, sizeof(buff));\n    if (read \u003c 0) {\n      LOG(ERROR) \u003c\u003c \"Could not read logcat: \" \u003c\u003c pipe-\u003eStrError();\n      break;\n    }\n    auto written \u003d cuttlefish::WriteAll(logcat_file, buff, read);\n    CHECK(written \u003d\u003d read)\n        \u003c\u003c \"Error writing to log file: \" \u003c\u003c logcat_file-\u003eStrError()\n        \u003c\u003c \". This is unrecoverable.\";\n    if (first) {\n      first \u003d false;\n      // new logic here\n    }\n  }\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1045e91a_d93aa35a",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-16T23:52:59Z",
+      "side": 1,
+      "message": "can we do something like\n\n```\nCF_EXPECT(SharedFD::Fifo(restore_pipe_name, 0600),\n          \"Unable to create restore fifo\");\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde3fe28_e3deebdb",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-16T23:52:59Z",
+      "side": 1,
+      "message": "maybe should check `read \u003c\u003d 0` to catch unexpected EOF as well",
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
