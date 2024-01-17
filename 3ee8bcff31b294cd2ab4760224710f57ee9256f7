@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1532a92d_212c52f6",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-17T01:10:38Z",
+      "side": 1,
+      "message": "oh right, feel free to ignore them. maybe just add the result message to the `LOG(ERROR)`",
+      "parentUuid": "7d46008d_d8f49df4",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d258bc0_c755b776",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 14
