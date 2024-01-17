@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e2b8ba_7b873389",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2024-01-17T19:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5324c50_c3551adc",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "272be8e823f0b95959d62e9ff82ea6a0696b4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cbf4145_2fce299d",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-12T23:25:56Z",
       "side": 1,
       "message": "It seems a bit surprising that the default implementation here is to \"push through\" `EWOULDBLOCK`: it makes it not safely usable with an async select loop.\n\nWould it be possible to add this as a separate path?\n\nA `bool` argument would work but preferably that should be behind different naming: \n```\nssize_t WriteAll(SharedFD fd, const char* buf, size_t size) {\n  return WriteAllInternal(fd, buf, size, /* blocking */ false);\n}\nssize_t WriteAllBlocking(SharedFD fd, const char* buf, size_t size) {\n  return WriteAllInternal(fd, buf, size, /* blocking */ true);\n}\n```\n\nIt might be possible to implement `WriteAllBlocking` as a wrapper over `WriteAll` but it seems brittle/finicky. Here\u0027s an attempt with parts copied from this CL but I haven\u0027t fully thought through if this is correct.\n```\nssize_t WriteAllBlocking(SharedFD fd, const char* buf, size_t size) {\n  size_t total_written \u003d 0;\n  do {\n    errno \u003d 0;\n    written \u003d WriteAll(fd, \u0026buf[total_written], size - total_written);\n    if (written \u003e 0) {\n      total_written +\u003d written;\n    }\n    if (total_written \u003c size \u0026\u0026 errno \u003d\u003d EWOULDBLOCK || errno \u003d\u003d EAGAIN) {\n      SharedFDSet wset;\n      wset.Set(fd);\n      if (Select(nullptr, \u0026wset, nullptr, nullptr) \u003c\u003d 0) {\n        break;\n      }\n    }\n    if (written \u003c 0) {\n      break;\n    }\n  } while (total_written \u003c size);\n  return total_written;\n}\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "272be8e823f0b95959d62e9ff82ea6a0696b4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6f49d0_8d9ab1fc",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2014183
+      },
+      "writtenOn": "2024-01-17T19:45:29Z",
+      "side": 1,
+      "message": "I\u0027m a bit unclear on how a nonblocking WriteAll would be useful compared to just using Write directly. It seems like if a user wanted to handle the nonblocking case themselves, the code for using WriteAll vs just using Write is identical.\n\nFor example, in your WriteAllBlocking snippet even, if we replaced\n```\nwritten \u003d WriteAll(fd, \u0026buf[total_written], size - total_written);\n```\nwith\n```\nwritten \u003d fd-\u003eWrite(\u0026buf[total_written], size - total_written);\n```\nI believe the behavior would be the same and I can\u0027t think of any usecases where that would be different based on the behavior of EAGAIN and EWOULDBLOCK described in the man page for write.\n\nI do agree that the behavior of this is a bit unclear by default (and it\u0027s already lead to one bug that this CL is meant to fix) so I\u0027m wondering if it be enough to add a comment to the [Write|Read|Send|Recv]All declarations in shared_buf.h to indicate that they will block using Select to wait for the file descriptor to be ready even if it\u0027s a nonblocking socket.",
+      "parentUuid": "4cbf4145_2fce299d",
       "range": {
         "startLine": 40,
         "startChar": 4,
