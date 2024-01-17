@@ -46,6 +46,30 @@
       },
       "revId": "60c2943d2d08d445b904765d3786e0f57944ab73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2211772_fe744c78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-17T00:26:41Z",
+      "side": 1,
+      "message": "We only change the file contents if the `cvd_internal_start` is in daemon mode and exits with 0. Then, the `MarkLockfile` method will change the content, and the change isn\u0027t overridden as of this CL.",
+      "parentUuid": "1c438852_e75dbd55",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "60c2943d2d08d445b904765d3786e0f57944ab73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
