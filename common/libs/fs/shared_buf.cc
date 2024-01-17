@@ -22,7 +22,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
-#include "shared_select.h"
+#include "common/libs/fs/shared_select.h"
 
 namespace cuttlefish {
 

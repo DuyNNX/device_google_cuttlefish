@@ -99,6 +99,7 @@ cc_test_host {
     ],
     shared_libs: [
         "libcrypto",
+        "libjsoncpp",
         "liblog",
         "libxml2",
     ],
@@ -109,6 +110,9 @@ cc_test_host {
                 "libabsl_host",
                 "libcap",
                 "libprotobuf-cpp-full",
+            ],
+            srcs: [
+                "vsock_connection_test.cpp",
             ],
         },
     },
