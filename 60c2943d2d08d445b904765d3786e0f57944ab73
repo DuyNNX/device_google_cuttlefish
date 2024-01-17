@@ -22,6 +22,30 @@
       },
       "revId": "60c2943d2d08d445b904765d3786e0f57944ab73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c438852_e75dbd55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-17T00:25:39Z",
+      "side": 1,
+      "message": "`cvd start` defers updating the file to the very last end. Thus, unless `cvd_internal_start --daemon` exits with 0, we don\u0027t touch the file. If `cvd_internal_start` fails, I guess, it\u0027s okay to not change the file contents. If it succeeds with non daemon mode, it will only hold the lock and release. When it acquires the lock, the file content is in a sort of \"acquirable\" state. When `cvd` is holding the flock, no other process can touch anyway. \n\nOn `cvd stop`, the `LockFile` isn\u0027t used. Regarding the bug related to Yuchen\u0027s team, we simply delete the lock file.",
+      "parentUuid": "bbbccbf7_12423a8f",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "60c2943d2d08d445b904765d3786e0f57944ab73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
