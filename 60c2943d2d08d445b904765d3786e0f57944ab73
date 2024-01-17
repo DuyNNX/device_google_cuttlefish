@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbccbf7_12423a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-17T00:13:43Z",
+      "side": 1,
+      "message": "what will reset the file contents when cuttlefish stops then? If nothing resets it back to \"available\" cvd will run out of available instance ids to use at some point.",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "60c2943d2d08d445b904765d3786e0f57944ab73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
