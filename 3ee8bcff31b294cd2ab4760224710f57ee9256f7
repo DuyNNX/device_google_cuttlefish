@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93cdb58f_65f354b5",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-17T19:20:18Z",
+      "side": 1,
+      "message": "Not concerned about performance here.",
+      "parentUuid": "74dfb6ea_7cf13470",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1045e91a_d93aa35a",

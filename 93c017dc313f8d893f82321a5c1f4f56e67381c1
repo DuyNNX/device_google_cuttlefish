@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c47db41e_bc386856",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-17T19:20:18Z",
+      "side": 1,
+      "message": "Can `restore_pipe` be declared here, i.e. `SharedFD restore_pipe \u003d ...;`\n\nIt\u0027s not used outside of this scope.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5fa8e25_de466c76",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 16
@@ -32,6 +55,47 @@
       "side": 1,
       "message": "https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2898283/comment/9c98edcf_7f98a588/\n\nIIUC, the components will install sequentially, which means bootStateMachine will always execute before logcat_receiver.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d141\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d157",
       "parentUuid": "f5fa8e25_de466c76",
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e21f858_f7f9e399",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-17T19:20:18Z",
+      "side": 1,
+      "message": "The order in `runCvdComponent` is not significant, but there is a guarantee.\n\nAll `SetupFeature` implementations, including [`ProcessLeader`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/boot_state_machine.cc;l\u003d131;drc\u003daacb925c8c93bb8cb9639c319f65442ba4d15409) are run to completion before subprocesses are started. [`RunSetup`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d102;drc\u003daacb925c8c93bb8cb9639c319f65442ba4d15409) is before the [`ProcessMonitor` launches subprocesses](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.cpp;l\u003d92;drc\u003daacb925c8c93bb8cb9639c319f65442ba4d15409).",
+      "parentUuid": "d3097818_9466860b",
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8385102e_5c125cb4",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-17T19:20:18Z",
+      "side": 1,
+      "message": "nit: `FormatForEnv`",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 46
+      },
       "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
