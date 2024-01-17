@@ -72,6 +72,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d46008d_d8f49df4",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-17T00:13:44Z",
+      "side": 1,
+      "message": "FYI on using `CF_EXPECT`: it has to be in a function that returns a `Result\u003c...\u003e` instance. The [only caller](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/boot_state_machine.cc;l\u003d131;drc\u003df073b3f205454adef1f21eefd87ddbabfcac9ad9) is a function that returns a `Result`, so it shouldn\u0027t be too onerous to change this function\u0027s return type and change the caller to be `CF_EXPECT(DaemonizeLauncher(config))`",
+      "parentUuid": "1045e91a_d93aa35a",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d258bc0_c755b776",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-17T00:13:44Z",
+      "side": 1,
+      "message": "`SharedFD::Fifo` [returns a `SharedFD`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_fd.cpp;l\u003d494;drc\u003d9b3cf9f212ef222b154ab498cfcdfd2831a15d09) so this can use the result of `SharedFD::Fifo`.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "3ee8bcff31b294cd2ab4760224710f57ee9256f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cde3fe28_e3deebdb",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 14
