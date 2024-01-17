@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f451f373_6c645e84",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-17T22:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47db41e_bc386856",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5fa8e25_de466c76",
@@ -77,6 +101,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a12367f_5e402a6f",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-17T22:26:18Z",
+      "side": 1,
+      "message": "Thank you Cody for the further info!",
+      "parentUuid": "9e21f858_f7f9e399",
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8385102e_5c125cb4",
@@ -90,6 +132,30 @@
       "writtenOn": "2024-01-17T19:20:18Z",
       "side": 1,
       "message": "nit: `FormatForEnv`",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d600b76_60aac060",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-17T22:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8385102e_5c125cb4",
       "range": {
         "startLine": 52,
         "startChar": 41,
