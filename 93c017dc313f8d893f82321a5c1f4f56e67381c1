@@ -16,6 +16,24 @@
       "message": "are we certain this line will run before the logcat reader tries to open the pipe?",
       "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3097818_9466860b",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-01-17T16:31:04Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2898283/comment/9c98edcf_7f98a588/\n\nIIUC, the components will install sequentially, which means bootStateMachine will always execute before logcat_receiver.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d141\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d157",
+      "parentUuid": "f5fa8e25_de466c76",
+      "revId": "93c017dc313f8d893f82321a5c1f4f56e67381c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
