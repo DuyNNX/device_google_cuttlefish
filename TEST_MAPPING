@@ -31,6 +31,9 @@
     },
     {
       "name": "CtsScopedStorageDeviceOnlyTest"
+    },
+    {
+      "name": "SnapshotTest"
     }
   ],
   "auto-presubmit": [
