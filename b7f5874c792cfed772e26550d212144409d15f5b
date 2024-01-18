@@ -45,6 +45,29 @@
       },
       "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f01432_ef60cab0",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-18T10:39:45Z",
+      "side": 1,
+      "message": "If inotify is ready to read, but the caller does not call read(), the next select() returns immediately. The function should read the event or initialize inotify again.",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
