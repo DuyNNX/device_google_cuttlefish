@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762e1d80_53e9253d",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-18T10:23:56Z",
+      "side": 1,
+      "message": "If the file does not exist, watch \u003d -1 and will not be notified.",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbc368c_4aef67b6",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-18T10:23:56Z",
+      "side": 1,
+      "message": "IN_CREATE means that the 2nd argument is a directory. Creating a file in the directory triggers the event. Creating the directory does not trigger the event.\n\nI think the function should monitor the parent directory of image_path.",
+      "range": {
+        "startLine": 53,
+        "startChar": 71,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
