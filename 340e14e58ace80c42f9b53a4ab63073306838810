@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6d54e0_ffa42ce2",
+        "filename": "tools/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-18T06:52:56Z",
+      "side": 1,
+      "message": "Would we have any logic extracting `launch_cvd_arm64_server.sh` from `cvd-host_package` externally \u0026 internally so that existing infra could be broken?",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "340e14e58ace80c42f9b53a4ab63073306838810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
