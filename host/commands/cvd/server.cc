@@ -162,7 +162,7 @@ void CvdServer::Join() {
   }
 }
 
-Result<void> CvdServer::Exec(const ExecParam& exec_param) {
+Result<void> CvdServer::Exec(ExecParam&& exec_param) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
   Stop();
   android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
@@ -170,7 +170,6 @@ Result<void> CvdServer::Exec(const ExecParam& exec_param) {
   android::base::unique_fd client_dup{
       exec_param.carryover_client_fd->UNMANAGED_Dup()};
   CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-
   cvd_common::Args argv_str = {
       kServerExecPath,
       fmt::format("-{}={}", kInternalServerFd, server_dup.get()),
@@ -200,15 +199,28 @@ Result<void> CvdServer::Exec(const ExecParam& exec_param) {
     argv_cstr.emplace_back(strdup(argv.c_str()));
   }
   argv_cstr.emplace_back(nullptr);
-  android::base::unique_fd new_exe_dup{exec_param.new_exe->UNMANAGED_Dup()};
-  CF_EXPECT(new_exe_dup.get() >= 0,
-            "dup: \"" << exec_param.new_exe->StrError() << "\"");
+  auto raw_exec_fd = exec_param.new_exe->UNMANAGED_Dup();
+  CF_EXPECT(raw_exec_fd >= 0, "dup: \"" << std::strerror(errno) << "\"");
+  if (fcntl(raw_exec_fd, F_SETFD, FD_CLOEXEC) != 0) {
+    LOG(WARNING) << "Failed to set FD_CLOEXEC on the exec file descriptor: "
+                 << std::strerror(errno)
+                 << ". As it's not fatal, so the operation continues";
+  }
+
+  ScopeGuard close_on_error([raw_exec_fd]() {
+    if (raw_exec_fd >= 0) {
+      close(raw_exec_fd);
+    }
+  });
 
   if (exec_param.verbose) {
     LOG(ERROR) << "Server Exec'ing: " << android::base::Join(argv_str, " ");
   }
 
-  fexecve(new_exe_dup.get(), argv_cstr.data(), environ);
+  server_fd_->Close();
+  exec_param.carryover_client_fd->Close();
+  exec_param.new_exe->Close();
+  fexecve(raw_exec_fd, argv_cstr.data(), environ);
   for (const auto& argv : argv_cstr) {
     free(argv);
   }
@@ -476,11 +488,10 @@ Result<int> CvdServerMain(ServerMainParam&& param) {
   CvdServer server(build_api, epoll_pool, lock_manager, instance_manager,
                    *host_tool_target_manager, *server_logger);
 
-  std::optional<SharedFD> memory_carryover_fd =
-      std::move(param.memory_carryover_fd);
-  if (memory_carryover_fd) {
+  if (param.memory_carryover_fd) {
+    SharedFD memory_carryover_fd = std::move(*param.memory_carryover_fd);
     const std::string json_string =
-        CF_EXPECT(ReadAllFromMemFd(*memory_carryover_fd));
+        CF_EXPECT(ReadAllFromMemFd(memory_carryover_fd));
     CF_EXPECT(server.InstanceDbFromJson(json_string),
               "Failed to load from: " << json_string);
   }

@@ -393,6 +393,8 @@ class FileInstance {
   // if appropriate
   Result<std::string> ProcFdLinkTarget() const;
 
+  int GetFd() const { return fd_; }
+
  private:
   FileInstance(int fd, int in_errno);
   FileInstance* Accept(struct sockaddr* addr, socklen_t* addrlen) const;
