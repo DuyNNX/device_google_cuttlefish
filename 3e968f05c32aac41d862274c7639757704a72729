@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d7c68d_58fd3f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-01-18T01:15:11Z",
+      "side": 1,
+      "message": "Here is the first step to allowing UWB in netsim for Cuttlefish. `netsim_uwb` is false by default until full implementation is completed.",
+      "revId": "3e968f05c32aac41d862274c7639757704a72729",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
