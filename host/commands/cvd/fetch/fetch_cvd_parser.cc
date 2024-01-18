@@ -59,6 +59,7 @@ Flag GflagsCompatFlagSeconds(const std::string& name,
 
 std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
                                  BuildApiFlags& build_api_flags,
+                                 CredentialFlags& credential_flags,
                                  VectorFlags& vector_flags,
                                  std::string& directory) {
   std::vector<Flag> flags;
@@ -98,6 +99,18 @@ std::vector<Flag> GetFlagsVector(FetchFlags& fetch_flags,
   flags.emplace_back(
       GflagsCompatFlag("api_base_url", build_api_flags.api_base_url)
           .Help("The base url for API requests to download artifacts from"));
+
+  flags.emplace_back(
+      GflagsCompatFlag("use_gce_metadata", credential_flags.use_gce_metadata)
+          .Help("Enforce using GCE metadata credentials."));
+  flags.emplace_back(
+      GflagsCompatFlag("credential_filepath",
+                       credential_flags.credential_filepath)
+          .Help("Enforce reading credentials from the given filepath."));
+  flags.emplace_back(GflagsCompatFlag("service_account_filepath",
+                                      credential_flags.service_account_filepath)
+                         .Help("Enforce reading service account credentials "
+                               "from the given filepath."));
 
   flags.emplace_back(
       GflagsCompatFlag("default_build", vector_flags.default_build)
@@ -168,11 +181,12 @@ Result<int> GetNumberOfBuilds(
 Result<FetchFlags> GetFlagValues(int argc, char** argv) {
   FetchFlags fetch_flags;
   BuildApiFlags build_api_flags;
+  CredentialFlags credential_flags;
   VectorFlags vector_flags;
   std::string directory;
 
-  std::vector<Flag> flags =
-      GetFlagsVector(fetch_flags, build_api_flags, vector_flags, directory);
+  std::vector<Flag> flags = GetFlagsVector(
+      fetch_flags, build_api_flags, credential_flags, vector_flags, directory);
   std::vector<std::string> args = ArgsToVec(argc - 1, argv + 1);
   CF_EXPECT(ParseFlags(flags, args), "Could not process command line flags.");
 
@@ -201,6 +215,20 @@ Result<FetchFlags> GetFlagValues(int argc, char** argv) {
     }
   }
 
+  if (!build_api_flags.credential_source.empty()) {
+    LOG(ERROR) << "Please use the new, specific credential flags instead of "
+                  "the deprecated --credential_source";
+  }
+  std::vector<bool> set_credential_flags = {
+      !build_api_flags.credential_source.empty(),
+      credential_flags.use_gce_metadata,
+      !credential_flags.credential_filepath.empty(),
+      !credential_flags.service_account_filepath.empty()};
+  CF_EXPECT_LE(std::count(set_credential_flags.cbegin(),
+                          set_credential_flags.cend(), true),
+               1, "At most a single credential flag may be set.");
+
+  build_api_flags.credential_flags = credential_flags;
   fetch_flags.build_api_flags = build_api_flags;
   fetch_flags.vector_flags = vector_flags;
   fetch_flags.number_of_builds = CF_EXPECT(GetNumberOfBuilds(
