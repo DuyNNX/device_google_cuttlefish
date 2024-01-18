@@ -46,6 +46,30 @@
       },
       "revId": "340e14e58ace80c42f9b53a4ab63073306838810",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ca7579_f10d3932",
+        "filename": "tools/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-18T07:16:33Z",
+      "side": 1,
+      "message": "\u003e As far as I know, currently our infra does not expect that launch_cvd_arm64_server.sh is within cvd-host_package.\n\nLGTM, thanks for clarifying!",
+      "parentUuid": "83d07fce_cd4aa57c",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "340e14e58ace80c42f9b53a4ab63073306838810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
