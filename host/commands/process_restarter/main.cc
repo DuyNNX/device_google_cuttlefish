@@ -87,7 +87,7 @@ Result<int> RunProcessRestarter(std::vector<std::string> args) {
   siginfo_t info;
   do {
     CF_EXPECT(!exec_args.empty());
-    LOG(VERBOSE) << "Starting monitored process " << exec_args.front();
+    LOG(DEBUG) << "Starting monitored process " << exec_args.front();
     // The Execute() API and all APIs effectively called by it show the proper
     // error message using LOG(ERROR).
     auto options = CF_EXPECT(OptionsForExecutable(exec_args.front()));
