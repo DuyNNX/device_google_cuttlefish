@@ -141,6 +141,30 @@
       },
       "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49c612f_11ba0161",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-19T03:57:56Z",
+      "side": 1,
+      "message": "\u003e is it triggered from within the openwrt guest?\n\nI think you\u0027re hoping OpenWRT guest VM instance leaves a log into launcher.log why it needs reboot right before doing it, but I think it\u0027s hard to do that since the log file is distinguished. So to visualize the issue easily for others who investigates CF log, I think we should leave a log from host side.\n\n\u003e I was just hoping to have one that explains why there is always a reboot, at the time the reboot happens, so that someone confused by it would find the answer easily.\n\n\u003e why there is always a reboot,\n\nCurrent log can explain this.\n\n\u003e at the time the reboot happens,\n\nLog mentioned in aosp/2918967 leaves a comment at the time reboot happens. But there\u0027s no explanation about why.\n\nSo to satisfy both, it\u0027s not hard to do technically. But hesitating because of leaving identifying and leaving openwrt related log into process_restarter, which is used for other processes as well.",
+      "parentUuid": "adfff2c9_e537367a",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
