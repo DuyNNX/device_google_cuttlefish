@@ -22,6 +22,30 @@
       },
       "revId": "8739465697254377a7168e3500160b6d7c71cbc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d01caea_5bb68859",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-19T00:52:31Z",
+      "side": 1,
+      "message": "asking the author to fix the log in https://r.android.com/2899553",
+      "parentUuid": "921c7204_1c0e2446",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 60
+      },
+      "revId": "8739465697254377a7168e3500160b6d7c71cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
