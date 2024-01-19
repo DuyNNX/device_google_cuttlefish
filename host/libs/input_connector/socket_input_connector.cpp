@@ -29,6 +29,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 
@@ -252,6 +253,14 @@ InputSocketsEventSink::~InputSocketsEventSink() {
   --sinks_count_;
 }
 
+static Result<bool> IsChromeOsDevice() {
+  auto config = CF_EXPECT(CuttlefishConfig::Get());
+  auto boot_flow = config->ForDefaultInstance().boot_flow();
+  return boot_flow == CuttlefishConfig::InstanceSpecific::BootFlow::ChromeOs ||
+         boot_flow ==
+             CuttlefishConfig::InstanceSpecific::BootFlow::ChromeOsDisk;
+}
+
 Result<void> InputSocketsEventSink::SendTouchEvent(
     const std::string& device_label, int x, int y, bool down) {
   auto buffer = CreateBuffer(input_devices_.event_type, 4);
@@ -280,6 +289,10 @@ Result<void> InputSocketsEventSink::SendMultiTouchEvent(
   auto& ts = ts_it->second;
 
   for (auto& f : slots) {
+    if (CF_EXPECT(IsChromeOsDevice())) {
+      SendTouchEvent(device_label, f.x, f.y, down);
+      continue;
+    }
     auto this_id = f.id;
     auto this_x = f.x;
     auto this_y = f.y;
