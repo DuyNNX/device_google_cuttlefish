@@ -117,6 +117,30 @@
       },
       "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfff2c9_e537367a",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-19T03:10:50Z",
+      "side": 1,
+      "message": "I think there are plenty of logs showing that openwrt is restarting already. I was just hoping to have one that explains why there is always a reboot, at the time the reboot happens, so that someone confused by it would find the answer easily.\n\nIf it isn\u0027t easy to do that correctly, then I wouldn\u0027t bother and would suggest reverting this. Better to spend effort on a real fix once it is possible.",
+      "parentUuid": "e29c549b_e0220c1a",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
