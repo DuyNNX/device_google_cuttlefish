@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad52e12_bb3ddc5f",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-01-19T23:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762e1d80_53e9253d",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86fe9cc_bdd56d3a",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-01-19T23:49:48Z",
+      "side": 1,
+      "message": "Done. Changed to parent directory.",
+      "parentUuid": "ebbc368c_4aef67b6",
+      "range": {
+        "startLine": 53,
+        "startChar": 71,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92f01432_ef60cab0",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-18T10:39:45Z",
       "side": 1,
       "message": "If inotify is ready to read, but the caller does not call read(), the next select() returns immediately. The function should read the event or initialize inotify again.",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "b7f5874c792cfed772e26550d212144409d15f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a52ea51_41dc3fde",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-01-19T23:49:48Z",
+      "side": 1,
+      "message": "Done. Added read() after select() function.",
+      "parentUuid": "92f01432_ef60cab0",
       "range": {
         "startLine": 83,
         "startChar": 15,
