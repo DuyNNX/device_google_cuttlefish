@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f48ae66_1355d341",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-19T18:33:39Z",
+      "side": 1,
+      "message": "Instead of asking on every slot whether this is a chromeos device, can that question be asked at the time of instantiating the input connector and then creating one that always sends single touch or multitouch events accordingly?\nThe check for which guest OS is being run should not be in the connector library or even in webRTC, but in run_cvd, and then webRTC should receive a flag (or config value) that instructs it to use a single-touch or multi-touch connector.",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 5
+      },
+      "revId": "31acdaad206dd66fcab4cb8d5cd8fdd17a89f727",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
