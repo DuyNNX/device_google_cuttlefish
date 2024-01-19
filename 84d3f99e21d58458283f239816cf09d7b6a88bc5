@@ -93,6 +93,30 @@
       },
       "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29c549b_e0220c1a",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-19T02:33:02Z",
+      "side": 1,
+      "message": "For that, how about tracking the log seems like this instead? Restarting OpenWRT is managed by process_restarter.\n\n```\nopenwrt D 01-19 11:26:34 4188784 4188784 log_tee.cpp:169] Starting monitored process /usr/local/google/home/seungjaeyoo/Workspace/aosp_main_1/out/host/linux-x86/bin/crosvm\n```\n\nHowever it may need to change its debug level from `VERBOSE`.\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/process_restarter/main.cc;l\u003d90;drc\u003d38c85ea37800d1d8a1d850bafd9229f46f5704a9\n\nIf you want that log, let\u0027s merge aosp/2918967 then.",
+      "parentUuid": "c247a07e_9d3749fa",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
