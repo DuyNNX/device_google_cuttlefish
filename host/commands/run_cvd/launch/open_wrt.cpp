@@ -62,13 +62,19 @@ class OpenWrt : public CommandSource {
       return wmediumd_server_.WaitForAvailability();
     });
 
-    /* TODO(b/305102099): Due to hostapd issue of OpenWRT 22.03.X versions,
-     * OpenWRT instance should be rebooted.
-     */
-    LOG(DEBUG) << "Restart OpenWRT due to hostapd issue";
-    ap_cmd.ApplyProcessRestarter(instance_.crosvm_binary(),
-                                 /*first_time_argument=*/"",
-                                 kOpenwrtVmResetExitCode);
+    const std::string snapshot_dir = config_.snapshot_path();
+    if (!snapshot_dir.empty()) {
+      CF_EXPECT(ap_cmd.SetToRestoreFromSnapshot(snapshot_dir, instance_.id(),
+                                                "_openwrt"));
+    } else {
+      /* TODO(b/305102099): Due to hostapd issue of OpenWRT 22.03.X versions,
+       * OpenWRT instance should be rebooted.
+       */
+      LOG(DEBUG) << "Restart OpenWRT due to hostapd issue";
+      ap_cmd.ApplyProcessRestarter(instance_.crosvm_binary(),
+                                   /*first_time_argument=*/"",
+                                   kOpenwrtVmResetExitCode);
+    }
     ap_cmd.Cmd().AddParameter("run");
     ap_cmd.AddControlSocket(
         instance_.PerInstanceInternalUdsPath(crosvm_for_ap_socket),
@@ -84,12 +90,6 @@ class OpenWrt : public CommandSource {
     SharedFD wifi_tap;
     if (environment_.enable_wifi()) {
       wifi_tap = ap_cmd.AddTap(instance_.wifi_tap_name());
-    }
-
-    const std::string snapshot_dir = config_.snapshot_path();
-    if (!snapshot_dir.empty()) {
-      CF_EXPECT(ap_cmd.SetToRestoreFromSnapshot(snapshot_dir, instance_.id(),
-                                                "_openwrt"));
     }
 
     /* TODO(kwstephenkim): delete this code when Minidroid completely disables
