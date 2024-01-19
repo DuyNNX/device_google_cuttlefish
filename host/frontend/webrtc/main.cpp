@@ -17,6 +17,7 @@
 #include <memory>
 
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <fruit/fruit.h>
 #include <gflags/gflags.h>
@@ -43,6 +44,8 @@
 #include "host/libs/input_connector/socket_input_connector.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
+DEFINE_string(multitouch_fds, "",
+              "A list of fds to listen on for touch connections.");
 DEFINE_string(touch_fds, "",
               "A list of fds to listen on for touch connections.");
 DEFINE_int32(rotary_fd, -1, "An fd to listen on for rotary connections.");
@@ -134,9 +137,31 @@ int main(int argc, char** argv) {
       FLAGS_write_virtio_input ? cuttlefish::InputEventType::Virtio
                                : cuttlefish::InputEventType::Evdev);
   auto display_counter = 0;
-  for (const auto& touch_fd_str : android::base::Split(FLAGS_touch_fds, ",")) {
-    auto touch_fd = std::stoi(touch_fd_str);
-    auto display_label = "display_" + std::to_string(display_counter++);
+  using android::base::Split;
+  for (const auto& multitouch_fd_str : Split(FLAGS_multitouch_fds, ",")) {
+    if (multitouch_fd_str.empty()) {
+      continue;
+    }
+    int multitouch_fd;
+    if (!android::base::ParseInt(multitouch_fd_str.c_str(), &multitouch_fd)) {
+      LOG(ERROR) << "Invalid FD '" << multitouch_fd_str << "'";
+      return -1;
+    }
+    auto display_label = fmt::format("display_{}", display_counter++);
+    inputs_builder.WithMultitouchDevice(
+        display_label, cuttlefish::SharedFD::Dup(multitouch_fd));
+    close(multitouch_fd);
+  }
+  for (const auto& touch_fd_str : Split(FLAGS_touch_fds, ",")) {
+    if (touch_fd_str.empty()) {
+      continue;
+    }
+    int touch_fd;
+    if (!android::base::ParseInt(touch_fd_str.c_str(), &touch_fd)) {
+      LOG(ERROR) << "Invalid FD '" << touch_fd_str << "'";
+      return -1;
+    }
+    auto display_label = fmt::format("display_{}", display_counter++);
     inputs_builder.WithTouchDevice(display_label,
                                    cuttlefish::SharedFD::Dup(touch_fd));
     close(touch_fd);
