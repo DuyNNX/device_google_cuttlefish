@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921c7204_1c0e2446",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-19T00:49:08Z",
+      "side": 1,
+      "message": "as i understand it, this doesn\u0027t force the VM to restart, it just adds support for re-invoking crosvm when the guest requests a restart\n\nif you saw new behavior after this, i\u0027d bet it is because openwrt exited and CF no longer attempts to restart it",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 60
+      },
+      "revId": "8739465697254377a7168e3500160b6d7c71cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
