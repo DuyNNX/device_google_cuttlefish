@@ -234,13 +234,19 @@ std::vector<gflags::CommandLineFlagInfo> FlagsForSubprocess(std::string helpxml_
 
 } // namespace
 
-FlagForwarder::FlagForwarder(std::set<std::string> subprocesses)
+FlagForwarder::FlagForwarder(std::set<std::string> subprocesses,
+                             std::vector<std::string> args)
     : subprocesses_(std::move(subprocesses)) {
   std::map<std::string, std::string> flag_to_type = CurrentFlagsToTypes();
 
   for (const auto& subprocess : subprocesses_) {
     cuttlefish::Command cmd(subprocess);
     cmd.AddParameter("--helpxml");
+
+    for (auto arg : args) {
+      cmd.AddParameter(arg);
+    }
+
     std::string helpxml_input, helpxml_output, helpxml_error;
     cuttlefish::SubprocessOptions options;
     options.Verbose(false);
