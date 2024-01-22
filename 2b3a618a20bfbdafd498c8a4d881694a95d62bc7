@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d936b0a1_1bc08091",
+        "filename": "host/commands/cvd/fetch/fetch_cvd_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-01-22T22:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437e9763_adfdd125",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "2b3a618a20bfbdafd498c8a4d881694a95d62bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4b6cf1_a86d7a82",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943b5772_00c50058",
+        "filename": "host/commands/cvd/fetch/fetch_cvd_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-01-22T22:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c720b8_37a99888",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "2b3a618a20bfbdafd498c8a4d881694a95d62bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8cc5d8f_5f68522a",
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "The intention was clear from the error message, but the code was not particularly easy to follow, addition after converting to int would be easier to follow I think.",
       "parentUuid": "4bb3efbb_1862f118",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 66
+      },
+      "revId": "2b3a618a20bfbdafd498c8a4d881694a95d62bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f347966_aa3e0c34",
+        "filename": "host/commands/cvd/fetch/fetch_cvd_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-01-22T22:26:23Z",
+      "side": 1,
+      "message": "Done, here and in the corresponding block in `credential_source.cc`.  Hopefully the new intermediate variable makes the addition clearer than `std::count` of boolean values.",
+      "parentUuid": "f8147db7_20fb2b28",
       "range": {
         "startLine": 222,
         "startChar": 2,
@@ -308,6 +380,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce78fc9d_e75a4111",
+        "filename": "host/libs/web/credential_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-01-22T22:26:23Z",
+      "side": 1,
+      "message": "Moved it to `files.h/cpp` because of the [`FileExists`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/files.h;l\u003d29;drc\u003ddda7e9726c7259385e3cb0a0decef146fa912eef) dependency.",
+      "parentUuid": "f7a3c9af_6fb9fc99",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "2b3a618a20bfbdafd498c8a4d881694a95d62bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f24ae5_c561d88d",
@@ -369,6 +465,30 @@
       "side": 1,
       "message": "This is a nit, so you can leave it as it is now.\n\nThe best way I can think for organizing this is to expose different functions for getting a `CredentialSource` from a oauth_filepath, gce_metadata, credential_filepath and service_account_filepath in this file. And then have the general `GetCredentialSource` that checks which option is true/non-empty calls one of the aforementioned reside in the fetch_cvd side.",
       "parentUuid": "b0cf53c3_0a45b70f",
+      "range": {
+        "startLine": 397,
+        "startChar": 39,
+        "endLine": 399,
+        "endChar": 47
+      },
+      "revId": "2b3a618a20bfbdafd498c8a4d881694a95d62bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7085c4c_087c7887",
+        "filename": "host/libs/web/credential_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-01-22T22:26:23Z",
+      "side": 1,
+      "message": "I agree with your suggestion for better organization.  Will save that refactor for when `credential_source` is removed.",
+      "parentUuid": "a4b77e71_d7a1adf6",
       "range": {
         "startLine": 397,
         "startChar": 39,
