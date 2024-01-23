@@ -22,6 +22,30 @@
       },
       "revId": "e27583bc3c6fafd6b5a7240299d800d7c0a6aa0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74001b31_a85f5e8a",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-23T17:52:39Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "83318872_39f9dbba",
+      "range": {
+        "startLine": 979,
+        "startChar": 0,
+        "endLine": 980,
+        "endChar": 78
+      },
+      "revId": "e27583bc3c6fafd6b5a7240299d800d7c0a6aa0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
