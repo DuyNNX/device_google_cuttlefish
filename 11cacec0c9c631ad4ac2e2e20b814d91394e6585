@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96e317d_1d0c5346",
+        "filename": "common/libs/utils/result.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-01-23T20:36:19Z",
+      "side": 1,
+      "message": "nit: remove redundant empty line?",
+      "revId": "11cacec0c9c631ad4ac2e2e20b814d91394e6585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
