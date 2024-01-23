@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652a2803_11f9335e",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-23T23:32:12Z",
+      "side": 1,
+      "message": "nit: you can avoid this verbosity by iterating like this:\n\n```\nfor (const auto\u0026 [label, touchpad_desc]: touchpads_) {\n...\n}\n```",
+      "range": {
+        "startLine": 435,
+        "startChar": 29,
+        "endLine": 435,
+        "endChar": 47
+      },
+      "revId": "be427e1f9d0b4d3395eff9601ce891596e15c22c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
