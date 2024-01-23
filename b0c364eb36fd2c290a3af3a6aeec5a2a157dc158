@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba5fed7_d8af9433",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-23T22:00:14Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Done.",
+      "parentUuid": "24e14cfa_eaccd9d4",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 35
+      },
+      "revId": "b0c364eb36fd2c290a3af3a6aeec5a2a157dc158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7934277d_11cddcbf",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-23T19:14:38Z",
       "side": 1,
       "message": "This can still be accomplished with `unique_fd`. The `fcntl` above only has to be changed to\n\n`fcntl(new_exe_dup.get(), F_SETFD, FD_CLOEXEC)`\n\n`unique_fd` is a more targeted type than `ScopeGuard`.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 5
+      },
+      "revId": "b0c364eb36fd2c290a3af3a6aeec5a2a157dc158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b519dbf1_9842bcaa",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-23T22:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7934277d_11cddcbf",
       "range": {
         "startLine": 210,
         "startChar": 2,
