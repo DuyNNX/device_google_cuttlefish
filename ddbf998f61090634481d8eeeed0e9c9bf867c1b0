@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75eb3f02_20dff3f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-23T19:29:20Z",
+      "side": 1,
+      "message": "Please confirm that the issues around running `cvd start --daemon` and interrupting / exiting that early doesn\u0027t leave processes hanging.",
+      "revId": "ddbf998f61090634481d8eeeed0e9c9bf867c1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1306f253_a57eb26f",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-23T19:29:20Z",
+      "side": 1,
+      "message": "nit: because `possible_cmds` isn\u0027t used anywhere else, this could be\n\n```\nstatic constexpr char kPossibleCmds[] \u003d R\"(\"cvd_start\" or \"launch_cvd\")\";\n```\n\n- [Compiler explorer](https://godbolt.org/z/drs7dqT7b)\n- [Cppreference](https://en.cppreference.com/w/cpp/language/string_literal#Raw_string_literals)",
+      "range": {
+        "startLine": 517,
+        "startChar": 12,
+        "endLine": 520,
+        "endChar": 59
+      },
+      "revId": "ddbf998f61090634481d8eeeed0e9c9bf867c1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d599a7e_c851528c",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-23T19:29:20Z",
+      "side": 1,
+      "message": "nit: could also be\n\n```\nstatic constexpr std::string_view kValidFalseStrings[] \u003d {\"n\", \"no\", \"false\"};\n```",
+      "range": {
+        "startLine": 529,
+        "startChar": 12,
+        "endLine": 530,
+        "endChar": 71
+      },
+      "revId": "ddbf998f61090634481d8eeeed0e9c9bf867c1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
