@@ -158,7 +158,9 @@ static Result<void> ListenEventsAndProxy(int events_fd,
 
   if (FLAGS_start_immediately) {
     LOG(INFO) << "start_immediately was set to true, so starting proxying";
-    proxy = std::move(CF_EXPECT(StartProxyAsync(server, client)));
+    if (start == monitor::Event::AdbdStarted) {
+      proxy = std::move(CF_EXPECT(StartProxyAsync(server, client)));
+    }
   }
 
   LOG(DEBUG) << "Start reading events to start/stop proxying";
