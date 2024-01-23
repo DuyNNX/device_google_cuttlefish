@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c853359f_81d460f1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-23T07:27:11Z",
+      "side": 1,
+      "message": "Can we use `instance.start_wmediumd_instance()` or similar one, not to introduce extra variables?",
+      "range": {
+        "startLine": 1663,
+        "startChar": 8,
+        "endLine": 1663,
+        "endChar": 31
+      },
+      "revId": "e4da86e7d3e68abfcf3d12c75dd8dbac8e315023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
