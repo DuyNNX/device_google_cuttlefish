@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ffead8_a943b923",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-01-23T06:03:03Z",
+      "side": 1,
+      "message": "i think `--start_immediately\u003dtrue` is only set from `host/libs/config/adb/launch.cpp`, so this should run for fastboot",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "a86cee3ab6a619a35e079d3ad34b76bdf4d286fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
