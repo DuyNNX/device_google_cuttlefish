@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130ddc85_f61f8f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-23T22:00:21Z",
+      "side": 1,
+      "message": "confirmed.",
+      "parentUuid": "75eb3f02_20dff3f7",
+      "revId": "ddbf998f61090634481d8eeeed0e9c9bf867c1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1306f253_a57eb26f",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19b6528_b24bbfd4",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-23T22:00:21Z",
+      "side": 1,
+      "message": "Thank you! Done.",
+      "parentUuid": "1306f253_a57eb26f",
+      "range": {
+        "startLine": 517,
+        "startChar": 12,
+        "endLine": 520,
+        "endChar": 59
+      },
+      "revId": "ddbf998f61090634481d8eeeed0e9c9bf867c1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d599a7e_c851528c",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-01-23T19:29:20Z",
       "side": 1,
       "message": "nit: could also be\n\n```\nstatic constexpr std::string_view kValidFalseStrings[] \u003d {\"n\", \"no\", \"false\"};\n```",
+      "range": {
+        "startLine": 529,
+        "startChar": 12,
+        "endLine": 530,
+        "endChar": 71
+      },
+      "revId": "ddbf998f61090634481d8eeeed0e9c9bf867c1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4507e0_1e270698",
+        "filename": "host/commands/cvd/server_command/start.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2024-01-23T22:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d599a7e_c851528c",
       "range": {
         "startLine": 529,
         "startChar": 12,
