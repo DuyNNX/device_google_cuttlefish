@@ -16,6 +16,24 @@
       "message": "nit: remove redundant empty line?",
       "revId": "11cacec0c9c631ad4ac2e2e20b814d91394e6585",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624d8c63_bc5162f0",
+        "filename": "common/libs/utils/result.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-23T21:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96e317d_1d0c5346",
+      "revId": "11cacec0c9c631ad4ac2e2e20b814d91394e6585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
