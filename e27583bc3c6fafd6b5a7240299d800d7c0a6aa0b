@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83318872_39f9dbba",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-23T08:15:37Z",
+      "side": 0,
+      "message": "`fmtlib` before [9.0.0](https://github.com/fmtlib/fmt/releases/tag/9.0.0) would auto-detect and use `operator\u003c\u003c(std::ostream\u0026, T)` formatter functions, but as of 9.0.0 it requires the `fmt::ostream_formatter` definitions.\n\nSo this construct should work:\n```\n#if FMT_VERSION \u003e\u003d 90000\ntemplate \u003c\u003e\nstruct fmt::formatter\u003ccuttlefish::ExternalNetworkMode\u003e : ostream_formatter {};\n#endif\n```\n\n- [Compiler explorer on fmtlib 10.2.1](https://godbolt.org/z/zY65dEz1P)\n- [Compiler explorer on fmtlib 8.1.1](https://godbolt.org/z/9c8zT4KPT)\n\nValidate using the \"Libraries\" button on the top right pane.",
+      "range": {
+        "startLine": 979,
+        "startChar": 0,
+        "endLine": 980,
+        "endChar": 78
+      },
+      "revId": "e27583bc3c6fafd6b5a7240299d800d7c0a6aa0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
