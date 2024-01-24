@@ -58,6 +58,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/macros.h>
+#include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 
@@ -470,16 +471,13 @@ int GetDiskUsage(const std::string& path) {
   du_cmd.AddParameter("-k");
   du_cmd.AddParameter("-s");
   du_cmd.AddParameter(path);
-  SharedFD read_fd;
-  SharedFD write_fd;
-  SharedFD::Pipe(&read_fd, &write_fd);
-  du_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, write_fd);
-  auto subprocess = du_cmd.Start();
-  std::array<char, 1024> text_output{};
-  const auto bytes_read = read_fd->Read(text_output.data(), text_output.size());
-  CHECK_GT(bytes_read, 0) << "Failed to read from pipe " << strerror(errno);
-  std::move(subprocess).Wait();
-  return atoi(text_output.data()) * 1024;
+
+  std::string out;
+  CHECK_EQ(RunWithManagedStdio(std::move(du_cmd), nullptr, &out, nullptr), 0);
+  CHECK_GT(out.size(), 0);
+  int usage = 0;
+  CHECK(android::base::ParseInt(out, &usage, 0));
+  return usage;
 }
 
 /**
