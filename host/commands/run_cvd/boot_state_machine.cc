@@ -44,7 +44,8 @@ namespace {
 SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   auto restore_pipe_name = instance.restore_pipe_name();
-  SharedFD read_end, write_end, restore_pipe_read;
+  auto restore_adbd_pipe_name = instance.restore_adbd_pipe_name();
+  SharedFD read_end, write_end, restore_pipe_read, restore_pipe_write_adbd;
   if (!config.snapshot_path().empty()) {
     if (Result<SharedFD> restore_pipe = SharedFD::Fifo(restore_pipe_name, 0600);
         !restore_pipe.ok()) {
@@ -53,6 +54,15 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
       return {};
     } else {
       restore_pipe_read = restore_pipe.value();
+    }
+    if (Result<SharedFD> restore_pipe_adbd =
+            SharedFD::Fifo(restore_adbd_pipe_name, 0600);
+        !restore_pipe_adbd.ok()) {
+      LOG(ERROR) << "Unable to create adbd restore fifo"
+                 << restore_pipe_adbd.error().FormatForEnv();
+      return {};
+    } else {
+      restore_pipe_write_adbd = restore_pipe_adbd.value();
     }
   }
   if (!SharedFD::Pipe(&read_end, &write_end)) {
@@ -80,6 +90,9 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
                    << restore_pipe_read->StrError();
         std::exit(RunnerExitCodes::kDaemonizationError);
       }
+      CHECK(cuttlefish::WriteAll(restore_pipe_write_adbd, "2") == 1)
+          << "Error writing to adbd restore pipe: "
+          << restore_pipe_write_adbd->StrError() << ". This is unrecoverable.";
       exit_code = RunnerExitCodes::kSuccess;
       std::exit(exit_code);
     }
