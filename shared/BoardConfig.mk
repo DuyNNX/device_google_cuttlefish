@@ -18,7 +18,7 @@
 # Common BoardConfig for all supported architectures.
 #
 
-TARGET_KERNEL_USE ?= 6.1
+TARGET_KERNEL_USE ?= 6.6
 TARGET_KERNEL_ARCH ?= $(TARGET_ARCH)
 SYSTEM_DLKM_SRC ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)
 TARGET_KERNEL_PATH ?= $(SYSTEM_DLKM_SRC)/kernel-$(TARGET_KERNEL_USE)
@@ -69,11 +69,16 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
 # mac80211_hwsim.radios=0 has to be specified in the modules options file (which we
 # only read in first stage) and mac80211_hwsim has to be loaded in first stage consequently..
 ifneq ($(TARGET_KERNEL_ARCH),riscv64)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard $(SYSTEM_DLKM_SRC)/libarc4.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard $(SYSTEM_DLKM_SRC)/rfkill.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard $(KERNEL_MODULES_PATH)/cfg80211.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard $(KERNEL_MODULES_PATH)/mac80211.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard $(KERNEL_MODULES_PATH)/mac80211_hwsim.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(wildcard $(SYSTEM_DLKM_SRC)/libarc4.ko) \
+    $(wildcard $(SYSTEM_DLKM_SRC)/rfkill.ko) \
+    $(wildcard $(KERNEL_MODULES_PATH)/mac80211_hwsim.ko)
+# On some kernels, these come from the system side, and on others, from vendor
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(wildcard $(SYSTEM_DLKM_SRC)/cfg80211.ko) \
+    $(wildcard $(SYSTEM_DLKM_SRC)/mac80211.ko) \
+    $(wildcard $(KERNEL_MODULES_PATH)/cfg80211.ko) \
+    $(wildcard $(KERNEL_MODULES_PATH)/mac80211.ko)
 BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
 endif
 ALL_KERNEL_MODULES := $(wildcard $(KERNEL_MODULES_PATH)/*.ko)
