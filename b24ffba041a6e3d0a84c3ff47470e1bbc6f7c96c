@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc0a615_35cc63a0",
+        "filename": "host/libs/config/instance_nums.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-24T01:27:04Z",
+      "side": 1,
+      "message": "`atoi` is not safe: b/322065564",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "b24ffba041a6e3d0a84c3ff47470e1bbc6f7c96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
