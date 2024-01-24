@@ -87,10 +87,20 @@ int main(int argc, char** argv) {
                      << restore_pipe->StrError();
           return 2;
         }
+        cuttlefish::SharedFD restore_pipe_adbd = cuttlefish::SharedFD::Open(
+            instance.restore_adbd_pipe_name().c_str(), O_WRONLY);
+        if (!restore_pipe_adbd->IsOpen()) {
+          LOG(ERROR) << "Error opening restore pipe: "
+                     << restore_pipe_adbd->StrError();
+          return 2;
+        }
 
         CHECK(cuttlefish::WriteAll(restore_pipe, "1") == 1)
             << "Error writing to restore pipe: " << restore_pipe->StrError()
             << ". This is unrecoverable.";
+        CHECK(cuttlefish::WriteAll(restore_pipe_adbd, "2") == 1)
+            << "Error writing to adbd restore pipe: "
+            << restore_pipe_adbd->StrError() << ". This is unrecoverable.";
       }
     }
   }
