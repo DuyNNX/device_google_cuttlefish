@@ -54,6 +54,13 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     } else {
       restore_pipe_read = restore_pipe.value();
     }
+    if (Result<SharedFD> restore_adbd_pipe =
+            SharedFD::Fifo(instance.restore_adbd_pipe_name(), 0600);
+        !restore_adbd_pipe.ok()) {
+      LOG(ERROR) << "Unable to create adbd restore fifo"
+                 << restore_adbd_pipe.error().FormatForEnv();
+      return {};
+    }
   }
   if (!SharedFD::Pipe(&read_end, &write_end)) {
     LOG(ERROR) << "Unable to create pipe";
