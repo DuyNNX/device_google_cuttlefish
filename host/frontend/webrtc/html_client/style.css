@@ -327,6 +327,8 @@ body {
 }
 
 #device-displays {
+  /* Don't show an outline when using the keyboard */
+  outline: 0px solid transparent;
   /* Take up the remaining width of the window.*/
   flex-grow: 1;
   /* Don't grow taller than the window.*/
@@ -335,8 +337,13 @@ body {
   position: relative;
   display: flex;
   flex-direction: row;
-  /* Don't show an outline when using the keyboard */
-  outline: 0px solid transparent;
+}
+
+#device-display-column {
+  /* Allows child elements to be positioned relative to this element. */
+  position: relative;
+  display: flex;
+  flex-direction: row;
 }
 
 /*
@@ -379,4 +386,59 @@ body {
   max-height: 100%;
   touch-action: none;
   border: var(--display-border);
+}
+
+#touchpad-modal {
+  /* Disable select to avoid weird behavior when dragging mouse while
+  interacting with touchpads */
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+#touchpad-modal-button {
+  display: none;
+}
+
+#touchpad-controls {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  outline: 0px solid transparent;
+}
+
+.touchpad {
+  background-color: var(--button-fg);
+  touch-action: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+  display: none;
+}
+
+.touchpad.selected {
+  display: block;
+}
+
+.touchpad:active {
+  background-color: var(--button-pressed-bg);
+}
+
+#touchpad-list .selectors button {
+  color: var(--main-fg);
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+#touchpad-list .selectors button:hover {
+  color: var(--main-bg);
+  background-color: var(--main-fg);
+}
+
+#touchpad-list .selectors button.selected {
+  color: var(--main-bg);
+  background-color: var(--button-fg);
 }
