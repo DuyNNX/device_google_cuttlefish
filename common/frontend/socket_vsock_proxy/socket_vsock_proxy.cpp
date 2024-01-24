@@ -31,6 +31,7 @@
 #include "host/commands/kernel_log_monitor/utils.h"
 
 #ifdef CUTTLEFISH_HOST
+#include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/logging.h"
 #endif // CUTTLEFISH_HOST
 
@@ -158,6 +159,25 @@ static Result<void> ListenEventsAndProxy(int events_fd,
 
   if (FLAGS_start_immediately) {
     LOG(INFO) << "start_immediately was set to true, so starting proxying";
+#ifdef CUTTLEFISH_HOST
+    auto config = cuttlefish::CuttlefishConfig::Get();
+    auto instance = config->ForDefaultInstance();
+    SharedFD restore_pipe_read = cuttlefish::SharedFD::Open(
+        instance.restore_pipe_name() + "_adbd", O_RDONLY);
+    if (!restore_pipe_read->IsOpen()) {
+      LOG(ERROR) << "Error opening restore pipe: "
+                 << restore_pipe_read->StrError();
+      return {};
+    }
+    // Try to read from restore pipe. IF successfully reads, that means logcat
+    // has started, and the VM has resumed. Exit the thread.
+    char buff[1];
+    auto read = restore_pipe_read->Read(buff, 1);
+    if (read <= 0) {
+      LOG(ERROR) << "Could not read restore pipe: "
+                 << restore_pipe_read->StrError();
+    }
+#endif
     proxy = std::move(CF_EXPECT(StartProxyAsync(server, client)));
   }
 
