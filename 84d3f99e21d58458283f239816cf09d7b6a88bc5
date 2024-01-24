@@ -189,6 +189,30 @@
       },
       "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff176c08_6959e309",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-01-24T02:20:49Z",
+      "side": 1,
+      "message": "Then, I\u0027ll just make a revert change for this.\n\nBTW for visibility, I think it\u0027s better to leave TODO comments, just removing the DEBUG log only.",
+      "parentUuid": "658eb08d_25188b5d",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "84d3f99e21d58458283f239816cf09d7b6a88bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
