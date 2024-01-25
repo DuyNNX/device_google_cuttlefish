@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14618b01_5ddebf58",
+        "filename": "shared/graphics/sepolicy/service_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-01-25T19:05:01Z",
+      "side": 1,
+      "message": "Could you add a comment explaining the `mapper/minigbm` pattern (something about \"Corresponds to Minigbm\u0027s stablec mapper.minigbm.so\" or something like `type/instance` IIUC b/317178925#comment5).\n\nThis should help future readers since `mapper/minigbm` isn\u0027t directly found in code search.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "6c6edd1b107f4dba851fade70fe2dd38d650c0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c25a379_09f40846",
+        "filename": "shared/graphics/sepolicy/service_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-01-25T19:05:01Z",
+      "side": 1,
+      "message": "Will `hal_graphics_mapper_service` eventually cover mapper4 / `android.hardware.graphics.mapper@4.0-impl.minigbm.so` as well?",
+      "range": {
+        "startLine": 1,
+        "startChar": 31,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "6c6edd1b107f4dba851fade70fe2dd38d650c0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
