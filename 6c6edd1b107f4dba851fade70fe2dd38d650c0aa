@@ -45,6 +45,54 @@
       },
       "revId": "6c6edd1b107f4dba851fade70fe2dd38d650c0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6480c607_f39286b4",
+        "filename": "shared/graphics/sepolicy/service_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-01-25T19:24:44Z",
+      "side": 1,
+      "message": "Thank you Jason for the idea. Done.",
+      "parentUuid": "14618b01_5ddebf58",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "6c6edd1b107f4dba851fade70fe2dd38d650c0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31804bd_7d624d8e",
+        "filename": "shared/graphics/sepolicy/service_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-01-25T19:24:44Z",
+      "side": 1,
+      "message": "Well, for now we don\u0027t have a plan yet. This new context is used by servicemanager when querying info about passthrough HALs declared in device manifest. Afaik, `android.hardware.graphics.mapper@4.0-impl.minigbm.so` is HIDL thing, and we will deprecate HIDL right?\n\n(CC Steven)",
+      "parentUuid": "5c25a379_09f40846",
+      "range": {
+        "startLine": 1,
+        "startChar": 31,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "6c6edd1b107f4dba851fade70fe2dd38d650c0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
