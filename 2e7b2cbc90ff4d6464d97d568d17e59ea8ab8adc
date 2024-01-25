@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001fc2d7_09990bfc",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-25T18:50:13Z",
+      "side": 1,
+      "message": "This doesn\u0027t present a good way to mix single-touch devices with multi-touch devices as it would always take the first n displays as multi-touch and the remaining as single-touch.\n\nTo keep it simple I\u0027d prefer to outright disallow combining both, maybe by adding a `CHECK` to ensure at most one of the two flags are non-empty. This would also eliminate the need for two similar loops here as you only need to process one flag.",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 70
+      },
+      "revId": "2e7b2cbc90ff4d6464d97d568d17e59ea8ab8adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
