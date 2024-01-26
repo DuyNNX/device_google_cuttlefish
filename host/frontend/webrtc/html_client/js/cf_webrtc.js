@@ -244,6 +244,15 @@ class DeviceConnection {
     return this.#cameraSenders && this.#cameraSenders.length > 0;
   }
 
+  getTouchpad(touchpad_id) {
+    for (const touchpad of this.description.touchpads) {
+      if (touchpad.label == touchpad_id) {
+        return touchpad;
+      }
+    }
+    return null;
+  }
+
   getStream(stream_id) {
     if (stream_id in this.#streams) {
       return this.#streams[stream_id];

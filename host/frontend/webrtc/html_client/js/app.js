@@ -906,6 +906,7 @@ class DeviceControlApp {
       touchPadElem.classList.add("touchpad");
       touchPadElem.style.aspectRatio = touchpad.x_res / touchpad.y_res;
       touchPadElem.id = touchpad.label;
+      this.#addMouseTracking(touchPadElem);
       touchpadElementContainer.appendChild(touchPadElem);
 
       let tabButtonElem = document.createElement("button");

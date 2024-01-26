@@ -16,7 +16,7 @@
 
 'use strict';
 
-function trackPointerEvents(videoElement, dc) {
+function trackPointerEvents(touchInputElement, dc) {
   let activePointers = new Set();
 
   function onPointerDown(e) {
@@ -46,26 +46,37 @@ function trackPointerEvents(videoElement, dc) {
     sendEventUpdate(dc, e.target, [{x: e.offsetX, y: e.offsetY, id: e.pointerId}], true);
   }
 
-  videoElement.addEventListener('pointerdown', onPointerDown);
-  videoElement.addEventListener('pointermove', onPointerMove);
-  videoElement.addEventListener('pointerup', onPointerUp);
-  videoElement.addEventListener('pointerleave', onPointerUp);
-  videoElement.addEventListener('pointercancel', onPointerUp);
+  touchInputElement.addEventListener('pointerdown', onPointerDown);
+  touchInputElement.addEventListener('pointermove', onPointerMove);
+  touchInputElement.addEventListener('pointerup', onPointerUp);
+  touchInputElement.addEventListener('pointerleave', onPointerUp);
+  touchInputElement.addEventListener('pointercancel', onPointerUp);
 }
 
-function sendEventUpdate(dc, deviceDisplay, evs /*[{x, y, id}]*/, down) {
+function sendEventUpdate(dc, touchInputElement, evs /*[{x, y, id}]*/, down) {
   if (evs.length == 0) {
     return;
   }
 
-  // Before the first video frame arrives there is no way to know width and
-  // height of the device's screen, so turn every click into a click at 0x0.
-  // A click at that position is not more dangerous than anywhere else since
-  // the user is clicking blind anyways.
-  const videoWidth = deviceDisplay.videoWidth ? deviceDisplay.videoWidth : 1;
-  const elementWidth =
-      deviceDisplay.offsetWidth ? deviceDisplay.offsetWidth : 1;
-  const scaling = videoWidth / elementWidth;
+  const device_label = touchInputElement.id;
+  let actualWidth;
+  if (touchInputElement.nodeName == "VIDEO") {
+    // Before the first video frame arrives there is no way to know width and
+    // height of the device's screen, so turn every click into a click at 0x0.
+    // A click at that position is not more dangerous than anywhere else since
+    // the user is clicking blind anyways.
+    actualWidth = touchInputElement.videoWidth ? touchInputElement.videoWidth : 1;
+  } else {
+    // If this is a touchpad device, then scale based on the touchpad size
+    // reported by the device. As the touchpads elements are not created until
+    // the configuration is received from the guest (and they do not change), we
+    // are guaranteed to have this data available.
+    const touchpad = dc.getTouchpad(device_label);
+    actualWidth = touchpad.x_res;
+  }
+  const displayWidth =
+  touchInputElement.offsetWidth ? touchInputElement.offsetWidth : 1;
+  const scaling = actualWidth / displayWidth;
 
   let xArr = [];
   let yArr = [];
@@ -84,9 +95,6 @@ function sendEventUpdate(dc, deviceDisplay, evs /*[{x, y, id}]*/, down) {
 
   // NOTE: Rotation is handled automatically because the CSS rotation through
   // transforms also rotates the coordinates of events on the object.
-
-  const device_label = deviceDisplay.id;
-
   dc.sendMultiTouch(
       {idArr, xArr, yArr, down: down, device_label});
 }
