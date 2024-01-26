@@ -63,7 +63,6 @@ PRODUCT_PACKAGES += \
     tombstoned \
     tombstone_transmit.microdroid \
     cgroups.json \
-    task_profiles.json \
     public.libraries.android.txt \
     logcat \
     logd \
