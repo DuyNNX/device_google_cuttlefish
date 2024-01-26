@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53fe6c1_57f5302c",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-26T13:27:01Z",
+      "side": 1,
+      "message": "The last field is an array of unknown size. If the buffer is not large enough, read() does not read anything. The man pages suggest `sizeof(struct inotify_event) + NAME_MAX + 1 `.",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "06b9a118895d434a6c870f804021f5a2f553a798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da01f0a1_bdcd2af4",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-26T13:27:01Z",
+      "side": 1,
+      "message": "Please make sure that the return value \u003e 0.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "06b9a118895d434a6c870f804021f5a2f553a798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
