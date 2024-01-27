@@ -22,6 +22,8 @@ cc_library {
     srcs: [
         "android_build_api.cpp",
         "android_build_string.cpp",
+        "chrome_os_build_string.cpp",
+        "luci_build_api.cpp",
         "credential_source.cc",
         "http_client/http_client.cc",
         "http_client/http_client_util.cc",

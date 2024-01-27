@@ -42,8 +42,10 @@
 #include "host/libs/config/fetcher_config.h"
 #include "host/libs/web/android_build_api.h"
 #include "host/libs/web/android_build_string.h"
+#include "host/libs/web/chrome_os_build_string.h"
 #include "host/libs/web/credential_source.h"
 #include "host/libs/web/http_client/http_client.h"
+#include "host/libs/web/luci_build_api.h"
 
 namespace cuttlefish {
 namespace {
@@ -60,6 +62,7 @@ struct BuildStrings {
   std::optional<BuildString> android_efi_loader_build;
   std::optional<BuildString> otatools_build;
   std::optional<BuildString> host_package_build;
+  std::optional<ChromeOsBuildString> chrome_os_build;
 };
 
 struct DownloadFlags {
@@ -72,6 +75,7 @@ struct TargetDirectories {
   std::string otatools;
   std::string default_target_files;
   std::string system_target_files;
+  std::string chrome_os;
 };
 
 struct Builds {
@@ -82,6 +86,7 @@ struct Builds {
   std::optional<Build> bootloader;
   std::optional<Build> android_efi_loader;
   std::optional<Build> otatools;
+  std::optional<ChromeOsBuildString> chrome_os;
 };
 
 struct Target {
@@ -126,6 +131,8 @@ BuildStrings GetBuildStrings(const VectorFlags& flags, const int index) {
           flags.android_efi_loader_build, index, std::nullopt),
       .otatools_build = AccessOrDefault<std::optional<BuildString>>(
           flags.otatools_build, index, std::nullopt),
+      .chrome_os_build = AccessOrDefault<std::optional<ChromeOsBuildString>>(
+          flags.chrome_os_build, index, std::nullopt),
   };
   auto possible_boot_artifact =
       AccessOrDefault<std::string>(flags.boot_artifact, index, "");
@@ -158,7 +165,8 @@ TargetDirectories GetTargetDirectories(
   return TargetDirectories{.root = base_directory,
                            .otatools = base_directory + "/otatools/",
                            .default_target_files = base_directory + "/default",
-                           .system_target_files = base_directory + "/system"};
+                           .system_target_files = base_directory + "/system",
+                           .chrome_os = base_directory + "/chromeos"};
 }
 
 std::vector<Target> GetFetchTargets(const FetchFlags& flags,
@@ -200,6 +208,7 @@ Result<void> EnsureDirectoriesExist(const std::string& target_directory,
                                     kRwxAllMode));
     CF_EXPECT(EnsureDirectoryExists(target.directories.system_target_files,
                                     kRwxAllMode));
+    CF_EXPECT(EnsureDirectoryExists(target.directories.chrome_os, kRwxAllMode));
   }
   return {};
 }
@@ -237,6 +246,28 @@ Result<BuildApi> GetBuildApi(const BuildApiFlags& flags) {
                   flags.wait_retry_period, flags.api_base_url);
 }
 
+Result<LuciBuildApi> GetLuciBuildApi(const BuildApiFlags& flags) {
+  auto resolver =
+      flags.external_dns_resolver ? GetEntDnsResolve : NameResolver();
+  const bool use_logging_debug_function = true;
+  std::unique_ptr<HttpClient> curl =
+      HttpClient::CurlClient(resolver, use_logging_debug_function);
+  std::unique_ptr<HttpClient> retrying_http_client =
+      HttpClient::ServerErrorRetryClient(*curl, 10,
+                                         std::chrono::milliseconds(5000));
+  std::string oauth_filepath =
+      StringFromEnv("HOME", ".") + "/.acloud_oauth2.dat";
+  std::unique_ptr<CredentialSource> credential_source =
+      CF_EXPECT(GetCredentialSource(
+          *retrying_http_client, flags.credential_source, oauth_filepath,
+          flags.credential_flags.use_gce_metadata,
+          flags.credential_flags.credential_filepath,
+          flags.credential_flags.service_account_filepath));
+
+  return LuciBuildApi(std::move(retrying_http_client), std::move(curl),
+                      std::move(credential_source));
+}
+
 Result<std::optional<Build>> GetBuildHelper(
     BuildApi& build_api, const std::optional<BuildString>& build_source,
     const std::string& fallback_target) {
@@ -267,6 +298,7 @@ Result<Builds> GetBuilds(BuildApi& build_api,
                          "gbl_efi_dist_and_test")),
       .otatools = CF_EXPECT(GetBuildHelper(
           build_api, build_sources.otatools_build, kDefaultBuildTarget)),
+      .chrome_os = build_sources.chrome_os_build,
   };
   if (!result.otatools) {
     if (result.system) {
@@ -314,7 +346,8 @@ Result<void> SaveConfig(FetcherConfig& config,
   return {};
 }
 
-Result<void> FetchTarget(BuildApi& build_api, const Builds& builds,
+Result<void> FetchTarget(BuildApi& build_api, LuciBuildApi& luci_build_api,
+                         const Builds& builds,
                          const TargetDirectories& target_directories,
                          const DownloadFlags& flags,
                          const bool keep_downloaded_archives,
@@ -538,6 +571,15 @@ Result<void> FetchTarget(BuildApi& build_api, const Builds& builds,
         FileSource::DEFAULT_BUILD, otatools_build_id, otatools_build_target,
         ota_tools_files, target_directories.root));
   }
+
+  if (builds.chrome_os) {
+    auto artifacts =
+        CF_EXPECT(luci_build_api.GetBuildArtifacts(*builds.chrome_os));
+    if (artifacts) {
+      LOG(ERROR) << "artifact link: " << artifacts->artifact_link;
+    }
+  }
+
   return {};
 }
 
@@ -552,11 +594,18 @@ Result<void> Fetch(const FetchFlags& flags, HostToolsTarget& host_target,
   curl_global_init(CURL_GLOBAL_DEFAULT);
   {
     BuildApi build_api = CF_EXPECT(GetBuildApi(flags.build_api_flags));
+    LuciBuildApi luci_build_api =
+        CF_EXPECT(GetLuciBuildApi(flags.build_api_flags));
     CF_EXPECT(UpdateTargetsWithBuilds(build_api, targets));
     std::optional<Build> fallback_host_build = std::nullopt;
     if (!targets.empty()) {
       fallback_host_build = targets[0].builds.default_build;
     }
+    (void)host_target;
+    (void)FetchHostPackage;
+    (void)GetHostBuild;
+    /*
+    TODO(schuffelen): Remove after testing --chrome_os_build
     const auto host_target_build =
         CF_EXPECT(GetHostBuild(build_api, host_target, fallback_host_build));
 
@@ -565,16 +614,17 @@ Result<void> Fetch(const FetchFlags& flags, HostToolsTarget& host_target,
                    std::cref(host_target_build),
                    std::cref(host_target.host_tools_directory),
                    std::cref(flags.keep_downloaded_archives));
+                   */
     for (const auto& target : targets) {
       LOG(INFO) << "Starting fetch to \"" << target.directories.root << "\"";
       FetcherConfig config;
-      CF_EXPECT(FetchTarget(build_api, target.builds, target.directories,
-                            target.download_flags,
+      CF_EXPECT(FetchTarget(build_api, luci_build_api, target.builds,
+                            target.directories, target.download_flags,
                             flags.keep_downloaded_archives, config));
       CF_EXPECT(SaveConfig(config, target.directories.root));
       LOG(INFO) << "Completed fetch to \"" << target.directories.root << "\"";
     }
-    CF_EXPECT(host_package_future.get());
+    // CF_EXPECT(host_package_future.get());
   }
   curl_global_cleanup();
 
