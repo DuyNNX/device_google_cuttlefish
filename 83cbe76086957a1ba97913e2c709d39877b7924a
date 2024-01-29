@@ -34,6 +34,23 @@
       "parentUuid": "b132830f_1bb80b8e",
       "revId": "83cbe76086957a1ba97913e2c709d39877b7924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36cdf31_904ea2c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2024-01-29T21:34:05Z",
+      "side": 1,
+      "message": "This is going to fail downgrade test when on-disk format changes. Lets get the on-disk format change first and then re-enable it.\n\nWe should first revert this change, get the on-disk structure format changes in and then re-enable it.",
+      "revId": "83cbe76086957a1ba97913e2c709d39877b7924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
