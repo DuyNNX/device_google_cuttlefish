@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70b93fb_43e67320",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2024-01-29T21:38:08Z",
+      "side": 1,
+      "message": "On a side note, we should probably change this as well given we are updating VTS/GMS requirements to use lz4/zstd. p",
+      "revId": "570a578920c3b714ac8cd24bab1ab778f05bdf8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
