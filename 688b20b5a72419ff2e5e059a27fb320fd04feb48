@@ -140,6 +140,30 @@
       },
       "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8d6f7e_33cac1bf",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-01-29T06:44:28Z",
+      "side": 1,
+      "message": "it looks like the socket files can be removed if the files are created by the same user although the other instance are using it.",
+      "parentUuid": "b81fe906_ce89f7ab",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "688b20b5a72419ff2e5e059a27fb320fd04feb48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
