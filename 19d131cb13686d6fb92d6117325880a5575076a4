@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6dd8c51_fa443768",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-29T19:02:02Z",
+      "side": 1,
+      "message": "drop this, The \"Touchpad \u003cn\u003e\" labels are enough",
+      "range": {
+        "startLine": 251,
+        "startChar": 12,
+        "endLine": 251,
+        "endChar": 37
+      },
+      "revId": "19d131cb13686d6fb92d6117325880a5575076a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e7ad9e_bed9709d",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-29T19:02:02Z",
+      "side": 1,
+      "message": "nit: any reason to move this?",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 33
+      },
+      "revId": "19d131cb13686d6fb92d6117325880a5575076a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d6c29a_4d74c8b7",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-29T19:02:02Z",
+      "side": 1,
+      "message": "Why is this needed? Will this force displays to always appear in one row going beyond the viewport edge, even when there is room below them?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 1
+      },
+      "revId": "19d131cb13686d6fb92d6117325880a5575076a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
