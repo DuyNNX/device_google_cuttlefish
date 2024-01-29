@@ -93,6 +93,30 @@
       },
       "revId": "272be8e823f0b95959d62e9ff82ea6a0696b4785",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ef8034_82e9f21e",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-29T23:39:22Z",
+      "side": 1,
+      "message": "It feels like doing this kind of `select`/`poll`/`epoll` blocking within the scope of a function defeats the purpose of nonblocking sockets in the first place. This is effectively \"treat this file descriptor as blocking for the duration of this call, by blocking manually whenever it says it would have blocked.\" I would usually expect callers providing nonblocking sockets to be in some kind of event loop, where they decide when they want to block, but this takes away control from them.\n\nIn the follow-up CL I also don\u0027t see any new calls to `ReadAll`, `ReadExact`, `WriteAll`, `SendAll`, and `RecvAll`, the functions mentioned in this CL\u0027s description. Is this intended to make it easier to port the existing users of `VsockConnection` / `VsockClientConnection` to nonblocking sockets without immediately rewriting them as event loop code?",
+      "parentUuid": "4f6f49d0_8d9ab1fc",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "272be8e823f0b95959d62e9ff82ea6a0696b4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
