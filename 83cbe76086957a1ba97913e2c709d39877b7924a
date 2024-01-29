@@ -16,6 +16,24 @@
       "message": "Can this change support build mixing? I guess it can so long as lpunpack/lpmake is redone, but just trying to confirm. Also noticed the incremental t test is failing, but perhaps that\u0027s unrelated.",
       "revId": "83cbe76086957a1ba97913e2c709d39877b7924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdda927d_e3ad4618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964171
+      },
+      "writtenOn": "2024-01-29T19:13:22Z",
+      "side": 1,
+      "message": "Incremental t test was failing because the base build didn\u0027t have some of the needed updates (for a new cow format). We had to turn off those tests until some structures in v3 were finalized. (essentially the base build wrote a uint16_t, while the target expected a uint32_t). \n\nThe build can be overwritten during OTA generation",
+      "parentUuid": "b132830f_1bb80b8e",
+      "revId": "83cbe76086957a1ba97913e2c709d39877b7924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
