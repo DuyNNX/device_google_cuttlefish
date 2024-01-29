@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663494b8_019e632b",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-29T22:44:27Z",
+      "side": 1,
+      "message": "nit: `const std::vector\u003cstd::string\u003e\u0026`",
+      "range": {
+        "startLine": 238,
+        "startChar": 29,
+        "endLine": 238,
+        "endChar": 53
+      },
+      "revId": "2300f89ae66d75457843a62085b72bbac663e4fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d4b4fe_41174ad3",
+        "filename": "host/commands/start/flag_forwarder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-29T22:44:27Z",
+      "side": 1,
+      "message": "This causes `--system_image_dir\u003d...` to be passed to `run_cvd` as well. I would expect this to fail because in my experience.\n\nIs [`gflags::AllowCommandLineReparsing`](https://cs.android.com/android/platform/superproject/main/+/main:external/gflags/src/gflags.cc;l\u003d1989;drc\u003db7d26a383dbb3c7fa3f276d8ad1afdac5bb5443f) involved in some way inside `run_cvd`?",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 5
+      },
+      "revId": "2300f89ae66d75457843a62085b72bbac663e4fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
