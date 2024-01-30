@@ -183,13 +183,13 @@ class StackTraceError {
   const std::vector<StackTraceEntry>& Stack() const { return stack_; }
 
   std::string Message() const {
-    return fmt::format(fmt::runtime("{:m}"), *this);
+    return fmt::format("{:m}", *this);
   }
 
-  std::string Trace() const { return fmt::format(fmt::runtime("{:v}"), *this); }
+  std::string Trace() const { return fmt::format("{:v}", *this); }
 
   std::string FormatForEnv(bool color = (isatty(STDERR_FILENO) == 1)) const {
-    return fmt::format(fmt::runtime(ResultErrorFormat(color)), *this);
+    return fmt::format(ResultErrorFormat(color), *this);
   }
 
   template <typename T>
