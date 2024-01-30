@@ -22,6 +22,30 @@
       },
       "revId": "14c2e74202df9ce772a1c4c60a9674de46d43527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703729a0_ba23bf25",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-01-30T20:10:16Z",
+      "side": 1,
+      "message": "used the preprocessor definition as you suggested. PTAL.",
+      "parentUuid": "2f8de001_dbb87f46",
+      "range": {
+        "startLine": 189,
+        "startChar": 37,
+        "endLine": 189,
+        "endChar": 65
+      },
+      "revId": "14c2e74202df9ce772a1c4c60a9674de46d43527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
