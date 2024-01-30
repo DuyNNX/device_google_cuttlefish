@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c83a756_5999e62f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "Sorry about the slow response.",
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b2e401_4b92fb3b",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "nit: `return *reinterpret_cast\u003cint32_t*\u003e(data.data());`",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 16
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475819fe_dc0d2cd6",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "nit: `CF_EXPECT` works with `bool`s as well, so this could be\n\n```\nCF_EXPECT(IsConnected(), \"Cannot write to a disconnected socket.\");\n```",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 5
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196f0f1a_2997c0af",
+        "filename": "common/libs/utils/vsock_connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "If these were made into `static` methods that created a `VsockConnection` instance, then `VsockClientConnection` and `VsockServerConnection` wouldn\u0027t need to be separate classes.\n\nIt might also simplify reconnect logic to always create a new object rather than try to reuse an existing one?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81b39f0_1340baa0",
+        "filename": "common/libs/utils/vsock_connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "Another option here is to extract a class that looks like\n```\nclass SynchronizedSharedFd {\n protected:\n  WaitStatus WaitForReadReady(struct timeval timeout \u003d default_timeout);\n  WaitStatus WaitForWriteReady(struct timeval timeout \u003d default_timeout);\n  void SignalDisconnect();\n  void ClearDisconnect();\n  VsockLockGuard DisconnectInternal();\n  VsockLockGuard AcquireReadLock();\n  VsockLockGuard AcquireWriteLock();\n  VsockLockGuard AcquireReadWriteLocks();\n  \n  ...\n};\n```\n\nThe `private` inheritance does hide the unusable `Read*` and `Write*` methods but this would further only define more methods where they are actually relevant.",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5261e83_20fd44be",
+        "filename": "common/libs/utils/vsock_connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "What do you think of making this into a `static` method that returns a `Result\u003cVsockServer\u003e` or `Result\u003cstd::unique_ptr\u003cVsockServer\u003e\u003e`? That limits the state space of `VsockServer` instances to two states of \"connected\" and \"disconnected\" with one transition, rather than being able to transition back between \"connected\" and \"disconnected.\"",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67f5251_b6f6256b",
+        "filename": "guest/hals/camera/vsock_camera_server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "nit: Can these `ok()` checks log the failure reasons from the `Result`s?",
+      "range": {
+        "startLine": 83,
+        "startChar": 71,
+        "endLine": 83,
+        "endChar": 76
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1e452f_ce5865a7",
+        "filename": "guest/hals/camera/vsock_frame_provider.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "nit: should this log the error from the `Result`?",
+      "range": {
+        "startLine": 31,
+        "startChar": 61,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ab2413_2bc0128e",
+        "filename": "guest/hals/camera/vsock_frame_provider.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "nit: should this log the error from the `Result`?",
+      "range": {
+        "startLine": 157,
+        "startChar": 65,
+        "endLine": 157,
+        "endChar": 69
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc8572b_a67b4f94",
+        "filename": "host/frontend/webrtc/libdevice/lights_observer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:38:17Z",
+      "side": 1,
+      "message": "nit: should this log the `Result` error message? (`json_value_result.error().FormatForEnv()`)",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "3efcdb2d082608eaac62cfa90e81e530913f884d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
