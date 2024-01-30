@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8de001_dbb87f46",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T01:52:35Z",
+      "side": 1,
+      "message": "This was originally added for aosp/2815997, is it a requirement of newer `fmtlib`s?",
+      "range": {
+        "startLine": 189,
+        "startChar": 37,
+        "endLine": 189,
+        "endChar": 65
+      },
+      "revId": "14c2e74202df9ce772a1c4c60a9674de46d43527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
