@@ -16,6 +16,24 @@
       "message": "use a more descriptive message like \"move cuttlefish to cow v3\"",
       "revId": "bf8f8784c1d48ed594e36db38243c900fd3585c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc959ca5_aed49098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1964171
+      },
+      "writtenOn": "2024-01-30T23:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c28d399_2bb35ff7",
+      "revId": "bf8f8784c1d48ed594e36db38243c900fd3585c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
