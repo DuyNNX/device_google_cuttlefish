@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a1e428_75785cf7",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-30T21:15:25Z",
+      "side": 1,
+      "message": "Is this a compiler difference related to [copy elision](https://en.cppreference.com/w/cpp/language/copy_elision)?",
+      "range": {
+        "startLine": 361,
+        "startChar": 13,
+        "endLine": 361,
+        "endChar": 30
+      },
+      "revId": "8f61fc7371ab9e613436a9527f5e2d52cb3e735a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
