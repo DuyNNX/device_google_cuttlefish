@@ -50,6 +50,8 @@ class CrosvmBuilder {
 #ifdef __linux__
   SharedFD AddTap(const std::string& tap_name);
   SharedFD AddTap(const std::string& tap_name, const std::string& mac);
+  SharedFD AddTap(const std::string& tap_name, const std::string& mac,
+                  const std::string& pci);
 #endif
 
   int HvcNum();

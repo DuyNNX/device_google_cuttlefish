@@ -122,7 +122,20 @@ SharedFD CrosvmBuilder::AddTap(const std::string& tap_name) {
 SharedFD CrosvmBuilder::AddTap(const std::string& tap_name, const std::string& mac) {
   auto tap_fd = OpenTapInterface(tap_name);
   if (tap_fd->IsOpen()) {
-    command_.AddParameter("--net=tap-fd=", tap_fd, ",mac=\"", mac, "\"");
+    command_.AddParameter("--net=tap-fd=", tap_fd, ",mac=", mac);
+  } else {
+    LOG(ERROR) << "Unable to connect to \"" << tap_name
+               << "\": " << tap_fd->StrError();
+  }
+  return tap_fd;
+}
+
+SharedFD CrosvmBuilder::AddTap(const std::string& tap_name, const std::string& mac,
+                               const std::string& pci) {
+  auto tap_fd = OpenTapInterface(tap_name);
+  if (tap_fd->IsOpen()) {
+    command_.AddParameter("--net=tap-fd=", tap_fd, ",mac=", mac,
+                          ",pci-address=", pci);
   } else {
     LOG(ERROR) << "Unable to connect to \"" << tap_name
                << "\": " << tap_fd->StrError();
