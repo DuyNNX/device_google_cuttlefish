@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e45cdb_e498ce5f",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-31T23:24:01Z",
+      "side": 1,
+      "message": "Rather than functions `1` and `2` should this be functions `0` and `1`?",
+      "range": {
+        "startLine": 553,
+        "startChar": 59,
+        "endLine": 553,
+        "endChar": 60
+      },
+      "revId": "bf269924cbb3c1531d88cdaf5b754b7b431643a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b85513d_958a0052",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-31T23:24:01Z",
+      "side": 1,
+      "message": "QEMU allocates network devices [at the end](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/vm_manager/qemu_manager.cpp;l\u003d724;drc\u003d3e1514d12f8b045c2a33ee59c07c89f8422a56c3) - PCI allocation happens by order of flags. Should we move up the network devices there for parity with where we explicitly place them now in `crosvm`?",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 3
+      },
+      "revId": "bf269924cbb3c1531d88cdaf5b754b7b431643a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0d2942_8cfb5847",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-01-31T23:24:01Z",
+      "side": 1,
+      "message": "nit: device number?",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "bf269924cbb3c1531d88cdaf5b754b7b431643a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
