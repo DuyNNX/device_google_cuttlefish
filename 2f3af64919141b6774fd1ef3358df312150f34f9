@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0909f6_45c069d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-31T12:12:46Z",
+      "side": 1,
+      "message": "Verified.\nThank you!",
+      "revId": "2f3af64919141b6774fd1ef3358df312150f34f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a555cc9_56818cc6",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2024-01-31T12:12:46Z",
+      "side": 1,
+      "message": "```suggestion\n    LOG(FATAL) \u003c\u003c \"Unable to add watch, directory may not exist, \"\n               \u003c\u003c parentPath;\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "2f3af64919141b6774fd1ef3358df312150f34f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
