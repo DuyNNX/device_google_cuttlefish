@@ -127,43 +127,46 @@ ProxyServer::ProxyServer(SharedFD server, std::function<SharedFD()> clients_fact
       {.fd = stop_fd_, .events = POLLIN}
     };
 
-    while (server_fd->IsOpen()) {
+    if (server_fd->IsOpen()) {
       server_poll[SERVER].revents = 0;
       server_poll[STOP].revents = 0;
+      bool poll_success = true;
 
-      const int poll_result = SharedFD::Poll(server_poll, -1);
-      if (poll_result < 0) {
-        LOG(ERROR) << "Failed to poll to wait for incoming connection";
-        continue;
+      while (!(server_poll[SERVER].revents & POLLIN)) {
+        const int poll_result = SharedFD::Poll(server_poll, -1);
+        if (poll_result < 0) {
+          LOG(ERROR) << "Failed to poll to wait for incoming connection";
+          continue;
+        }
+        if (server_poll[STOP].revents & POLLIN) {
+          // Stop fd is available to read, so we received a stop event
+          // and must stop the thread
+          poll_success = false;
+          break;
+        }
       }
-      if (server_poll[STOP].revents & POLLIN) {
-        // Stop fd is available to read, so we received a stop event
-        // and must stop the thread
-        break;
-      }
-      if (!(server_poll[SERVER].revents & POLLIN)) {
-        continue;
-      }
+      if (poll_success) {
 
-      // Server fd is available to read, so we can accept the
-      // connection without blocking on that
-      auto client = SharedFD::Accept(*server_fd);
-      if (!client->IsOpen()) {
-        LOG(ERROR) << "Failed to accept incoming connection: " << client->StrError();
-        continue;
+        // Server fd is available to read, so we can accept the
+        // connection without blocking on that
+        auto client = SharedFD::Accept(*server_fd);
+        while (!client->IsOpen()) {
+          LOG(ERROR) << "Failed to accept incoming connection: " << client->StrError();
+          continue;
+        }
+        auto target = clients_factory();
+        if (target->IsOpen()) {
+          LOG(DEBUG) << "Launching proxy threads";
+          watched.push_back(ProxyPair());
+          watched.back().Start(client, target);
+          LOG(DEBUG) << "Proxy is launched. Amount of currently tracked proxy pairs: "
+                     << watched.size();
+        } else {
+          LOG(ERROR) << "Cannot connect to the target to setup proxying: " << target->StrError();
+        }
+        // Unwatch completed proxy pairs
+        watched.remove_if([](ProxyPair& proxy) { return !proxy.Running(); });
       }
-      auto target = clients_factory();
-      if (target->IsOpen()) {
-        LOG(DEBUG) << "Launching proxy threads";
-        watched.push_back(ProxyPair());
-        watched.back().Start(client, target);
-        LOG(DEBUG) << "Proxy is launched. Amount of currently tracked proxy pairs: "
-                   << watched.size();
-      } else {
-        LOG(ERROR) << "Cannot connect to the target to setup proxying: " << target->StrError();
-      }
-      // Unwatch completed proxy pairs
-      watched.remove_if([](ProxyPair& proxy) { return !proxy.Running(); });
     }
 
     // Making sure all launched proxy pairs are finished by triggering their destructor
