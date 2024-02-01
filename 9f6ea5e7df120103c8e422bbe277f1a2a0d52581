@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1ae1ef_5b3e6bdc",
+        "filename": "shared/minidroid/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-02-01T20:26:31Z",
+      "side": 0,
+      "message": "This is actually installing the common one, you don\u0027t need to remove this.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "9f6ea5e7df120103c8e422bbe277f1a2a0d52581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
