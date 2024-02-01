@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550e5d19_4cb3d37e",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-01T22:31:44Z",
+      "side": 1,
+      "message": "what do you think of performing this write from the same place that we write the other restore pipe (where the event of interested happened, we got logcat data)?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 79
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
