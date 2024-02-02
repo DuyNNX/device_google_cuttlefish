@@ -14,6 +14,7 @@
 // limitations under the License.
 
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <thread>
 
@@ -120,14 +121,18 @@ SharedFD DupFdFlag(gflags::int32 fd) {
 
 // Spin up a thread that monitors for a kernel loaded event, then re-execs
 // this process. This way, secure_env's boot tracking matches up with the guest.
-std::thread StartKernelEventMonitor(SharedFD kernel_events_fd) {
-  return std::thread([kernel_events_fd]() {
+std::thread StartKernelEventMonitor(SharedFD kernel_events_fd, std::mutex& oemlock_lock) {
+  return std::thread([kernel_events_fd, &oemlock_lock]() {
     while (kernel_events_fd->IsOpen()) {
       auto read_result = monitor::ReadEvent(kernel_events_fd);
-      CHECK(read_result.has_value()) << kernel_events_fd->StrError();
-      if (read_result->event == monitor::Event::BootloaderLoaded) {
-        LOG(DEBUG) << "secure_env detected guest reboot, restarting.";
-        ReExecSelf();
+
+      {
+        std::lock_guard lock(oemlock_lock);
+        CHECK(read_result.has_value()) << kernel_events_fd->StrError();
+        if (read_result->event == monitor::Event::BootloaderLoaded) {
+          LOG(DEBUG) << "secure_env detected guest reboot, restarting.";
+          ReExecSelf();
+        }
       }
     }
   });
@@ -245,7 +250,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
       injector.get<keymaster::KeymasterEnforcement*>();
   std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
   std::unique_ptr<keymaster::AndroidKeymaster> keymaster;
-
+  std::mutex oemlock_lock;
   std::vector<std::thread> threads;
 
   int security_level;
@@ -372,12 +377,12 @@ Result<void> SecureEnvMain(int argc, char** argv) {
 
   auto oemlock_in = DupFdFlag(FLAGS_oemlock_fd_in);
   auto oemlock_out = DupFdFlag(FLAGS_oemlock_fd_out);
-  threads.emplace_back([oemlock_in, oemlock_out, &oemlock,
+  threads.emplace_back([oemlock_in, oemlock_out, &oemlock, &oemlock_lock,
                         oemlock_snapshot_socket2 =
                             std::move(oemlock_snapshot_socket2)]() {
     while (true) {
       transport::SharedFdChannel channel(oemlock_in, oemlock_out);
-      oemlock::OemLockResponder responder(channel, *oemlock);
+      oemlock::OemLockResponder responder(channel, *oemlock, oemlock_lock);
 
       std::function<bool()> oemlock_process_cb = [&responder]() -> bool {
         return (responder.ProcessMessage().ok());
@@ -400,7 +405,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   });
 
   auto kernel_events_fd = DupFdFlag(FLAGS_kernel_events_fd);
-  threads.emplace_back(StartKernelEventMonitor(kernel_events_fd));
+  threads.emplace_back(StartKernelEventMonitor(kernel_events_fd, oemlock_lock));
 
   for (auto& t : threads) {
     t.join();
