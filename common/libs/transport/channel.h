@@ -68,6 +68,7 @@ class Channel {
   virtual Result<void> SendRequest(RawMessage& message) = 0;
   virtual Result<void> SendResponse(RawMessage& message) = 0;
   virtual Result<ManagedMessage> ReceiveMessage() = 0;
+  virtual Result<int> WaitForMessage() = 0;
   virtual ~Channel() {}
 };
 
