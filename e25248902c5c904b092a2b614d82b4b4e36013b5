@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909e71ce_0084ac53",
+        "filename": "host/commands/secure_env/oemlock/oemlock_responder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-05T23:48:18Z",
+      "side": 1,
+      "message": "The only guarantee here is that there is is data to read. There is no guarantee that there will be enough data for a full oemlock message, so `ReadExactBinary` inside `ReceiveMessage` could still block. A hostile/misbehaving guest can force this to hold the lock forever by writing a single byte on the channel. The current `ReExecSelf` strategy at least is safe from this as it ignores what any threads are doing and stops them immediately.\n\nOn the other hand, a hostile/misbehaving guest can already trigger `ReExecSelf` at will by writing special messages to the kernel log, so I\u0027m not sure how relevant this concern is.\n\nEven a correctly behaving guest can still trigger this issue, by being interrupted in the middle of issuing this oemlock write. I\u0027m not confident if we can get an atomicity guarantee through the virtio-console write under ideal circumstances, though it may work in practice.\n\nEither way, the race window for a correctly behaving guest should be smaller with this change.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "e25248902c5c904b092a2b614d82b4b4e36013b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
