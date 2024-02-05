@@ -142,6 +142,30 @@
       },
       "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b9c1f2_3c66b8ed",
+        "filename": "shared/bluetooth/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-02-05T20:52:52Z",
+      "side": 0,
+      "message": "Yes. Next year we plan to have a similar flag(not related to AIDL) that\u0027s always `false` on `next` and will be flipped to `true` with finalization.\n\nThis year we will just audit the `RELEASE_AIDL_USE_UNFROZEN` usage during finalization and remove all the conditionals.",
+      "parentUuid": "1567a479_2ef0b3a4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
