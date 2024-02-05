@@ -16,6 +16,9 @@
 
 #include "common/libs/transport/channel_sharedfd.h"
 
+#include <poll.h>
+#include <vector>
+
 #include "common/libs/fs/shared_buf.h"
 
 namespace cuttlefish {
@@ -48,6 +51,18 @@ Result<ManagedMessage> SharedFdChannel::ReceiveMessage() {
             "Could not read message: " << input_->StrError());
 
   return message;
+}
+
+Result<int> SharedFdChannel::WaitForMessage() {
+  std::vector<PollSharedFd> input_poll = {
+    {.fd = input_, .events = POLLIN},
+  };
+  const int poll_result = SharedFD::Poll(input_poll, -1);
+
+  CF_EXPECT(poll_result >= 0,
+            "Cannot execute poll on input stream to wait for incoming message");
+
+  return poll_result;
 }
 
 Result<void> SharedFdChannel::SendMessage(RawMessage& message, bool response) {
