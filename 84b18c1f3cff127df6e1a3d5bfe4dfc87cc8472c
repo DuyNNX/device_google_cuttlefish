@@ -70,6 +70,30 @@
       },
       "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cb0ed3_2005cc7c",
+        "filename": "shared/bluetooth/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-02-05T20:23:41Z",
+      "side": 0,
+      "message": "`next` is still a U device until vFRC finalization. This will need to be conditional until then.\n\nWe\u0027ve been using `RELEASE_AIDL_USE_UNFROZEN` for this.",
+      "parentUuid": "e9f9c365_0c54f96a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
