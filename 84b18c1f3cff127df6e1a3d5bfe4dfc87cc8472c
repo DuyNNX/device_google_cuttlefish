@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24589518_007284c4",
+        "filename": "shared/bluetooth/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-05T17:24:06Z",
+      "side": 0,
+      "message": "Are you sure you can do this on `next`? It still uses the HIDL HAL. Only `trunk_staging` is using the AIDL HAL in the VAPEX: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/device.mk;l\u003d282;drc\u003d2ac7fb4da063496b96f870653d719146278aaab4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
