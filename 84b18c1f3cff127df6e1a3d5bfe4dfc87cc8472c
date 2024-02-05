@@ -118,6 +118,30 @@
       },
       "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1567a479_2ef0b3a4",
+        "filename": "shared/bluetooth/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-05T20:44:06Z",
+      "side": 0,
+      "message": "Done.\n\nBtw, it looks like we\u0027re piggybacking on a wrong flag. `RELEASE_AIDL_USE_UNFROZEN` is always `false` on `next`, right?",
+      "parentUuid": "bca53f31_8fad421a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "84b18c1f3cff127df6e1a3d5bfe4dfc87cc8472c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
