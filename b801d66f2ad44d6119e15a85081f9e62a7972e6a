@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0418db1c_7dfc652c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-05T16:09:26Z",
+      "side": 1,
+      "message": "These are the same rules that I wanted to put into global SELinux policy: aosp/2930452.",
+      "revId": "b801d66f2ad44d6119e15a85081f9e62a7972e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
