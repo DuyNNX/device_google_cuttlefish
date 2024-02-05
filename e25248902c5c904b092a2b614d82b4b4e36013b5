@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b977d8e4_adf6308d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-05T23:48:56Z",
+      "side": 1,
+      "message": "nit: `keymint`",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "e25248902c5c904b092a2b614d82b4b4e36013b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "909e71ce_0084ac53",
         "filename": "host/commands/secure_env/oemlock/oemlock_responder.cpp",
         "patchSetId": 9
