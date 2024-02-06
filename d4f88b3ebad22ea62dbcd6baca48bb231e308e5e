@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f0194d_d5eaafeb",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-06T22:03:03Z",
+      "side": 1,
+      "message": "`start_immediately` was added to support snapshot/restore as a temp solution. There shouldn\u0027t be any other cases using it.",
+      "parentUuid": "462e05e1_7d9489dc",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17cbaa18_b8e4f58c",
         "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
         "patchSetId": 5
