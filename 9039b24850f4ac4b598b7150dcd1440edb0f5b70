@@ -34,6 +34,24 @@
       "parentUuid": "53a3ef03_ca1aab08",
       "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef191bc5_90b52749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-06T18:24:37Z",
+      "side": 1,
+      "message": "Yes. It seems that we have come up with a new concept 😊",
+      "parentUuid": "5fdefa3f_92e0b7f5",
+      "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
