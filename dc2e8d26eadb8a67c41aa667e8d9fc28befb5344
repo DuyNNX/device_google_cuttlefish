@@ -46,6 +46,30 @@
       },
       "revId": "dc2e8d26eadb8a67c41aa667e8d9fc28befb5344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b459aa62_dc16febb",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-02-06T15:40:00Z",
+      "side": 1,
+      "message": "Makes sense. I forgot that cvd now has the capability to specify filepaths.",
+      "parentUuid": "41452ca7_b4b945d8",
+      "range": {
+        "startLine": 517,
+        "startChar": 49,
+        "endLine": 517,
+        "endChar": 65
+      },
+      "revId": "dc2e8d26eadb8a67c41aa667e8d9fc28befb5344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
