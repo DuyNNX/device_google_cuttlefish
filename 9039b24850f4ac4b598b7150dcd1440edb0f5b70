@@ -16,6 +16,24 @@
       "message": "+smoreland as FYI. We couldn\u0027t find a way to ship the default impl that partners override on all generic system_ext images without adding it to real devices, so in order to be able to choose when to `waitForService` the interface is being added to the device manifest.\n\nIt looks like hal_implementation_test picks it up because it\u0027s not `unstable: \"true\"`.\n\nAt least this way we have a list of these on Cuttlefish for when we want to provide another mechanism for them(non-vintf interfaces) to be \"declared\".",
       "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdefa3f_92e0b7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-02-06T16:57:11Z",
+      "side": 1,
+      "message": "Sorry, `hal_implemetation_test` picks up this interface because it\u0027s in the manifest file, and then it fails because we didn\u0027t bother looking for it in the aidl metadata because it isn\u0027t `vintf` stable.\n\nThis puts the requirement on the interfaces in the new list that if they are in the manifest, they must be visible in the Aidl metatadata. Which is fine.",
+      "parentUuid": "53a3ef03_ca1aab08",
+      "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
