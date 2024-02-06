@@ -22,6 +22,30 @@
       },
       "revId": "7548224ed0f9121cc039891cad1c02d5254d3786",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0f1989_a0eeff5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-06T19:14:23Z",
+      "side": 1,
+      "message": "Given that the referenced bug is already fixed, can this change be abandoned?",
+      "parentUuid": "d8c56935_ba5703f3",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "7548224ed0f9121cc039891cad1c02d5254d3786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
