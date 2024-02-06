@@ -75,6 +75,30 @@
       },
       "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534938a0_80679013",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-06T22:01:31Z",
+      "side": 1,
+      "message": "(forgot to hit submit)\n\nWhy aren\u0027t there more?",
+      "parentUuid": "958dcae8_db54ef3c",
+      "range": {
+        "startLine": 410,
+        "startChar": 40,
+        "endLine": 413,
+        "endChar": 79
+      },
+      "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
