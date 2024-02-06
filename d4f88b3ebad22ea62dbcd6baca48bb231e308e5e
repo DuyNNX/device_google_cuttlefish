@@ -26,6 +26,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "462e05e1_7d9489dc",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-06T21:59:47Z",
+      "side": 1,
+      "message": "or use a different flag? would we want to start immediately in other cases and leave it as a mechanism? +cf team to weigh in",
+      "parentUuid": "30ee83d7_1a2e19f0",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cbaa18_b8e4f58c",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-06T21:59:47Z",
+      "side": 1,
+      "message": "maybe log after (or log before and after)?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 75
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc29fad_e887fb11",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-06T21:59:47Z",
+      "side": 1,
+      "message": "should we define this name in a stardard place?",
+      "range": {
+        "startLine": 58,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "550e5d19_4cb3d37e",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 5
