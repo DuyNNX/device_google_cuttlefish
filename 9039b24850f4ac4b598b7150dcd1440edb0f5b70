@@ -52,6 +52,29 @@
       "parentUuid": "5fdefa3f_92e0b7f5",
       "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958dcae8_db54ef3c",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-06T22:01:16Z",
+      "side": 1,
+      "message": "it\u0027s okay to allow all of these - no need to keep an exception list, btw, but we could also see how it progresses\n\nThat being said, this does kind of confuse me because there are a lot more",
+      "range": {
+        "startLine": 410,
+        "startChar": 40,
+        "endLine": 413,
+        "endChar": 79
+      },
+      "revId": "9039b24850f4ac4b598b7150dcd1440edb0f5b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
