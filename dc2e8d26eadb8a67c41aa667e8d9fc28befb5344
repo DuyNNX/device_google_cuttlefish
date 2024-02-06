@@ -22,6 +22,30 @@
       },
       "revId": "dc2e8d26eadb8a67c41aa667e8d9fc28befb5344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41452ca7_b4b945d8",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-02-06T15:14:23Z",
+      "side": 1,
+      "message": "I think the logic should be similar to the bootloader one where we download only one that we need (by choosing the proper target). Here we have only one target but still can choose the proper binary using something like this:\n\n```\n--android_efi_loader_build 11406107{gbl_aarch64.efi}\n```\n\nSo I think we should allow downloading only the binary we actually need. What do you think?",
+      "parentUuid": "9bc2e83b_31a20ff4",
+      "range": {
+        "startLine": 517,
+        "startChar": 49,
+        "endLine": 517,
+        "endChar": 65
+      },
+      "revId": "dc2e8d26eadb8a67c41aa667e8d9fc28befb5344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
