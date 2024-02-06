@@ -69,6 +69,30 @@
       },
       "revId": "e25248902c5c904b092a2b614d82b4b4e36013b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c6a9bb_b7fb6994",
+        "filename": "host/commands/secure_env/oemlock/oemlock_responder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-02-06T15:36:27Z",
+      "side": 1,
+      "message": "That was a very thoughtful note Cody, thanks for that. I re-uploaded the patch with limiting the wait time for self-restart to 2 seconds with an explicit warning about it. Also fixed the locking timing on the restart side.\n\nI see the approach here isn\u0027t ideal and the final solution will be properly attaching secure_env to VM lifecycle, but as you mention this makes the existing approach more stable.\n\nWhat do you think about this one?",
+      "parentUuid": "909e71ce_0084ac53",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "e25248902c5c904b092a2b614d82b4b4e36013b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
