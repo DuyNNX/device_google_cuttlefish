@@ -347,7 +347,7 @@ DEFINE_vec(fixed_location_file_path, CF_DEFAULTS_FIXED_LOCATION_FILE_PATH,
 
 // by default, this modem-simulator is disabled
 DEFINE_vec(enable_modem_simulator,
-              CF_DEFAULTS_ENABLE_MODEM_SIMULATOR ? "true" : "false",
+              CF_DEFAULTS_ENABLE_MODEM_SIMULATOR ? "false" : "true",
               "Enable the modem simulator to process RILD AT commands");
 // modem_simulator_sim_type=2 for test CtsCarrierApiTestCases
 DEFINE_vec(modem_simulator_sim_type,
