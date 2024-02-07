@@ -53,6 +53,7 @@
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
 #include "host/commands/secure_env/worker_thread_loop_body.h"
+#include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 #include "host/libs/config/logging.h"
 
@@ -131,6 +132,30 @@ std::thread StartKernelEventMonitor(SharedFD kernel_events_fd) {
       }
     }
   });
+}
+
+void StartRestoreEventMonitor() {
+  auto config = cuttlefish::CuttlefishConfig::Get();
+  auto instance = config->ForDefaultInstance();
+  if (!config->snapshot_path().empty()) {
+    LOG(DEBUG) << "secure_env detected guest restore, waiting for restore to complete.";
+    SharedFD restore_pipe_read = cuttlefish::SharedFD::Open(
+        instance.restore_pipe_name() + "-secureenv", O_RDONLY);
+    if (!restore_pipe_read->IsOpen()) {
+      LOG(ERROR) << "Error opening restore pipe: "
+                 << restore_pipe_read->StrError();
+      return;
+    }
+    // Try to read from restore pipe. IF successfully reads, that means logcat
+    // has started, and the VM has resumed. Exit the thread.
+    char buff[1];
+    auto read = restore_pipe_read->Read(buff, 1);
+    if (read <= 0) {
+      LOG(ERROR) << "Could not read restore pipe: "
+                 << restore_pipe_read->StrError();
+    }
+    //ReExecSelf();
+  }
 }
 
 fruit::Component<fruit::Required<gatekeeper::SoftGateKeeper, TpmGatekeeper,
@@ -267,6 +292,12 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   auto [oemlock_snapshot_socket1, oemlock_snapshot_socket2] =
       CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
   SharedFD channel_to_run_cvd = DupFdFlag(FLAGS_snapshot_control_fd);
+
+  auto config = cuttlefish::CuttlefishConfig::Get();
+  auto instance = config->ForDefaultInstance();
+  if (!config->snapshot_path().empty()) {
+    StartRestoreEventMonitor();
+  }
 
   SnapshotCommandHandler suspend_resume_handler(
       channel_to_run_cvd,
