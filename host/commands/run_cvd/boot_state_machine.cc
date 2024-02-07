@@ -44,7 +44,7 @@ namespace {
 SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   auto restore_pipe_name = instance.restore_pipe_name();
-  SharedFD read_end, write_end, restore_pipe_read;
+  SharedFD read_end, write_end, restore_pipe_read, restore_pipe_read_secureenv;
   if (!config.snapshot_path().empty()) {
     if (Result<SharedFD> restore_pipe = SharedFD::Fifo(restore_pipe_name, 0600);
         !restore_pipe.ok()) {
@@ -53,6 +53,14 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
       return {};
     } else {
       restore_pipe_read = restore_pipe.value();
+    }
+    if (Result<SharedFD> restore_pipe_secureenv = SharedFD::Fifo(restore_pipe_name + "-secureenv", 0600);
+        !restore_pipe_secureenv.ok()) {
+      LOG(ERROR) << "Unable to create restore fifo"
+                 << restore_pipe_secureenv.error().FormatForEnv();
+      return {};
+    } else {
+      restore_pipe_read_secureenv = restore_pipe_secureenv.value();
     }
   }
   if (!SharedFD::Pipe(&read_end, &write_end)) {
@@ -81,6 +89,14 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
         std::exit(RunnerExitCodes::kDaemonizationError);
       }
       exit_code = RunnerExitCodes::kSuccess;
+      if (!restore_pipe_read_secureenv->IsOpen()) {
+        LOG(ERROR) << "Error opening restore pipe: "
+                   << restore_pipe_read_secureenv->StrError();
+        std::exit(RunnerExitCodes::kDaemonizationError);
+      }
+      CHECK(cuttlefish::WriteAll(restore_pipe_read_secureenv, "3") == 1)
+          << "Error writing to secureenv restore pipe: "
+          << restore_pipe_read_secureenv->StrError() << ". This is unrecoverable.";
       std::exit(exit_code);
     }
     auto bytes_read = read_end->Read(&exit_code, sizeof(exit_code));
