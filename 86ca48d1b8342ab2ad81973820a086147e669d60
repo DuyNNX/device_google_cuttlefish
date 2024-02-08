@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af9ba3d_c97ad08c",
+        "filename": "shared/device.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-08T22:08:28Z",
+      "side": 0,
+      "message": "So, we no longer support LOCAL_WPA_SUPPLICANT_OVERLAY, right? I think it\u0027s okay and if necessary we can add it later to the apex.",
+      "range": {
+        "startLine": 525,
+        "startChar": 7,
+        "endLine": 525,
+        "endChar": 35
+      },
+      "revId": "86ca48d1b8342ab2ad81973820a086147e669d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
