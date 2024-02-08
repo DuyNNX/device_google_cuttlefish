@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc2a8fb_c65893fe",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-02-08T01:47:35Z",
+      "side": 1,
+      "message": "This is changed to `av-audio-types-aidl-V1-ndk`",
+      "range": {
+        "startLine": 331,
+        "startChar": 9,
+        "endLine": 331,
+        "endChar": 32
+      },
+      "revId": "51e34fdf73b4bfc36a5eee3952769ea77e08cb59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
