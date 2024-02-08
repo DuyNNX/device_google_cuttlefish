@@ -22,6 +22,30 @@
       },
       "revId": "578556e796bab22df90366dce43e316bf53de626",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6fd2a2_5621d560",
+        "filename": "common/libs/utils/users.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-08T21:24:55Z",
+      "side": 1,
+      "message": "fixed in aosp/2955760",
+      "parentUuid": "b2508779_5b7c2883",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "578556e796bab22df90366dce43e316bf53de626",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
