@@ -18,7 +18,11 @@
 # Common BoardConfig for all supported architectures.
 #
 
+ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
+TARGET_KERNEL_USE ?= 6.6
+else
 TARGET_KERNEL_USE ?= 6.1
+endif
 TARGET_KERNEL_ARCH ?= $(TARGET_ARCH)
 SYSTEM_DLKM_SRC ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)
 TARGET_KERNEL_PATH ?= $(SYSTEM_DLKM_SRC)/kernel-$(TARGET_KERNEL_USE)
