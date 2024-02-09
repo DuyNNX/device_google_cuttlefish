@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f7cca0_928ca943",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-02-09T01:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f626391_4bb2f450",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "4a56452c1c19f315a7ba5130fea8d3e1e7fd3417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0813d68_c64c4371",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-09T00:32:10Z",
       "side": 1,
       "message": "nit: curly brackets",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "revId": "4a56452c1c19f315a7ba5130fea8d3e1e7fd3417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d8c78a_48f6ff35",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-02-09T01:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0813d68_c64c4371",
       "range": {
         "startLine": 144,
         "startChar": 8,
