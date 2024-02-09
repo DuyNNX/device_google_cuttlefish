@@ -93,6 +93,30 @@
       },
       "revId": "e25248902c5c904b092a2b614d82b4b4e36013b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1654a185_b58c5be1",
+        "filename": "host/commands/secure_env/oemlock/oemlock_responder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-09T00:32:10Z",
+      "side": 1,
+      "message": "Thanks, looks reasonable.",
+      "parentUuid": "75c6a9bb_b7fb6994",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "e25248902c5c904b092a2b614d82b4b4e36013b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

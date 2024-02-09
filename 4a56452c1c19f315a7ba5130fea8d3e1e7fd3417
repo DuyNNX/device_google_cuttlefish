@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f626391_4bb2f450",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-09T00:32:10Z",
+      "side": 1,
+      "message": "nit: curly brackets",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "4a56452c1c19f315a7ba5130fea8d3e1e7fd3417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0813d68_c64c4371",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-09T00:32:10Z",
+      "side": 1,
+      "message": "nit: curly brackets",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "revId": "4a56452c1c19f315a7ba5130fea8d3e1e7fd3417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
