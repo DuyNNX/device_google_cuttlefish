@@ -44,6 +44,22 @@ Result<void> RunServer(RunServerParam&& params) {
              "Expected to be in server mode, but didn't get a server fd: {}",
              params.internal_server_fd->StrError());
 
+  struct rlimit old_lim, lim;
+  // Get old limits
+  if (getrlimit(RLIMIT_NOFILE, &old_lim) == 0) {
+    LOG(INFO) << "Old limits -> soft limit= " << old_lim.rlim_cur << "\t"
+              << " hard limit= " << old_lim.rlim_max;
+  } else {
+    LOG(FATAL) << "CVD Server getrlimit error, " << strerror(errno);
+  }
+  // Set new value
+  lim.rlim_cur = old_lim.rlim_max;
+  lim.rlim_max = old_lim.rlim_max;
+  // Set limits
+  if (setrlimit(RLIMIT_NOFILE, &lim) == -1) {
+    LOG(FATAL) << "CVD Server setrlimit error, " << strerror(errno);
+  }
+
   std::unique_ptr<ServerLogger> server_logger =
       std::make_unique<ServerLogger>();
   CF_EXPECT(server_logger != nullptr, "ServerLogger memory allocation failed.");
