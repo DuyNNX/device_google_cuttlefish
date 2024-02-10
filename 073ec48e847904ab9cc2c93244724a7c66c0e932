@@ -16,6 +16,29 @@
       "message": "Reland CL - debugging first.",
       "revId": "073ec48e847904ab9cc2c93244724a7c66c0e932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa109f20_0c8066ff",
+        "filename": "TEST_MAPPING",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-10T00:59:16Z",
+      "side": 1,
+      "message": "please add this to presubmit, not postsubmit.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "073ec48e847904ab9cc2c93244724a7c66c0e932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
