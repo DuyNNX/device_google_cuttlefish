@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62eb36e9_a85a6266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1102053
+      },
+      "writtenOn": "2024-02-12T16:25:25Z",
+      "side": 1,
+      "message": "ptal\nThis CL was originally authored and reviewed here:\nhttps://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2919246",
+      "revId": "81634ff43eeec5d4c99cd046d2870020dd9c1e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
