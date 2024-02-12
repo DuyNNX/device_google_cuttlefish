@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e2c60f_cf62d780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2024-02-12T22:44:58Z",
+      "side": 1,
+      "message": "Due to that bug (b/323431029), SnapshotTest can\u0027t be in any test suite where powerwash is used. It leads to the random powerwash failure. khei@ is fixing that. The issue can still be reproduced: https://atp.googleplex.com/test-run/380405456",
+      "parentUuid": "2da2ad66_ed4a6d95",
+      "revId": "073ec48e847904ab9cc2c93244724a7c66c0e932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa109f20_0c8066ff",
         "filename": "TEST_MAPPING",
         "patchSetId": 1
