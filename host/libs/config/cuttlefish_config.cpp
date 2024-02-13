@@ -73,6 +73,18 @@ std::string DefaultEnvironmentPath(const char* environment_key,
   return StringFromEnv(environment_key, default_value) + "/" + subpath;
 }
 
+// IsRestoring checks that the file "restore" exists on disk to keep track of
+// restore.
+// When the device is booting, it checks if "FLAGS_snapshot_path" is not empty,
+// and if it isn't empty, a file called "restore" will be created to keep track
+// of the restore. This is necessary because we don't want to modify the config
+// when the device boots, however we also want to only restore once.
+// Tracking via "restore" is necessary as a bug existed when checking if
+// "snapshot_path" existed during boot, where a restart or a powerwash of the
+// device would actually perform a restore instead of their respective actions.
+bool IsRestoring(const CuttlefishConfig& config) {
+  return FileExists(config.AssemblyPath("restore"));
+}
 ConfigFragment::~ConfigFragment() = default;
 
 static constexpr char kFragments[] = "fragments";
