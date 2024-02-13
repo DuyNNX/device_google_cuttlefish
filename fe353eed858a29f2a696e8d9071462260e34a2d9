@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "fe353eed858a29f2a696e8d9071462260e34a2d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c40215_0976160d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-13T07:19:58Z",
+      "side": 1,
+      "message": "Failure in presubmit:\n```\n02-13 06:37:51.896     0     0 I servicemanager: Found mapper/minigbm in device VINTF manifest.\n02-13 06:37:51.862  3291  3390 E Gralloc5: Failed to load mapper.minigbm.so\n```",
+      "revId": "fe353eed858a29f2a696e8d9071462260e34a2d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
