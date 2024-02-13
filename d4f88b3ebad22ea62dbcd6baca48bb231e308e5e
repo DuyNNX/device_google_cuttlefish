@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08988e2f_3c1914d4",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-13T02:23:16Z",
+      "side": 1,
+      "message": "renamed to `cf_restore`.",
+      "parentUuid": "a4f0194d_d5eaafeb",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17cbaa18_b8e4f58c",
         "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
         "patchSetId": 5
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59641acd_d0d0c647",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-13T02:23:16Z",
+      "side": 1,
+      "message": "Done - PTAL",
+      "parentUuid": "17cbaa18_b8e4f58c",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 75
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbc29fad_e887fb11",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 5
@@ -108,6 +156,30 @@
       "writtenOn": "2024-02-06T21:59:47Z",
       "side": 1,
       "message": "should we define this name in a stardard place?",
+      "range": {
+        "startLine": 58,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b93b29_a546e5b5",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-13T02:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc29fad_e887fb11",
       "range": {
         "startLine": 58,
         "startChar": 27,
