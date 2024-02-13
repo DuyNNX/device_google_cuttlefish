@@ -270,6 +270,7 @@ class CuttlefishConfig {
   void set_host_sandbox(bool host_sandbox);
 
   bool IsCrosvm() const;
+  bool is_restoring() const;
 
   class InstanceSpecific;
   class MutableInstanceSpecific;

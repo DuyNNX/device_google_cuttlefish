@@ -341,6 +341,13 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                                     default_group));
     CF_EXPECT(EnsureDirectoryExists(config.environments_uds_dir(), default_mode,
                                     default_group));
+    // Ensure Assembly dir exists before creating restore file
+    if (!snapshot_path.empty()) {
+      SharedFD temp = SharedFD::Creat(config.AssemblyPath("restore"), 0666);
+      if (!temp->IsOpen()) {
+        LOG(ERROR) << "Failed to create restore file: " << temp->StrError();
+      }
+    }
 
     auto environment =
         const_cast<const CuttlefishConfig&>(config).ForDefaultEnvironment();

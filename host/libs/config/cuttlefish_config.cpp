@@ -160,6 +160,9 @@ void CuttlefishConfig::set_crosvm_binary(const std::string& crosvm_binary) {
 }
 
 bool CuttlefishConfig::IsCrosvm() const { return vm_manager() == "crosvm"; }
+bool CuttlefishConfig::is_restoring() const {
+  return FileExists(AssemblyPath("restore"));
+}
 
 static constexpr char kGem5DebugFlags[] = "gem5_debug_flags";
 std::string CuttlefishConfig::gem5_debug_flags() const {
