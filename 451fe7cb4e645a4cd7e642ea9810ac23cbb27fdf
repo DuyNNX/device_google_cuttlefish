@@ -22,6 +22,30 @@
       },
       "revId": "451fe7cb4e645a4cd7e642ea9810ac23cbb27fdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1febf8c_0e2e19a1",
+        "filename": "shared/graphics/device_vendor.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-13T04:22:48Z",
+      "side": 1,
+      "message": "I hope there\u0027s an easy (automatic) way to use build flags as soong config variables.",
+      "parentUuid": "d7a0073e_3761b098",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "451fe7cb4e645a4cd7e642ea9810ac23cbb27fdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
