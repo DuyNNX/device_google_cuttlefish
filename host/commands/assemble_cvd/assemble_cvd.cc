@@ -275,6 +275,17 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     }));
   }
 
+  // Right after CF starts printing launcher.log, it prints current
+  // system resource into launcher.log for future debug and development
+  struct rlimit cur_lim;
+  if( getrlimit(RLIMIT_NOFILE, &cur_lim) == 0) {
+    LOG(INFO) << "Old limits -> soft limit= " << cur_lim.rlim_cur << "\t"
+              << " hard limit= " << cur_lim.rlim_max;
+  }
+  else {
+    LOG(FATAL) << "CVD Server getrlimit error, " << strerror(errno);
+  }
+
   {
     // The config object is created here, but only exists in memory until the
     // SaveConfig line below. Don't launch cuttlefish subprocesses between these
