@@ -370,6 +370,7 @@ bool ServerLoopImpl::PowerwashFiles() {
 }
 
 void ServerLoopImpl::RestartRunCvd(int notification_fd) {
+  RemoveFile(config_.AssemblyPath("restore"));
   auto config_path = config_.AssemblyPath("cuttlefish_config.json");
   auto followup_stdin = SharedFD::MemfdCreate("pseudo_stdin");
   WriteAll(followup_stdin, config_path + "\n");
