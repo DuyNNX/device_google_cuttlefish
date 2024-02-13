@@ -25,6 +25,7 @@
 #include "common/frontend/socket_vsock_proxy/client.h"
 #include "common/frontend/socket_vsock_proxy/server.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/socket2socket_proxy.h"
 #include "common/libs/utils/tee_logging.h"
@@ -182,6 +183,9 @@ static Result<void> ListenEventsAndProxy(int events_fd,
                    << restore_pipe_read->StrError();
       }
     }
+    Copy(config->snapshot_path() + "/assembly/cuttlefish_config.json",
+         config->AssemblyPath("cuttlefish_config.json"));
+
     LOG(INFO) << "restoring proxy on CUTTLEFISH_HOST - success";
 #endif
     proxy = std::move(CF_EXPECT(StartProxyAsync(server, client)));
