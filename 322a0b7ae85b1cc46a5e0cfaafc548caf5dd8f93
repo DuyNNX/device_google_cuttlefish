@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91ad5d5_1038dc97",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-02-13T22:55:58Z",
+      "side": 1,
+      "message": "change",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "322a0b7ae85b1cc46a5e0cfaafc548caf5dd8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a3d666_e8627739",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-02-13T22:55:58Z",
+      "side": 1,
+      "message": "change",
+      "range": {
+        "startLine": 57,
+        "startChar": 37,
+        "endLine": 57,
+        "endChar": 42
+      },
+      "revId": "322a0b7ae85b1cc46a5e0cfaafc548caf5dd8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79214da_06ab2d40",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-02-13T22:55:58Z",
+      "side": 1,
+      "message": "4k",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "322a0b7ae85b1cc46a5e0cfaafc548caf5dd8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1a25df_2b753a8f",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-02-13T22:55:58Z",
+      "side": 1,
+      "message": "4k",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "322a0b7ae85b1cc46a5e0cfaafc548caf5dd8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
