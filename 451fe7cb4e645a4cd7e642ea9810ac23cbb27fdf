@@ -46,6 +46,30 @@
       },
       "revId": "451fe7cb4e645a4cd7e642ea9810ac23cbb27fdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974c8095_04bc4ee7",
+        "filename": "shared/graphics/device_vendor.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-13T05:11:05Z",
+      "side": 1,
+      "message": "Done. \n\n(Let\u0027s see if aosp/2960352 is accepted by the build team. In the meantime, we can use our own soong config variable for this.)",
+      "parentUuid": "b1febf8c_0e2e19a1",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "451fe7cb4e645a4cd7e642ea9810ac23cbb27fdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
