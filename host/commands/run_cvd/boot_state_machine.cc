@@ -44,8 +44,9 @@ namespace {
 SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   auto restore_pipe_name = instance.restore_pipe_name();
+  auto restore_adbd_pipe_name = instance.restore_adbd_pipe_name();
   SharedFD read_end, write_end, restore_pipe_read;
-  if (!config.snapshot_path().empty()) {
+  if (config.is_restoring()) {
     if (Result<SharedFD> restore_pipe = SharedFD::Fifo(restore_pipe_name, 0600);
         !restore_pipe.ok()) {
       LOG(ERROR) << "Unable to create restore fifo"
@@ -72,7 +73,7 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
     // child process dies.
     write_end->Close();
     RunnerExitCodes exit_code;
-    if (!config.snapshot_path().empty()) {
+    if (config.is_restoring()) {
       if (!restore_pipe_read->IsOpen()) {
         LOG(ERROR) << "Error opening restore pipe: "
                    << restore_pipe_read->StrError();
