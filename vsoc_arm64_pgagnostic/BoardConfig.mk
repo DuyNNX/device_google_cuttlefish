@@ -27,15 +27,6 @@ TARGET_CPU_VARIANT := cortex-a53
 # Use 16K page size kernel
 TARGET_KERNEL_USE ?= 6.1
 TARGET_KERNEL_ARCH ?= arm64
-SYSTEM_DLKM_SRC ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)/16k
-TARGET_KERNEL_PATH ?= $(SYSTEM_DLKM_SRC)/kernel-$(TARGET_KERNEL_USE)
-KERNEL_MODULES_PATH ?= \
-    kernel/prebuilts/common-modules/virtual-device/$(TARGET_KERNEL_USE)/$(subst _,-,$(TARGET_KERNEL_ARCH))/16k
-
-TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
-TARGET_RO_FILE_SYSTEM_TYPE := ext4
-
-BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 
 AUDIOSERVER_MULTILIB := first
 
@@ -53,9 +44,4 @@ HOST_CROSS_2ND_ARCH :=
 -include device/google/cuttlefish/shared/telephony/BoardConfig.mk
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
 
-BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
-BOARD_SYSTEMIMAGE_EROFS_BLOCKSIZE := 16384
-BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
 
-BOARD_F2FS_BLOCKSIZE := 16384
-$(call soong_config_append,cvdhost,board_f2fs_blocksize,16384)
