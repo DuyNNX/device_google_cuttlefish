@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50524f5_1ed36748",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-13T19:21:24Z",
+      "side": 1,
+      "message": "Change the keyword.",
+      "parentUuid": "a3717a3c_f6cbccc8",
+      "range": {
+        "startLine": 7,
+        "startChar": 62,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "3ab987723097513a68f99cdde35ba9ed52e9a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3a60af_99e8fd39",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-12T23:08:45Z",
       "side": 1,
       "message": "nit: does this need both?\n\nIt could reuse the same one for input and output, i.e.\n```\ngetrlimit(RLIMIT_NOFILE, \u0026lim);\nlim.rlim_cur \u003d lim.rlim_max;\nsetrlimit(RLIMIT_NOFILE, \u0026lim);\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "3ab987723097513a68f99cdde35ba9ed52e9a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b06ebec_b2fa90fc",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-13T19:21:24Z",
+      "side": 1,
+      "message": "Changed. But still have to check getrlimit and setrlimit function error case.",
+      "parentUuid": "2a3a60af_99e8fd39",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a787ae0e_de18db0c",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-13T19:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48929a06_da547632",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "3ab987723097513a68f99cdde35ba9ed52e9a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ab03f70_afa2f9d4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-12T23:08:45Z",
       "side": 1,
       "message": "nit: this could use `CF_EXPECTF`\n```suggestion\n  CF_EXPECTF(setrlimit(RLIMIT_NOFILE, \u0026lim) \u003d\u003d 0,\n             \"CVD Server setrlimit error, {}\", strerror(errno));\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "3ab987723097513a68f99cdde35ba9ed52e9a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45972e7b_71048d2d",
+        "filename": "host/commands/cvd/run_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-13T19:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab03f70_afa2f9d4",
       "range": {
         "startLine": 59,
         "startChar": 2,
