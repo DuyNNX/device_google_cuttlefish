@@ -63,6 +63,9 @@ Result<MonitorCommand> SecureEnv(
   command.AddParameter("-oemlock_fd_in=", fifos[5]);
   command.AddParameter("-keymint_fd_out=", fifos[6]);
   command.AddParameter("-keymint_fd_in=", fifos[7]);
+  if (IsRestoring(config)) {
+    command.AddParameter("-restore=", true);
+  }
 
   const auto& secure_hals = config.secure_hals();
   bool secure_keymint = secure_hals.count(SecureHal::Keymint) > 0;

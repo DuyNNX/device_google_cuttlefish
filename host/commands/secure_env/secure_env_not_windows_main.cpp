@@ -87,6 +87,9 @@ DEFINE_string(gatekeeper_impl, "tpm",
 DEFINE_string(oemlock_impl, "tpm",
               "The oemlock implementation. \"tpm\" or \"software\"");
 
+DEFINE_bool(restore, false,
+            "The oemlock implementation. \"tpm\" or \"software\"");
+
 namespace cuttlefish {
 namespace {
 
@@ -128,7 +131,9 @@ std::thread StartKernelEventMonitor(SharedFD kernel_events_fd,
     while (kernel_events_fd->IsOpen()) {
       auto read_result = monitor::ReadEvent(kernel_events_fd);
       CHECK(read_result.has_value()) << kernel_events_fd->StrError();
-      if (read_result->event == monitor::Event::BootloaderLoaded) {
+      if (read_result->event == monitor::Event::BootloaderLoaded ||
+          FLAGS_restore) {
+        sleep(1);
         LOG(DEBUG) << "secure_env detected guest reboot, restarting.";
 
         // secure_env app potentially may become stuck at IO during holding the
