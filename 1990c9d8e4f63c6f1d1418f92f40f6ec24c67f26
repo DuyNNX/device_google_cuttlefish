@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba2f6db6_b78734de",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-14T19:27:50Z",
+      "side": 1,
+      "message": "probably not worth it for this cl, but it sounds like the whole function should deal with vector\u003cstring\u003e and switch to vector\u003cchar*\u003e at the end.",
+      "parentUuid": "9d225a4a_f29f4c69",
+      "range": {
+        "startLine": 425,
+        "startChar": 28,
+        "endLine": 425,
+        "endChar": 35
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8f4adff_acf351bb",
         "filename": "host/commands/process_sandboxer/Android.bp",
         "patchSetId": 4
