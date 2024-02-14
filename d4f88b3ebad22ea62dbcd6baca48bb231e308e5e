@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76aeb70f_38248af4",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-14T00:07:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08988e2f_3c1914d4",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17cbaa18_b8e4f58c",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Done - PTAL",
       "parentUuid": "17cbaa18_b8e4f58c",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 75
+      },
+      "revId": "d4f88b3ebad22ea62dbcd6baca48bb231e308e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3935dd9_53f48e6a",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-14T00:07:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59641acd_d0d0c647",
       "range": {
         "startLine": 161,
         "startChar": 0,
