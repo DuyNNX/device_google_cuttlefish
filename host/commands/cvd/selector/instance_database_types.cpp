@@ -16,6 +16,9 @@
 
 #include "host/commands/cvd/selector/instance_database_types.h"
 
+#include <ctime>
+#include <iomanip>
+
 #include <android-base/parseint.h>
 #include <fmt/core.h>
 
@@ -57,7 +60,8 @@ Result<TimeStamp> DeserializeTimePoint(const Json::Value& group_json) {
 }
 
 std::string Format(const TimeStamp& time_point) {
-  return fmt::format("{:%b-%d-%Y %H:%M:%S}", time_point);
+  auto epoch_time = CvdServerClock::to_time_t(time_point);
+  return std::ctime(&epoch_time);
 }
 
 }  // namespace selector
