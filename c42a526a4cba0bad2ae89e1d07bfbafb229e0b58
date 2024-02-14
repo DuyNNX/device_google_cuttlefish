@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af7fce6_8e36d8d6",
+        "filename": "host/commands/start/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T22:30:29Z",
+      "side": 1,
+      "message": "Rather than defining these everywhere, what about creating a new `device/google/cuttlefish/OWNERS.techleads` file and importing it?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "c42a526a4cba0bad2ae89e1d07bfbafb229e0b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80975da0_67b82a58",
+        "filename": "shared/sepolicy/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T22:30:29Z",
+      "side": 1,
+      "message": "`include` has somewhat [strange semantics](https://android-review.googlesource.com/plugins/code-owners/Documentation/backend-find-owners.html#include-keyword), maybe use [`file`](https://android-review.googlesource.com/plugins/code-owners/Documentation/backend-find-owners.html#fileKeyword)?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 40
+      },
+      "revId": "c42a526a4cba0bad2ae89e1d07bfbafb229e0b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
