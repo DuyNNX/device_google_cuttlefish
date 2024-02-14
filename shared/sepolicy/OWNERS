@@ -1,5 +1,7 @@
 set noparent
 
+include platform/system/sepolicy:/OWNERS
+
 # Cuttlefish Core TLs
 adelva@google.com
 ellisr@google.com
@@ -8,12 +10,3 @@ natsu@google.com
 rammuthiah@google.com
 schuffelen@google.com
 
-# Android Platform Security Owners
-alanstokes@google.com
-bowgotsai@google.com
-inseob@google.com
-jbires@google.com
-jeffv@google.com
-jiyong@google.com
-smoreland@google.com
-tweek@google.com
