@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "074dcd51_11cec5fd",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T21:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e617d2_c5e218c8",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 422,
+        "endChar": 3
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ebc1266_8b02257e",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9b08ba_d83ff779",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T21:30:58Z",
+      "side": 1,
+      "message": "Moved the assignment inside the conditional.",
+      "parentUuid": "ba2f6db6_b78734de",
+      "range": {
+        "startLine": 425,
+        "startChar": 28,
+        "endLine": 425,
+        "endChar": 35
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f4adff_acf351bb",
@@ -108,6 +156,30 @@
       "writtenOn": "2024-02-14T18:44:37Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Bpfmt: This file is not formatted.\n\nAnalyzer Description: Formats Android.bp files.\nOwner: soong-team@google.com\n\nThis file is not formatted.\n\nRun `prebuilts/build-tools/linux-x86/bin/bpfmt -w {filename}` to format the file, or apply the suggested fix.",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7918a5c_642d9c77",
+        "filename": "host/commands/process_sandboxer/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T21:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8f4adff_acf351bb",
       "range": {
         "startLine": 0,
         "startChar": 0,
@@ -143,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34a8cd32_2829f6c6",
+        "filename": "host/commands/process_sandboxer/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T21:30:58Z",
+      "side": 1,
+      "message": "This is asking me to write it in the format\n\n```\n#pragma clang diagnostic pop\n#include \"host/commands/process_sandboxer/policies.h\"\n#include \"sandboxed_api/util/path.h\n```\n\nThe problem is the analyzer doesn\u0027t use `.clang-format` files in the Android tree, and is running the equivalent of `clang-format -style\u003dgoogle main.cpp`. It loses our `IncludeBlocks: Preserve` addition.\n\nIt can use a `.clang-format` file but it has to be in the internal non-Android repository. Iirc @chadreynolds@google.com was planning to look into setting that up.",
+      "parentUuid": "67a7da2d_06c25206",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a53db57_8a4bf457",
         "filename": "host/commands/process_sandboxer/policies/logcat_receiver.cpp",
         "patchSetId": 4
@@ -154,6 +250,30 @@
       "writtenOn": "2024-02-14T18:44:37Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Clang-format: File does not match formatted result:\n\nAnalyzer Description: Checks that files are correctly formatted using clang-format\nOwner: rtatiefo@google.com\n\nFile does not match formatted result:\n```\n17,18d16\n\u003c #include \"host/commands/process_sandboxer/policies.h\"\n\u003c \n20a19\n\u003e #include \"host/commands/process_sandboxer/policies.h\"\n\n```",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470c8fbe_e4cd939d",
+        "filename": "host/commands/process_sandboxer/policies/logcat_receiver.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T21:30:58Z",
+      "side": 1,
+      "message": "Same issue as other formatting comment.",
+      "parentUuid": "4a53db57_8a4bf457",
       "range": {
         "startLine": 0,
         "startChar": 0,
