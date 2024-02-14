@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d225a4a_f29f4c69",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-14T19:23:59Z",
+      "side": 1,
+      "message": "The `std::string fds_arg;` declaration has to be outside the `if` because it needs to stay allocated so the `std::vector\u003cchar*\u003e cmd` variable doesn\u0027t hold a dangling pointer, but the assignment can be inside this scope.",
+      "parentUuid": "2ebc1266_8b02257e",
+      "range": {
+        "startLine": 425,
+        "startChar": 28,
+        "endLine": 425,
+        "endChar": 35
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8f4adff_acf351bb",
         "filename": "host/commands/process_sandboxer/Android.bp",
         "patchSetId": 4
