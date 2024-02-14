@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e617d2_c5e218c8",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-14T18:44:37Z",
+      "side": 1,
+      "message": "nit:\n```\nstd::vector\u003cint\u003e fds;\nfor (const auto\u0026 redirect: redirects_) {\n  fds.push_back(static_cast\u003cint\u003e(redirect.first);\n}\nfor (const auto\u0026 inherited_fd: inherited_fds_) {\n  fds.push_back(inherited_fd.second);\n}\nfds_arg \u003d \"--inherited_fds\u003d\" + android::base::Join(fds, \",\");\n```",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 422,
+        "endChar": 3
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebc1266_8b02257e",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-14T18:44:37Z",
+      "side": 1,
+      "message": "Can `fds_arg` be constructed only when it\u0027s going to be used? apparently when `!options.SandboxArguments().emtpy()`.",
+      "range": {
+        "startLine": 425,
+        "startChar": 28,
+        "endLine": 425,
+        "endChar": 35
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f4adff_acf351bb",
+        "filename": "host/commands/process_sandboxer/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-14T18:44:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Bpfmt: This file is not formatted.\n\nAnalyzer Description: Formats Android.bp files.\nOwner: soong-team@google.com\n\nThis file is not formatted.\n\nRun `prebuilts/build-tools/linux-x86/bin/bpfmt -w {filename}` to format the file, or apply the suggested fix.",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a7da2d_06c25206",
+        "filename": "host/commands/process_sandboxer/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-14T18:44:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Clang-format: File does not match formatted result:\n\nAnalyzer Description: Checks that files are correctly formatted using clang-format\nOwner: rtatiefo@google.com\n\nFile does not match formatted result:\n```\n32,33d31\n\u003c #include \"sandboxed_api/util/path.h\"\n\u003c \n34a33\n\u003e #include \"sandboxed_api/util/path.h\"\n\n```",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a53db57_8a4bf457",
+        "filename": "host/commands/process_sandboxer/policies/logcat_receiver.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-14T18:44:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Clang-format: File does not match formatted result:\n\nAnalyzer Description: Checks that files are correctly formatted using clang-format\nOwner: rtatiefo@google.com\n\nFile does not match formatted result:\n```\n17,18d16\n\u003c #include \"host/commands/process_sandboxer/policies.h\"\n\u003c \n20a19\n\u003e #include \"host/commands/process_sandboxer/policies.h\"\n\n```",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
