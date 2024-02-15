@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154f2373_9a5604d1",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-15T22:45:33Z",
+      "side": 1,
+      "message": "maybe just call this \u0027restore\u0027 because they are all cf?",
+      "range": {
+        "startLine": 153,
+        "startChar": 33,
+        "endLine": 153,
+        "endChar": 36
+      },
+      "revId": "c9f5589f6673d104bea95cd804005a8746ebaf1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
