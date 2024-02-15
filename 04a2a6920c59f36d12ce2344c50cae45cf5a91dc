@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f230e2_01115368",
+        "filename": "host/commands/cvd/selector/instance_database_types.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-15T00:00:39Z",
+      "side": 1,
+      "message": "[cppreference\u0027s entry for `ctime`](https://en.cppreference.com/w/cpp/chrono/c/ctime) writes\n\n\u003e This function returns a pointer to static data and is not thread-safe. In addition, it modifies the static [`std::tm`](https://en.cppreference.com/w/cpp/chrono/c/tm) object which may be shared with [`std::gmtime`](https://en.cppreference.com/w/cpp/chrono/c/gmtime) and [`std::localtime`](https://en.cppreference.com/w/cpp/chrono/c/localtime). POSIX marks this function obsolete and recommends [`std::strftime`](https://en.cppreference.com/w/cpp/chrono/c/strftime) instead.\n\nThe \"not thread safe\" aspect in particular seems problematic for this server code.",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "04a2a6920c59f36d12ce2344c50cae45cf5a91dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
