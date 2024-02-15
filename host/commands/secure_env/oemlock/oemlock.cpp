@@ -27,9 +27,9 @@ constexpr int kAllowedByDeviceBit = 1;
 constexpr int kOemLockedBit = 2;
 
 // Default state is allowed_by_carrier = true
-//                  allowed_by_device = false
-//                  locked = true
-constexpr uint8_t kDefaultState = 0 | (1 << kAllowedByCarrierBit);
+//                  allowed_by_device = true
+//                  locked = false
+constexpr uint8_t kDefaultState = 0 | (1 << kAllowedByCarrierBit) | (1 << kAllowedByDeviceBit);
 
 Result<void> InitializeDefaultState(secure_env::Storage& storage) {
   if (storage.Exists()) { return {}; };
