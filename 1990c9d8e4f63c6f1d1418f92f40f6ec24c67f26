@@ -237,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe8c897_42850019",
+        "filename": "host/commands/process_sandboxer/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-15T04:22:37Z",
+      "side": 1,
+      "message": "cl/607127884",
+      "parentUuid": "34a8cd32_2829f6c6",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a53db57_8a4bf457",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Same issue as other formatting comment.",
       "parentUuid": "4a53db57_8a4bf457",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1990c9d8e4f63c6f1d1418f92f40f6ec24c67f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5731b689_f3d018ab",
+        "filename": "host/commands/process_sandboxer/policies/logcat_receiver.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-15T04:22:37Z",
+      "side": 1,
+      "message": "cl/607127884",
+      "parentUuid": "470c8fbe_e4cd939d",
       "range": {
         "startLine": 0,
         "startChar": 0,
