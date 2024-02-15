@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08b2291_b5a2db7e",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-02-15T17:28:31Z",
+      "side": 0,
+      "message": "This changes the FS type of readonly partitions, we don\u0027t need to do that. We only need to update fs type of rw partitions(userdata and metadata, controlled by `TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE`)",
+      "revId": "85ad0a8de2cf89fed29190913624b9817f500846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
