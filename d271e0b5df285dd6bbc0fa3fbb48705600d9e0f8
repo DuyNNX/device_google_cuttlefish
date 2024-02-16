@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e58e09_3285aed5",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:17:13Z",
+      "side": 1,
+      "message": "There should be a `nullptr` check for this, e.g.\n\n```\nauto config \u003d CF_EXPECT(CuttlefishConfig::Get());\n```",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 54
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914a4309_e0db4b51",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:17:13Z",
+      "side": 1,
+      "message": "nit: already in the `cuttlefish` namespace",
+      "range": {
+        "startLine": 166,
+        "startChar": 18,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61983aba_7f69e003",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:17:13Z",
+      "side": 1,
+      "message": "`--daemon` mode shouldn\u0027t be related to this, that\u0027s a user-facing feature for whether `launch_cvd` will terminate on boot complete.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82fe3e8_8e9e2fde",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:17:13Z",
+      "side": 1,
+      "message": "nit: already in the `cuttlefish` namespace",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9a51c9_b3ed92c4",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:17:13Z",
+      "side": 1,
+      "message": "This assumes that snapshots only happen after `adbd` has initialized on the device. Should there be state tracking on the outside for whether the VM has crossed that threshold?",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
