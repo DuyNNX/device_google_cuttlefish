@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d374a9_2ffbeaea",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-16T23:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "914a4309_e0db4b51",
+      "range": {
+        "startLine": 166,
+        "startChar": 18,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da688bde_c28b0645",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-16T23:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e58e09_3285aed5",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 54
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61983aba_7f69e003",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-16T01:17:13Z",
       "side": 1,
       "message": "`--daemon` mode shouldn\u0027t be related to this, that\u0027s a user-facing feature for whether `launch_cvd` will terminate on boot complete.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d352e307_22f00dbd",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-16T23:54:02Z",
+      "side": 1,
+      "message": "I\u0027ll update the commit, as this is the desired behavior.\nWhen launching with `daemon`, we need an indicator that the device is up and running. ADB is the currently used indicator to signal the device successfully resumed, and that notifier then allows the daemon thread to exit with success.",
+      "parentUuid": "61983aba_7f69e003",
       "range": {
         "startLine": 168,
         "startChar": 4,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a4eb62_a7829970",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-16T23:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f82fe3e8_8e9e2fde",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e9a51c9_b3ed92c4",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-02-16T01:17:13Z",
       "side": 1,
       "message": "This assumes that snapshots only happen after `adbd` has initialized on the device. Should there be state tracking on the outside for whether the VM has crossed that threshold?",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f644bd83_a09ca94f",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-16T23:54:02Z",
+      "side": 1,
+      "message": "I do agree with this, however a larger refactor would be necessary to achieve this. The current status tracking mechanism doesn\u0027t seem accurate.\n\nCreated b/325614380 to track.",
+      "parentUuid": "1e9a51c9_b3ed92c4",
       "range": {
         "startLine": 177,
         "startChar": 26,
