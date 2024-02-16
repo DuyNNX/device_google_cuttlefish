@@ -1,7 +1,5 @@
-on late-init
-    start cardisplayproxyd
-
 on post-fs-data
+    start cardisplayproxyd
     start vendor.evs-hal-cf
     start evs_manager_cf
 
