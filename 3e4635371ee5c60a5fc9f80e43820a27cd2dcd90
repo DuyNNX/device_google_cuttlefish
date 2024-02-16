@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631d2891_945cf207",
+        "filename": "shared/auto/evs/init.evs.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2024-02-16T17:19:02Z",
+      "side": 1,
+      "message": "Can you add a comment about why the start timing is different from a device?",
+      "revId": "3e4635371ee5c60a5fc9f80e43820a27cd2dcd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
