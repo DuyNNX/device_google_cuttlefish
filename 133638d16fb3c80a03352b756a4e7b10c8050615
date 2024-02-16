@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079f1905_a2d23794",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-02-16T02:09:52Z",
+      "side": 1,
+      "message": "```suggestion\nstatic void tombstone_send_to_host(const std::string\u0026 ts_path, int flag) {\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26d2dc2_7004d05a",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-02-16T02:09:52Z",
+      "side": 1,
+      "message": "```suggestion\nstatic int tombstone_send_to_host(const std::string\u0026 ts_path, int flag) {\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4c4c22_96946f83",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-02-16T02:09:52Z",
+      "side": 1,
+      "message": "```suggestion\nstatic int tombstone_send_to_host(const std::string\u0026 ts_path) {\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
