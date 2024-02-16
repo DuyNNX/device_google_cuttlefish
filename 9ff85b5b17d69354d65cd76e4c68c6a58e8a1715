@@ -16,6 +16,24 @@
       "message": "LGTM, I have a few questions..\n\n1. Does additional_instances_num work as num_instances?\n2. Does web ui / adb work well?\n3. Does it work well with local built images as well? lunch aosp_cf_arm~~ \u0026\u0026 m \u0026\u0026 launch_cvd_arm64_server_docker.sh",
       "revId": "9ff85b5b17d69354d65cd76e4c68c6a58e8a1715",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dcaba3_17272834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-02-16T01:29:40Z",
+      "side": 1,
+      "message": "I\u0027ve already checked all things you\u0027ve mentioned, but I think commit message haven\u0027t shown for those. Let me add details on the commit message.",
+      "parentUuid": "4857c790_7e8830b7",
+      "revId": "9ff85b5b17d69354d65cd76e4c68c6a58e8a1715",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
