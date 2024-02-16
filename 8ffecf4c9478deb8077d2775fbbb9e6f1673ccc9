@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ef2066_a6c77d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2024-02-16T23:19:33Z",
+      "side": 1,
+      "message": "Please let me know:\n\n(1) If I should add a test case: The new command is pretty straightforward so I didn\u0027t add any test cases. But if you really care the test coverage, I can probably add a test to detect the display mode change when a power button event is triggered.\n(2) If I should update the doc: If yes, the coordinates in the diagram seems to need manual tuning. Do you recommend any tools for me to edit *.svg files?",
+      "revId": "8ffecf4c9478deb8077d2775fbbb9e6f1673ccc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
