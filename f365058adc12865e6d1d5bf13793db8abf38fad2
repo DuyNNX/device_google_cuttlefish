@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05b373a_77a70357",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:26:07Z",
+      "side": 1,
+      "message": "Rather than setting a `snapshot_path` member inside of `CuttlefishConfig`, what do you think of keeping that path inside the `restore` file? Then deleting the \"restore\" file both removes the marker and makes the data inaccessible preventing future accidental unexpected restores like the ones fixed by this CL.",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 7
+      },
+      "revId": "f365058adc12865e6d1d5bf13793db8abf38fad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c723ba_04025ab9",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-16T01:26:07Z",
+      "side": 1,
+      "message": "nit: would prefer if this was a standalone function like `bool IsRestoring(const CuttlefishConfig\u0026)` rather than `bool CuttlefishConfig::is_restoring() const` because it\u0027s checking state on the filesystem rather than a mutating property of `CuttlefishConfig`.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 28
+      },
+      "revId": "f365058adc12865e6d1d5bf13793db8abf38fad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
