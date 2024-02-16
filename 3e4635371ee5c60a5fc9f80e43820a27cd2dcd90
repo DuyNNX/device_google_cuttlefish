@@ -16,6 +16,24 @@
       "message": "Can you add a comment about why the start timing is different from a device?",
       "revId": "3e4635371ee5c60a5fc9f80e43820a27cd2dcd90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633c22f9_01fb2973",
+        "filename": "shared/auto/evs/init.evs.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2024-02-16T17:22:24Z",
+      "side": 1,
+      "message": "We do not require device implementations to start EVS \u0026 its dependent services upon a specific trigger and, instead, ask implementers using their own discretion to find the sweetest spot for their applications.\n\nHowever, if you think it\u0027s useful, I\u0027m going to add a few lines and explain why these services are needed to be launched on `post-fs-data`.",
+      "parentUuid": "631d2891_945cf207",
+      "revId": "3e4635371ee5c60a5fc9f80e43820a27cd2dcd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
