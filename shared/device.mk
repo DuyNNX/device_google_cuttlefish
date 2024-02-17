@@ -597,3 +597,10 @@ PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
 PRODUCT_CHECK_DEV_TYPE_VIOLATIONS := true
 
 TARGET_BOARD_FASTBOOT_INFO_FILE = device/google/cuttlefish/shared/fastboot-info.txt
+
+ifneq ($(TARGET_BUILD_VARIANT), user)
+ifeq ($(shell test $(PLATFORM_VERSION_LAST_STABLE) -ge 8 ; echo $$?), 0)
+PRODUCT_SOONG_NAMESPACES += external/wpa_supplicant_8/hs20/client
+endif
+endif
+
