@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee2ac647_d26b0653",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-17T00:04:44Z",
+      "side": 1,
+      "message": "I think there would be some value in keeping snapshot_path saved in the config. It\u0027s a clear indicator that the device running started off from a restore and not from a fresh boot, and maintains the behavior of saving all flags in the config (snapshot_path included).",
+      "parentUuid": "c05b373a_77a70357",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 7
+      },
+      "revId": "f365058adc12865e6d1d5bf13793db8abf38fad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4c723ba_04025ab9",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 4
