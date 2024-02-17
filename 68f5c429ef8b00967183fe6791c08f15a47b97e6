@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1725d2_967d1e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3310214
+      },
+      "writtenOn": "2024-02-17T08:11:04Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/q/Icb01edb0ed9e52428b22e9cbd71bd99a28c1d94c",
+      "revId": "68f5c429ef8b00967183fe6791c08f15a47b97e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9cc7a84_fa1f34ac",
