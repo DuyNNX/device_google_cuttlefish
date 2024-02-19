@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d0bb43_b2cf9b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-19T05:43:43Z",
+      "side": 1,
+      "message": "Changyeon and Jeongik, thanks for +1.\n\nBtw, it still needs +2. Do you have any concern about the change? If any, please let me know.\n\nNote that, allocator service in the apex is defined as `animation` class, which should be in a bootstrap apex: https://cs.android.com/android/platform/superproject/main/+/main:external/minigbm/cros_gralloc/aidl/allocator.rc;l\u003d2?q\u003dexternal%2Fminigbm%2Fcros_gralloc%2Faidl%2Fallocator.rc\n\nThis was my mistake in the first place.",
+      "revId": "902cb1d7f0fc020ab856d50fccec7d7558a4b57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
