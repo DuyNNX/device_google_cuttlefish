@@ -408,7 +408,7 @@ Subprocess Command::Start(SubprocessOptions options) const {
   }
 
   std::string fds_arg;
-  if (!options.SandboxArguments().empty()) {
+  if (false && !options.SandboxArguments().empty()) {
     std::vector<int> fds;
     for (const auto& redirect : redirects_) {
       fds.emplace_back(static_cast<int>(redirect.first));
