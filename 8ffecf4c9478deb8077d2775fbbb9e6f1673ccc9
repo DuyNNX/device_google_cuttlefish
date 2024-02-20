@@ -34,6 +34,24 @@
       "parentUuid": "27ef2066_a6c77d16",
       "revId": "8ffecf4c9478deb8077d2775fbbb9e6f1673ccc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cfcf3e_e6fcca43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-20T22:40:56Z",
+      "side": 1,
+      "message": "(1) should be okay without a test case.\n\n(2) You don\u0027t have to edit the diagrams, but if you want to, `sudo apt-get install graphviz` and run\n```\ndot -Tsvg all_handlers.dot -o all_handlers.svg\ndot -Tpng all_handlers.dot -o all_handlers.png\n```\nThe `.dot` file is text-format so it should be a lot easier to edit than the `.svg` file. The `dot` tool in Graphviz will do the layout.",
+      "parentUuid": "3913b523_3ce0f630",
+      "revId": "8ffecf4c9478deb8077d2775fbbb9e6f1673ccc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
