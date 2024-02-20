@@ -28,6 +28,9 @@
 namespace cuttlefish {
 namespace {
 
+constexpr char kSummaryHelpText[] =
+    R"(Prints version of cvd client and cvd server)";
+
 class CvdVersionHandler : public CvdServerHandler {
  public:
   CvdVersionHandler() = default;
@@ -52,6 +55,8 @@ class CvdVersionHandler : public CvdServerHandler {
   Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
 
   cvd_common::Args CmdList() const override { return {"version"}; }
+
+  Result<std::string> SummaryHelp() const override { return kSummaryHelpText; }
 };
 
 }  // namespace
