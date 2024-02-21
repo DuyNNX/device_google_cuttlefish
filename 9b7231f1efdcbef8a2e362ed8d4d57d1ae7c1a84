@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501c1500_7b7cc3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-02-21T22:53:28Z",
+      "side": 1,
+      "message": "Ack\u0027d per offline conversation\n```\nFYI: afaik there have been no changes in github that are not in aosp too, so you can still run tools/minimerge/import.sh there to automatically import your changes. It will also import Dmitri\u0027s change and everybody else\u0027s\n```",
+      "parentUuid": "ad4b7b13_c6e3890b",
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2817d540_acace15f",
