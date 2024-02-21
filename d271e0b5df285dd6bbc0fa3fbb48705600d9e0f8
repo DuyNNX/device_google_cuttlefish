@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5fb231b_05fcf3a9",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-21T05:02:03Z",
+      "side": 1,
+      "message": "You\u0027re right that in `--daemon` mode there is a more obvious user-observable effect when the device boots, that the process exits.\n\nBut launching with `--daemon` mode or not, [`CvdBootStateMachine`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/boot_state_machine.cc;l\u003d167;drc\u003dec89d38dce79c971ae089a174013f3ee90e41599) is always watching for these events, so it seems reasonable to always inform it when this state change happens. The only difference is that the [`fg_launcher_pipe_` output](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/boot_state_machine.cc;l\u003d283;drc\u003dec89d38dce79c971ae089a174013f3ee90e41599) used to deliver this indicator to the user is not set outside of `--daemon` mode, but that is an implementation detail of `CvdBootStateMachine` not related to `socket_vsock_proxy`.\n\nSo it should work to leave out the `instance.run_as_daemon()` test and unconditionally run the extra code here.",
+      "parentUuid": "d352e307_22f00dbd",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f82fe3e8_8e9e2fde",
         "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
         "patchSetId": 9
