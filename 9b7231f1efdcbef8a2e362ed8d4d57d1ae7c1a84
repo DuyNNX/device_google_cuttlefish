@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "786bd93c_14a7e786",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-02-21T22:52:22Z",
+      "side": 1,
+      "message": "I followed the pattern Chad started in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2866517/5/host/commands/cvd/server_command/load_configs.cpp.\n\nI\u0027m happy to update them all in a follow up CL. WDYT?",
+      "parentUuid": "2817d540_acace15f",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4f40b55_b27a77d5",
         "filename": "host/commands/cvd/server_command/env.cpp",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-21T18:24:31Z",
       "side": 1,
       "message": "This has a new line at the beginning and end of the string, is that intentional? It seems strange that the summary doesn\u0027t have it but the usage does.",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69174a9b_6bad0452",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-02-21T22:52:22Z",
+      "side": 1,
+      "message": "The Summary Help text is printed as follows\n```\n$CMD1 - $SUMMARY_HELP_TEXT_1\n$CMD2 - $SUMMARY_HELP_TEXT_2\n$CMD3 - $SUMMARY_HELP_TEXT_3\n```\n\nThe detailed usage is printed as follows\n```\n$ cvd help $CMD1\n$DETAILED_USAGE1\n```\n\nGiven that I wanted the have a newline at the front of the detailed usage string.",
+      "parentUuid": "e4f40b55_b27a77d5",
       "range": {
         "startLine": 45,
         "startChar": 39,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-21T18:24:31Z",
       "side": 1,
       "message": "why is `ShouldInterceptHelp()` not needed here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00f88be_398a6869",
+        "filename": "host/commands/cvd/server_command/version.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-02-21T22:52:22Z",
+      "side": 1,
+      "message": "It is but there\u0027s a separate error here I haven\u0027t worked out yet. The version command is handled at the handler level so cvd help version returns with an error because there\u0027s no handler for it.\n\nI haven\u0027t worked out how to resolve that yet so I haven\u0027t overriden DetailedHelp or ShouldInterceptHelp yet. Adding this as a comment.",
+      "parentUuid": "fa45e78d_9264074a",
       "range": {
         "startLine": 55,
         "startChar": 2,
