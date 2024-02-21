@@ -16,6 +16,75 @@
       "message": "I\u0027ll cherry pick this to github as well once it\u0027s landed.",
       "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2817d540_acace15f",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-21T18:24:31Z",
+      "side": 1,
+      "message": "nit: A regular string literal would\u0027ve worked here too.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f40b55_b27a77d5",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-21T18:24:31Z",
+      "side": 1,
+      "message": "This has a new line at the beginning and end of the string, is that intentional? It seems strange that the summary doesn\u0027t have it but the usage does.",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa45e78d_9264074a",
+        "filename": "host/commands/cvd/server_command/version.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-21T18:24:31Z",
+      "side": 1,
+      "message": "why is `ShouldInterceptHelp()` not needed here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
