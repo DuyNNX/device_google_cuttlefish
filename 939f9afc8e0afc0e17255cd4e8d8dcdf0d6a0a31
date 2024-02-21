@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df163864_aff71371",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-21T00:08:52Z",
+      "side": 0,
+      "message": "don\u0027t we still need this so that the path is accessible via the config?",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 56
+      },
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

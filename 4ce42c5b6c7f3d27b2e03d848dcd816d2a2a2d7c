@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e305429_00cc79c0",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-21T00:08:52Z",
+      "side": 1,
+      "message": "comment seems unrelated\n\nwe should have some comment explaining the purpose and lifecycle of the restore file. maybe on the `IsRestoring` function",
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da99f0a_8410e81f",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-21T00:08:52Z",
+      "side": 1,
+      "message": "giving write permissions to everyone doesn\u0027t seem right",
+      "range": {
+        "startLine": 346,
+        "startChar": 70,
+        "endLine": 346,
+        "endChar": 74
+      },
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa80877c_1db1faa8",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-21T00:08:52Z",
+      "side": 1,
+      "message": "FATAL",
+      "range": {
+        "startLine": 348,
+        "startChar": 12,
+        "endLine": 348,
+        "endChar": 17
+      },
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80464719_91916809",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-21T00:08:52Z",
+      "side": 1,
+      "message": "explain why",
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149f234b_f2fc0403",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-21T00:08:52Z",
+      "side": 1,
+      "message": "note that this conflates file existance and errors. more of an issue with CF\u0027s `FileExists` function  than a problem with this CL though\n\nalso, in general, one annoying nuance of this type of solution is that i think there is no way to differentiate the case where file is not present and the case where the process doesn\u0027t have permissions to access it. it is probably fine though",
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
