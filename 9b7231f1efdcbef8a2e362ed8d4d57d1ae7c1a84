@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e174fcb_6772b1b3",
+        "filename": "host/commands/cvd/server_command/env.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-21T22:56:47Z",
+      "side": 1,
+      "message": "not worth the trouble.",
+      "parentUuid": "786bd93c_14a7e786",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "9b7231f1efdcbef8a2e362ed8d4d57d1ae7c1a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4f40b55_b27a77d5",
