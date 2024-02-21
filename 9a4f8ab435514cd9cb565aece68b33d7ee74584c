@@ -16,6 +16,29 @@
       "message": "I\u0027m not a huge fan of introducing extra logic into makefiles, however I have considered these factors:\n\n 1. We would like to continue running CF configurations other than auto with the full set of effects—it\u0027s only GMS CF auto which causes issues.\n 2. I have also considered just modifying `auto/device_vendor.mk` but that would require duplicating the logic about `RELEASE_AIDL_USE_UNFROZEN`. So I decided it\u0027s better to keep the logic in a single place.",
       "revId": "9a4f8ab435514cd9cb565aece68b33d7ee74584c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3bac5d_5a8a1b7f",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-21T22:24:12Z",
+      "side": 1,
+      "message": "This could get complicated if other targets (wear?) need to configure audio as well.\nDid you consider/is it possible to set a property from shared/auto/device_vendor.mk that com.android.hardware.audio reads to disable preprocessing. Alternatively, could you set a bool variable in shared/auto/device_vendor.mk that gets read here? That way target-specific code goes in the target directories and this one remains general.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 35
+      },
+      "revId": "9a4f8ab435514cd9cb565aece68b33d7ee74584c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
