@@ -279,10 +279,16 @@ ifndef LOCAL_AUDIO_PRODUCT_PACKAGE
 #
 ifeq ($(RELEASE_AIDL_USE_UNFROZEN),true)
 LOCAL_AUDIO_PRODUCT_PACKAGE += \
-    android.hardware.audio.parameter_parser.example_service \
-    com.android.hardware.audio
+    android.hardware.audio.parameter_parser.example_service
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.audio.ihaladaptervendorextension_enabled=true
+ifeq ($(BOARD_IS_AUTOMOTIVE), true)
+LOCAL_AUDIO_PRODUCT_PACKAGE += \
+    com.android.hardware.audio.preprocess_disabled
+else
+LOCAL_AUDIO_PRODUCT_PACKAGE += \
+    com.android.hardware.audio
+endif # BOARD_IS_AUTOMOTIVE
 else
 LOCAL_AUDIO_PRODUCT_PACKAGE += \
     android.hardware.audio.service \
@@ -290,7 +296,7 @@ LOCAL_AUDIO_PRODUCT_PACKAGE += \
     android.hardware.audio.effect@7.0-impl
 DEVICE_MANIFEST_FILE += \
     device/google/cuttlefish/guest/hals/audio/effects/manifest.xml
-endif
+endif # RELEASE_AIDL_USE_UNFROZEN
 endif
 
 ifndef LOCAL_AUDIO_PRODUCT_COPY_FILES
