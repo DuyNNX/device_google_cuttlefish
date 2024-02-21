@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab967be6_73b8277b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-21T20:47:20Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of introducing extra logic into makefiles, however I have considered these factors:\n\n 1. We would like to continue running CF configurations other than auto with the full set of effects—it\u0027s only GMS CF auto which causes issues.\n 2. I have also considered just modifying `auto/device_vendor.mk` but that would require duplicating the logic about `RELEASE_AIDL_USE_UNFROZEN`. So I decided it\u0027s better to keep the logic in a single place.",
+      "revId": "9a4f8ab435514cd9cb565aece68b33d7ee74584c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
