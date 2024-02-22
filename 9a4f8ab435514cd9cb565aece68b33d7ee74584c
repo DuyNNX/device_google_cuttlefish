@@ -39,6 +39,30 @@
       },
       "revId": "9a4f8ab435514cd9cb565aece68b33d7ee74584c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5590763a_09d4cf5b",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-22T01:53:39Z",
+      "side": 1,
+      "message": "Thanks to your comment I realized that it was a mistake in the first place to include the audio effects configuration into the HAL VAPEX since different products may need different configs. We don\u0027t include the audio policy config into VAPEX for the same reason. Thus, the right solution is to remove the audio effects config from VAPEX and copy it from `device.mk` instead. This way, auto can customize both core and effect HAL configs in the same way.",
+      "parentUuid": "4e3bac5d_5a8a1b7f",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 35
+      },
+      "revId": "9a4f8ab435514cd9cb565aece68b33d7ee74584c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
