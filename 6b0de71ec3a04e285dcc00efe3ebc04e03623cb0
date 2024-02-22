@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2bd6ce_36128c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-02-22T08:42:47Z",
+      "side": 1,
+      "message": "This commit causes a merge conflict. Will land this after resolving it. It\u0027s okay because the other changes in this topic don\u0027t rely on this one.",
+      "revId": "6b0de71ec3a04e285dcc00efe3ebc04e03623cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
