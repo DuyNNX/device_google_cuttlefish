@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3edc95a8_03cb6141",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-22T02:14:03Z",
+      "side": 1,
+      "message": "+1\n\nThis proxy is used to advertise the device to the `adb` client. We don\u0027t want to advertise the device until it is ready (presumably). It doesn\u0027t matter if we launched with `--daemon` or not. It would be good to add a comment with the \"why\".\n\nProbably want to move the `SharedFD::Fifo` calls from `DaemonizeLauncher` to `ProcessLeader` so that they run for non-daemon as well. And delete the `instance.run_as_daemon()` check from logcat_receiver",
+      "parentUuid": "f5fb231b_05fcf3a9",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f82fe3e8_8e9e2fde",
         "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
         "patchSetId": 9
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "I do agree with this, however a larger refactor would be necessary to achieve this. The current status tracking mechanism doesn\u0027t seem accurate.\n\nCreated b/325614380 to track.",
       "parentUuid": "1e9a51c9_b3ed92c4",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46d1f09_de7d74ae",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-22T02:14:03Z",
+      "side": 1,
+      "message": "I think it would be nice if some of that state tracking were in the code that cares about it (instead of on the outside). The vsock proxy can remember if it saw adbd start and store that in its own snapshot. We probably don\u0027t want to go that direction unless we have a nicer way to integrate the snapshot/restore flow into a process though.",
+      "parentUuid": "f644bd83_a09ca94f",
       "range": {
         "startLine": 177,
         "startChar": 26,
