@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7de290_c4698676",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-02-22T16:44:12Z",
+      "side": 1,
+      "message": "nit: add `Bug: b/325329466` and mention that this was originally added to aid bringing up riscv but is no longer needed as qemu works with swiftshader.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 1
+      },
+      "revId": "6606ec847c85c0480cbe39adf0a775a4871c5d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
