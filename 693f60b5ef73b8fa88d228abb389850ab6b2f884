@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee6f858_a57fb67a",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-02-22T09:52:42Z",
+      "side": 1,
+      "message": "why do we have both legacy and aidl effect config files?\nAlso the HIDL config does not specify preprocessings per use case whereas the aidl config does.",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 122
+      },
+      "revId": "693f60b5ef73b8fa88d228abb389850ab6b2f884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
