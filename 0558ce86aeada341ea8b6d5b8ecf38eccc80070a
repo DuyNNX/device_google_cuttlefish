@@ -22,6 +22,30 @@
       },
       "revId": "0558ce86aeada341ea8b6d5b8ecf38eccc80070a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b295e82e_dadcc26c",
+        "filename": "tools/gigabyte-ampere-cuttlefish-installer/kernel_build_deb.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-02-22T11:33:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22baf56b_6dbcd7b0",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 120
+      },
+      "revId": "0558ce86aeada341ea8b6d5b8ecf38eccc80070a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
