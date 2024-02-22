@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8de01d_307a0cb8",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbcba278_0e3e0c84",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d603b17_945e3e50",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "482be337_472fdcac",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Removed as the log underneath is accurate.",
+      "parentUuid": "9d603b17_945e3e50",
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e921cda_26513f8a",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-02-22T02:14:03Z",
       "side": 1,
       "message": "`FLAGS_restore` when `CUTTLEFISH_HOST` isn\u0027t set doesn\u0027t sound reasonable. maybe put an `ifdef` around the `DEFINE_bool` statement too",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 48
+      },
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b28a037_6ed11c08",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e921cda_26513f8a",
       "range": {
         "startLine": 163,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0d70d4_aaf1471a",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aed9a67_2312b5ea",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9754bf4c_b604f8d6",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-02-22T02:14:03Z",
       "side": 1,
       "message": "return an error",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 52
+      },
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82197a4_2e48ed41",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9754bf4c_b604f8d6",
       "range": {
         "startLine": 182,
         "startChar": 0,

@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb2e970_86541d09",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edc95a8_03cb6141",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f82fe3e8_8e9e2fde",
@@ -298,6 +322,30 @@
       "side": 1,
       "message": "I think it would be nice if some of that state tracking were in the code that cares about it (instead of on the outside). The vsock proxy can remember if it saw adbd start and store that in its own snapshot. We probably don\u0027t want to go that direction unless we have a nicer way to integrate the snapshot/restore flow into a process though.",
       "parentUuid": "f644bd83_a09ca94f",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "d271e0b5df285dd6bbc0fa3fbb48705600d9e0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6cfab0_ed8b7536",
+        "filename": "common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-22T23:22:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d46d1f09_de7d74ae",
       "range": {
         "startLine": 177,
         "startChar": 26,
