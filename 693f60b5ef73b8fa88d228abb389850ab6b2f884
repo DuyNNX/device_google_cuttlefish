@@ -46,6 +46,30 @@
       },
       "revId": "693f60b5ef73b8fa88d228abb389850ab6b2f884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bdafda_6c52d0de",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-22T19:03:58Z",
+      "side": 1,
+      "message": "It\u0027s interesting that `audio_effects.xml` is also copied from the instruction on the line `221`, along with other config files that are also listed here. Ideally, we should remove it from that section, however I\u0027m afraid breaking some other configuration which might implicitly rely on that behavior.",
+      "parentUuid": "3f5f690d_0093fbb0",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 122
+      },
+      "revId": "693f60b5ef73b8fa88d228abb389850ab6b2f884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
