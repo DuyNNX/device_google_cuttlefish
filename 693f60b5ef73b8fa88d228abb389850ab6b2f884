@@ -22,6 +22,30 @@
       },
       "revId": "693f60b5ef73b8fa88d228abb389850ab6b2f884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5f690d_0093fbb0",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-02-22T18:29:12Z",
+      "side": 1,
+      "message": "\u003e why do we have both legacy and aidl effect config files?\n\nAgree, for clarity we should copy just one of them, based on `RELEASE_AIDL_USE_UNFROZEN`. Fixed.\n\n\u003e Also the HIDL config does not specify preprocessings per use case whereas the aidl config does.\n\n`¯\\_(ツ)_/¯` We should ask Shunkai about this. I think, this is beyond the context of the problem I\u0027m addressing with this CS.",
+      "parentUuid": "9ee6f858_a57fb67a",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 122
+      },
+      "revId": "693f60b5ef73b8fa88d228abb389850ab6b2f884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
