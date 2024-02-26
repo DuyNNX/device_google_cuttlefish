@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ae0d69_f629e02e",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-26T19:28:23Z",
+      "side": 1,
+      "message": "Why not `SharedFD`? I\u0027m guessing because you need the `int` fd to pass it to `inotify_add_watch`. If that\u0027s the case add that function somewhere under `common/libs/fs` so SharedFD supports it and use `SharedFD` here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5471c949_d418e4cb",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-26T19:28:23Z",
+      "side": 1,
+      "message": "With the `{image}.lock` file not unlinked/deleted anymore, the only reason I see for `inotify`+`select` is having a timeout for the locking call. Is that timeout really necessary?\nIf the attempt to lock the file takes too long is because the other process is still using it. If that other process crashes it will release the lock (the IN_CLOEXEC flag takes care of that). What scenario are we trying to handle with that timeout?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f53b750_42371915",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-26T19:28:23Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t look like an unlock operation, wrong name used?",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ecc7d8_5d56d128",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-26T19:28:23Z",
+      "side": 1,
+      "message": "This function is getting complicated mixing acquiring the lock and the conversion. Refactor the new code into an `AcquireLock` function similar to `ReleaseLock` and simply call both before and after converting the image.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
