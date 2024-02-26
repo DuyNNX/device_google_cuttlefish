@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecdbc449_a950795f",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-26T17:16:51Z",
+      "side": 1,
+      "message": "Changed to owner/group",
+      "parentUuid": "8da99f0a_8410e81f",
+      "range": {
+        "startLine": 346,
+        "startChar": 70,
+        "endLine": 346,
+        "endChar": 74
+      },
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa80877c_1db1faa8",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caabb9a0_956000c4",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-26T17:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa80877c_1db1faa8",
+      "range": {
+        "startLine": 348,
+        "startChar": 12,
+        "endLine": 348,
+        "endChar": 17
+      },
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80464719_91916809",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-02-21T00:08:52Z",
       "side": 1,
       "message": "explain why",
+      "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71eb7204_9c141703",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-26T17:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80464719_91916809",
       "revId": "4ce42c5b6c7f3d27b2e03d848dcd816d2a2a2d7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

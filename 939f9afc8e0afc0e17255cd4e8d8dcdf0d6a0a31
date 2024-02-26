@@ -22,6 +22,30 @@
       },
       "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10469672_eb51ba94",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-26T17:16:51Z",
+      "side": 0,
+      "message": "On restore, this will be set: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d902\n\nAnd this config is returned on line 910.\n\nThere is no flow where the snapshot is set but a restore isn\u0027t occurring, which means this `set` on line 961 does nothing (always set snapshot_path to \"\").",
+      "parentUuid": "df163864_aff71371",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 56
+      },
+      "revId": "939f9afc8e0afc0e17255cd4e8d8dcdf0d6a0a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
