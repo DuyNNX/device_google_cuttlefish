@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3e8858_5aea360c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-26T22:25:39Z",
+      "side": 1,
+      "message": "Instead of adding locking, desparsing should be done by `fetch_cvd`, right after downloading the artifacts and before anything uses them. That ensures only one process will try to modify the images and therefore no locking is needed.\n\nIf we want to support multiple cuttlefish invocations (i.e multiple assemble_cvd processes) we need to ensure those images are not modified. Making fetch_cvd do the desparsing is the first step, but not the only one to support this:Cody mentioned that there is a CLI arg that causes the data image to be modified, that would also cause issues with multiple invocations over the same artifacts.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 101
+      },
+      "revId": "51dcda6239cb2839f641c8466663b2da58471114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
