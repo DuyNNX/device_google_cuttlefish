@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aab4018d_c8e30208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2024-02-26T18:41:19Z",
+      "side": 1,
+      "message": "This mechanism is already used by various projects, this CL just extends it.",
+      "parentUuid": "27841de0_e4657221",
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b695fd0_3c5aa687",
         "filename": "build/cvd-host-package.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-26T01:36:54Z",
       "side": 1,
       "message": "nit: use camelCase",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46af4031_72b259e7",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2024-02-26T18:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b695fd0_3c5aa687",
       "range": {
         "startLine": 71,
         "startChar": 1,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-02-26T01:36:54Z",
       "side": 1,
       "message": "Trigger an error if the module is not found?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229d1969_44d7a25a",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2024-02-26T18:41:19Z",
+      "side": 1,
+      "message": "All of the instances I\u0027ve found seems to ignore modules not found (in this file and others). Do you have an example?\n\nIn any case, if we want to trigger errors, I think we should do it in a separate CL and address all occurrences in this file.",
+      "parentUuid": "1ce35733_219ceade",
       "range": {
         "startLine": 77,
         "startChar": 2,
