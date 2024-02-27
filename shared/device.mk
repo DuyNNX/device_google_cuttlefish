@@ -54,10 +54,6 @@ TARGET_USERDATAIMAGE_PARTITION_SIZE ?= 8589934592
 
 TARGET_VULKAN_SUPPORT ?= true
 
-# Enable Virtual A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
-PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
-PRODUCT_VIRTUAL_AB_COW_VERSION := 3
 
 PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.batch_writes=true
@@ -202,6 +198,10 @@ LOCAL_DEVICE_FCM_MANIFEST_FILE ?= device/google/cuttlefish/shared/config/previou
 endif
 DEVICE_MANIFEST_FILE += $(LOCAL_DEVICE_FCM_MANIFEST_FILE)
 
+# Enable Virtual A/B
+include $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_baseline.mk
+PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
+PRODUCT_VIRTUAL_AB_COW_VERSION := 3
 #
 # General files
 #
