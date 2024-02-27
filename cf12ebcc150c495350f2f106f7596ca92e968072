@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f1f1da_461bd255",
+        "filename": "host/commands/run_cvd/launch/secure_env.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-27T18:40:22Z",
+      "side": 1,
+      "message": "unintended changes in this file?",
+      "revId": "cf12ebcc150c495350f2f106f7596ca92e968072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae41aee3_86985337",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-27T18:40:22Z",
+      "side": 1,
+      "message": "unintended changes in this file?",
+      "revId": "cf12ebcc150c495350f2f106f7596ca92e968072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

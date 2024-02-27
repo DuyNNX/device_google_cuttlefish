@@ -112,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2eeb2b_18192d5f",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-27T18:40:22Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "962ab7a9_357baffb",
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328c25a9_8b923d0e",
