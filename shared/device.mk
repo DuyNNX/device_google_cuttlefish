@@ -202,6 +202,8 @@ LOCAL_DEVICE_FCM_MANIFEST_FILE ?= device/google/cuttlefish/shared/config/previou
 endif
 DEVICE_MANIFEST_FILE += $(LOCAL_DEVICE_FCM_MANIFEST_FILE)
 
+# Make this variable available to vabc_features.mk
+SHIPPING_API_LEVEL := ${PRODUCT_SHIPPING_API_LEVEL}
 #
 # General files
 #
