@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68831c5d_41338aaf",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T08:05:24Z",
+      "side": 1,
+      "message": "created another CL aosp/2979195 to added inotify related functions into SharedFD.",
+      "parentUuid": "210330d3_98568b5c",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5471c949_d418e4cb",
