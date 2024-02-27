@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8270e61_17bc59ac",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T22:21:08Z",
+      "side": 1,
+      "message": "Thanks for the suggestion.",
+      "parentUuid": "91e781a6_5aa6fe55",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 476,
+        "endChar": 3
+      },
+      "revId": "b55913f0122ddd0accb78dc616539c9b4c99c7d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe3ca03_3ed4a08d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6964342_d7ac0276",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T22:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe3ca03_3ed4a08d",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 7
+      },
+      "revId": "b55913f0122ddd0accb78dc616539c9b4c99c7d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5d530e_3afcfd24",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-02-27T19:09:57Z",
       "side": 1,
       "message": "I think we already have select, it\u0027s in shared_fd_select.h/cpp.",
+      "revId": "b55913f0122ddd0accb78dc616539c9b4c99c7d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1afaa7af_c27b92b3",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T22:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5d530e_3afcfd24",
       "revId": "b55913f0122ddd0accb78dc616539c9b4c99c7d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
