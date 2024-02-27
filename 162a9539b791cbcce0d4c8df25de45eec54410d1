@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae0b5ff8_d8eefcd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-02-27T01:18:50Z",
+      "side": 1,
+      "message": "In general, my understanding is that dependencies of a module has to be explicitly listed in the bp file. I know that there are some hidden dependencies which the build system automatically injects under the hood, but those are implied by the module type. For example, libc and its friends are auto-added for cc_library modules. That is quite different from what you are doing here.\n\nI think you wouldn\u0027t use this approach if you didn\u0027t have to keep the project secret; you would simply add the extra dependencies to Android.bp.\n\nAnyway, I am not the build systems team and awaiting for Colin\u0027s answer.",
+      "parentUuid": "aab4018d_c8e30208",
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b695fd0_3c5aa687",
         "filename": "build/cvd-host-package.go",
         "patchSetId": 1
