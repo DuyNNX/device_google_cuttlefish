@@ -59,6 +59,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4a843f_03613080",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-27T16:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3759f49a_68d8d885",
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96411a19_691f8e9b",
@@ -78,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "962ab7a9_357baffb",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-27T16:44:38Z",
+      "side": 1,
+      "message": "Done. Wrapped also around `IsRestoring`. PTAL",
+      "parentUuid": "96411a19_691f8e9b",
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328c25a9_8b923d0e",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 10
@@ -89,6 +125,30 @@
       "writtenOn": "2024-02-27T00:03:31Z",
       "side": 1,
       "message": "that\u0027s an implementation detail\n\nfor the first line, maybe something like \"Whether the instance is restored from a snapshot. Stays true until the device reboots\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af36750b_11f6fb54",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-27T16:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328c25a9_8b923d0e",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -122,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a094e806_aa21a981",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-27T16:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f835c426_57804ee0",
+      "range": {
+        "startLine": 78,
+        "startChar": 31,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b8d3bdb_2af2bddf",
@@ -135,6 +219,30 @@
       "writtenOn": "2024-02-27T00:03:31Z",
       "side": 1,
       "message": "in c++, docs usually go on the function declaration in the header. source file comments are usually for implementation details",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 79
+      },
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfdf98d_0d2d22b5",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-27T16:44:38Z",
+      "side": 1,
+      "message": "Moved to header file.",
+      "parentUuid": "9b8d3bdb_2af2bddf",
       "range": {
         "startLine": 76,
         "startChar": 0,
