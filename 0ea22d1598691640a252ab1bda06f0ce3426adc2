@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2c62e2b_e178431b",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-02-27T00:28:11Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to worry about that case, especially since all processes accessing that lock run the same program.",
+      "parentUuid": "ed802add_b55b476d",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f53b750_42371915",
         "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
         "patchSetId": 3
