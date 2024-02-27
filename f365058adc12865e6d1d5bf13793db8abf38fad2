@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23821fee_275c37e2",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-27T21:37:15Z",
+      "side": 1,
+      "message": "I still aspire to break up the `cuttlefish_config.json` / `CuttlefishConfig` monolith someday, but won\u0027t put that burden on this CL.",
+      "parentUuid": "818f62e0_899a77a4",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 7
+      },
+      "revId": "f365058adc12865e6d1d5bf13793db8abf38fad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c723ba_04025ab9",
