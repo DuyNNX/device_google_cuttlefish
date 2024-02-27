@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3759f49a_68d8d885",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-02-27T00:04:09Z",
+      "side": 1,
+      "message": "i meant\n\n```\n  if (IsRestoring(config)) {\n    CF_EXPECT(\n        SharedFD::Fifo(instance.restore_adbd_pipe_name(), 0600);\n        \"Unable to create adbd restore fifo\");\n  }\n```",
+      "parentUuid": "fc718489_167c6ec5",
+      "revId": "c2708ab1b433e3947e0a4804a3f308b961365d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96411a19_691f8e9b",
         "filename": "host/commands/run_cvd/server_loop_impl.cpp",
         "patchSetId": 10
