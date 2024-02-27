@@ -467,6 +467,15 @@ SharedFD SharedFD::Open(const char* path, int flags, mode_t mode) {
   }
 }
 
+SharedFD SharedFD::InotifyFd(void) {
+  int fd = TEMP_FAILURE_RETRY(inotify_init1(IN_CLOEXEC));
+  if (fd == -1) {
+    return SharedFD(std::shared_ptr<FileInstance>(new FileInstance(fd, errno)));
+  } else {
+    return SharedFD(std::shared_ptr<FileInstance>(new FileInstance(fd, 0)));
+  }
+}
+
 SharedFD SharedFD::Creat(const std::string& path, mode_t mode) {
   return SharedFD::Open(path, O_CREAT|O_WRONLY|O_TRUNC, mode);
 }
@@ -1064,6 +1073,37 @@ Result<std::string> FileInstance::ProcFdLinkTarget() const {
   return mem_fd_target;
 }
 #endif
+
+// inotify related functions
+bool FileInstance::InotifyAddWatch(const char *pathname, uint32_t mask) {
+  watch_ = inotify_add_watch(fd_, pathname, mask);
+  if (watch_ == -1) {
+    LOG(FATAL) << "Unable to add watch, directory may not exist, "
+               << pathname;
+    return false;
+  }
+  return true;
+}
+
+void FileInstance::InotifyRmWatch() {
+  inotify_rm_watch(fd_, watch_);
+}
+
+bool FileInstance::Select(struct timeval& timeout) {
+  fd_set readfds;
+  FD_ZERO(&readfds);
+  FD_SET(fd_, &readfds);
+
+  auto ret = select(fd_ + 1, &readfds, NULL, NULL, &timeout);
+  if (ret == 0) {
+    LOG(FATAL) << "select() timed out";
+    return false;
+  } else if (ret < 0) {
+    LOG(FATAL) << "select() failed";
+    return false;
+  }
+  return true;
+}
 
 FileInstance::FileInstance(int fd, int in_errno)
     : fd_(fd), errno_(in_errno), is_regular_file_(IsRegularFile(fd_)) {
