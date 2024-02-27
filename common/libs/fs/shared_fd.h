@@ -23,6 +23,7 @@
 #include <sys/epoll.h>
 #include <sys/eventfd.h>
 #endif
+#include <sys/inotify.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/select.h>
@@ -143,6 +144,7 @@ class SharedFD {
   // Fcntl or Dup functions.
   static SharedFD Open(const char* pathname, int flags, mode_t mode = 0);
   static SharedFD Open(const std::string& pathname, int flags, mode_t mode = 0);
+  static SharedFD InotifyFd();
   static SharedFD Creat(const std::string& pathname, mode_t mode);
   static int Fchdir(SharedFD);
   static Result<SharedFD> Fifo(const std::string& pathname, mode_t mode);
@@ -392,6 +394,11 @@ class FileInstance {
   // Returns the target of "/proc/getpid()/fd/" + std::to_string(fd_)
   // if appropriate
   Result<std::string> ProcFdLinkTarget() const;
+
+  // inotify related functions
+  int InotifyAddWatch(const char *pathname, uint32_t mask);
+  void InotifyRmWatch(int watch);
+  bool Select(struct timeval& timeout);
 
  private:
   FileInstance(int fd, int in_errno);
