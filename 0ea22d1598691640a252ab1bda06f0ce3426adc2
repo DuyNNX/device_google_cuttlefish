@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "210330d3_98568b5c",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T00:12:26Z",
+      "side": 1,
+      "message": "will have anoterh CL to add inotify related codes/feature into common/libs/fs/shared_fd*",
+      "parentUuid": "77ae0d69_f629e02e",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5471c949_d418e4cb",
         "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-26T19:28:23Z",
       "side": 1,
       "message": "With the `{image}.lock` file not unlinked/deleted anymore, the only reason I see for `inotify`+`select` is having a timeout for the locking call. Is that timeout really necessary?\nIf the attempt to lock the file takes too long is because the other process is still using it. If that other process crashes it will release the lock (the IN_CLOEXEC flag takes care of that). What scenario are we trying to handle with that timeout?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed802add_b55b476d",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T00:12:26Z",
+      "side": 1,
+      "message": "The timeout is used for competing the lock. My codes expects every CF will get lock eventually and then enter the critical section, it the CF can\u0027t get lock file, it will retry again until timeout and then report timeout error.\n\nIn other words, the timeout is to avoid a corner case that one of CF/process gets the lock but never release the lock. This will block all other CF/process forever if there is no timeout.\n\nThen the question is if there is a such case that CF/process will hold the lock forever and never release.",
+      "parentUuid": "5471c949_d418e4cb",
       "range": {
         "startLine": 63,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f95aab_d5ee416c",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T00:12:26Z",
+      "side": 1,
+      "message": "Sorry, just copy and paste and forgot the naming issue.",
+      "parentUuid": "4f53b750_42371915",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07ecc7d8_5d56d128",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-26T19:28:23Z",
       "side": 1,
       "message": "This function is getting complicated mixing acquiring the lock and the conversion. Refactor the new code into an `AcquireLock` function similar to `ReleaseLock` and simply call both before and after converting the image.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1eef645_87143f7d",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T00:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ecc7d8_5d56d128",
       "range": {
         "startLine": 57,
         "startChar": 0,

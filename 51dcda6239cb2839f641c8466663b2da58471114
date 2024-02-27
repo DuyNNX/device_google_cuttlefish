@@ -22,6 +22,30 @@
       },
       "revId": "51dcda6239cb2839f641c8466663b2da58471114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef0c4e4_6ded93f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-02-27T00:12:26Z",
+      "side": 1,
+      "message": "We need discuss on this part to see if we will call this ConvertToRawImage funciton from fetch_cvd. But I will complete other comments first, since we still need this function ready even we call it from fetch_cvd.",
+      "parentUuid": "7d3e8858_5aea360c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 101
+      },
+      "revId": "51dcda6239cb2839f641c8466663b2da58471114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
