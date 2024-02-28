@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfe9578_5a2e13ba",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-28T23:36:03Z",
+      "side": 1,
+      "message": "nit: can this be `const std::string\u0026`?",
+      "range": {
+        "startLine": 399,
+        "startChar": 22,
+        "endLine": 399,
+        "endChar": 42
+      },
+      "revId": "7a8085cb469dc24235614fec4710528b481c2adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
