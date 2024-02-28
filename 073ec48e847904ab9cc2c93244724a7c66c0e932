@@ -128,6 +128,30 @@
       },
       "revId": "073ec48e847904ab9cc2c93244724a7c66c0e932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c113c0_5a6ca17f",
+        "filename": "TEST_MAPPING",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-02-28T16:15:06Z",
+      "side": 1,
+      "message": "Request to add to postsubmit first - https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2980955/comment/19e863ac_edef638a/",
+      "parentUuid": "fa109f20_0c8066ff",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "073ec48e847904ab9cc2c93244724a7c66c0e932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
