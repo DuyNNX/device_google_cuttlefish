@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6168d0d2_8fd558e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-02-28T16:32:46Z",
+      "side": 1,
+      "message": "We can\u0027t set `next` CF vendor.api_level to 202404 because the `swcodec` mainline module prebuilt from `udc-mainline-prod` is used and it serves only the old deprecated HIDL media HAL.",
+      "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
