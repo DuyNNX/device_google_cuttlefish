@@ -512,8 +512,6 @@ class CuttlefishConfig {
     // Wifi MAC address inside the guest
     int wifi_mac_prefix() const;
 
-    std::string factory_reset_protected_path() const;
-
     std::string persistent_bootconfig_path() const;
 
     std::string vbmeta_path() const;

@@ -29,10 +29,10 @@
 DECLARE_bool(resume);
 
 namespace cuttlefish {
-namespace {
 
-std::vector<ImagePartition> PersistentCompositeDiskConfig(
-    const CuttlefishConfig::InstanceSpecific& instance) {
+Result<std::vector<ImagePartition>> PersistentCompositeDiskConfig(
+    const CuttlefishConfig::InstanceSpecific& instance,
+    AutoSetup<InitializeFactoryResetProtected>::Type& frp) {
   std::vector<ImagePartition> partitions;
 
   // Note that if the position of uboot_env changes, the environment for
@@ -49,8 +49,7 @@ std::vector<ImagePartition> PersistentCompositeDiskConfig(
   if (!instance.protected_vm()) {
     partitions.push_back(ImagePartition{
         .label = "frp",
-        .image_file_path =
-            AbsolutePath(instance.factory_reset_protected_path()),
+        .image_file_path = AbsolutePath(*frp),
     });
   }
   if (instance.bootconfig_supported()) {
@@ -81,22 +80,20 @@ std::vector<ImagePartition> PersistentAPCompositeDiskConfig(
   return partitions;
 }
 
-}  // namespace
-
 bool IsVmManagerQemu(const CuttlefishConfig& config) {
   return config.vm_manager() == vm_manager::QemuManager::name();
 }
 Result<void> InitializeInstanceCompositeDisk(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance,
-    AutoSetup<InitializeFactoryResetProtected>::Type& /* dependency */,
+    AutoSetup<PersistentCompositeDiskConfig>::Type& persistent_config,
     AutoSetup<GeneratePersistentVbmeta>::Type& /* dependency */) {
   const auto ipath = [&instance](const std::string& path) -> std::string {
     return instance.PerInstancePath(path.c_str());
   };
   auto persistent_disk_builder =
       DiskBuilder()
-          .Partitions(PersistentCompositeDiskConfig(instance))
+          .Partitions(*persistent_config)
           .VmManager(config.vm_manager())
           .CrosvmPath(instance.crosvm_binary())
           .ConfigPath(ipath("persistent_composite_disk_config.txt"))
