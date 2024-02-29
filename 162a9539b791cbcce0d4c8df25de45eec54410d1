@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f500690_36271b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2024-02-29T00:00:41Z",
+      "side": 1,
+      "message": "This CL does not implement the mechanism for customizing cuttlefish for specific targets, is just extending it. This mechanism is currently in use. If we are unhappy with it, I think we should consider that separately and not tie it to this CL.",
+      "parentUuid": "ae0b5ff8_d8eefcd9",
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b695fd0_3c5aa687",
         "filename": "build/cvd-host-package.go",
         "patchSetId": 1
