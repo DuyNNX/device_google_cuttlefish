@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8eea403_6bdeebca",
+        "filename": "host/libs/audio_connector/buffers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-02-29T02:22:09Z",
+      "side": 1,
+      "message": "Should this be something like `CHECK(!status_sent_.exchange(true))` to do it in one step?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "7b0bbac4ec6be578e7b739368e88e6fbbb36813d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
