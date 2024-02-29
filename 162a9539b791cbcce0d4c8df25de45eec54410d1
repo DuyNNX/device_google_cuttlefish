@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "322dc73e_38ee15d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2024-02-29T16:58:34Z",
+      "side": 1,
+      "message": "The new lines are a copy of lines 64-69.",
+      "parentUuid": "4e6e9f03_fb832684",
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b695fd0_3c5aa687",
         "filename": "build/cvd-host-package.go",
         "patchSetId": 1
