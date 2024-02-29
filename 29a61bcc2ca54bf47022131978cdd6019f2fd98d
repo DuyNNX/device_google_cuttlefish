@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc116f6_176e3803",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2024-02-29T00:05:20Z",
+      "side": 1,
+      "message": "This can be `ctx.Target().Variations()`",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "29a61bcc2ca54bf47022131978cdd6019f2fd98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
