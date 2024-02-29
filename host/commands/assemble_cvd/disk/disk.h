@@ -19,6 +19,7 @@
 #include <fruit/fruit.h>
 
 #include "host/commands/assemble_cvd/boot_config.h"
+#include "host/commands/assemble_cvd/disk_builder.h"
 #include "host/libs/avb/avb.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
@@ -43,12 +44,16 @@ Result<void> GeneratePersistentVbmeta(
     AutoSetup<InitBootloaderEnvPartition>::Type&,
     AutoSetup<GeneratePersistentBootconfig>::Type&);
 
-Result<void> InitializeFactoryResetProtected(
+Result<std::string> InitializeFactoryResetProtected(
     const CuttlefishConfig::InstanceSpecific&);
+
+Result<std::vector<ImagePartition>> PersistentCompositeDiskConfig(
+    const CuttlefishConfig::InstanceSpecific&,
+    AutoSetup<InitializeFactoryResetProtected>::Type&);
 
 Result<void> InitializeInstanceCompositeDisk(
     const CuttlefishConfig&, const CuttlefishConfig::InstanceSpecific&,
-    AutoSetup<InitializeFactoryResetProtected>::Type&,
+    AutoSetup<PersistentCompositeDiskConfig>::Type&,
     AutoSetup<GeneratePersistentVbmeta>::Type&);
 
 }  // namespace cuttlefish

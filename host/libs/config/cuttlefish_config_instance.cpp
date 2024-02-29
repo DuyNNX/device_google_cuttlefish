@@ -1711,10 +1711,6 @@ void CuttlefishConfig::MutableInstanceSpecific::set_wifi_mac_prefix(
   (*Dictionary())[kWifiMacPrefix] = wifi_mac_prefix;
 }
 
-std::string CuttlefishConfig::InstanceSpecific::factory_reset_protected_path() const {
-  return PerInstanceInternalPath("factory_reset_protected.img");
-}
-
 std::string CuttlefishConfig::InstanceSpecific::persistent_bootconfig_path()
     const {
   return PerInstanceInternalPath("bootconfig");

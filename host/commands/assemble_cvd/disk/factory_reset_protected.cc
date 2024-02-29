@@ -24,18 +24,18 @@
 
 namespace cuttlefish {
 
-Result<void> InitializeFactoryResetProtected(
+Result<std::string> InitializeFactoryResetProtected(
     const CuttlefishConfig::InstanceSpecific& instance) {
   if (instance.protected_vm()) {
     return {};
   }
-  auto frp = instance.factory_reset_protected_path();
+  auto frp = instance.PerInstanceInternalPath("factory_reset_protected.img");
   if (FileExists(frp)) {
     return {};
   }
   CF_EXPECT(CreateBlankImage(frp, 1 /* mb */, "none"),
             "Failed to create \"" << frp << "\"");
-  return {};
+  return frp;
 }
 
 }  // namespace cuttlefish
