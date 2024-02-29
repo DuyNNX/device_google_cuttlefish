@@ -126,6 +126,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ebbbfd_3be0a966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2024-02-29T21:05:30Z",
+      "side": 1,
+      "message": "Resolving as it looks like everyone thinks this is fine.",
+      "parentUuid": "322dc73e_38ee15d9",
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b695fd0_3c5aa687",
@@ -210,6 +228,30 @@
       "side": 1,
       "message": "All of the instances I\u0027ve found seems to ignore modules not found (in this file and others). Do you have an example?\n\nIn any case, if we want to trigger errors, I think we should do it in a separate CL and address all occurrences in this file.",
       "parentUuid": "1ce35733_219ceade",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "162a9539b791cbcce0d4c8df25de45eec54410d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e8b638_ebbb1a66",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1878680
+      },
+      "writtenOn": "2024-02-29T21:05:30Z",
+      "side": 1,
+      "message": "Resolving this thread, if we want to trigger errors we should do it in a separate CL and address all occurrences.",
+      "parentUuid": "229d1969_44d7a25a",
       "range": {
         "startLine": 77,
         "startChar": 2,
