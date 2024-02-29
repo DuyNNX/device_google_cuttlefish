@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733cb162_a7ee4ce1",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-02-29T17:08:04Z",
+      "side": 1,
+      "message": "I think this might also need to check if the QEMU version is at least 8. I think right now, we have a prebuilt for 8 in `device/google/cuttlefish_vmm` for `x86_64` hosts which is only used when the target device is `arm` (see `DefaultQemuBinaryDir()`. It looks like there is a `GetQemuVersion()` which could potentially be made a static function of `QemuManager`.",
+      "range": {
+        "startLine": 257,
+        "startChar": 23,
+        "endLine": 257,
+        "endChar": 55
+      },
+      "revId": "7439cb42559b791b8fa8b1b3e258584a957d8136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
