@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5105d438_bbfd129c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-02-29T01:37:55Z",
+      "side": 1,
+      "message": "Could you write more explanations why you forwarded web ports only for 1st docker instance, like `It cannot forward WebRTC ports of multiple docker instances since it requires fixed port range.`",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "e8bbba374c96eed13fa7fd6c0deb6f3dccb74f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23cbfc1_40a0b331",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-02-29T01:37:55Z",
+      "side": 1,
+      "message": "nit: Could we remove blank lines here since all logic here is about extracting HO port?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "e8bbba374c96eed13fa7fd6c0deb6f3dccb74f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
