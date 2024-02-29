@@ -50,7 +50,6 @@ usage: cvd [selector flags] suspend/resume/snapshot_take [--help]
 
 Common:
   Selector Flags:
-    --group_name=<name>       The name of the instance group
     --snapshot_path=<path>>   Directory that contains saved snapshot files
 
   Args:
@@ -149,10 +148,9 @@ class CvdSnapshotCommandHandler : public CvdServerHandler {
         request.Message().command_request().selector_opts();
     const auto selector_args = cvd_common::ConvertToArgs(selector_opts.args());
 
-    // create a string that is comma-separated instance IDs
-    auto instance_group =
-        CF_EXPECT(instance_manager_.SelectGroup(selector_args, envs));
-
+    auto instance =
+        CF_EXPECT(instance_manager_.SelectInstance(selector_args, envs));
+    const auto& instance_group = instance.ParentGroup();
     const auto& home = instance_group.HomeDir();
     const auto& android_host_out = instance_group.HostArtifactsPath();
     auto cvd_snapshot_bin_path = android_host_out + "/bin/" +
