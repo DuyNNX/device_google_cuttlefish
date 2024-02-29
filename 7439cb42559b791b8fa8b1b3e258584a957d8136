@@ -22,6 +22,30 @@
       },
       "revId": "7439cb42559b791b8fa8b1b3e258584a957d8136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2aae72_3905a4f0",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-02-29T22:51:38Z",
+      "side": 1,
+      "message": "Done, added a `UseQemu8(..)` function.",
+      "parentUuid": "733cb162_a7ee4ce1",
+      "range": {
+        "startLine": 257,
+        "startChar": 23,
+        "endLine": 257,
+        "endChar": 55
+      },
+      "revId": "7439cb42559b791b8fa8b1b3e258584a957d8136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
