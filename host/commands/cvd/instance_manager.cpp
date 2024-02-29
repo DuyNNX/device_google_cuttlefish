@@ -99,7 +99,7 @@ Result<InstanceManager::LocalInstanceGroup> InstanceManager::SelectGroup(
 Result<InstanceManager::LocalInstanceGroup> InstanceManager::SelectGroup(
     const cvd_common::Args& selector_args, const Queries& extra_queries,
     const cvd_common::Envs& envs) {
-  std::unique_lock lock(instance_db_mutex_);
+  std::lock_guard lock(instance_db_mutex_);
   auto group_selector =
       CF_EXPECT(GroupSelector::GetSelector(selector_args, extra_queries, envs));
   auto group = CF_EXPECT(group_selector.FindGroup(instance_db_));
@@ -114,7 +114,7 @@ Result<InstanceManager::LocalInstance::Copy> InstanceManager::SelectInstance(
 Result<InstanceManager::LocalInstance::Copy> InstanceManager::SelectInstance(
     const cvd_common::Args& selector_args, const Queries& extra_queries,
     const cvd_common::Envs& envs) {
-  std::unique_lock lock(instance_db_mutex_);
+  std::lock_guard lock(instance_db_mutex_);
   auto instance_selector = CF_EXPECT(
       InstanceSelector::GetSelector(selector_args, extra_queries, envs));
   auto instance_copy = CF_EXPECT(instance_selector.FindInstance(instance_db_));
