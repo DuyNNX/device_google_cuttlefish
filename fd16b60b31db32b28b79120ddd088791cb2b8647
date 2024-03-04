@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7e29d6_16fc2030",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-04T21:54:45Z",
+      "side": 1,
+      "message": "This should accept a `SharedFD` not a `SharedFD\u0026`, this type has semantics similar to `std::shared_ptr`. See go/cpp-primer#google_pointers",
+      "range": {
+        "startLine": 279,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 42
+      },
+      "revId": "fd16b60b31db32b28b79120ddd088791cb2b8647",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
