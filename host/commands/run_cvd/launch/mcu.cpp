@@ -62,7 +62,7 @@ class Mcu : public vm_manager::VmmDependencyCommand {
     CF_EXPECT(start.type() == Json::arrayValue,
               "mcu: config: start-cmd: array expected");
     CF_EXPECT(start.size() > 0, "mcu: config: empty start-cmd");
-    Command command(start[0].asString());
+    Command command(HostBinaryPath(start[0].asString()));
 
     std::string wdir = "${wdir}";
     for (unsigned int i = 1; i < start.size(); i++) {
