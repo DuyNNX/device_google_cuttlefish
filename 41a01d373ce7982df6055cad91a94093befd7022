@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80da8c5c_437d2246",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-05T13:32:38Z",
+      "side": 1,
+      "message": "Ah, okay! Could you add a TODO comment inside `launch_cvd_arm64_server_docker.sh`, not to lose information about differences?",
+      "parentUuid": "77dcd7f6_3c97ea01",
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3d09da7_9a04fd04",
         "filename": "tools/launch_cvd_arm64_server.sh",
         "patchSetId": 2
