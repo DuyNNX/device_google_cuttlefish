@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77dcd7f6_3c97ea01",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2024-03-05T12:49:23Z",
+      "side": 1,
+      "message": "Ultimately yes.\n\nI also want to support using the vendor boot debug image for the docker case. However, from my understanding, instead of modifying `launch_cvd_arm64_server_docker.sh`, we may need to add something at HO\u0027s startCVDHandler in order to support launching the cuttlefish instance with `--vendor_boot_image`. We can do this later.",
+      "parentUuid": "81fc0e73_e2cc61f3",
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3d09da7_9a04fd04",
         "filename": "tools/launch_cvd_arm64_server.sh",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-05T10:12:12Z",
       "side": 1,
       "message": "nit: Changing the naming to `vendor_boot_image`? Current naming sounds the parameter is not about `vendor`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8c0dbf_9f4a7189",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2024-03-05T12:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d09da7_9a04fd04",
       "range": {
         "startLine": 38,
         "startChar": 2,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-05T10:12:12Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fe9dc2_64f5b8fd",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2024-03-05T12:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f38c25a_3b5d446e",
       "range": {
         "startLine": 39,
         "startChar": 2,
