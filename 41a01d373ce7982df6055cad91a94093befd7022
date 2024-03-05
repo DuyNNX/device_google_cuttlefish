@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fc0e73_e2cc61f3",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-05T10:12:12Z",
+      "side": 1,
+      "message": "Do we apply this mechanism to `launch_cvd_arm64_server_docker.sh` as well? If we don\u0027t, why does it need for the script which is not using docker only?",
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d09da7_9a04fd04",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-05T10:12:12Z",
+      "side": 1,
+      "message": "nit: Changing the naming to `vendor_boot_image`? Current naming sounds the parameter is not about `vendor`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f38c25a_3b5d446e",
+        "filename": "tools/launch_cvd_arm64_server.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-05T10:12:12Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "41a01d373ce7982df6055cad91a94093befd7022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
