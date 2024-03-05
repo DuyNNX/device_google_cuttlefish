@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc78a2e_0c54c1fb",
+        "filename": "shared/virgl/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-03-05T23:05:39Z",
+      "side": 0,
+      "message": "Should we just nuke the entire `shared/virgl` directory if no one is using?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 1
+      },
+      "revId": "67ef03a837ad1f9a83af96f00d8da47c1811d49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
