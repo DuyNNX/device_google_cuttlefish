@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89bd473_b73eb947",
+        "filename": "host/commands/run_cvd/launch/mcu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-05T22:32:44Z",
+      "side": 1,
+      "message": "nit: the code below is already in a `namespace cuttlefish { ... }` block, so this is unnecessary.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "1969074ddb52131d97650ebd1985696e9b98d830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
