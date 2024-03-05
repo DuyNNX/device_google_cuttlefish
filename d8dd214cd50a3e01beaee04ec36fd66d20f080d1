@@ -22,6 +22,30 @@
       },
       "revId": "d8dd214cd50a3e01beaee04ec36fd66d20f080d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abeeb5d_6aaecf88",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-05T19:12:11Z",
+      "side": 1,
+      "message": "I have `/tmp/{uid}` and `/tmp/cvd/{uid}`, when is one or the other used?\n\nWith this change I\u0027ll have `/tmp/cvd_{uid}` and `/tmp/cvd/{uid}`, which will be even more confusing.\n\nI think we should just use `/tmp/cvd/{uid}` and follow the pattern there:\n```\n/tmp/cvd/{uid}/{timestamp}\n | artifacts (if any artifacts were downloaded with cvd load)\n | home (the \"auto-generated\" home)\n```\nThat will put all logs files under `/tmp/cvd/{uid}/{timestamp}/home/cuttlefish/instances/{instance}/logs`, which is a mouthful but at least predictable.",
+      "parentUuid": "309d3ebd_d30dcd58",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 67
+      },
+      "revId": "d8dd214cd50a3e01beaee04ec36fd66d20f080d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
