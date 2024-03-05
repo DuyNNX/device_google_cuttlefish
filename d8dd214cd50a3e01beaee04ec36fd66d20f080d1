@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309d3ebd_d30dcd58",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-05T19:03:50Z",
+      "side": 1,
+      "message": "IIUC this would originally generate `/tmp/{uid}/{gid}` but I don\u0027t have that directory in my workstation. Do you know when this is used?",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 67
+      },
+      "revId": "d8dd214cd50a3e01beaee04ec36fd66d20f080d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
