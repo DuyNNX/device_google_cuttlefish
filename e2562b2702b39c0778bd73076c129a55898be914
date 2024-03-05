@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd041e2_00b46c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-03-05T18:26:05Z",
+      "side": 1,
+      "message": "Prashanth: the builder you asked about builds + boots successfully",
+      "revId": "e2562b2702b39c0778bd73076c129a55898be914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
