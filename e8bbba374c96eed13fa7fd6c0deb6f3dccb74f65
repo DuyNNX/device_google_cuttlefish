@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c70249c_75f6e091",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-03-07T07:47:26Z",
+      "side": 1,
+      "message": "Changed commit message to explain about web ports in more detail.",
+      "parentUuid": "5105d438_bbfd129c",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "e8bbba374c96eed13fa7fd6c0deb6f3dccb74f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e23cbfc1_40a0b331",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-29T01:37:55Z",
       "side": 1,
       "message": "nit: Could we remove blank lines here since all logic here is about extracting HO port?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "e8bbba374c96eed13fa7fd6c0deb6f3dccb74f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ab6663_06beca97",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-03-07T07:47:26Z",
+      "side": 1,
+      "message": "Remove blank lines.",
+      "parentUuid": "e23cbfc1_40a0b331",
       "range": {
         "startLine": 173,
         "startChar": 0,
