@@ -539,6 +539,8 @@ class CuttlefishConfig {
 
     int cpus() const;
 
+    std::string vcpu_info() const;
+
     std::string data_policy() const;
 
     int blank_data_image_mb() const;
@@ -729,6 +731,7 @@ class CuttlefishConfig {
     void set_kgdb(bool kgdb);
     void set_target_arch(Arch target_arch);
     void set_cpus(int cpus);
+    void set_vcpu_info(const std::string& vcpu_info);
     void set_data_policy(const std::string& data_policy);
     void set_blank_data_image_mb(int blank_data_image_mb);
     void set_gdb_port(int gdb_port);

@@ -522,6 +522,15 @@ static constexpr char kCpus[] = "cpus";
 void CuttlefishConfig::MutableInstanceSpecific::set_cpus(int cpus) { (*Dictionary())[kCpus] = cpus; }
 int CuttlefishConfig::InstanceSpecific::cpus() const { return (*Dictionary())[kCpus].asInt(); }
 
+static constexpr char kVcpuInfo[] = "vcpu_info";
+void CuttlefishConfig::MutableInstanceSpecific::set_vcpu_info(
+    const std::string& vcpu_info) {
+  (*Dictionary())[kVcpuInfo] = vcpu_info;
+}
+std::string CuttlefishConfig::InstanceSpecific::vcpu_info() const {
+  return (*Dictionary())[kVcpuInfo].asString();
+}
+
 static constexpr char kDataPolicy[] = "data_policy";
 void CuttlefishConfig::MutableInstanceSpecific::set_data_policy(
     const std::string& data_policy) {

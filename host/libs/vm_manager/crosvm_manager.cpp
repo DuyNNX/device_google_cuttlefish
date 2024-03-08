@@ -488,6 +488,38 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--mte");
   }
 
+  if (!instance.vcpu_info().empty()) {
+    auto vcpu_info_json = CF_EXPECT(LoadFromFile(instance.vcpu_info()));
+    std::string affinity_arg = "--cpu-affinity=";
+    std::string capacity_arg = "--cpu-capacity=";
+
+    for (int i = 0; i < instance.cpus(); i++) {
+      auto cpu_cluster = fmt::format("--cpu-cluster={}", i);
+      auto affine_arg = fmt::format("{}={},", i, i);
+
+      auto cpu = fmt::format("cpu{}", i);
+      const auto cpu_json =
+          CF_EXPECT(GetValue<Json::Value>(vcpu_info_json, {cpu}));
+
+      /*      TODO: add frequency parsing
+              const std::vector<std::string> selectors{"frequencies"};
+              const auto freqs = CF_EXPECT(GetArrayValue(cpu_json, selectors));
+      */
+      const auto capacity =
+          CF_EXPECT(GetValue<std::string>(cpu_json, {"capacity"}));
+      auto cap_arg = fmt::format("{}={},", i, capacity);
+
+      capacity_arg += cap_arg;
+      affinity_arg += affine_arg;
+
+      crosvm_cmd.Cmd().AddParameter(cpu_cluster);
+    }
+
+    crosvm_cmd.Cmd().AddParameter(affinity_arg);
+    crosvm_cmd.Cmd().AddParameter(capacity_arg);
+    crosvm_cmd.Cmd().AddParameter("--virt-cpufreq");
+  }
+
   auto disk_num = instance.virtual_disk_paths().size();
   CF_EXPECT(VmManager::kMaxDisks >= disk_num,
             "Provided too many disks (" << disk_num << "), maximum "
