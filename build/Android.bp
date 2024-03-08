@@ -85,7 +85,6 @@ cvd_host_tools = [
     "control_env_proxy_server",
     "crosvm",
     "acloud_translator",
-    "cvd",
     "cvd_internal_display",
     "cvd_internal_env",
     "echo_server",
