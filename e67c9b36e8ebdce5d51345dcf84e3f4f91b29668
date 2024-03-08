@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b343153f_ab357321",
+        "filename": "build/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-08T05:26:31Z",
+      "side": 1,
+      "message": "nit: alphabetize?",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "e67c9b36e8ebdce5d51345dcf84e3f4f91b29668",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e490ec_7c6f572b",
+        "filename": "host/commands/acloud_translator/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-08T05:26:31Z",
+      "side": 1,
+      "message": "nit: `kCvdBinaryPath`\n\n[Style guide](https://google.github.io/styleguide/cppguide.html#Constant_Names)",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "e67c9b36e8ebdce5d51345dcf84e3f4f91b29668",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0323a74c_796d01f8",
+        "filename": "host/commands/acloud_translator/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-08T05:26:31Z",
+      "side": 1,
+      "message": "nit: all functions other than `main` can go in the `namespace { ... }` block.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "e67c9b36e8ebdce5d51345dcf84e3f4f91b29668",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
