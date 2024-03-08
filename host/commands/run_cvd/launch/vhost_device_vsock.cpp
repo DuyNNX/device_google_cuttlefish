@@ -32,6 +32,8 @@
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
+#include <cutils/properties.h>
+
 namespace cuttlefish {
 
 VhostDeviceVsock::VhostDeviceVsock(
@@ -54,13 +56,46 @@ Result<std::vector<MonitorCommand>> VhostDeviceVsock::Commands() {
   command.AddEnvironmentVariable("RUST_BACKTRACE", "1");
   command.AddEnvironmentVariable("RUST_LOG", "debug");
 
+  // Iterate all instances' boot properties to find any
+  // request vsock isolation groups. If found the appropriate
+  // paramter is passed to the vhost_user_vsock process
+  std::map<int, std::string> vsock_groups;
+  int instance_index = 0;
+  LOG(INFO) << "VhostDeviceVsock::Commands extra_bootconfig_args dump start";
   for (auto i : instances) {
+    for (auto arg : i.extra_bootconfig_args()) {
+      // Expected format of vsock group bootparam is:
+      // androidboot.vsockgroups=groupname1+groupname2
+
+      std::vector<std::string> arg_parts =
+          android::base::Split(android::base::Split(arg, ",")[0], "=");
+      LOG(INFO) << "arg_parts[0]=" << arg_parts[0];
+      if (arg_parts[0] == "androidboot.vsockgroups")
+        vsock_groups[instance_index] = arg_parts[1];
+      LOG(INFO) << arg;
+    }
+    instance_index++;
+  }
+  LOG(INFO)
+      << "VhostDeviceVsock::Commands extra_bootconfig_args dump vsock_groups:";
+
+  for (const auto& [k, v] : vsock_groups)
+    LOG(INFO) << "vsock_groupsm[" << k << "] = (" << v << ") " << std::endl;
+
+  instance_index = 0;
+  for (auto i : instances) {
+    std::string isolation_groups = "";
+    if (vsock_groups.count(instance_index))
+      isolation_groups = ",groups=" + vsock_groups[instance_index];
+    instance_index++;
+
     auto param = fmt::format(
         "guest-cid={0},socket=/tmp/vsock_{0}_{1}/vhost.socket,uds-path=/tmp/"
-        "vsock_{0}_{1}/vm.vsock",
-        i.vsock_guest_cid(), std::to_string(getuid()));
+        "vsock_{0}_{1}/vm.vsock{2}",
+        i.vsock_guest_cid(), std::to_string(getuid()), isolation_groups);
     command.AddParameter("--vm");
     command.AddParameter(param);
+    LOG(INFO) << "VhostDeviceVsock::vhost param is:" << param;
   }
 
   std::vector<MonitorCommand> commands;
