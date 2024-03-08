@@ -245,3 +245,6 @@
 
 // Whether to exit when heuristics predict the boot will not complete
 #define CF_DEFAULTS_FAIL_FAST true
+
+// Virtual Cpufreq default configuration path
+#define CF_DEFAULTS_VCPU_CONFIG_PATH CF_DEFAULTS_DYNAMIC_STRING
