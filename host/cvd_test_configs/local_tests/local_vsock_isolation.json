@@ -1,0 +1,40 @@
+{
+    "common": {
+      "host_package": "/tmp/linux-x86"
+    },
+    "instances": [
+      {
+        "disk": {
+          "default_build": "/tmp/vsoc_x86_64"
+        },
+        "boot": {
+          "extra_bootconfig_args": "androidboot.vsockgroups=vsock1+vsock2"
+        }
+      },
+      {
+        "disk": {
+          "default_build": "/tmp/vsoc_x86_64"
+        },
+        "boot": {
+          "extra_bootconfig_args": "androidboot.vsockgroups=vsock1+vsock3"
+        }
+      },
+      {
+        "disk": {
+          "default_build": "/tmp/vsoc_x86_64"
+        },
+        "boot": {
+          "extra_bootconfig_args": "androidboot.vsockgroups=vsock4+vsock5"
+        }
+      },
+      {
+        "disk": {
+          "default_build": "/tmp/vsoc_x86_64"
+        },
+        "boot": {
+          "extra_bootconfig_args": "androidboot.vsockgroups=vsock4+vsock6"
+        }
+      }
+    ]
+}
+  
