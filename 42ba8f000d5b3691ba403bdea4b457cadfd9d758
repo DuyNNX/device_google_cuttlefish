@@ -16,6 +16,24 @@
       "message": "-2 till b/260747901#comment11 is resolved",
       "revId": "42ba8f000d5b3691ba403bdea4b457cadfd9d758",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7857d1c_2c7ed40d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-03-08T20:29:00Z",
+      "side": 1,
+      "message": "Resolved it to the point that I don\u0027t think we\u0027re going to break the use case you mentioned: and the option to inject libraries still exists. This CL is unnecessary anyways for the Mesa update.",
+      "parentUuid": "4010c88b_89f81732",
+      "revId": "42ba8f000d5b3691ba403bdea4b457cadfd9d758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
