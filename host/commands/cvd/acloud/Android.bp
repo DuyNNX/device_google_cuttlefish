@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (bb355b Fix cf arm64 build)
 //
 // Copyright (C) 2023 The Android Open Source Project
 //
@@ -23,3 +24,5 @@ prebuilt_etc_host {
     filename: "default.config",
     sub_dir: "acloud/data",
 }
+=======
+>>>>>>> CHANGE (a63f20 Delete the cvd command)

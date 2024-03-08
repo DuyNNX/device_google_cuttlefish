@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (bb355b Fix cf arm64 build)
 bin_path := $(HOST_OUT_EXECUTABLES)
 ifeq ($(HOST_CROSS_OS)_$(HOST_CROSS_ARCH),linux_bionic_arm64)
   bin_path := $(OUT_DIR)/host/$(HOST_CROSS_OS)-$(HOST_CROSS_ARCH)/bin
@@ -19,3 +20,5 @@ $(call dist-for-goals, dist_files, $(fetcher_bin))
 bin_path :=
 cvd_bin :=
 fetcher_bin :=
+=======
+>>>>>>> CHANGE (a63f20 Delete the cvd command)
