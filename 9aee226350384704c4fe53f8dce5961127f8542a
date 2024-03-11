@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "473439c9_6b7e878d",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-11T21:17:18Z",
+      "side": 1,
+      "message": "`androidboot.*` boot properties are something the guest can read via `ro.boot.*` but in this case it doesn\u0027t seem like Android is directly interacting with. Should it be a different kind of flag instead?",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a2b5627_135b50f1",
         "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
         "patchSetId": 5
