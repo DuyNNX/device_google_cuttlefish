@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77cf2193_178ebd69",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-11T21:36:25Z",
+      "side": 1,
+      "message": "There is tiny bit of history here, we (Cuttlefish eng team) decided not to modify the \u0027canonical config\u0027 JSON format for \u0027sdv specific\u0027 use cases, so we decided some time ago to use the bootparam metadata instead. Then the guest device / guest device\u0027s cvd host tools could process as needed in any custom way.  Let me know if you\u0027re aware of any other metadata in the JSON config that\u0027s available to use for this - I\u0027m happy to switch if there is something better suited, but from memory when we discussed in the past this was the only option we could come up with. (Other than extending the JSON schema, which looks to be something we\u0027d like to avoid...).  LMK thoughts on this!",
+      "parentUuid": "473439c9_6b7e878d",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a2b5627_135b50f1",
         "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
         "patchSetId": 5
