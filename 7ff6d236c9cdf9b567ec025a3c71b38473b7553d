@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b440a36b_54fc47b7",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-11T23:36:33Z",
+      "side": 1,
+      "message": "`fetch_cvd` is meant to run outside the Android build environment.\n\n`ConvertToRawImage` uses `HostBinaryPath(\"simg2img\")`, that binary is only available after the `cvd-host_package.tar.gz` has been downloaded and extracted. Is that order guaranteed?\n\nAlso, `HostBinaryPath` searches for the binary in `$ANDROID_HOST_OUT/bin`, `$HOME/bin` and `./bin`, but fetch_cvd may download to a completely different location if `--target_directory` is passed in the command line.",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "7ff6d236c9cdf9b567ec025a3c71b38473b7553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
