@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b07c3ce_673c395c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-03-11T08:51:58Z",
+      "side": 1,
+      "message": "Nice work!",
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2b5627_135b50f1",
+        "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-03-11T08:51:58Z",
+      "side": 1,
+      "message": "(nit)Do we have documentation which explains what vsock1 means?\n\nI am coming from vsock_cids, which predefine meaning for 0 (HV), 1 (local), 2 (host), which seem to be something different than what you are represent with your ids here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 60,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
