@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd8338c_966a8023",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-03-11T22:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c62e2b_e178431b",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "0ea22d1598691640a252ab1bda06f0ce3426adc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f53b750_42371915",

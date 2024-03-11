@@ -46,6 +46,30 @@
       },
       "revId": "51dcda6239cb2839f641c8466663b2da58471114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a916356_9eabc11a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-03-11T22:20:59Z",
+      "side": 1,
+      "message": "As we discussed, this CL is used for run-time local image case. I also changed the flock to blocking lock, therefore, we don\u0027t need while loop (wait and retry).\n\nI have created another CL aosp/2998419 for remote image case which calls this function from fetch_cvd.",
+      "parentUuid": "9ef0c4e4_6ded93f1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 101
+      },
+      "revId": "51dcda6239cb2839f641c8466663b2da58471114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
