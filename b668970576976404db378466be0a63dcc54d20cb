@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15061a81_bbc3542b",
+        "filename": "shared/graphics/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-03-12T20:54:46Z",
+      "side": 1,
+      "message": "Is this shared library not pulled into a part of the `com.google.cf.vulkan` apex?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "b668970576976404db378466be0a63dcc54d20cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
