@@ -30,6 +30,7 @@ PRODUCT_PACKAGES += \
     lib_renderControl_enc \
     libEGL_emulation \
     libGLESv2_enc \
+    libvulkan_enc \
     libGLESv2_emulation \
     libGLESv1_enc \
     libGoldfishProfiler \
