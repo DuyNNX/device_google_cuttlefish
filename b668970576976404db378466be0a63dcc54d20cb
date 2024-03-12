@@ -69,6 +69,30 @@
       },
       "revId": "b668970576976404db378466be0a63dcc54d20cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb9b0ef_f8ca346c",
+        "filename": "shared/graphics/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3238728
+      },
+      "writtenOn": "2024-03-12T21:04:28Z",
+      "side": 1,
+      "message": "need to dig it more, cause testAndroidBaselineProfile2021Support test is still failing\norg.junit.ComparisonFailure: This device must support the ABP 2021. expected:\u003c[]\u003e but was:\u003c[There was a failure from vpGetPhysicalDeviceProfileSupport:\n    No VkPhysicalDevice supports the profile]\u003e",
+      "parentUuid": "15061a81_bbc3542b",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "b668970576976404db378466be0a63dcc54d20cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
