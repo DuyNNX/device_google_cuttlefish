@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "528935ae_bdcab269",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-12T21:56:02Z",
+      "side": 1,
+      "message": "The extra atomic operations don\u0027t seem like a huge penalty, but I don\u0027t have strong evidence to push for passing by value.\n\ngo/cpp-primer#prefer-to-pass-and-return-unique-ptr-values-not-pointers-or-references-to-unique-ptr is specifically for `std::unique_ptr`, and go/cpp-primer#shared_ptr doesn\u0027t prescribe anything either way on this subject.",
+      "parentUuid": "655ec8f9_59311f6f",
+      "range": {
+        "startLine": 103,
+        "startChar": 34,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fbf537b_7b5b81f3",
         "filename": "host/libs/command_util/util.cc",
         "patchSetId": 1
