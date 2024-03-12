@@ -99,8 +99,7 @@ Result<LauncherActionInfo> ReadLauncherActionFromFd(
   if (IsShortAction(action)) {
     return LauncherActionInfo{
         .action = action,
-        .type = ExtendedActionType::kUnused,
-        .serialized_data = "",
+        .extended_action = {},
     };
   }
   ExtendedActionType type;
@@ -112,8 +111,7 @@ Result<LauncherActionInfo> ReadLauncherActionFromFd(
   if (length == 0) {
     return LauncherActionInfo{
         .action = action,
-        .type = type,
-        .serialized_data = "",
+        .extended_action = {},
     };
   }
   std::string serialized_data(length, 0);
@@ -121,10 +119,14 @@ Result<LauncherActionInfo> ReadLauncherActionFromFd(
       ReadExact(monitor_socket, serialized_data.data(), serialized_data.size());
   CF_EXPECTF(n > 0, "Read error: {}", monitor_socket->StrError());
   CF_EXPECT(n != serialized_data.size(), "Unexpected EOF on read");
+
+  run_cvd::ExtendedLauncherAction extended_action;
+  CF_EXPECT(extended_action.ParseFromString(serialized_data),
+            "Failed to parse ExtendedLauncherAction proto");
+
   return LauncherActionInfo{
       .action = action,
-      .type = type,
-      .serialized_data = std::move(serialized_data),
+      .extended_action = std::move(extended_action),
   };
 }
 
