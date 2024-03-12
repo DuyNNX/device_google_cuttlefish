@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afef8035_d2cb7940",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-03-12T22:34:50Z",
+      "side": 1,
+      "message": "Yeah, it is minor overhead in this case I think.\n\nAdded https://r.android.com/c/3001464 to the end of this series to switch all the functions in this file to pass by value.",
+      "parentUuid": "528935ae_bdcab269",
+      "range": {
+        "startLine": 103,
+        "startChar": 34,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fbf537b_7b5b81f3",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-03-12T20:11:34Z",
       "side": 1,
       "message": "nit: could also be\n\n```\nCF_EXPECT_EQ((int) response, (int) LauncherResponse::kSuccess);\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 80
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b8cc88_67b54fa3",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-03-12T22:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbf537b_7b5b81f3",
       "range": {
         "startLine": 131,
         "startChar": 2,
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "`RunLauncherAction`?\n\nFirst thought was `LauncherAction` but that\u0027s already taken by the type.",
       "parentUuid": "d5676d00_8f44eda7",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a6f382_8f3e990d",
+        "filename": "host/libs/command_util/util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-03-12T22:34:50Z",
+      "side": 1,
+      "message": "Done. I also made the extended action one an overload (uses the same name now)",
+      "parentUuid": "b5c00fea_8a9132ea",
       "range": {
         "startLine": 49,
         "startChar": 13,
