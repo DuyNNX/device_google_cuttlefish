@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "655ec8f9_59311f6f",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-03-12T20:18:36Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly, but I think taking a reference is preferable to avoid the extra atomic incr/decr ops.\n\nIn the `shared_ptr` equivalent, this function would ideally accept a `const T\u0026` instead of a `std::shared_ptr\u003cT\u003e` because it has no opinion about the ownership, it only wants access to the object for the duration of the function call.\n\nLet me know if you still prefer taking `SharedFD` by value and I\u0027ll update it.",
+      "parentUuid": "3b15ea21_f81cae6c",
+      "range": {
+        "startLine": 103,
+        "startChar": 34,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fbf537b_7b5b81f3",
         "filename": "host/libs/command_util/util.cc",
         "patchSetId": 1
