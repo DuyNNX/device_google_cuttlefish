@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94bddb66_3a123be8",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-12T18:15:46Z",
+      "side": 1,
+      "message": "It may be a SDV-specific use case at the moment but it doesn\u0027t seem like a SDV-specific feature. The config files were intended to expose all the relevant configuration as fields, which is harder to validate when some of it comes as freetext data passed through other fields.",
+      "parentUuid": "77cf2193_178ebd69",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a2b5627_135b50f1",
         "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
         "patchSetId": 5
