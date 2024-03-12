@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b406476_37d81360",
+        "filename": "guest/hals/vulkan/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-03-12T20:55:41Z",
+      "side": 1,
+      "message": "@chrisforbes@google.com also mentioned swiftshader might not have all of the computer features covered by this. @chrisforbes@google.com would some part of dEQP validate all the needed features are there?",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 57
+      },
+      "revId": "b668970576976404db378466be0a63dcc54d20cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15061a81_bbc3542b",
         "filename": "shared/graphics/device_vendor.mk",
         "patchSetId": 1
