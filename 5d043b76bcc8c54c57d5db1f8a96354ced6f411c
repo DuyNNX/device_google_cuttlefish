@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b15ea21_f81cae6c",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-12T20:11:34Z",
+      "side": 1,
+      "message": "Optional since the functions being replaced have the same issue, but can these take `SharedFD` rather than `const SharedFD\u0026`? This type has semantics similar to `std::shared_ptr` for file descriptors.",
+      "range": {
+        "startLine": 103,
+        "startChar": 34,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbf537b_7b5b81f3",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-12T20:11:34Z",
+      "side": 1,
+      "message": "nit: could also be\n\n```\nCF_EXPECT_EQ((int) response, (int) LauncherResponse::kSuccess);\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 80
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "31f217b3_b9ad33a8",
@@ -38,6 +84,30 @@
       "side": 1,
       "message": "ExecuteRequest?",
       "parentUuid": "31f217b3_b9ad33a8",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "5d043b76bcc8c54c57d5db1f8a96354ced6f411c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c00fea_8a9132ea",
+        "filename": "host/libs/command_util/util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-12T20:11:34Z",
+      "side": 1,
+      "message": "`RunLauncherAction`?\n\nFirst thought was `LauncherAction` but that\u0027s already taken by the type.",
+      "parentUuid": "d5676d00_8f44eda7",
       "range": {
         "startLine": 49,
         "startChar": 13,
