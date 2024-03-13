@@ -116,7 +116,6 @@ pub unsafe fn ta_main(
         sha256: Box::new(BoringSha256),
     };
 
-    let sign_info = attest::CertSignInfo::new();
     let keys: Box<dyn kmr_ta::device::RetrieveKeyMaterial> =
         if security_level == SecurityLevel::TrustedEnvironment {
             Box::new(tpm::Keys::new(trm))
@@ -131,7 +130,12 @@ pub unsafe fn ta_main(
         };
     let dev = Implementation {
         keys,
-        sign_info: Some(Box::new(sign_info)),
+        // Cuttlefish has `remote_provisioning.tee.rkp_only=1` so don't support batch signing
+        // of keys.  This can be reinstated with:
+        // ```
+        // sign_info: Some(attest::CertSignInfo::new()),
+        // ```
+        sign_info: None,
         // HAL populates attestation IDs from properties.
         attest_ids: None,
         sdd_mgr,
