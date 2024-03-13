@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a1e738_ddb71fd1",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-13T20:14:59Z",
+      "side": 1,
+      "message": "Attached, thanks.",
+      "parentUuid": "a631035e_10cef08e",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb93d671_fde7be33",
@@ -150,6 +174,30 @@
       "writtenOn": "2024-03-13T18:41:35Z",
       "side": 1,
       "message": "nit: curly brackets",
+      "range": {
+        "startLine": 81,
+        "startChar": 42,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4211aa5c_a9145f7c",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-13T20:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb93d671_fde7be33",
       "range": {
         "startLine": 81,
         "startChar": 42,
@@ -183,6 +231,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fbe224_e38392bc",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-13T20:14:59Z",
+      "side": 1,
+      "message": "I wanted the groups\u003d fragment to be optional (ie only there if groups are active), thought combining the conditionals here was bit cleaner. LMK if you know of nicer way to do this!",
+      "parentUuid": "57f7ebc4_e0859231",
+      "range": {
+        "startLine": 82,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e5f31b_fbf828b4",
@@ -196,6 +268,30 @@
       "writtenOn": "2024-03-13T18:41:35Z",
       "side": 1,
       "message": "not part of this CL, but `fmt::format` will do the `std::to_string` conversion internally.",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ff3baf_95cd6807",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-13T20:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e5f31b_fbf828b4",
       "range": {
         "startLine": 88,
         "startChar": 29,
@@ -267,6 +363,30 @@
       "side": 1,
       "message": "I hope the `extra_bootconfig_args` workaround isn\u0027t going in the documentation.\n\nIf I understand the linked page correctly, it seems like these \"group names\" are arbitrary strings, so can these examples be something other than `vsock1` and `vsock2` to avoid the implication that they are CIDs?",
       "parentUuid": "e95a0cbf_fc1ce2ec",
+      "range": {
+        "startLine": 11,
+        "startChar": 60,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ab41e1_33819879",
+        "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-13T20:14:59Z",
+      "side": 1,
+      "message": "Done, I renamed the example params.  I think vsock isolation docs can hold off until we have a final feature stable, there is some time yet.",
+      "parentUuid": "fd83c76e_739d16d8",
       "range": {
         "startLine": 11,
         "startChar": 60,
