@@ -117,6 +117,30 @@
       },
       "revId": "b668970576976404db378466be0a63dcc54d20cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3dba43_7027a8eb",
+        "filename": "shared/graphics/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-03-13T02:06:12Z",
+      "side": 1,
+      "message": "Why do we need libvulkan_enc?\n\nlibvulkan_enc is not a static library. It makes no sense to list it in PRODUCT_PACKAGES.",
+      "parentUuid": "5bb9b0ef_f8ca346c",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "b668970576976404db378466be0a63dcc54d20cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
