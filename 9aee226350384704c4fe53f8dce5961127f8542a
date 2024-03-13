@@ -115,6 +115,99 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a631035e_10cef08e",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-13T18:41:35Z",
+      "side": 1,
+      "message": "go/apidosdonts#dont-encode-data-in-a-string\n\nThere\u0027s no bug attached which describes what this deadline is.",
+      "parentUuid": "1381109b_a7fbe0de",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb93d671_fde7be33",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-13T18:41:35Z",
+      "side": 1,
+      "message": "nit: curly brackets",
+      "range": {
+        "startLine": 81,
+        "startChar": 42,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f7ebc4_e0859231",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-13T18:41:35Z",
+      "side": 1,
+      "message": "It would be clearer if `,groups\u003d` was part of the format string for `fmt::format` below.",
+      "range": {
+        "startLine": 82,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e5f31b_fbf828b4",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-13T18:41:35Z",
+      "side": 1,
+      "message": "not part of this CL, but `fmt::format` will do the `std::to_string` conversion internally.",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a2b5627_135b50f1",
         "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
         "patchSetId": 5
@@ -150,6 +243,30 @@
       "side": 1,
       "message": "Markus, great question. I\u0027ll update the partner docs as well to explain what this does in more detail. But it\u0027s essentially just a passthrough parameter to the vhost_device_vsock process.  That is documented in good detail at their site: https://github.com/rust-vmm/vhost-device/blob/main/vhost-device-vsock/README.md (see \u0027sibling communications\u0027 section, and group\u003d param).\n\nThe TLDR on it though, is this is a + seperated list of group names. They don\u0027t correlate to CIDs, but are more like VLAN IDs.  Each VM can only communicate to the group ID(s) which are specified in the config - completely independant of which CID is used. LMK if any other info needed on this.",
       "parentUuid": "3a2b5627_135b50f1",
+      "range": {
+        "startLine": 11,
+        "startChar": 60,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd83c76e_739d16d8",
+        "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-13T18:41:35Z",
+      "side": 1,
+      "message": "I hope the `extra_bootconfig_args` workaround isn\u0027t going in the documentation.\n\nIf I understand the linked page correctly, it seems like these \"group names\" are arbitrary strings, so can these examples be something other than `vsock1` and `vsock2` to avoid the implication that they are CIDs?",
+      "parentUuid": "e95a0cbf_fc1ce2ec",
       "range": {
         "startLine": 11,
         "startChar": 60,
