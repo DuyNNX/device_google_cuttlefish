@@ -141,6 +141,30 @@
       },
       "revId": "b668970576976404db378466be0a63dcc54d20cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928b190c_a101c11a",
+        "filename": "shared/graphics/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-03-13T02:06:48Z",
+      "side": 1,
+      "message": "\"libvulkan_enc is **now** a static library\"",
+      "parentUuid": "3c3dba43_7027a8eb",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "b668970576976404db378466be0a63dcc54d20cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
