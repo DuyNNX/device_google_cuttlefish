@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b34a27_327547a0",
+        "filename": "tests/graphics/hotplug/src/com/android/cuttlefish/DisplayHotplugHelperApp.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-13T18:41:59Z",
+      "side": 0,
+      "message": "this is not called anymore, is that intentional?",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "4eb7243279f76c7bbd6a190b872f0f33602d3891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
