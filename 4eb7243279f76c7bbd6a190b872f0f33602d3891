@@ -22,6 +22,30 @@
       },
       "revId": "4eb7243279f76c7bbd6a190b872f0f33602d3891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0bdde9_ee3fe6f2",
+        "filename": "tests/graphics/hotplug/src/com/android/cuttlefish/DisplayHotplugHelperApp.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-03-13T18:43:29Z",
+      "side": 0,
+      "message": "Yes, the app stays alive and just receives new requests as part of the onNewIntent()/onResume().",
+      "parentUuid": "c7b34a27_327547a0",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "4eb7243279f76c7bbd6a190b872f0f33602d3891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
