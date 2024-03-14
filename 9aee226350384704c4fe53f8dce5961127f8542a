@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2635e135_201b66b2",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-03-14T01:07:44Z",
+      "side": 1,
+      "message": "As an alternative suggestion that accomplishes what Cody suggests - can you shift the vsock network specifications to android-info.txt?\n\nThat way - we don\u0027t codify reading the bootconfig and enacting host side logic changes that way.",
+      "parentUuid": "17a10b41_ab49d15b",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb93d671_fde7be33",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 5
