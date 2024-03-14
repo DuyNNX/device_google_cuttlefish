@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "474481c8_a0509f63",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-14T00:53:47Z",
+      "side": 1,
+      "message": "Will we be able to remove this after the deadline is over in favor of the long term solution?",
+      "parentUuid": "c2a1e738_ddb71fd1",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb93d671_fde7be33",
         "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
         "patchSetId": 5
