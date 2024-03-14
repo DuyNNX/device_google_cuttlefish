@@ -255,6 +255,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcece22_ecff3d2c",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-14T00:53:01Z",
+      "side": 1,
+      "message": "Good point, didn\u0027t think of that.",
+      "parentUuid": "78fbe224_e38392bc",
+      "range": {
+        "startLine": 82,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e5f31b_fbf828b4",
