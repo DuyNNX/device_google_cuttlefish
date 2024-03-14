@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579a213e_eb264d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-03-14T01:11:30Z",
+      "side": 1,
+      "message": "nits..",
+      "revId": "82ec4b21c4d4a8de2ca49cd504160d956dea9a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0103664d_6e67736d",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-03-14T01:11:30Z",
+      "side": 1,
+      "message": "do we need format check here? or ignoring silently might be okay?",
+      "range": {
+        "startLine": 70,
+        "startChar": 35,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "82ec4b21c4d4a8de2ca49cd504160d956dea9a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008c0801_5a661192",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-03-14T01:11:30Z",
+      "side": 1,
+      "message": "instead of instance_idx, can we use `i.vsock_guest_cid()` as a key?",
+      "range": {
+        "startLine": 72,
+        "startChar": 23,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "82ec4b21c4d4a8de2ca49cd504160d956dea9a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
