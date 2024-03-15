@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed3bbb8_27802272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-03-15T22:17:30Z",
+      "side": 1,
+      "message": "LGTM, but I have concern that if we still need otatool to generate super.img. In other words, is there any special case that we still need otatool to generate super.img? I don\u0027t know the answer, may need to ask more people for suggestion.",
+      "revId": "0c642d1b479602a9cce99a7f3df9fd0e4cf21187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
