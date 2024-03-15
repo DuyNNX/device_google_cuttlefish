@@ -22,6 +22,30 @@
       },
       "revId": "52a0234f2f4782d31b9e2a2317f7b95400f44075",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd71e04_1c32682a",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-03-15T22:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c429c70_7738ae53",
+      "range": {
+        "startLine": 242,
+        "startChar": 34,
+        "endLine": 242,
+        "endChar": 42
+      },
+      "revId": "52a0234f2f4782d31b9e2a2317f7b95400f44075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
