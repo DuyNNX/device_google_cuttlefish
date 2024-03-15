@@ -16,6 +16,24 @@
       "message": "LGTM, but I have concern that if we still need otatool to generate super.img. In other words, is there any special case that we still need otatool to generate super.img? I don\u0027t know the answer, may need to ask more people for suggestion.",
       "revId": "0c642d1b479602a9cce99a7f3df9fd0e4cf21187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c89cc38_0907550c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-03-15T23:09:43Z",
+      "side": 1,
+      "message": "For posterity, Cody\u0027s response in team chat was:\n\"\"\"\nbuild_super_image was added to cvd-host_package.tar.gz in aosp/2676875\n\"\"\"\n\nAnd I believe that going forward, in order to support arm as well as x86, I believe if we do need more resources from `otatools` then we should add them to the host package so they are built for the correct architecture",
+      "parentUuid": "aed3bbb8_27802272",
+      "revId": "0c642d1b479602a9cce99a7f3df9fd0e4cf21187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
