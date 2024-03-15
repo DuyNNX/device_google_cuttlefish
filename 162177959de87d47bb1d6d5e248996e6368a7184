@@ -22,6 +22,30 @@
       },
       "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d0dd1b_224fdccd",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-15T22:19:54Z",
+      "side": 0,
+      "message": "The point is that if it gets here there is no need to check args[0] is \"cvd\", this is the server after all. Keeping this line means `/usr/bin/cvd` will fail instead of being equivalent to `/usr/bin/cvd help`",
+      "parentUuid": "7a111c8f_1c72c2bd",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
