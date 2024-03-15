@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbdf4bc_5c5c86b6",
+        "filename": "host/commands/cvd/parser/launch_cvd_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-15T21:31:29Z",
+      "side": 1,
+      "message": "What do you think of returning an `std::optional\u003cstd::string\u003e` for the `--undefok` flag?\n\nFollowing the [style guide suggestion](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs)\n\n\u003e The output of a C++ function is naturally provided via a return value and sometimes via output parameters (or in/out parameters).\n\u003e \n\u003e Prefer using return values over output parameters: they improve readability, and often provide the same or better performance.",
+      "range": {
+        "startLine": 37,
+        "startChar": 49,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8be344d_ea2d0361",
+        "filename": "host/commands/cvd/parser/launch_cvd_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-15T21:31:29Z",
+      "side": 1,
+      "message": "nit:\n```\nflag_names.emplace_back(std::move(flag_name));\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b975320b_1cfed391",
+        "filename": "host/commands/cvd/parser/launch_cvd_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-15T21:31:29Z",
+      "side": 1,
+      "message": "An alternative to\n```\n\"--undefok\u003d\" + android::base::Join(flag_names, \",\")\n```\nis\n```\nfmt::format(\"--undefok\u003d{}\", fmt::join(flag_names, \",\"))\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
