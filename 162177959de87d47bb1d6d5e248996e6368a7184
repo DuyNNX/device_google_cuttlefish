@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a111c8f_1c72c2bd",
+        "filename": "host/commands/cvd/server_command/handler_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-15T21:41:14Z",
+      "side": 0,
+      "message": "Not sure this is the one causing the problem, it\u0027s a redirection to `cvd help` for commands that are purely `cvd`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
