@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077c239b_b25bbf74",
+        "filename": "host/commands/cvd/fetch/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-15T22:27:06Z",
+      "side": 1,
+      "message": "Use `rename` from `stdio.h` instead.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "71a996e8e21973cebd35cc7f87c677e1580c62a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
