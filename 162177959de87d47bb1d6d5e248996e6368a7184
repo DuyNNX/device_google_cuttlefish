@@ -68,6 +68,30 @@
       },
       "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f14261_0e4cae2e",
+        "filename": "host/commands/cvd/parser/launch_cvd_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-15T21:31:48Z",
+      "side": 1,
+      "message": "unresolving optional comment",
+      "parentUuid": "b975320b_1cfed391",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "162177959de87d47bb1d6d5e248996e6368a7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
