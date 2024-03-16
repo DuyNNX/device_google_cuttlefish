@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6087c12c_29db3416",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-03-16T03:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49f7bb5_9afba051",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "9e6ff6b6c555d88946421efdffa0db64e75afcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7c4867_cebff6d1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-16T00:02:07Z",
       "side": 1,
       "message": "nit: You\u0027re calling `ReleaseLock` in too many places. Consider encapsulating most of what\u0027s done here into a `ConvertToRawImageInner` function and implement this one like this:\n```\nauto tmp_lock_image_path \u003d image_path + \".lock\";\nif (AcquireLock(...)) {...}\nauto ret \u003d ConvertToRawImageInner(image_path);\nReleaseLock(...)\nreturn ret;\n```\nDont worry about releasing the lock **before** calling `LOG(FATAL)`, the log will be released automatically if the process exits.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "9e6ff6b6c555d88946421efdffa0db64e75afcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232c4ac6_9fb86963",
+        "filename": "host/libs/image_aggregator/sparse_image_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-03-16T03:28:09Z",
+      "side": 1,
+      "message": "I removed most of ReleaseLock function and only keep the last ReleaseLock.\n\nSince I can\u0027t control who/where will call this ConvertToRawImageInner function, instead, I could only aquire lock and release lock in the beginning and end of this function.",
+      "parentUuid": "6b7c4867_cebff6d1",
       "range": {
         "startLine": 82,
         "startChar": 4,
