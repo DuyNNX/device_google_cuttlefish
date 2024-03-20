@@ -23,6 +23,11 @@
 #include <grpcpp/grpcpp.h>
 #include <grpcpp/health_check_service_interface.h>
 
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/result.h"
+#include "host/libs/command_util/util.h"
+#include "host/libs/config/cuttlefish_config.h"
+#include "run_cvd.pb.h"
 #include "screen_recording.grpc.pb.h"
 
 using google::protobuf::Empty;
@@ -35,17 +40,38 @@ using screenrecordingserver::ScreenRecordingService;
 
 DEFINE_string(grpc_uds_path, "", "grpc_uds_path");
 
+namespace cuttlefish {
+namespace {
+
 class ScreenRecordingServiceImpl final
     : public ScreenRecordingService::Service {
-  // TODO(b/315845821): Remove this example method, and fill with real contents.
   Status ExampleMethod(ServerContext* context, const Empty* request,
                        ExampleReply* reply) override {
+    auto cf_config = GetCfConfig();
+    auto monitor_socket = GetMonitorSocket(cf_config.value());
+
+    run_cvd::ExtendedLauncherAction extended_action;
+    extended_action.mutable_start_screen_recording();
+    auto action = RunAction(monitor_socket.value(), extended_action);
+
     reply->set_message("This is a example method");
     return Status::OK;
   }
+
+ private:
+  Result<const CuttlefishConfig*> GetCfConfig() {
+    return CF_EXPECT(CuttlefishConfig::Get(), "Failed to obtain config object");
+  }
+  Result<SharedFD> GetMonitorSocket(const CuttlefishConfig* config) {
+    return CF_EXPECT(GetLauncherMonitor(*config, 1, true));
+  }
+  Result<void> RunAction(SharedFD socket,
+                         run_cvd::ExtendedLauncherAction action) {
+    return RunLauncherAction(socket, action, std::nullopt);
+  }
 };
 
-void RunServer() {
+void RunScreenRecordingServer() {
   std::string server_address("unix:" + FLAGS_grpc_uds_path);
   ScreenRecordingServiceImpl service;
 
@@ -66,9 +92,12 @@ void RunServer() {
   server->Wait();
 }
 
+}  // namespace
+}  // namespace cuttlefish
+
 int main(int argc, char** argv) {
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
-  RunServer();
+  cuttlefish::RunScreenRecordingServer();
 
   return 0;
 }
