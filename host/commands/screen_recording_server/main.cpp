@@ -23,6 +23,11 @@
 #include <grpcpp/grpcpp.h>
 #include <grpcpp/health_check_service_interface.h>
 
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/result.h"
+#include "host/libs/command_util/util.h"
+#include "host/libs/config/cuttlefish_config.h"
+#include "run_cvd.pb.h"
 #include "screen_recording.grpc.pb.h"
 
 using google::protobuf::Empty;
@@ -35,17 +40,48 @@ using screenrecordingserver::ScreenRecordingService;
 
 DEFINE_string(grpc_uds_path, "", "grpc_uds_path");
 
+namespace cuttlefish {
+namespace {
+
 class ScreenRecordingServiceImpl final
     : public ScreenRecordingService::Service {
-  // TODO(b/315845821): Remove this example method, and fill with real contents.
   Status ExampleMethod(ServerContext* context, const Empty* request,
                        ExampleReply* reply) override {
+    run_cvd::ExtendedLauncherAction extended_action;
+    extended_action.mutable_start_screen_recording();
+
+    auto launcher_monitor_sockets = GetMonitorSockets();
+    for (const SharedFD& socket : *launcher_monitor_sockets) {
+      RunLauncherAction(socket, extended_action, std::nullopt);
+    }
+
     reply->set_message("This is a example method");
     return Status::OK;
   }
+
+ private:
+  Result<std::vector<SharedFD>> GetMonitorSockets() {
+    std::vector<SharedFD> monitor_sockets;
+
+    const CuttlefishConfig* config =
+        CF_EXPECT(CuttlefishConfig::Get(), "Failed to obtain config object");
+    std::vector<CuttlefishConfig::InstanceSpecific> instance_specifics =
+        config->Instances();  // instance_names();
+    int _fake_idx = 1;
+    for (const CuttlefishConfig::InstanceSpecific& instance_specific :
+         instance_specifics) {
+      LOG(ERROR) << "Instance id: " << _fake_idx;
+      auto monitor_socket =
+          CF_EXPECT(GetLauncherMonitor(*config, _fake_idx, true));
+      monitor_sockets.push_back(monitor_socket);
+      _fake_idx++;
+    }
+
+    return monitor_sockets;
+  }
 };
 
-void RunServer() {
+void RunScreenRecordingServer() {
   std::string server_address("unix:" + FLAGS_grpc_uds_path);
   ScreenRecordingServiceImpl service;
 
@@ -66,9 +102,12 @@ void RunServer() {
   server->Wait();
 }
 
+}  // namespace
+}  // namespace cuttlefish
+
 int main(int argc, char** argv) {
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
-  RunServer();
+  cuttlefish::RunScreenRecordingServer();
 
   return 0;
 }
