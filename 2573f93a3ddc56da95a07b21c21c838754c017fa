@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e9c601_33717376",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-21T22:11:38Z",
+      "side": 1,
+      "message": "If an instance other than the first one returns failure the end result is going to be some instances recording and some not. Of the ones that are not recording only one would have failed to start recording, the rest weren\u0027t even asked to do so.\n\nI think it\u0027s better to either stop recording on the first few instances when a failure is detected or ask all instances to start recording regardless of failure in previous instances.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "2573f93a3ddc56da95a07b21c21c838754c017fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a768de_0c781337",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-21T22:11:38Z",
+      "side": 1,
+      "message": "nit: All this code is duplicated too, might be worth it to encapsulate in a `SendToAllInstances` function.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "2573f93a3ddc56da95a07b21c21c838754c017fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
