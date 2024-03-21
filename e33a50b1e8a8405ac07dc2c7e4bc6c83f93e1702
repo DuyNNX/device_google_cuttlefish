@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6456409f_0b1dae66",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-21T17:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1ebc69_0a4abe52",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "e33a50b1e8a8405ac07dc2c7e4bc6c83f93e1702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d4624f_55ad410f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-20T23:49:49Z",
       "side": 1,
       "message": "nit: Update this to return just the status.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "e33a50b1e8a8405ac07dc2c7e4bc6c83f93e1702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde75913_96ced6b5",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-21T17:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d4624f_55ad410f",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "547aba5c_ee461cdf",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-21T17:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf9c9b4_09123788",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 49
+      },
+      "revId": "e33a50b1e8a8405ac07dc2c7e4bc6c83f93e1702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "953ff8f2_8f2e5ae0",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46af844e_98225e79",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-21T17:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953ff8f2_8f2e5ae0",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "e33a50b1e8a8405ac07dc2c7e4bc6c83f93e1702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be3cd5a_3e566e4c",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-03-20T23:49:49Z",
       "side": 1,
       "message": "nit: remove log messages and commented out code.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "e33a50b1e8a8405ac07dc2c7e4bc6c83f93e1702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b4d677_a8749b5a",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-21T17:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be3cd5a_3e566e4c",
       "range": {
         "startLine": 73,
         "startChar": 0,
