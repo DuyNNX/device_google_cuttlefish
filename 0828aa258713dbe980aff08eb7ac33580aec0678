@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c626cefc_6484b13b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-22T02:04:13Z",
+      "side": 1,
+      "message": "Could you elaborate more? Such as the full command of using screen_recording_server via `cvd env` or unit test like [here](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java), just to make other  developers can follow what you made?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109a74f2_3d7c6a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-22T02:04:13Z",
+      "side": 1,
+      "message": "Could you resolve `clangformat` issue?",
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc9b3b7_919b3ee4",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-22T02:04:13Z",
+      "side": 1,
+      "message": "Out of curiosity, what\u0027s your purpose of setting status? If your purpose is just for collecting information about screen recording not catching a fatal error, I recommend to use reply mesasge then.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821b8113_e66a258a",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-22T02:04:13Z",
+      "side": 1,
+      "message": "What about putting `result.ok()` value of each action into response data, like a field of `StartRecordingResponse` message?",
+      "range": {
+        "startLine": 84,
+        "startChar": 39,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84366064_0d8ff965",
+        "filename": "host/commands/screen_recording_server/screen_recording.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-22T02:04:13Z",
+      "side": 1,
+      "message": "If you want to keep these as empty, I recommend to use `google.protobuf.Empty`, not defining response message as well.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
