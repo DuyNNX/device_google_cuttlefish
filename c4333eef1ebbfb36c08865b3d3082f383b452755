@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb42fd0_27903364",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-03-22T00:51:46Z",
+      "side": 1,
+      "message": "Use `\u0026\u0026` for boolean and.",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "c4333eef1ebbfb36c08865b3d3082f383b452755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
