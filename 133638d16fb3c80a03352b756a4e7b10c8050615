@@ -68,6 +68,29 @@
       },
       "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7f4459_23b6814f",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-03-25T13:58:03Z",
+      "side": 1,
+      "message": "remove\n```suggestion\n    log_fd-\u003eWrite(buffer, ifs.gcount());\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
