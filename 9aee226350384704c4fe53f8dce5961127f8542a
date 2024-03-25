@@ -257,6 +257,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e1a90e_77b99793",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-25T18:39:00Z",
+      "side": 1,
+      "message": "Per our chat, I\u0027ve refactored this CL to drive the groups from config. PTAL and thanks for the suggestions.  Also see the cvd PR at: https://github.com/google/android-cuttlefish/pull/483 which had to be seperated from this CL due to migration.",
+      "parentUuid": "ed0505c8_5bde9ddc",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "9aee226350384704c4fe53f8dce5961127f8542a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb93d671_fde7be33",

@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8720f8_841b2f84",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-25T18:39:00Z",
+      "side": 1,
+      "message": "PTAL at the latest refactor, how we have the JSON validation now from our standard config parser, beyond this any valid command line arg works as group name so our arg parser should drop anything invalid as well.",
+      "parentUuid": "0103664d_6e67736d",
+      "range": {
+        "startLine": 70,
+        "startChar": 35,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "82ec4b21c4d4a8de2ca49cd504160d956dea9a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "008c0801_5a661192",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-14T01:11:30Z",
       "side": 1,
       "message": "instead of instance_idx, can we use `i.vsock_guest_cid()` as a key?",
+      "range": {
+        "startLine": 72,
+        "startChar": 23,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "82ec4b21c4d4a8de2ca49cd504160d956dea9a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ec909e_b5783953",
+        "filename": "host/commands/run_cvd/launch/vhost_device_vsock.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-25T18:39:00Z",
+      "side": 1,
+      "message": "Looks like per our discussion we are going to make cid configurable via the new \u0027connectivity\u0027 stanza, so it may become an arbitrary number soon. LMK any thoughts on this at all (especially if you think that configurable cid might be infeasible for any reason). Thanks!",
+      "parentUuid": "008c0801_5a661192",
       "range": {
         "startLine": 72,
         "startChar": 23,
