@@ -16,6 +16,24 @@
       "message": "Since it\u0027s a test case for `cvd`, should this go on the [GitHub PR](https://github.com/google/android-cuttlefish/pull/483)?",
       "revId": "9ea915de02e5a506101e213919c9f7b86d46c87a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51f3395_d8007c8f",
+        "filename": "host/cvd_test_configs/local_tests/local_vsock_isolation.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-03-26T18:18:21Z",
+      "side": 1,
+      "message": "I think this is a great idea - I have a few questions/ideas around how to migrate tests over from AOSP repo. (I have several others that could be moved as well).  For example this JSON file assumes some artifacts from the AOSP repo exist(plus there is a utility script that works under lunch targets to generate them, so its currently too AOSP dependent)  Rather than hold up this cl I created b/331423651 - and will follow up with more CLs here. LMK any thoughts on this at all. Thanks!",
+      "parentUuid": "b739b982_d3050e0f",
+      "revId": "9ea915de02e5a506101e213919c9f7b86d46c87a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
