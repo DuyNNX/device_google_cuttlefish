@@ -22,6 +22,30 @@
       },
       "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6446033e_d9db11d9",
+        "filename": "system_image/linker.config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2024-03-26T04:01:26Z",
+      "side": 1,
+      "message": "I wanted to keep history for case when soong somehow starts to fail to detect those. Do you think it would be better to be fully removed and managed with git log?",
+      "parentUuid": "fe86d4c0_a7bf4bdd",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
