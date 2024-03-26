@@ -22,6 +22,30 @@
       },
       "revId": "2535c5089c1f447ea3604019596086f4c87fb19b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9579a0_6bb2eee9",
+        "filename": "host/commands/screen_recording_server/screen_recording.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-26T16:28:04Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to reuse the top-level Response message because if they diverge in the future, we have to handle two different types of response messages. If we keep them separate, then we just have to handle the new fields.",
+      "parentUuid": "599b05e5_687b1b4f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "2535c5089c1f447ea3604019596086f4c87fb19b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

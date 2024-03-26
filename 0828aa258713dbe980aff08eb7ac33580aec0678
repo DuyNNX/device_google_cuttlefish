@@ -219,6 +219,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed185106_f14b15cc",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131148
+      },
+      "writtenOn": "2024-03-26T16:28:04Z",
+      "side": 1,
+      "message": "Acknowledged. I don\u0027t think it\u0027s necessary to add more information about what failed.",
+      "parentUuid": "4657ab11_af336b6a",
+      "range": {
+        "startLine": 84,
+        "startChar": 39,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84366064_0d8ff965",
