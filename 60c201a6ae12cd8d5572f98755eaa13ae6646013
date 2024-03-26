@@ -118,6 +118,30 @@
       },
       "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c5f267_8451b315",
+        "filename": "system_image/linker.config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2024-03-26T08:33:05Z",
+      "side": 1,
+      "message": "Mark as resolved.",
+      "parentUuid": "32e7f215_e2df2dd0",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
