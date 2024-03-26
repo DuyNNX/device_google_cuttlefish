@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599b05e5_687b1b4f",
+        "filename": "host/commands/screen_recording_server/screen_recording.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-26T01:59:41Z",
+      "side": 1,
+      "message": "If reply message is 100% same, what about deduping, just returning `RecordingResponse` like below?\n```suggestion\nservice ScreenRecordingService {\n  rpc StartRecording (google.protobuf.Empty) returns (RecordingResponse) {}\n  rpc StopRecording (google.protobuf.Empty) returns (RecordingResponse) {}\n}\n\nmessage RecordingResponse {\n  // true if the action succeeded for each instance.\n  repeated bool successes \u003d 1;\n}\n\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "2535c5089c1f447ea3604019596086f4c87fb19b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

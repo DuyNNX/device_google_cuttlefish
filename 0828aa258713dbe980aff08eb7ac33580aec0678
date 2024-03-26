@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a71be6d_22e175c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-26T01:59:41Z",
+      "side": 1,
+      "message": "Haven\u0027t found more descriptive error, but found other patches were faced at this issue as well. (aosp/3007115) Let\u0027s ignore then..!!",
+      "parentUuid": "685d1ca2_081ec36a",
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bc9b3b7_919b3ee4",
@@ -167,6 +185,30 @@
       "side": 1,
       "message": "Done, thanks for the suggestion!",
       "parentUuid": "821b8113_e66a258a",
+      "range": {
+        "startLine": 84,
+        "startChar": 39,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "0828aa258713dbe980aff08eb7ac33580aec0678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4657ab11_af336b6a",
+        "filename": "host/commands/screen_recording_server/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-03-26T01:59:41Z",
+      "side": 1,
+      "message": "FYI, if you want to make more descriptive reply message, you can define a new message type and bind to a field. But I think current code is enough as well if you aren\u0027t interested in grabbing instance name like `cvd-1`, into reply message. It\u0027s up to you.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/wmediumd/wmediumd_server/wmediumd.proto;l\u003d36-49",
+      "parentUuid": "622a52b8_1984391e",
       "range": {
         "startLine": 84,
         "startChar": 39,
