@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe86d4c0_a7bf4bdd",
+        "filename": "system_image/linker.config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-03-26T03:50:24Z",
+      "side": 1,
+      "message": "Why don\u0027t you just delete these lines?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
