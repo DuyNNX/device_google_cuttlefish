@@ -46,6 +46,30 @@
       },
       "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4a4ffa_e1aeaebe",
+        "filename": "system_image/linker.config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-03-26T05:09:57Z",
+      "side": 1,
+      "message": "Well, more importantly, I don\u0027t understand why we ever need this file here. Shouldn\u0027t this be from system/core/rootdir/etc/linker.config.json?",
+      "parentUuid": "6446033e_d9db11d9",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "60c201a6ae12cd8d5572f98755eaa13ae6646013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
