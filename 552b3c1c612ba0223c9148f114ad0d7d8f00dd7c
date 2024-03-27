@@ -16,6 +16,24 @@
       "message": "https://android-build.corp.google.com/abtd/run/L85900030002760950/\n\nFirst attempt on ABTD runs with netsim as default connector",
       "revId": "552b3c1c612ba0223c9148f114ad0d7d8f00dd7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d18be49_71b4c31a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-03-27T22:59:22Z",
+      "side": 1,
+      "message": "Test failing due to AVD boot timeout. Will resolve this before checking this CL in.",
+      "parentUuid": "ca80876e_daca312d",
+      "revId": "552b3c1c612ba0223c9148f114ad0d7d8f00dd7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
