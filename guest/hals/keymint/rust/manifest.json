@@ -1,5 +1,5 @@
 {
-  "name": "com.google.cf.keymint.rust",
+  "name": "com.android.keymint.rust_cf_remote",
   "version": 1,
   "vendorBootstrap": true
 }
