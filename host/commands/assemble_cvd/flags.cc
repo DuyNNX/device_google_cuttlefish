@@ -75,28 +75,32 @@ using google::FlagSettingMode::SET_FLAGS_VALUE;
 
 #define DEFINE_vec DEFINE_string
 #define DEFINE_proto DEFINE_string
-#define GET_FLAG_STR_VALUE(name) GetFlagStrValueForInstances(FLAGS_ ##name, instances_size, #name, name_to_default_value)
-#define GET_FLAG_INT_VALUE(name) GetFlagIntValueForInstances(FLAGS_ ##name, instances_size, #name, name_to_default_value)
-#define GET_FLAG_BOOL_VALUE(name) GetFlagBoolValueForInstances(FLAGS_ ##name, instances_size, #name, name_to_default_value)
+#define GET_FLAG_STR_VALUE(name)                                   \
+  GetFlagStrValueForInstances(FLAGS_##name, instances_size, #name, \
+                              name_to_default_value)
+#define GET_FLAG_INT_VALUE(name)                                   \
+  GetFlagIntValueForInstances(FLAGS_##name, instances_size, #name, \
+                              name_to_default_value)
+#define GET_FLAG_BOOL_VALUE(name)                                   \
+  GetFlagBoolValueForInstances(FLAGS_##name, instances_size, #name, \
+                               name_to_default_value)
 
 DEFINE_proto(displays_textproto, CF_DEFAULTS_DISPLAYS_TEXTPROTO,
-              "Text Proto input for multi-vd multi-displays");
+             "Text Proto input for multi-vd multi-displays");
 DEFINE_proto(displays_binproto, CF_DEFAULTS_DISPLAYS_TEXTPROTO,
-              "Binary Proto input for multi-vd multi-displays");
+             "Binary Proto input for multi-vd multi-displays");
 
-DEFINE_vec(cpus, std::to_string(CF_DEFAULTS_CPUS),
-              "Virtual CPU count.");
+DEFINE_vec(cpus, std::to_string(CF_DEFAULTS_CPUS), "Virtual CPU count.");
 DEFINE_vec(data_policy, CF_DEFAULTS_DATA_POLICY,
-              "How to handle userdata partition."
-              " Either 'use_existing', 'create_if_missing', 'resize_up_to', or "
-              "'always_create'.");
-DEFINE_vec(blank_data_image_mb,
-              std::to_string(CF_DEFAULTS_BLANK_DATA_IMAGE_MB),
-             "The size of the blank data image to generate, MB.");
+           "How to handle userdata partition."
+           " Either 'use_existing', 'create_if_missing', 'resize_up_to', or "
+           "'always_create'.");
+DEFINE_vec(blank_data_image_mb, std::to_string(CF_DEFAULTS_BLANK_DATA_IMAGE_MB),
+           "The size of the blank data image to generate, MB.");
 DEFINE_vec(gdb_port, std::to_string(CF_DEFAULTS_GDB_PORT),
-             "Port number to spawn kernel gdb on e.g. -gdb_port=1234. The"
-             "kernel must have been built with CONFIG_RANDOMIZE_BASE "
-             "disabled.");
+           "Port number to spawn kernel gdb on e.g. -gdb_port=1234. The"
+           "kernel must have been built with CONFIG_RANDOMIZE_BASE "
+           "disabled.");
 
 // TODO(b/192495477): combine these into a single repeatable '--display' flag
 // when assemble_cvd switches to using the new flag parsing library.
@@ -113,9 +117,8 @@ DEFINE_string(dpi, "0", "Pixels per inch for the screen");
 DEFINE_string(refresh_rate_hz, "60", "Screen refresh rate in Hertz");
 DEFINE_bool(use_16k, false, "Launch using 16k kernel");
 DEFINE_vec(kernel_path, CF_DEFAULTS_KERNEL_PATH,
-              "Path to the kernel. Overrides the one from the boot image");
-DEFINE_vec(initramfs_path, CF_DEFAULTS_INITRAMFS_PATH,
-              "Path to the initramfs");
+           "Path to the kernel. Overrides the one from the boot image");
+DEFINE_vec(initramfs_path, CF_DEFAULTS_INITRAMFS_PATH, "Path to the initramfs");
 DEFINE_string(extra_kernel_cmdline, CF_DEFAULTS_EXTRA_KERNEL_CMDLINE,
               "Additional flags to put on the kernel command line");
 DEFINE_string(extra_bootconfig_args, CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS,
@@ -126,13 +129,13 @@ DEFINE_vec(guest_enforce_security,
            fmt::format("{}", CF_DEFAULTS_GUEST_ENFORCE_SECURITY),
            "Whether to run in enforcing mode (non permissive).");
 DEFINE_vec(memory_mb, std::to_string(CF_DEFAULTS_MEMORY_MB),
-             "Total amount of memory available for guest, MB.");
+           "Total amount of memory available for guest, MB.");
 DEFINE_vec(serial_number, CF_DEFAULTS_SERIAL_NUMBER,
-              "Serial number to use for the device");
+           "Serial number to use for the device");
 DEFINE_vec(use_random_serial, fmt::format("{}", CF_DEFAULTS_USE_RANDOM_SERIAL),
            "Whether to use random serial for the device.");
 DEFINE_vec(vm_manager, CF_DEFAULTS_VM_MANAGER,
-              "What virtual machine manager to use, one of {qemu_cli, crosvm}");
+           "What virtual machine manager to use, one of {qemu_cli, crosvm}");
 DEFINE_vec(gpu_mode, CF_DEFAULTS_GPU_MODE,
            "What gpu configuration to use, one of {auto, drm_virgl, "
            "gfxstream, gfxstream_guest_angle, "
@@ -142,23 +145,23 @@ DEFINE_vec(gpu_vhost_user_mode,
            "Whether or not to run the Virtio GPU worker in a separate"
            "process using vhost-user-gpu. One of {auto, on, off}.");
 DEFINE_vec(hwcomposer, CF_DEFAULTS_HWCOMPOSER,
-              "What hardware composer to use, one of {auto, drm, ranchu} ");
+           "What hardware composer to use, one of {auto, drm, ranchu} ");
 DEFINE_vec(gpu_capture_binary, CF_DEFAULTS_GPU_CAPTURE_BINARY,
-              "Path to the GPU capture binary to use when capturing GPU traces"
-              "(ngfx, renderdoc, etc)");
+           "Path to the GPU capture binary to use when capturing GPU traces"
+           "(ngfx, renderdoc, etc)");
 DEFINE_vec(enable_gpu_udmabuf,
            fmt::format("{}", CF_DEFAULTS_ENABLE_GPU_UDMABUF),
            "Use the udmabuf driver for zero-copy virtio-gpu");
 
-DEFINE_vec(use_allocd, CF_DEFAULTS_USE_ALLOCD?"true":"false",
-            "Acquire static resources from the resource allocator daemon.");
+DEFINE_vec(use_allocd, CF_DEFAULTS_USE_ALLOCD ? "true" : "false",
+           "Acquire static resources from the resource allocator daemon.");
+DEFINE_vec(enable_minimal_mode,
+           CF_DEFAULTS_ENABLE_MINIMAL_MODE ? "true" : "false",
+           "Only enable the minimum features to boot a cuttlefish device and "
+           "support minimal UI interactions.\nNote: Currently only supports "
+           "handheld/phone targets");
 DEFINE_vec(
-    enable_minimal_mode, CF_DEFAULTS_ENABLE_MINIMAL_MODE ? "true" : "false",
-    "Only enable the minimum features to boot a cuttlefish device and "
-    "support minimal UI interactions.\nNote: Currently only supports "
-    "handheld/phone targets");
-DEFINE_vec(
-    pause_in_bootloader, CF_DEFAULTS_PAUSE_IN_BOOTLOADER?"true":"false",
+    pause_in_bootloader, CF_DEFAULTS_PAUSE_IN_BOOTLOADER ? "true" : "false",
     "Stop the bootflow in u-boot. You can continue the boot by connecting "
     "to the device console and typing in \"boot\".");
 DEFINE_bool(enable_host_bluetooth, CF_DEFAULTS_ENABLE_HOST_BLUETOOTH,
@@ -181,18 +184,16 @@ DEFINE_string(casimir_args, CF_DEFAULTS_CASIMIR_ARGS,
               "Space-separated list of casimir args.");
 DEFINE_bool(enable_host_uwb, CF_DEFAULTS_ENABLE_HOST_UWB,
             "Enable the uwb host and the uwb connector.");
-DEFINE_int32(
-    pica_instance_num, CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM,
-    "If it is greater than 0, use an existing pica instance which is "
-    "launched from cuttlefish instance "
-    "with pica_instance_num. Else, launch a new pica instance");
+DEFINE_bool(pica_uwb, CF_DEFAULTS_PICA_UWB, "Connect Uwb radio to pica.");
+DEFINE_int32(pica_instance_num, CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM,
+             "If it is greater than 0, use an existing pica instance which is "
+             "launched from cuttlefish instance "
+             "with pica_instance_num. Else, launch a new pica instance");
 DEFINE_bool(netsim, CF_DEFAULTS_NETSIM,
             "[Experimental] Connect all radios to netsim.");
 
 DEFINE_bool(netsim_bt, CF_DEFAULTS_NETSIM_BT,
             "Connect Bluetooth radio to netsim.");
-DEFINE_bool(netsim_uwb, CF_DEFAULTS_NETSIM_UWB,
-            "[Experimental] Connect Uwb radio to netsim.");
 DEFINE_string(netsim_args, CF_DEFAULTS_NETSIM_ARGS,
               "Space-separated list of netsim args.");
 
@@ -225,7 +226,7 @@ DEFINE_vec(start_webrtc, fmt::format("{}", CF_DEFAULTS_START_WEBRTC),
            "Whether to start the webrtc process.");
 
 DEFINE_vec(webrtc_assets_dir, CF_DEFAULTS_WEBRTC_ASSETS_DIR,
-              "[Experimental] Path to WebRTC webpage assets.");
+           "[Experimental] Path to WebRTC webpage assets.");
 
 DEFINE_string(webrtc_certs_dir, CF_DEFAULTS_WEBRTC_CERTS_DIR,
               "[Experimental] Path to WebRTC certificates directory.");
@@ -252,12 +253,12 @@ DEFINE_int32(
 // TODO (jemoreira): We need a much bigger range to reliably support several
 // simultaneous connections.
 DEFINE_vec(tcp_port_range, CF_DEFAULTS_TCP_PORT_RANGE,
-              "The minimum and maximum TCP port numbers to allocate for ICE "
-              "candidates as 'min:max'. To use any port just specify '0:0'");
+           "The minimum and maximum TCP port numbers to allocate for ICE "
+           "candidates as 'min:max'. To use any port just specify '0:0'");
 
 DEFINE_vec(udp_port_range, CF_DEFAULTS_UDP_PORT_RANGE,
-              "The minimum and maximum UDP port numbers to allocate for ICE "
-              "candidates as 'min:max'. To use any port just specify '0:0'");
+           "The minimum and maximum UDP port numbers to allocate for ICE "
+           "candidates as 'min:max'. To use any port just specify '0:0'");
 
 DEFINE_string(webrtc_sig_server_path, CF_DEFAULTS_WEBRTC_SIG_SERVER_PATH,
               "The path section of the URL where the device should be "
@@ -282,13 +283,13 @@ DEFINE_vec(
     "with the instance number to support multiple instances");
 
 DEFINE_vec(uuid, CF_DEFAULTS_UUID,
-              "UUID to use for the device. Random if not specified");
-DEFINE_vec(daemon, CF_DEFAULTS_DAEMON?"true":"false",
-            "Run cuttlefish in background, the launcher exits on boot "
-            "completed/failed");
+           "UUID to use for the device. Random if not specified");
+DEFINE_vec(daemon, CF_DEFAULTS_DAEMON ? "true" : "false",
+           "Run cuttlefish in background, the launcher exits on boot "
+           "completed/failed");
 
 DEFINE_vec(setupwizard_mode, CF_DEFAULTS_SETUPWIZARD_MODE,
-              "One of DISABLED,OPTIONAL,REQUIRED");
+           "One of DISABLED,OPTIONAL,REQUIRED");
 DEFINE_vec(enable_bootanimation,
            fmt::format("{}", CF_DEFAULTS_ENABLE_BOOTANIMATION),
            "Whether to enable the boot animation.");
@@ -302,11 +303,11 @@ DEFINE_string(qemu_binary_dir, CF_DEFAULTS_QEMU_BINARY_DIR,
 DEFINE_string(crosvm_binary, CF_DEFAULTS_CROSVM_BINARY,
               "The Crosvm binary to use");
 DEFINE_vec(gem5_binary_dir, CF_DEFAULTS_GEM5_BINARY_DIR,
-              "Path to the gem5 build tree root");
+           "Path to the gem5 build tree root");
 DEFINE_vec(gem5_checkpoint_dir, CF_DEFAULTS_GEM5_CHECKPOINT_DIR,
-              "Path to the gem5 restore checkpoint directory");
+           "Path to the gem5 restore checkpoint directory");
 DEFINE_vec(gem5_debug_file, CF_DEFAULTS_GEM5_DEBUG_FILE,
-              "The file name where gem5 saves debug prints and logs");
+           "The file name where gem5 saves debug prints and logs");
 DEFINE_string(gem5_debug_flags, CF_DEFAULTS_GEM5_DEBUG_FLAGS,
               "The debug flags gem5 uses to print debugs to file");
 
@@ -315,10 +316,10 @@ DEFINE_vec(restart_subprocesses,
            "Restart any crashed host process");
 DEFINE_vec(bootloader, CF_DEFAULTS_BOOTLOADER, "Bootloader binary path");
 DEFINE_vec(boot_slot, CF_DEFAULTS_BOOT_SLOT,
-              "Force booting into the given slot. If empty, "
-              "the slot will be chosen based on the misc partition if using a "
-              "bootloader. It will default to 'a' if empty and not using a "
-              "bootloader.");
+           "Force booting into the given slot. If empty, "
+           "the slot will be chosen based on the misc partition if using a "
+           "bootloader. It will default to 'a' if empty and not using a "
+           "bootloader.");
 DEFINE_int32(num_instances, CF_DEFAULTS_NUM_INSTANCES,
              "Number of Android guests to launch");
 DEFINE_string(instance_nums, CF_DEFAULTS_INSTANCE_NUMS,
@@ -328,8 +329,7 @@ DEFINE_string(report_anonymous_usage_stats,
               CF_DEFAULTS_REPORT_ANONYMOUS_USAGE_STATS,
               "Report anonymous usage "
               "statistics for metrics collection and analysis.");
-DEFINE_vec(ril_dns, CF_DEFAULTS_RIL_DNS,
-              "DNS address of mobile network (RIL)");
+DEFINE_vec(ril_dns, CF_DEFAULTS_RIL_DNS, "DNS address of mobile network (RIL)");
 DEFINE_vec(kgdb, fmt::format("{}", CF_DEFAULTS_KGDB),
            "Configure the virtual device for debugging the kernel "
            "with kgdb/kdb. The kernel must have been built with "
@@ -339,19 +339,19 @@ DEFINE_vec(start_gnss_proxy, fmt::format("{}", CF_DEFAULTS_START_GNSS_PROXY),
            "Whether to start the gnss proxy.");
 
 DEFINE_vec(gnss_file_path, CF_DEFAULTS_GNSS_FILE_PATH,
-              "Local gnss raw measurement file path for the gnss proxy");
+           "Local gnss raw measurement file path for the gnss proxy");
 
 DEFINE_vec(fixed_location_file_path, CF_DEFAULTS_FIXED_LOCATION_FILE_PATH,
-              "Local fixed location file path for the gnss proxy");
+           "Local fixed location file path for the gnss proxy");
 
 // by default, this modem-simulator is disabled
 DEFINE_vec(enable_modem_simulator,
-              CF_DEFAULTS_ENABLE_MODEM_SIMULATOR ? "true" : "false",
-              "Enable the modem simulator to process RILD AT commands");
+           CF_DEFAULTS_ENABLE_MODEM_SIMULATOR ? "true" : "false",
+           "Enable the modem simulator to process RILD AT commands");
 // modem_simulator_sim_type=2 for test CtsCarrierApiTestCases
 DEFINE_vec(modem_simulator_sim_type,
-              std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_SIM_TYPE),
-              "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
+           std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_SIM_TYPE),
+           "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
 
 DEFINE_vec(console, fmt::format("{}", CF_DEFAULTS_CONSOLE),
            "Enable the serial console");
@@ -419,8 +419,8 @@ DEFINE_string(secure_hals, CF_DEFAULTS_SECURE_HALS,
               "Which HALs to use enable host security features for. Supports "
               "keymint and gatekeeper at the moment.");
 
-DEFINE_vec(use_sdcard, CF_DEFAULTS_USE_SDCARD?"true":"false",
-            "Create blank SD-Card image and expose to guest");
+DEFINE_vec(use_sdcard, CF_DEFAULTS_USE_SDCARD ? "true" : "false",
+           "Create blank SD-Card image and expose to guest");
 
 DEFINE_vec(protected_vm, fmt::format("{}", CF_DEFAULTS_PROTECTED_VM),
            "Boot in Protected VM mode");
@@ -431,10 +431,10 @@ DEFINE_vec(enable_audio, fmt::format("{}", CF_DEFAULTS_ENABLE_AUDIO),
            "Whether to play or capture audio");
 
 DEFINE_vec(camera_server_port, std::to_string(CF_DEFAULTS_CAMERA_SERVER_PORT),
-              "camera vsock port");
+           "camera vsock port");
 
 DEFINE_vec(userdata_format, CF_DEFAULTS_USERDATA_FORMAT,
-              "The userdata filesystem format");
+           "The userdata filesystem format");
 
 DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
             "Capture disk writes an overlay. This is a "
@@ -485,9 +485,9 @@ DECLARE_string(system_image_dir);
 DECLARE_string(snapshot_path);
 
 namespace cuttlefish {
-using vm_manager::QemuManager;
 using vm_manager::Gem5Manager;
 using vm_manager::GetVmManager;
+using vm_manager::QemuManager;
 
 namespace {
 
@@ -525,7 +525,8 @@ Result<std::vector<GuestConfig>> ReadGuestConfig() {
   std::vector<GuestConfig> rets;
   auto instance_nums =
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
-  for (int instance_index = 0; instance_index < instance_nums.size(); instance_index++) {
+  for (int instance_index = 0; instance_index < instance_nums.size();
+       instance_index++) {
     // QEMU isn't on Android, so always follow host arch
     GuestConfig ret{};
     ret.target_arch = HostArch();
@@ -556,7 +557,8 @@ Result<std::vector<GuestConfig>> ReadGuestConfig() {
   new_path += bin_folder;
   auto instance_nums =
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
-  for (int instance_index = 0; instance_index < instance_nums.size(); instance_index++) {
+  for (int instance_index = 0; instance_index < instance_nums.size();
+       instance_index++) {
     // extract-ikconfig can be called directly on the boot image since it looks
     // for the ikconfig header in the image before extracting the config list.
     // This code is liable to break if the boot image ever includes the
@@ -637,8 +639,7 @@ Result<std::vector<GuestConfig>> ReadGuestConfig() {
           system_image_dir[instance_index] + "/android-info.txt";
     }
     auto res = GetAndroidInfoConfig(instance_android_info_txt, "gfxstream");
-    guest_config.gfxstream_supported =
-        res.ok() && res.value() == "supported";
+    guest_config.gfxstream_supported = res.ok() && res.value() == "supported";
 
     auto res_vhost_user_vsock =
         GetAndroidInfoConfig(instance_android_info_txt, "vhost_user_vsock");
@@ -653,7 +654,7 @@ Result<std::vector<GuestConfig>> ReadGuestConfig() {
 
 template <typename ProtoType>
 Result<ProtoType> ParseTextProtoFlagHelper(const std::string& flag_value,
-                                       const std::string& flag_name) {
+                                           const std::string& flag_name) {
   ProtoType proto_result;
   google::protobuf::TextFormat::Parser p;
   CF_EXPECT(p.ParseFromString(flag_value, &proto_result),
@@ -663,29 +664,34 @@ Result<ProtoType> ParseTextProtoFlagHelper(const std::string& flag_value,
 
 template <typename ProtoType>
 Result<ProtoType> ParseBinProtoFlagHelper(const std::string& flag_value,
-                                       const std::string& flag_name) {
+                                          const std::string& flag_name) {
   ProtoType proto_result;
   std::vector<uint8_t> output;
   CF_EXPECT(DecodeBase64(flag_value, &output));
   std::string serialized = std::string(output.begin(), output.end());
 
   CF_EXPECT(proto_result.ParseFromString(serialized),
-            "Failed to parse binary proto, flag: "<< flag_name << ", value: " << flag_value);
+            "Failed to parse binary proto, flag: " << flag_name << ", value: "
+                                                   << flag_value);
   return proto_result;
 }
 
 Result<std::vector<std::vector<CuttlefishConfig::DisplayConfig>>>
-    ParseDisplaysProto() {
-  auto proto_result = FLAGS_displays_textproto.empty() ? \
-  ParseBinProtoFlagHelper<InstancesDisplays>(FLAGS_displays_binproto, "displays_binproto") : \
-  ParseTextProtoFlagHelper<InstancesDisplays>(FLAGS_displays_textproto, "displays_textproto");
+ParseDisplaysProto() {
+  auto proto_result = FLAGS_displays_textproto.empty()
+                          ? ParseBinProtoFlagHelper<InstancesDisplays>(
+                                FLAGS_displays_binproto, "displays_binproto")
+                          : ParseTextProtoFlagHelper<InstancesDisplays>(
+                                FLAGS_displays_textproto, "displays_textproto");
 
   std::vector<std::vector<CuttlefishConfig::DisplayConfig>> result;
-  for (int i=0; i<proto_result->instances_size(); i++) {
+  for (int i = 0; i < proto_result->instances_size(); i++) {
     std::vector<CuttlefishConfig::DisplayConfig> display_configs;
     const InstanceDisplays& launch_cvd_instance = proto_result->instances(i);
-    for (int display_num=0; display_num<launch_cvd_instance.displays_size(); display_num++) {
-      const InstanceDisplay& display = launch_cvd_instance.displays(display_num);
+    for (int display_num = 0; display_num < launch_cvd_instance.displays_size();
+         display_num++) {
+      const InstanceDisplay& display =
+          launch_cvd_instance.displays(display_num);
 
       // use same code logic from ParseDisplayConfig
       int display_dpi = CF_DEFAULTS_DISPLAY_DPI;
@@ -699,11 +705,11 @@ Result<std::vector<std::vector<CuttlefishConfig::DisplayConfig>>>
       }
 
       display_configs.push_back(CuttlefishConfig::DisplayConfig{
-        .width = display.width(),
-        .height = display.height(),
-        .dpi = display_dpi,
-        .refresh_rate_hz = display_refresh_rate_hz,
-        });
+          .width = display.width(),
+          .height = display.height(),
+          .dpi = display_dpi,
+          .refresh_rate_hz = display_refresh_rate_hz,
+      });
     }
     result.push_back(display_configs);
   }
@@ -760,8 +766,8 @@ Result<std::unordered_map<int, std::string>> CreateNumToWebrtcDeviceIdMap(
 }
 
 /**
- * Returns a mapping between flag name and "gflags default_value" as strings for flags
- * defined in the binary.
+ * Returns a mapping between flag name and "gflags default_value" as strings for
+ * flags defined in the binary.
  */
 std::map<std::string, std::string> CurrentFlagsToDefaultValue() {
   std::map<std::string, std::string> name_to_default_value;
@@ -774,26 +780,33 @@ std::map<std::string, std::string> CurrentFlagsToDefaultValue() {
 }
 
 Result<std::vector<bool>> GetFlagBoolValueForInstances(
-    const std::string& flag_values, int32_t instances_size, const std::string& flag_name,
+    const std::string& flag_values, int32_t instances_size,
+    const std::string& flag_name,
     std::map<std::string, std::string>& name_to_default_value) {
   std::vector<std::string> flag_vec = android::base::Split(flag_values, ",");
   std::vector<bool> value_vec(instances_size);
 
-  CF_EXPECT(name_to_default_value.find(flag_name) != name_to_default_value.end());
-  std::vector<std::string> default_value_vec =  android::base::Split(name_to_default_value[flag_name], ",");
+  CF_EXPECT(name_to_default_value.find(flag_name) !=
+            name_to_default_value.end());
+  std::vector<std::string> default_value_vec =
+      android::base::Split(name_to_default_value[flag_name], ",");
 
-  for (int instance_index=0; instance_index<instances_size; instance_index++) {
+  for (int instance_index = 0; instance_index < instances_size;
+       instance_index++) {
     if (instance_index >= flag_vec.size()) {
       value_vec[instance_index] = CF_EXPECT(ParseBool(flag_vec[0], flag_name));
     } else {
-      if (flag_vec[instance_index] == "unset" || flag_vec[instance_index] == "\"unset\"") {
+      if (flag_vec[instance_index] == "unset" ||
+          flag_vec[instance_index] == "\"unset\"") {
         std::string default_value = default_value_vec[0];
         if (instance_index < default_value_vec.size()) {
           default_value = default_value_vec[instance_index];
         }
-        value_vec[instance_index] = CF_EXPECT(ParseBool(default_value, flag_name));
+        value_vec[instance_index] =
+            CF_EXPECT(ParseBool(default_value, flag_name));
       } else {
-        value_vec[instance_index] = CF_EXPECT(ParseBool(flag_vec[instance_index], flag_name));
+        value_vec[instance_index] =
+            CF_EXPECT(ParseBool(flag_vec[instance_index], flag_name));
       }
     }
   }
@@ -801,31 +814,40 @@ Result<std::vector<bool>> GetFlagBoolValueForInstances(
 }
 
 Result<std::vector<int>> GetFlagIntValueForInstances(
-    const std::string& flag_values, int32_t instances_size, const std::string& flag_name,
+    const std::string& flag_values, int32_t instances_size,
+    const std::string& flag_name,
     std::map<std::string, std::string>& name_to_default_value) {
   std::vector<std::string> flag_vec = android::base::Split(flag_values, ",");
   std::vector<int> value_vec(instances_size);
 
-  CF_EXPECT(name_to_default_value.find(flag_name) != name_to_default_value.end());
-  std::vector<std::string> default_value_vec =  android::base::Split(name_to_default_value[flag_name], ",");
+  CF_EXPECT(name_to_default_value.find(flag_name) !=
+            name_to_default_value.end());
+  std::vector<std::string> default_value_vec =
+      android::base::Split(name_to_default_value[flag_name], ",");
 
-  for (int instance_index=0; instance_index<instances_size; instance_index++) {
+  for (int instance_index = 0; instance_index < instances_size;
+       instance_index++) {
     if (instance_index >= flag_vec.size()) {
-      CF_EXPECT(android::base::ParseInt(flag_vec[0].c_str(), &value_vec[instance_index]),
-      "Failed to parse value \"" << flag_vec[0] << "\" for " << flag_name);
+      CF_EXPECT(
+          android::base::ParseInt(flag_vec[0].c_str(),
+                                  &value_vec[instance_index]),
+          "Failed to parse value \"" << flag_vec[0] << "\" for " << flag_name);
     } else {
-      if (flag_vec[instance_index] == "unset" || flag_vec[instance_index] == "\"unset\"") {
+      if (flag_vec[instance_index] == "unset" ||
+          flag_vec[instance_index] == "\"unset\"") {
         std::string default_value = default_value_vec[0];
         if (instance_index < default_value_vec.size()) {
           default_value = default_value_vec[instance_index];
         }
-        CF_EXPECT(android::base::ParseInt(default_value,
-        &value_vec[instance_index]),
-        "Failed to parse value \"" << default_value << "\" for " << flag_name);
+        CF_EXPECT(
+            android::base::ParseInt(default_value, &value_vec[instance_index]),
+            "Failed to parse value \"" << default_value << "\" for "
+                                       << flag_name);
       } else {
         CF_EXPECT(android::base::ParseInt(flag_vec[instance_index].c_str(),
-        &value_vec[instance_index]),
-        "Failed to parse value \"" << flag_vec[instance_index] << "\" for " << flag_name);
+                                          &value_vec[instance_index]),
+                  "Failed to parse value \"" << flag_vec[instance_index]
+                                             << "\" for " << flag_name);
       }
     }
   }
@@ -834,18 +856,23 @@ Result<std::vector<int>> GetFlagIntValueForInstances(
 
 Result<std::vector<std::string>> GetFlagStrValueForInstances(
     const std::string& flag_values, int32_t instances_size,
-    const std::string& flag_name, std::map<std::string, std::string>& name_to_default_value) {
+    const std::string& flag_name,
+    std::map<std::string, std::string>& name_to_default_value) {
   std::vector<std::string> flag_vec = android::base::Split(flag_values, ",");
   std::vector<std::string> value_vec(instances_size);
 
-  CF_EXPECT(name_to_default_value.find(flag_name) != name_to_default_value.end());
-  std::vector<std::string> default_value_vec =  android::base::Split(name_to_default_value[flag_name], ",");
+  CF_EXPECT(name_to_default_value.find(flag_name) !=
+            name_to_default_value.end());
+  std::vector<std::string> default_value_vec =
+      android::base::Split(name_to_default_value[flag_name], ",");
 
-  for (int instance_index=0; instance_index<instances_size; instance_index++) {
+  for (int instance_index = 0; instance_index < instances_size;
+       instance_index++) {
     if (instance_index >= flag_vec.size()) {
       value_vec[instance_index] = flag_vec[0];
     } else {
-      if (flag_vec[instance_index] == "unset" || flag_vec[instance_index] == "\"unset\"") {
+      if (flag_vec[instance_index] == "unset" ||
+          flag_vec[instance_index] == "\"unset\"") {
         std::string default_value = default_value_vec[0];
         if (instance_index < default_value_vec.size()) {
           default_value = default_value_vec[instance_index];
@@ -888,11 +915,10 @@ Result<void> CheckSnapshotCompatible(
   return {};
 }
 
-} // namespace
+}  // namespace
 
 Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
-    const std::string& root_dir,
-    const std::vector<GuestConfig>& guest_configs,
+    const std::string& root_dir, const std::vector<GuestConfig>& guest_configs,
     fruit::Injector<>& injector, const FetcherConfig& fetcher_config) {
   CuttlefishConfig tmp_config_obj;
   // If a snapshot path is provided, do not read all flags to set up the config.
@@ -926,11 +952,11 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
 
   // TODO(weihsu), b/250988697:
-  // FLAGS_vm_manager used too early, have to handle this vectorized string early
-  // Currently, all instances should use same vmm, added checking here
+  // FLAGS_vm_manager used too early, have to handle this vectorized string
+  // early Currently, all instances should use same vmm, added checking here
   std::vector<std::string> vm_manager_vec =
       android::base::Split(FLAGS_vm_manager, ",");
-  for (int i=1; i<vm_manager_vec.size(); i++) {
+  for (int i = 1; i < vm_manager_vec.size(); i++) {
     CF_EXPECT(
         vm_manager_vec[0] == vm_manager_vec[i],
         "All instances should have same vm_manager, " << FLAGS_vm_manager);
@@ -982,7 +1008,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   if ((FLAGS_ap_rootfs_image.empty()) != (FLAGS_ap_kernel_image.empty())) {
     LOG(FATAL) << "Either both ap_rootfs_image and ap_kernel_image should be "
-        "set or neither should be set.";
+                  "set or neither should be set.";
   }
   // If user input multiple values, we only take the 1st value and shared with
   // all instances
@@ -995,23 +1021,24 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_ap_kernel_image(FLAGS_ap_kernel_image);
 
   // netsim flags allow all radios or selecting a specific radio
-  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt || FLAGS_netsim_uwb;
+  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt;
   bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
-  bool is_uwb_netsim = FLAGS_netsim || FLAGS_netsim_uwb;
 
   // crosvm should create fifos for Bluetooth
   tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth ||
                                            is_bt_netsim);
 
   // rootcanal and bt_connector should handle Bluetooth (instead of netsim)
-  tmp_config_obj.set_enable_host_bluetooth_connector(FLAGS_enable_host_bluetooth && !is_bt_netsim);
+  tmp_config_obj.set_enable_host_bluetooth_connector(
+      FLAGS_enable_host_bluetooth && !is_bt_netsim);
 
   tmp_config_obj.set_enable_host_nfc(FLAGS_enable_host_nfc);
   tmp_config_obj.set_enable_host_nfc_connector(FLAGS_enable_host_nfc);
 
   // These flags inform NetsimServer::ResultSetup which radios it owns.
   if (is_bt_netsim) {
-    tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Bluetooth);
+    tmp_config_obj.netsim_radio_enable(
+        CuttlefishConfig::NetsimRadio::Bluetooth);
   }
   // end of vectorize ap_rootfs_image, ap_kernel_image, wmediumd_config
 
@@ -1028,80 +1055,79 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<int> x_res_vec = CF_EXPECT(GET_FLAG_INT_VALUE(x_res));
   std::vector<int> y_res_vec = CF_EXPECT(GET_FLAG_INT_VALUE(y_res));
   std::vector<int> dpi_vec = CF_EXPECT(GET_FLAG_INT_VALUE(dpi));
-  std::vector<int> refresh_rate_hz_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
-      refresh_rate_hz));
+  std::vector<int> refresh_rate_hz_vec =
+      CF_EXPECT(GET_FLAG_INT_VALUE(refresh_rate_hz));
   std::vector<int> memory_mb_vec = CF_EXPECT(GET_FLAG_INT_VALUE(memory_mb));
-  std::vector<int> camera_server_port_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
-      camera_server_port));
-  std::vector<int> vsock_guest_cid_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
-      vsock_guest_cid));
+  std::vector<int> camera_server_port_vec =
+      CF_EXPECT(GET_FLAG_INT_VALUE(camera_server_port));
+  std::vector<int> vsock_guest_cid_vec =
+      CF_EXPECT(GET_FLAG_INT_VALUE(vsock_guest_cid));
   std::vector<std::string> vsock_guest_group_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(vsock_guest_group));
   std::vector<int> cpus_vec = CF_EXPECT(GET_FLAG_INT_VALUE(cpus));
-  std::vector<int> blank_data_image_mb_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
-      blank_data_image_mb));
+  std::vector<int> blank_data_image_mb_vec =
+      CF_EXPECT(GET_FLAG_INT_VALUE(blank_data_image_mb));
   std::vector<int> gdb_port_vec = CF_EXPECT(GET_FLAG_INT_VALUE(gdb_port));
   std::vector<std::string> setupwizard_mode_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(setupwizard_mode));
   std::vector<std::string> userdata_format_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(userdata_format));
-  std::vector<bool> guest_enforce_security_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      guest_enforce_security));
-  std::vector<bool> use_random_serial_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      use_random_serial));
+  std::vector<bool> guest_enforce_security_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(guest_enforce_security));
+  std::vector<bool> use_random_serial_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(use_random_serial));
   std::vector<bool> use_allocd_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(use_allocd));
   std::vector<bool> use_sdcard_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(use_sdcard));
-  std::vector<bool> pause_in_bootloader_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      pause_in_bootloader));
+  std::vector<bool> pause_in_bootloader_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(pause_in_bootloader));
   std::vector<bool> daemon_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(daemon));
-  std::vector<bool> enable_minimal_mode_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      enable_minimal_mode));
-  std::vector<bool> enable_modem_simulator_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      enable_modem_simulator));
-  std::vector<int> modem_simulator_count_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
-      modem_simulator_count));
-  std::vector<int> modem_simulator_sim_type_vec = CF_EXPECT(GET_FLAG_INT_VALUE(
-      modem_simulator_sim_type));
+  std::vector<bool> enable_minimal_mode_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_minimal_mode));
+  std::vector<bool> enable_modem_simulator_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_modem_simulator));
+  std::vector<int> modem_simulator_count_vec =
+      CF_EXPECT(GET_FLAG_INT_VALUE(modem_simulator_count));
+  std::vector<int> modem_simulator_sim_type_vec =
+      CF_EXPECT(GET_FLAG_INT_VALUE(modem_simulator_sim_type));
   std::vector<bool> console_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(console));
-  std::vector<bool> enable_audio_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_audio));
-  std::vector<bool> start_gnss_proxy_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      start_gnss_proxy));
+  std::vector<bool> enable_audio_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_audio));
+  std::vector<bool> start_gnss_proxy_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(start_gnss_proxy));
   std::vector<bool> enable_bootanimation_vec =
       CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_bootanimation));
 
   std::vector<std::string> extra_bootconfig_args_base64_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(extra_bootconfig_args_base64));
 
-  std::vector<bool> record_screen_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      record_screen));
+  std::vector<bool> record_screen_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(record_screen));
   std::vector<std::string> gem5_debug_file_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(gem5_debug_file));
-  std::vector<bool> protected_vm_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      protected_vm));
+  std::vector<bool> protected_vm_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(protected_vm));
   std::vector<bool> mte_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(mte));
-  std::vector<bool> enable_kernel_log_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      enable_kernel_log));
+  std::vector<bool> enable_kernel_log_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_kernel_log));
   std::vector<bool> kgdb_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(kgdb));
   std::vector<std::string> boot_slot_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(boot_slot));
-  std::vector<bool> start_webrtc_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      start_webrtc));
+  std::vector<bool> start_webrtc_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(start_webrtc));
   std::vector<std::string> webrtc_assets_dir_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(webrtc_assets_dir));
   std::vector<std::string> tcp_port_range_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(tcp_port_range));
   std::vector<std::string> udp_port_range_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(udp_port_range));
-  std::vector<bool> vhost_net_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      vhost_net));
+  std::vector<bool> vhost_net_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(vhost_net));
   std::vector<std::string> vhost_user_vsock_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(vhost_user_vsock));
-  std::vector<std::string> ril_dns_vec =
-      CF_EXPECT(GET_FLAG_STR_VALUE(ril_dns));
+  std::vector<std::string> ril_dns_vec = CF_EXPECT(GET_FLAG_STR_VALUE(ril_dns));
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
-  std::vector<bool> enable_sandbox_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      enable_sandbox));
+  std::vector<bool> enable_sandbox_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_sandbox));
   std::vector<bool> enable_virtiofs_vec =
       CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_virtiofs));
 
@@ -1113,8 +1139,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   std::vector<std::string> gpu_capture_binary_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(gpu_capture_binary));
-  std::vector<bool> restart_subprocesses_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      restart_subprocesses));
+  std::vector<bool> restart_subprocesses_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(restart_subprocesses));
   std::vector<std::string> hwcomposer_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(hwcomposer));
   std::vector<bool> enable_gpu_udmabuf_vec =
@@ -1136,7 +1162,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       CF_EXPECT(GET_FLAG_STR_VALUE(data_policy));
 
   // multi-dv multi-display proto input
-  std::vector<std::vector<CuttlefishConfig::DisplayConfig>> instances_display_configs;
+  std::vector<std::vector<CuttlefishConfig::DisplayConfig>>
+      instances_display_configs;
   if (!FLAGS_displays_textproto.empty() || !FLAGS_displays_binproto.empty()) {
     instances_display_configs = CF_EXPECT(ParseDisplaysProto());
   }
@@ -1152,7 +1179,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<std::string> device_external_network_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(device_external_network));
 
-  std::vector<std::string> mcu_config_vec = CF_EXPECT(GET_FLAG_STR_VALUE(mcu_config_path));
+  std::vector<std::string> mcu_config_vec =
+      CF_EXPECT(GET_FLAG_STR_VALUE(mcu_config_path));
 
   std::string default_enable_sandbox = "";
   std::string default_enable_virtiofs = "";
@@ -1198,16 +1226,16 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   // crosvm should create fifos for UWB
   auto pica_instance_num = *instance_nums.begin() - 1;
-  if (FLAGS_pica_instance_num > 0) {
+  if (FLAGS_pica_uwb && FLAGS_pica_instance_num > 0) {
     pica_instance_num = FLAGS_pica_instance_num - 1;
   }
-  tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb || is_uwb_netsim);
+  tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb);
 
   // netsim has its own connector for uwb
   tmp_config_obj.set_enable_host_uwb_connector(FLAGS_enable_host_uwb &&
-                                               !is_uwb_netsim);
+                                               FLAGS_pica_uwb);
 
-  if (is_uwb_netsim) {
+  if (!FLAGS_pica_uwb) {
     tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Uwb);
   }
 
@@ -1284,9 +1312,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_use_pmem(use_pmem_vec[instance_index]);
     instance.set_sock_vsock_proxy_wait_adbd_start(
         sock_vsock_proxy_wait_adbd_vec[instance_index]);
-    instance.set_bootconfig_supported(guest_configs[instance_index].bootconfig_supported);
+    instance.set_bootconfig_supported(
+        guest_configs[instance_index].bootconfig_supported);
     instance.set_filename_encryption_mode(
-      guest_configs[instance_index].hctr2_supported ? "hctr2" : "cts");
+        guest_configs[instance_index].hctr2_supported ? "hctr2" : "cts");
     instance.set_use_allocd(use_allocd_vec[instance_index]);
     instance.set_enable_audio(enable_audio_vec[instance_index]);
     instance.set_enable_gnss_grpc_proxy(start_gnss_proxy_vec[instance_index]);
@@ -1356,8 +1385,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     instance.set_grpc_socket_path(const_instance.PerInstanceGrpcSocketPath(""));
 
-    // call this before all stuff that has vsock server: e.g. touchpad, keyboard, etc
-    const auto vsock_guest_cid = vsock_guest_cid_vec[instance_index] + num - GetInstance();
+    // call this before all stuff that has vsock server: e.g. touchpad,
+    // keyboard, etc
+    const auto vsock_guest_cid =
+        vsock_guest_cid_vec[instance_index] + num - GetInstance();
     instance.set_vsock_guest_cid(vsock_guest_cid);
     auto calc_vsock_port = [vsock_guest_cid](const int base_port) {
       // a base (vsock) port is like 9600 for modem_simulator, etc
@@ -1400,11 +1431,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     }
 
     std::vector<CuttlefishConfig::DisplayConfig> display_configs;
-    // assume displays proto input has higher priority than original display inputs
+    // assume displays proto input has higher priority than original display
+    // inputs
     if (!FLAGS_displays_textproto.empty() || !FLAGS_displays_binproto.empty()) {
       if (instance_index < instances_display_configs.size()) {
         display_configs = instances_display_configs[instance_index];
-      } // else display_configs is an empty vector
+      }  // else display_configs is an empty vector
     } else if (binding_displays_configs) {
       display_configs = *binding_displays_configs;
     }
@@ -1416,7 +1448,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
             .height = y_res_vec[instance_index],
             .dpi = dpi_vec[instance_index],
             .refresh_rate_hz = refresh_rate_hz_vec[instance_index],
-          });
+        });
       } else {
         LOG(WARNING)
             << "Ignoring --x_res and --y_res when --display specified.";
@@ -1436,13 +1468,17 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     CF_EXPECT(
         instance.set_setupwizard_mode(setupwizard_mode_vec[instance_index]));
     instance.set_userdata_format(userdata_format_vec[instance_index]);
-    instance.set_guest_enforce_security(guest_enforce_security_vec[instance_index]);
+    instance.set_guest_enforce_security(
+        guest_enforce_security_vec[instance_index]);
     instance.set_pause_in_bootloader(pause_in_bootloader_vec[instance_index]);
     instance.set_run_as_daemon(daemon_vec[instance_index]);
-    instance.set_enable_modem_simulator(enable_modem_simulator_vec[instance_index] &&
-                                        !enable_minimal_mode_vec[instance_index]);
-    instance.set_modem_simulator_instance_number(modem_simulator_count_vec[instance_index]);
-    instance.set_modem_simulator_sim_type(modem_simulator_sim_type_vec[instance_index]);
+    instance.set_enable_modem_simulator(
+        enable_modem_simulator_vec[instance_index] &&
+        !enable_minimal_mode_vec[instance_index]);
+    instance.set_modem_simulator_instance_number(
+        modem_simulator_count_vec[instance_index]);
+    instance.set_modem_simulator_sim_type(
+        modem_simulator_sim_type_vec[instance_index]);
 
     instance.set_enable_minimal_mode(enable_minimal_mode_vec[instance_index]);
     instance.set_camera_server_port(camera_server_port_vec[instance_index]);
@@ -1492,7 +1528,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_ethernet_ipv6(Ipv6ToString(ethernet_ipv6));
 
     instance.set_tombstone_receiver_port(calc_vsock_port(6600));
-    instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
+    instance.set_audiocontrol_server_port(
+        9410); /* OK to use the same port number across instances */
     instance.set_config_server_port(calc_vsock_port(6800));
     instance.set_lights_server_port(calc_vsock_port(6900));
 
@@ -1513,7 +1550,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       // GPU capture runs in a detached mode where the "launcher" process
       // intentionally exits immediately.
       CF_EXPECT(!restart_subprocesses_vec[instance_index],
-          "GPU capture only supported with --norestart_subprocesses");
+                "GPU capture only supported with --norestart_subprocesses");
     }
 
     instance.set_hwcomposer(hwcomposer_vec[instance_index]);
@@ -1536,13 +1573,14 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     instance.set_enable_gpu_udmabuf(enable_gpu_udmabuf_vec[instance_index]);
 
-    // 1. Keep original code order SetCommandLineOptionWithMode("enable_sandbox")
-    // then set_enable_sandbox later.
+    // 1. Keep original code order
+    // SetCommandLineOptionWithMode("enable_sandbox") then set_enable_sandbox
+    // later.
     // 2. SetCommandLineOptionWithMode condition: if gpu_mode or console,
     // then SetCommandLineOptionWithMode false as original code did,
     // otherwise keep default enable_sandbox value.
-    // 3. Sepolicy rules need to be updated to support gpu mode. Temporarily disable
-    // auto-enabling sandbox when gpu is enabled (b/152323505).
+    // 3. Sepolicy rules need to be updated to support gpu mode. Temporarily
+    // disable auto-enabling sandbox when gpu is enabled (b/152323505).
     default_enable_sandbox += comma_str;
     default_enable_virtiofs += comma_str;
     if (gpu_mode != kGpuModeGuestSwiftshader) {
@@ -1561,9 +1599,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     // end of gpu related settings
 
-    instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
+    instance.set_gnss_grpc_proxy_server_port(7200 + num - 1);
     instance.set_gnss_file_path(gnss_file_paths[instance_index]);
-    instance.set_fixed_location_file_path(fixed_location_file_paths[instance_index]);
+    instance.set_fixed_location_file_path(
+        fixed_location_file_paths[instance_index]);
 
     std::vector<std::string> virtual_disk_paths;
 
@@ -1621,10 +1660,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_enable_webrtc(start_webrtc_vec[instance_index]);
     instance.set_webrtc_assets_dir(webrtc_assets_dir_vec[instance_index]);
 
-    auto tcp_range  = ParsePortRange(tcp_port_range_vec[instance_index]);
+    auto tcp_range = ParsePortRange(tcp_port_range_vec[instance_index]);
     instance.set_webrtc_tcp_port_range(tcp_range);
 
-    auto udp_range  = ParsePortRange(udp_port_range_vec[instance_index]);
+    auto udp_range = ParsePortRange(udp_port_range_vec[instance_index]);
     instance.set_webrtc_udp_port_range(udp_range);
 
     // end of streaming, webrtc setup
@@ -1658,9 +1697,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_start_rootcanal(is_first_instance && !is_bt_netsim &&
                                  (FLAGS_rootcanal_instance_num <= 0));
 
-    instance.set_start_casimir(is_first_instance && FLAGS_casimir_instance_num <= 0);
+    instance.set_start_casimir(is_first_instance &&
+                               FLAGS_casimir_instance_num <= 0);
 
-    instance.set_start_pica(is_first_instance && !is_uwb_netsim &&
+    instance.set_start_pica(is_first_instance && FLAGS_pica_uwb &&
                             FLAGS_pica_instance_num <= 0);
 
     // TODO(b/288987294) Remove this when separating environment is done
@@ -1669,17 +1709,19 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     if (!FLAGS_ap_rootfs_image.empty() && !FLAGS_ap_kernel_image.empty() &&
         const_instance.start_wmediumd_instance()) {
-      // TODO(264537774): Ubuntu grub modules / grub monoliths cannot be used to boot
-      // 64 bit kernel using 32 bit u-boot / grub.
-      // Enable this code back after making sure it works across all popular environments
-      // if (CanGenerateEsp(guest_configs[0].target_arch)) {
+      // TODO(264537774): Ubuntu grub modules / grub monoliths cannot be used to
+      // boot 64 bit kernel using 32 bit u-boot / grub. Enable this code back
+      // after making sure it works across all popular environments if
+      // (CanGenerateEsp(guest_configs[0].target_arch)) {
       //   instance.set_ap_boot_flow(CuttlefishConfig::InstanceSpecific::APBootFlow::Grub);
       // } else {
       //   instance.set_ap_boot_flow(CuttlefishConfig::InstanceSpecific::APBootFlow::LegacyDirect);
       // }
-      instance.set_ap_boot_flow(CuttlefishConfig::InstanceSpecific::APBootFlow::LegacyDirect);
+      instance.set_ap_boot_flow(
+          CuttlefishConfig::InstanceSpecific::APBootFlow::LegacyDirect);
     } else {
-      instance.set_ap_boot_flow(CuttlefishConfig::InstanceSpecific::APBootFlow::None);
+      instance.set_ap_boot_flow(
+          CuttlefishConfig::InstanceSpecific::APBootFlow::None);
     }
 
     is_first_instance = false;
@@ -1687,11 +1729,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     // instance.modem_simulator_ports := "" or "[port,]*port"
     if (modem_simulator_count_vec[instance_index] > 0) {
       std::stringstream modem_ports;
-      for (auto index {0}; index < modem_simulator_count_vec[instance_index] - 1; index++) {
-        auto port = 9600 + (modem_simulator_count_vec[instance_index] * (num - 1)) + index;
+      for (auto index{0}; index < modem_simulator_count_vec[instance_index] - 1;
+           index++) {
+        auto port = 9600 +
+                    (modem_simulator_count_vec[instance_index] * (num - 1)) +
+                    index;
         modem_ports << calc_vsock_port(port) << ",";
       }
-      auto port = 9600 + (modem_simulator_count_vec[instance_index] * (num - 1)) +
+      auto port = 9600 +
+                  (modem_simulator_count_vec[instance_index] * (num - 1)) +
                   modem_simulator_count_vec[instance_index] - 1;
       modem_ports << calc_vsock_port(port);
       instance.set_modem_simulator_ports(modem_ports.str());
@@ -1714,7 +1760,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       CF_EXPECT(ReadFileToString(mcu_cfg_path.c_str(), &file_content,
                                  /* follow_symlinks */ true),
                 "Failed to read mcu config file");
-      instance.set_mcu(CF_EXPECT(ParseJson(file_content), "Failed parsing JSON file"));
+      instance.set_mcu(
+          CF_EXPECT(ParseJson(file_content), "Failed parsing JSON file"));
     }
 
     instance_index++;
@@ -1744,8 +1791,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   // default flag values changed, need recalculate name_to_default_value
   name_to_default_value = CurrentFlagsToDefaultValue();
   // After last SetCommandLineOptionWithMode, we could set these special flags
-  enable_sandbox_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-      enable_sandbox));
+  enable_sandbox_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_sandbox));
   enable_virtiofs_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_virtiofs));
 
   instance_index = 0;
@@ -1944,7 +1990,8 @@ void SetDefaultFlagsForMcu() {
   if (!CanAccess(path, R_OK)) {
     return;
   }
-  SetCommandLineOptionWithMode("mcu_config_path", path.c_str(), SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode("mcu_config_path", path.c_str(),
+                               SET_FLAGS_DEFAULT);
 }
 
 void SetDefaultFlagsForOpenwrt(Arch target_arch) {
@@ -1985,10 +2032,12 @@ Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
   // assume all instances are using same VM manager/app/arch,
   // later that multiple instances may use different VM manager/app/arch
 
-  // Temporary add this checking to make sure all instances have same target_arch.
-  // This checking should be removed later.
-  for (int instance_index = 1; instance_index < guest_configs.size(); instance_index++) {
-    CF_EXPECT(guest_configs[0].target_arch == guest_configs[instance_index].target_arch,
+  // Temporary add this checking to make sure all instances have same
+  // target_arch. This checking should be removed later.
+  for (int instance_index = 1; instance_index < guest_configs.size();
+       instance_index++) {
+    CF_EXPECT(guest_configs[0].target_arch ==
+                  guest_configs[instance_index].target_arch,
               "all instance target_arch should be same");
   }
   if (FLAGS_vm_manager == "") {
@@ -2006,7 +2055,8 @@ Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
   auto name_to_default_value = CurrentFlagsToDefaultValue();
 
   if (vm_manager_vec[0] == QemuManager::name()) {
-    CF_EXPECT(SetDefaultFlagsForQemu(guest_configs[0].target_arch, name_to_default_value));
+    CF_EXPECT(SetDefaultFlagsForQemu(guest_configs[0].target_arch,
+                                     name_to_default_value));
   } else if (vm_manager_vec[0] == CrosvmManager::name()) {
     CF_EXPECT(SetDefaultFlagsForCrosvm(guest_configs, name_to_default_value));
   } else if (vm_manager_vec[0] == Gem5Manager::name()) {
@@ -2022,17 +2072,17 @@ Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults() {
     // After SetCommandLineOptionWithMode in SetDefaultFlagsForCrosvm/Qemu,
     // default flag values changed, need recalculate name_to_default_value
     name_to_default_value = CurrentFlagsToDefaultValue();
-    std::vector<bool> start_webrtc_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
-        start_webrtc));
+    std::vector<bool> start_webrtc_vec =
+        CF_EXPECT(GET_FLAG_BOOL_VALUE(start_webrtc));
     bool start_webrtc = false;
-    for(bool value : start_webrtc_vec) {
+    for (bool value : start_webrtc_vec) {
       start_webrtc |= value;
     }
 
     auto host_operator_present =
         cuttlefish::FileIsSocket(HOST_OPERATOR_SOCKET_PATH);
-    // The default for starting signaling server depends on whether or not webrtc
-    // is to be started and the presence of the host orchestrator.
+    // The default for starting signaling server depends on whether or not
+    // webrtc is to be started and the presence of the host orchestrator.
     SetCommandLineOptionWithMode(
         "start_webrtc_sig_server",
         start_webrtc && !host_operator_present ? "true" : "false",
@@ -2068,4 +2118,4 @@ std::string GetSeccompPolicyDir() {
   return DefaultHostArtifactsPath(kSeccompDir);
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
