@@ -127,12 +127,27 @@ void CuttlefishConfig::set_ap_vm_manager(const std::string& name) {
 
 static SecureHal StringToSecureHal(std::string mode) {
   std::transform(mode.begin(), mode.end(), mode.begin(), ::tolower);
-  if (mode == "keymint") {
-    return SecureHal::Keymint;
-  } else if (mode == "gatekeeper") {
-    return SecureHal::Gatekeeper;
-  } else if (mode == "oemlock") {
-    return SecureHal::Oemlock;
+  if (mode == "keymint" || mode == "host_secure_keymint" ||
+      mode == "host_keymint_secure") {
+    return SecureHal::HostKeymintSecure;
+  } else if (mode == "host_insecure_keymint" ||
+             mode == "host_keymint_insecure") {
+    return SecureHal::HostKeymintInsecure;
+  } else if (mode == "guest_insecure_keymint" ||
+             mode == "guest_keymint_insecure") {
+    return SecureHal::GuestKeymintInsecure;
+  } else if (mode == "gatekeeper" || mode == "host_secure_gatekeeper" ||
+             mode == "host_gatekeeper_secure") {
+    return SecureHal::HostGatekeeperSecure;
+  } else if (mode == "host_insecure_gatekeeper" ||
+             mode == "host_gatekeeper_insecure") {
+    return SecureHal::HostGatekeeperInsecure;
+  } else if (mode == "oemlock" || mode == "host_secure_oemlock" ||
+             mode == "host_oemlock_secure") {
+    return SecureHal::HostOemlockSecure;
+  } else if (mode == "host_insecure_oemlock" ||
+             mode == "host_oemlock_insecure") {
+    return SecureHal::HostOemlockInsecure;
   } else {
     return SecureHal::Unknown;
   }
