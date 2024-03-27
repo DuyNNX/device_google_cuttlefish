@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302373da_b8648239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-03-27T11:23:34Z",
+      "side": 1,
+      "message": "FYI now that Cody fixed the rc file in aosp/3015573, this CL results in a nonsecure KeyMint that passes all bar 6 of the KeyMint VTS tests (2 more will pass if aosp/2856648 is included.)",
+      "revId": "e84a9f37a27dcd610b0064db9e79118519129a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
