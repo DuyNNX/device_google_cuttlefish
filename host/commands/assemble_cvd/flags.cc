@@ -181,6 +181,7 @@ DEFINE_string(casimir_args, CF_DEFAULTS_CASIMIR_ARGS,
               "Space-separated list of casimir args.");
 DEFINE_bool(enable_host_uwb, CF_DEFAULTS_ENABLE_HOST_UWB,
             "Enable the uwb host and the uwb connector.");
+DEFINE_bool(pica_uwb, CF_DEFAULTS_PICA_UWB, "Connect Uwb radio to pica.");
 DEFINE_int32(
     pica_instance_num, CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM,
     "If it is greater than 0, use an existing pica instance which is "
@@ -191,8 +192,6 @@ DEFINE_bool(netsim, CF_DEFAULTS_NETSIM,
 
 DEFINE_bool(netsim_bt, CF_DEFAULTS_NETSIM_BT,
             "Connect Bluetooth radio to netsim.");
-DEFINE_bool(netsim_uwb, CF_DEFAULTS_NETSIM_UWB,
-            "[Experimental] Connect Uwb radio to netsim.");
 DEFINE_string(netsim_args, CF_DEFAULTS_NETSIM_ARGS,
               "Space-separated list of netsim args.");
 
@@ -995,9 +994,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_ap_kernel_image(FLAGS_ap_kernel_image);
 
   // netsim flags allow all radios or selecting a specific radio
-  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt || FLAGS_netsim_uwb;
+  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt;
   bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
-  bool is_uwb_netsim = FLAGS_netsim || FLAGS_netsim_uwb;
 
   // crosvm should create fifos for Bluetooth
   tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth ||
@@ -1198,16 +1196,16 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   // crosvm should create fifos for UWB
   auto pica_instance_num = *instance_nums.begin() - 1;
-  if (FLAGS_pica_instance_num > 0) {
+  if (FLAGS_pica_uwb && FLAGS_pica_instance_num > 0) {
     pica_instance_num = FLAGS_pica_instance_num - 1;
   }
-  tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb || is_uwb_netsim);
+  tmp_config_obj.set_enable_host_uwb(FLAGS_enable_host_uwb);
 
   // netsim has its own connector for uwb
   tmp_config_obj.set_enable_host_uwb_connector(FLAGS_enable_host_uwb &&
-                                               !is_uwb_netsim);
+                                               FLAGS_pica_uwb);
 
-  if (is_uwb_netsim) {
+  if (!FLAGS_pica_uwb) {
     tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Uwb);
   }
 
@@ -1660,7 +1658,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     instance.set_start_casimir(is_first_instance && FLAGS_casimir_instance_num <= 0);
 
-    instance.set_start_pica(is_first_instance && !is_uwb_netsim &&
+    instance.set_start_pica(is_first_instance && FLAGS_pica_uwb &&
                             FLAGS_pica_instance_num <= 0);
 
     // TODO(b/288987294) Remove this when separating environment is done

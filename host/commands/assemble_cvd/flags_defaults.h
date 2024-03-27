@@ -158,7 +158,6 @@
 // Default network handler
 #define CF_DEFAULTS_NETSIM false
 #define CF_DEFAULTS_NETSIM_BT true
-#define CF_DEFAULTS_NETSIM_UWB false
 
 // Netsim default parameters
 #define CF_DEFAULTS_NETSIM_ARGS ""
@@ -172,6 +171,7 @@
 
 // UWB default parameters
 #define CF_DEFAULTS_ENABLE_HOST_UWB true
+#define CF_DEFAULTS_PICA_UWB false
 #define CF_DEFAULTS_ENABLE_PICA_INSTANCE_NUM 0
 
 // Automotive Proxy default parameter
