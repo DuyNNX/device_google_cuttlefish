@@ -22,6 +22,30 @@
       },
       "revId": "0ba64f1db9258a86fa9379766e5a67b4628da86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7ee7f1_d626a300",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-03-27T22:36:00Z",
+      "side": 0,
+      "message": "Our goal is to deprecate as many `netsim` flags as we wish to move onwards with `netsim` as the default connector for all radio kinds.\n\nThe only unfortunate reason to keep `netsim_bt` is for pandora tests to run without netsim in presubmit due to flakiness (which we aim to resolve and deprecate eventually).\n\nIt makes more sense that we want flags for non-default connectors.",
+      "parentUuid": "d6bbad1b_2f7d1aab",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 22
+      },
+      "revId": "0ba64f1db9258a86fa9379766e5a67b4628da86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
