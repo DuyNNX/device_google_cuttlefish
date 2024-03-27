@@ -1667,7 +1667,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     instance.set_start_casimir(is_first_instance && FLAGS_casimir_instance_num <= 0);
 
-    instance.set_start_pica(is_first_instance && !is_uwb_netsim &&
+    instance.set_start_pica(is_first_instance && is_uwb_netsim &&
                             FLAGS_pica_instance_num <= 0);
 
     // TODO(b/288987294) Remove this when separating environment is done
