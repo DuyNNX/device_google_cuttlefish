@@ -355,6 +355,7 @@ BOARD_BOOTCONFIG += \
 
 BOARD_BOOTCONFIG += \
     androidboot.vendor.apex.com.google.emulated.camera.provider.hal=com.google.emulated.camera.provider.hal \
+    androidboot.vendor.apex.com.android.hardware.keymint=com.android.hardware.keymint.rust_nonsecure \
 
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 ifndef BOARD_BOOT_HEADER_VERSION
