@@ -34,6 +34,24 @@
       "parentUuid": "ca80876e_daca312d",
       "revId": "552b3c1c612ba0223c9148f114ad0d7d8f00dd7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4fd457_47620f59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-03-28T17:28:21Z",
+      "side": 1,
+      "message": "The issue is that the `fd_connector` in netsim does not handle UWB chip information correctly. Will resolve this first and retest. Marking this CL WIP.",
+      "parentUuid": "3d18be49_71b4c31a",
+      "revId": "552b3c1c612ba0223c9148f114ad0d7d8f00dd7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
