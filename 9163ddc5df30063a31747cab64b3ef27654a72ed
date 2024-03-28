@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797dbdf4_a8c36ccf",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2024-03-28T18:29:53Z",
+      "side": 1,
+      "message": "Commit message says 64k though..",
+      "revId": "9163ddc5df30063a31747cab64b3ef27654a72ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
