@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e3d09e_a1449963",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-03-28T23:21:35Z",
+      "side": 1,
+      "message": "what do you think of using a table(map) to lookup the value instead, something like:\n\n```\nstd::map\u003cstd::string, SecureHal\u003e table \u003d {\n  {\"keymint\", SecureHal::HostKeymintSecure}, \n  {\"host_secure_keymint\", SecureHal::HostKeymintSecure}, \n  {\"host_keymint_secure\", SecureHal::HostKeymintSecure}, \n  {\"host_insecure_keymint\", SecureHal::HostKeymintInsecure}, \n  ...\n};\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "200326800220768c3c3f2db09e999637455f1313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
