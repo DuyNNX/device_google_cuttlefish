@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aaee096_3d970337",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-28T16:26:19Z",
+      "side": 1,
+      "message": "I\u0027ve added a new `--fail_fast` argument (defaulting to `true`), does this seem reasonable? It doesn\u0027t change the `stderr` output but also leaves the device running.",
+      "parentUuid": "68517893_cac969bb",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "ed3c8e4ba487ec357ef742272cefbea57a06f54b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b09ff26_44916223",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a9495f_7eaa8b56",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/GceFuture.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-28T16:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b09ff26_44916223",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "ed3c8e4ba487ec357ef742272cefbea57a06f54b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6508763_1a6e8b20",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-28T00:25:11Z",
       "side": 1,
       "message": "Can you reformat this to 4 spaces? It not only matches the styling of the rest of the file, but will also reduce the diff gerrit shows and make it easier to review",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "ed3c8e4ba487ec357ef742272cefbea57a06f54b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea23ebd_0019fa8c",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/JobExecutor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-28T16:26:19Z",
+      "side": 1,
+      "message": "Added an change to the CL to make the `.clang-format` file enforce 4-space indentation.",
+      "parentUuid": "f6508763_1a6e8b20",
       "range": {
         "startLine": 54,
         "startChar": 0,
