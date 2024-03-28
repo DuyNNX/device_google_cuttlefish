@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1570be_b7dae563",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-28T23:50:37Z",
+      "side": 1,
+      "message": "Rather than doing this work inside `snapshot_util_cvd`, what do you think of making it part of the behavior of [`TakeGuestSnapshot`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl_snapshot.cpp;l\u003d218;drc\u003d82bdcd7ff7ba4962274f1d88caac0594ae964bef)? There\u0027s already a [`device_status_`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.h;l\u003d113;drc\u003da07575c135109c5a945ac3af531470214b7f105a) state tracker instance variable in the class.",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb11a18_4a87efb0",
+        "filename": "host/commands/snapshot_util_cvd/parse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-28T23:50:37Z",
+      "side": 1,
+      "message": "Does sending `crosvm` a suspend request make it do bad things when it is already suspended?\n\nalso nit: `we\u0027d would` -\u003e `we\u0027d` or `we would`",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
