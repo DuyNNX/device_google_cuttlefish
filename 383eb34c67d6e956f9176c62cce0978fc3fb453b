@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73090b57_a3f85b23",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-03-29T00:03:00Z",
+      "side": 1,
+      "message": "I was going to do that originally, but then I realized that there is some important snapshot code in this file. This binary takes a snapshot of the \"group-level host runtime files\" before it asks the individual instances to snapshot (which is when `TakeGuestSnapshot` gets invoked). Unless those files are all static, we need to perform the suspend before copying them.\n\nIt would only make this more complicated, but we could do an IPC from here to the instances to query their suspend state to make this smarter.\n\nI don\u0027t know anything about these \"group-level host runtime files\", I\u0027m just trying to keep that logic working as Steve wrote it. Maybe there is some nicer solution.",
+      "parentUuid": "ed1570be_b7dae563",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceb11a18_4a87efb0",
         "filename": "host/commands/snapshot_util_cvd/parse.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-28T23:50:37Z",
       "side": 1,
       "message": "Does sending `crosvm` a suspend request make it do bad things when it is already suspended?\n\nalso nit: `we\u0027d would` -\u003e `we\u0027d` or `we would`",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873cf2f4_e813fb09",
+        "filename": "host/commands/snapshot_util_cvd/parse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-03-29T00:03:00Z",
+      "side": 1,
+      "message": "no, suspend and resume should be idempotent for `crosvm`",
+      "parentUuid": "ceb11a18_4a87efb0",
       "range": {
         "startLine": 49,
         "startChar": 0,
