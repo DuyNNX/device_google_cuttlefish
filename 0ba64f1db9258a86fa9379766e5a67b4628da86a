@@ -46,6 +46,30 @@
       },
       "revId": "0ba64f1db9258a86fa9379766e5a67b4628da86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a43838_a65a72d0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-03-29T20:52:50Z",
+      "side": 0,
+      "message": "Since this CL is irrelevant to cleaning up the flag naming scheme, we will have a separate buganizer and CL for this issue! I\u0027ve reverted back to our original `--netsim_uwb` flag but flipped the default value.\n\nb/331970348",
+      "parentUuid": "4f7ee7f1_d626a300",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 22
+      },
+      "revId": "0ba64f1db9258a86fa9379766e5a67b4628da86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
