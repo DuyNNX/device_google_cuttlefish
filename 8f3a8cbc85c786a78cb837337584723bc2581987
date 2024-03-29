@@ -16,6 +16,23 @@
       "message": "Thanks for reviewing!",
       "revId": "8f3a8cbc85c786a78cb837337584723bc2581987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59287a4b_35bf147a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-29T17:14:00Z",
+      "side": 1,
+      "message": "Waiting on aosp/3017012 to submit (missing it is the cause of the presubmit failures). These could be in a topic, but the other one should be possible to submit on its own.",
+      "revId": "8f3a8cbc85c786a78cb837337584723bc2581987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
