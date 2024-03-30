@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9139cb_15d12a38",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-30T00:40:04Z",
+      "side": 1,
+      "message": "Thanks for the clarification, I didn\u0027t notice the extra work done in this code.",
+      "parentUuid": "73090b57_a3f85b23",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceb11a18_4a87efb0",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "no, suspend and resume should be idempotent for `crosvm`",
       "parentUuid": "ceb11a18_4a87efb0",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb90d511_2c050478",
+        "filename": "host/commands/snapshot_util_cvd/parse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-30T00:40:04Z",
+      "side": 1,
+      "message": "In that case would it work to unconditionally send the `suspend` request before snapshotting? Then the only conditional logic would be `auto_resume` or something.",
+      "parentUuid": "873cf2f4_e813fb09",
       "range": {
         "startLine": 49,
         "startChar": 0,
