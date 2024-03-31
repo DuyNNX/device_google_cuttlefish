@@ -33,6 +33,24 @@
       "message": "Waiting on aosp/3017012 to submit (missing it is the cause of the presubmit failures). These could be in a topic, but the other one should be possible to submit on its own.",
       "revId": "8f3a8cbc85c786a78cb837337584723bc2581987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6668b414_9a4be68b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-31T21:38:16Z",
+      "side": 1,
+      "message": "aosp/3017012 is merged.",
+      "parentUuid": "59287a4b_35bf147a",
+      "revId": "8f3a8cbc85c786a78cb837337584723bc2581987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
