@@ -51,6 +51,23 @@
       "parentUuid": "59287a4b_35bf147a",
       "revId": "8f3a8cbc85c786a78cb837337584723bc2581987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982cc2cf_9ad979f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-03-31T23:08:13Z",
+      "side": 1,
+      "message": "The failure of `v2/android-ota/cf_flashing_tot_to_but` is likely because of the new required bootconfig property. iiuc flashing a new image on something using old host tools is going to fail in this way.\n\nI\u0027ll try later to break up this CL to set the bootconfig property first to avoid the breakage.",
+      "revId": "8f3a8cbc85c786a78cb837337584723bc2581987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
