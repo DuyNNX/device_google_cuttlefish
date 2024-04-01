@@ -142,7 +142,7 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
       // Snapshot each instance.
       for (const auto instance_num : parsed.instance_nums) {
         run_cvd::ExtendedLauncherAction extended_action;
-        extended_action.mutable_snapshot_take()->add_snapshot_path(
+        extended_action.mutable_snapshot_take()->set_snapshot_path(
             meta_json_path);
         CF_EXPECT(RunLauncherAction(
             CF_EXPECT(GetLauncherMonitor(*config, instance_num,
