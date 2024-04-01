@@ -36,30 +36,6 @@
 namespace cuttlefish {
 namespace {
 
-Result<run_cvd::ExtendedLauncherAction> SerializeRequest(
-    const SnapshotCmd subcmd, const std::string& meta_json_path) {
-  switch (subcmd) {
-    case SnapshotCmd::kSuspend: {
-      run_cvd::ExtendedLauncherAction extended_action;
-      extended_action.mutable_suspend();
-      return extended_action;
-    }
-    case SnapshotCmd::kResume: {
-      run_cvd::ExtendedLauncherAction extended_action;
-      extended_action.mutable_resume();
-      return extended_action;
-    }
-    case SnapshotCmd::kSnapshotTake: {
-      run_cvd::ExtendedLauncherAction extended_action;
-      extended_action.mutable_snapshot_take()->add_snapshot_path(
-          meta_json_path);
-      return extended_action;
-    }
-    default:
-      return CF_ERR("Operation not supported.");
-  }
-}
-
 Result<std::string> ToAbsolutePath(const std::string& snapshot_path) {
   const InputPathForm default_path_form{
       .current_working_dir = std::nullopt,
@@ -73,14 +49,6 @@ Result<std::string> ToAbsolutePath(const std::string& snapshot_path) {
       snapshot_path);
 }
 
-static void OnSnapshotTakeFailure(const std::string& snapshot_path) {
-  if (snapshot_path.empty()) {
-    return;
-  }
-  LOG(DEBUG) << "Deleting " << snapshot_path << "....";
-  RecursivelyRemoveDirectory(snapshot_path);
-}
-
 Result<void> SnapshotCvdMain(std::vector<std::string> args) {
   const CuttlefishConfig* config =
       CF_EXPECT(CuttlefishConfig::Get(), "Failed to obtain config object");
@@ -89,13 +57,54 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
   const auto prog_path = args.front();
   args.erase(args.begin());
   auto parsed = CF_EXPECT(Parse(args));
-  if (!parsed.snapshot_path.empty()) {
-    parsed.snapshot_path = CF_EXPECT(ToAbsolutePath(parsed.snapshot_path));
-  }
-  bool needs_resume = false;
-  auto maybe_resume_on_exit =
-      android::base::ScopeGuard([&needs_resume, &parsed, &config]() {
-        if (!needs_resume) {
+
+  switch (parsed.cmd) {
+    case SnapshotCmd::kSuspend: {
+      for (const auto instance_num : parsed.instance_nums) {
+        run_cvd::ExtendedLauncherAction extended_action;
+        extended_action.mutable_suspend();
+        CF_EXPECT(RunLauncherAction(
+            CF_EXPECT(GetLauncherMonitor(*config, instance_num,
+                                         parsed.wait_for_launcher)),
+            extended_action, std::nullopt));
+      }
+      return {};
+    }
+    case SnapshotCmd::kResume: {
+      for (const auto instance_num : parsed.instance_nums) {
+        run_cvd::ExtendedLauncherAction extended_action;
+        extended_action.mutable_resume();
+        CF_EXPECT(RunLauncherAction(
+            CF_EXPECT(GetLauncherMonitor(*config, instance_num,
+                                         parsed.wait_for_launcher)),
+            extended_action, std::nullopt));
+      }
+      return {};
+    }
+    case SnapshotCmd::kSnapshotTake: {
+      CF_EXPECT(!parsed.snapshot_path.empty(), "--snapshot_path is required");
+      parsed.snapshot_path = CF_EXPECT(ToAbsolutePath(parsed.snapshot_path));
+      if (parsed.force) {
+        RecursivelyRemoveDirectory(parsed.snapshot_path);
+      }
+      CF_EXPECTF(!FileExists(parsed.snapshot_path, /* follow symlink */ false),
+                 "Delete the destination directiory \"{}\" first",
+                 parsed.snapshot_path);
+
+      // Automically suspend and resume if requested.
+      if (parsed.auto_suspend) {
+        for (const auto instance_num : parsed.instance_nums) {
+          run_cvd::ExtendedLauncherAction extended_action;
+          extended_action.mutable_suspend();
+          CF_EXPECT(RunLauncherAction(
+              CF_EXPECT(GetLauncherMonitor(*config, instance_num,
+                                           parsed.wait_for_launcher)),
+              extended_action, std::nullopt));
+        }
+      }
+      auto maybe_resume_on_exit = android::base::ScopeGuard([&parsed,
+                                                             &config]() {
+        if (!parsed.auto_suspend) {
           return;
         }
         for (const auto instance_num : parsed.instance_nums) {
@@ -105,7 +114,6 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
             LOG(FATAL) << "GetLauncherMonitor failed: "
                        << monitor_socket.error().FormatForEnv();
           }
-          LOG(INFO) << "Requesting resume for instance #" << instance_num;
           run_cvd::ExtendedLauncherAction extended_action;
           extended_action.mutable_resume();
           Result<void> result =
@@ -114,74 +122,40 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
             LOG(FATAL) << "RunLauncherAction failed: "
                        << result.error().FormatForEnv();
           }
-          LOG(INFO) << "resume was successful for instance #" << instance_num;
         }
       });
-  // make sure the snapshot directory exists
-  std::string meta_json_path;
-  if (parsed.cmd == SnapshotCmd::kSnapshotTake) {
-    CF_EXPECT(!parsed.snapshot_path.empty(),
-              "Snapshot operation requires snapshot path.");
-    if (parsed.force) {
-      RecursivelyRemoveDirectory(parsed.snapshot_path);
-    }
-    CF_EXPECTF(!FileExists(parsed.snapshot_path, /* follow symlink */ false),
-               "Delete the destination directiory \"{}\" first",
-               parsed.snapshot_path);
-    if (parsed.auto_suspend) {
+
+      // Delete incomplete snapshot if we fail partway.
+      android::base::ScopeGuard delete_snapshot_on_fail([&parsed]() {
+        if (!parsed.cleanup_snapshot_path) {
+          return;
+        }
+        LOG(ERROR) << "Snapshot take failed, so running clean-up.";
+        RecursivelyRemoveDirectory(parsed.snapshot_path);
+      });
+
+      // Snapshot group-level host runtime files and generate snapshot metadata
+      // file.
+      const std::string meta_json_path =
+          CF_EXPECT(HandleHostGroupSnapshot(parsed.snapshot_path),
+                    "Failed to back up the group-level host runtime files.");
+      // Snapshot each instance.
       for (const auto instance_num : parsed.instance_nums) {
-        SharedFD monitor_socket = CF_EXPECT(GetLauncherMonitor(
-            *config, instance_num, parsed.wait_for_launcher));
-        LOG(INFO) << "Requesting suspend for instance #" << instance_num;
         run_cvd::ExtendedLauncherAction extended_action;
-        extended_action.mutable_suspend();
-        CF_EXPECT(
-            RunLauncherAction(monitor_socket, extended_action, std::nullopt));
-        LOG(INFO) << "suspend was successful for instance #" << instance_num;
-        needs_resume = true;
+        extended_action.mutable_snapshot_take()->add_snapshot_path(
+            meta_json_path);
+        CF_EXPECT(RunLauncherAction(
+            CF_EXPECT(GetLauncherMonitor(*config, instance_num,
+                                         parsed.wait_for_launcher)),
+            extended_action, std::nullopt));
       }
-    }
-    android::base::ScopeGuard delete_snapshot_on_fail([&parsed]() {
-      if (!parsed.cleanup_snapshot_path) {
-        return;
-      }
-      LOG(ERROR) << "Snapshot take failed, so running clean-up.";
-      OnSnapshotTakeFailure(parsed.snapshot_path);
-    });
-    if (!parsed.cleanup_snapshot_path) {
       delete_snapshot_on_fail.Disable();
+      return {};
     }
-    meta_json_path =
-        CF_EXPECT(HandleHostGroupSnapshot(parsed.snapshot_path),
-                  "Failed to back up the group-level host runtime files.");
-    delete_snapshot_on_fail.Disable();
-  }
-
-  // TODO(kwstephenkim): copy host files that are shared by the instance group
-  for (const auto instance_num : parsed.instance_nums) {
-    SharedFD monitor_socket = CF_EXPECT(
-        GetLauncherMonitor(*config, instance_num, parsed.wait_for_launcher));
-
-    LOG(INFO) << "Requesting " << parsed.cmd << " for instance #"
-              << instance_num;
-
-    android::base::ScopeGuard delete_snapshot_on_fail([&parsed]() {
-      LOG(ERROR) << "Snapshot take failed, so running clean-up.";
-      OnSnapshotTakeFailure(parsed.snapshot_path);
-    });
-    if (parsed.cmd != SnapshotCmd::kSnapshotTake) {
-      delete_snapshot_on_fail.Disable();
-    }
-
-    auto extended_action =
-        CF_EXPECT(SerializeRequest(parsed.cmd, meta_json_path));
-    CF_EXPECT(RunLauncherAction(monitor_socket, extended_action, std::nullopt));
-    LOG(INFO) << parsed.cmd << " was successful for instance #" << instance_num;
-    if (parsed.cmd == SnapshotCmd::kSnapshotTake) {
-      delete_snapshot_on_fail.Disable();
+    default: {
+      return CF_ERRF("unknown cmd: {}", (int)parsed.cmd);
     }
   }
-  return {};
 }
 
 }  // namespace
