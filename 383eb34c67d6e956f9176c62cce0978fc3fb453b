@@ -141,6 +141,30 @@
       },
       "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c9bc7c_612637c6",
+        "filename": "host/commands/snapshot_util_cvd/parse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-01T19:46:20Z",
+      "side": 1,
+      "message": "That would work, but it only saves two lines of code I think (the `if` statement around the suspend call). Also, if someone doesn\u0027t know the feature well, they might do `snapshot_take` without `--auto_suspend` and without manually suspending, then it will leave CF in a suspended state instead of erroring, which could be very confusing.\n\n\u003e also nit: we\u0027d would -\u003e we\u0027d or we would\n\nfixed",
+      "parentUuid": "bb90d511_2c050478",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "383eb34c67d6e956f9176c62cce0978fc3fb453b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
