@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659154cf_91a19cf4",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-04-02T00:21:17Z",
+      "side": 1,
+      "message": "Only the GRF devices can set this value. Also, we don\u0027t have 35 in vendor api level.\n\nWe may set `PRODUCT_SHIPPING_VENDOR_API_LEVEL` for the test purpose to set ro.vendor.api_level manually.\n\nI think we need to have `PRODUCT_SHIPPING_VENDOR_API_LEVEL :\u003d 202504` here.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bb7836_02a0c539",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-04-02T00:21:17Z",
+      "side": 1,
+      "message": "Same here. `PRODUCT_SHIPPING_VENDOR_API_LEVEL :\u003d 202404` will set ro.vendor.api_level to 202404.\n\nBut I am not sure if it is ready now. (See aosp/2981931) @devinmoore@google.com",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
