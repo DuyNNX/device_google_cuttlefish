@@ -52,6 +52,24 @@
       "parentUuid": "3d18be49_71b4c31a",
       "revId": "552b3c1c612ba0223c9148f114ad0d7d8f00dd7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4414d9_610c3c78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-04-02T17:53:56Z",
+      "side": 1,
+      "message": "go/abtd/run/L69000030002924956/\n\nHere is a successful test run with aosp/3020404.\n\nCF with netsim UWB works well in both the connector case and the `num_instances\u003d2` case.",
+      "parentUuid": "1d4fd457_47620f59",
+      "revId": "552b3c1c612ba0223c9148f114ad0d7d8f00dd7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
