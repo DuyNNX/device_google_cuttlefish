@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02f8b3c7_8ce9d543",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-02T01:34:51Z",
+      "side": 1,
+      "message": "Thanks. Can you check RELEASE_BOARD_API_LEVEL works and VSR_VENDOR_API_LEVEL is updated while you are fixing that bug and update this CL? Otherwise, I\u0027ll follow-up.",
+      "parentUuid": "0dd5981f_82af9aad",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08bb7836_02a0c539",
         "filename": "shared/device.mk",
         "patchSetId": 2
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "`ro.vendor.api_level` and `VSR_VENDOR_API_LEVEL` are 34 in the next build even without any change.\nWe needed to set 202404 for the next build to test the new VSR requirements on next. But I agree we may do that on trunk configuration. Then we don\u0027t need any change here.",
       "parentUuid": "c8166ace_48ebb6f7",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293a3f66_7ebfbe5f",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-02T01:34:51Z",
+      "side": 1,
+      "message": "I\u0027m aware of the issue in next, and Devin has highlighted it. There were some mainline prebuilts that needed to be updated, and this will be resolved in 24Q3. Though, if those are resolved now, I\u0027d like to update them.\n\nThough, since trunk* does check it, I don\u0027t consider it critical.",
+      "parentUuid": "454f5edf_fbbada62",
       "range": {
         "startLine": 202,
         "startChar": 0,
