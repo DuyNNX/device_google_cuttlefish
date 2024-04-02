@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c5451b6_da5ad236",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-02T00:31:18Z",
+      "side": 1,
+      "message": "I think it should still be 202404 here until the Q3 branch is cut. In Q4, we can change it to 202504.\n\n---\n\nAnyway, setting PRODUCT_SHIPPING_VENDOR_API_LEVEL will not work, because it doesn\u0027t update VSR_VENDOR_API_LEVEL, and we need Cuttlefish to be testing the newest requirements - including those that require a higher VSR_VENDOR_API_LEVEL.\n\nAre you sure BOARD_SHIPPING_API_LEVEL can\u0027t work for CF? OR can you expedite a varibale which will work for all requirements (ro.vendor.api_level in tests as well as VSR_VENDOR_API_LEVEL checks in the build). b/332401254 is for this!",
+      "parentUuid": "659154cf_91a19cf4",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08bb7836_02a0c539",
         "filename": "shared/device.mk",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-02T00:21:17Z",
       "side": 1,
       "message": "Same here. `PRODUCT_SHIPPING_VENDOR_API_LEVEL :\u003d 202404` will set ro.vendor.api_level to 202404.\n\nBut I am not sure if it is ready now. (See aosp/2981931) @devinmoore@google.com",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8166ace_48ebb6f7",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-02T00:31:18Z",
+      "side": 1,
+      "message": "Devin was saying there, it should be added in the first half of the if statement, instead of the second half.",
+      "parentUuid": "08bb7836_02a0c539",
       "range": {
         "startLine": 202,
         "startChar": 0,
