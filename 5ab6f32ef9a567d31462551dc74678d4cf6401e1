@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19fbb4ce_1fb0b393",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-04-02T01:57:02Z",
+      "side": 1,
+      "message": "I uploaded aosp/3020009 to fix this.\nWith this fix, `VSR_VENDOR_API_LEVEL` in next is 34; and 202404 in trunk.",
+      "parentUuid": "02f8b3c7_8ce9d543",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08bb7836_02a0c539",
         "filename": "shared/device.mk",
         "patchSetId": 2
