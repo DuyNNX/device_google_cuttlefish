@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9593846_00ba5d37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-02T15:24:47Z",
+      "side": 1,
+      "message": "Can they be degraded from `INFO` to `VERBOSE`? That\u0027s hidden by default.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "ef771389c712e97af39761fa5a18488b367d9f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec2af82_07b807b7",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-02T15:24:47Z",
+      "side": 1,
+      "message": "nit: I think nested `CF_EXPECT` works, but it looks pretty bad in error output because the macro stringifies the internal code for more information in the stack trace. For the outer `CF_EXPECT`, that stringified text includes the full [macro expansion](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result.h;l\u003d420;drc\u003de36b3d8b8bd5a3de3109ed73959294a60d08f756) of the inner `CF_EXPECT`.\n\nEvery branch uses `GetLauncherMonitor` (`kSnapshotTake` 3 times, even) so it would be possible to do that in advance before the `switch`, but there\u0027s also an argument for reducing the number of local variables to keep in memory while reading.",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "ef771389c712e97af39761fa5a18488b367d9f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87b79c3_16cd2b7a",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-02T15:24:47Z",
+      "side": 1,
+      "message": "Should this test for failure as well? (`CF_EXPECT` can handle `bool`s)",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "ef771389c712e97af39761fa5a18488b367d9f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1875b35_ccd4146a",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-02T15:24:47Z",
+      "side": 1,
+      "message": "Test for failure?",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "ef771389c712e97af39761fa5a18488b367d9f38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
