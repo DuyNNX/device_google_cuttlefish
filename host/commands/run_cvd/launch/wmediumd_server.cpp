@@ -34,43 +34,35 @@
 #include "host/libs/vm_manager/vm_manager.h"
 
 namespace cuttlefish {
-namespace {
 
-// SetupFeature class for waiting wmediumd server to be settled.
-// This class is used by the instance that does not launches wmediumd.
-// TODO(b/276832089) remove this when run_env implementation is completed.
-class ValidateWmediumdService : public SetupFeature {
- public:
-  INJECT(ValidateWmediumdService(
-      const CuttlefishConfig& config,
-      const CuttlefishConfig::EnvironmentSpecific& environment,
-      const CuttlefishConfig::InstanceSpecific& instance))
-      : config_(config), environment_(environment), instance_(instance) {}
-  std::string Name() const override { return "ValidateWmediumdService"; }
-  bool Enabled() const override {
-    return config_.enable_wifi() && config_.virtio_mac80211_hwsim() &&
-           !instance_.start_wmediumd_instance();
+ValidateWmediumdService::ValidateWmediumdService(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::EnvironmentSpecific& environment,
+    const CuttlefishConfig::InstanceSpecific& instance)
+    : config_(config), environment_(environment), instance_(instance) {}
+
+std::string ValidateWmediumdService::Name() const {
+  return "ValidateWmediumdService";
+}
+
+bool ValidateWmediumdService::Enabled() const {
+  return config_.enable_wifi() && config_.virtio_mac80211_hwsim() &&
+         !instance_.start_wmediumd_instance();
+}
+
+std::unordered_set<SetupFeature*> ValidateWmediumdService::Dependencies()
+    const {
+  return {};
+}
+
+Result<void> ValidateWmediumdService::ResultSetup() {
+  if (!environment_.wmediumd_api_server_socket().empty()) {
+    CF_EXPECT(WaitForUnixSocket(environment_.wmediumd_api_server_socket(), 30));
   }
+  CF_EXPECT(WaitForUnixSocket(environment_.vhost_user_mac80211_hwsim(), 30));
 
- private:
-  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
-  Result<void> ResultSetup() override {
-    if (!environment_.wmediumd_api_server_socket().empty()) {
-      CF_EXPECT(
-          WaitForUnixSocket(environment_.wmediumd_api_server_socket(), 30));
-    }
-    CF_EXPECT(WaitForUnixSocket(environment_.vhost_user_mac80211_hwsim(), 30));
-
-    return {};
-  }
-
- private:
-  const CuttlefishConfig& config_;
-  const CuttlefishConfig::EnvironmentSpecific& environment_;
-  const CuttlefishConfig::InstanceSpecific& instance_;
-};
-
-}  // namespace
+  return {};
+}
 
 WmediumdServer::WmediumdServer(
     const CuttlefishConfig::EnvironmentSpecific& environment,

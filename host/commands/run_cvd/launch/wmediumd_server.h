@@ -32,6 +32,27 @@
 
 namespace cuttlefish {
 
+// SetupFeature class for waiting wmediumd server to be settled.
+// This class is used by the instance that does not launches wmediumd.
+// TODO(b/276832089) remove this when run_env implementation is completed.
+class ValidateWmediumdService : public SetupFeature {
+ public:
+  INJECT(ValidateWmediumdService(
+      const CuttlefishConfig& config,
+      const CuttlefishConfig::EnvironmentSpecific& environment,
+      const CuttlefishConfig::InstanceSpecific& instance));
+  std::string Name() const override;
+  bool Enabled() const override;
+
+ private:
+  std::unordered_set<SetupFeature*> Dependencies() const override;
+  Result<void> ResultSetup();
+
+  const CuttlefishConfig& config_;
+  const CuttlefishConfig::EnvironmentSpecific& environment_;
+  const CuttlefishConfig::InstanceSpecific& instance_;
+};
+
 class WmediumdServer : public vm_manager::VmmDependencyCommand {
  public:
   INJECT(

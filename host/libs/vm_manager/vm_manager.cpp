@@ -33,6 +33,7 @@
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/gem5_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
+#include "host/commands/run_cvd/launch/wmediumd_server.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -75,8 +76,9 @@ ConfigureMultipleBootDevices(const std::string& pci_path, int pci_offset,
 
 class VmmCommands : public CommandSource, public LateInjected {
  public:
-  INJECT(VmmCommands(const CuttlefishConfig& config, VmManager& vmm))
-      : config_(config), vmm_(vmm) {}
+  INJECT(VmmCommands(const CuttlefishConfig& config, VmManager& vmm,
+                     ValidateWmediumdService& validate_wmediumd))
+      : config_(config), vmm_(vmm), validate_wmediumd_(validate_wmediumd) {}
 
   // CommandSource
   Result<std::vector<MonitorCommand>> Commands() override {
@@ -95,12 +97,15 @@ class VmmCommands : public CommandSource, public LateInjected {
   }
 
  private:
-  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
+  std::unordered_set<SetupFeature*> Dependencies() const override {
+    return {static_cast<SetupFeature*>(&validate_wmediumd_)};
+  }
   Result<void> ResultSetup() override { return {}; }
 
   const CuttlefishConfig& config_;
   VmManager& vmm_;
   std::vector<VmmDependencyCommand*> dependencyCommands_;
+  ValidateWmediumdService& validate_wmediumd_;
 };
 
 fruit::Component<fruit::Required<const CuttlefishConfig,
