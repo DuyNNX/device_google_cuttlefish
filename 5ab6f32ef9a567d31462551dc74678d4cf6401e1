@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dd5981f_82af9aad",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-04-02T01:07:23Z",
+      "side": 1,
+      "message": "I think there is a bug on setting `VSR_VENDOR_API_LEVEL` from the product_config.mk. It must read RELEASE_BOARD_API_LEVEL instead of BOARD_API_LEVEL.\nAlso, it may not compare SDK version with vendor api level directly. Let me fix this bug first.\n\nSetting BOARD_SHIPPING_API_LEVEL will fail a GTS test for GRF because cf targets are not qualified for GRF.",
+      "parentUuid": "4c5451b6_da5ad236",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08bb7836_02a0c539",
         "filename": "shared/device.mk",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Devin was saying there, it should be added in the first half of the if statement, instead of the second half.",
       "parentUuid": "08bb7836_02a0c539",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "5ab6f32ef9a567d31462551dc74678d4cf6401e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454f5edf_fbbada62",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-04-02T01:07:23Z",
+      "side": 1,
+      "message": "`ro.vendor.api_level` and `VSR_VENDOR_API_LEVEL` are 34 in the next build even without any change.\nWe needed to set 202404 for the next build to test the new VSR requirements on next. But I agree we may do that on trunk configuration. Then we don\u0027t need any change here.",
+      "parentUuid": "c8166ace_48ebb6f7",
       "range": {
         "startLine": 202,
         "startChar": 0,
