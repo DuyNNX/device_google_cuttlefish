@@ -22,6 +22,30 @@
       },
       "revId": "96ac66220323e9a35167af4f2515a08c2d195b7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c4d414_b34c8f08",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-02T19:25:29Z",
+      "side": 0,
+      "message": "I\u0027m guessing that this refers to the \"group-level host runtime files\" that are snapshotted by `HandleHostGroupSnapshot` now, I think he just forgot to delete the TODO.",
+      "parentUuid": "7c8f94f5_3d3b7fb2",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 78
+      },
+      "revId": "96ac66220323e9a35167af4f2515a08c2d195b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
