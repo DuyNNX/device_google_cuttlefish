@@ -148,7 +148,7 @@ Result<void> CreateLegacySymlinks(
 
   if (DirectoryExists(legacy_instance_path, /* follow_symlinks */ false)) {
     CF_EXPECT(RecursivelyRemoveDirectory(legacy_instance_path),
-              "Failed to remove legacy directory " << legacy_instance_path);
+              "Failed to remove legacy directory");
   } else if (FileExists(legacy_instance_path, /* follow_symlinks */ false)) {
     CF_EXPECT(RemoveFile(legacy_instance_path),
               "Failed to remove instance_dir symlink " << legacy_instance_path);
@@ -390,7 +390,8 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
       auto vsock_dir =
           fmt::format("/tmp/vsock_{0}_{1}", instance.vsock_guest_cid(),
                       std::to_string(getuid()));
-      RecursivelyRemoveDirectory(vsock_dir);
+      CF_EXPECT(RecursivelyRemoveDirectory(vsock_dir),
+                "Failed to remove vsock_dir");
       CF_EXPECT(EnsureDirectoryExists(vsock_dir, default_mode, default_group));
 
       // TODO(schuffelen): Move this code somewhere better
@@ -406,7 +407,7 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
 
   if (DirectoryExists(FLAGS_assembly_dir, /* follow_symlinks */ false)) {
     CF_EXPECT(RecursivelyRemoveDirectory(FLAGS_assembly_dir),
-              "Failed to remove directory " << FLAGS_assembly_dir);
+              "Failed to remove assembly_dir");
   } else if (FileExists(FLAGS_assembly_dir, /* follow_symlinks */ false)) {
     CF_EXPECT(RemoveFile(FLAGS_assembly_dir),
               "Failed to remove file" << FLAGS_assembly_dir);
