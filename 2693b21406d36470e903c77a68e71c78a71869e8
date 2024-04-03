@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff4df38_c7fb7388",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-03T23:36:30Z",
+      "side": 1,
+      "message": "I don\u0027t know much about Tradefed but since this `@Test` method already `throws Exception`, is it possible to drop the `try` and `catch` entirely and let the test fail if a `DeviceNotAvailableException` is thrown by `new DeviceSnapshotHandler`, `restoreSnapshotDevice`, or `getDevice`?",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "2693b21406d36470e903c77a68e71c78a71869e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
