@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66477d24_b69ea0df",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-03T21:50:44Z",
+      "side": 1,
+      "message": "nit: the string `\"Failed to remove legacy directory\"` is mostly redundant with the macro-stringified text `RecursivelyRemoveDirectory(legacy_instance_path)`, but putting in the contents of the variable `legacy_instance_path` does provide more information. If anything that seems the only part worth leaving in.",
+      "range": {
+        "startLine": 151,
+        "startChar": 48,
+        "endLine": 151,
+        "endChar": 51
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f6b1f8_2e4e9bf9",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-03T21:50:44Z",
+      "side": 1,
+      "message": "IIUC `RecursivelyRemoveDirectory` also fails if it\u0027s given a path that doesn\u0027t exist. Should this check for existence first, similar to the `if (DirectoryExists(...)) { CF_EXPECT(RecursivelyRemoveDirectory(...)); }` calls in `CreateLegacySymlinks`?",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 46
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7a7d0f_bd83eb2b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-03T21:50:44Z",
+      "side": 1,
+      "message": "nit: same comment about leaving in information.",
+      "range": {
+        "startLine": 410,
+        "startChar": 32,
+        "endLine": 410,
+        "endChar": 44
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286d36df_2755977d",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-03T21:50:44Z",
+      "side": 1,
+      "message": "nit: same comment on leaving in information",
+      "range": {
+        "startLine": 95,
+        "startChar": 57,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
