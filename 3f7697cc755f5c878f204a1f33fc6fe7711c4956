@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b31ed3a_db399d8b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-03T22:12:55Z",
+      "side": 1,
+      "message": "Done\n\nI removed the path here because the `Result` returned by `RecursivelyRemoveDirectory` has the path in its error message now.",
+      "parentUuid": "66477d24_b69ea0df",
+      "range": {
+        "startLine": 151,
+        "startChar": 48,
+        "endLine": 151,
+        "endChar": 51
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1f6b1f8_2e4e9bf9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-03T21:50:44Z",
       "side": 1,
       "message": "IIUC `RecursivelyRemoveDirectory` also fails if it\u0027s given a path that doesn\u0027t exist. Should this check for existence first, similar to the `if (DirectoryExists(...)) { CF_EXPECT(RecursivelyRemoveDirectory(...)); }` calls in `CreateLegacySymlinks`?",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 46
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646d88fb_867a0b74",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-03T22:12:55Z",
+      "side": 1,
+      "message": "Whoops. Fixed. Verified that it now works correctly even if I delete the vsock dir before invoking launch_cvd",
+      "parentUuid": "d1f6b1f8_2e4e9bf9",
       "range": {
         "startLine": 393,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed7ceac_06c8b16e",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-03T22:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c7a7d0f_bd83eb2b",
+      "range": {
+        "startLine": 410,
+        "startChar": 32,
+        "endLine": 410,
+        "endChar": 44
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "286d36df_2755977d",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-03T21:50:44Z",
       "side": 1,
       "message": "nit: same comment on leaving in information",
+      "range": {
+        "startLine": 95,
+        "startChar": 57,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "3f7697cc755f5c878f204a1f33fc6fe7711c4956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d3523d_3067cd8c",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-03T22:12:55Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep this one to emphasize that it is a preexisting snapshot dir",
+      "parentUuid": "286d36df_2755977d",
       "range": {
         "startLine": 95,
         "startChar": 57,
