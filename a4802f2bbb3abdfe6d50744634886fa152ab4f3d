@@ -63,6 +63,30 @@
       },
       "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fc0e29_04ebfbb3",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-04-04T23:30:55Z",
+      "side": 1,
+      "message": "If we cannot set `PRODUCT_SHIPPING_API_LEVEL :\u003d 36` in `next`, but want to test the latest test cases in the `next` build, we may need this again.\nBut we don\u0027t need this CL for now and for `trunk` builds.\nLet me abandon this.",
+      "parentUuid": "fadfbb3a_317a2020",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 32
+      },
+      "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
