@@ -16,6 +16,29 @@
       "message": "We can\u0027t set `next` CF vendor.api_level to 202404 because the `swcodec` mainline module prebuilt from `udc-mainline-prod` is used and it serves only the old deprecated HIDL media HAL.",
       "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb98aae_a57c7e8e",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-04T18:23:23Z",
+      "side": 1,
+      "message": "we should be able to abandon this CL because http://r.android.com/3020009 fixes it?\n\nI believe Devin -2\u0027d because the shipping API level should have been set in this branch (next to 35) instead of next to 34.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 32
+      },
+      "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
