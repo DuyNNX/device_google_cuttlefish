@@ -39,6 +39,30 @@
       },
       "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadfbb3a_317a2020",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-04-04T19:10:58Z",
+      "side": 1,
+      "message": "I commented when I -2\u0027d with the reason. Last time I tried to set shipping API level on next I got a build failure saying SDK level 35 doesn\u0027t exist.\n\nI think we can now update SHIPPING_API_LEVEL since I\u0027m no longer seeing that build failure: ag/26836497",
+      "parentUuid": "acb98aae_a57c7e8e",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 32
+      },
+      "revId": "a4802f2bbb3abdfe6d50744634886fa152ab4f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
