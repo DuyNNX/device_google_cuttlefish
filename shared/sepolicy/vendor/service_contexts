@@ -11,3 +11,7 @@ vendor.google.wireless_charger.IWirelessCharger/default                      u:o
 
 # google_battery
 vendor.google.google_battery.IGoogleBattery/default                          u:object_r:hal_googlebattery_service:s0
+
+# shared secret (strongbox is used as a shortcut)
+android.hardware.security.sharedsecret.ISharedSecret/strongbox u:object_r:hal_gatekeeper_service:s0
+
