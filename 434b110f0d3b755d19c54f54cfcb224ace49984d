@@ -22,6 +22,30 @@
       },
       "revId": "434b110f0d3b755d19c54f54cfcb224ace49984d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff8be52_9e1b5559",
+        "filename": "host/libs/vm_manager/crosvm_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-04-05T21:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac36a4d8_5264a901",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 77
+      },
+      "revId": "434b110f0d3b755d19c54f54cfcb224ace49984d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
