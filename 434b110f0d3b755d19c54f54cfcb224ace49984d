@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac36a4d8_5264a901",
+        "filename": "host/libs/vm_manager/crosvm_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-05T18:20:12Z",
+      "side": 1,
+      "message": "nit / optional: const reference",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 77
+      },
+      "revId": "434b110f0d3b755d19c54f54cfcb224ace49984d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
