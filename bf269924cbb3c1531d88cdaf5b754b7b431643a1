@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b3fd61_b7a5a750",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-04-05T11:30:43Z",
+      "side": 1,
+      "message": "Yes, we could but `crosvm` is already occupying 0th functions by default and if we put network devices there we will shift everything else which will break disk PCI hardcode and other stuff. Added a little bit more information with the TODO.",
+      "parentUuid": "b3e45cdb_e498ce5f",
+      "range": {
+        "startLine": 553,
+        "startChar": 59,
+        "endLine": 553,
+        "endChar": 60
+      },
+      "revId": "bf269924cbb3c1531d88cdaf5b754b7b431643a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b85513d_958a0052",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1879ee_f843c451",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-04-05T11:30:43Z",
+      "side": 1,
+      "message": "Moved net devices to 31th device sub function. In the very end the PCI addresses will be allocated according to the `crosvm_cvd.Add*` ordering.",
+      "parentUuid": "8b85513d_958a0052",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 3
+      },
+      "revId": "bf269924cbb3c1531d88cdaf5b754b7b431643a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b0d2942_8cfb5847",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-31T23:24:01Z",
       "side": 1,
       "message": "nit: device number?",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "bf269924cbb3c1531d88cdaf5b754b7b431643a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e5a08b_86235dc1",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-04-05T11:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0d2942_8cfb5847",
       "range": {
         "startLine": 83,
         "startChar": 29,
