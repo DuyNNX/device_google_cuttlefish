@@ -25,7 +25,11 @@
 
 namespace cuttlefish {
 
-Result<void> InitializeDataImage(const CuttlefishConfig::InstanceSpecific&);
+class InitializeDataImage : public SetupFeature {};
+
+fruit::Component<fruit::Required<const CuttlefishConfig::InstanceSpecific>,
+                 InitializeDataImage>
+InitializeDataImageComponent();
 
 class InitializeEspImage : public SetupFeature {};
 
