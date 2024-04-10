@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b5432f_4dc05285",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-10T20:54:18Z",
+      "side": 1,
+      "message": "Optional: the `#ifdef CUTTLEFISH_HOST` parts in [`socket_vsock_proxy.cpp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/frontend/socket_vsock_proxy/socket_vsock_proxy.cpp;l\u003d33;drc\u003df16c1c0fbe89722fdf3e22b8541e112018d02bfe) can now be included unconditionally.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "6a338e735a2df29b306b5a3512a3ad24af72b873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
