@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd0e51f_c183fb50",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-10T22:41:38Z",
+      "side": 1,
+      "message": "`GET_FLAG_STR_VALUE` is going to [split the string based on commas](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d842;drc\u003db0cec4049959c95b001b34a08d2f35c6bf381576) between the instances. `ParseGfxstreamRendererFlag` also tries to split between commas, but there won\u0027t be any left by that time.\n\nThis was solved for some other flags by providing a [base64-encoded](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d296;drc\u003db0cec4049959c95b001b34a08d2f35c6bf381576) variant. For now it\u0027s probably easier to use `FLAGS_gpu_renderer_features` directly, and define a base64 variant later if it ends up being relevant for multi-instance configurations.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 6,
+        "endLine": 1132,
+        "endChar": 59
+      },
+      "revId": "62f335d307d2826bcd83cdf026ab25d8cca0b6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee91d7c2_85b61de3",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-10T22:41:38Z",
+      "side": 1,
+      "message": "The original intention of `CF_DEFAULTS_DYNAMIC_STRING` was to represent a value overridden later by `SetCommandLineOptionWithMode`. Since that\u0027s not the case here, this might as well use `\"\"`.",
+      "range": {
+        "startLine": 143,
+        "startChar": 42,
+        "endLine": 143,
+        "endChar": 68
+      },
+      "revId": "62f335d307d2826bcd83cdf026ab25d8cca0b6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
