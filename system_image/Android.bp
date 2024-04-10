@@ -739,7 +739,6 @@ android_system_image {
         "snapshotctl",
         "snapuserd_ramdisk",
         "snapuserd",
-        "socket_vsock_proxy",
         "SourceSansPro-Bold.ttf",
         "SourceSansPro-BoldItalic.ttf",
         "SourceSansPro-Italic.ttf",
