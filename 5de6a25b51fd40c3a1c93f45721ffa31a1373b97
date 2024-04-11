@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539f5908_ffb185a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-04-11T20:12:12Z",
+      "side": 1,
+      "message": "https://android-build.corp.google.com/abtd/run/L08400030003077588/\n\npowerwash test flakiness no longer exists with fix CL, aosp/3035692.",
+      "revId": "5de6a25b51fd40c3a1c93f45721ffa31a1373b97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
