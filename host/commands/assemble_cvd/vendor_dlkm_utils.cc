@@ -17,6 +17,7 @@
 
 #include <algorithm>
 #include <map>
+#include <optional>
 #include <set>
 #include <sstream>
 #include <string>
@@ -291,31 +292,15 @@ bool GenerateFileContexts(const char* output_path,
 
 bool AddVbmetaFooter(const std::string& output_image,
                      const std::string& partition_name) {
-  auto avbtool_path = HostBinaryPath("avbtool");
-  Command avb_cmd(avbtool_path);
-  // Add host binary path to PATH, so that avbtool can locate host util
-  // binaries such as 'fec'
-  auto PATH =
-      StringFromEnv("PATH", "") + ":" + cpp_dirname(avb_cmd.Executable());
-  // Must unset an existing environment variable in order to modify it
-  avb_cmd.UnsetFromEnvironment("PATH");
-  avb_cmd.AddEnvironmentVariable("PATH", PATH);
-
-  avb_cmd.AddParameter("add_hashtree_footer");
-  // Arbitrary salt to keep output consistent
-  avb_cmd.AddParameter("--salt");
-  avb_cmd.AddParameter("62BBAAA0", "E4BD99E783AC");
-  avb_cmd.AddParameter("--image");
-  avb_cmd.AddParameter(output_image);
-  avb_cmd.AddParameter("--partition_name");
-  avb_cmd.AddParameter(partition_name);
-
-  auto exit_code = avb_cmd.Start().Wait();
-  if (exit_code != 0) {
+  // TODO CJR: why does this version not use the --key and --algorithm flags?
+  auto avbtool = Avb(AvbToolBinary());
+  Result<void> result = avbtool.AddHashFooter(
+      output_image, partition_name, std::nullopt, "62BBAAA0E4BD99E783AC");
+  if (!result.ok()) {
     LOG(ERROR) << "Failed to add avb footer to image " << output_image;
+    LOG(ERROR) << result.error().Trace();
     return false;
   }
-
   return true;
 }
 

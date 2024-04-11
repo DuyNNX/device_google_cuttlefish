@@ -19,12 +19,23 @@
 
 #include <sys/types.h>
 
+#include <cstdint>
+#include <memory>
+#include <optional>
+#include <string>
+
 #include <fruit/fruit.h>
+
+#include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
 
+// Taken from external/avb/avbtool.py; this define is not in the headers
+inline constexpr uint64_t kMaxAvbMetadataSize = 69632ul;
+
 class Avb {
  public:
+  Avb(std::string avbtool_path);
   Avb(std::string avbtool_path, std::string algorithm, std::string key);
 
   /**
@@ -35,15 +46,22 @@ class Avb {
    * @partition_name: partition name (without A/B suffix)
    * @partition_size_bytes: partition size (in bytes)
   */
-  Result<void> AddHashFooter(const std::string& image_path,
-                             const std::string& partition_name,
-                             off_t partition_size_bytes) const;
+  Result<void> AddHashFooter(
+      const std::string& image_path, const std::string& partition_name,
+      const std::optional<off_t>& partition_size_bytes = std::nullopt,
+      const std::optional<std::string>& salt = std::nullopt) const;
 
  private:
+  Command GenerateAddHashFooter(
+      const std::string& image_path, const std::string& partition_name,
+      const std::optional<off_t>& partition_size_bytes,
+      const std::optional<std::string>& salt) const;
   std::string avbtool_path_;
   std::string algorithm_;
   std::string key_;
 };
+
+std::unique_ptr<Avb> GetDefaultAvb();
 
 fruit::Component<Avb> CuttlefishKeyAvbComponent();
 
