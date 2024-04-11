@@ -26,6 +26,7 @@
 
 #include <fruit/fruit.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
@@ -50,12 +51,17 @@ class Avb {
       const std::string& image_path, const std::string& partition_name,
       off_t partition_size_bytes,
       const std::optional<std::string>& salt = std::nullopt) const;
+  Result<void> WriteInfoImage(const std::string& image_path,
+                              const std::string& output_path) const;
 
  private:
   Command GenerateAddHashFooter(const std::string& image_path,
                                 const std::string& partition_name,
                                 off_t partition_size_bytes,
                                 const std::optional<std::string>& salt) const;
+  Command GenerateInfoImage(const std::string& image_path,
+                            const SharedFD& output_path) const;
+
   std::string avbtool_path_;
   std::string algorithm_;
   std::string key_;
