@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6373f1ce_7dd12047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-04-12T02:33:25Z",
+      "side": 1,
+      "message": "This is what is needed to boot with 4K kernel on page agnostic and with f2fs",
+      "revId": "d5afd20e5f0a4a8e58b35065dd420247b034d4a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
