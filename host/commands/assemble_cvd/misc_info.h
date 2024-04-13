@@ -32,5 +32,7 @@ std::string WriteMiscInfo(const MiscInfo& info);
 Result<MiscInfo> GetCombinedDynamicPartitions(const MiscInfo& vendor_info,
                                               const MiscInfo& system_info);
 void MergeInKeys(MiscInfo& target, const MiscInfo& source);
+void MergeMiscInfos(MiscInfo& output_info, const MiscInfo& system_info,
+                    const std::vector<std::string>& system_partitions);
 
 } // namespace cuttlefish

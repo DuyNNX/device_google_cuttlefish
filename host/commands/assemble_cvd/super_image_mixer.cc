@@ -22,6 +22,7 @@
 #include <memory>
 #include <string>
 #include <unordered_set>
+#include <vector>
 
 #include <android-base/strings.h>
 #include <android-base/logging.h>
@@ -93,6 +94,11 @@ bool IsTargetFilesBuildProp(const std::string& filename) {
   return android::base::EndsWith(filename, "build.prop");
 }
 
+std::string GetPartitionNameFromPath(const std::string& path) {
+  // "IMAGES/<name>.img" -> "<name>"
+  return path.substr(7, path.length() - 11);
+}
+
 Result<TargetFiles> GetTargetFiles(const std::string& vendor_zip_path,
                                    const std::string& system_zip_path) {
   auto result = TargetFiles{
@@ -125,8 +131,9 @@ Result<MiscInfo> CombineDynamicPartitionsInfo(TargetFiles& target_files) {
       GetCombinedDynamicPartitions(vendor_dp_info, system_dp_info));
 }
 
-Result<void> CombineMiscInfo(TargetFiles& target_files,
-                             const std::string& misc_output_path) {
+Result<void> CombineMiscInfo(
+    TargetFiles& target_files, const std::string& misc_output_path,
+    const std::vector<std::string>& system_partitions) {
   CF_EXPECTF(Contains(target_files.vendor_contents, kMiscInfoPath),
              "Vendor target files zip does not contain {}", kMiscInfoPath);
   CF_EXPECTF(Contains(target_files.system_contents, kMiscInfoPath),
@@ -142,6 +149,8 @@ Result<void> CombineMiscInfo(TargetFiles& target_files,
       CF_EXPECT(CombineDynamicPartitionsInfo(target_files));
   MergeInKeys(output_misc, combined_dp_info);
 
+  MergeMiscInfos(output_misc, system_misc, system_partitions);
+
   SharedFD misc_output_file = SharedFD::Creat(misc_output_path.c_str(), 0644);
   CF_EXPECT(misc_output_file->IsOpen(), "Failed to open output misc file: "
                                             << misc_output_file->StrError());
@@ -152,8 +161,8 @@ Result<void> CombineMiscInfo(TargetFiles& target_files,
   return {};
 }
 
-Result<void> ExtractTargetFiles(TargetFiles& target_files,
-                                const std::string& combined_output_path) {
+Result<std::vector<std::string>> ExtractTargetFiles(
+    TargetFiles& target_files, const std::string& combined_output_path) {
   for (const auto& name : target_files.vendor_contents) {
     if (!IsTargetFilesImage(name)) {
       continue;
@@ -178,6 +187,7 @@ Result<void> ExtractTargetFiles(TargetFiles& target_files,
         "Failed to extract " << name << " from the system target zip");
   }
 
+  std::vector<std::string> system_partitions;
   for (const auto& name : target_files.system_contents) {
     if (!IsTargetFilesImage(name)) {
       continue;
@@ -188,6 +198,7 @@ Result<void> ExtractTargetFiles(TargetFiles& target_files,
     CF_EXPECT(
         target_files.system_zip.ExtractFiles({name}, combined_output_path),
         "Failed to extract " << name << " from the system target zip");
+    system_partitions.emplace_back(GetPartitionNameFromPath(name));
   }
   for (const auto& name : target_files.system_contents) {
     if (!IsTargetFilesBuildProp(name)) {
@@ -201,7 +212,7 @@ Result<void> ExtractTargetFiles(TargetFiles& target_files,
         target_files.system_zip.ExtractFiles({name}, combined_output_path),
         "Failed to extract " << name << " from the default target zip");
   }
-  return {};
+  return std::move(system_partitions);
 }
 
 Result<void> CombineTargetZipFiles(const std::string& vendor_zip_path,
@@ -211,9 +222,10 @@ Result<void> CombineTargetZipFiles(const std::string& vendor_zip_path,
   CF_EXPECT(EnsureDirectoryExists(output_path + "/META"));
   auto target_files =
       CF_EXPECT(GetTargetFiles(vendor_zip_path, system_zip_path));
-  CF_EXPECT(ExtractTargetFiles(target_files, output_path));
+  const auto system_partitions =
+      CF_EXPECT(ExtractTargetFiles(target_files, output_path));
   const auto misc_output_path = output_path + "/" + kMiscInfoPath;
-  CF_EXPECT(CombineMiscInfo(target_files, misc_output_path));
+  CF_EXPECT(CombineMiscInfo(target_files, misc_output_path, system_partitions));
   return {};
 }
 

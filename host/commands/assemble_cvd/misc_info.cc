@@ -17,6 +17,7 @@
 
 #include <set>
 #include <string>
+#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
@@ -59,6 +60,27 @@ std::string GetPartitionList(const MiscInfo& vendor_info,
     system_list = system_info.find(key)->second;
   }
   return GetSetString(vendor_list, system_list);
+}
+
+std::vector<std::string> GeneratePartitionKeys(const std::string& name) {
+  std::vector<std::string> result;
+  result.emplace_back("avb_" + name);
+  result.emplace_back("avb_" + name + "_algorithm");
+  result.emplace_back("avb_" + name + "_key_path");
+  // TODO CJR: this could potentially cause conflicts depending on how the
+  //  vendor and system partitions are indexed in each build
+  // Need to test it out, maybe add the conflict resolving logic
+  result.emplace_back("avb_" + name + "_rollback_index_location");
+  result.emplace_back("avb_" + name + "_hashtree_enable");
+  result.emplace_back("avb_" + name + "_add_hashtree_footer_args");
+  result.emplace_back(name + "_disable_sparse");
+  result.emplace_back("building_" + name + "_image");
+  auto fs_type_key = name + "_fs_type";
+  if (name == "system") {
+    fs_type_key = "fs_type";
+  }
+  result.emplace_back(fs_type_key);
+  return result;
 }
 
 }  // namespace
@@ -156,6 +178,23 @@ Result<MiscInfo> GetCombinedDynamicPartitions(const MiscInfo& vendor_info,
 void MergeInKeys(MiscInfo& target, const MiscInfo& source) {
   for (const auto& key_val : source) {
     target[key_val.first] = key_val.second;
+  }
+}
+
+// TODO CJR: should I have this generate the final misc_info.txt as a return?
+void MergeMiscInfos(MiscInfo& output_info, const MiscInfo& system_info,
+                    const std::vector<std::string>& system_partitions) {
+  for (const auto& partition : system_partitions) {
+    for (const auto& key : GeneratePartitionKeys(partition)) {
+      if (Contains(system_info, key)) {
+        output_info[key] = system_info.find(key)->second;
+      }
+    }
+  }
+  for (const auto& key : {"ab_update", "default_system_dev_certificate"}) {
+    if (Contains(system_info, key)) {
+      output_info[key] = system_info.find(key)->second;
+    }
   }
 }
 
