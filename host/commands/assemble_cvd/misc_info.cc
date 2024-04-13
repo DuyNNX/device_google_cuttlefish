@@ -15,12 +15,10 @@
 
 #include "misc_info.h"
 
-#include <algorithm>
+#include <set>
 #include <string>
-#include <vector>
 
 #include <android-base/logging.h>
-#include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 
 #include "common/libs/utils/contains.h"
@@ -31,7 +29,37 @@ namespace {
 
 constexpr char kDynamicPartitions[] = "dynamic_partition_list";
 constexpr char kGoogleDynamicPartitions[] = "google_dynamic_partitions";
+constexpr char kSuperBlockDevices[] = "super_block_devices";
 constexpr char kSuperPartitionGroups[] = "super_partition_groups";
+constexpr char kUseDynamicPartitions[] = "use_dynamic_partitions";
+
+std::string GetSetString(const std::string& vendor, const std::string& system) {
+  auto vendor_parts = android::base::Tokenize(vendor, " ");
+  auto system_parts = android::base::Tokenize(system, " ");
+  // std::set keeps the elements ordered
+  std::set<std::string> together;
+  for (const auto& part : vendor_parts) {
+    together.insert(part);
+  }
+  for (const auto& part : system_parts) {
+    together.insert(part);
+  }
+  return android::base::Join(together, " ");
+}
+
+std::string GetPartitionList(const MiscInfo& vendor_info,
+                             const MiscInfo& system_info,
+                             const std::string& key) {
+  std::string vendor_list = "";
+  if (Contains(vendor_info, key)) {
+    vendor_list = vendor_info.find(key)->second;
+  }
+  std::string system_list = "";
+  if (Contains(system_info, key)) {
+    system_list = system_info.find(key)->second;
+  }
+  return GetSetString(vendor_list, system_list);
+}
 
 }  // namespace
 
@@ -69,65 +97,66 @@ std::string WriteMiscInfo(const MiscInfo& misc_info) {
   return out.str();
 }
 
-std::vector<std::string> SuperPartitionComponents(const MiscInfo& info) {
-  auto value_it = info.find(kDynamicPartitions);
-  if (value_it == info.end()) {
-    return {};
-  }
-  auto components = android::base::Split(value_it->second, " ");
-  for (auto& component : components) {
-    component = android::base::Trim(component);
-  }
-  components.erase(std::remove(components.begin(), components.end(), ""),
-                   components.end());
-  return components;
-}
-
-bool SetSuperPartitionComponents(const std::vector<std::string>& components,
-                                 MiscInfo* misc_info) {
-  auto super_partition_groups = misc_info->find(kSuperPartitionGroups);
-  if (super_partition_groups == misc_info->end()) {
-    LOG(ERROR) << "Failed to find super partition groups in misc_info";
-    return false;
-  }
-
-  // Remove all existing update groups in misc_info
-  auto update_groups =
-      android::base::Split(super_partition_groups->second, " ");
-  for (const auto& group_name : update_groups) {
-    auto partition_list = android::base::StringPrintf("super_%s_partition_list",
-                                                      group_name.c_str());
-    auto partition_size =
-        android::base::StringPrintf("super_%s_group_size", group_name.c_str());
-    for (const auto& key : {partition_list, partition_size}) {
-      auto it = misc_info->find(key);
-      if (it == misc_info->end()) {
-        LOG(ERROR) << "Failed to find " << key << " in misc_info";
-        return false;
-      }
-      misc_info->erase(it);
+// based on build/make/tools/releasetools/merge/merge_target_files.py
+Result<MiscInfo> GetCombinedDynamicPartitions(const MiscInfo& vendor_info,
+                                              const MiscInfo& system_info) {
+  CF_EXPECT(
+      Contains(vendor_info, kUseDynamicPartitions) &&
+          Contains(system_info, kUseDynamicPartitions) &&
+          vendor_info.find(kUseDynamicPartitions)->second == "true" &&
+          system_info.find(kUseDynamicPartitions)->second == "true",
+      "Both vendor and system builds must have use_dynamic_partitions=true");
+  MiscInfo result;
+  // copy where both files are equal
+  for (const auto& key_val : vendor_info) {
+    if (Contains(system_info, key_val.first) &&
+        key_val.second == system_info.find(key_val.first)->second) {
+      result[key_val.first] = key_val.second;
     }
   }
 
-  // For merged target-file, put all dynamic partitions under the
-  // google_dynamic_partitions update group.
-  // TODO(xunchang) use different update groups for system and vendor images.
-  (*misc_info)[kDynamicPartitions] = android::base::Join(components, " ");
-  (*misc_info)[kSuperPartitionGroups] = kGoogleDynamicPartitions;
-  std::string partitions_list_key = android::base::StringPrintf(
-      "super_%s_partition_list", kGoogleDynamicPartitions);
-  (*misc_info)[partitions_list_key] = android::base::Join(components, " ");
+  result[kDynamicPartitions] =
+      GetPartitionList(vendor_info, system_info, kDynamicPartitions);
 
-  // Use the entire super partition as the group size
-  std::string group_size_key = android::base::StringPrintf(
-      "super_%s_group_size", kGoogleDynamicPartitions);
-  auto super_size_it = misc_info->find("super_partition_size");
-  if (super_size_it == misc_info->end()) {
-    LOG(ERROR) << "Failed to find super partition size";
-    return false;
+  if (Contains(vendor_info, kSuperBlockDevices)) {
+    result[kSuperBlockDevices] = vendor_info.find(kSuperBlockDevices)->second;
+    for (const auto& block_device :
+         android::base::Tokenize(result[kSuperBlockDevices], " ")) {
+      const auto key = "super_" + block_device + "_device_size";
+      CF_EXPECT(Contains(vendor_info, key));
+      result[key] = vendor_info.find(key)->second;
+    }
   }
-  (*misc_info)[group_size_key] = super_size_it->second;
-  return true;
+
+  result[kSuperPartitionGroups] =
+      vendor_info.find(kSuperPartitionGroups)->second;
+  for (const auto& group :
+       android::base::Tokenize(result[kSuperPartitionGroups], " ")) {
+    const auto group_size_key = "super_" + group + "_group_size";
+    CF_EXPECT(Contains(vendor_info, group_size_key));
+    result[group_size_key] = vendor_info.find(group_size_key)->second;
+
+    const auto partition_list_key = "super_" + group + "_partition_list";
+    result[partition_list_key] =
+        GetPartitionList(vendor_info, system_info, partition_list_key);
+  }
+
+  // TODO(chadreynolds): add vabc_cow_version logic if we need to support older
+  // builds
+  for (const auto& key :
+       {"virtual_ab", "virtual_ab_retrofit", "lpmake", "super_metadata_device",
+        "super_partition_error_limit", "super_partition_size"}) {
+    if (Contains(vendor_info, key)) {
+      result[key] = vendor_info.find(key)->second;
+    }
+  }
+  return std::move(result);
+}
+
+void MergeInKeys(MiscInfo& target, const MiscInfo& source) {
+  for (const auto& key_val : source) {
+    target[key_val.first] = key_val.second;
+  }
 }
 
 } // namespace cuttlefish
