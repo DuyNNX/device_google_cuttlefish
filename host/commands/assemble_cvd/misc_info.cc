@@ -15,12 +15,17 @@
 
 #include "misc_info.h"
 
+#include <array>
+#include <memory>
 #include <set>
 #include <string>
+#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/result.h"
 
@@ -32,6 +37,8 @@ constexpr char kGoogleDynamicPartitions[] = "google_dynamic_partitions";
 constexpr char kSuperBlockDevices[] = "super_block_devices";
 constexpr char kSuperPartitionGroups[] = "super_partition_groups";
 constexpr char kUseDynamicPartitions[] = "use_dynamic_partitions";
+constexpr std::array kNonPartitionKeysToMerge = {
+    "ab_update", "default_system_dev_certificate"};
 
 std::string GetSetString(const std::string& vendor, const std::string& system) {
   auto vendor_parts = android::base::Tokenize(vendor, " ");
@@ -59,6 +66,27 @@ std::string GetPartitionList(const MiscInfo& vendor_info,
     system_list = system_info.find(key)->second;
   }
   return GetSetString(vendor_list, system_list);
+}
+
+std::vector<std::string> GeneratePartitionKeys(const std::string& name) {
+  std::vector<std::string> result;
+  result.emplace_back("avb_" + name);
+  result.emplace_back("avb_" + name + "_algorithm");
+  result.emplace_back("avb_" + name + "_key_path");
+  // TODO CJR: this could potentially cause conflicts depending on how the
+  //  vendor and system partitions are indexed in each build
+  // Need to test it out, maybe add the conflict resolving logic
+  result.emplace_back("avb_" + name + "_rollback_index_location");
+  result.emplace_back("avb_" + name + "_hashtree_enable");
+  result.emplace_back("avb_" + name + "_add_hashtree_footer_args");
+  result.emplace_back(name + "_disable_sparse");
+  result.emplace_back("building_" + name + "_image");
+  auto fs_type_key = name + "_fs_type";
+  if (name == "system") {
+    fs_type_key = "fs_type";
+  }
+  result.emplace_back(fs_type_key);
+  return result;
 }
 
 }  // namespace
@@ -89,12 +117,21 @@ Result<MiscInfo> ParseMiscInfo(const std::string& misc_info_contents) {
   return misc_info;
 }
 
-std::string WriteMiscInfo(const MiscInfo& misc_info) {
-  std::stringstream out;
+Result<void> WriteMiscInfo(const MiscInfo& misc_info,
+                           const std::string& output_path) {
+  std::stringstream file_content;
   for (const auto& entry : misc_info) {
-    out << entry.first << "=" << entry.second << "\n";
+    file_content << entry.first << "=" << entry.second << "\n";
   }
-  return out.str();
+
+  SharedFD output_file = SharedFD::Creat(output_path.c_str(), 0644);
+  CF_EXPECT(output_file->IsOpen(),
+            "Failed to open output misc file: " << output_file->StrError());
+
+  CF_EXPECT(
+      WriteAll(output_file, file_content.str()) >= 0,
+      "Failed to write output misc file contents: " << output_file->StrError());
+  return {};
 }
 
 // based on build/make/tools/releasetools/merge/merge_target_files.py
@@ -153,10 +190,28 @@ Result<MiscInfo> GetCombinedDynamicPartitions(const MiscInfo& vendor_info,
   return std::move(result);
 }
 
-void MergeInKeys(MiscInfo& target, const MiscInfo& source) {
-  for (const auto& key_val : source) {
-    target[key_val.first] = key_val.second;
+MiscInfo MergeMiscInfos(const MiscInfo& vendor_info,
+                        const MiscInfo& system_info,
+                        const MiscInfo& combined_dp_info,
+                        const std::vector<std::string>& system_partitions) {
+  // the combined misc info uses the vendor values as defaults
+  MiscInfo result = vendor_info;
+  for (const auto& partition : system_partitions) {
+    for (const auto& key : GeneratePartitionKeys(partition)) {
+      if (Contains(system_info, key)) {
+        result[key] = system_info.find(key)->second;
+      }
+    }
   }
+  for (const auto& key : kNonPartitionKeysToMerge) {
+    if (Contains(system_info, key)) {
+      result[key] = system_info.find(key)->second;
+    }
+  }
+  for (const auto& key_val : combined_dp_info) {
+    result[key_val.first] = key_val.second;
+  }
+  return std::move(result);
 }
 
 } // namespace cuttlefish
