@@ -16,6 +16,24 @@
       "message": "will submit on Monday.",
       "revId": "7b5468bedebf50d61166105197e16fde8a2e41ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "150f09d7_b492afae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966846
+      },
+      "writtenOn": "2024-04-15T14:37:39Z",
+      "side": 1,
+      "message": "Passed Pandora tests: https://android-build.corp.google.com/abtd/run/L12200030003140701/\n\nPassed 10 powerwash test runs with no flakiness: https://android-build.corp.google.com/abtd/run/L08400030003077588/",
+      "parentUuid": "e8dc9529_b5ded5ad",
+      "revId": "7b5468bedebf50d61166105197e16fde8a2e41ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
