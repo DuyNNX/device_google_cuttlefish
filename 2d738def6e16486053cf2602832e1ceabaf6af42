@@ -22,6 +22,30 @@
       },
       "revId": "2d738def6e16486053cf2602832e1ceabaf6af42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbdfc4e_919d0a8f",
+        "filename": "host/libs/config/adb/adb.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T16:11:36Z",
+      "side": 1,
+      "message": "Going to leave it as is for this CL. If that is preferable, would probably be best to remove `CuttlefishConfig::InstanceSpecific` from the dependency injection setup.",
+      "parentUuid": "45586d05_7b561035",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 74
+      },
+      "revId": "2d738def6e16486053cf2602832e1ceabaf6af42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
