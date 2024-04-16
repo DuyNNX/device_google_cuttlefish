@@ -35,6 +35,12 @@
 
 DEFINE_string(addresses, "", "Comma-separated list of addresses to "
                              "'adb connect' to");
+DEFINE_uint32(events_fd, -1,
+              "A file descriptor. If set, adb_connector will listen for start "
+              "events as a hint to reduce adb connect delay.");
+DEFINE_uint32(start_event_id, -1,
+              "Kernel event id (cuttlefish::monitor::Event from "
+              "kernel_log_server.h) that we will listen for.");
 
 namespace cuttlefish {
 namespace {
@@ -61,6 +67,34 @@ int AdbConnectorMain(int argc, char* argv[]) {
   DefaultSubprocessLogging(argv);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   CHECK(!FLAGS_addresses.empty()) << "Must specify --addresses flag";
+
+  EventNotifier adbd_start_notifier;
+  if (FLAGS_events_fd != -1) {
+    auto events = SharedFD::Dup(FLAGS_events_fd);
+    close(FLAGS_events_fd);
+
+    // DO NOT SUBMIT: This won't work because the events_fd doesn't receive an
+    // adbd started event on restore. Need another notification mechanism, or
+    // need to artifically produce that event.
+    CHECK(FLAGS_start_event_id != -1)
+        << "start_event_id is required if events_fd is provided";
+    const monitor::Event start_event =
+        static_cast<monitor::Event>(FLAGS_start_event_id);
+    std::thread([&]() {
+      for (;;) {
+        std::optional<monitor::ReadEventResult> received_event =
+            monitor::ReadEvent(events);
+        if (!received_event) {
+          LOG(ERROR) << "Failed to read a event";
+          break;
+        }
+        if (received_event->event != start_event) {
+          continue;
+        }
+        adbd_start_notifier.Notify();
+      }
+    }).detach();
+  }
 
   for (const auto& address : ParseAddressList(FLAGS_addresses)) {
     LaunchConnectionMaintainerThread(address);
