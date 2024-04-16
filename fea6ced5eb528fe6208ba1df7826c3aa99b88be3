@@ -166,6 +166,30 @@
       },
       "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b166e0_15e6c916",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-16T22:17:26Z",
+      "side": 1,
+      "message": "`powerwash_cvd` [re-execs itself](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl.cpp;l\u003d412;drc\u003d05e0ed3819dbf4bdd06cb7f6ba879de8f096f3d4), bypassing `assemble_cvd`. This does lead to some questionable behavior that `launcher.log` is a [composite of `assemble_cvd`\u0027s log and only the most recent `run_cvd` run](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d211;drc\u003d20895e84134be01f7ee787012c11de1ae68aac7f).",
+      "parentUuid": "4951fc81_cc8c6113",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
