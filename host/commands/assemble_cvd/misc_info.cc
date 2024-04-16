@@ -31,10 +31,15 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/result.h"
+#include "host/libs/avb/avb.h"
+#include "host/libs/config/known_paths.h"
 
 namespace cuttlefish {
 namespace {
 
+constexpr char kAvbVbmetaAlgorithm[] = "avb_vbmeta_algorithm";
+constexpr char kAvbVbmetaArgs[] = "avb_vbmeta_args";
+constexpr char kAvbVbmetaKeyPath[] = "avb_vbmeta_key_path";
 constexpr char kDynamicPartitions[] = "dynamic_partition_list";
 constexpr char kGoogleDynamicPartitions[] = "google_dynamic_partitions";
 constexpr char kRollbackIndexSuffix[] = "_rollback_index_location";
@@ -43,6 +48,15 @@ constexpr char kSuperPartitionGroups[] = "super_partition_groups";
 constexpr char kUseDynamicPartitions[] = "use_dynamic_partitions";
 constexpr std::array kNonPartitionKeysToMerge = {
     "ab_update", "default_system_dev_certificate"};
+constexpr std::array kVbmetaPartitions = {"boot",
+                                          "init_boot",
+                                          "odm",
+                                          "odm_dlkm",
+                                          "vbmeta_system",
+                                          "vbmeta_system_dlkm",
+                                          "vbmeta_vendor_dlkm",
+                                          "vendor",
+                                          "vendor_boot"};
 
 Result<std::string> GetExpected(const MiscInfo& misc_info,
                                 const std::string& key) {
@@ -105,6 +119,30 @@ Result<int> ResolveRollbackIndexConflicts(
     ++index;
   }
   return index;
+}
+
+Result<std::string> GetKeyPath(const std::string& algorithm) {
+  std::string result;
+  if (algorithm == "SHA256_RSA4096") {
+    result = TestKeyRsa4096();
+  } else if (algorithm == "SHA256_RSA2048") {
+    result = TestKeyRsa2048();
+  } else {
+    return CF_ERR("Unexpected algorithm.  No key available.");
+  }
+  return result;
+}
+
+Result<std::string> GetPubKeyPath(const std::string& algorithm) {
+  std::string result;
+  if (algorithm == "SHA256_RSA4096") {
+    result = TestPubKeyRsa4096();
+  } else if (algorithm == "SHA256_RSA2048") {
+    result = TestPubKeyRsa2048();
+  } else {
+    return CF_ERR("Unexpected algorithm.  No key available.");
+  }
+  return result;
 }
 
 }  // namespace
@@ -241,6 +279,48 @@ Result<MiscInfo> MergeMiscInfos(
     result[key_val.first] = key_val.second;
   }
   return std::move(result);
+}
+
+Result<VbmetaArgs> GetVbmetaArgs(const MiscInfo& misc_info,
+                                 const std::string& image_path) {
+  // The key path should exist, but the paths are for the build system, so we
+  // use algorithm to get the relevant path from the host artifacts directory
+  CF_EXPECT(Contains(misc_info, kAvbVbmetaKeyPath));
+  CF_EXPECT(Contains(misc_info, kAvbVbmetaAlgorithm));
+  auto result = VbmetaArgs{
+      .algorithm = misc_info.find(kAvbVbmetaAlgorithm)->second,
+      .key_path =
+          CF_EXPECT(GetKeyPath(misc_info.find(kAvbVbmetaAlgorithm)->second)),
+  };
+  // must split and add --<flag> <arg> arguments(non-equals format) separately
+  // due to how Command.AddParameter quotes each argument
+  if (Contains(misc_info, kAvbVbmetaArgs)) {
+    for (const auto& arg :
+         android::base::Tokenize(misc_info.find(kAvbVbmetaArgs)->second, " ")) {
+      result.extra_arguments.emplace_back(arg);
+    }
+  }
+
+  for (const std::string& partition : kVbmetaPartitions) {
+    // like above, if key path exists it is a build system path
+    if (Contains(misc_info, "avb_" + partition + "_key_path")) {
+      const std::string algorithm_key = "avb_" + partition + "_algorithm";
+      const std::string rollback_index_key =
+          "avb_" + partition + "_rollback_index_location";
+      CF_EXPECT(Contains(misc_info, algorithm_key));
+      CF_EXPECT(Contains(misc_info, rollback_index_key));
+      result.chained_partitions.emplace_back(ChainPartition{
+          .name = partition,
+          .rollback_index = misc_info.find(rollback_index_key)->second,
+          .key_path =
+              CF_EXPECT(GetPubKeyPath(misc_info.find(algorithm_key)->second)),
+      });
+    } else {
+      result.included_partitions.emplace_back(image_path + "/IMAGES/" +
+                                              partition + ".img");
+    }
+  }
+  return result;
 }
 
 } // namespace cuttlefish
