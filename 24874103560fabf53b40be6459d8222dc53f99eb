@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad271cc_1a4eae87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T00:42:53Z",
+      "side": 1,
+      "message": "This only seems to cause a problem in practice for `powerwash_cvd`. `adb reboot` was also incorrectly passing `--restore` to the proxy process, but adb connections seem to work anyways and I don\u0027t know why.",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "24874103560fabf53b40be6459d8222dc53f99eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
