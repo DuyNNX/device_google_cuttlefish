@@ -142,6 +142,30 @@
       },
       "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4951fc81_cc8c6113",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-16T22:14:28Z",
+      "side": 1,
+      "message": "That is because powerwash re-uses the config that\u0027s already been created -\u003e assemble_cvd path is not hit when doing a powerwash.\n\nInit file system and create config https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d569?q\u003dassemble_cvd\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain\n\nPowerwash Main: get config.\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/powerwash_cvd/powerwash_cvd.cc;l\u003d46?q\u003dpowerwash\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain:device%2Fgoogle%2Fcuttlefish%2Fhost%2F\n\nSince it re-uses the config, it does not re-create those logs, and as such they are preserved.",
+      "parentUuid": "21568c18_abc884ff",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
