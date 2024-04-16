@@ -16,6 +16,24 @@
       "message": "Adding an explicit powerwash after restore and a powerwash before snapshot tests.\n\nThis CL will fail without the patch in aosp/3042315 merging.",
       "revId": "1491f4362a278ec6f116c1b42d8d5d24c0b09b11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c52a38_fb44dc6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-16T19:52:24Z",
+      "side": 1,
+      "message": "Run without the patch (fail): https://android-build.corp.google.com/builds/abtd/run/L80600030003161810\n\nRun with the patch: https://android-build.corp.google.com/builds/abtd/run/L34300030003160919",
+      "parentUuid": "0ac549ef_54ab8a47",
+      "revId": "1491f4362a278ec6f116c1b42d8d5d24c0b09b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
