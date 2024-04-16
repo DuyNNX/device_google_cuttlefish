@@ -76,7 +76,9 @@ class AdbHelper {
 
 class AdbConnector : public CommandSource {
  public:
-  INJECT(AdbConnector(const AdbHelper& helper)) : helper_(helper) {}
+  INJECT(AdbConnector(const AdbHelper& helper,
+                      KernelLogPipeProvider& log_pipe_provider))
+      : helper_(helper), log_pipe_provider_(log_pipe_provider) {}
 
   // CommandSource
   Result<std::vector<MonitorCommand>> Commands() override {
@@ -100,6 +102,10 @@ class AdbConnector : public CommandSource {
     address_arg.pop_back();
     adb_connector.AddParameter(address_arg);
 
+    adb_connector.AddParameter("--events_fd=", kernel_log_pipe_);
+    adb_connector.AddParameter("--start_event_id=",
+                               monitor::Event::AdbdStarted);
+
     std::vector<MonitorCommand> commands;
     commands.emplace_back(std::move(adb_connector));
     return commands;
@@ -112,10 +118,18 @@ class AdbConnector : public CommandSource {
   }
 
  private:
-  std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
-  Result<void> ResultSetup() override { return {}; }
+  std::unordered_set<SetupFeature*> Dependencies() const override {
+    return {static_cast<SetupFeature*>(&log_pipe_provider_)};
+  }
+
+  Result<void> ResultSetup() override {
+    kernel_log_pipe_ = log_pipe_provider_.KernelLogPipe();
+    return {};
+  }
 
   const AdbHelper& helper_;
+  KernelLogPipeProvider& log_pipe_provider_;
+  SharedFD kernel_log_pipe_;
 };
 
 class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
@@ -226,8 +240,9 @@ LaunchAdbComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, AdbConnector>()
       .addMultibinding<CommandSource, SocketVsockProxy>()
-      .addMultibinding<SetupFeature, AdbConnector>()
+      .addMultibinding<KernelLogPipeConsumer, AdbConnector>()
       .addMultibinding<KernelLogPipeConsumer, SocketVsockProxy>()
+      .addMultibinding<SetupFeature, AdbConnector>()
       .addMultibinding<SetupFeature, SocketVsockProxy>();
 }
 

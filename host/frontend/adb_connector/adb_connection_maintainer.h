@@ -15,10 +15,40 @@
  */
 #pragma once
 
+#include <condition_variable>
+#include <mutex>
 #include <string>
 
 namespace cuttlefish {
 
-[[noreturn]] void EstablishAndMaintainConnection(const std::string& address);
+class EventNotifier {
+ public:
+  EventNotifier() : active_(false) {}
+
+  void Notify() {
+    auto lk = std::unique_lock(mutex_);
+    if (!active_) {
+      active_ = true;
+      cv_.notify_one();
+    }
+  }
+
+  // Waits until a notification is received or `timeout_seconds` seconds have
+  // passed.
+  void Wait(int timeout_seconds) {
+    auto time = std::chrono::system_clock::now() +
+                std::chrono::seconds(timeout_seconds);
+    auto lk = std::unique_lock(mutex_);
+    cv_.wait_until(lk, time, [&]() { return active_; });
+  }
+
+ private:
+  std::mutex mutex_;
+  std::condition_variable cv_;
+  bool active_;
+};
+
+[[noreturn]] void EstablishAndMaintainConnection(
+    const std::string& address, EventNotifier& adbd_start_notifier);
 
 }  // namespace cuttlefish
