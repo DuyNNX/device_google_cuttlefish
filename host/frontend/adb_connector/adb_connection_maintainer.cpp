@@ -183,10 +183,11 @@ bool WaitForAdbAuthorization(const std::string& address) {
 // seconds is much larger than seems necessary so we should be more than okay.
 static constexpr int kAdbCommandGapTime = 5;
 
-void EstablishConnection(const std::string& address) {
+void EstablishConnection(const std::string& address,
+                         EventNotifier& adbd_start_notifier) {
   LOG(DEBUG) << "Attempting to connect to device with address " << address;
   while (!AdbConnect(address)) {
-    sleep(kAdbCommandGapTime);
+    adbd_start_notifier.Wait(kAdbCommandGapTime);
   }
   LOG(DEBUG) << "adb connect message for " << address << " successfully sent";
   sleep(kAdbCommandGapTime);
@@ -234,9 +235,10 @@ void WaitForAdbDisconnection(const std::string& address) {
 
 }  // namespace
 
-[[noreturn]] void EstablishAndMaintainConnection(const std::string& address) {
+[[noreturn]] void EstablishAndMaintainConnection(
+    const std::string& address, EventNotifier& adbd_start_notifier) {
   while (true) {
-    EstablishConnection(address);
+    EstablishConnection(address, adbd_start_notifier);
     WaitForAdbDisconnection(address);
   }
 }
