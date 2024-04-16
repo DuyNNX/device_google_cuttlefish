@@ -190,6 +190,30 @@
       },
       "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6824b313_12234e56",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-16T22:18:02Z",
+      "side": 1,
+      "message": "Meant to say: \"`powerwash_cvd` causes `run_cvd` to re-`exec` itself\"",
+      "parentUuid": "53b166e0_15e6c916",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
