@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45586d05_7b561035",
+        "filename": "host/libs/config/adb/adb.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-16T15:51:30Z",
+      "side": 1,
+      "message": "nit: this could be removed and then a line can be added in the function\n`instance_ \u003d config-\u003eForDefaultInstance();`.\n\nNo strong opinions on it however.",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 74
+      },
+      "revId": "2d738def6e16486053cf2602832e1ceabaf6af42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
