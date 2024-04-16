@@ -16,6 +16,24 @@
       "message": "CreateLegacySymlinks creates symlinks for more than just the log files. maybe we can have it force override existing symlinks instead of skipping it entirely? we don\u0027t care about preserving the symlinks, only the actual log files",
       "revId": "007f92be14f32b40c816f5aa0ddaee2723626bb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6eff353_e50b8536",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-16T21:43:18Z",
+      "side": 1,
+      "message": "Done - deleting symlinks if they already exist",
+      "parentUuid": "ea1d5066_5ab39856",
+      "revId": "007f92be14f32b40c816f5aa0ddaee2723626bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
