@@ -244,6 +244,13 @@ Result<std::set<std::string>> PreservingOnResume(
   preserving.insert("vbmeta.img");
   preserving.insert("oemlock_secure");
   preserving.insert("oemlock_insecure");
+  preserving.insert("kernel.log");
+  preserving.insert("launcher.log");
+  preserving.insert("logcat");
+  preserving.insert("modem_simulator.log");
+  preserving.insert("crosvm_openwrt.log");
+  preserving.insert("crosvm_openwrt_boot.log");
+  preserving.insert("metrics.log");
   for (int i = 0; i < modem_simulator_count; i++) {
     std::stringstream ss;
     ss << "iccprofile_for_sim" << i << ".xml";
@@ -395,7 +402,10 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
       CF_EXPECT(EnsureDirectoryExists(vsock_dir, default_mode, default_group));
 
       // TODO(schuffelen): Move this code somewhere better
-      CF_EXPECT(CreateLegacySymlinks(instance, environment));
+      // Do not try to create symlinks if restoring. Those are preserved.
+      if (snapshot_path.empty()) {
+        CF_EXPECT(CreateLegacySymlinks(instance, environment));
+      }
     }
     CF_EXPECT(SaveConfig(config), "Failed to initialize configuration");
   }
