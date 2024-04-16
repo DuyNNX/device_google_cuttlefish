@@ -94,6 +94,30 @@
       },
       "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7327a6_90b6c936",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-16T22:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108e0456_c04680b5",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
