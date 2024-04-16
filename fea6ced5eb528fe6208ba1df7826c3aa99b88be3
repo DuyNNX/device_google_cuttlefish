@@ -214,6 +214,30 @@
       },
       "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78559931_4b0ba91b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T22:42:31Z",
+      "side": 1,
+      "message": "Thanks that explains it.\n\n\u003e This does lead to some questionable behavior that launcher.log is a composite of assemble_cvd\u0027s log and only the most recent run_cvd run.\n\nAt least on my machine, `powerwash_cvd` continues to append to launcher.log, so it contains the original `assemble_cvd` output, the first boot output, and also the powerwash boot output.",
+      "parentUuid": "6824b313_12234e56",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "fea6ced5eb528fe6208ba1df7826c3aa99b88be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
