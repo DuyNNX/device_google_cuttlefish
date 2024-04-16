@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac549ef_54ab8a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-16T19:50:19Z",
+      "side": 1,
+      "message": "Adding an explicit powerwash after restore and a powerwash before snapshot tests.\n\nThis CL will fail without the patch in aosp/3042315 merging.",
+      "revId": "1491f4362a278ec6f116c1b42d8d5d24c0b09b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
