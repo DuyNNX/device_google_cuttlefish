@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d8fb7c_4eabfb6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T19:59:17Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "ecd110a4a457c662a4880692d9eb3b5786cbb555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed801419_8e2cf159",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T19:59:17Z",
+      "side": 1,
+      "message": "nit: i\u0027d lean toward deleting this comment. maybe have a comment on the class that explains why using the *Handler classes directly is OK",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "revId": "ecd110a4a457c662a4880692d9eb3b5786cbb555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d13c431_96a3c6c8",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T19:59:17Z",
+      "side": 1,
+      "message": "why do we catch and log this exception? if you let the exception propagate, it should show as the reason for the test failure, right? that\u0027s what i did in `testSnapshotReboot` and it seems to work. i might not know about some edge case though",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "ecd110a4a457c662a4880692d9eb3b5786cbb555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc649c8_95c93c47",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-16T19:59:17Z",
+      "side": 1,
+      "message": "before",
+      "range": {
+        "startLine": 155,
+        "startChar": 30,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "ecd110a4a457c662a4880692d9eb3b5786cbb555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
