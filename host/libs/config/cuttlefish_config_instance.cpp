@@ -816,6 +816,15 @@ void CuttlefishConfig::MutableInstanceSpecific::set_enable_bootanimation(
   (*Dictionary())[kEnableBootAnimation] = enable_bootanimation;
 }
 
+static constexpr char kEnableUsbPassthrough[] = "enable_usb_passthrough";
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_usb_passthrough(
+    bool enable) {
+  (*Dictionary())[kEnableUsbPassthrough] = enable;
+}
+bool CuttlefishConfig::InstanceSpecific::enable_usb_passthrough() const {
+  return (*Dictionary())[kEnableUsbPassthrough].asBool();
+}
+
 static constexpr char kExtraBootconfigArgsInstanced[] = "extra_bootconfig_args";
 std::vector<std::string>
 CuttlefishConfig::InstanceSpecific::extra_bootconfig_args() const {
