@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471ab50c_e3fdbe8f",
+        "filename": "host/libs/config/config_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-04-17T22:07:04Z",
+      "side": 1,
+      "message": "Use [Contains](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/contains.h;l\u003d116) instead (line 116 too).",
+      "revId": "f68054a88595d8413f8e201afee2c66fec0c30e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
