@@ -46,6 +46,30 @@
       },
       "revId": "5cce40192d2ed0d6a3169b8051317eb9dce780e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3407736a_ff933aab",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-17T23:56:51Z",
+      "side": 1,
+      "message": "i looked into the perfetto trace for a run and `testSnapshot` is taking 1m 18s. we only loop for the restore step though\n\n* snapshot 12s\n* reboot 55s\n* restore 9.5s\n\n12s + 55s + (9.5s * 10) \u003d 2m 42s\n\nso i expect it to be OK",
+      "parentUuid": "a646508c_1eb1ed08",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "5cce40192d2ed0d6a3169b8051317eb9dce780e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
