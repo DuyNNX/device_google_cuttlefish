@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23c9d99_8be8c5b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-17T22:21:07Z",
+      "side": 1,
+      "message": "i think we are going to use a new test config to run SnapshotTest in presubmit instead of adding it to TEST_MAPPING",
+      "revId": "673fa9bd7b841ecacf1c2fbd72d2c5df9a11a999",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
