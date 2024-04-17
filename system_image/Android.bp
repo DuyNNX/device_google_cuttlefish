@@ -220,6 +220,7 @@ android_system_image {
         "hiddenapi-package-whitelist.xml",
         "hidl_lazy_cb_test_server",
         "hidl_lazy_test_server",
+        "hosts",
         "hwservicemanager",
         "idlcli",
         "idmap2",
