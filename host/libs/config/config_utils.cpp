@@ -113,18 +113,26 @@ std::string HostBinaryDir() {
 
 bool UseQemu8() {
   const std::string target_prod_str = StringFromEnv("TARGET_PRODUCT", "");
-  if (HostArch() == Arch::X86_64 &&
-      target_prod_str.find("arm") == std::string::npos) {
+  if (target_prod_str.find("arm") == std::string::npos) {
     return true;
   }
-
   return false;
 }
 
 std::string DefaultQemuBinaryDir() {
+  // DO NOT SUBMIT: Validating test harness behavior.
+  LOG(INFO) << "DefaultQemuBinaryDir: TARGET_PRODUCT: " << StringFromEnv("TARGET_PRODUCT", "");
   if (UseQemu8()) {
-    return HostBinaryDir();
+    const std::string target_prod_str = StringFromEnv("TARGET_PRODUCT", "");
+    if (target_prod_str.find("riscv64") == std::string::npos) {
+      LOG(INFO) << "Using standard binary location.";
+      // DO NOT SUBMIT: This is incorrect, just added for testing.
+      return HostBinaryDir() + "/qemu";
+    }
+    LOG(INFO) << "Using host-tool QEMU binary location.";
+    return HostBinaryDir() + "/qemu";
   }
+  LOG(INFO) << "Using /usr/bin.";
   return "/usr/bin";
 }
 
