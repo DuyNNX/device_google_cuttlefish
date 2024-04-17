@@ -113,8 +113,7 @@ std::string HostBinaryDir() {
 
 bool UseQemu8() {
   const std::string target_prod_str = StringFromEnv("TARGET_PRODUCT", "");
-  if (HostArch() == Arch::X86_64 &&
-      target_prod_str.find("arm") == std::string::npos) {
+  if (target_prod_str.find("arm") == std::string::npos) {
     return true;
   }
 
