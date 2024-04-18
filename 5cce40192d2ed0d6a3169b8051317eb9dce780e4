@@ -70,6 +70,30 @@
       },
       "revId": "5cce40192d2ed0d6a3169b8051317eb9dce780e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62249ea2_b3b3c011",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-18T20:10:27Z",
+      "side": 1,
+      "message": "it failed in an unusual way. starting another attempt http://android-build/abtd/run/L41900030003216260/ while i debug it",
+      "parentUuid": "3407736a_ff933aab",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "5cce40192d2ed0d6a3169b8051317eb9dce780e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
