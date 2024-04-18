@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf17eca_2425fd92",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-18T21:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392806a7_71ff9068",
+      "range": {
+        "startLine": 438,
+        "startChar": 11,
+        "endLine": 438,
+        "endChar": 33
+      },
+      "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28f10260_0bcb60f2",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-04-18T20:41:40Z",
       "side": 1,
       "message": "can you add a check here",
+      "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8dc355_76e2edd1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-18T21:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f10260_0bcb60f2",
       "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
