@@ -39,6 +39,7 @@ namespace {
 
 enum class RenderingMode {
   kNone,
+  kContextTypes,
   kGuestSwiftShader,
   kGfxstream,
   kGfxstreamGuestAngle,
@@ -62,6 +63,9 @@ Result<RenderingMode> GetRenderingMode(const std::string& mode) {
   }
   if (mode == std::string(kGpuModeGuestSwiftshader)) {
     return RenderingMode::kGuestSwiftShader;
+  }
+  if (mode == std::string(kGpuModeContextTypes)) {
+    return RenderingMode::kContextTypes;
   }
   if (mode == std::string(kGpuModeNone)) {
     return RenderingMode::kNone;
@@ -232,6 +236,7 @@ Result<std::string> SelectGpuMode(
     const GuestConfig& guest_config,
     const gfxstream::proto::GraphicsAvailability& graphics_availability) {
   if (gpu_mode_arg != kGpuModeAuto && gpu_mode_arg != kGpuModeDrmVirgl &&
+      gpu_mode_arg != kGpuModeContextTypes &&
       gpu_mode_arg != kGpuModeGfxstream &&
       gpu_mode_arg != kGpuModeGfxstreamGuestAngle &&
       gpu_mode_arg != kGpuModeGfxstreamGuestAngleHostSwiftShader &&

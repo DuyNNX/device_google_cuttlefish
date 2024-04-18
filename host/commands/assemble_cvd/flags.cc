@@ -155,6 +155,15 @@ DEFINE_vec(
     "be a semicolon separated list of \"<feature name>:[enabled|disabled]\""
     "pairs.");
 
+DEFINE_vec(gpu_context_types, CF_DEFAULTS_GPU_CONTEXT_TYPES,
+           "A colon separated list of virtio-gpu context types."
+           " For example \"--gpu_context_types=cross_domain:gfxstream\"");
+
+DEFINE_vec(
+    vulkan_driver, CF_DEFAULTS_VULKAN_DRIVER,
+    "Vulkan driver to use with Cuttlefish.  Android VMs require specifying "
+    "this at boot time.  For example \"--vulkan driver=ranchu\"");
+
 DEFINE_vec(use_allocd, CF_DEFAULTS_USE_ALLOCD?"true":"false",
             "Acquire static resources from the resource allocator daemon.");
 DEFINE_vec(
@@ -899,6 +908,9 @@ Result<void> CheckSnapshotCompatible(
 
 } // namespace
 
+static std::unordered_set<std::string> kSupportedGpuContexts{
+    "gfxstream-vulkan", "gfxstream-composer", "cross-domain", "magma"};
+
 Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     const std::string& root_dir,
     const std::vector<GuestConfig>& guest_configs,
@@ -1124,6 +1136,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       CF_EXPECT(GET_FLAG_STR_VALUE(gpu_vhost_user_mode));
   std::vector<std::string> gpu_renderer_features_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(gpu_renderer_features));
+  std::vector<std::string> gpu_context_types_vec =
+      CF_EXPECT(GET_FLAG_STR_VALUE(gpu_context_types));
+  std::vector<std::string> vulkan_driver_vec =
+      CF_EXPECT(GET_FLAG_STR_VALUE(vulkan_driver));
 
   std::vector<std::string> gpu_capture_binary_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(gpu_capture_binary));
@@ -1549,6 +1565,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     }
 
     instance.set_enable_gpu_udmabuf(enable_gpu_udmabuf_vec[instance_index]);
+    auto requested_types =
+        android::base::Split(gpu_context_types_vec[instance_index], ":");
+    for (const std::string& requested : requested_types) {
+      CF_EXPECT(kSupportedGpuContexts.count(requested) == 1,
+                "unsupported context type: " + requested);
+    }
+
+    instance.set_gpu_context_types(gpu_context_types_vec[instance_index]);
+    instance.set_vulkan_driver(vulkan_driver_vec[instance_index]);
 
     // 1. Keep original code order SetCommandLineOptionWithMode("enable_sandbox")
     // then set_enable_sandbox later.
