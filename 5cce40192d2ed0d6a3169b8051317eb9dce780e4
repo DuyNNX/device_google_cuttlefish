@@ -118,6 +118,30 @@
       },
       "revId": "5cce40192d2ed0d6a3169b8051317eb9dce780e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8924bd32_69ac3d22",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-18T21:50:56Z",
+      "side": 1,
+      "message": "the rerun didn\u0027t hit that bug and only took 10minutes surprisingly http://screen/6G79ftVa7U5DNy8",
+      "parentUuid": "06f7cb84_e0d61d8a",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "5cce40192d2ed0d6a3169b8051317eb9dce780e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
