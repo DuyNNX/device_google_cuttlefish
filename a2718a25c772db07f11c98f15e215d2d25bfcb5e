@@ -16,6 +16,63 @@
       "message": "Thank you for making this change!",
       "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141f7d3d_6e63631d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-18T20:41:40Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392806a7_71ff9068",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-18T20:41:40Z",
+      "side": 1,
+      "message": "bikeshedding: maybe `enable_usb`?",
+      "range": {
+        "startLine": 438,
+        "startChar": 11,
+        "endLine": 438,
+        "endChar": 33
+      },
+      "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f10260_0bcb60f2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-18T20:41:40Z",
+      "side": 1,
+      "message": "can you add a check here",
+      "revId": "a2718a25c772db07f11c98f15e215d2d25bfcb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
