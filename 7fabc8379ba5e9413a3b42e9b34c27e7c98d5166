@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2741edc3_1315be57",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-19T00:02:15Z",
+      "side": 1,
+      "message": "This should be added to the [`kBoolFlags`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/start/main.cc;l\u003d241;drc\u003d05e0ed3819dbf4bdd06cb7f6ba879de8f096f3d4) list.\n\nDue to implementation details of `DEFINE_vec` / `GET_FLAG_BOOL_VALUE` and `cvd_internal_starts`\u0027s [`flag_forwarder.cc`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/start/flag_forwarder.cc;drc\u003d1d5b381dfcf836f35980e3774cfe674be13c5742), boolean flags need to be listed here to preserve the `launch_cvd --flag value` syntax. Otherwise only `launch_cvd --flag\u003dvalue` works.",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 61
+      },
+      "revId": "7fabc8379ba5e9413a3b42e9b34c27e7c98d5166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5935bd6c_fabbaa93",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-19T00:02:15Z",
+      "side": 1,
+      "message": "`DEFINE_vec` means that it\u0027s possible to pass values like `false,false` for a two-instance group.\n\nThough the `enable_virtiofs` check above has the same problem. Not sure that multi-device snapshots are supported anyway.",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 896,
+        "endChar": 35
+      },
+      "revId": "7fabc8379ba5e9413a3b42e9b34c27e7c98d5166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
