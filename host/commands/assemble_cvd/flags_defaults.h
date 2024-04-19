@@ -145,6 +145,7 @@
 #define CF_DEFAULTS_GPU_CONTEXT_TYPES \
   "gfxstream-vulkan:cross-domain:gfxstream-composer"
 #define CF_DEFAULTS_VULKAN_DRIVER "ranchu"
+#define CF_DEFAULTS_FRAME_SOCKET_PATH "default"
 #define CF_DEFAULTS_ENABLE_GPU_UDMABUF false
 #define CF_DEFAULTS_ENABLE_GPU_VHOST_USER false
 #define CF_DEFAULTS_DISPLAY0 CF_DEFAULTS_DYNAMIC_STRING
