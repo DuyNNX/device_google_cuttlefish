@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "699802f8_3ac0a725",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-19T17:06:38Z",
+      "side": 1,
+      "message": "TIL - thanks! done\n\nI tested with `launch_cvd --flag`, and that WAI. However, `launch_cvd --flag value` always sets the flag to `true`, even if `launch_cvd --flag false` is passed.\n\nNot sure if the intent was just for `--flag` to work or if `--flag value` should also work, but if it\u0027s the latter, then there\u0027s a bug there.",
+      "parentUuid": "2741edc3_1315be57",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 61
+      },
+      "revId": "7fabc8379ba5e9413a3b42e9b34c27e7c98d5166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5935bd6c_fabbaa93",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-19T00:02:15Z",
       "side": 1,
       "message": "`DEFINE_vec` means that it\u0027s possible to pass values like `false,false` for a two-instance group.\n\nThough the `enable_virtiofs` check above has the same problem. Not sure that multi-device snapshots are supported anyway.",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 896,
+        "endChar": 35
+      },
+      "revId": "7fabc8379ba5e9413a3b42e9b34c27e7c98d5166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec7a4c8_34b2893c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-19T17:06:38Z",
+      "side": 1,
+      "message": "Multi-device snapshots are not currently supported.\n\nWe could look to move those to the broader CF config as opposed to be instance specific, though I\u0027m not sure if there are users that use the same config and start instances with/without virtio-fs for ex.\n\nCould look to do it in a separate CL. WDYT?",
+      "parentUuid": "5935bd6c_fabbaa93",
       "range": {
         "startLine": 893,
         "startChar": 2,
