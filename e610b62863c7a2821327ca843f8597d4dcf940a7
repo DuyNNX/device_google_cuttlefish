@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8310769f_181ae25a",
+        "filename": "host/commands/assemble_cvd/disk/generate_persistent_vbmeta.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-19T23:29:50Z",
+      "side": 1,
+      "message": "Not part of this CL, but could `GetDefaultAvb` return a `Avb` rather than a `std::unique_ptr\u003cAvb\u003e`? It looks like a moveable type.",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "e610b62863c7a2821327ca843f8597d4dcf940a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
