@@ -22,6 +22,30 @@
       },
       "revId": "e610b62863c7a2821327ca843f8597d4dcf940a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd07d3e6_9a48a24e",
+        "filename": "host/commands/assemble_cvd/disk/generate_persistent_vbmeta.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-04-19T23:36:25Z",
+      "side": 1,
+      "message": "Sure, there is some cleanup around this I want to do later on like b/335742241.  I\u0027ll add that onto my TODO list as well",
+      "parentUuid": "8310769f_181ae25a",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "e610b62863c7a2821327ca843f8597d4dcf940a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
