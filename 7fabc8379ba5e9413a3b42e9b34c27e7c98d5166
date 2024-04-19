@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5551b5a4_fcadf8af",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-19T23:44:18Z",
+      "side": 1,
+      "message": "That\u0027s intended behavior for gflags: https://gflags.github.io/gflags/#commandline\n\n`--flag value` doesn\u0027t exist for booleans.\n\nIt\u0027s kind of a gray area for multi-device runs, where `--flag true,false` should probably work but doesn\u0027t in our case.",
+      "parentUuid": "699802f8_3ac0a725",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 61
+      },
+      "revId": "7fabc8379ba5e9413a3b42e9b34c27e7c98d5166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5935bd6c_fabbaa93",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Multi-device snapshots are not currently supported.\n\nWe could look to move those to the broader CF config as opposed to be instance specific, though I\u0027m not sure if there are users that use the same config and start instances with/without virtio-fs for ex.\n\nCould look to do it in a separate CL. WDYT?",
       "parentUuid": "5935bd6c_fabbaa93",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 896,
+        "endChar": 35
+      },
+      "revId": "7fabc8379ba5e9413a3b42e9b34c27e7c98d5166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255dd890_979d4b9c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-19T23:44:18Z",
+      "side": 1,
+      "message": "In this case I\u0027m mostly concerned that `--num_instances\u003d2 --enable_usb\u003dfalse,false` will fail this assertion for a confusing reason. Can you please add an assertion somewhere that runs before this to fail when `instance_nums.size() \u003e 1`?",
+      "parentUuid": "dec7a4c8_34b2893c",
       "range": {
         "startLine": 893,
         "startChar": 2,
