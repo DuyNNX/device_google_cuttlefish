@@ -25,3 +25,12 @@ prebuilt_root_host {
         targets: ["chd_tools"],
     },
 }
+
+prebuilt_root_host {
+    name: "chd_force_debuggable",
+    src: "force_debuggable",
+    filename_from_src: true,
+    dist: {
+        targets: ["chd_tools"],
+    },
+}
