@@ -460,7 +460,7 @@ Result<std::string> ConfigureGpuSettings(
   }
 
   const std::string gpu_mode = CF_EXPECT(SelectGpuMode(
-      gpu_mode_arg, vm_manager, guest_config, graphics_availability));
+      "auto", vm_manager, guest_config, graphics_availability));
   const bool enable_gpu_vhost_user = CF_EXPECT(
       SelectGpuVhostUserMode(gpu_mode, gpu_vhost_user_mode_arg, vm_manager));
 
