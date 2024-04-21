@@ -143,6 +143,19 @@ Result<void> ServerLoopImpl::ResumeGuest() {
 }
 
 Result<void> ServerLoopImpl::HandleSuspend(ProcessMonitor& process_monitor) {
+  const auto adb_bin_path = SubtoolPath("adb");
+  std::vector<std::string> command_args_bt{
+      adb_bin_path, "shell cmd bluetooth_manager disable"};
+  std::vector<std::string> command_args_bt_wait{
+      adb_bin_path, "shell cmd bluetooth_manager wait-for-state:STATE_OFF"};
+  std::vector<std::string> command_args_wifi{adb_bin_path,
+                                             "shell cmd svc wifi disable"};
+  std::vector<std::string> command_args_uwb{adb_bin_path,
+                                            "shell cmd uwb disable-uwb"};
+  CF_EXPECT(Execute(command_args_bt, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_bt_wait, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_wifi, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_uwb, SubprocessOptions(), WEXITED));
   // right order: guest -> host
   LOG(DEBUG) << "Suspending the guest..";
   CF_EXPECT(SuspendGuest());
