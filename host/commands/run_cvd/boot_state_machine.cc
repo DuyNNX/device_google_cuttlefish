@@ -21,6 +21,7 @@
 #include <memory>
 #include <thread>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
@@ -88,6 +89,29 @@ Result<SharedFD> DaemonizeLauncher(const CuttlefishConfig& config) {
       }
       exit_code = RunnerExitCodes::kSuccess;
       LOG(INFO) << "Virtual device restored successfully";
+      auto SubtoolPath = [](const std::string& subtool_name) {
+        auto my_own_dir = android::base::GetExecutableDirectory();
+        std::stringstream subtool_path_stream;
+        subtool_path_stream << my_own_dir << "/" << subtool_name;
+        auto subtool_path = subtool_path_stream.str();
+        if (my_own_dir.empty() || !FileExists(subtool_path)) {
+          return HostBinaryPath(subtool_name);
+        }
+        return subtool_path;
+      };
+
+      const auto adb_bin_path = SubtoolPath("adb");
+      std::vector<std::string> command_args_bt{adb_bin_path, "shell", "cmd",
+                                               "bluetooth_manager", "enable"};
+      std::vector<std::string> command_args_wifi{
+          adb_bin_path, "shell", "cmd", "svc", "wifi", "enable"};
+      std::vector<std::string> command_args_uwb{adb_bin_path, "shell",
+                                                "cmd"
+                                                "uwb"
+                                                "enable-uwb"};
+      CF_EXPECT(Execute(command_args_bt, SubprocessOptions(), WEXITED));
+      CF_EXPECT(Execute(command_args_wifi, SubprocessOptions(), WEXITED));
+      CF_EXPECT(Execute(command_args_uwb, SubprocessOptions(), WEXITED));
       std::exit(exit_code);
     }
     auto bytes_read = read_end->Read(&exit_code, sizeof(exit_code));
