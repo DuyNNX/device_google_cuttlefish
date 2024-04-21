@@ -143,6 +143,30 @@ Result<void> ServerLoopImpl::ResumeGuest() {
 }
 
 Result<void> ServerLoopImpl::HandleSuspend(ProcessMonitor& process_monitor) {
+  const auto adb_bin_path = SubtoolPath("adb");
+  std::vector<std::string> command_args_bt{
+      adb_bin_path, "-s",  instance_.adb_ip_and_port(),
+      "shell",      "cmd", "bluetooth_manager",
+      "disable"};
+  std::vector<std::string> command_args_bt_wait{adb_bin_path,
+                                                "-s",
+                                                instance_.adb_ip_and_port(),
+                                                "shell",
+                                                "cmd",
+                                                "bluetooth_manager",
+                                                "wait-for-state:STATE_OFF"};
+  std::vector<std::string> command_args_wifi{
+      adb_bin_path, "-s",     instance_.adb_ip_and_port(), "shell", "svc",
+      "wifi",       "disable"};
+  std::vector<std::string> command_args_uwb{
+      adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
+      "cmd"
+      "uwb"
+      "disable-uwb"};
+  CF_EXPECT(Execute(command_args_bt, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_bt_wait, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_wifi, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_uwb, SubprocessOptions(), WEXITED));
   // right order: guest -> host
   LOG(DEBUG) << "Suspending the guest..";
   CF_EXPECT(SuspendGuest());
@@ -161,6 +185,22 @@ Result<void> ServerLoopImpl::HandleResume(ProcessMonitor& process_monitor) {
   LOG(DEBUG) << "Resuming the guest..";
   CF_EXPECT(ResumeGuest());
   LOG(DEBUG) << "The guest resumed.";
+  // Resume services after guest has resumed.
+  const auto adb_bin_path = SubtoolPath("adb");
+  std::vector<std::string> command_args_bt{
+      adb_bin_path,        "-s",    instance_.adb_ip_and_port(), "shell", "cmd",
+      "bluetooth_manager", "enable"};
+  std::vector<std::string> command_args_wifi{
+      adb_bin_path, "-s",    instance_.adb_ip_and_port(), "shell", "svc",
+      "wifi",       "enable"};
+  std::vector<std::string> command_args_uwb{
+      adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
+      "cmd"
+      "uwb"
+      "enable-uwb"};
+  CF_EXPECT(Execute(command_args_bt, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_wifi, SubprocessOptions(), WEXITED));
+  CF_EXPECT(Execute(command_args_uwb, SubprocessOptions(), WEXITED));
   return {};
 }
 
