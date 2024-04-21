@@ -21,6 +21,7 @@
 #include <memory>
 #include <thread>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
@@ -63,6 +64,25 @@ Result<SharedFD> DaemonizeLauncher(const CuttlefishConfig& config) {
     } else if (exit_code == RunnerExitCodes::kSuccess) {
       if (IsRestoring(config)) {
         LOG(INFO) << "Virtual device restored successfully";
+        const auto adb_bin_path = SubtoolPath("adb");
+        std::vector<std::string> command_args_wait_for_adb{
+            adb_bin_path, "-s", instance.adb_ip_and_port(), "wait-for-device"};
+        std::vector<std::string> command_args_bt{
+            adb_bin_path, "-s",  instance.adb_ip_and_port(),
+            "shell",      "cmd", "bluetooth_manager",
+            "enable"};
+        std::vector<std::string> command_args_wifi{
+            adb_bin_path, "-s",    instance.adb_ip_and_port(), "shell", "svc",
+            "wifi",       "enable"};
+        std::vector<std::string> command_args_uwb{
+            adb_bin_path, "-s",  instance.adb_ip_and_port(),
+            "shell",      "cmd", "uwb",
+            "enable-uwb"};
+        CF_EXPECT(
+            Execute(command_args_wait_for_adb, SubprocessOptions(), WEXITED));
+        CF_EXPECT(Execute(command_args_bt, SubprocessOptions(), WEXITED));
+        CF_EXPECT(Execute(command_args_wifi, SubprocessOptions(), WEXITED));
+        CF_EXPECT(Execute(command_args_uwb, SubprocessOptions(), WEXITED));
       } else {
         LOG(INFO) << "Virtual device booted successfully";
       }
