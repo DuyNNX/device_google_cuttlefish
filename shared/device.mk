@@ -452,7 +452,7 @@ TRUSTY_KEYMINT_IMPL ?= rust
 ifeq ($(LOCAL_WITH_TRUSTY_VM),true)
 $(call inherit-product, system/core/trusty/trusty-base.mk)
 $(call inherit-product, system/core/trusty/trusty-storage.mk)
-$(call inherit-product, hardware/google/trusty/vm-package/vm/trusty-vm.mk)
+$(call inherit-product, device/google/cuttlefish_prebuilts/trusty/trusty-vm.mk)
 
 PRODUCT_PACKAGES += \
     keystore2 \
