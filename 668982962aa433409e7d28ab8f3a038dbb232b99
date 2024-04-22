@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f88f111_4187088e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\nDEFINE_vec(gpu_custom_context_types, CF_DEFAULTS_GPU_CUSTOM_CONTEXT_TYPES,\n```\n\nIf you agree with the comment about renaming the GPU mode to `custom`.",
+      "range": {
+        "startLine": 158,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fbfcfc_d675ef50",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\n    gpu_custom_guest_vulkan_driver, CF_DEFAULTS_CUSTOM_GUEST_VULKAN_DRIVER,\n    \"Vulkan driver to use with Cuttlefish.  Android VMs require specifying \"\n    \"this at boot time and this value should correspond to the suffix of the .so \"\n    \"file.  For example \\\"--gpu_guest_vulkan_driver\u003dranchu\\\" corresponds to the \"\n    \"installed vulkan.ranchu.so library.\");\n```\n\nRecommend including `guest` in the flag name to distinguish from the host vulkan driver which may be set with some gpu modes (host swiftshader).\n\nRecommend including `custom` in the flag name if you agree with the other comment about renaming the GPU mode to `custom`",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 66
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301707b2_30c9d40f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "Please move this and the corresponding check into `ConfigureGpuSettings()` so that we have most of the graphics related checks in `graphics_flags.cc`.",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 912,
+        "endChar": 71
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b395ef56_b8bf6ddb",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\n  \"\"\n```\n\ndefault to empty string as it would be confusing if someone had `--gpu_mode\u003dguest_swiftshader` and they found gfxstream related context types in their Cuttlefish config.",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 52
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355b4d50_b2570c16",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "default to empty string as it would be confusing if someone had `--gpu_mode\u003dguest_swiftshader` and they found gfxstream related context types in their Cuttlefish config.",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fb7af1_5358f5b2",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\n  kCustom,\n```\n\nif you agree with the other comment about renaming the mode.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36922d23_681234f7",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\n  if (mode \u003d\u003d std::string(kGpuModeCustom)) {\n    return RenderingMode::kCustom;\n  }\n```\n\nif you agree with the other comment about renaming the mode.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f57388e_723443fd",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\n      gpu_mode_arg !\u003d kGpuModeCustom \u0026\u0026\n```\n\nif you agree with the other comment about renaming the mode.",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafe9bad_a29d94c6",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T16:58:59Z",
+      "side": 1,
+      "message": "```suggestion\nconst char* const kGpuMostCustom \u003d \"custom\";\n```\n\nLet\u0027s call this `custom` and make all of the flags which are typically controlled directly from GPU mode have a `--gpu_custom_\u003c\u003e` prefix.\n\nI guess we want to support a couple of curated GPU modes but then leave a fallback for other folks/powerusers to play with exactly what they want.\n\nI think this makes the behavior from this change more obvious in that the `custom` flags (`vulkan_driver` and `gpu_context_types`) flags are only used the in the `custom` mode and ignored otherwise.\n\nWithout this, it would be confusing if you have something like `--gpu_mode\u003dguest_swiftshader --gpu_context_types\u003dgfxstream`. For something like `--gpu_mode\u003dgfxstream --gpu_context_types\u003dcross-domain` though, I think the intention is that eventually the explicit GPU modes that are Gfxstream based would start to use that context type all the time once it has been fully tested.",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
