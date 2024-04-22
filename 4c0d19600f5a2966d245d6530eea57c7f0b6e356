@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541ba7d6_ce24c7c0",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-04-22T17:08:06Z",
+      "side": 1,
+      "message": "```suggestion\n#define CF_DEFAULTS_FRAME_SOCKET_PATH \"\"\n```\n\nPlease have this as the empty string and then set the default in `InitializeCuttlefishConfiguration()`:\n\n```\nif (!frames_socket_path_vec[instance_index].empty()) {\n  instance.set_frames_socket_path(frames_socket_path_vec[instance_index]);\n} else {\n  instance.set_frames_socket_path(const_instance.PerInstanceInternalUdsPath(\"frames.sock\"));\n}\n\nWith this, someone debugging a Cuttlefish instance will see the actual path used in their `cuttlefish_config.json` file instead of just a `\"default\"`.",
+      "range": {
+        "startLine": 148,
+        "startChar": 38,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "4c0d19600f5a2966d245d6530eea57c7f0b6e356",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
