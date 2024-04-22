@@ -20,3 +20,6 @@ LOCAL_WITH_TRUSTY_VM := true
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/phone/aosp_cf.mk)
 PRODUCT_NAME := aosp_cf_x86_64_phone_trusty_vm
 PRODUCT_MODEL := Cuttlefish x86_64 phone with trusty vm
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hardware.trusty_ipc_dev.gatekeeper=VSOCK:2:4096 \
+    ro.hardware.trusty_ipc_dev.keymint=VSOCK:2:4096 \
