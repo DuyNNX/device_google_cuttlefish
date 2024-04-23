@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af79d3ee_f954dc84",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-04-23T17:24:18Z",
+      "side": 1,
+      "message": "nit:\n```\nif (!Contains(...)) {\n  continue;\n}\n```\nreduces nesting, which helps with readability. go/tott/651",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 216,
+        "endChar": 39
+      },
+      "revId": "cf6bfacd455576ce56bc44f6adff16f8524841f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
