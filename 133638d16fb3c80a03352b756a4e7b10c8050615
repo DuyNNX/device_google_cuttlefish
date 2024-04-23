@@ -91,6 +91,76 @@
       },
       "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3801f19_45202f0b",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-04-23T17:06:28Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1e7f4459_23b6814f",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481af414_27dde227",
+        "filename": "host/commands/tombstone_receiver/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-04-23T17:06:28Z",
+      "side": 1,
+      "message": "```suggestion\n#include \"common/libs/utils/flag_parser.h\"\n```\n\n```suggestion\n    remove\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3048387_67c7e7fa",
+        "filename": "host/commands/tombstone_receiver/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-04-23T17:06:28Z",
+      "side": 1,
+      "message": "rename the variable\n```suggestion\nstatic uint num_tombstones_in_last_minute \u003d 0;\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "133638d16fb3c80a03352b756a4e7b10c8050615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
