@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e586aa_f4881f30",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-04-23T20:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7a7023_ece3e8c1",
+      "range": {
+        "startLine": 158,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00fbfcfc_d675ef50",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Specified that `guest_vulkan_driver` is only valid with \"--gpu_mode\u003dcustom\"",
       "parentUuid": "00fbfcfc_d675ef50",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 66
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd343971_4599465c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-04-23T20:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529bb972_d84a664f",
       "range": {
         "startLine": 163,
         "startChar": 4,
@@ -189,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97321cf6_73659f89",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-04-23T20:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86265bc0_e076821b",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 52
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "355b4d50_b2570c16",
@@ -226,6 +298,30 @@
       "side": 1,
       "message": "Can\u0027t happen, only kGpuModeCustom acknowledges context types. Made it the most common context types we need to test.",
       "parentUuid": "355b4d50_b2570c16",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "668982962aa433409e7d28ab8f3a038dbb232b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61441449_b228c3ff",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-04-23T20:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad505f2_338ea51f",
       "range": {
         "startLine": 147,
         "startChar": 35,
