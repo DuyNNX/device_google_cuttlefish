@@ -132,6 +132,8 @@ Result<SharedFD> ProcessLeader(
   if (IsRestoring(config)) {
     CF_EXPECT(SharedFD::Fifo(instance.restore_adbd_pipe_name(), 0600),
               "Unable to create adbd restore fifo");
+    CF_EXPECT(SharedFD::Fifo(instance.restore_adb_connector_pipe_name(), 0600),
+              "Unable to create adb_connector restore fifo");
   }
   /* These two paths result in pretty different process state, but both
    * achieve the same goal of making the current process the leader of a
@@ -230,6 +232,22 @@ class CvdBootStateMachine : public SetupFeature, public KernelLogPipeConsumer {
             CHECK(cuttlefish::WriteAll(restore_adbd_pipe, "2") == 1)
                 << "Error writing to adbd restore pipe: "
                 << restore_adbd_pipe->StrError() << ". This is unrecoverable.";
+
+            cuttlefish::SharedFD restore_adb_connector_pipe =
+                cuttlefish::SharedFD::Open(
+                    config_.ForDefaultInstance()
+                        .restore_adb_connector_pipe_name()
+                        .c_str(),
+                    O_WRONLY);
+            CHECK(restore_adb_connector_pipe->IsOpen())
+                << "Error opening adb_connector restore pipe: "
+                << restore_adb_connector_pipe->StrError();
+            CHECK(cuttlefish::WriteAll(restore_adb_connector_pipe, "3") == 1)
+                << "Error writing to adb_connector restore pipe: "
+                << restore_adb_connector_pipe->StrError()
+                << ". This is unrecoverable.";
+
+            // TODO: there is still a full second delay...
 
             // Done last so that adb is more likely to be ready.
             CHECK(cuttlefish::WriteAll(restore_complete_pipe_write, "1") == 1)
