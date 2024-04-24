@@ -68,6 +68,14 @@ public class SnapshotTest extends BaseHostJUnit4Test {
     if (file == null) {
       Assert.fail("Setup failed: tmp file failed to persist after device reboot.");
     }
+  }
+
+  @Test
+  public void testRestore() throws Exception {
+
+     // Create a file in tmp directory
+    final String tmpFile = "/data/local/tmp/snapshot_tmp";
+    getDevice().executeShellCommand("touch " + tmpFile);
 
     long startAllRuns = System.currentTimeMillis();
     for (int i = 0; i < mTestCount; i++) {
