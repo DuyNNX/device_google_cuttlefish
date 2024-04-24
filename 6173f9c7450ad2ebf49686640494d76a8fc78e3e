@@ -34,6 +34,24 @@
       "parentUuid": "1cbddd91_e2b11e35",
       "revId": "6173f9c7450ad2ebf49686640494d76a8fc78e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542e0fd6_09bd3cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-24T18:21:10Z",
+      "side": 1,
+      "message": "We are already recording metrics for the snapshot and restore times separately in the implementation, see https://cs.android.com/android/platform/superproject/main/+/1524569786754bf4cbcfbcfeee9a8bde22e8e3f0:tools/tradefederation/core/src/com/android/tradefed/device/connection/AdbSshConnection.java;l\u003d710-712;drc\u003d1524569786754bf4cbcfbcfeee9a8bde22e8e3f0 and https://cs.android.com/android/platform/superproject/main/+/1524569786754bf4cbcfbcfeee9a8bde22e8e3f0:tools/tradefederation/core/src/com/android/tradefed/device/connection/AdbSshConnection.java;l\u003d795-797;drc\u003d1524569786754bf4cbcfbcfeee9a8bde22e8e3f0\n\nThat should be available in some table and it will measure all the actual prod usage, not just the unit tests here.",
+      "parentUuid": "eeec2ed1_d049267c",
+      "revId": "6173f9c7450ad2ebf49686640494d76a8fc78e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
