@@ -62,6 +62,27 @@ int AdbConnectorMain(int argc, char* argv[]) {
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   CHECK(!FLAGS_addresses.empty()) << "Must specify --addresses flag";
 
+  // If we are restoring, don't attempt to connect until we are given a signal
+  // that the device is running.
+  //
+  // This is done as an optimization. For a normal boot, adb can often connect
+  // before BOOT_COMPLETE is reached, but that isn't true for RESTORE_COMPLETE,
+  // where there is a noticable lag before adb starts to work if we rely on
+  // adb_connector's 5 second poll loop.
+  auto config = CuttlefishConfig::Get();
+  CHECK(config);
+  if (IsRestoring(*config)) {
+    SharedFD restore_pipe_read = SharedFD::Open(
+        config->ForDefaultInstance().restore_adb_connector_pipe_name(),
+        O_RDONLY);
+    CHECK(restore_pipe_read->IsOpen())
+        << "Error opening restore pipe: " << restore_pipe_read->StrError();
+    char buff[1];
+    auto read = restore_pipe_read->Read(buff, 1);
+    CHECK(read > 0) << "Could not read restore pipe: "
+                    << restore_pipe_read->StrError();
+  }
+
   for (const auto& address : ParseAddressList(FLAGS_addresses)) {
     LaunchConnectionMaintainerThread(address);
   }
