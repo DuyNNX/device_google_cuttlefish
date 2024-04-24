@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d5daeb_10dba6fc",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-24T22:15:31Z",
+      "side": 1,
+      "message": "nit^2: `Set` after `Get` makes me think of an accessor, not a collection. `std::set` is an implementation detail anyway, the important part is that it\u0027s sorted.\n\nMaybe `MergeParitionList`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5754828c_9193e277",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-24T22:15:31Z",
+      "side": 1,
+      "message": "An alternative is:\n```c++\nstd::string both_str \u003d fmt::format(\"{} {}\", vendor, system);\nauto both_elems \u003d android::base::Tokenize(both_str, \" \");\nstd::sort(both_elems.begin(), both_elems.end());\nreturn android::base::Join(both_elems);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f6f146_9cbbfc3d",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-24T22:15:31Z",
+      "side": 1,
+      "message": "nit: a few times this CL adds code that calls `Contains` and then `find`, but `Contains` internally uses `find` or `count` which is comparable.\n\nA regular pattern  in c++ is to write code like\n```c++\nauto it \u003d map.find(key);\nif (it !\u003d map.end()) {\n  // use it-\u003esecond\n}\n```\nBut in this case, it seems like a lot of the use cases would work with a different helper, something like `GetOrDefault(map, key, value)`.\n\ne.g.\n```c++\nstd::string vendor_list \u003d GetOrDefault(vendor_info, key, \"\");\nstd::string system_list \u003d GetOrDefault(system_info, key, \"\");\nreturn GetSetString(vendor_list, system_list);\n```\nor\n```c++\nCF_EXPECT(GetOrDefault(vendor_info, kUseDynamicPartitions, \"\") \u003d\u003d \"true\" \u0026\u0026\n          GetOrDefault(system_info, kUseDynamicPartitions, \"\") \u003d\u003d \"true\");\n```\n\nSample `GetOrDefault` implementation on [Compiler Explorer](https://godbolt.org/z/oY6qrbvW6). The complex argument types are necessary to avoid deducing `T` as `const char[N]` and `std::string` ([stack overflow](https://stackoverflow.com/a/21933915)), or it can use `std::string` without templates.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f118ed70_17830747",
+        "filename": "host/commands/assemble_cvd/misc_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-24T22:15:31Z",
+      "side": 1,
+      "message": "[C++ Style: Inputs and Outputs](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) writes\n\n\u003e When ordering function parameters, put all input-only parameters before any output parameters.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
