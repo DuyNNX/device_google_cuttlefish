@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61cc414_1e7f4a81",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T20:06:30Z",
+      "side": 1,
+      "message": "Yeah, if we want to support snapshotting earlier, then we need to snapshot/restore more details in CF, e.g. whether CF saw adbd start",
+      "parentUuid": "1bc22539_6a31ea6a",
+      "range": {
+        "startLine": 220,
+        "startChar": 44,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475a2247_7e956c78",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-04-25T01:05:50Z",
       "side": 1,
       "message": "Can this be `const`? I don\u0027t see the function `WaitForRestoreComplete` changing data in `CrosvmManager`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7339f378_973cc1ba",
+        "filename": "host/commands/run_cvd/boot_state_machine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T20:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475a2247_7e956c78",
       "range": {
         "startLine": 28,
         "startChar": 20,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55e1720_bfb53b70",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T20:06:30Z",
+      "side": 1,
+      "message": "Thanks. Deleted the comment",
+      "parentUuid": "be301af1_dba53e33",
+      "range": {
+        "startLine": 875,
+        "startChar": 27,
+        "endLine": 875,
+        "endChar": 62
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3afca8a_821db9f6",
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8149aece_a979240c",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T20:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3afca8a_821db9f6",
+      "range": {
+        "startLine": 876,
+        "startChar": 18,
+        "endLine": 876,
+        "endChar": 41
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98e79bfd_4eae0c8d",
@@ -129,6 +225,30 @@
       "writtenOn": "2024-04-25T00:30:33Z",
       "side": 1,
       "message": "nit: `restored`",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b768f67_3db766c5",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T20:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e79bfd_4eae0c8d",
       "range": {
         "startLine": 106,
         "startChar": 35,
