@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbcb97d_8e4646ba",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T23:03:31Z",
+      "side": 1,
+      "message": "should we just use the `adb` in `$PATH`? not sure if we can always expect an `adb` binary to be adjacent to the `run_cvd` binary",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8b2f029a_616103ec",
