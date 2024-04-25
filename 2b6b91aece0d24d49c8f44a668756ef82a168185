@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50d04136_033efabd",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-25T22:59:33Z",
+      "side": 1,
+      "message": "+1 - it makes cvd more portable",
+      "parentUuid": "8b2f029a_616103ec",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd9e36fa_77a12c89",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 7
