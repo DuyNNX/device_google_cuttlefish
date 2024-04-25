@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baa4d22_bad4084b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2024-04-25T07:05:21Z",
+      "side": 1,
+      "message": "abtd run confirmed the fix. PTAL",
+      "revId": "fd40ce7b738bfc5612bb918621f76b4cc510ada0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
