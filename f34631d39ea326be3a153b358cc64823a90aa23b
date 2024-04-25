@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "475a2247_7e956c78",
+        "filename": "host/commands/run_cvd/boot_state_machine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-25T01:05:50Z",
+      "side": 1,
+      "message": "Can this be `const`? I don\u0027t see the function `WaitForRestoreComplete` changing data in `CrosvmManager`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be301af1_dba53e33",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 2
