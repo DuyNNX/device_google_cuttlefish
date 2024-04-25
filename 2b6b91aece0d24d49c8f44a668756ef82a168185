@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2f029a_616103ec",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T22:57:52Z",
+      "side": 1,
+      "message": "would be nice to add a script in the guest and use adb to invoke that as a single adb command, probably OK to do as a follow up",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9e36fa_77a12c89",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T22:57:52Z",
+      "side": 1,
+      "message": "can you add the new logic here instead? then it will run from the daemon instead of the cli process + we don\u0027t want to declare \"restore complete\" until this work is finished",
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf7d99e_a0c3b18c",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-25T22:57:52Z",
+      "side": 1,
+      "message": "how about inlining the vectors, something like\n\n```\nCF_EXPECT(Execute(\n    std::vector\u003cstd::string\u003e{\n      adb_bin_path,\n      \"-s\",\n      instance_.adb_ip_and_port(),\n      \"shell\",\n      \"cmd\",\n      \"bluetooth_manager\",\n      \"wait-for-state:STATE_OFF\",\n    }, SubprocessOptions(), WEXITED));\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 68
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
