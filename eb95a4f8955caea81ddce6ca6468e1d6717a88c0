@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e092c92_d6d835e7",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-04-25T01:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d5daeb_10dba6fc",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5754828c_9193e277",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-24T22:15:31Z",
       "side": 1,
       "message": "An alternative is:\n```c++\nstd::string both_str \u003d fmt::format(\"{} {}\", vendor, system);\nauto both_elems \u003d android::base::Tokenize(both_str, \" \");\nstd::sort(both_elems.begin(), both_elems.end());\nreturn android::base::Join(both_elems);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a336616e_3e1814cd",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-04-25T01:03:14Z",
+      "side": 1,
+      "message": "As we discussed, `std::set` is also needed for removing duplicates between the two lists.\n\nI used the start of your solution and the `std::set` constructor you pointed out to simplify the implementation.  I also added a comment to make the need for order AND de-duping more clear.",
+      "parentUuid": "5754828c_9193e277",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "129f853d_57f73eca",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-04-25T01:03:14Z",
+      "side": 1,
+      "message": "Good idea!  I went with a version that fixed the types so I could use `const MiscInfo\u0026 misc_info` as the first parameter.\n\nI also added another version, `GetExpected`, that returns a `Result` instead of a default.  If I kept the default value version for some of the later `Contains`+`find` calls I would have needed to pass it some sentinel value and check against that for the `CF_EXPECT` calls.  This version condensed some parts down to one line.",
+      "parentUuid": "b8f6f146_9cbbfc3d",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f118ed70_17830747",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-24T22:15:31Z",
       "side": 1,
       "message": "[C++ Style: Inputs and Outputs](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) writes\n\n\u003e When ordering function parameters, put all input-only parameters before any output parameters.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "eb95a4f8955caea81ddce6ca6468e1d6717a88c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04059714_97b1e2fd",
+        "filename": "host/commands/assemble_cvd/misc_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-04-25T01:03:14Z",
+      "side": 1,
+      "message": "Done, though I am not a fan of output parameters and it is deleted in the next CL of the chain.",
+      "parentUuid": "f118ed70_17830747",
       "range": {
         "startLine": 34,
         "startChar": 17,
