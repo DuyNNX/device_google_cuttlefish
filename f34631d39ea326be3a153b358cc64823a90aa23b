@@ -22,6 +22,98 @@
       },
       "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc22539_6a31ea6a",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-25T00:30:33Z",
+      "side": 1,
+      "message": "This still has the problem that any resumed device is considered fully-booted even if the snapshot happened really early, right?",
+      "range": {
+        "startLine": 220,
+        "startChar": 44,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be301af1_dba53e33",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-25T00:30:33Z",
+      "side": 1,
+      "message": "`ForDefaultInstance` \"does the right thing\" when called from `run_cvd` so this could probably work even then.",
+      "range": {
+        "startLine": 875,
+        "startChar": 27,
+        "endLine": 875,
+        "endChar": 62
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3afca8a_821db9f6",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-25T00:30:33Z",
+      "side": 1,
+      "message": "nit: `CF_EXPECT(CuttlefishConfig::Get())` to null-check",
+      "range": {
+        "startLine": 876,
+        "startChar": 18,
+        "endLine": 876,
+        "endChar": 41
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e79bfd_4eae0c8d",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-04-25T00:30:33Z",
+      "side": 1,
+      "message": "nit: `restored`",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "f34631d39ea326be3a153b358cc64823a90aa23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
