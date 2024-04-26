@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7765ec62_8d43eaaf",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-26T18:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9e36fa_77a12c89",
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf7d99e_a0c3b18c",
@@ -157,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f3aec4_b3fb0856",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-26T18:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3277df1_733b9138",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55fb2a09_a14eb51a",
@@ -170,6 +212,30 @@
       "writtenOn": "2024-04-25T23:01:13Z",
       "side": 1,
       "message": "shouldn\u0027t log this until after the adb commands are run",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 37
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8212fb3_3cf47a91",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-26T18:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55fb2a09_a14eb51a",
       "range": {
         "startLine": 185,
         "startChar": 0,
