@@ -23,3 +23,10 @@ runtime_resource_overlay {
     vendor: true,
     sdk_version: "current",
 }
+
+override_runtime_resource_overlay {
+    name: "cuttlefish_overlay_connectivity_google",
+    base: "cuttlefish_overlay_connectivity",
+    package_name: "com.google.android.connectivity.resources.cuttlefish.overlay",
+    target_package_name: "com.google.android.connectivity.resources",
+}
