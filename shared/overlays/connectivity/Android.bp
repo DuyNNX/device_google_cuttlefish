@@ -23,3 +23,13 @@ runtime_resource_overlay {
     vendor: true,
     sdk_version: "current",
 }
+
+// To allow overlaying the same connectivity resource for mainline prebuilts.
+// TODO(b/161415429,b/335570092): once the feature that supports the same overlay
+// with multiple targets is ready, then cleanup this redundant overlay.
+override_runtime_resource_overlay {
+    name: "cuttlefish_overlay_connectivity_google",
+    base: "cuttlefish_overlay_connectivity",
+    package_name: "com.google.android.connectivity.resources.cuttlefish.overlay",
+    target_package_name: "com.google.android.connectivity.resources",
+}
