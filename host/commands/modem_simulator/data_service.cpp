@@ -17,14 +17,13 @@
 
 #include <android-base/strings.h>
 
-#include "host/commands/modem_simulator/device_config.h"
-
 namespace cuttlefish {
 
 DataService::DataService(int32_t service_id, ChannelMonitor* channel_monitor,
                          ThreadLooper* thread_looper)
     : ModemService(service_id, this->InitializeCommandHandlers(),
-                   channel_monitor, thread_looper) {
+                   channel_monitor, thread_looper),
+      ril_state_(modem::DeviceConfig::ril_state()) {
   InitializeServiceState();
 }
 
@@ -155,9 +154,9 @@ void DataService::HandlePDPContext(const Client& client,
   std::string ip_type(cmd.GetNextStr(','));
   std::string apn(cmd.GetNextStr(','));
 
-  auto address = cuttlefish::modem::DeviceConfig::ril_address_and_prefix();
-  auto dnses = cuttlefish::modem::DeviceConfig::ril_dns();
-  auto gateways = cuttlefish::modem::DeviceConfig::ril_gateway();
+  auto address = ril_state_.address_and_prefix;
+  auto dnses = ril_state_.dns;
+  auto gateways = ril_state_.gateway;
 
   PDPContext pdp_context = {cid,
                             PDPContext::ACTIVE,

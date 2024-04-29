@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include "host/commands/modem_simulator/device_config.h"
 #include "host/commands/modem_simulator/modem_service.h"
 
 namespace cuttlefish {
@@ -45,6 +46,8 @@ class DataService : public ModemService, public std::enable_shared_from_this<Dat
                                 int id);
   void updatePhysicalChannelconfigs(int modem_tech, int freq,
                                     int cellBandwidthDownlink, int count);
+
+  const modem::DeviceConfig::RilState ril_state_;
 
   struct PDPContext {
     enum CidState {ACTIVE, NO_ACTIVE};
