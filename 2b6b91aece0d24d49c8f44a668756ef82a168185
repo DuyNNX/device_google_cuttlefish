@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6849ac22_0e885b5b",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-29T23:07:18Z",
+      "side": 1,
+      "message": "`adb` is part of the `out` directory after building, I believe it\u0027s safe to assume it will always be located alongside `run_cvd`?",
+      "parentUuid": "4cbcb97d_8e4646ba",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8b2f029a_616103ec",
@@ -267,6 +291,30 @@
         "startChar": 2,
         "endLine": 164,
         "endChar": 68
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f356e28_1003de0f",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-29T23:07:18Z",
+      "side": 1,
+      "message": "Yes, both are logged, IIUC:\n\nsuccessful bluetooth stop: `BluetoothShellCommand: Exec enable`\nfailed uwb stop: `cmd: Can\u0027t find service: uwbenable-uwb`\n\n\nboth exist in launcher.log",
+      "parentUuid": "27f3799e_b5d64809",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 19
       },
       "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
