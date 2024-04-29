@@ -18,7 +18,7 @@
 
 #include <string>
 #include <fstream>
- 
+
 // this file provide a few device (cvd or emulator) specific hooks for
 // modem-simulator
 
@@ -30,9 +30,12 @@ class DeviceConfig {
   static int host_id();
   static std::string PerInstancePath(const char* file_name);
   static std::string DefaultHostArtifactsPath(const std::string& file);
-  static std::string ril_address_and_prefix();
-  static std::string ril_gateway();
-  static std::string ril_dns();
+  struct RilState {
+    std::string address_and_prefix;
+    std::string dns;
+    std::string gateway;
+  };
+  static RilState ril_state();
   static std::ifstream open_ifstream_crossplat(const char* filename);
   static std::ofstream open_ofstream_crossplat(const char* filename, std::ios_base::openmode mode = std::ios_base::out);
 };
