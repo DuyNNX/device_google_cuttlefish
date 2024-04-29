@@ -250,6 +250,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f6b44ce_64d56164",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-04-29T23:00:07Z",
+      "side": 1,
+      "message": "same for host/commands/run_cvd/boot_state_machine.cc",
+      "parentUuid": "852fba3a_e848b95a",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 68
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3277df1_733b9138",
         "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
         "patchSetId": 7
