@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f32df3_c83b514e",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-29T21:47:13Z",
+      "side": 1,
+      "message": "Ack - will do in a follow-up CL.",
+      "parentUuid": "50d04136_033efabd",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd9e36fa_77a12c89",
@@ -142,6 +166,54 @@
       "writtenOn": "2024-04-25T23:01:13Z",
       "side": 1,
       "message": "does `Execute` logs the stdout and stderr somewhere? i suggest making one of these commands invalid and seeing how difficult it would be to debug",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 19
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852fba3a_e848b95a",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-29T21:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bf7d99e_a0c3b18c",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 68
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcf488f_7401c1b8",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-29T21:47:13Z",
+      "side": 1,
+      "message": "The execute commands are logged in `launcher.log`, although the logs aren\u0027t specifically annotated as `E` or `D`.\n\nThe error also gets logged in logcat as a warning `W`.",
+      "parentUuid": "c49478de_c8e637be",
       "range": {
         "startLine": 164,
         "startChar": 12,
