@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff01ca3d_52834c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-04-30T02:15:17Z",
+      "side": 1,
+      "message": "Corresponding change of github PR: https://github.com/google/android-cuttlefish/pull/523",
+      "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
