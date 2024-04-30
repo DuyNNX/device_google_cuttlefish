@@ -34,6 +34,24 @@
       "parentUuid": "cc1cef18_9eb3f293",
       "revId": "5eb109d24d22402bff34bdc9c510acb3d5326975",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9079773b_ff177405",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-04-30T18:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9feb2a3e_0d8c14cf",
+      "revId": "5eb109d24d22402bff34bdc9c510acb3d5326975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
