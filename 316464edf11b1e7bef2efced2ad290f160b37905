@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da9706e_57f816b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-04-30T17:55:55Z",
+      "side": 1,
+      "message": "How well does wait-for-device work if adb was previously connected to a USB device like a phone? I seem to recall that \"connect\" is needed again to make it mindful of tcp/ip but maybe -s \u003cwhatever\u003e is sufficient",
+      "revId": "316464edf11b1e7bef2efced2ad290f160b37905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
