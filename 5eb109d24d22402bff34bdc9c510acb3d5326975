@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1cef18_9eb3f293",
+        "filename": "vsoc_arm64_pgagnostic/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-04-30T00:14:38Z",
+      "side": 1,
+      "message": "This was a partner request, do we need to do this for cuttlefish?",
+      "revId": "5eb109d24d22402bff34bdc9c510acb3d5326975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
