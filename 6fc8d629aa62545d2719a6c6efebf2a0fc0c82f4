@@ -16,6 +16,29 @@
       "message": "Corresponding change of github PR: https://github.com/google/android-cuttlefish/pull/523",
       "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471c0fc9_74e527c5",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-04-30T02:18:44Z",
+      "side": 1,
+      "message": "The formatter in AOSP requested me to change this line, but it\u0027ll make code difference between AOSP and Github.\n\n- In our github repo, would we have any format checks for cpp? I guess not.\n- What\u0027s our strategy to keep `cvd` related code same between AOSP and Github?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 30
+      },
+      "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
