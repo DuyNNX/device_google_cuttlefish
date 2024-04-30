@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f3836404_b678278e",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-04-30T16:16:03Z",
+      "side": 1,
+      "message": "Also worth noting that if the binary does not exist in the subdir, it will default to HostBinaryPath. https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/server_loop_impl_snapshot.cpp;l\u003d59?q\u003dserver_loop_impl_s\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain (which points to `ANDROID_HOST_OUT` and defaults to `HOME | .`)",
+      "parentUuid": "6849ac22_0e885b5b",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b2f029a_616103ec",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 7
