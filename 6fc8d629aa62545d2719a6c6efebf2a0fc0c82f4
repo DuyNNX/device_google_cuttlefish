@@ -39,6 +39,30 @@
       },
       "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1900ce1e_fa759e40",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-04-30T17:14:13Z",
+      "side": 1,
+      "message": "We just run `clang-format --style\u003dgoogle` manually there, but there is no enforcement at the moment.\n\nFormatting differences are no issue though, as long as the functionality is the same.",
+      "parentUuid": "471c0fc9_74e527c5",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 30
+      },
+      "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
