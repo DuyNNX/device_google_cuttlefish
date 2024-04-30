@@ -178,6 +178,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8882bb8_8dcf0394",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3364125
+      },
+      "writtenOn": "2024-04-30T18:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9e36fa_77a12c89",
+      "revId": "2b6b91aece0d24d49c8f44a668756ef82a168185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf7d99e_a0c3b18c",

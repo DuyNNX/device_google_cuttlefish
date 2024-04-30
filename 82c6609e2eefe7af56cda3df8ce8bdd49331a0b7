@@ -16,6 +16,24 @@
       "message": "Started ABTD run at https://android-build.corp.google.com/builds/abtd/run/L76600030003374237",
       "revId": "82c6609e2eefe7af56cda3df8ce8bdd49331a0b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9a12a3_7d5a5cc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3364125
+      },
+      "writtenOn": "2024-04-30T18:46:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c582af9_418af1e1",
+      "revId": "82c6609e2eefe7af56cda3df8ce8bdd49331a0b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
