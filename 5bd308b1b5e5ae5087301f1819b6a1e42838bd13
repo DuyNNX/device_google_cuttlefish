@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046ff3dd_fa6638a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2024-05-01T00:03:06Z",
+      "side": 1,
+      "message": "Adding Oscar for visibility.",
+      "revId": "5bd308b1b5e5ae5087301f1819b6a1e42838bd13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
