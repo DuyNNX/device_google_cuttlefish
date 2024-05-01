@@ -104,6 +104,7 @@ Result<std::optional<MonitorCommand>> ModemSimulator(
     cmd.AppendToLastParameter(socket);
     first_socket = false;
   }
+  cmd.AppParameter("-snapshot_fd=" + snapshot_fd);
   return cmd;
 }
 
