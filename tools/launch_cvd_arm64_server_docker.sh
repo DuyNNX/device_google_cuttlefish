@@ -81,7 +81,7 @@ rsync -avch $temp_dir/cvd-host_package.tar.gz $server:~/$cvd_home_dir --info=pro
 cvd_home_files+=("cvd-host_package.tar.gz")
 
 # run root docker instance
-root_container_id=$(ssh $server -t "docker run --privileged -p 2443 -d cuttlefish")
+root_container_id=$(ssh $server -t "docker run --gpus all --privileged -p 2443 -d cuttlefish")
 root_container_id=${root_container_id//$'\r'} # to remove trailing ^M
 echo -e "${color_cyan}Booting root container $root_container_id${color_plain}"
 
@@ -171,7 +171,7 @@ container_ids=$(ssh $server \
     for instance_num in \$(seq 1 $num_instances_per_docker); do
       adb_port_forward+=\"-p \$((instance_num + 6520 - 1)) \";
     done && \
-    container_id=\$(docker run --rm --privileged \$web_port_forward -p 2443 \$adb_port_forward -d $root_image_id) && \
+    container_id=\$(docker run --gpus all --rm --privileged \$web_port_forward -p 2443 \$adb_port_forward -d $root_image_id) && \
     container_id=\${container_id//\$'\\r'} && \
     container_ids+=(\${container_id}); \
   done && \
