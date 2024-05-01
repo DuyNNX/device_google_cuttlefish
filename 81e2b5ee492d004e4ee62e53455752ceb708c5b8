@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f16946f_3016b2f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3409162
+      },
+      "writtenOn": "2024-05-01T17:07:03Z",
+      "side": 1,
+      "message": "Hardware Composer HAL\n#\nPRODUCT_PACKAGES +\u003d \\\n    com.android.hardware.graphics.composer.ranchu\n\nPRODUCT_VENDOR_PROPERTIES +\u003d \\\n    ro.vendor.hwcomposer.pmem\u003d/dev/block/pmem1\n\n# Gralloc implementation\nPRODUCT_PACKAGES +\u003d \\\n    android.hardware.graphics.allocator-service.minigbm \\\n    android.hardware.graphics.mapper@4.0-impl.minigbm \\\n    mapper.minigbm",
+      "revId": "81e2b5ee492d004e4ee62e53455752ceb708c5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
