@@ -57,6 +57,29 @@
       },
       "revId": "47d86c182782854c5be9d924a68300c955d5048e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565d3ddf_2246aeb4",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2024-05-02T03:50:19Z",
+      "side": 1,
+      "message": "If I remember correctly, we need to install some packages before using the `--gpus all` flag. What happens if the user did not install those packages? Is the error message sufficient for the user to know which action should be taken?",
+      "range": {
+        "startLine": 174,
+        "startChar": 31,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "47d86c182782854c5be9d924a68300c955d5048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
