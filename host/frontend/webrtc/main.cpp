@@ -39,8 +39,6 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/logging.h"
 #include "host/libs/config/openwrt_args.h"
-#include "host/libs/confui/host_mode_ctrl.h"
-#include "host/libs/confui/host_server.h"
 #include "host/libs/input_connector/socket_input_connector.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
@@ -114,16 +112,15 @@ fruit::Component<cuttlefish::CustomActionConfigProvider> WebRtcComponent() {
 
 fruit::Component<
     cuttlefish::ScreenConnector<DisplayHandler::WebRtcScProcessedFrame>,
-    cuttlefish::confui::HostServer, cuttlefish::confui::HostVirtualInput>
-CreateConfirmationUIComponent(
-    int* frames_fd, cuttlefish::confui::PipeConnectionPair* pipe_io_pair, cuttlefish::InputConnector* input_connector) {
+    cuttlefish::InputConnector>
+CreateUIComponent(
+    int* frames_fd, cuttlefish::InputConnector* input_connector) {
   using cuttlefish::ScreenConnectorFrameRenderer;
   using ScreenConnector = cuttlefish::DisplayHandler::ScreenConnector;
   return fruit::createComponent()
       .bindInstance<
           fruit::Annotated<cuttlefish::WaylandScreenConnector::FramesFd, int>>(
           *frames_fd)
-      .bindInstance(*pipe_io_pair)
       .bind<ScreenConnectorFrameRenderer, ScreenConnector>()
       .bindInstance(*input_connector);
 }
@@ -183,28 +180,19 @@ int main(int argc, char** argv) {
       cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
   close(FLAGS_kernel_log_events_fd);
 
-  cuttlefish::confui::PipeConnectionPair conf_ui_comm_fd_pair{
-      .from_guest_ = cuttlefish::SharedFD::Dup(FLAGS_confui_out_fd),
-      .to_guest_ = cuttlefish::SharedFD::Dup(FLAGS_confui_in_fd)};
-  close(FLAGS_confui_in_fd);
-  close(FLAGS_confui_out_fd);
-
   int frames_fd = FLAGS_frame_server_fd;
   fruit::Injector<
       cuttlefish::ScreenConnector<DisplayHandler::WebRtcScProcessedFrame>,
-      cuttlefish::confui::HostServer, cuttlefish::confui::HostVirtualInput>
-      conf_ui_components_injector(CreateConfirmationUIComponent,
+      cuttlefish::InputConnector>
+      ui_components_injector(CreateUIComponent,
                                   std::addressof(frames_fd),
-                                  &conf_ui_comm_fd_pair, input_connector.get());
+                                  input_connector.get());
+
   auto& screen_connector =
-      conf_ui_components_injector.get<DisplayHandler::ScreenConnector&>();
+      ui_components_injector.get<DisplayHandler::ScreenConnector&>();
 
   auto client_server = cuttlefish::ClientFilesServer::New(FLAGS_client_dir);
   CHECK(client_server) << "Failed to initialize client files server";
-  auto& host_confui_server =
-      conf_ui_components_injector.get<cuttlefish::confui::HostServer&>();
-  auto& confui_virtual_input =
-      conf_ui_components_injector.get<cuttlefish::confui::HostVirtualInput&>();
 
   StreamerConfig streamer_config;
 
@@ -244,7 +232,7 @@ int main(int argc, char** argv) {
   }
 
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
-      confui_virtual_input, &kernel_logs_event_handler, lights_observer);
+      *input_connector, &kernel_logs_event_handler, lights_observer);
 
   RecordingManager recording_manager;
 
@@ -399,7 +387,6 @@ int main(int argc, char** argv) {
   if (audio_handler) {
     audio_handler->Start();
   }
-  host_confui_server.Start();
 
   if (instance.record_screen()) {
     LOG(VERBOSE) << "Waiting for recording manager initializing.";
