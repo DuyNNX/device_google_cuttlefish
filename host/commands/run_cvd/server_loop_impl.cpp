@@ -94,8 +94,11 @@ Result<void> ServerLoopImpl::Run() {
   }
   const auto& channel_to_secure_env =
       snapshot_control_files_->run_cvd_to_secure_env_fd;
+  const auto& channel_to_modem_simulator =
+      snapshot_control_files_->run_cvd_to_modem_simulator_fd;
   ProcessMonitor process_monitor(std::move(process_monitor_properties),
-                                 channel_to_secure_env);
+                                 channel_to_secure_env,
+                                 channel_to_modem_simulator);
 
   CF_EXPECT(process_monitor.StartAndMonitorProcesses());
   device_status_ = DeviceStatus::kActive;

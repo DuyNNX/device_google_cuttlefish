@@ -29,15 +29,24 @@ Result<SnapshotControlFiles> SnapshotControlFiles::Create(
   CF_EXPECTF(confui_server_fd->IsOpen(), "Could not open \"{}\": {}",
              confui_socket_path, confui_server_fd->StrError());
 
-  SharedFD snapshot_control_fd;
+  SharedFD secure_env_snapshot_control_fd;
   SharedFD run_cvd_to_secure_env_fd;
-  CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0, &snapshot_control_fd,
+  CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0,
+                                 &secure_env_snapshot_control_fd,
                                  &run_cvd_to_secure_env_fd));
+
+  SharedFD modem_simulator_snapshot_control_fd;
+  SharedFD run_cvd_to_modem_simulator_fd;
+  CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0,
+                                 &modem_simulator_snapshot_control_fd,
+                                 &run_cvd_to_modem_simulator_fd));
 
   return SnapshotControlFiles{
       confui_server_fd,
-      snapshot_control_fd,
+      secure_env_snapshot_control_fd,
       run_cvd_to_secure_env_fd,
+      modem_simulator_snapshot_control_fd,
+      run_cvd_to_modem_simulator_fd,
   };
 }
 

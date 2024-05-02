@@ -123,7 +123,7 @@ fruit::Component<fruit::Required<
 WmediumdServerComponent();
 
 Result<std::optional<MonitorCommand>> ModemSimulator(
-    const CuttlefishConfig::InstanceSpecific&);
+    const CuttlefishConfig::InstanceSpecific&, AutoSnapshotControlFiles::Type&);
 
 fruit::Component<
     fruit::Required<const CuttlefishConfig, KernelLogPipeProvider,

@@ -156,29 +156,42 @@ Result<void> StopSubprocesses(std::vector<MonitorEntry>& monitored) {
   return {};
 }
 
-Result<void> SuspendResumeImpl(std::vector<MonitorEntry>& monitor_entries,
-                               std::mutex& properties_mutex,
-                               const SharedFD& channel_to_secure_env,
-                               const bool is_suspend,
-                               SharedFD child_monitor_socket) {
-  std::lock_guard lock(properties_mutex);
-  auto secure_env_itr = std::find_if(
-      monitor_entries.begin(), monitor_entries.end(), [](MonitorEntry& entry) {
+// Custom handling of processes to suspend/resume
+Result<void> FindAndSuspendResumeProcess(
+    std::vector<MonitorEntry>& monitor_entries, const SharedFD& channel,
+    const std::string process_name, bool is_suspend) {
+  auto process_itr = std::find_if(
+      monitor_entries.begin(), monitor_entries.end(),
+      [&process_name](MonitorEntry& entry) {
         auto prog_name = android::base::Basename(entry.cmd->Executable());
-        return (prog_name == "secure_env");
+        return (prog_name == process_name);
       });
-  if (secure_env_itr != monitor_entries.end()) {
-    CF_EXPECT(channel_to_secure_env->IsOpen(),
-              "channel to secure_env is not open.");
+  if (process_itr != monitor_entries.end()) {
+    CF_EXPECT(channel->IsOpen(), "channel to" + process_name + " is not open.");
     run_cvd::ExtendedLauncherAction extended_action;
     if (is_suspend) {
       extended_action.mutable_suspend();
     } else {
       extended_action.mutable_resume();
     }
-    CF_EXPECT(RunLauncherAction(channel_to_secure_env, extended_action,
-                                std::nullopt));
+    CF_EXPECT(RunLauncherAction(channel, extended_action, std::nullopt));
   }
+  return {};
+}
+
+Result<void> SuspendResumeImpl(std::vector<MonitorEntry>& monitor_entries,
+                               std::mutex& properties_mutex,
+                               const SharedFD& channel_to_secure_env,
+                               const SharedFD& channel_to_modem_simulator,
+                               const bool is_suspend,
+                               SharedFD child_monitor_socket) {
+  std::lock_guard lock(properties_mutex);
+
+  CF_EXPECT(FindAndSuspendResumeProcess(monitor_entries, channel_to_secure_env,
+                                        "secure_env", is_suspend));
+  CF_EXPECT(FindAndSuspendResumeProcess(monitor_entries,
+                                        channel_to_modem_simulator,
+                                        "modem_simulator", is_suspend));
 
   for (const auto& entry : monitor_entries) {
     if (!entry.cmd) {
@@ -204,6 +217,10 @@ Result<void> SuspendResumeImpl(std::vector<MonitorEntry>& monitor_entries,
     }
     if (prog_name == "secure_env") {
       // secure_env was handled above in a customized way
+      continue;
+    }
+    if (prog_name == "modem_simulator") {
+      // modem_simulator was handled above in a customized way
       continue;
     }
 
@@ -286,18 +303,20 @@ Result<void> ProcessMonitor::ReadMonitorSocketLoop(std::atomic_bool& running) {
 }
 
 Result<void> ProcessMonitor::SuspendHostProcessesImpl() {
-  CF_EXPECT(SuspendResumeImpl(properties_.entries_, properties_mutex_,
-                              channel_to_secure_env_, /* is_suspend */ true,
-                              child_monitor_socket_),
-            "Failed suspend");
+  CF_EXPECT(
+      SuspendResumeImpl(properties_.entries_, properties_mutex_,
+                        channel_to_secure_env_, channel_to_modem_simulator_,
+                        /* is_suspend */ true, child_monitor_socket_),
+      "Failed suspend");
   return {};
 }
 
 Result<void> ProcessMonitor::ResumeHostProcessesImpl() {
-  CF_EXPECT(SuspendResumeImpl(properties_.entries_, properties_mutex_,
-                              channel_to_secure_env_, /* is_suspend */ false,
-                              child_monitor_socket_),
-            "Failed resume");
+  CF_EXPECT(
+      SuspendResumeImpl(properties_.entries_, properties_mutex_,
+                        channel_to_secure_env_, channel_to_modem_simulator_,
+                        /* is_suspend */ false, child_monitor_socket_),
+      "Failed resume");
   return {};
 }
 
@@ -355,9 +374,11 @@ ProcessMonitor::Properties ProcessMonitor::Properties::SandboxProcesses(
 }
 
 ProcessMonitor::ProcessMonitor(ProcessMonitor::Properties&& properties,
-                               const SharedFD& secure_env_fd)
+                               const SharedFD& secure_env_fd,
+                               const SharedFD& modem_simulator_fd)
     : properties_(std::move(properties)),
       channel_to_secure_env_(secure_env_fd),
+      channel_to_modem_simulator_(modem_simulator_fd),
       monitor_(-1) {}
 
 Result<void> ProcessMonitor::StopMonitoredProcesses() {
