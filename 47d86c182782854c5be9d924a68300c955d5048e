@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcabb62d_7b9a9deb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-05-02T00:40:00Z",
+      "side": 1,
+      "message": "@seungjaeyoo@google.com, can we add --gpus all in the CO instead of the script?",
+      "revId": "47d86c182782854c5be9d924a68300c955d5048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
