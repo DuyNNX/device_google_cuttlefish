@@ -18,6 +18,7 @@
 #include "host/commands/modem_simulator/channel_monitor.h"
 #include "host/commands/modem_simulator/modem_service.h"
 #include "host/commands/modem_simulator/nvram_config.h"
+#include "host/commands/modem_simulator/suspend_resume_handler.h"
 #include "host/commands/modem_simulator/thread_looper.h"
 
 namespace cuttlefish {

@@ -86,7 +86,8 @@ class ProcessMonitor {
   /*
    * secure_env_fd is to send suspend/resume commands to secure_env.
    */
-  ProcessMonitor(Properties&&, const SharedFD& secure_env_fd);
+  ProcessMonitor(Properties&&, const SharedFD& secure_env_fd,
+                 const SharedFD& modem_simulator_fd);
 
   // Start all processes given by AddCommand.
   Result<void> StartAndMonitorProcesses();
@@ -112,6 +113,7 @@ class ProcessMonitor {
 
   Properties properties_;
   const SharedFD channel_to_secure_env_;
+  const SharedFD channel_to_modem_simulator_;
   pid_t monitor_;
   SharedFD parent_monitor_socket_;
   SharedFD child_monitor_socket_;
