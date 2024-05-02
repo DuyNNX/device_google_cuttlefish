@@ -63,6 +63,30 @@
       },
       "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb0c533_ce06b75b",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-05-02T01:56:50Z",
+      "side": 1,
+      "message": "\u003e Formatting differences are no issue though, as long as the functionality is the same.\n\nAh, okay. Then I\u0027ll just submit this change to the AOSP. I was just worried about whether formatting difference matters.",
+      "parentUuid": "1900ce1e_fa759e40",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 30
+      },
+      "revId": "6fc8d629aa62545d2719a6c6efebf2a0fc0c82f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
