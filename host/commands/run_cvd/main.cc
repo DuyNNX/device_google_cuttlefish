@@ -164,7 +164,7 @@ fruit::Component<> runCvdComponent(
       .install(RootCanalComponent)
       .install(AutoCmd<Casimir>::Component)
       .install(NetsimServerComponent)
-      .install(AutoSecureEnvFiles::Component)
+      .install(AutoControlFiles::Component)
       .install(AutoCmd<SecureEnv>::Component)
       .install(serverLoopComponent)
       .install(WebRtcRecorderComponent)
