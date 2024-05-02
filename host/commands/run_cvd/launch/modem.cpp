@@ -61,7 +61,8 @@ static StopperResult StopModemSimulator(int id) {
 }
 
 Result<std::optional<MonitorCommand>> ModemSimulator(
-    const CuttlefishConfig::InstanceSpecific& instance) {
+    const CuttlefishConfig::InstanceSpecific& instance,
+    AutoCFControlFiles::Type& cf_control_files) {
   if (!instance.enable_modem_simulator()) {
     LOG(DEBUG) << "Modem simulator not enabled";
     return {};
@@ -104,6 +105,8 @@ Result<std::optional<MonitorCommand>> ModemSimulator(
     cmd.AppendToLastParameter(socket);
     first_socket = false;
   }
+  cmd.AddParameter("-snapshot_fd=",
+                   cf_control_files->modem_simulator_snapshot_control_fd);
   return cmd;
 }
 
