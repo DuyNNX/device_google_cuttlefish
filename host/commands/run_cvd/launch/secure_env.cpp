@@ -39,7 +39,7 @@ Result<MonitorCommand> SecureEnv(
   command.AddParameter("-confui_server_fd=",
                        cf_control_files->confui_server_fd);
   command.AddParameter("-snapshot_control_fd=",
-                       cf_control_files->snapshot_control_fd);
+                       cf_control_files->secure_env_snapshot_control_fd);
 
   std::vector<std::string> fifo_paths = {
       instance.PerInstanceInternalPath("keymaster_fifo_vm.in"),
