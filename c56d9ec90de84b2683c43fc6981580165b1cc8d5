@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8332ac3_fdcbbe5c",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-05-02T22:44:42Z",
+      "side": 0,
+      "message": "This enum uses already defined codes. kSelectError is not even used at the moment.\n\nSwitching to `RunnerExitCodes` instead https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/command_util/runner/defs.h;l\u003d25?q\u003ddefs.\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain:device%2Fgoogle%2Fcuttlefish%2Fhost%2Flibs%2F",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "c56d9ec90de84b2683c43fc6981580165b1cc8d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
