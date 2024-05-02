@@ -479,8 +479,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--vhost-net");
   }
 
-  if (config.virtio_mac80211_hwsim() &&
-      !environment.vhost_user_mac80211_hwsim().empty()) {
+  if (false) {
     crosvm_cmd.Cmd().AddParameter("--vhost-user=mac80211-hwsim,socket=",
                                   environment.vhost_user_mac80211_hwsim());
   }
@@ -510,6 +509,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     CF_EXPECT(ConfigureGpu(config, &crosvm_cmd.Cmd()));
   }
 
+  /*
   if (instance.hwcomposer() != kHwComposerNone) {
     const bool pmem_disabled = instance.mte() || !instance.use_pmem();
     if (!pmem_disabled && FileExists(instance.hwcomposer_pmem_path())) {
@@ -517,6 +517,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
                                     instance.hwcomposer_pmem_path());
     }
   }
+  */
 
   const auto gpu_capture_enabled = !instance.gpu_capture_binary().empty();
 
@@ -569,14 +570,15 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
           ",height=", touchpad_config.height,
           ",name=", kTouchpadDefaultPrefix, i, "]");
     }
-    crosvm_cmd.Cmd().AddParameter("--input=rotary[path=",
-                                  instance.rotary_socket_path(), "]");
+    //crosvm_cmd.Cmd().AddParameter("--input=rotary[path=",
+    //                              instance.rotary_socket_path(), "]");
     crosvm_cmd.Cmd().AddParameter("--input=keyboard[path=",
                                   instance.keyboard_socket_path(), "]");
     crosvm_cmd.Cmd().AddParameter("--input=switches[path=",
                                   instance.switches_socket_path(), "]");
   }
 
+/*
   SharedFD wifi_tap;
   // GPU capture can only support named files and not file descriptors due to
   // having to pass arguments to crosvm via a wrapper script.
@@ -592,6 +594,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     }
   }
 #endif
+*/
 
   const bool pmem_disabled = instance.mte() || !instance.use_pmem();
   if (!pmem_disabled && FileExists(instance.access_kregistry_path())) {
@@ -604,7 +607,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
                                   ",size=", FileSize(instance.pstore_path()));
   }
 
-  if (instance.enable_sandbox()) {
+  if (false) {
     const bool seccomp_exists = DirectoryExists(instance.seccomp_policy_dir());
     const std::string& var_empty_dir = kCrosvmVarEmptyDir;
     const bool var_empty_available = DirectoryExists(var_empty_dir);
@@ -638,8 +641,12 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   // kernel log event features working. If an alternative "earlycon" boot
   // console is configured below on a legacy serial port, it will control
   // the main log until the virtio-console takes over.
-  crosvm_cmd.AddHvcReadOnly(instance.kernel_log_pipe_name(),
-                            instance.enable_kernel_log());
+  if (instance.enable_kernel_log()) {
+    crosvm_cmd.AddHvcReadOnly(instance.kernel_log_pipe_name(),
+                              instance.enable_kernel_log());
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc1 = serial console
   if (instance.console()) {
@@ -693,19 +700,28 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
 
   // /dev/hvc2 = serial logging
   // Serial port for logcat, redirected to a pipe
-  crosvm_cmd.AddHvcReadOnly(instance.logcat_pipe_name());
+  if (instance.enable_kernel_log()) {
+    crosvm_cmd.AddHvcReadOnly(instance.logcat_pipe_name());
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc3 = keymaster (C++ implementation)
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-      instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
-  // /dev/hvc4 = gatekeeper
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
-      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+  if (false) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+        instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
+    // /dev/hvc4 = gatekeeper
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+        instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc5 = bt
-  if (config.enable_host_bluetooth()) {
+  if (false) {
     crosvm_cmd.AddHvcReadWrite(
         instance.PerInstanceInternalPath("bt_fifo_vm.out"),
         instance.PerInstanceInternalPath("bt_fifo_vm.in"));
@@ -715,7 +731,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
 
   // /dev/hvc6 = gnss
   // /dev/hvc7 = location
-  if (instance.enable_gnss_grpc_proxy()) {
+  if (false) {
     crosvm_cmd.AddHvcReadWrite(
         instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
         instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"));
@@ -729,12 +745,16 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   }
 
   // /dev/hvc8 = confirmationui
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("confui_fifo_vm.out"),
-      instance.PerInstanceInternalPath("confui_fifo_vm.in"));
+  if (false) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("confui_fifo_vm.out"),
+        instance.PerInstanceInternalPath("confui_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc9 = uwb
-  if (config.enable_host_uwb()) {
+  if (false) {
     crosvm_cmd.AddHvcReadWrite(
         instance.PerInstanceInternalPath("uwb_fifo_vm.out"),
         instance.PerInstanceInternalPath("uwb_fifo_vm.in"));
@@ -743,17 +763,25 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   }
 
   // /dev/hvc10 = oemlock
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("oemlock_fifo_vm.out"),
-      instance.PerInstanceInternalPath("oemlock_fifo_vm.in"));
+  if (true) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("oemlock_fifo_vm.out"),
+        instance.PerInstanceInternalPath("oemlock_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc11 = keymint (Rust implementation)
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("keymint_fifo_vm.out"),
-      instance.PerInstanceInternalPath("keymint_fifo_vm.in"));
+  if (false) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("keymint_fifo_vm.out"),
+        instance.PerInstanceInternalPath("keymint_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc12 = NFC
-  if (config.enable_host_nfc()) {
+  if (false) {
     crosvm_cmd.AddHvcReadWrite(
         instance.PerInstanceInternalPath("nfc_fifo_vm.out"),
         instance.PerInstanceInternalPath("nfc_fifo_vm.in"));
@@ -763,12 +791,16 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
 
 
   // /dev/hvc13 = sensors
-  crosvm_cmd.AddHvcReadWrite(
-      instance.PerInstanceInternalPath("sensors_fifo_vm.out"),
-      instance.PerInstanceInternalPath("sensors_fifo_vm.in"));
+  if (false) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("sensors_fifo_vm.out"),
+        instance.PerInstanceInternalPath("sensors_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
 
   // /dev/hvc14 = MCU CONTROL
-  if (instance.mcu()["control"]["type"].asString() == "serial") {
+  if (false) {
     auto path = instance.PerInstanceInternalPath("mcu");
     path += "/" + instance.mcu()["control"]["path"].asString();
     crosvm_cmd.AddHvcReadWrite(path, path);
@@ -777,7 +809,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   }
 
   // /dev/hvc15 = MCU UART
-  if (instance.mcu()["uart0"]["type"].asString() == "serial") {
+  if (false) {
     auto path = instance.PerInstanceInternalPath("mcu");
     path += "/" + instance.mcu()["uart0"]["path"].asString();
     crosvm_cmd.AddHvcReadWrite(path, path);
@@ -795,7 +827,7 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
                           << VmManager::kMaxDisks + VmManager::kDefaultNumHvcs
                           << " devices");
 
-  if (instance.enable_audio()) {
+  if (false) {
     crosvm_cmd.Cmd().AddParameter("--sound=", instance.audio_server_path());
   }
 
