@@ -80,6 +80,30 @@
       },
       "revId": "47d86c182782854c5be9d924a68300c955d5048e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178ab246_d3164258",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-05-02T06:13:40Z",
+      "side": 1,
+      "message": "FYI, we need to install some packages in linux host only. (https://b.corp.google.com/issues/322089995#comment8)\n\nBTW, would you know if all ARM servers currently using this script are set with all preconditions like driver or toolkit? If so, Dennis\u0027s concern would be a hard blocker of submitting this change. @weihsu@google.com",
+      "parentUuid": "565d3ddf_2246aeb4",
+      "range": {
+        "startLine": 174,
+        "startChar": 31,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "47d86c182782854c5be9d924a68300c955d5048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
