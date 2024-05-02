@@ -55,13 +55,10 @@ class ScreenConnector : public ScreenConnectorInfo,
 
   using FrameMultiplexer = ScreenConnectorInputMultiplexer<ProcessedFrameType>;
 
-  INJECT(ScreenConnector(WaylandScreenConnector& sc_android_src,
-                         HostModeCtrl& host_mode_ctrl))
+  INJECT(ScreenConnector(WaylandScreenConnector& sc_android_src))
       : sc_android_src_(sc_android_src),
-        host_mode_ctrl_{host_mode_ctrl},
         on_next_frame_cnt_{0},
-        render_confui_cnt_{0},
-        sc_frame_multiplexer_{host_mode_ctrl_} {
+        sc_frame_multiplexer_{} {
     auto config = cuttlefish::CuttlefishConfig::Get();
     if (!config) {
       LOG(FATAL) << "CuttlefishConfig is not available.";
@@ -110,11 +107,6 @@ class ScreenConnector : public ScreenConnectorInfo,
         [this](std::uint32_t display_number, std::uint32_t frame_w,
                std::uint32_t frame_h, std::uint32_t frame_stride_bytes,
                std::uint8_t* frame_bytes) {
-          const bool is_confui_mode = host_mode_ctrl_.IsConfirmatioUiMode();
-          if (is_confui_mode) {
-            return;
-          }
-
           ProcessedFrameType processed_frame;
 
           {
@@ -146,45 +138,12 @@ class ScreenConnector : public ScreenConnectorInfo,
    */
   ProcessedFrameType OnNextFrame() { return sc_frame_multiplexer_.Pop(); }
 
-  /**
-   * ConfUi calls this when it has frames to render
-   *
-   * This won't be called if not by Confirmation UI. This won't affect rendering
-   * Android guest frames if Confirmation UI HAL is not active.
-   *
-   */
-  bool RenderConfirmationUi(std::uint32_t display_number,
-                            std::uint32_t frame_width,
-                            std::uint32_t frame_height,
-                            std::uint32_t frame_stride_bytes,
-                            std::uint8_t* frame_bytes) override {
-    render_confui_cnt_++;
-    // wait callback is not set, the streamer is not ready
-    // return with LOG(ERROR)
-    if (!IsCallbackSet()) {
-      ConfUiLog(ERROR) << "callback function to process frames is not yet set";
-      return false;
-    }
-    ProcessedFrameType processed_frame;
-    auto this_thread_name = cuttlefish::confui::thread::GetName();
-    ConfUiLog(DEBUG) << this_thread_name
-                     << "is sending a #" + std::to_string(render_confui_cnt_)
-                     << "Conf UI frame";
-    callback_from_streamer_(display_number, frame_width, frame_height,
-                            frame_stride_bytes, frame_bytes, processed_frame);
-    // now add processed_frame to the queue
-    sc_frame_multiplexer_.PushToConfUiQueue(std::move(processed_frame));
-    return true;
-  }
-
  protected:
   ScreenConnector() = delete;
 
  private:
   WaylandScreenConnector& sc_android_src_;
-  HostModeCtrl& host_mode_ctrl_;
   unsigned long long int on_next_frame_cnt_;
-  unsigned long long int render_confui_cnt_;
   /**
    * internally has conf ui & android queues.
    *
