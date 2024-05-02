@@ -28,11 +28,13 @@ struct SnapshotControlFiles {
   SharedFD confui_server_fd;
   SharedFD secure_env_snapshot_control_fd;
   SharedFD run_cvd_to_secure_env_fd;
+  SharedFD modem_simulator_snapshot_control_fd;
+  SharedFD run_cvd_to_modem_simulator_fd;
 
   static Result<SnapshotControlFiles> Create(
       const CuttlefishConfig::InstanceSpecific&);
 };
 
-using AutoSnapshotControlFiles = AutoSetup<SnapshotControlFiles::Create>;
+using AutoSnapshotControlFiles = const AutoSetup<SnapshotControlFiles::Create>;
 
 }  // namespace cuttlefish

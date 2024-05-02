@@ -20,18 +20,13 @@
 #include <vector>
 
 #include "common/libs/fs/shared_fd.h"
+#include "host/libs/command_util/util.h"
 
 class ModemServiceTest;
 
 namespace cuttlefish {
 
 class ModemSimulator;
-
-enum ModemSimulatorExitCodes : int {
-  kSuccess = 0,
-  kSelectError = 1,
-  kServerError = 2,
-};
 
 class ClientId {
  public:
