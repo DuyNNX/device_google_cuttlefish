@@ -32,6 +32,8 @@
 // there should be at least 1 valid fd
 DEFINE_string(server_fds, "", "A comma separated list of file descriptors");
 DEFINE_int32(sim_type, 1, "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
+DEFINE_int32(snapshot_fd, -1,
+             "A socket connected to run_cvd for snapshot operations");
 
 namespace cuttlefish {
 namespace {
@@ -124,11 +126,15 @@ int ModemSimulatorMain(int argc, char** argv) {
     LOG(ERROR) << "Unable to create monitor socket for modem simulator";
     std::exit(kServerError);
   }
-
+  SharedFD snapshot_socket = SharedFD::Dup(FLAGS_snapshot_fd);
+  if (!snapshot_socket->IsOpen()) {
+    return -1;
+  }
   // Server loop
   while (true) {
     SharedFDSet read_set;
     read_set.Set(monitor_socket);
+    read_set.Set(snapshot_socket);
     int num_fds = Select(&read_set, nullptr, nullptr, nullptr);
     if (num_fds <= 0) {  // Ignore select error
       LOG(ERROR) << "Select call returned error : " << strerror(errno);
@@ -157,6 +163,35 @@ int ModemSimulatorMain(int argc, char** argv) {
         } else {
           modem_simulators[id]->SetRemoteClient(conn, true);
         }
+      }
+    } else if (read_set.IsSet(snapshot_socket)) {
+      SnapshotSocketMessage suspend_request;
+      if (sizeof(suspend_request) !=
+          snapshot_socket->Read(&suspend_request, sizeof(suspend_request))) {
+        LOG(ERROR) << "Failed to read socket to suspend modem_simulator";
+        // Exit modem simulator, error occurred and state cannot be guaranteed.
+        return -1;
+      }
+      LOG(INFO) << "THIS IS JUST TO VALIDATE THINGS ARE FUNCTIONING";
+      // Send the ACK response.
+      const SnapshotSocketMessage ack_response =
+          SnapshotSocketMessage::kSuspendAck;
+      if (sizeof(ack_response) !=
+          snapshot_socket->Write(&ack_response, sizeof(ack_response))) {
+        LOG(ERROR)
+            << "Failed to write socket to ack suspend of modem_simulator";
+      }
+      SnapshotSocketMessage resume_request;
+      if (sizeof(resume_request) !=
+          snapshot_socket->Read(&resume_request, sizeof(resume_request))) {
+        LOG(ERROR) << "Failed to read socket to resume modem_simulator";
+        return -1;
+      }
+      LOG(INFO) << "THIS IS JUST TO VALIDATE THINGS ARE FUNCTIONING^2";
+      if (resume_request != SnapshotSocketMessage::kResume) {
+        LOG(ERROR) << "Suspended and got a message. Alas, no resume. Resume "
+                      "where? ¯\\_(ツ)_/¯";
+        return -1;
       }
     }
   }
