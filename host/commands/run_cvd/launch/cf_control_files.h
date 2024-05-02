@@ -24,15 +24,15 @@
 
 namespace cuttlefish {
 
-struct SecureEnvFiles {
+struct CFControlFiles {
   SharedFD confui_server_fd;
   SharedFD snapshot_control_fd;
   SharedFD run_cvd_to_secure_env_fd;
 
-  static Result<SecureEnvFiles> Create(
+  static Result<CFControlFiles> Create(
       const CuttlefishConfig::InstanceSpecific&);
 };
 
-using AutoSecureEnvFiles = AutoSetup<SecureEnvFiles::Create>;
+using AutoCFControlFiles = AutoSetup<CFControlFiles::Create>;
 
 }  // namespace cuttlefish
