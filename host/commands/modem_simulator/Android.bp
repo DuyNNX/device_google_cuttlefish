@@ -40,6 +40,8 @@ cc_defaults {
     shared_libs: [
         "libcuttlefish_fs",
         "libcuttlefish_utils",
+        "libcuttlefish_command_util",
+        "libcuttlefish_run_cvd_proto",
         "libbase",
         "libjsoncpp",
         "libnl",
