@@ -16,6 +16,47 @@
       "message": "@seungjaeyoo@google.com, can we add --gpus all in the CO instead of the script?",
       "revId": "47d86c182782854c5be9d924a68300c955d5048e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edfee57_e8dbf14b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-05-02T01:18:16Z",
+      "side": 1,
+      "message": "I think in CO, we could use `DeviceRequest` included in HostConfig. \\\nhttps://pkg.go.dev/github.com/docker/docker/api/types/container#DeviceRequest\n\n\nAlso I found a way to construct `DeviceRequest` for GPU option. \\\nhttps://pkg.go.dev/github.com/docker/cli@v26.1.1+incompatible/opts#GpuOpts\n\nHowever, I think it\u0027s better to use `--gpus` option in the script as well for now.",
+      "parentUuid": "bcabb62d_7b9a9deb",
+      "revId": "47d86c182782854c5be9d924a68300c955d5048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33894e16_eb00eb74",
+        "filename": "tools/launch_cvd_arm64_server_docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-05-02T01:18:16Z",
+      "side": 1,
+      "message": "I don\u0027t think it would be needed. Root container stands for uploading artifacts(CF image, cvd-host_package) into docker instance, and save its state as a new docker image(`root_image_id`).\n\n\n@jaeman@google.com Correct me if I\u0027m wrong.",
+      "range": {
+        "startLine": 84,
+        "startChar": 47,
+        "endLine": 84,
+        "endChar": 57
+      },
+      "revId": "47d86c182782854c5be9d924a68300c955d5048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
