@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2cd1a7_33aaa2b2",
+        "filename": "host/commands/run_cvd/launch/cf_control_files.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-02T23:20:28Z",
+      "side": 1,
+      "message": "maybe drop the \"CF\" prefix since this is the CF repo",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "c56d9ec90de84b2683c43fc6981580165b1cc8d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8390153_5e3cffa9",
+        "filename": "host/commands/run_cvd/launch/cf_control_files.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-02T23:20:28Z",
+      "side": 1,
+      "message": "this name is too vague now. maybe `secure_env_to_run_cvd_fd`",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "c56d9ec90de84b2683c43fc6981580165b1cc8d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
