@@ -65,8 +65,8 @@ DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/shared/phone/overlay
 PRODUCT_PACKAGES += cuttlefish_phone_overlay_frameworks_base_core
 
 # NFC AIDL HAL
-PRODUCT_PACKAGES += \
-    com.google.cf.nfc
+#PRODUCT_PACKAGES += \
+#    com.google.cf.nfc
 
 TARGET_BOARD_INFO_FILE ?= device/google/cuttlefish/shared/phone/android-info.txt
 

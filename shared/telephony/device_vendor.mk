@@ -28,7 +28,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.telephony.default_network=9 \
 
 # If downstream target provides its own RILD, set TARGET_USES_CF_RILD := false
-TARGET_USES_CF_RILD ?= true
+TARGET_USES_CF_RILD ?= false
 ifeq ($(TARGET_USES_CF_RILD),true)
     PRODUCT_PACKAGES += com.google.cf.rild
 endif

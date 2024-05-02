@@ -196,7 +196,7 @@ Result<bool> DiskBuilder::BuildCompositeDiskIfNecessary() {
   }
 
   CF_EXPECT(vm_manager_ != VmmMode::kUnknown);
-  if (vm_manager_ == VmmMode::kCrosvm) {
+  if (false) {
     CF_EXPECT(!header_path_.empty(), "No header path");
     CF_EXPECT(!footer_path_.empty(), "No footer path");
     CreateCompositeDisk(partitions_, AbsolutePath(header_path_),
