@@ -1049,6 +1049,11 @@ android_system_image {
             },
         },
     },
+    product_variables: {
+        debuggable: {
+            deps: ["su"],
+        },
+    },
     fsverity: {
         inputs: [
             "etc/boot-image.prof",
@@ -1061,6 +1066,7 @@ android_system_image {
         ],
         libs: [":framework-res{.export-package.apk}"],
     },
+    build_logtags: true,
 }
 
 prebuilt_etc {
