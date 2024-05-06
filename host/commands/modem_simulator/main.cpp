@@ -182,6 +182,10 @@ int ModemSimulatorMain(int argc, char** argv) {
         // Exit modem simulator, error occurred and state cannot be guaranteed.
         return -1;
       }
+      nvram_config->SaveToFile(nvram_config_file);
+      for (auto& modem : modem_simulators) {
+        modem->SaveModemState();
+      }
       // Send the ACK response.
       const auto ack_response = LauncherResponse::kSuccess;
       if (sizeof(ack_response) !=
