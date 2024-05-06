@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d3dddd_9a15a7a7",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T22:06:07Z",
+      "side": 1,
+      "message": "In these functions that return `Result`s, please log `result.error().FormatForEnv()` as well.",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 61
+      },
+      "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9355a53d_9dfc5de7",
+        "filename": "host/commands/run_cvd/launch/modem.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T22:06:07Z",
+      "side": 1,
+      "message": "Can this be a `const` reference?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726ea3c3_040712a1",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T22:06:07Z",
+      "side": 1,
+      "message": "Not part of this CL, but can `monitor_entries` be a const reference?",
+      "range": {
+        "startLine": 161,
+        "startChar": 31,
+        "endLine": 161,
+        "endChar": 46
+      },
+      "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a826f6_1c2a53ef",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T22:06:07Z",
+      "side": 1,
+      "message": "nit: `const` reference",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fdd1ac_292a31f2",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T22:06:07Z",
+      "side": 1,
+      "message": "Don\u0027t understand this check. `process_itr` isn\u0027t actually used for anything afterwards. Is this to support the `--enable_modem_simulator\u003dfalse` case, where `channel_to_modem_simulator` is expected to be closed?",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 45
+      },
+      "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
