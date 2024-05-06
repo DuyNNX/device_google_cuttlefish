@@ -46,6 +46,30 @@
       },
       "revId": "20c347f35ccd1dbae144c3a4a592b4efeac5f4e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a83aece_ca18eb91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T22:46:45Z",
+      "side": 1,
+      "message": "`confui_server_fd` isn\u0027t related to snapshots, but it might be deleted soon, so sounds good.",
+      "parentUuid": "e1152381_f9d96ae8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "20c347f35ccd1dbae144c3a4a592b4efeac5f4e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
