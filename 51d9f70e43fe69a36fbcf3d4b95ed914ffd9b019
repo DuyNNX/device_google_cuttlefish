@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cb6feb_f4debea1",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-05-06T20:22:16Z",
+      "side": 1,
+      "message": "wasn\u0027t the socket successfully read in line 171? should this error message be about action type not being equal to `ActionsCase::kSuspend`?",
+      "range": {
+        "startLine": 178,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86d698d0_aa4e80cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/main.cpp",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "        LOG(ERROR) \u003c\u003c \"Failed to read socket to suspend modem_simulator, \"\n                   \u003c\u003c \"action type is \" \u003c\u003c action_type;\n"
+            },
+            {
+              "path": "host/commands/modem_simulator/main.cpp",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "        LOG(ERROR) \u003c\u003c \"Failed to read socket to resume modem_simulator, \"\n                   \u003c\u003c \"action type is \" \u003c\u003c action_type;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51d9f70e43fe69a36fbcf3d4b95ed914ffd9b019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
