@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5a6998_1a8119cd",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-05-06T19:40:20Z",
+      "side": 1,
+      "message": "nit: (i \u003c 0 || i \u003e\u003d n) following the ordering of integers.",
+      "range": {
+        "startLine": 922,
+        "startChar": 7,
+        "endLine": 922,
+        "endChar": 28
+      },
+      "revId": "123e0a6ca61f74426042f40c683ca72dcbad4602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7011f533_06c7d7bf",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-05-06T19:40:20Z",
+      "side": 1,
+      "message": "for clarity, can check the `i` value check earlier and avoid the nested if condition.\n\n```\nif (i \u003c 0 || i \u003e\u003d n) goto error;\n\nsize_t response_size \u003d 0;\nRIL_Data_Call_Response_v11 *presponse \u003d NULL;\n...\n\n```",
+      "range": {
+        "startLine": 1061,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 5
+      },
+      "revId": "123e0a6ca61f74426042f40c683ca72dcbad4602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
