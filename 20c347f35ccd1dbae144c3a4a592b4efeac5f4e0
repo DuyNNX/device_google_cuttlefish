@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aa75be_04fcaad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-06T21:46:12Z",
+      "side": 1,
+      "message": "Conflicted here because these files were all related to `secure_env`, but the new name and new responsibility is more vague.\n\nWould it be a lot of work to create a new class for the modem simulator control files?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "20c347f35ccd1dbae144c3a4a592b4efeac5f4e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
