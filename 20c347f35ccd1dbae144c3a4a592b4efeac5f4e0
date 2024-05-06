@@ -22,6 +22,30 @@
       },
       "revId": "20c347f35ccd1dbae144c3a4a592b4efeac5f4e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1152381_f9d96ae8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-05-06T22:08:01Z",
+      "side": 1,
+      "message": "I believe it would be the same amount of work as was done in this CL, while having double the code if it were replicated for modem simulator.\n\nI\u0027m not sure yet if this solution might eventually be used with netsimd of other processes should any new processes be added, or fail so I think this solution can be scaled more.\n\nI do agree however that the name is much more vague. WDYT about `SnapshotControlFiles` instead?",
+      "parentUuid": "15aa75be_04fcaad0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "20c347f35ccd1dbae144c3a4a592b4efeac5f4e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
