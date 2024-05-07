@@ -163,15 +163,13 @@ void NetworkService::InitializeNetworkOperator() {
     auto iter = operator_list_.begin();
     for (; iter != operator_list_.end(); ++iter) {
       if (iter->numeric == current_operator_numeric_) {
-        break;
+        iter->operator_state = NetworkOperator::OPER_STATE_CURRENT;
+        return;
       }
     }
-    if (iter == operator_list_.end()) {
-      current_operator_numeric_ = operator_list_.begin()->numeric;
-      operator_list_.begin()->operator_state = NetworkOperator::OPER_STATE_CURRENT;
-    } else {
-      iter->operator_state = NetworkOperator::OPER_STATE_CURRENT;
-    }
+    current_operator_numeric_ = operator_list_.begin()->numeric;
+    operator_list_.begin()->operator_state =
+        NetworkOperator::OPER_STATE_CURRENT;
   }
 }
 
