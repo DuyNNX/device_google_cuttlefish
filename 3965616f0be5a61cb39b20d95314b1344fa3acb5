@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170c3517_0491c0d2",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 0,
+      "message": "revert. i think you added an extra `}` above",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 1
+      },
+      "revId": "3965616f0be5a61cb39b20d95314b1344fa3acb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

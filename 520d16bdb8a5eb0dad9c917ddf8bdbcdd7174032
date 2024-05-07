@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c36626_36253091",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "prefer to put this in global scope, or right next to its usage",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "520d16bdb8a5eb0dad9c917ddf8bdbcdd7174032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80aa3e1_34851f3d",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "error log",
+      "revId": "520d16bdb8a5eb0dad9c917ddf8bdbcdd7174032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123b93c7_966a57c9",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "you can also do something like\n\n```\nif (!action.value().extended_action.has_suspend()) {\n```\n\nbut it is up to taste",
+      "range": {
+        "startLine": 177,
+        "startChar": 10,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "520d16bdb8a5eb0dad9c917ddf8bdbcdd7174032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc334e50_7f2e5c6b",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "maybe clearer\n\n```\nLOG(ERROR) \u003c\u003c \"Expected suspend message but got: \"\n           \u003c\u003c action.value().extended_action.ShortDebugString();\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 59
+      },
+      "revId": "520d16bdb8a5eb0dad9c917ddf8bdbcdd7174032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23568a71_f139edb4",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "include the error. `snapshot_socket-\u003eStrError()` i think",
+      "revId": "520d16bdb8a5eb0dad9c917ddf8bdbcdd7174032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44a1639_b39237d3",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "520d16bdb8a5eb0dad9c917ddf8bdbcdd7174032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

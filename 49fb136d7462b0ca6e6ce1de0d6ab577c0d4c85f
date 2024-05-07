@@ -114,6 +114,30 @@
       },
       "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2628de54_6e1a449a",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:05:24Z",
+      "side": 1,
+      "message": "i think so, except `channel_to_modem_simulator` will technically be open with nothing listening on the other end\n\nmaybe it would be nicer to handle this implicitly in the main loop below\n\n\n```\n  for (const auto\u0026 entry : monitor_entries) {\n    ...\n\n    if (prog_name \u003d\u003d \"secure_env\") {\n      run_cvd::ExtendedLauncherAction extended_action;\n      if (is_suspend) {\n        extended_action.mutable_suspend();\n      } else {\n        extended_action.mutable_resume();\n      }\n      CF_EXPECT(RunLauncherAction(\n          channel_to_secure_env, extended_action, std::nullopt));\n      continue;\n    }\n    if (prog_name \u003d\u003d \"modem_simulator\") {\n      run_cvd::ExtendedLauncherAction extended_action;\n      if (is_suspend) {\n        extended_action.mutable_suspend();\n      } else {\n        extended_action.mutable_resume();\n      }\n      CF_EXPECT(RunLauncherAction(\n          channel_to_modem_simulator, extended_action, std::nullopt));\n      continue;\n    }\n    \n    ...\n  }\n```",
+      "parentUuid": "f3fdd1ac_292a31f2",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 45
+      },
+      "revId": "49fb136d7462b0ca6e6ce1de0d6ab577c0d4c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
