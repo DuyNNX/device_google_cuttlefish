@@ -40,6 +40,30 @@
       ],
       "revId": "881ba54d67454731f099f00c543dd1794644b633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f307ca3_7d211d5c",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-05-07T19:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d4a742_902ea809",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "881ba54d67454731f099f00c543dd1794644b633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
