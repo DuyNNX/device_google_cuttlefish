@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f20b9f1_6573921c",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:42:10Z",
+      "side": 1,
+      "message": "chatted in person, but repeating here: this process has other threads doing the actual work of talking to the guest. we ought to suspend those as well before sending the ACK\n\nthose threads are actually talking over vsock though and we shouldn\u0027t need this careful suspend logic for vsock connections (unless we want to implement full state snapshotting support in modem simulator, which i\u0027m skeptical of at the moment). it is surprising if this CL fixes a problem. need to debug more",
+      "revId": "fdf8742f42ead6ebc8aaa8d0b173c575fdf678cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
