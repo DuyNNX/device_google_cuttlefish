@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f84d8f_9b6fef7f",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:08:03Z",
+      "side": 1,
+      "message": "can make it a bit nicer with the for-each style syntax\n\n```\n    for (auto\u0026 operator : operator_list_) {\n      if (operator.numeric \u003d\u003d current_operator_numeric_) {\n        operator.operator_state \u003d NetworkOperator::OPER_STATE_CURRENT;\n        return;\n      }\n    }\n```",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "8fc0204968638bfb24fbea4befb2e49fcb633bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34e4c02_a1e7ce90",
+        "filename": "host/commands/modem_simulator/nvram_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:08:03Z",
+      "side": 1,
+      "message": "const on a return-by-value type has no meaning",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "8fc0204968638bfb24fbea4befb2e49fcb633bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
