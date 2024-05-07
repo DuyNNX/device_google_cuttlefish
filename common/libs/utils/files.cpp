@@ -82,6 +82,30 @@ bool FileExists(const std::string& path, bool follow_symlinks) {
   return (follow_symlinks ? stat : lstat)(path.c_str(), &st) == 0;
 }
 
+Result<dev_t> FileDeviceId(const std::string& path) {
+  struct stat out;
+  CF_EXPECTF(stat(path.c_str(), &out) == 0,
+             "stat() failed trying to retrive device ID information for \"{}\" "
+             "with error: {}",
+             path, strerror(errno));
+  return out.st_dev;
+}
+
+Result<bool> CanHardLink(const std::string& path1, const std::string& path2) {
+  return CF_EXPECT(FileDeviceId(path1)) == CF_EXPECT(FileDeviceId(path2));
+}
+
+Result<std::string> CreateHardLink(const std::string& target,
+                                   const std::string& hardlink) {
+  if (!FileExists(hardlink)) {
+    CF_EXPECTF(link(target.c_str(), hardlink.c_str()) == 0,
+               "link() failed trying to create hardlink from \"{}\" to \"{}\" "
+               "with error: {}",
+               target, hardlink, strerror(errno));
+  }
+  return hardlink;
+}
+
 bool FileHasContent(const std::string& path) {
   return FileSize(path) > 0;
 }
