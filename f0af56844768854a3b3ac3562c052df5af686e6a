@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0148b9_e5d48b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-07T21:26:52Z",
+      "side": 1,
+      "message": "doing a partial snapshot makes me nervous. can you explain in detail why this is OK by itself?",
+      "revId": "f0af56844768854a3b3ac3562c052df5af686e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
