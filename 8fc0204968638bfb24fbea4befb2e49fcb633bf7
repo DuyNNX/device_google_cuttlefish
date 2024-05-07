@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daa71d8_15c4b289",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-05-07T21:21:54Z",
+      "side": 1,
+      "message": "I always forget that\u0027s an option. Thank you, done",
+      "parentUuid": "80f84d8f_9b6fef7f",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "8fc0204968638bfb24fbea4befb2e49fcb633bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e34e4c02_a1e7ce90",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-07T21:08:03Z",
       "side": 1,
       "message": "const on a return-by-value type has no meaning",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "8fc0204968638bfb24fbea4befb2e49fcb633bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a70026a_105b7089",
+        "filename": "host/commands/modem_simulator/nvram_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-05-07T21:21:54Z",
+      "side": 1,
+      "message": "Fixed - made variables const instead.",
+      "parentUuid": "e34e4c02_a1e7ce90",
       "range": {
         "startLine": 35,
         "startChar": 9,
