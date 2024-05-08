@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6def65eb_f14d3251",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-05-08T20:15:59Z",
+      "side": 1,
+      "message": "If `hardlink` already exists, but is not a hard link of `target` this function should return error.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cf16c5f_c0176b56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/files.cpp",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  if (!FileExists(hardlink) || !CanHardLink(target, hardlink)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e975d20618e675a5efd57e721986e5c72075543d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
