@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc9e521_43e8bfdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2024-05-08T19:22:34Z",
+      "side": 1,
+      "message": "abtd shows revert doesn\u0027t help",
+      "revId": "0e97b90d945318eb0f5fe3d5a89c4a72c54563c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
