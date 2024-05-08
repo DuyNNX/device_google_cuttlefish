@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86328c9_6350e44d",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-08T23:08:54Z",
+      "side": 1,
+      "message": "nit: [`PerInstanceLogPath`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/cuttlefish_config.h;l\u003d367;drc\u003db67e2bc92163a69d6e5655e1a6b39cee3be3fc72)",
+      "range": {
+        "startLine": 317,
+        "startChar": 10,
+        "endLine": 318,
+        "endChar": 72
+      },
+      "revId": "8850f11b7d7babce9f9837359742632bdbc42569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2990a33e_8472569e",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-08T23:08:54Z",
+      "side": 1,
+      "message": "nit: there is a [`WriteAll` overload](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d109;drc\u003dd3a648eee2ba4e6d999d7b10a68192f7105d6dfb) that takes a `const std::string\u0026` and can use its length.",
+      "range": {
+        "startLine": 329,
+        "startChar": 10,
+        "endLine": 330,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1e48527_d3eef674",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/assemble_cvd.cc",
+              "range": {
+                "startLine": 329,
+                "startChar": 0,
+                "endLine": 332,
+                "endChar": 0
+              },
+              "replacement": "          CF_EXPECT(WriteAll(fd, kSnapshotDelimiter, strlen(kSnapshotDelimiter)),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8850f11b7d7babce9f9837359742632bdbc42569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
