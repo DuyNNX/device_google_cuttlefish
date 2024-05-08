@@ -32,11 +32,13 @@ static constexpr char kOperatorNumeric[] = "operator_numeric";
 static constexpr char kModemTechnoloy[] = "modem_technoloy";
 static constexpr char kPreferredNetworkMode[] = "preferred_network_mode";
 static constexpr char kEmergencyMode[] = "emergency_mode";
+static constexpr char kNetworkRadioState[] = "network_radio_state";
 
 static constexpr int kDefaultNetworkSelectionMode = 0;     // AUTOMATIC
 static constexpr int kDefaultModemTechnoloy = 0x10;        // LTE
 static constexpr int kDefaultPreferredNetworkMode = 0x13;  // LTE | WCDMA | GSM
 static constexpr bool kDefaultEmergencyMode = false;
+static constexpr int kDefaultNetworkRadioState = 0;  // RADIO_STATE_OFF
 
 /**
  * Creates the (initially empty) config object and populates it with values from
@@ -139,6 +141,7 @@ void NvramConfig::InitDefaultNvramConfig() {
     instance.set_network_selection_mode(kDefaultNetworkSelectionMode);
     instance.set_preferred_network_mode(kDefaultPreferredNetworkMode);
     instance.set_emergency_mode(kDefaultEmergencyMode);
+    instance.set_network_radio_state(kDefaultNetworkRadioState);
   }
 }
 
@@ -188,6 +191,14 @@ bool NvramConfig::InstanceSpecific::emergency_mode() const {
 
 void NvramConfig::InstanceSpecific::set_emergency_mode(bool mode) {
   (*Dictionary())[kEmergencyMode] = mode;
+}
+
+int NvramConfig::InstanceSpecific::network_radio_state() const {
+  return (*Dictionary())[kNetworkRadioState].asInt();
+}
+
+void NvramConfig::InstanceSpecific::set_network_radio_state(int radio_state) {
+  (*Dictionary())[kNetworkRadioState] = radio_state;
 }
 
 int NvramConfig::sim_type() const {

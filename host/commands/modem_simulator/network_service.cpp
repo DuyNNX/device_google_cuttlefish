@@ -123,13 +123,14 @@ std::vector<CommandHandler> NetworkService::InitializeCommandHandlers() {
 }
 
 void NetworkService::InitializeServiceState() {
-  radio_state_ = RadioState::RADIO_STATE_OFF;
-
   modem_radio_capability_ =
       M_MODEM_TECH_GSM | M_MODEM_TECH_WCDMA | M_MODEM_TECH_LTE | M_MODEM_TECH_NR;
 
   auto nvram_config = NvramConfig::Get();
   auto instance = nvram_config->ForInstance(service_id_);
+
+  // Default to be RadioState::RADIO_STATE_OFF
+  radio_state_ = (RadioState)instance.network_radio_state();
 
   // Default to be ""
   current_operator_numeric_ = instance.operator_numeric();
@@ -1220,14 +1221,18 @@ void NetworkService::HandleReceiveRemoteCTEC(const Client& client,
   std::stringstream ss;
   std::string types = command.substr(std::string("AT+REMOTECTEC: ").size());
   int preferred_mask_new = std::stoi(types, nullptr, 10);
+  auto nvram_config = NvramConfig::Get();
+  auto instance = nvram_config->ForInstance(service_id_);
 
   if (preferred_mask_new != preferred_network_mode_) {
     preferred_network_mode_ = preferred_mask_new;
+    instance.set_preferred_network_mode(preferred_network_mode_);
   }
   auto current_network_mode_new =
       (ModemTechnology)getModemTechFromPrefer(preferred_mask_new);
   if (current_network_mode_new != current_network_mode_) {
     current_network_mode_ = current_network_mode_new;
+    instance.set_modem_technoloy(current_network_mode_);
     auto saved_state = voice_registration_status_.registration_state;
     UpdateRegisterState(NET_REGISTRATION_UNREGISTERED);
 

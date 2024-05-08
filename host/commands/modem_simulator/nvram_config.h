@@ -62,6 +62,9 @@ class NvramConfig {
     bool emergency_mode() const;
     void set_emergency_mode(bool mode);
 
+    int network_radio_state() const;
+    void set_network_radio_state(int radio_state);
+
    private:
     friend InstanceSpecific NvramConfig::ForInstance(int num) const;
     friend std::vector<InstanceSpecific> NvramConfig::Instances() const;
