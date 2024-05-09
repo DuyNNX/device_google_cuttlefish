@@ -1366,6 +1366,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     // wifi, bluetooth, connectivity setup
 
     instance.set_vhost_net(vhost_net_vec[instance_index]);
+    instance.set_openthread_node_id(num);
 
     // end of wifi, bluetooth, connectivity setup
 
