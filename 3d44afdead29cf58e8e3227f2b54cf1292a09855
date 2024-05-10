@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4a2ee8_6e5f03b5",
+        "filename": "guest/hals/light/lights/lights_vsock_server.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-10T06:36:40Z",
+      "side": 1,
+      "message": "Why do you get this from outside? Can this be VMADDR_CID_LOCAL?\n\ncontext: aosp/3080696",
+      "range": {
+        "startLine": 56,
+        "startChar": 55,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "3d44afdead29cf58e8e3227f2b54cf1292a09855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
