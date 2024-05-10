@@ -130,15 +130,11 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
   if (instance.camera_server_port()) {
     bootconfig_args["androidboot.vsock_camera_port"] =
         std::to_string(instance.camera_server_port());
-    bootconfig_args["androidboot.vsock_camera_cid"] =
-        std::to_string(instance.vsock_guest_cid());
   }
 
   if (instance.lights_server_port()) {
     bootconfig_args["androidboot.vsock_lights_port"] =
         std::to_string(instance.lights_server_port());
-    bootconfig_args["androidboot.vsock_lights_cid"] =
-        std::to_string(instance.vsock_guest_cid());
   }
 
   if (instance.enable_modem_simulator() &&
