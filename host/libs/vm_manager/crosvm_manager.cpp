@@ -43,6 +43,7 @@
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/crosvm_builder.h"
 #include "host/libs/vm_manager/qemu_manager.h"
+#include "vm_manager.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -419,6 +420,75 @@ Result<void> ConfigureGpu(const CuttlefishConfig& config, Command* crosvm_cmd) {
   return {};
 }
 
+// TODO: schuffelen - Make this general enough to cover all AddHvc* calls
+// TODO: schuffelen - Extract parts common with `BuildVhostUserGpu`
+// TODO: schuffelen - Use multiport features
+Result<VhostUserDeviceCommands> BuildVhostUserConsole(
+    const CuttlefishConfig::InstanceSpecific& instance,
+    Command& main_crosvm_cmd) {
+  SharedFD console_logs_fd_read, console_logs_fd_write;
+  CF_EXPECT(SharedFD::Pipe(&console_logs_fd_read, &console_logs_fd_write));
+
+  auto console_device_logs_cmd =
+      Command(HostBinaryPath("log_tee"))
+          .AddParameter("--process_name=crosvm_console")
+          .AddParameter("--log_fd_in=", console_logs_fd_read)
+          .SetStopper(KillSubprocessFallback([](Subprocess* proc) {
+            // Ask nicely so that log_tee gets a chance to process all the logs.
+            // TODO: b/335934714 - Make sure the process actually exits
+            bool res = kill(proc->pid(), SIGINT) == 0;
+            return res ? StopperResult::kStopSuccess
+                       : StopperResult::kStopFailure;
+          }));
+
+  auto console_socket_path =
+      instance.PerInstanceInternalUdsPath("vhost-user-console");
+  main_crosvm_cmd.AddParameter("--vhost-user");
+  main_crosvm_cmd.AddParameter("console,socket=", console_socket_path,
+                               ",pci-address=00:03.0");  // Where the console
+                                                         // would be otherwise
+  main_crosvm_cmd.AddPrerequisite([console_socket_path]() -> Result<void> {
+#ifdef __linux__
+    return WaitForUnixSocketListeningWithoutConnect(console_socket_path,
+                                                    /* timeoutSec=*/30);
+#else
+    return CF_ERR("Unhandled check if vhost user gpu ready.");
+#endif
+  });
+
+  CrosvmBuilder console_device;
+  // NOTE: The "main" crosvm process returns a kCrosvmVmResetExitCode when the
+  // guest exits but the "gpu" crosvm just exits cleanly with 0 after the "main"
+  // crosvm disconnects.
+  console_device.ApplyProcessRestarter(instance.crosvm_binary(),
+                                       /*first_time_argument=*/"",
+                                       /*exit_code=*/0);
+  console_device.Cmd().AddParameter("devices").AddParameter("--serial");
+  auto is_console = instance.enable_kernel_log() ? ",console=true" : "";
+  console_device.Cmd().AddParameter("vhost=", console_socket_path, ",type=file",
+                                    ",hardware=virtio-console,num=1,"
+                                    "path=",
+                                    instance.kernel_log_pipe_name(),
+                                    is_console);
+  if (instance.enable_sandbox()) {
+    console_device.Cmd().AddParameter("--jail");
+    console_device.Cmd().AddParameter("seccomp-policy-dir=",
+                                      instance.seccomp_policy_dir());
+  } else {
+    console_device.Cmd().AddParameter("--disable-sandbox");
+  }
+
+  console_device.Cmd().RedirectStdIO(Subprocess::StdIOChannel::kStdOut,
+                                     console_logs_fd_write);
+  console_device.Cmd().RedirectStdIO(Subprocess::StdIOChannel::kStdErr,
+                                     console_logs_fd_write);
+
+  return VhostUserDeviceCommands{
+      .device_cmd = std::move(console_device.Cmd()),
+      .device_logs_cmd = std::move(console_device_logs_cmd),
+  };
+}
+
 Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     const CuttlefishConfig& config,
     std::vector<VmmDependencyCommand*>& dependencyCommands) {
@@ -644,8 +714,9 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   // kernel log event features working. If an alternative "earlycon" boot
   // console is configured below on a legacy serial port, it will control
   // the main log until the virtio-console takes over.
-  crosvm_cmd.AddHvcReadOnly(instance.kernel_log_pipe_name(),
-                            instance.enable_kernel_log());
+  auto vhost_user_console =
+      CF_EXPECT(BuildVhostUserConsole(instance, crosvm_cmd.Cmd()));
+  crosvm_cmd.AddManualHvc();
 
   // /dev/hvc1 = serial console
   if (instance.console()) {
@@ -882,6 +953,9 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     commands.emplace_back(std::move(vhost_user_gpu->device_cmd));
     commands.emplace_back(std::move(vhost_user_gpu->device_logs_cmd));
   }
+
+  commands.emplace_back(std::move(vhost_user_console.device_cmd));
+  commands.emplace_back(std::move(vhost_user_console.device_logs_cmd));
 
   return commands;
 }

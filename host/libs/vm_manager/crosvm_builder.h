@@ -49,6 +49,8 @@ class CrosvmBuilder {
   // [[deprecated("do not add any more users")]]
   void AddSerial(const std::string& output, const std::string& input);
 
+  void AddManualHvc();
+
 #ifdef __linux__
   SharedFD AddTap(const std::string& tap_name,
                   std::optional<std::string_view> mac = std::nullopt,

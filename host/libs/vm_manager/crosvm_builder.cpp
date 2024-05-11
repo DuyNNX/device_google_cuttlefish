@@ -114,6 +114,8 @@ void CrosvmBuilder::AddSerial(const std::string& output,
                         ",type=file,path=", output, ",input=", input);
 }
 
+void CrosvmBuilder::AddManualHvc() { hvc_num_++; }
+
 #ifdef __linux__
 SharedFD CrosvmBuilder::AddTap(const std::string& tap_name,
                                std::optional<std::string_view> mac,
