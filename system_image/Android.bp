@@ -437,8 +437,9 @@ android_system_image {
         "liblog", // base_system
         "liblogwrap", // generic_system
         "liblz4", // generic_system
-        "libmedia_jni", // base_system
+        "libmdnssd", // base_system
         "libmedia", // base_system
+        "libmedia_jni", // base_system
         "libmediandk", // base_system
         "libminui", // generic_system
         "libmtp", // base_system
