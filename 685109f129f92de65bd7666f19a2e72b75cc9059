@@ -22,6 +22,30 @@
       },
       "revId": "685109f129f92de65bd7666f19a2e72b75cc9059",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2c4784_0e8eadbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-13T23:23:49Z",
+      "side": 1,
+      "message": "Whoops, thanks.",
+      "parentUuid": "f4f4978e_6138120b",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "685109f129f92de65bd7666f19a2e72b75cc9059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
