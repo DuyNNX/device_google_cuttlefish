@@ -42,7 +42,6 @@ apex {
     soc_specific: true,
     binaries: [
         "rename_netiface",
-        "//external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant:wpa_supplicant",
         "setup_wifi",
         "//device/generic/goldfish:mac80211_create_radios",
         "hostapd_cf",
@@ -58,7 +57,6 @@ apex {
         "p2p_supplicant.conf.cf",
     ],
     vintf_fragments: [
-        ":android.hardware.wifi.supplicant.xml",
         ":android.hardware.wifi.hostapd.xml",
     ],
 }

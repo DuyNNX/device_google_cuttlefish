@@ -486,6 +486,7 @@ ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
 PRODUCT_PACKAGES += com.android.hardware.wifi
 # Add com.google.cf.wifi for hostapd, wpa_supplicant, etc.
 PRODUCT_PACKAGES += com.google.cf.wifi
+PRODUCT_PACKAGES += com.android.hardware.wpa_supplicant
 $(call add_soong_config_namespace, wpa_supplicant)
 $(call add_soong_config_var_value, wpa_supplicant, platform_version, $(PLATFORM_VERSION))
 $(call add_soong_config_var_value, wpa_supplicant, nl80211_driver, CONFIG_DRIVER_NL80211_QCA)

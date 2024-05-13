@@ -15,7 +15,7 @@ service init_wifi_sh /apex/com.google.cf.wifi/bin/init.wifi
     oneshot
     disabled    # Started on post-fs-data
 
-service wpa_supplicant /apex/com.google.cf.wifi/bin/hw/wpa_supplicant \
+service wpa_supplicant /apex/com.android.hardware.wpa_supplicant/bin/hw/wpa_supplicant \
         -O/data/vendor/wifi/wpa/sockets -puse_p2p_group_interface=1p2p_device=1 \
         -m/apex/com.google.cf.wifi/etc/wifi/p2p_supplicant.conf \
         -g@android:wpa_wlan0 -dd
