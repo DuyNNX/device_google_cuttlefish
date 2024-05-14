@@ -70,6 +70,30 @@
       },
       "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2352b7_eed080cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-14T23:40:24Z",
+      "side": 1,
+      "message": "\"supports\" means\n\n`ctx.Target()` returns android_common (which becomes the only arch variant of this module), and `ctx.MultiTargets()` returns android_aarch64 and android_arm64. \n\ncompile_multilib controls what gets returned from MultiTargets(). This doesn\u0027t create any variant to the module. It\u0027s up to the module to add arch-specific far variation dependencies according to MultiTargets().\n\nThe problem I see however is that PackagingBase already has its own way of mathing deps, multilib.*.deps and MultiTargets. See [1].\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:build/soong/android/packaging.go;drc\u003d74f3f30ae440e545f78ea21fb6053b707aa1d646;l\u003d182",
+      "parentUuid": "625ac4cf_dadc4c52",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
