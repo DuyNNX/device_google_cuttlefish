@@ -302,6 +302,8 @@ android_system_image {
     avb_hash_algorithm: "sha256",
 
     deps: [
+        "drmserver", // media_system
+        "mediaserver", // base_system
         "abx",
         "aconfigd",
         "aflags",
@@ -672,8 +674,6 @@ android_system_image {
         lib32: {
             deps: [
                 "android.hardware.audio.service",
-                "drmserver", // media_system
-                "mediaserver", // base_system
             ],
         },
         lib64: {
