@@ -94,6 +94,30 @@
       },
       "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1d4242_d0dd3987",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-14T23:48:43Z",
+      "side": 1,
+      "message": "I will anyway make the suggested change, because I think that\u0027s more intuitive. It may not be as destructive as I am vaguely imagining.",
+      "parentUuid": "ab2352b7_eed080cf",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
