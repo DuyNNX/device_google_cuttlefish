@@ -22,6 +22,30 @@
       },
       "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6e75e7_7c2853cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-14T23:00:11Z",
+      "side": 1,
+      "message": "filesystem is a multitarget arch module (like android_app). without compile_multilib: \"both\", it supports common and arm64 architectures. with compile_multilib: \"both\", it supports common, arm64, and arm architecutures.\n\nwhat you are suggesting sounds like \n\n1. `compile_multilib` defaults to \"both\" for filesystem\n\n2. `deps` should act like today\u0027s `multilib.first.deps` and\n\n3.  introduce a new property like `multilib.both.deps` which is equivalent to today\u0027s `deps`\n\nright?\n\n#1 is doable, but not #2 and #3, because that\u0027s not how arch-specific dependencies are added in the existing multitarget arch modules (PackagingBase and its descendents, and android apps). the existing behavior is to add dependencies on both arches with compile_multilib: \"both\".\n \nchanging it would fail other module types inheriting from PackagingBase.",
+      "parentUuid": "87a9d2b9_fb3b9a47",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
