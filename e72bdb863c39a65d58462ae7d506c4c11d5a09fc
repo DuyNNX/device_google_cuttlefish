@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a9d2b9_fb3b9a47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-05-14T22:21:29Z",
+      "side": 1,
+      "message": "I don\u0027t totally understand multilib, but isn\u0027t this backwards?\n\nThere should only ever be 1 variation of a system image (having 2 system images makes no sense), but `compile_multilib:\n\"both\"` will make 2 variants, right?\n\nI think instead of adding `compile_multilib:\n\"both\"` to the system image and making some deps multilib-first, you should keep the system image multilib-first by default and make some deps multilib-both.",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
