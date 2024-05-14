@@ -302,101 +302,7 @@ android_system_image {
     avb_hash_algorithm: "sha256",
 
     deps: [
-        "android.hardware.biometrics.fingerprint@2.1", // generic_system
-        "android.hardware.radio@1.0", // generic_system
-        "android.hardware.radio@1.1", // generic_system
-        "android.hardware.radio@1.2", // generic_system
-        "android.hardware.radio@1.3", // generic_system
-        "android.hardware.radio@1.4", // generic_system
-        "android.hardware.radio.config@1.0", // generic_system
-        "android.hardware.radio.deprecated@1.0", // generic_system
-        "android.hardware.secure_element@1.0", // generic_system
-        "abx",
-        "aconfigd",
-        "aflags",
-        "am",
-        "android_build_prop",
-        "android_vintf_manifest",
-        "android.system.suspend-service",
-        "apexd",
-        "app_process",
-        "appops",
-        "appwidget",
-        "atrace",
-        "audioserver",
-        "bcc",
-        "blank_screen",
-        "blkid",
-        "bmgr",
-        "bootanimation",
-        "bootstat",
-        "boringssl_self_test",
-        "bpfloader",
-        "bu",
-        "bugreport",
-        "bugreportz",
-        "cameraserver",
-        "cgroups.json",
-        "cmd",
-        "content",
-        "cppreopts.sh", // generic_system
-        "credstore",
-        "debuggerd",
-        "device_config",
-        "dirty-image-objects",
-        "dmctl",
-        "dmesgd",
-        "dnsmasq",
-        "dpm",
-        "dump.erofs",
-        "dumpstate",
-        "dumpsys",
-        "e2fsck",
-        "etc_hosts",
-        "flags_health_check",
-        "framework-audio_effects.xml", // for handheld // handheld_system
-        "framework-sysconfig.xml",
-        "fsck_msdos",
-        "fsck.erofs",
-        "fsck.f2fs", // for media_system
-        "fsverity-release-cert-der",
-        "fs_config_files_system",
-        "fs_config_dirs_system",
-        "gatekeeperd",
-        "gpu_counter_producer",
-        "gpuservice",
-        "group_system",
-        "gsi_tool",
-        "gsid",
-        "heapprofd_client",
-        "heapprofd",
-        "hid",
-        "hiddenapi-package-whitelist.xml", // from runtime_libart
-        "idc_data",
-        "idmap2",
-        "idmap2d",
-        "ime",
-        "incident_helper",
-        "incident-helper-cmd",
-        "incident",
-        "incidentd",
-        "init_first_stage", // for boot partition
-        // "init.environ.rc", // TODO: move to soong
-        "init.usb.configfs.rc",
-        "init.usb.rc",
-        "init.zygote32.rc",
-        "init.zygote64_32.rc",
-        "init.zygote64.rc",
-        "initial-package-stopped-states.xml",
-        "input",
-        "installd",
-        "ip", // base_system
-        "iptables",
-        "kcmdlinectrl",
-        "keychars_data",
-        "keylayout_data",
-        "keystore2",
-        "ld.mc",
+        // TODO: move some of these to multilib.first.deps unless they are loaded in app processes
         "libaaudio",
         "libalarm_jni",
         "libamidi",
@@ -488,95 +394,194 @@ android_system_image {
         "libwebviewchromium_loader", // media_system
         "libwebviewchromium_plat_support", // media_system
         "libwilhelm", // base_system
-        "linker", // ok
-        "llkd", // base_system
-        "lmkd", // base_system
-        "local_time.default", // handheld_vendo
-        "locksettings", // base_system
-        "logcat", // base_system
-        "logd", // base_system
-        "lpdump", // base_system
-        "lshal", // base_system
-        "make_f2fs", // media_system
-        "mdnsd", // base_system
-        "media_profiles_V1_0.dtd", // base_system
-        "mediacodec.policy", // base_system
-        "mediaextractor", // base_system
-        "mediametrics", // base_system
-        "misctrl", // from base_system
-        "mke2fs", // base_system
-        "mkfs.erofs", // base_system
-        "monkey", // base_system
-        "mtectrl", // base_system
-        "ndc", // base_system
-        "netd", // base_system
-        "netutils-wrapper-1.0", // full_base
-        "odsign", // base_system
-        "otapreopt_script", // generic_system
-        "passwd_system", // base_system
-        "perfetto", // base_system
-        "ping", // base_system
-        "ping6", // base_system
-        "pintool", // base_system
-        "platform.xml", // base_system
-        "pm", // base_system
-        "preinstalled-packages-asl-files.xml", // base_system
-        "preinstalled-packages-platform-generic-system.xml", // generic_system
-        "preinstalled-packages-platform-handheld-system.xml", // handheld_system
-        "preinstalled-packages-platform.xml", // base_system
-        "preinstalled-packages-strict-signature.xml", // base_system
-        "preloaded-classes", // ok
-        "printflags", // base_system
-        "privapp-permissions-platform.xml", // base_system
-        "prng_seeder", // base_system
-        "recovery-persist", // base_system
-        "recovery-refresh", // generic_system
-        "requestsync", // media_system
-        "resize2fs", // base_system
-        "rss_hwm_reset", // base_system
-        "run-as", // base_system
-        "schedtest", // base_system
-        "screencap", // base_system
-        "screenrecord", // handheld_system
-        "sdcard", // base_system
-        "secdiscard", // base_system
-        "sensorservice", // base_system
-        "service", // base_system
-        "servicemanager", // base_system
-        "settings", // base_system
-        "sfdo", // base_system
-        "sgdisk", // base_system
-        "sm", // base_system
-        "snapshotctl", // base_system
-        "snapuserd_ramdisk", // ramdisk
-        "snapuserd", // base_system
-        "storaged", // base_system
-        "surfaceflinger", // base_system
-        "svc", // base_system
-        "task_profiles.json", // base_system
-        "tc", // base_system
-        "telecom", // base_system
-        "tombstoned", // base_system
-        "traced_probes", // base_system
-        "traced", // base_system
-        "tune2fs", // base_system
-        "uiautomator", // base_system
-        "uinput", // base_system
-        "uncrypt", // base_system
-        "update_engine_sideload", // recovery
-        "update_engine", // generic_system
-        "update_verifier", // generic_system
-        "usbd", // base_system
-        "vdc", // base_system
-        "virtual_camera", // handheld_system // release_package_virtual_camera
-        "vold", // base_system
-        "vr", // handheld_system
-        "watchdogd", // base_system
-        "wifi.rc", // base_system
-        "wificond", // base_system
-        "wm", // base_system
     ],
     multilib: {
+        first: {
+            deps: [
+                "android.hardware.biometrics.fingerprint@2.1", // generic_system
+                "android.hardware.radio@1.0", // generic_system
+                "android.hardware.radio@1.1", // generic_system
+                "android.hardware.radio@1.2", // generic_system
+                "android.hardware.radio@1.3", // generic_system
+                "android.hardware.radio@1.4", // generic_system
+                "android.hardware.radio.config@1.0", // generic_system
+                "android.hardware.radio.deprecated@1.0", // generic_system
+                "android.hardware.secure_element@1.0", // generic_system
+                "abx",
+                "aconfigd",
+                "aflags",
+                "am",
+                "android_build_prop",
+                "android_vintf_manifest",
+                "android.system.suspend-service",
+                "apexd",
+                "app_process",
+                "appops",
+                "appwidget",
+                "atrace",
+                "audioserver",
+                "bcc",
+                "blank_screen",
+                "blkid",
+                "bmgr",
+                "bootanimation",
+                "bootstat",
+                "boringssl_self_test",
+                "bpfloader",
+                "bu",
+                "bugreport",
+                "bugreportz",
+                "cameraserver",
+                "cgroups.json",
+                "cmd",
+                "content",
+                "cppreopts.sh", // generic_system
+                "credstore",
+                "debuggerd",
+                "device_config",
+                "dirty-image-objects",
+                "dmctl",
+                "dmesgd",
+                "dnsmasq",
+                "dpm",
+                "dump.erofs",
+                "dumpstate",
+                "dumpsys",
+                "e2fsck",
+                "etc_hosts",
+                "flags_health_check",
+                "framework-audio_effects.xml", // for handheld // handheld_system
+                "framework-sysconfig.xml",
+                "fsck_msdos",
+                "fsck.erofs",
+                "fsck.f2fs", // for media_system
+                "fsverity-release-cert-der",
+                "fs_config_files_system",
+                "fs_config_dirs_system",
+                "gatekeeperd",
+                "gpu_counter_producer",
+                "gpuservice",
+                "group_system",
+                "gsi_tool",
+                "gsid",
+                "heapprofd_client",
+                "heapprofd",
+                "hid",
+                "hiddenapi-package-whitelist.xml", // from runtime_libart
+                "idc_data",
+                "idmap2",
+                "idmap2d",
+                "ime",
+                "incident_helper",
+                "incident-helper-cmd",
+                "incident",
+                "incidentd",
+                "init_first_stage", // for boot partition
+                // "init.environ.rc", // TODO: move to soong
+                "init.usb.configfs.rc",
+                "init.usb.rc",
+                "init.zygote32.rc",
+                "init.zygote64_32.rc",
+                "init.zygote64.rc",
+                "initial-package-stopped-states.xml",
+                "input",
+                "installd",
+                "ip", // base_system
+                "iptables",
+                "kcmdlinectrl",
+                "keychars_data",
+                "keylayout_data",
+                "keystore2",
+                "ld.mc",
+                "linker", // ok
+                "llkd", // base_system
+                "lmkd", // base_system
+                "local_time.default", // handheld_vendo
+                "locksettings", // base_system
+                "logcat", // base_system
+                "logd", // base_system
+                "lpdump", // base_system
+                "lshal", // base_system
+                "make_f2fs", // media_system
+                "mdnsd", // base_system
+                "media_profiles_V1_0.dtd", // base_system
+                "mediacodec.policy", // base_system
+                "mediaextractor", // base_system
+                "mediametrics", // base_system
+                "misctrl", // from base_system
+                "mke2fs", // base_system
+                "mkfs.erofs", // base_system
+                "monkey", // base_system
+                "mtectrl", // base_system
+                "ndc", // base_system
+                "netd", // base_system
+                "netutils-wrapper-1.0", // full_base
+                "odsign", // base_system
+                "otapreopt_script", // generic_system
+                "passwd_system", // base_system
+                "perfetto", // base_system
+                "ping", // base_system
+                "ping6", // base_system
+                "pintool", // base_system
+                "platform.xml", // base_system
+                "pm", // base_system
+                "preinstalled-packages-asl-files.xml", // base_system
+                "preinstalled-packages-platform-generic-system.xml", // generic_system
+                "preinstalled-packages-platform-handheld-system.xml", // handheld_system
+                "preinstalled-packages-platform.xml", // base_system
+                "preinstalled-packages-strict-signature.xml", // base_system
+                "preloaded-classes", // ok
+                "printflags", // base_system
+                "privapp-permissions-platform.xml", // base_system
+                "prng_seeder", // base_system
+                "recovery-persist", // base_system
+                "recovery-refresh", // generic_system
+                "requestsync", // media_system
+                "resize2fs", // base_system
+                "rss_hwm_reset", // base_system
+                "run-as", // base_system
+                "schedtest", // base_system
+                "screencap", // base_system
+                "screenrecord", // handheld_system
+                "sdcard", // base_system
+                "secdiscard", // base_system
+                "sensorservice", // base_system
+                "service", // base_system
+                "servicemanager", // base_system
+                "settings", // base_system
+                "sfdo", // base_system
+                "sgdisk", // base_system
+                "sm", // base_system
+                "snapshotctl", // base_system
+                "snapuserd_ramdisk", // ramdisk
+                "snapuserd", // base_system
+                "storaged", // base_system
+                "surfaceflinger", // base_system
+                "svc", // base_system
+                "task_profiles.json", // base_system
+                "tc", // base_system
+                "telecom", // base_system
+                "tombstoned", // base_system
+                "traced_probes", // base_system
+                "traced", // base_system
+                "tune2fs", // base_system
+                "uiautomator", // base_system
+                "uinput", // base_system
+                "uncrypt", // base_system
+                "update_engine_sideload", // recovery
+                "update_engine", // generic_system
+                "update_verifier", // generic_system
+                "usbd", // base_system
+                "vdc", // base_system
+                "virtual_camera", // handheld_system // release_package_virtual_camera
+                "vold", // base_system
+                "vr", // handheld_system
+                "watchdogd", // base_system
+                "wifi.rc", // base_system
+                "wificond", // base_system
+                "wm", // base_system
+            ],
+        },
         common: {
             deps: [
                 "adbd_system_api", // base_system
@@ -695,48 +700,52 @@ android_system_image {
     },
     product_variables: {
         debuggable: {
-            deps: [
-                "adevice_fingerprint",
-                "arping",
-                "avbctl",
-                "bootctl",
-                "dmuserd",
-                "evemu-record",
-                "idlcli",
-                "init-debug.rc",
-                "iotop",
-                "iperf3",
-                "iw",
-                "layertracegenerator",
-                "logpersist.start",
-                "logtagd.rc",
-                "ot-cli-ftd",
-                "ot-ctl",
-                "procrank",
-                "profcollectctl",
-                "profcollectd",
-                "record_binder",
-                "sanitizer-status",
-                "servicedispatcher",
-                "showmap",
-                "sqlite3",
-                "ss",
-                "start_with_lockagent",
-                "strace",
-                "su",
-                "tinycap",
-                "tinyhostless",
-                "tinymix",
-                "tinypcminfo",
-                "tinyplay", // host
-                "tracepath",
-                "tracepath6",
-                "traceroute6",
-                "unwind_info",
-                "unwind_reg_info",
-                "unwind_symbols",
-                "update_engine_client",
-            ],
+            multilib: {
+                first: {
+                    deps: [
+                        "adevice_fingerprint",
+                        "arping",
+                        "avbctl",
+                        "bootctl",
+                        "dmuserd",
+                        "evemu-record",
+                        "idlcli",
+                        "init-debug.rc",
+                        "iotop",
+                        "iperf3",
+                        "iw",
+                        "layertracegenerator",
+                        "logpersist.start",
+                        "logtagd.rc",
+                        "ot-cli-ftd",
+                        "ot-ctl",
+                        "procrank",
+                        "profcollectctl",
+                        "profcollectd",
+                        "record_binder",
+                        "sanitizer-status",
+                        "servicedispatcher",
+                        "showmap",
+                        "sqlite3",
+                        "ss",
+                        "start_with_lockagent",
+                        "strace",
+                        "su",
+                        "tinycap",
+                        "tinyhostless",
+                        "tinymix",
+                        "tinypcminfo",
+                        "tinyplay", // host
+                        "tracepath",
+                        "tracepath6",
+                        "traceroute6",
+                        "unwind_info",
+                        "unwind_reg_info",
+                        "unwind_symbols",
+                        "update_engine_client",
+                    ],
+                },
+            },
         },
     },
 }
