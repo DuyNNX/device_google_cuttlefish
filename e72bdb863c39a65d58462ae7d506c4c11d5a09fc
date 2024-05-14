@@ -46,6 +46,30 @@
       },
       "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625ac4cf_dadc4c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-05-14T23:10:11Z",
+      "side": 1,
+      "message": "When you say \"it supports common and arm64 architectures\", what does \"supports\" mean? Does it mean there are both common and arm64 variants of the system image? Shouldn\u0027t there only be 1 variant?\n\nI\u0027m definitely not suggesting #1, I think there should be only 1 variant but #1 would add more variants. I am suggesting (roughly) #2 and #3 though.\n\n\u003e the existing behavior is to add dependencies on both arches with compile_multilib: \"both\".\n\nStill working under the assumption that `compile_multilib: \"both\"` creates two arch variants of the current module, does that mean that each variant of the current module gets the matching variant of its dependency? Or that each variant of the current module gets both variants of its dependency? If the first, then there wouldn\u0027t be a single system image that has both libs embedded inside, right?",
+      "parentUuid": "be6e75e7_7c2853cf",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
