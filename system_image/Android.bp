@@ -311,6 +311,8 @@ android_system_image {
         "android.hardware.radio.config@1.0", // generic_system
         "android.hardware.radio.deprecated@1.0", // generic_system
         "android.hardware.secure_element@1.0", // generic_system
+        "drmserver", // media_system
+        "mediaserver", // base_system
         "abx",
         "aconfigd",
         "aflags",
@@ -681,8 +683,6 @@ android_system_image {
         lib32: {
             deps: [
                 "android.hardware.audio.service",
-                "drmserver", // media_system
-                "mediaserver", // base_system
             ],
         },
         lib64: {
