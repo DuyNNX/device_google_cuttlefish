@@ -330,7 +330,7 @@ android_system_image {
         "cgroups.json",
         "cmd",
         "content",
-        "cppreopts.sh",  // generic_system
+        "cppreopts.sh", // generic_system
         "credstore",
         "debuggerd",
         "device_config",
@@ -619,6 +619,7 @@ android_system_image {
                 "framework-nfc", // base_system
                 "FusedLocation", // handheld_system
                 "HTMLViewer", // media_system
+                "hyph-data",
                 "hwservicemanager_compat_symlink_module", // base_system
                 "ims-common", // base_system
                 "init_system", // base_system
