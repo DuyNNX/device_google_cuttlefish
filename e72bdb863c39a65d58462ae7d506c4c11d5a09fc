@@ -118,6 +118,30 @@
       },
       "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02809f0_2b88d990",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-05-15T19:10:22Z",
+      "side": 1,
+      "message": "Ah, I see now that if \"UseTargetVariants\" is false, `compile_multilib: \"both\"` won\u0027t create extra variants, and instead have the behavior you described.\n\nI don\u0027t think we need to make the multilib.first/multilib.both change right now in that case. I think long-term we should remove the `compile_multilib` property, do the multilib.first/both change then. When we have variants-on-demand, the variants for the deps will be created automatically based on how their rdeps use them in that case.",
+      "parentUuid": "df1d4242_d0dd3987",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e72bdb863c39a65d58462ae7d506c4c11d5a09fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
