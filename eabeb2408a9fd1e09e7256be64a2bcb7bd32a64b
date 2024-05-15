@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73eb3c8d_1485494d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-15T08:45:49Z",
+      "side": 1,
+      "message": "Can you have a phony module for all of these (in a place closer to where they are defined) and reference that phony module here?",
+      "revId": "eabeb2408a9fd1e09e7256be64a2bcb7bd32a64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
