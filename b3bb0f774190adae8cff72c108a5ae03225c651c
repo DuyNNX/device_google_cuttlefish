@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ac5d60_f1be34e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-15T23:33:36Z",
+      "side": 1,
+      "message": "as mentioned in chat, i suggest we either (1) wait until the release is cut before we remove the diff or (2) explicitly use the legacy console in AVF as well (then they can switch off after the release is cut)",
+      "revId": "b3bb0f774190adae8cff72c108a5ae03225c651c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
