@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b0728b_fa97088f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-15T22:45:46Z",
+      "side": 1,
+      "message": "WIFI works with this change?\n\nI think we are going to declare RESTORE_COMPLETE too early now since we won\u0027t wait for the openwrt boot to finish, but that is better than WIFI not working at all, so not a blocking for this CL.",
+      "revId": "e6ccfda886114db0209b0295334fb2caa0d7b340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
