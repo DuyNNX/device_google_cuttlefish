@@ -34,6 +34,24 @@
       "parentUuid": "73eb3c8d_1485494d",
       "revId": "eabeb2408a9fd1e09e7256be64a2bcb7bd32a64b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176d8d9a_1b94c22a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308044
+      },
+      "writtenOn": "2024-05-16T03:18:06Z",
+      "side": 1,
+      "message": "Sorry, I tried to add a phony_rule for that.\n\n```\nphony_rule {\n    name: \"hyph-data\",\n    phony_deps: [\n        \"hyph-af\",\n        \"hyph-as\",\n        ...\n```\n\nBut seems will hit variant problem which should due to phony_rule isn\u0027t declare with device variant, do you have any other alternative which I can have a try?\n\n```\nerror: device/google/cuttlefish/system_image/Android.bp:275:1: dependency \"hyph-data\" of \"aosp_cf_system_x86_64\" missing \nvariant:\n  os:android,arch:x86_64_silvermont\navailable variants:\n```",
+      "parentUuid": "7c6e0ca2_41230893",
+      "revId": "eabeb2408a9fd1e09e7256be64a2bcb7bd32a64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
