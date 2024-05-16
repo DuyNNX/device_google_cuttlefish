@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4232f01b_0d90a567",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-05-16T05:50:42Z",
+      "side": 1,
+      "message": "See comment here for full explanation https://github.com/google/android-cuttlefish/pull/542#discussion_r1602643393\n\nTLDR; cannot always return an error because `cvd fetch` currently quietly overwrites files, so I wrote a version to match that.",
+      "parentUuid": "6def65eb_f14d3251",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "e975d20618e675a5efd57e721986e5c72075543d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a551381_a4058ef4",
@@ -59,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31407212_b8bf7075",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-05-16T05:50:42Z",
+      "side": 1,
+      "message": "Not totally applicable anymore because this logic was expanded.",
+      "parentUuid": "5a551381_a4058ef4",
+      "revId": "e975d20618e675a5efd57e721986e5c72075543d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ae7bdc6_7f91b9a6",
@@ -72,6 +114,24 @@
       "writtenOn": "2024-05-16T01:52:16Z",
       "side": 1,
       "message": "per https://github.com/google/android-cuttlefish/pull/542#discussion_r1594824146\n\nrename parameters",
+      "revId": "e975d20618e675a5efd57e721986e5c72075543d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79466747_8c9a827d",
+        "filename": "common/libs/utils/files.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-05-16T05:50:42Z",
+      "side": 1,
+      "message": "Replied in that comment.  There is no meaning to the order of the parameters for this helper like there is for `CreateHardLink`.",
+      "parentUuid": "7ae7bdc6_7f91b9a6",
       "revId": "e975d20618e675a5efd57e721986e5c72075543d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
