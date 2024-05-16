@@ -52,6 +52,24 @@
       "parentUuid": "7c6e0ca2_41230893",
       "revId": "eabeb2408a9fd1e09e7256be64a2bcb7bd32a64b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e90afa0_b2c2a878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-16T03:41:48Z",
+      "side": 1,
+      "message": "Try adding `hyph-data` to under `multilib.common.deps` (L623 in this file). It should work.",
+      "parentUuid": "176d8d9a_1b94c22a",
+      "revId": "eabeb2408a9fd1e09e7256be64a2bcb7bd32a64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
