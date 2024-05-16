@@ -16,6 +16,24 @@
       "message": "@jesussanp@google.com I modified light vsock cid-related code, can you recommend how to test the change?",
       "revId": "bdcbba836230f1aa48c4d021ed8e5058f76a4f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f4570e_40c1ee2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1994975
+      },
+      "writtenOn": "2024-05-16T15:17:27Z",
+      "side": 1,
+      "message": "hey @jeongik@google.com, I used to test this in two ways:\n\n- by building the VtsHalLightTargetTest and running it in the Cuttlefish instance\n- by using the Cuttlefish UI and the javascript console to verify the updates were making to the frontend (see the Tested: metadata in the commit message here https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2752069).\n\nLet me know if this clarifies.",
+      "parentUuid": "fe4885b5_b5ed720c",
+      "revId": "bdcbba836230f1aa48c4d021ed8e5058f76a4f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
