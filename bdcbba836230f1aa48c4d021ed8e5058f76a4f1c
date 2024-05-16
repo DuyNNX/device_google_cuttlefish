@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4885b5_b5ed720c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-05-16T10:43:25Z",
+      "side": 1,
+      "message": "@jesussanp@google.com I modified light vsock cid-related code, can you recommend how to test the change?",
+      "revId": "bdcbba836230f1aa48c4d021ed8e5058f76a4f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
