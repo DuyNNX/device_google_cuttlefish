@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37d9c37_b39721ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-16T05:49:06Z",
+      "side": 1,
+      "message": "@jeongik@google.com could you approve this?",
+      "revId": "2906fcbb39e9f7418d6cdcdc969e88bb4085d0da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b37afb_b7590728",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-05-16T04:52:40Z",
       "side": 1,
       "message": "I am not sure about what comment I should use, may need your input.",
+      "range": {
+        "startLine": 623,
+        "startChar": 16,
+        "endLine": 623,
+        "endChar": 28
+      },
+      "revId": "2906fcbb39e9f7418d6cdcdc969e88bb4085d0da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f8cf6a_452146f9",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-05-16T05:49:06Z",
+      "side": 1,
+      "message": "This is fine.",
+      "parentUuid": "38b37afb_b7590728",
       "range": {
         "startLine": 623,
         "startChar": 16,
