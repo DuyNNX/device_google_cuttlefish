@@ -40,6 +40,40 @@
       ],
       "revId": "e975d20618e675a5efd57e721986e5c72075543d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a551381_a4058ef4",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-05-16T01:52:16Z",
+      "side": 1,
+      "message": "per https://github.com/google/android-cuttlefish/pull/542#discussion_r1594704688\n\nput the shorter codepath into the nested conditional",
+      "revId": "e975d20618e675a5efd57e721986e5c72075543d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae7bdc6_7f91b9a6",
+        "filename": "common/libs/utils/files.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-05-16T01:52:16Z",
+      "side": 1,
+      "message": "per https://github.com/google/android-cuttlefish/pull/542#discussion_r1594824146\n\nrename parameters",
+      "revId": "e975d20618e675a5efd57e721986e5c72075543d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
