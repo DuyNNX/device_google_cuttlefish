@@ -306,6 +306,15 @@ bool CuttlefishConfig::enable_automotive_proxy() const {
   return (*dictionary_)[kEnableAutomotiveProxy].asBool();
 }
 
+static constexpr char kEnableVhalProxyServer[] = "enable_vhal_proxy_server";
+void CuttlefishConfig::set_enable_vhal_proxy_server(
+    bool enable_vhal_proxy_server) {
+  (*dictionary_)[kEnableVhalProxyServer] = enable_vhal_proxy_server;
+}
+bool CuttlefishConfig::enable_vhal_proxy_server() const {
+  return (*dictionary_)[kEnableVhalProxyServer].asBool();
+}
+
 static constexpr char kEnableHostNfc[] = "enable_host_nfc";
 void CuttlefishConfig::set_enable_host_nfc(bool enable_host_nfc) {
   (*dictionary_)[kEnableHostNfc] = enable_host_nfc;
