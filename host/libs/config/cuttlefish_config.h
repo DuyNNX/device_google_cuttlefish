@@ -154,6 +154,11 @@ class CuttlefishConfig {
   void set_enable_automotive_proxy(bool enable_automotive_proxy);
   bool enable_automotive_proxy() const;
 
+  // Whether we should start vhal_proxy_server for the guest-side VHAL to
+  // connect to.
+  void set_enable_vhal_proxy_server(bool enable_vhal_proxy_server);
+  bool enable_vhal_proxy_server() const;
+
   // Bluetooth is enabled by bt_connector and rootcanal
   void set_enable_host_bluetooth_connector(bool enable_host_bluetooth);
   bool enable_host_bluetooth_connector() const;

@@ -221,6 +221,9 @@ DEFINE_string(netsim_args, CF_DEFAULTS_NETSIM_ARGS,
 DEFINE_bool(enable_automotive_proxy, CF_DEFAULTS_ENABLE_AUTOMOTIVE_PROXY,
             "Enable the automotive proxy service on the host.");
 
+DEFINE_bool(enable_vhal_proxy_server, CF_DEFAULTS_ENABLE_VHAL_PROXY_SERVER,
+            "Enable the vhal proxy service on the host.");
+
 /**
  * crosvm sandbox feature requires /var/empty and seccomp directory
  *
@@ -1069,6 +1072,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   // end of vectorize ap_rootfs_image, ap_kernel_image, wmediumd_config
 
   tmp_config_obj.set_enable_automotive_proxy(FLAGS_enable_automotive_proxy);
+  tmp_config_obj.set_enable_vhal_proxy_server(FLAGS_enable_vhal_proxy_server);
 
   // get flag default values and store into map
   auto name_to_default_value = CurrentFlagsToDefaultValue();
