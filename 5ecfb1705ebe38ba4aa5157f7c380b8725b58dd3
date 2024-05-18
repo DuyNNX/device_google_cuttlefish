@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e48171f_224f7ab7",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 3442621
+      },
+      "writtenOn": "2024-05-18T07:53:09Z",
+      "side": 1,
+      "message": "Others",
+      "revId": "5ecfb1705ebe38ba4aa5157f7c380b8725b58dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
