@@ -22,6 +22,30 @@
       },
       "revId": "f4488accd5358496bf9eda63c8358434bf34647c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd9458b_40c776af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-18T01:20:25Z",
+      "side": 1,
+      "message": "No I will abandon the internal one.",
+      "parentUuid": "f3d384bc_63d628a8",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "f4488accd5358496bf9eda63c8358434bf34647c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
