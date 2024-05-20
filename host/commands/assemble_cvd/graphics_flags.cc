@@ -205,13 +205,7 @@ GetNeededVhostUserGpuHostRendererFeatures(
     const ::gfxstream::proto::GraphicsAvailability& availability) {
   VhostUserGpuHostRendererFeatures features = {};
 
-  CF_EXPECT(
-      mode == RenderingMode::kGfxstream ||
-          mode == RenderingMode::kGfxstreamGuestAngle,
-      "vhost-user-gpu is only currently supported with --gpu_mode=gfxstream "
-      "and --gpu_mode=gfxstream_guest_angle");
-
-  features.external_blob = true;
+  features.external_blob = false;
 
   const bool has_external_memory_host =
       availability.has_vulkan() &&
@@ -224,7 +218,7 @@ GetNeededVhostUserGpuHostRendererFeatures(
       "VK_EXT_external_memory_host is required for running with "
       "--gpu_mode=gfxstream_guest_angle and --enable_gpu_vhost_user=true");
 
-  features.system_blob = has_external_memory_host;
+  features.system_blob = false;  // has_external_memory_host;
 
   return features;
 }
