@@ -34,6 +34,24 @@
       "parentUuid": "f3f2b75f_07bf9feb",
       "revId": "01a61f6119237d0417dcb9c8fa69ebf5b7fb4553",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a1e984_857aa88e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-05-20T22:27:11Z",
+      "side": 1,
+      "message": "Ack, one more thing to reconsider when we have variants on demand...",
+      "parentUuid": "834df2ca_556687d0",
+      "revId": "01a61f6119237d0417dcb9c8fa69ebf5b7fb4553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
