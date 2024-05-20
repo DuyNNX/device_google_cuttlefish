@@ -16,6 +16,23 @@
       "message": "This target can be used for testing dev options.",
       "revId": "752a074d69ca54dbda04fde60ff1d818089ac726",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d947cac6_a0302f8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-05-20T13:02:02Z",
+      "side": 1,
+      "message": "Any reason we can\u0027t have this on the x86_64 pgagnostic target as well?",
+      "revId": "752a074d69ca54dbda04fde60ff1d818089ac726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
