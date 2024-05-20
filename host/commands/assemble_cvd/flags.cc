@@ -1605,6 +1605,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_gpu_context_types(gpu_context_types_vec[instance_index]);
     instance.set_guest_vulkan_driver(guest_vulkan_driver_vec[instance_index]);
 
+    instance.set_guest_uses_bgra_framebuffers(
+        guest_configs[instance_index].guest_supports_bgra_framebuffers);
+
     if (!frames_socket_path_vec[instance_index].empty()) {
       instance.set_frames_socket_path(frames_socket_path_vec[instance_index]);
     } else {

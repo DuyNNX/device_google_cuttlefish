@@ -195,7 +195,7 @@ int main(int argc, char** argv) {
   close(FLAGS_confui_out_fd);
 
   int frames_fd = FLAGS_frame_server_fd;
-  bool frames_are_rgba = true;
+  bool frames_are_rgba = !instance.guest_uses_bgra_framebuffers();
   fruit::Injector<
       cuttlefish::ScreenConnector<DisplayHandler::WebRtcScProcessedFrame>,
       cuttlefish::confui::HostServer, cuttlefish::confui::HostVirtualInput>
