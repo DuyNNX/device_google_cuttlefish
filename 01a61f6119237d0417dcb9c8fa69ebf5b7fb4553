@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f2b75f_07bf9feb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-05-20T21:51:45Z",
+      "side": 1,
+      "message": "Aren\u0027t A, B, and C all satisfied by having drmserver/mediaserver being a multilib-first dep? (C is satisfied because the modules themselves are `compile_mutlilib: \"prefer32\"`, so they won\u0027t have a 64-bit variant)\n\nIt seems like we could have them be multilib-first when `TARGET_DYNAMIC_64_32_DRMSERVER/MEDIASERVER` is false, and multilib-both when it\u0027s true, and then we don\u0027t need the new prefer32 functionality.",
+      "revId": "01a61f6119237d0417dcb9c8fa69ebf5b7fb4553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
