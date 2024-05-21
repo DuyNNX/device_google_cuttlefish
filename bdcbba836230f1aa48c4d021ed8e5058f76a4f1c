@@ -34,6 +34,24 @@
       "parentUuid": "fe4885b5_b5ed720c",
       "revId": "bdcbba836230f1aa48c4d021ed8e5058f76a4f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669649ac_247258d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-05-21T03:42:36Z",
+      "side": 1,
+      "message": "Thanks, I tested both VtsHalLightTargetTest and `Lights setting state for id\u003d1 to color ff00ff00` in logcat",
+      "parentUuid": "b6f4570e_40c1ee2e",
+      "revId": "bdcbba836230f1aa48c4d021ed8e5058f76a4f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
