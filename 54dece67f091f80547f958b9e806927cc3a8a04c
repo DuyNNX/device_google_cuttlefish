@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d315293e_07b5a345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-05-21T03:49:01Z",
+      "side": 1,
+      "message": "I kept androidboot param about cid for backward-compatibility.",
+      "revId": "54dece67f091f80547f958b9e806927cc3a8a04c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
