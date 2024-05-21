@@ -16,6 +16,24 @@
       "message": "testing at http://android-build/abtd/run/L33100030003916055/",
       "revId": "378c17f6f1c28a2a6603bf787d63665bf2670cab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4ea3c3_00c89ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-21T20:45:02Z",
+      "side": 1,
+      "message": "passed",
+      "parentUuid": "ba97f09e_7b7c6c89",
+      "revId": "378c17f6f1c28a2a6603bf787d63665bf2670cab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
