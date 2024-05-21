@@ -52,6 +52,23 @@
       "parentUuid": "834df2ca_556687d0",
       "revId": "01a61f6119237d0417dcb9c8fa69ebf5b7fb4553",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4abdf0_a9896c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-05-21T01:25:59Z",
+      "side": 1,
+      "message": "it looks like prefer* isn\u0027t recognized in soong?",
+      "revId": "01a61f6119237d0417dcb9c8fa69ebf5b7fb4553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
