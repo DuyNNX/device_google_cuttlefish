@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf76d957_216d0dec",
+        "filename": "host/commands/vhal_proxy_server/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-21T21:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab43b22e_1a0d81c3",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "c05d92cac6c26f0cf2b086adaa01e95e80fed34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb97c64e_44c83384",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-21T21:00:22Z",
       "side": 1,
       "message": "Please check `argc` to validate that `argv` actually has this many members.",
+      "range": {
+        "startLine": 39,
+        "startChar": 69,
+        "endLine": 39,
+        "endChar": 75
+      },
+      "revId": "c05d92cac6c26f0cf2b086adaa01e95e80fed34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a117fcda_10d50973",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-21T21:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb97c64e_44c83384",
       "range": {
         "startLine": 39,
         "startChar": 69,
