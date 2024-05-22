@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497114cc_80f7b8e1",
+        "filename": "guest/hals/vehicle/VehicleService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-22T18:04:56Z",
+      "side": 1,
+      "message": "Does this need to be a `std::unique_ptr` rather than being created on the stack? It isn\u0027t moved anywhere later.",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717cb115_dfa1e82c",
+        "filename": "guest/hals/vehicle/android.hardware.automotive.vehicle@V3-cf-service.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-22T18:04:56Z",
+      "side": 1,
+      "message": "Can the APEX version of this be used instead rather than duplicate this files?",
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f35b264_81314385",
+        "filename": "guest/hals/vehicle/android.hardware.automotive.vehicle@V3-cf-service.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-22T18:04:56Z",
+      "side": 1,
+      "message": "Does this file also need to go into the APEX?",
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ae1ae2_94629265",
+        "filename": "guest/hals/vehicle/apex/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-22T18:04:56Z",
+      "side": 1,
+      "message": "Not sure if this needs its own key or if it can reuse `com.google.cf.apex.key`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
