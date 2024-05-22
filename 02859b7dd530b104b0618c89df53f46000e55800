@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "185b7313_4232b4fd",
+        "filename": "guest/hals/vehicle/VehicleService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-22T21:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "497114cc_80f7b8e1",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "717cb115_dfa1e82c",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-05-22T18:04:56Z",
       "side": 1,
       "message": "Can the APEX version of this be used instead rather than duplicate this files?",
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb9f3dd_062510df",
+        "filename": "guest/hals/vehicle/android.hardware.automotive.vehicle@V3-cf-service.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-22T21:35:33Z",
+      "side": 1,
+      "message": "No, because the binary path is different.",
+      "parentUuid": "717cb115_dfa1e82c",
       "revId": "02859b7dd530b104b0618c89df53f46000e55800",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac98b53_1c837a05",
+        "filename": "guest/hals/vehicle/android.hardware.automotive.vehicle@V3-cf-service.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-22T21:35:33Z",
+      "side": 1,
+      "message": "Yes, this is already reused in the APEX.",
+      "parentUuid": "7f35b264_81314385",
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2ae1ae2_94629265",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-05-22T18:04:56Z",
       "side": 1,
       "message": "Not sure if this needs its own key or if it can reuse `com.google.cf.apex.key`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "02859b7dd530b104b0618c89df53f46000e55800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7272ba6_aa071692",
+        "filename": "guest/hals/vehicle/apex/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-22T21:35:33Z",
+      "side": 1,
+      "message": "I think we should keep this as a separate key in case in the future vendor could copy this and use their own key to sign VHAL.",
+      "parentUuid": "f2ae1ae2_94629265",
       "range": {
         "startLine": 34,
         "startChar": 4,
