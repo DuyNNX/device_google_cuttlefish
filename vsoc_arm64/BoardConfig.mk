@@ -49,3 +49,7 @@ HOST_CROSS_2ND_ARCH :=
 ifneq ($(BOARD_IS_AUTOMOTIVE), true)
 -include device/google/cuttlefish/shared/virgl/BoardConfig.mk
 endif
+
+TARGET_RO_FILE_SYSTEM_TYPE := ext4
+
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
