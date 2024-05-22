@@ -315,9 +315,9 @@ android_system_image {
         "aconfigd",
         "aflags",
         "am",
-        "android_build_prop",
         "android_vintf_manifest",
         "android.system.suspend-service",
+        "aosp_cf_x86_64_system-build.prop",
         "apexd",
         "app_process",
         "appops",
@@ -753,9 +753,9 @@ prebuilt_etc {
     installable: false,
 }
 
-prebuilt_root {
-    name: "android_build_prop",
-    filename: "build.prop",
-    src: "build.prop",
-    installable: false,
+build_prop {
+    name: "aosp_cf_x86_64_system-build.prop",
+    stem: "build.prop",
+    partition: "system",
+    no_full_install: true,
 }
