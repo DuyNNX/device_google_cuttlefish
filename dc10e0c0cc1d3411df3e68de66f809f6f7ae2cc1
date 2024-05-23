@@ -34,6 +34,24 @@
       "parentUuid": "0ba94bed_b5a8994a",
       "revId": "dc10e0c0cc1d3411df3e68de66f809f6f7ae2cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5b0fca_2d258e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-23T21:47:01Z",
+      "side": 1,
+      "message": "To correct, not AOSP-only, but only land in AOSP (auto merged to internal).",
+      "parentUuid": "cd0f833e_dc899f47",
+      "revId": "dc10e0c0cc1d3411df3e68de66f809f6f7ae2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
