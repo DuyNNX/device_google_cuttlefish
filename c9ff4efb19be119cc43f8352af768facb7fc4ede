@@ -16,6 +16,24 @@
       "message": "Is this a cherrypick? If now, why AOSP instead of internal?",
       "revId": "c9ff4efb19be119cc43f8352af768facb7fc4ede",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f3b475_1ce8c921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-05-23T21:49:45Z",
+      "side": 1,
+      "message": "Same, this repo is AOSP-first.",
+      "parentUuid": "afd38a45_1b418e6e",
+      "revId": "c9ff4efb19be119cc43f8352af768facb7fc4ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
