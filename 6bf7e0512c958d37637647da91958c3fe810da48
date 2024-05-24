@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037fe2f2_c45421ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-24T19:40:12Z",
+      "side": 1,
+      "message": "Blocking merge until aosp/3102524 is present in the u-boot prebuilt, QEMU boot will break without it.",
+      "revId": "6bf7e0512c958d37637647da91958c3fe810da48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
