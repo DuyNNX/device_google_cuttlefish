@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3204cf8_a94a8c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-24T05:00:49Z",
+      "side": 1,
+      "message": "FYI @tavip@google.com if aosp/3102524 merges and the prebuilts update, we can use multiport support in virtio-console to coalesce all the virtio-console devices into one and save some PCI address space.\n\nDo you think this covers the original reasons for introducing the PCI bridge in aosp/2814743 or would you like to keep it around to hold other devices?",
+      "revId": "838a0f5e85e59a139ca0d3edd62d61bcd42858fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
