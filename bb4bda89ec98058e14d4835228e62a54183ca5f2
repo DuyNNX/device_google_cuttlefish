@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82352e58_007ea115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-05-24T13:02:11Z",
+      "side": 1,
+      "message": "can we just remove internal cuttlefish_overlay_connectivity_google and use this instead?",
+      "revId": "bb4bda89ec98058e14d4835228e62a54183ca5f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
