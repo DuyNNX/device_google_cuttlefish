@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b279244_b99a94cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959117
+      },
+      "writtenOn": "2024-05-24T22:00:54Z",
+      "side": 1,
+      "message": "NetBpfLoad fails for targets with 32 bit userspace. This was already taken care of for Wear but not for TV",
+      "revId": "b4345abf27ed493719198d367c42580ac95ce41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
