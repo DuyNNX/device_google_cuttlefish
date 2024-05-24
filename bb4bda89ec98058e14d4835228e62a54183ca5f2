@@ -16,6 +16,24 @@
       "message": "can we just remove internal cuttlefish_overlay_connectivity_google and use this instead?",
       "revId": "bb4bda89ec98058e14d4835228e62a54183ca5f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7456b1_fc016c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966697
+      },
+      "writtenOn": "2024-05-24T16:29:01Z",
+      "side": 1,
+      "message": "We can, but we may not be able to remove it directly because some targets are using it. A better way to do that may be submitting an internal cl to move `cuttlefish_overlay_connectivity_google` to `device/google/cuttlefish`.",
+      "parentUuid": "82352e58_007ea115",
+      "revId": "bb4bda89ec98058e14d4835228e62a54183ca5f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
