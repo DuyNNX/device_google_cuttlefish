@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ddaae1_551173b5",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-28T23:17:30Z",
+      "side": 1,
+      "message": "Rather than defining `GetOrDefault`, this could use [`value_or`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/expected.h;l\u003d351;drc\u003d5284bc2af27a41a11bf3952b8b3422bb7dc5357b).\n```\nstd::string vendor_list \u003d GetExpected(vendor_info, key).value_or(\"\");\nstd::string system_list \u003d GetExpected(system_info, key).value_or(\"\");\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "f6d1008b0f9efe0f61cc6be70163e4f7d31deb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc522d3_943448c5",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-28T23:17:30Z",
+      "side": 1,
+      "message": "nit: nested `CF_EXPECT` calls will generate overly verbose error messages that include the full macro expansion of the inner `CF_EXPECT`.",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "f6d1008b0f9efe0f61cc6be70163e4f7d31deb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ef4ad8_ab06ec90",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-28T23:17:30Z",
+      "side": 1,
+      "message": "Should this produce an error if one of the groups turns out to be empty?",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 72
+      },
+      "revId": "f6d1008b0f9efe0f61cc6be70163e4f7d31deb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5fe9a2_b80eb714",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-05-28T23:17:30Z",
+      "side": 1,
+      "message": "Can this use [`ConsumePrefix`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d132;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) and [`ConsumeSuffix`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/strings.h;l\u003d140;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) to validate that the string is actually in this format?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "f6d1008b0f9efe0f61cc6be70163e4f7d31deb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
