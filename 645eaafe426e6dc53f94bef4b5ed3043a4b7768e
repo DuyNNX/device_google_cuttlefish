@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126129c8_24b677dd",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-05-28T20:31:47Z",
+      "side": 1,
+      "message": "nit: the `guest_` prefix is redundant.",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a53bdb8_86c769bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  bool supports_bgra_framebuffers \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "645eaafe426e6dc53f94bef4b5ed3043a4b7768e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
