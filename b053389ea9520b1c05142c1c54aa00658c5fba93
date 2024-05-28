@@ -46,6 +46,30 @@
       },
       "revId": "b053389ea9520b1c05142c1c54aa00658c5fba93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec5dbc6_1e1001ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-05-28T20:47:53Z",
+      "side": 1,
+      "message": "In addition, this CL can\u0027t be merged. Because right now, cuttlefish codes are in github, not in aosp.",
+      "parentUuid": "74e29877_ec3201dc",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "b053389ea9520b1c05142c1c54aa00658c5fba93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
