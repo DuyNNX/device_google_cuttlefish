@@ -27,15 +27,8 @@
    sudo apt install -y git devscripts config-package-dev debhelper-compat golang curl
    git clone https://github.com/google/android-cuttlefish
    cd android-cuttlefish
-   sudo apt install devscripts equivs
-   for dir in base frontend; do
-     pushd $dir
-     sudo mk-build-deps -i
-     dpkg-buildpackage -uc -us
-     popd
-   done
-   sudo dpkg -i ./cuttlefish-base_*_*64.deb || sudo apt-get install -f
-   sudo dpkg -i ./cuttlefish-user_*_*64.deb || sudo apt-get install -f
+   tools/buildutils/build_packages.sh
+   sudo apt install ./cuttlefish-base_*.deb ./cuttlefish-user_*.deb
    sudo usermod -aG kvm,cvdnetwork,render $USER
    sudo reboot
    ```
