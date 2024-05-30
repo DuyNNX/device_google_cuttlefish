@@ -16,6 +16,24 @@
       "message": "testing at http://android-build/abtd/run/L38400030004195084/",
       "revId": "a3271855ed13c16245a5956130829d82b26a7840",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb075690_82aa58c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-05-30T22:50:06Z",
+      "side": 1,
+      "message": "not sure if i just got really lucky, but the manual ABTD run had 2 flakes. the run from the presubmit had no flakes though.\n\nthe real error messages for one of the flakes is missing because of some exception handling bugs. i\u0027m sending some tradefed CLs to improve that",
+      "parentUuid": "18f36481_dc98f273",
+      "revId": "a3271855ed13c16245a5956130829d82b26a7840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
