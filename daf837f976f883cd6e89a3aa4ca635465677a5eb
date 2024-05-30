@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8715a800_203174f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2024-05-30T01:17:37Z",
+      "side": 1,
+      "message": "note that this change originally caused high powerwash failure on auto target (b/341959609). Please let me know if you plan to merge it again. We should do more test to confirm powerwash (essentially boot) behavior.",
+      "revId": "daf837f976f883cd6e89a3aa4ca635465677a5eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
