@@ -37,13 +37,20 @@ using ::android::hardware::automotive::vehicle::virtualization::
 int main(int argc, char* argv[]) {
   CHECK(argc >= 3) << "Not enough arguments, require at least 2: config file "
                       "path and vsock port";
-  VsockConnectionInfo vsock = {
-      .cid = VMADDR_CID_HOST, .port = static_cast<unsigned int>(atoi(argv[2]))};
-  LOG(INFO) << "VHAL Server is listening on " << vsock.str();
+  unsigned int port = static_cast<unsigned int>(atoi(argv[2]));
+  VsockConnectionInfo vsock = {.cid = VMADDR_CID_HOST, .port = port};
+
+  std::stringstream ss;
+  ss << "localhost:" << port;
+  std::string ethAddr = ss.str();
+
+  std::vector<std::string> listenAddrs = {vsock.str(), ethAddr};
 
   auto fakeHardware = std::make_unique<FakeVehicleHardware>(argv[1], "", false);
   auto proxyServer = std::make_unique<GrpcVehicleProxyServer>(
-      vsock.str(), std::move(fakeHardware));
+      listenAddrs, std::move(fakeHardware));
+
+  LOG(INFO) << "VHAL Server is listening on " << vsock.str() << ", " << ethAddr;
 
   proxyServer->Start().Wait();
   return 0;
