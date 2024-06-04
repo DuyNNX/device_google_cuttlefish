@@ -30,7 +30,6 @@ cc_binary_host {
     ],
     static_libs: [
         "libc++fs",
-        "android.hardware.automotive.utils.vsockinfo",
         "android.hardware.automotive.vehicle@default-grpc-server-lib",
         "FakeVehicleHardware",
     ],
