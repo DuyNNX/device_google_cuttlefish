@@ -144,19 +144,35 @@ Result<void> ServerLoopImpl::ResumeGuest() {
   }
 }
 
+static Result<void> RunAdbShellCommand(
+    const CuttlefishConfig::InstanceSpecific& ins,
+    const std::vector<std::string>& commands) {
+  Command adb_wait_command(SubtoolPath("adb"));
+  adb_wait_command.AddParameter("-s").AddParameter(ins.adb_ip_and_port());
+  adb_wait_command.AddParameter("wait-for-device");
+  // Avoid the adb server being started in the runtime directory and looking
+  // like a process that is still using the directory.
+  adb_wait_command.SetWorkingDirectory("/");
+  CF_EXPECT_EQ(adb_wait_command.Start().Wait(), 0);
+
+  Command adb_shell_command(SubtoolPath("adb"));
+  adb_shell_command.AddParameter("-s").AddParameter(ins.adb_ip_and_port());
+  adb_shell_command.AddParameter("shell").AddParameter("cmd");
+  for (const auto& command : commands) {
+    adb_shell_command.AddParameter(command);
+  }
+  adb_shell_command.SetWorkingDirectory("/");
+  CF_EXPECT_EQ(adb_shell_command.Start().Wait(), 0);
+  return {};
+}
+
 Result<void> ServerLoopImpl::HandleSuspend(ProcessMonitor& process_monitor) {
   // right order: guest -> host
   LOG(DEBUG) << "Suspending the guest..";
-  const auto adb_bin_path = SubtoolPath("adb");
-  CF_EXPECT(Execute({adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
-                     "cmd", "bluetooth_manager", "disable"},
-                    SubprocessOptions(), WEXITED));
-  CF_EXPECT(Execute({adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
-                     "cmd", "bluetooth_manager", "wait-for-state:STATE_OFF"},
-                    SubprocessOptions(), WEXITED));
-  CF_EXPECT(Execute({adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
-                     "cmd", "uwb", "disable-uwb"},
-                    SubprocessOptions(), WEXITED));
+  CF_EXPECT(RunAdbShellCommand(instance_, {"bluetooth_manager", "disable"}));
+  CF_EXPECT(RunAdbShellCommand(
+      instance_, {"bluetooth_manager", "wait-for-state:STATE_OFF"}));
+  CF_EXPECT(RunAdbShellCommand(instance_, {"uwb", "disable-uwb"}));
   // right order: guest -> host
   CF_EXPECT(SuspendGuest());
   LOG(DEBUG) << "The guest is suspended.";
@@ -174,13 +190,8 @@ Result<void> ServerLoopImpl::HandleResume(ProcessMonitor& process_monitor) {
   LOG(DEBUG) << "Resuming the guest..";
   CF_EXPECT(ResumeGuest());
   // Resume services after guest has resumed.
-  const auto adb_bin_path = SubtoolPath("adb");
-  CF_EXPECT(Execute({adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
-                     "cmd", "bluetooth_manager", "enable"},
-                    SubprocessOptions(), WEXITED));
-  CF_EXPECT(Execute({adb_bin_path, "-s", instance_.adb_ip_and_port(), "shell",
-                     "cmd", "uwb", "enable-uwb"},
-                    SubprocessOptions(), WEXITED));
+  CF_EXPECT(RunAdbShellCommand(instance_, {"bluetooth_manager", "enable"}));
+  CF_EXPECT(RunAdbShellCommand(instance_, {"uwb", "enable-uwb"}));
   LOG(DEBUG) << "The guest resumed.";
   return {};
 }
