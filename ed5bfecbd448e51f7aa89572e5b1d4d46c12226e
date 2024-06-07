@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "68b4566a_1c0c4bcb",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-07T20:43:46Z",
+      "side": 1,
+      "message": "Now it\u0027s `adb_command` again since it does both things.",
+      "parentUuid": "618fd2eb_7da0193b",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "ed5bfecbd448e51f7aa89572e5b1d4d46c12226e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a77e0246_e9d715c6",
         "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-07T19:10:31Z",
       "side": 1,
       "message": "we could probably do all this as one `Command` because adb lets you put commands after the `wait-for-device`, e.g. `adb wait-for-device shell echo foo`. maybe that hurts debuggability though?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 62
+      },
+      "revId": "ed5bfecbd448e51f7aa89572e5b1d4d46c12226e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b1e11c_414e4c51",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-07T20:43:46Z",
+      "side": 1,
+      "message": "Oh nice, didn\u0027t know that. Moved into one command, I think debuggability should be fine.",
+      "parentUuid": "a77e0246_e9d715c6",
       "range": {
         "startLine": 158,
         "startChar": 0,
