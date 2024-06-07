@@ -1,0 +1,212 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab44865_c5ce6915",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-07T04:03:38Z",
+      "side": 1,
+      "message": "nit: Both functions could take `std::string_view` arguments.\n\nSee [abseil.io/tips/1](https://abseil.io/tips/1)",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1a0179a_353c1cd2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cstd::string\u003e GetKeyPath(std::string_view algorithm) {\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cstd::string\u003e GetPubKeyPath(std::string_view algorithm) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b27a1ce_acb54ebd",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-07T04:03:38Z",
+      "side": 1,
+      "message": "Nit: rather than \n```c++\nstd::string result;\nif (...) {\n  result \u003d XYZ;\n} ...\nreturn result;\n```\ncan this be\n```c++\nif (...) {\n  return XYZ;\n} ...\n```",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5071d4b_f04fcda4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "    return TestKeyRsa4096();\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    return TestKeyRsa2048();\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "    return TestPubKeyRsa4096();\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "    return TestPubKeyRsa2048();\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/misc_info.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158bc2ac_5d472da0",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-07T04:03:38Z",
+      "side": 1,
+      "message": "pedantic nit: quoting is a mechanism that influences how `bash` divides up a string into separate `argv` values for `exec`, `Command::AddParameter` doesn\u0027t literally use quotes, but has its own distinct process of creating arguments in `argv` for `exec`.",
+      "range": {
+        "startLine": 306,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 57
+      },
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c152f7ce_2a911f6a",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-07T04:03:38Z",
+      "side": 1,
+      "message": "nit: `std::string_view`",
+      "range": {
+        "startLine": 314,
+        "startChar": 7,
+        "endLine": 314,
+        "endChar": 25
+      },
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
