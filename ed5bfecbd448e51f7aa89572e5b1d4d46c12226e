@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618fd2eb_7da0193b",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-07T18:10:55Z",
+      "side": 1,
+      "message": "ultra nit: WDYT of naming this `adb_wait_for_device`?(_online)? It seems more clear as to what\u0027s being waited for, and matches the other function running `shell cmd` while named `adb_shell_command`. I do think the name and command are coincidental, that\u0027s why it\u0027s an ultra nit. feel free to disregard also, still LGTM.",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "ed5bfecbd448e51f7aa89572e5b1d4d46c12226e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
