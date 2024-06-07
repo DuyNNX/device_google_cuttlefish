@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3520a6ed_13506e45",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-06-07T18:28:50Z",
+      "side": 1,
+      "message": "Good call, I do not normally think of `std::string_view`.  TIL that you should pass them by value instead of reference according to the linked tip.",
+      "parentUuid": "6ab44865_c5ce6915",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b27a1ce_acb54ebd",
@@ -163,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a309863d_12541aa8",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-06-07T18:28:50Z",
+      "side": 1,
+      "message": "😄 One day Jorge and yourself will finally break me from trying to force single return statements.  Updated",
+      "parentUuid": "6b27a1ce_acb54ebd",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 1
+      },
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158bc2ac_5d472da0",
@@ -186,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28276a59_4678ddc1",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-06-07T18:28:50Z",
+      "side": 1,
+      "message": "quotes -\u003e handles",
+      "parentUuid": "158bc2ac_5d472da0",
+      "range": {
+        "startLine": 306,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 57
+      },
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c152f7ce_2a911f6a",
@@ -199,6 +271,30 @@
       "writtenOn": "2024-06-07T04:03:38Z",
       "side": 1,
       "message": "nit: `std::string_view`",
+      "range": {
+        "startLine": 314,
+        "startChar": 7,
+        "endLine": 314,
+        "endChar": 25
+      },
+      "revId": "0590e841e9792290182fae510b1f7cbdfff9efdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe94ec8_e3c970a2",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-06-07T18:28:50Z",
+      "side": 1,
+      "message": "I had specified here because `auto\u0026` was causing compiler errors around the concatenation.  Instead of `std::string_view` I swapped back to `auto\u0026` and used `fmt::format` to build the strings instead.",
+      "parentUuid": "c152f7ce_2a911f6a",
       "range": {
         "startLine": 314,
         "startChar": 7,
