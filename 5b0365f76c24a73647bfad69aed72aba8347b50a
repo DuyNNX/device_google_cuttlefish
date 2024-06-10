@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137a0909_54ef2e38",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-10T23:48:31Z",
+      "side": 1,
+      "message": "This won\u0027t include the actual defined flags, because `snapshot_util_cvd` is implemented [using the new flags parser](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/snapshot_util_cvd/parse.cc;l\u003d109;drc\u003dd5137445c0d4067406cb3e38aade5507ff2fcd16), not gflags.\n\nTo generate output representative of those flags, it needs a new `Flag` for `helpxml` that calls [`WriteGflagsCompatXml`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/flag_parser.cpp;l\u003d405;drc\u003dd5137445c0d4067406cb3e38aade5507ff2fcd16) on all `Flag`s inside the [gflags xml structure](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/feature.cpp;l\u003d74;drc\u003dd5137445c0d4067406cb3e38aade5507ff2fcd16).",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8e4d90b_15c4cb83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/snapshot_util_cvd/main.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/snapshot_util_cvd/main.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5b0365f76c24a73647bfad69aed72aba8347b50a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
