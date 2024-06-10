@@ -22,6 +22,7 @@
 #include <android-base/logging.h>
 #include <android-base/scopeguard.h>
 #include <fmt/core.h>
+#include <gflags/gflags.h>
 #include <google/protobuf/text_format.h>
 
 #include "common/libs/fs/shared_fd.h"
@@ -156,6 +157,7 @@ Result<void> SnapshotCvdMain(std::vector<std::string> args) {
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
+  google::ParseCommandLineFlags(&argc, &argv, true);
   std::vector<std::string> all_args = cuttlefish::ArgsToVec(argc, argv);
   auto result = cuttlefish::SnapshotCvdMain(std::move(all_args));
   if (!result.ok()) {
