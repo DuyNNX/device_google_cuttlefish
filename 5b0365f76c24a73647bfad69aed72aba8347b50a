@@ -50,6 +50,30 @@
       ],
       "revId": "5b0365f76c24a73647bfad69aed72aba8347b50a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683c912f_eb65d01e",
+        "filename": "host/commands/snapshot_util_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-06-11T00:49:49Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "137a0909_54ef2e38",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 52
+      },
+      "revId": "5b0365f76c24a73647bfad69aed72aba8347b50a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
