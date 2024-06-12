@@ -968,6 +968,15 @@ bool CuttlefishConfig::InstanceSpecific::fail_fast() const {
   return (*Dictionary())[kFailFast].asBool();
 }
 
+static constexpr char kQemuVhostUserBlock[] = "qemu_vhost_user_block";
+void CuttlefishConfig::MutableInstanceSpecific::set_qemu_vhost_user_block(
+    bool block) {
+  (*Dictionary())[kQemuVhostUserBlock] = block;
+}
+bool CuttlefishConfig::InstanceSpecific::qemu_vhost_user_block() const {
+  return (*Dictionary())[kQemuVhostUserBlock].asBool();
+}
+
 static constexpr char kEnableWebRTC[] = "enable_webrtc";
 void CuttlefishConfig::MutableInstanceSpecific::set_enable_webrtc(bool enable_webrtc) {
   (*Dictionary())[kEnableWebRTC] = enable_webrtc;
