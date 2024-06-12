@@ -40,6 +40,7 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/vm_manager/crosvm_builder.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -219,8 +220,93 @@ QemuManager::ConfigureBootDevices(
   }
 }
 
+// TODO(schuffelen): Deduplicate with BuildVhostUserGpu
+struct VhostUserBlockDeviceCommands {
+  Command device_cmd;
+  Command device_logs_cmd;
+};
+Result<VhostUserBlockDeviceCommands> BuildVhostUserBlock(
+    const CuttlefishConfig& config, Command& qemu_cmd, int num,
+    std::string_view path) {
+  const auto& instance = config.ForDefaultInstance();
+
+  CF_EXPECT(instance.qemu_vhost_user_block(), "Feature is not enabled");
+
+  auto block_device_socket_path = instance.PerInstanceInternalUdsPath(
+      fmt::format("vhost-user-block-{}-socket", num));
+  auto block_device_logs_path = instance.PerInstanceInternalPath(
+      fmt::format("crosvm_vhost_user_block_{}.fifo", num));
+  auto block_device_logs =
+      CF_EXPECT(SharedFD::Fifo(block_device_logs_path, 0666));
+
+  Command gpu_device_logs_cmd(HostBinaryPath("log_tee"));
+  gpu_device_logs_cmd.AddParameter("--process_name=crosvm_block_", num);
+  gpu_device_logs_cmd.AddParameter("--log_fd_in=", block_device_logs);
+  gpu_device_logs_cmd.SetStopper(KillSubprocessFallback([](Subprocess* proc) {
+    // Ask nicely so that log_tee gets a chance to process all the logs.
+    // TODO: b/335934714 - Make sure the process actually exits
+    bool res = kill(proc->pid(), SIGINT) == 0;
+    return res ? StopperResult::kStopSuccess : StopperResult::kStopFailure;
+  }));
+
+  const std::string crosvm_path = config.crosvm_binary();
+
+  CrosvmBuilder block_device_cmd;
+
+  // NOTE: The "main" crosvm process returns a kCrosvmVmResetExitCode when the
+  // guest exits but the "gpu" crosvm just exits cleanly with 0 after the "main"
+  // crosvm disconnects.
+  block_device_cmd.ApplyProcessRestarter(config.crosvm_binary(),
+                                         /*first_time_argument=*/"",
+                                         /*exit_code=*/0);
+
+  block_device_cmd.Cmd().AddParameter("devices");
+  block_device_cmd.Cmd().AddParameter("--block");
+  block_device_cmd.Cmd().AddParameter("vhost=", block_device_socket_path,
+                                      ",path=", path);
+
+  if (instance.enable_sandbox()) {
+    const bool seccomp_exists = DirectoryExists(instance.seccomp_policy_dir());
+    const std::string& var_empty_dir = kCrosvmVarEmptyDir;
+    const bool var_empty_available = DirectoryExists(var_empty_dir);
+    CF_EXPECT(var_empty_available && seccomp_exists,
+              var_empty_dir << " is not an existing, empty directory."
+                            << "seccomp-policy-dir, "
+                            << instance.seccomp_policy_dir()
+                            << " does not exist");
+    block_device_cmd.Cmd().AddParameter("--jail");
+    block_device_cmd.Cmd().AddParameter("seccomp-policy-dir=",
+                                        instance.seccomp_policy_dir());
+  } else {
+    block_device_cmd.Cmd().AddParameter("--disable-sandbox");
+  }
+
+  qemu_cmd.AddParameter("-chardev");
+  qemu_cmd.AddParameter("socket,id=vhost-user-block-", num,
+                        ",path=", block_device_socket_path);
+  qemu_cmd.AddParameter("-device");
+  qemu_cmd.AddParameter(
+      "vhost-user-blk-pci-non-transitional,chardev=vhost-user-block-", num);
+
+  qemu_cmd.AddPrerequisite([block_device_socket_path]() -> Result<void> {
+#ifdef __linux__
+    return WaitForUnixSocketListeningWithoutConnect(block_device_socket_path,
+                                                    /*timeoutSec=*/30);
+#else
+    return CF_ERR("Unhandled check if vhost user block ready.");
+#endif
+  });
+
+  return (VhostUserBlockDeviceCommands){
+      .device_cmd = std::move(block_device_cmd.Cmd()),
+      .device_logs_cmd = std::move(gpu_device_logs_cmd),
+  };
+}
+
 Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
-    const CuttlefishConfig& config, std::vector<VmmDependencyCommand*>&) {
+    const CuttlefishConfig& config,
+    std::vector<VmmDependencyCommand*>& dependency_commands) {
+  std::vector<MonitorCommand> commands;
   auto instance = config.ForDefaultInstance();
   std::string qemu_binary = instance.qemu_binary_dir();
   switch (arch_) {
@@ -243,6 +329,14 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
 
   auto qemu_version = CF_EXPECT(GetQemuVersion(qemu_binary));
   Command qemu_cmd(qemu_binary, KillSubprocessFallback(Stop));
+
+  qemu_cmd.AddPrerequisite([&dependency_commands]() -> Result<void> {
+    for (auto dependencyCommand : dependency_commands) {
+      CF_EXPECT(dependencyCommand->WaitForAvailability());
+    }
+
+    return {};
+  });
 
   int hvc_num = 0;
   int serial_num = 0;
@@ -621,17 +715,24 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   auto readonly = instance.protected_vm() ? ",readonly" : "";
   size_t i = 0;
   for (const auto& disk : instance.virtual_disk_paths()) {
-    qemu_cmd.AddParameter("-drive");
-    qemu_cmd.AddParameter("file=", disk, ",if=none,id=drive-virtio-disk", i,
-                          ",aio=threads", readonly);
-    qemu_cmd.AddParameter("-device");
-    qemu_cmd.AddParameter(
+    if (instance.qemu_vhost_user_block()) {
+      auto block_cmds =
+          CF_EXPECT(BuildVhostUserBlock(config, qemu_cmd, i, disk));
+      commands.emplace_back(std::move(block_cmds.device_cmd));
+      commands.emplace_back(std::move(block_cmds.device_logs_cmd));
+    } else {
+      qemu_cmd.AddParameter("-drive");
+      qemu_cmd.AddParameter("file=", disk, ",if=none,id=drive-virtio-disk", i,
+                            ",aio=threads", readonly);
+      qemu_cmd.AddParameter("-device");
+      qemu_cmd.AddParameter(
 #ifdef __APPLE__
-        "virtio-blk-pci-non-transitional,drive=drive-virtio-disk", i,
+          "virtio-blk-pci-non-transitional,drive=drive-virtio-disk", i,
 #else
-        "virtio-blk-pci-non-transitional,scsi=off,drive=drive-virtio-disk", i,
+          "virtio-blk-pci-non-transitional,scsi=off,drive=drive-virtio-disk", i,
 #endif
-        ",id=virtio-disk", i, (i == 0 ? ",bootindex=1" : ""));
+          ",id=virtio-disk", i, (i == 0 ? ",bootindex=1" : ""));
+    }
     ++i;
   }
 
@@ -808,7 +909,6 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
     qemu_cmd.AddParameter("tcp::", instance.gdb_port());
   }
 
-  std::vector<MonitorCommand> commands;
   commands.emplace_back(std::move(qemu_cmd), true);
   return commands;
 }
