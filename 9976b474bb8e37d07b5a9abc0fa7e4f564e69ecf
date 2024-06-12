@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915bb0f9_fb22d17b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-12T22:50:23Z",
+      "side": 1,
+      "message": "It doesn\u0027t actually work yet with QEMU \u003e_\u003e error is in the commit message.",
+      "parentUuid": "f8175d28_75862eba",
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2a9b0f3_1e7149a5",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-12T22:47:19Z",
       "side": 1,
       "message": "What do you think about dropping the `qemu` from the flag name so that this could also be used when running with crosvm?\n\n(And then potentially just stick in a check below that is like\n\n```\n  if (vm_manager \u003d\u003d Crosvm \u0026\u0026 vhost_user_block) {\n    return CF_ERR(\"Not yet supported.\");\n  }\n```\n)",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 32
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb63c892_a9ed287d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-12T22:50:23Z",
+      "side": 1,
+      "message": "Might as well do the crosvm implementation now as well, considering it\u0027s more likely to work than the qemu integration.",
+      "parentUuid": "b2a9b0f3_1e7149a5",
       "range": {
         "startLine": 521,
         "startChar": 11,
