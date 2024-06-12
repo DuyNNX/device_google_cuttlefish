@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764560d8_a77b1eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-06-12T14:19:41Z",
+      "side": 1,
+      "message": "Is it part of b/332594828? If so, It would be better if you add bug number here.",
+      "revId": "11b934644c3f12f0277a7673d83686ffa495d23d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
