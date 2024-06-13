@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b214735_5b34d8c5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-13T18:08:18Z",
+      "side": 1,
+      "message": "Turns out that one is broken too, it looks like u-boot doesn\u0027t detect the partitions for it.",
+      "parentUuid": "fb63c892_a9ed287d",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 32
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c210fa9_83d086e9",
@@ -96,6 +120,30 @@
       "writtenOn": "2024-06-12T22:47:19Z",
       "side": 1,
       "message": "```suggestion\n  Command block_device_logs_cmd(HostBinaryPath(\"log_tee\"));\n  block_device_logs_cmd.AddParameter(\"--process_name\u003dcrosvm_block_\", num);\n  block_device_logs_cmd.AddParameter(\"--log_fd_in\u003d\", block_device_logs);\n  block_device_logs_cmd.SetStopper(KillSubprocessFallback([](Subprocess* proc) {\n```",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 78
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b011cf50_30eb596a",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-13T18:08:18Z",
+      "side": 1,
+      "message": "Done (code is now in `vhost_user_block.cpp`)",
+      "parentUuid": "4c210fa9_83d086e9",
       "range": {
         "startLine": 242,
         "startChar": 2,
@@ -129,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ea0b94_79567d0e",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-13T18:08:18Z",
+      "side": 1,
+      "message": "Done (code is now in `vhost_user_block.cpp`)",
+      "parentUuid": "1d05d724_a5c5ab25",
+      "range": {
+        "startLine": 257,
+        "startChar": 26,
+        "endLine": 257,
+        "endChar": 29
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46679cd_5383998a",
@@ -142,6 +214,30 @@
       "writtenOn": "2024-06-12T22:47:19Z",
       "side": 1,
       "message": "```suggestion\n      .device_logs_cmd \u003d std::move(block_device_logs_cmd),\n```",
+      "range": {
+        "startLine": 302,
+        "startChar": 35,
+        "endLine": 302,
+        "endChar": 54
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe6edd4_24d5321a",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-13T18:08:18Z",
+      "side": 1,
+      "message": "Done (code is now in `vhost_user_block.cpp`)",
+      "parentUuid": "e46679cd_5383998a",
       "range": {
         "startLine": 302,
         "startChar": 35,
