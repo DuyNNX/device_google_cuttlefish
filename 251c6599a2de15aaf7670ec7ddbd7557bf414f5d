@@ -73,6 +73,30 @@
       },
       "revId": "251c6599a2de15aaf7670ec7ddbd7557bf414f5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87377338_9c232cba",
+        "filename": "shared/sensors/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-06-13T23:52:26Z",
+      "side": 1,
+      "message": "whoops, i knew this was the wrong spot and forgot to revisit it. thanks for pointing out the right place",
+      "parentUuid": "d2ac251c_147b1b23",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "251c6599a2de15aaf7670ec7ddbd7557bf414f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
