@@ -40,3 +40,4 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     cuttlefish_sensor_injection
+
