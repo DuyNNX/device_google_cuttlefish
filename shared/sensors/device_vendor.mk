@@ -39,4 +39,6 @@ PRODUCT_PACKAGES += \
     $(LOCAL_SENSOR_PRODUCT_PACKAGE)
 
 PRODUCT_PACKAGES += \
-    cuttlefish_sensor_injection
+    cuttlefish_sensor_injection \
+    snapshot_hook_post_resume \
+    snapshot_hook_pre_suspend
