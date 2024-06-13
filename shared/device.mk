@@ -178,6 +178,12 @@ PRODUCT_PACKAGES += \
     QualifiedNetworksService
 
 #
+# Package for AOSP Satellite
+#
+PRODUCT_PACKAGES += \
+    Satellite
+
+#
 # Package for AOSP GBA
 #
 PRODUCT_PACKAGES += \
