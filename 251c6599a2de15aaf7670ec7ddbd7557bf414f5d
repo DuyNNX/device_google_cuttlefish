@@ -33,6 +33,46 @@
       "message": "Thank you Frederick!",
       "revId": "251c6599a2de15aaf7670ec7ddbd7557bf414f5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951cdda9_38cfd738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-13T23:37:00Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "251c6599a2de15aaf7670ec7ddbd7557bf414f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ac251c_147b1b23",
+        "filename": "shared/sensors/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-13T23:37:00Z",
+      "side": 1,
+      "message": "Can these go in [`shared/device.mk`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/device.mk;l\u003d159;drc\u003dd8ccb1323e855ebb57b4f78c77705cbcfe4bbd63)?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "251c6599a2de15aaf7670ec7ddbd7557bf414f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
