@@ -77,7 +77,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.tee.rkp_only=1
 
 # Until we support adb keys on user builds, and fix logcat over serial,
-# spawn adbd by default without authorization for "adb logcat"
+# spawn adbd by default without authorization for "adb logcat". cdxfs
 ifeq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.adb.secure=0 \
