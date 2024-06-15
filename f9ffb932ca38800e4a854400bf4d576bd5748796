@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f60e8f_371d76ef",
+        "filename": "common/libs/utils/vsock_connection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "This comment still amounts to \"introduced a data race to fix a deadlock\".",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2f73a7_8411b2d2",
+        "filename": "guest/commands/v4l2_streamer/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "nit:\n```\n#include \u003cstdio.h\u003e\n\n#include \u003candroid-base/logging.h\u003e\n#include \u003cgflags/gflags.h\u003e\n\n#include \"guest/commands/v4l2_streamer/vsock_frame_source.h\"\n```\n\nFrom the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes), relevant categories:\n\n3 - C system headers\n4 - A blank line\n7 - Other libraries\u0027 `.h` files\n8 - A blank line\n9 - Your project\u0027s `.h` files\n\nProject paths relative to `device/google/cuttlefish` is a project convention.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed3dda3_52a06c4b",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "This should check [`file.fail()`](https://en.cppreference.com/w/cpp/io/basic_ios/fail) after to see if an error happened during `read`.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1051ce0b_412e440b",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "nit: the `std::ifstream` destructor will do this automatically on function exit.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c4cd30_80723b54",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Please report `fdwr-\u003eStrError()` here.\n\n```\nCF_EXPECTF(fdwr-\u003eIsOpen(), \"Could not open v4l2 device with O_RDWR: {}\",\n           fdwr-\u003eStrError());\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 76
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bda2e6_e61d95c2",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Please report `fdwr-\u003eStrErorr()` in this message.\n```\nCF_EXPECT_NE(ret_code, -1, \"VIDIOC_QUERYCAP failed: \" \u003c\u003c fdwr-\u003eStrError());\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 72
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968f260f_e5818b3d",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Please check if `ret_code` here and report `fdwr-\u003eStrError()` if the call failed.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 52
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be07d38a_0c5e84b2",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Please report `fdwr-\u003eStrError()` in this message.",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 67
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5061993_42b63aa5",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "This should check `i \u003c buffer.size() - framesize` as the loop condition, since it reads up to `i + framesize`.\n\nBefore the loop there should also be a `buffer.size() \u003e\u003d framesize` check to make sure `buffer.size() - framesize` doesn\u0027t underflow.",
+      "range": {
+        "startLine": 157,
+        "startChar": 19,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb33435_1d5d0fa4",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Please test if `Write` returned `-1` and in that case report `fdwr-\u003eStrError()`.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 55
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc84a050_c3c3f7f1",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Can these return an `unsigned` type? Maybe `size_t` since they describe memory sizes?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31808761_4128c4d0",
+        "filename": "guest/commands/v4l2_streamer/vsock_frame_source.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Can the implementation of this method be moved into `Start`, operating over `frame_source`? That guarantees it is never run multiple times.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 74
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161e69df_8f70b381",
+        "filename": "guest/commands/v4l2_streamer/vsock_frame_source.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "Since `running_` is a `std::atomic`, if this needs to be thread-safe it would be better to use `if (running_.exchange(false)) { ... }`. That guarantees only a single thread enters this block. Otherwise another thread could run the conditional test before the `running_ \u003d false;` assignment happens.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "356c14ad_47f8629a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "guest/commands/v4l2_streamer/vsock_frame_source.cpp",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  if (running_.exchange(false)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af1b890_e458898b",
+        "filename": "guest/commands/v4l2_streamer/vsock_frame_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T02:22:06Z",
+      "side": 1,
+      "message": "nit: following the [style guide](https://google.github.io/styleguide/cppguide.html#Declaration_Order) the destructor should be declared between `Start` (4. factory functions) and (7. all other functions) as (6. destructor).",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aaafd624_4f443b6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "guest/commands/v4l2_streamer/vsock_frame_source.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  ~VsockFrameSource();\n\n"
+            },
+            {
+              "path": "guest/commands/v4l2_streamer/vsock_frame_source.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
