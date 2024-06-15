@@ -45,10 +45,10 @@ cc_binary_host {
     header_libs: [
         "webrtc_signaling_headers",
         "libdrm_headers",
-        "libwebrtc_absl_headers",
         "libeigen",
     ],
     static_libs: [
+        "libabsl_host",
         "libaom",
         "libcap",
         "libcn-cbor",
@@ -98,4 +98,3 @@ cc_binary_host {
     ],
     defaults: ["cuttlefish_buildhost_only"],
 }
-

@@ -34,10 +34,8 @@ cc_library {
         "-DWEBRTC_POSIX",
         "-DWEBRTC_LINUX",
     ],
-    header_libs: [
-        "libwebrtc_absl_headers",
-    ],
     static_libs: [
+        "libabsl_host",
         "libevent",
         "libopus",
         "libsrtp2",

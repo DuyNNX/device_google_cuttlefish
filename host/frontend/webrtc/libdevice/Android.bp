@@ -41,9 +41,9 @@ cc_library {
     ],
     header_libs: [
         "webrtc_signaling_headers",
-        "libwebrtc_absl_headers",
     ],
     static_libs: [
+        "libabsl_host",
         "libsrtp2",
         "libcuttlefish_host_config",
         "libcuttlefish_wayland_server",
@@ -80,4 +80,3 @@ cc_library {
     ],
     defaults: ["cuttlefish_buildhost_only"],
 }
-
