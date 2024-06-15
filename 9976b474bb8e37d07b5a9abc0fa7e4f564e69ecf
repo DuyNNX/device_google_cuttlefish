@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df41de65_edeef8e9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-15T01:00:30Z",
+      "side": 1,
+      "message": "The only currently working configuration I found for it was to enable it only for the sdcard disk on the crosvm configuration, otherwise it seems to have a conflict with u-boot or with qemu.\n\nIt currently also prints a spurious error message with crosvm, which is fixed upstream in crrev.com/c/5634186.",
+      "parentUuid": "5b214735_5b34d8c5",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 32
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c210fa9_83d086e9",
