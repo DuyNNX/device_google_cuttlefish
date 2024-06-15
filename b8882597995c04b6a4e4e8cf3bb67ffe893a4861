@@ -16,6 +16,24 @@
       "message": "it looks like some modules don\u0027t exist in AOSP or are disabled with build flags",
       "revId": "b8882597995c04b6a4e4e8cf3bb67ffe893a4861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d322158_d0069919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-06-15T01:29:29Z",
+      "side": 1,
+      "message": "Removed missing modules.",
+      "parentUuid": "2019425a_a1f96d3b",
+      "revId": "b8882597995c04b6a4e4e8cf3bb67ffe893a4861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
