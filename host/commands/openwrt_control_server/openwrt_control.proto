@@ -21,6 +21,7 @@ import "google/protobuf/empty.proto";
 service OpenwrtControlService {
   rpc LuciRpc (LuciRpcRequest) returns (LuciRpcReply) {}
   rpc OpenwrtIpaddr (google.protobuf.Empty) returns (OpenwrtIpaddrReply) {}
+  rpc RestartNetwork (google.protobuf.Empty) returns (RestartNetworkReply) {}
 }
 
 message LuciRpcRequest {
@@ -37,4 +38,8 @@ message LuciRpcReply {
 
 message OpenwrtIpaddrReply {
   string ipaddr = 1;
+}
+
+message RestartNetworkReply {
+  string result = 1;
 }

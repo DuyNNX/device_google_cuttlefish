@@ -46,6 +46,7 @@ using openwrtcontrolserver::LuciRpcReply;
 using openwrtcontrolserver::LuciRpcRequest;
 using openwrtcontrolserver::OpenwrtControlService;
 using openwrtcontrolserver::OpenwrtIpaddrReply;
+using openwrtcontrolserver::RestartNetworkReply;
 
 DEFINE_string(grpc_uds_path, "", "grpc_uds_path");
 DEFINE_bool(bridged_wifi_tap, false,
@@ -109,6 +110,26 @@ class OpenwrtControlServiceImpl final : public OpenwrtControlService::Service {
     return Status::OK;
   }
 
+  Status RestartNetwork(ServerContext* context, const Empty* request,
+                        RestartNetworkReply* response) override {
+    if (auth_key_.empty()) {
+      if (!TypeIsSuccess(UpdateLuciRpcAuthKey())) {
+        return Status(StatusCode::UNAVAILABLE, kErrorMessageRpcAuth);
+      }
+    }
+    auto reply = RestartNetworkService();
+    if (!TypeIsSuccess(reply)) {
+      if (!TypeIsSuccess(UpdateLuciRpcAuthKey())) {
+        return Status(StatusCode::UNAVAILABLE, kErrorMessageRpcAuth);
+      }
+      reply = RestartNetworkService();
+      return Status(StatusCode::UNAVAILABLE, kErrorMessageRpc);
+    }
+    Json::FastWriter writer;
+    response->set_result(writer.write((*reply)["result"]));
+    return Status::OK;
+  }
+
  private:
   template <typename T>
   std::vector<T> ToVector(const RepeatedPtrField<T>& repeated_field) {
@@ -117,6 +138,18 @@ class OpenwrtControlServiceImpl final : public OpenwrtControlService::Service {
       vec.push_back(value);
     }
     return vec;
+  }
+
+  Result<Json::Value> RestartNetworkService() {
+    auto ipaddr = CF_EXPECT(FindIpaddrLauncherLog());
+    auto url = "http://" + ipaddr + "/devices/" + FLAGS_webrtc_device_id +
+               "/openwrt/cgi-bin/restart-network?auth=" + auth_key_;
+    auto reply = CF_EXPECT(http_client_.GetToString(url, header_));
+    if (!reply.data.empty()) {
+      CF_EXPECT(!StartsWith(reply.data, "Failed to parse string:"),
+                kErrorMessageRpc);
+    }
+    return reply.data;
   }
 
   Result<std::string> LuciRpcAddress(const std::string& subpath) {
