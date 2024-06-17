@@ -276,6 +276,14 @@ class CvdBootStateMachine : public SetupFeature, public KernelLogPipeConsumer {
                 << "Error writing to restore complete pipe: "
                 << restore_complete_pipe_write->StrError()
                 << ". This is unrecoverable.";
+            // Restart network service in OpenWRT, broken on restore.
+            const auto cvd_internal_env_path = SubtoolPath("cvd_internal_env");
+            CHECK(Execute({cvd_internal_env_path, instance_.instance_name(),
+                           "call", "OpenwrtControlService", "LuciRpc",
+                           "{\"subpath\":\"sys\",\"method\":\"exec\","
+                           "\"params\":[\"service network restart\"]}"},
+                          SubprocessOptions(), WEXITED)
+                      .ok());
           });
     }
 
