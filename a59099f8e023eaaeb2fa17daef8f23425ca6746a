@@ -46,6 +46,30 @@
       },
       "revId": "a59099f8e023eaaeb2fa17daef8f23425ca6746a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37cd75d_f50275a5",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-18T21:41:09Z",
+      "side": 1,
+      "message": "Ignore - realized I didn\u0027t delete previous code.",
+      "parentUuid": "22aed2ee_3ff0a223",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 29
+      },
+      "revId": "a59099f8e023eaaeb2fa17daef8f23425ca6746a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
