@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c77789_3bda0fff",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-18T03:34:16Z",
+      "side": 1,
+      "message": "`cvd_internal_env` is a CLI tool that wraps gRPC API calls. This call involves creating a json datastructure encoded as a string, which `cvd_internal_env` will internally convert to a protocol buffer and then use as the request for an API call.\n\nCan this instead build the [`LuciRpcRequest`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/openwrt_control_server/openwrt_control.proto;l\u003d26;drc\u003da1518fa1f099a36b24a5529f5a8e4ccae244c1b6) protocol buffer object directly and make the RPC call?\n\nHere\u0027s an example of [creating a gRPC client connection](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/kml_locations_handler.cpp;l\u003d63;drc\u003d37d451bb1681ec423bd37cf0606ada31283d7b56) and [sending a message over it](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/location/GnssClient.cpp;l\u003d37;drc\u003d17a6b4702444b10139eace2df6c2343a9028f732).",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 29
+      },
+      "revId": "a59099f8e023eaaeb2fa17daef8f23425ca6746a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
