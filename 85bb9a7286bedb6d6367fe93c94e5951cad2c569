@@ -22,6 +22,30 @@
       },
       "revId": "85bb9a7286bedb6d6367fe93c94e5951cad2c569",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165fbef3_e47ed98b",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-06-18T21:54:32Z",
+      "side": 1,
+      "message": "Added to the existing print.",
+      "parentUuid": "eb79a494_9d145277",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 14
+      },
+      "revId": "85bb9a7286bedb6d6367fe93c94e5951cad2c569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
