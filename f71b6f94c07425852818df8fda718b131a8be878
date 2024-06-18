@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c1c575_d3aaca9f",
+        "filename": "host/commands/process_sandboxer/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-06-18T17:24:31Z",
+      "side": 1,
+      "message": "nit: It would be more useful to return an `std::optional` and skip the default value in this utility function as it would allow checking if a name is in the environment too, while this functionality could be implemented as `FromEnv(\"thename\").value_or(default)`",
+      "fixSuggestions": [
+        {
+          "fixId": "5de5f89d_6a45a77d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/main.cpp",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "#include \u003coptional\u003e\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/main.cpp",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "static std::optional\u003cstd::string_view\u003e Env(const std::string\u0026 name) {\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/main.cpp",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  return value \u003d\u003d NULL ? std::nullopt : std::make_optional(value);\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/main.cpp",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "      CleanPath(Env(kCuttlefishConfigEnvVarName).value_or(\"\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f71b6f94c07425852818df8fda718b131a8be878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
