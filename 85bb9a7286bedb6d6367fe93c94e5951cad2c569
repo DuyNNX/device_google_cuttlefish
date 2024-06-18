@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb79a494_9d145277",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-18T21:21:54Z",
+      "side": 1,
+      "message": "Can this `LOG(VERBOSE) \u003c\u003c graphics_detector_binary_result.FormatForEnv();` as well for debugging?",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 14
+      },
+      "revId": "85bb9a7286bedb6d6367fe93c94e5951cad2c569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
