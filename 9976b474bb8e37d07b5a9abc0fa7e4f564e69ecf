@@ -131,6 +131,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73994e5_a80d64ce",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-06-18T01:25:28Z",
+      "side": 1,
+      "message": "Ack. This is still okay to submit as is because default is off?",
+      "parentUuid": "df41de65_edeef8e9",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 32
+      },
+      "revId": "9976b474bb8e37d07b5a9abc0fa7e4f564e69ecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c210fa9_83d086e9",
