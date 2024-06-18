@@ -22,6 +22,30 @@
       },
       "revId": "a59099f8e023eaaeb2fa17daef8f23425ca6746a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22aed2ee_3ff0a223",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-18T21:40:34Z",
+      "side": 1,
+      "message": "Done, with an exception. Running the request below is restarting the network service successfully, but checking the status has an error in it (lines 310-311 commented down below).\nIgnoring the status could be a solution, but if there\u0027s an actual error, we definitely want to report it. Currently logging the reply.\n\nError displayed:\n`Check failed: status.ok() Failed to send network service reset14: DNS resolution failed for /tmp/cf_avd_988516/cvd-1/grpc_socket: UNKNOWN: Name or service not known`",
+      "parentUuid": "20c77789_3bda0fff",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 29
+      },
+      "revId": "a59099f8e023eaaeb2fa17daef8f23425ca6746a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "87749d06b7e0a1869dc15e182539ad0ab3c65654",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9431ae_ff14b5b9",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-18T21:40:34Z",
+      "side": 0,
+      "message": "That is correct, removed",
+      "parentUuid": "8d5c0c12_4696aea8",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 49
+      },
+      "revId": "87749d06b7e0a1869dc15e182539ad0ab3c65654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
