@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/flags/flag.h"
@@ -46,13 +47,20 @@ using sapi::file::JoinPath;
 
 namespace cuttlefish {
 
+static std::string_view EnvOrDefault(const std::string& name,
+                                     std::string_view def) {
+  auto value = getenv(name.c_str());
+  return value == NULL ? def : value;
+}
+
 int ProcessSandboxerMain(int argc, char** argv) {
   absl::InitializeLog();
   auto args = absl::ParseCommandLine(argc, argv);
 
   HostInfo host;
   host.artifacts_path = CleanPath(absl::GetFlag(FLAGS_host_artifacts_path));
-  host.cuttlefish_config_path = CleanPath(getenv(kCuttlefishConfigEnvVarName));
+  host.cuttlefish_config_path =
+      CleanPath(EnvOrDefault(kCuttlefishConfigEnvVarName, ""));
   host.log_dir = CleanPath(absl::GetFlag(FLAGS_log_dir));
   setenv("LD_LIBRARY_PATH", JoinPath(host.artifacts_path, "lib64").c_str(), 1);
 
