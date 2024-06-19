@@ -16,6 +16,24 @@
       "message": "Are there plans to add cuttlefish-specific stuff to this module? If not, could we keep the generic name and move it to `build/soong` so the `product_config` module can stay `//visiblity:private`?",
       "revId": "be5f72ff8d59b9b8847f2b0286c7db9bc7c4ed89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b826375d_ac0a59fc",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-06-19T01:20:29Z",
+      "side": 1,
+      "message": "Yes, the plan is to move these into a generic place under /build or similar. We will change the name then.",
+      "parentUuid": "a601add9_0f233eb7",
+      "revId": "be5f72ff8d59b9b8847f2b0286c7db9bc7c4ed89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
