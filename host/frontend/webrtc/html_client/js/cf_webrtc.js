@@ -331,8 +331,8 @@ class DeviceConnection {
     this.#controlChannel.send(msg);
   }
 
-  async #useDevice(
-      in_use, senders_arr, device_opt, requestedFn = () => {in_use}, enabledFn = (stream) => {}) {
+  async #useDevice(in_use, senders_arr, device_opt, requestedFn = () => {in_use},
+      enabledFn = (stream) => {}, disabledFn = () => {}) {
     // An empty array means no tracks are currently in use
     if (senders_arr.length > 0 === !!in_use) {
       return in_use;
@@ -368,6 +368,7 @@ class DeviceConnection {
       }
       // Empty the array passed by reference, just assigning [] won't do that.
       senders_arr.length = 0;
+      disabledFn();
     }
     if (renegotiation_needed) {
       await this.#control.renegotiateConnection();
@@ -383,7 +384,9 @@ class DeviceConnection {
     this.#micRequested = !!in_use;
     return this.#useDevice(
         in_use, this.#micSenders, {audio: true, video: false},
-        () => this.#micRequested);
+        () => this.#micRequested,
+        (stream) => document.querySelector('#mic_btn').innerHTML = 'mic',
+        () => document.querySelector('#mic_btn').innerHTML = 'mic_off');
   }
 
   async useCamera(in_use) {
