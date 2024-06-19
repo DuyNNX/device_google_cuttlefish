@@ -34,6 +34,24 @@
       "parentUuid": "a601add9_0f233eb7",
       "revId": "be5f72ff8d59b9b8847f2b0286c7db9bc7c4ed89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427923e9_70f622d9",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-06-19T01:52:45Z",
+      "side": 1,
+      "message": "There are device-specific properties in build_prop module, e.g. block_list, prop_files, and footer_files. Until we fully resolve them, I\u0027d like to keep this module here.",
+      "parentUuid": "b826375d_ac0a59fc",
+      "revId": "be5f72ff8d59b9b8847f2b0286c7db9bc7c4ed89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
