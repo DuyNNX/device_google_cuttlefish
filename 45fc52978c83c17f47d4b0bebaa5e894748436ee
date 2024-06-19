@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014d7fbf_93675ca6",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-19T01:54:25Z",
+      "side": 1,
+      "message": "Missed this before, but can this code use [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/parseint.h;l\u003d32;drc\u003defe7172a1a805a704e4e24a9a4d9c81f42ea8a4e)? It has a clearer mechanism for reporting parse failures.",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "45fc52978c83c17f47d4b0bebaa5e894748436ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c9ed44_97c7d86f",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-19T01:54:25Z",
+      "side": 1,
+      "message": "nit: could also be `auto eth_addr \u003d fmt::format(\"localhost:{}\", port);`",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "45fc52978c83c17f47d4b0bebaa5e894748436ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe1dd65_05592cc7",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-19T01:54:25Z",
+      "side": 1,
+      "message": "nit: the [style guide](https://google.github.io/styleguide/cppguide.html#Variable_Names) asks to name variables in `lower_snake_case`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "45fc52978c83c17f47d4b0bebaa5e894748436ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac752c96_b4f14495",
+        "filename": "host/commands/vhal_proxy_server/debug/VhalProxyServerCmd.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-19T01:54:25Z",
+      "side": 1,
+      "message": "Can this use a flag parsing library? The current implementation will drop any extra arguments that come before `-port` and only forward the ones after it to `DumpOptions`.\n\nThere are two options:\n\n1. Use [`gflags`](https://gflags.github.io/gflags/).  The immediate issue is that it will error on unrecognized flags. Users will have to pass `--` between the `VhalProxyServerCmd` arguments and the arguments to be forwarded. `gflags` can [remove all the flags it handles from `argv` and `argc`](https://gflags.github.io/gflags/#together) based on the final argument to [`ParseCommandLineFlags`](https://cs.android.com/android/platform/superproject/main/+/main:external/gflags/android/gflags/gflags.h;l\u003d348;drc\u003db68ef53bfb513d5495d5fc421dd32f1411028ba3). \n\n2. Use the [Cuttlefish flag parser](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/flag_parser.h;drc\u003dc0d9dcef383c6c5b82828d0f6606f794e9a727c9) - ([example](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/status/main.cc;l\u003d70;drc\u003dd5137445c0d4067406cb3e38aade5507ff2fcd16)). This one removes recognized flag/value pairs from the input, while preserving the rest of the arguments.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "45fc52978c83c17f47d4b0bebaa5e894748436ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
