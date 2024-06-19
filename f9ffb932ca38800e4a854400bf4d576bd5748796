@@ -306,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa43723_4dabc396",
+        "filename": "guest/commands/v4l2_streamer/v4l2_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2024-06-19T01:56:38Z",
+      "side": 1,
+      "message": "Looks like the call wasn\u0027t necessary so I removed completely. Thanks for catching this.",
+      "parentUuid": "968f260f_e5818b3d",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 52
+      },
+      "revId": "f9ffb932ca38800e4a854400bf4d576bd5748796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be07d38a_0c5e84b2",
