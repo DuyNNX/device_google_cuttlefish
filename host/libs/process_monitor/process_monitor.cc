@@ -121,8 +121,7 @@ Result<void> MonitorLoop(const std::atomic_bool& running,
         if (running.load() && is_critical) {
           LOG(ERROR) << "Stopping all monitored processes due to unexpected "
                         "exit of critical process";
-          Command stop_cmd(StopCvdBinary());
-          stop_cmd.Start();
+          break;
         }
       }
     }
