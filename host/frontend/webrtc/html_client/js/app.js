@@ -1048,6 +1048,7 @@ class DeviceControlApp {
       return;
     }
     this.#micActive = nextState;
+    document.querySelector('#mic_btn').innerHTML = this.#micActive ? 'mic' : 'mic_off';
     this.#deviceConnection.useMic(nextState);
   }
 
