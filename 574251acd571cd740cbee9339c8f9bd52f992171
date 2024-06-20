@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b6d202_89c55529",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-06-20T20:37:58Z",
+      "side": 1,
+      "message": "`DirectoryContents` shouldn\u0027t even return these.",
+      "revId": "574251acd571cd740cbee9339c8f9bd52f992171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
