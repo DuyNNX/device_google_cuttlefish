@@ -16,6 +16,57 @@
       "message": "+1, but I think it needs @schuffelen@google.com\u0027s review as well.",
       "revId": "e8858cbcb04b89095d46d88b5d922b72bba6e5f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1e8444_aa0c2818",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-20T20:39:10Z",
+      "side": 1,
+      "message": "Can this first set `running \u003d false` before exiting the loop?\n\nThe method signature will have to be changed to accept a `std::atomic_bool\u0026` rather than a `const std::stomic_bool\u0026`.\n\nI don\u0027t believe anything else uses this value besides `MonitorLoop` at the moment, but it makes the state a bit more predictable (`running` is always `false` coming out of `MonitorLoop`).",
+      "range": {
+        "startLine": 124,
+        "startChar": 10,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13faf8b6_947910cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cvoid\u003e MonitorLoop(std::atomic_bool\u0026 running,\n"
+            },
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "          running.store(false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8858cbcb04b89095d46d88b5d922b72bba6e5f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
