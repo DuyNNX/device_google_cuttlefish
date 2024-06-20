@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7e3599_456300fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-20T22:25:32Z",
+      "side": 1,
+      "message": "Error is unrelated to snapshot/restore.",
+      "revId": "59f60a3308b3dd0a4ec4238ce93eb4e922bb80ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
