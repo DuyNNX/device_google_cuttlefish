@@ -16,6 +16,29 @@
       "message": "Error is unrelated to snapshot/restore.",
       "revId": "59f60a3308b3dd0a4ec4238ce93eb4e922bb80ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce767528_7efde5a6",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-20T23:51:17Z",
+      "side": 1,
+      "message": "nit: unused variable",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 57
+      },
+      "revId": "59f60a3308b3dd0a4ec4238ce93eb4e922bb80ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
