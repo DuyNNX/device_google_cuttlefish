@@ -70,6 +70,23 @@
       "parentUuid": "50208e13_6cb9bf37",
       "revId": "151174c3153ba46649e15f2eda0e7e7ff75e6128",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccff7b26_a6df4618",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-06-20T18:57:05Z",
+      "side": 1,
+      "message": "add newline between #include, or put these in the `namespace {` (not sure what the common CF codebase pattern is for this)",
+      "revId": "151174c3153ba46649e15f2eda0e7e7ff75e6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
