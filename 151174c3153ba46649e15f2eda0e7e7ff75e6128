@@ -52,6 +52,24 @@
       "parentUuid": "dd077592_ba909a26",
       "revId": "151174c3153ba46649e15f2eda0e7e7ff75e6128",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7685fa_f70182d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-20T18:34:47Z",
+      "side": 1,
+      "message": "ABTD passed, run count of 10 https://android-build.corp.google.com/builds/abtd/run/L01100030004649606",
+      "parentUuid": "50208e13_6cb9bf37",
+      "revId": "151174c3153ba46649e15f2eda0e7e7ff75e6128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
