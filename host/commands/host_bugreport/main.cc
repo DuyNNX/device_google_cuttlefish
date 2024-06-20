@@ -48,6 +48,25 @@ void SaveFile(ZipWriter& writer, const std::string& zip_path,
   }
 }
 
+Result<void> AddNetsimdLogs(ZipWriter& writer) {
+  std::string user = StringFromEnv("USER", "");
+  std::string dir = user.empty() ? "/tmp/android/netsimd"
+                                 : fmt::format("/tmp/android-{}/netsimd", user);
+  if (!DirectoryExists(dir)) {
+    LOG(INFO) << "netsimd logs directory: `" << dir << "` does not exist.";
+    return {};
+  }
+  auto names =
+      CF_EXPECTF(DirectoryContents(dir), "Cannot read from {} directory.", dir);
+  for (const auto& name : names) {
+    if (name == "." || name == "..") {
+      continue;
+    }
+    SaveFile(writer, "netsimd/" + name, dir + "/" + name);
+  }
+  return {};
+}
+
 Result<void> CvdHostBugreportMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
@@ -107,6 +126,8 @@ Result<void> CvdHostBugreportMain(int argc, char** argv) {
       save("recording/" + recording);
     }
   }
+
+  CF_EXPECT(AddNetsimdLogs(writer));
 
   writer.Finish();
 
