@@ -16,6 +16,29 @@
       "message": "It looks good to me.",
       "revId": "22e0a4d15ed90c502c105b9b69a42079d9403bd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d1518c_e73b7bc9",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-06-20T19:19:52Z",
+      "side": 1,
+      "message": "Could this be done when the microphone stream is created and stopped?",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 87
+      },
+      "revId": "22e0a4d15ed90c502c105b9b69a42079d9403bd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
