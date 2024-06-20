@@ -27,18 +27,7 @@ sandbox2::PolicyBuilder HelloWorldPolicy(const HostInfo& host) {
   auto exe =
       JoinPath(host.artifacts_path, "testcases", "process_sandboxer_test",
                "x86_64", "process_sandboxer_test_hello_world");
-  auto lib64 = JoinPath(host.artifacts_path, "lib64");
-  return sandbox2::PolicyBuilder()
-      .AddLibrariesForBinary(exe, lib64)
-      // For dynamic linking
-      .AllowDynamicStartup()
-      .AllowExit()
-      .AllowGetPIDs()
-      .AllowGetRandom()
-      .AllowMmap()
-      .AllowReadlink()
-      .AllowRestartableSequences(sandbox2::PolicyBuilder::kAllowSlowFences)
-      .AllowWrite();
+  return BaselinePolicy(host, exe);
 }
 
 }  // namespace cuttlefish
