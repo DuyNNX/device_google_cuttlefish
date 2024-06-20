@@ -25,11 +25,13 @@ import (
 
 func init() {
 	android.RegisterModuleType("cvd_host_package", cvdHostPackageFactory)
+	android.RegisterParallelSingletonType("cvd_host_package_singleton", cvdHostPackageSingletonFactory)
 }
 
 type cvdHostPackage struct {
 	android.ModuleBase
 	android.PackagingBase
+	tarballFile android.InstallPath
 }
 
 func cvdHostPackageFactory() android.Module {
@@ -40,10 +42,18 @@ func cvdHostPackageFactory() android.Module {
 	return module
 }
 
+type cvdHostPackageSingleton struct {
+	metadata android.Path
+}
+
+func cvdHostPackageSingletonFactory() android.Singleton {
+	return &cvdHostPackageSingleton{}
+}
+
 type dependencyTag struct {
 	blueprint.BaseDependencyTag
 	android.InstallAlwaysNeededDependencyTag // to force installation of both "deps" and manually added dependencies
-	android.PackagingItemAlwaysDepTag  // to force packaging of both "deps" and manually added dependencies
+	android.PackagingItemAlwaysDepTag        // to force packaging of both "deps" and manually added dependencies
 }
 
 var cvdHostPackageDependencyTag = dependencyTag{}
@@ -122,4 +132,48 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 		Text(".")
 	tarballBuilder.Build("cvd_host_tarball", fmt.Sprintf("Creating tarball for %s", c.BaseModuleName()))
 	ctx.InstallFile(android.PathForModuleInstall(ctx), c.BaseModuleName()+".tar.gz", tarball)
+	fmt.Println("tarball path", tarball, android.PathForModuleInstall(ctx))
+	c.tarballFile = android.PathForModuleInstall(ctx, c.BaseModuleName()+".tar.gz")
+	fmt.Println("tarball path output", c.tarballFile)
+}
+
+type cvdHostPackageMetadataProvider interface {
+	tarballMetadata() android.Path
+}
+
+func (p *cvdHostPackage) tarballMetadata() android.Path {
+	return p.tarballFile
+}
+
+func (p *cvdHostPackageSingleton) GenerateBuildActions(ctx android.SingletonContext) {
+
+	var cvdHostPackageTarball android.Paths
+
+	ctx.VisitAllModules(func(module android.Module) {
+		if !module.Enabled(ctx) {
+			return
+		}
+		if c, ok := module.(cvdHostPackageMetadataProvider); ok {
+			if !android.IsModulePreferred(module) {
+				return
+			}
+			metadata := c.tarballMetadata()
+			cvdHostPackageTarball = append(cvdHostPackageTarball, metadata)
+			if p.metadata == nil {
+				p.metadata = metadata
+			}
+		}
+	})
+
+	if cvdHostPackageTarball == nil {
+		// nothing to do.
+		return
+	}
+	ctx.Phony("hosttarball", cvdHostPackageTarball...)
+}
+
+func (p *cvdHostPackageSingleton) MakeVars(ctx android.MakeVarsContext) {
+	if p.metadata != nil {
+		ctx.DistForGoal("dist_files", p.metadata)
+	}
 }
