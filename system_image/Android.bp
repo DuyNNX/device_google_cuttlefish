@@ -787,3 +787,8 @@ build_prop {
     product_config: ":product_config",
     no_full_install: true,
 }
+
+prebuilt_etc_host {
+    name: "aosp_cf_system_x86_64_filelist",
+    src: ":aosp_cf_system_x86_64{.filelist}",
+}
