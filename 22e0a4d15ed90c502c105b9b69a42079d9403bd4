@@ -39,6 +39,30 @@
       },
       "revId": "22e0a4d15ed90c502c105b9b69a42079d9403bd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aabc7c4_9c229f89",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 3361999
+      },
+      "writtenOn": "2024-06-21T06:17:57Z",
+      "side": 1,
+      "message": "Yes, you are right. I uploaded new code. \nWhen user does not allow using mic in the browser, The icon of mic button should be \"mic-off\".",
+      "parentUuid": "b8d1518c_e73b7bc9",
+      "range": {
+        "startLine": 1051,
+        "startChar": 4,
+        "endLine": 1051,
+        "endChar": 87
+      },
+      "revId": "22e0a4d15ed90c502c105b9b69a42079d9403bd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
