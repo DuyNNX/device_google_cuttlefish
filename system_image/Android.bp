@@ -492,6 +492,7 @@ android_system_image {
         "true": [
             "trace_redactor", // base_system (RELEASE_PACKAGE_PROFILING_MODULE)
         ],
+
         default: [],
     }) + select(product_variable("debuggable"), {
         true: [
@@ -649,11 +650,13 @@ android_system_image {
                 "true": [
                     "com.android.crashrecovery", // base_system (RELEASE_CRASHRECOVERY_MODULE)
                 ],
+
                 default: [],
             }) + select(soong_config_variable("ANDROID", "release_package_profiling_module"), {
                 "true": [
                     "com.android.profiling", // base_system (RELEASE_PACKAGE_PROFILING_MODULE)
                 ],
+
                 default: [],
             }),
         },
