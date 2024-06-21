@@ -40,6 +40,30 @@
       ],
       "revId": "773265a8b4c0c95e07df9de11b7d6ac04abc3090",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1abcb18_1dd50149",
+        "filename": "host/commands/vhal_proxy_server/debug/VhalProxyServerCmd.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-06-21T22:51:45Z",
+      "side": 1,
+      "message": "Done, sorry this is my habit from Android-Java world.",
+      "parentUuid": "7004133a_82baa282",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "773265a8b4c0c95e07df9de11b7d6ac04abc3090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
