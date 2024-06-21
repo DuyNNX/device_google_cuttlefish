@@ -16,6 +16,23 @@
       "message": "LGTM, giving Cody a chance to review too",
       "revId": "a44fee955aeb3dc8f4cf3de078ba02c75386c502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d3c659_cd49af76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-06-21T22:05:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a44fee955aeb3dc8f4cf3de078ba02c75386c502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
