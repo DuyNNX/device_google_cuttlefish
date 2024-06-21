@@ -39,6 +39,30 @@
       },
       "revId": "59f60a3308b3dd0a4ec4238ce93eb4e922bb80ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17ebc1a_27044620",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-21T03:10:53Z",
+      "side": 1,
+      "message": "missed it, thanks! done",
+      "parentUuid": "ce767528_7efde5a6",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 57
+      },
+      "revId": "59f60a3308b3dd0a4ec4238ce93eb4e922bb80ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

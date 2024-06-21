@@ -16,6 +16,24 @@
       "message": "Now that this is used platform-wide, should we do or setup any standardized testing to make sure that stability isn\u0027t regressed?",
       "revId": "7cc77c14c14238d0c07e582115f9a91109f4101c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db333f25_951070f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-06-21T03:10:53Z",
+      "side": 1,
+      "message": "Ran ABTD with 10 runs. Presubmit runs the feature test, which must pass. As for stability, if affected, revert first policy still applies. Do you have any other idea?\n\nI\u0027ll proceed with merging this patch for now.",
+      "parentUuid": "7407aa7c_385d71e3",
+      "revId": "7cc77c14c14238d0c07e582115f9a91109f4101c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
