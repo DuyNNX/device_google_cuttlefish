@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c29476_6b3a784a",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-06-26T18:10:27Z",
+      "side": 1,
+      "message": "These extra lines are a bug, the bug has been fixed in the bpfmt CI checker and if you run `m bpfmt` and use that, but it\u0027s still in the prebuilt bpfmt because we\u0027re having issues updating the prebuilt. You can remove them.",
+      "revId": "484aa013c7c24ed7b437be5e711f1e36ea7e750d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
