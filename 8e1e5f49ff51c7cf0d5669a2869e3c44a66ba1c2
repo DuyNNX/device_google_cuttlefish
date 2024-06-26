@@ -22,6 +22,29 @@
       },
       "revId": "8e1e5f49ff51c7cf0d5669a2869e3c44a66ba1c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ab56cd_a46b4c7d",
+        "filename": "vsoc_x86_64/phone/aosp_cf.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-06-26T06:12:37Z",
+      "side": 1,
+      "message": "Please add newline at the end",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "8e1e5f49ff51c7cf0d5669a2869e3c44a66ba1c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
