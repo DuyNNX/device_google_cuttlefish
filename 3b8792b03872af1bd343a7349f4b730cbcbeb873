@@ -16,6 +16,24 @@
       "message": "Consider exporting soong output files to make so that make can get the file list just from knowing the system image module name.\n\nSimilar to how aconfig files are exported as `LOCAL_ACONFIG_FILES` and copied to `ALL_MODULES.$(my_register_name).ACONFIG_FILES`.",
       "revId": "3b8792b03872af1bd343a7349f4b730cbcbeb873",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59c4386_9b175272",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2024-06-26T05:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b775a7f_e541a95a",
+      "revId": "3b8792b03872af1bd343a7349f4b730cbcbeb873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
