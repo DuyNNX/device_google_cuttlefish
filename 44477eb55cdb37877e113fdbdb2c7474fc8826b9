@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd36c839_6c354f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-06-26T19:55:33Z",
+      "side": 1,
+      "message": "I think we can ignore the clang-format issue. I tried two different clang-format-ters and they are fine with the change.",
+      "revId": "44477eb55cdb37877e113fdbdb2c7474fc8826b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
