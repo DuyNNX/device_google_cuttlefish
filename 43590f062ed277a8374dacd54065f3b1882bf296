@@ -16,6 +16,24 @@
       "message": "I also see `vendor/qcom/sm7250/proprietary/qcril-hal/qcrild/libril/Android.mk` set `DISABLE_RILD_OEM_HOOK :\u003d true`",
       "revId": "43590f062ed277a8374dacd54065f3b1882bf296",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e72b9c_3f1477b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308044
+      },
+      "writtenOn": "2024-06-27T01:12:32Z",
+      "side": 1,
+      "message": "Let me double check, because I skip all Android.mk due to it seems not reasonable to set it on Android.mk",
+      "parentUuid": "1d7697e0_09e058b0",
+      "revId": "43590f062ed277a8374dacd54065f3b1882bf296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
