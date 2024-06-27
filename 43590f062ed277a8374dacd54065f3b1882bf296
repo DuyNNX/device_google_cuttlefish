@@ -34,6 +34,24 @@
       "parentUuid": "1d7697e0_09e058b0",
       "revId": "43590f062ed277a8374dacd54065f3b1882bf296",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39bfd40_69c0db9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2024-06-27T07:46:45Z",
+      "side": 1,
+      "message": "Yes, you are right. I didn\u0027t notice that this file is an `Android.mk`. \nSetting this variable in Android.mk is meaningless.",
+      "parentUuid": "b7e72b9c_3f1477b7",
+      "revId": "43590f062ed277a8374dacd54065f3b1882bf296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
