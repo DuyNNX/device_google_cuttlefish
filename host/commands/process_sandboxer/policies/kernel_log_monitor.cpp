@@ -35,7 +35,6 @@ sandbox2::PolicyBuilder KernelLogMonitorPolicy(const HostInfo& host) {
       .AllowHandleSignals()
       .AllowOpen()
       .AllowRead()
-      .AllowSelect()
       .AllowSafeFcntl()
       .AllowTCGETS();
 }
