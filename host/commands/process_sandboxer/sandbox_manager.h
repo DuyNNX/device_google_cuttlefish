@@ -48,13 +48,21 @@ class SandboxManager {
   absl::Status RunProcess(const std::vector<std::string>& argv,
                           const std::map<int, int>& fds);
 
-  absl::Status WaitForExit();
+  /** Block until an event happens, and process all open events. */
+  absl::Status Iterate();
+  bool Running() const;
 
  private:
   SandboxManager() = default;
 
+  absl::Status HandleChildExited(pid_t pid);
+  absl::Status HandleSignal();
+
   HostInfo host_info_;
+  bool running_ = true;
+  std::string runtime_dir_;
   std::map<pid_t, std::unique_ptr<sandbox2::Sandbox2>> sandboxes_;
+  int signal_fd_ = -1;
 };
 
 }  // namespace process_sandboxer

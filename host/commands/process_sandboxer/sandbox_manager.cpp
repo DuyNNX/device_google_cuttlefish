@@ -15,6 +15,9 @@
  */
 #include "host/commands/process_sandboxer/sandbox_manager.h"
 
+#include <poll.h>
+#include <signal.h>
+#include <sys/signalfd.h>
 #include <unistd.h>
 
 #include <memory>
@@ -29,6 +32,7 @@
 
 #include "host/commands/process_sandboxer/policies.h"
 
+using absl::ErrnoToStatusCode;
 using absl::OkStatus;
 using absl::Status;
 using absl::StatusCode;
@@ -44,16 +48,44 @@ StatusOr<std::unique_ptr<SandboxManager>> SandboxManager::Create(
     HostInfo host_info) {
   std::unique_ptr<SandboxManager> manager(new SandboxManager());
   manager->host_info_ = std::move(host_info);
+  manager->runtime_dir_ =
+      absl::StrFormat("/tmp/sandbox_manager.%u.XXXXXX", getpid());
+  if (mkdtemp(manager->runtime_dir_.data()) == nullptr) {
+    return Status(ErrnoToStatusCode(errno), "mkdtemp failed");
+  }
+  VLOG(1) << "Created temporary directory '" << manager->runtime_dir_ << "'";
+
+  sigset_t mask;
+  if (sigfillset(&mask) < 0) {
+    return Status(ErrnoToStatusCode(errno), "sigfillset failed");
+  }
+  if (sigprocmask(SIG_SETMASK, &mask, NULL) < 0) {
+    return Status(ErrnoToStatusCode(errno), "sigprocmask failed");
+  }
+  VLOG(1) << "Blocked signals";
+
+  manager->signal_fd_ = signalfd(-1, &mask, SFD_CLOEXEC | SFD_NONBLOCK);
+  if (manager->signal_fd_ < 0) {
+    return Status(ErrnoToStatusCode(errno), "signalfd failed");
+  }
+  VLOG(1) << "Created signalfd";
   return manager;
 }
 
 SandboxManager::~SandboxManager() {
+  VLOG(1) << "Sandbox shutting down";
   for (const auto& [pid, sandbox] : sandboxes_) {
     sandbox->Kill();
     auto res = sandbox->AwaitResult().ToStatus();
     if (!res.ok()) {
       LOG(ERROR) << "Issue in closing sandbox: '" << res.ToString() << "'";
     }
+  }
+  if (!runtime_dir_.empty() && rmdir(runtime_dir_.c_str()) < 0) {
+    LOG(ERROR) << "Failed to remove '" << runtime_dir_ << "'";
+  }
+  if (signal_fd_ >= 0 && close(signal_fd_) < 0) {
+    LOG(ERROR) << "Failed to close signal fd '" << signal_fd_ << "'";
   }
 }
 
@@ -108,17 +140,73 @@ Status SandboxManager::RunProcess(const std::vector<std::string>& argv,
   return OkStatus();
 }
 
-Status SandboxManager::WaitForExit() {
-  std::vector<Status> results;
-  for (const auto& [pid, sandbox] : sandboxes_) {
-    results.emplace_back(sandbox->AwaitResult().ToStatus());
+bool SandboxManager::Running() const { return running_; }
+
+Status SandboxManager::Iterate() {
+  std::vector<pollfd> poll_fds;
+  poll_fds.emplace_back(pollfd{
+      .fd = signal_fd_,
+      .events = POLLIN,
+  });
+
+  if (poll(poll_fds.data(), poll_fds.size(), /* timeout = */ 0) < 0) {
+    return Status(ErrnoToStatusCode(errno), "failed to `poll`");
   }
-  for (const auto& result : results) {
-    if (!result.ok()) {
-      return result;
+
+  for (const auto& poll_fd : poll_fds) {
+    if (poll_fd.revents == 0) {
+      continue;
+    }
+    if (poll_fd.fd == signal_fd_) {
+      auto status = HandleSignal();
+      if (!status.ok()) {
+        return status;
+      }
     }
   }
+
   return OkStatus();
+}
+
+Status SandboxManager::HandleSignal() {
+  signalfd_siginfo info;
+  auto read_res = read(signal_fd_, &info, sizeof(info));
+  if (read_res < 0) {
+    return Status(ErrnoToStatusCode(errno), "read(signal_fd_, ...) failed");
+  } else if (read_res == 0) {
+    return Status(StatusCode::kInternal, "read(signal_fd_, ...) returned EOF");
+  } else if (read_res != (ssize_t)sizeof(info)) {
+    return Status(StatusCode::kInternal, "read(signal_fd_, ...) gave bad size");
+  }
+  VLOG(1) << "Received signal with signo '" << info.ssi_signo << "'";
+
+  switch (info.ssi_signo) {
+    case SIGHUP:
+    case SIGINT:
+    case SIGTERM:
+      LOG(INFO) << "Received signal '" << info.ssi_signo << "', exiting";
+      running_ = false;
+      return OkStatus();
+    case SIGCHLD:
+      return HandleChildExited(info.ssi_pid);
+    default:
+      return Status(StatusCode::kInternal, "Received unexpected signal");
+  }
+}
+
+Status SandboxManager::HandleChildExited(pid_t pid) {
+  auto sandbox_it = sandboxes_.find(pid);
+  if (sandbox_it == sandboxes_.end()) {
+    return Status(StatusCode::kInvalidArgument, "No sandbox found with pid");
+  }
+  auto& sandbox = sandbox_it->second;
+  auto ret = sandbox->AwaitResult().ToStatus();
+  sandboxes_.erase(sandbox_it);
+  if (sandboxes_.empty()) {
+    LOG(INFO) << "No more sandboxes running, exiting";
+    running_ = false;
+  }
+  return ret;
 }
 
 }  // namespace process_sandboxer
