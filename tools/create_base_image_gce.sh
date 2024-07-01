@@ -107,7 +107,13 @@ fi
 sudo chroot /mnt/image /usr/bin/apt update
 sudo chroot /mnt/image /usr/bin/apt install -y "${tmp_debs[@]}"
 # install tools dependencies
-sudo chroot /mnt/image /usr/bin/apt install -y openjdk-21-jre
+function install_openjdk() {
+  curl -L -o /mnt/image/tmp/openjdk-22.0.1_linux-x64_bin.tar.gz https://download.java.net/java/GA/jdk22.0.1/c7ec1332f7bb44aeba2eb341ae18aca4/8/GPL/openjdk-22.0.1_linux-x64_bin.tar.gz
+  sudo mkdir /mnt/image/opt/jdk && sudo chroot /mnt/image /usr/bin/tar -zxf /tmp/openjdk-22.0.1_linux-x64_bin.tar.gz -C /opt/jdk
+  sudo chroot /mnt/image /usr/bin/update-alternatives --install /usr/bin/java java /opt/jdk/jdk-22.0.1/bin/java 100
+  sudo chroot /mnt/image /usr/bin/update-alternatives --install /usr/bin/javac javac /opt/jdk/jdk-22.0.1/bin/javac 100
+}
+install_openjdk
 sudo chroot /mnt/image /usr/bin/apt install -y unzip bzip2 lzop
 sudo chroot /mnt/image /usr/bin/apt install -y aapt
 sudo chroot /mnt/image /usr/bin/apt install -y screen # needed by tradefed
