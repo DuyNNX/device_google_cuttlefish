@@ -50,6 +50,30 @@
       ],
       "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45757054_38239dae",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-02T01:55:48Z",
+      "side": 1,
+      "message": "Thanks for validating!\n\nTo confirm, there was no `~/cuttlefish_runtime/logs/sandbox.log` (aka `~/cuttlefish/instances/cvd-1/logs/sandbox.log`)?",
+      "parentUuid": "44405a9e_fab7a5e4",
+      "range": {
+        "startLine": 255,
+        "startChar": 59,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
