@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44405a9e_fab7a5e4",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-02T01:39:59Z",
+      "side": 1,
+      "message": "NIT: When I ran both of the test commands I did not see the `sandbox.log` file in my instance logs directory.  Am I running something incorrectly?",
+      "range": {
+        "startLine": 255,
+        "startChar": 59,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53e020bc_3e773635",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 255,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": "            \"--log_files\u003d\" + properties.strace_log_dir_ + \"/sandboxer.log,\" +\n"
+            },
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "            \"--log_files\u003d\" + properties.strace_log_dir_ + \"/sandboxer.log\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
