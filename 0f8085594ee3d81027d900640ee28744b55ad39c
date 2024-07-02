@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca141365_66bf1948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-07-02T01:53:26Z",
+      "side": 1,
+      "message": "We may need a kind of refactoring between `adb_host_port` and `adb_ip_and_port`.\nhttps://cs.android.com/android/platform/superproject/main/+/0a08c396e0f00edcccf05b46582ba4c40ba78856:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1580-1581",
+      "revId": "0f8085594ee3d81027d900640ee28744b55ad39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
