@@ -122,6 +122,30 @@
       },
       "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6404aaa8_08c29778",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-02T21:07:42Z",
+      "side": 1,
+      "message": "I did not, though I do see that the `process_sandboxer` was started\n\n```\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:503] Started (pid: 599511): /usr/local/google/home/chadreynolds/aosp-main/out/host/linux-x86/bin/process_sandboxer\n```\n\nHere is a drive with the logs from my `cvd start ...` run\nhttps://drive.google.com/drive/folders/1Bhl7cTdXN4iabSoY0chccZ2wW5zJgeZn?resourcekey\u003d0-lNVdw9D2J4bIHnzpM9loZw\u0026usp\u003ddrive_link",
+      "parentUuid": "ae9dabe3_9e512cde",
+      "range": {
+        "startLine": 255,
+        "startChar": 59,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
