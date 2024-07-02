@@ -16,6 +16,24 @@
       "message": "Can you find it in bullseye backports?",
       "revId": "a500f55c7e877875650ed49683925e11627f811f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397519a1_5563e922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-02T22:56:03Z",
+      "side": 1,
+      "message": "not found in bullseye-backports either. This is using global GCP debian-11-bullseye-v20240611 image.",
+      "parentUuid": "151af708_fb1339f0",
+      "revId": "a500f55c7e877875650ed49683925e11627f811f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
