@@ -51,6 +51,24 @@
       "parentUuid": "568f6780_838e6006",
       "revId": "0f8085594ee3d81027d900640ee28744b55ad39c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d0ce80_b8090796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-07-02T02:10:08Z",
+      "side": 1,
+      "message": "The field adb_serial is looks like exists for an orchestrator\u0027s /cvd URL, but not for an operator.\n\nInstead, it might need to add fallback logic when adb_port is not exists (It might be (6520 + (device\u0027s index)))",
+      "parentUuid": "de0705cc_ea024a2c",
+      "revId": "0f8085594ee3d81027d900640ee28744b55ad39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
