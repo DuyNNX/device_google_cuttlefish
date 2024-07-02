@@ -33,6 +33,24 @@
       "message": "Have you considered using `adb_serial` information from `GET /device`? I agree with you this approach would be better one, but I suspect this won\u0027t work for old releases.",
       "revId": "0f8085594ee3d81027d900640ee28744b55ad39c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0705cc_ea024a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-07-02T01:56:31Z",
+      "side": 1,
+      "message": "not `/device`, but `/devices`.",
+      "parentUuid": "568f6780_838e6006",
+      "revId": "0f8085594ee3d81027d900640ee28744b55ad39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
