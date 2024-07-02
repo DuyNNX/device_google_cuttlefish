@@ -146,6 +146,30 @@
       },
       "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242c1d76_3a2dc971",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-02T21:23:08Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like this CL is applied?\n```\nrun_cvd I 07-01 18:36:26 599490 599490 process_monitor.cc:237] /usr/local/google/home/chadreynolds/aosp-main/out/host/linux-x86/bin/logcat_receiver\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:503] Started (pid: 599511): /usr/local/google/home/chadreynolds/aosp-main/out/host/linux-x86/bin/process_sandboxer\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:505] --log_dir\u003d/tmp/1035769/cvd_1/cuttlefish/instances/cvd-1/logs\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:505] --host_artifacts_path\u003d/usr/local/google/home/chadreynolds/aosp-main/out/host/linux-x86/\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:505] --inherited_fds\u003d47\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:505] --\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:505] /usr/local/google/home/chadreynolds/aosp-main/out/host/linux-x86/bin/logcat_receiver\nrun_cvd D 07-01 18:36:26 599490 599490 subprocess.cpp:505] -log_pipe_fd\u003d47\n```\nBoth branches of this `if`/`else` statement add a `--log_files` flag to `process_sandboxer`, but the `process_sandboxer` invocation in `launcher.log` shows this flag is not passed.\n\nOn my local run, this invocation looks like\n```\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:503] Started (pid: 3761488): /usr/local/google/home/schuffelen/aosp-main-with-phones/out/host/linux-x86/bin/process_sandboxer\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] --log_dir\u003d/tmp/270178/cvd_1/cuttlefish/instances/cvd-1/logs\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] --host_artifacts_path\u003d/usr/local/google/home/schuffelen/aosp-main-with-phones/out/host/linux-x86/\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] --log_files\u003d/tmp/270178/cvd_1/cuttlefish/instances/cvd-1/logs/sandbox.log\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] --inherited_fds\u003d62\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] --\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] /usr/local/google/home/schuffelen/aosp-main-with-phones/out/host/linux-x86/bin/logcat_receiver\nrun_cvd D 07-02 13:59:09 3761467 3761467 subprocess.cpp:505] -log_pipe_fd\u003d62\n```",
+      "parentUuid": "6404aaa8_08c29778",
+      "range": {
+        "startLine": 255,
+        "startChar": 59,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "revId": "819ba6e17c7d8679e9ddf54ff79799ee3292d7da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
