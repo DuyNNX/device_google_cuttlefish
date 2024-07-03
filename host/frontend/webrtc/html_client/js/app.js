@@ -199,6 +199,9 @@ class DeviceControlApp {
         document.querySelector('#menu_btn'),
         evt => this.#onControlPanelButton(evt, 'menu'));
     addMouseListeners(
+        document.querySelector('#mouse_touchpad_btn'),
+        evt => this.#onControlPanelButton(evt, 'mouse_touchpad'));
+    addMouseListeners(
         document.querySelector('#rotate_left_btn'),
         evt => this.#onRotateLeftButton(evt, 'rotate'));
     addMouseListeners(
@@ -968,6 +971,12 @@ class DeviceControlApp {
   #onControlPanelButton(e, command) {
     if (e.type == 'mouseout' && e.which == 0) {
       // Ignore mouseout events if no mouse button is pressed.
+      return;
+    }
+    if (command == 'mouse_touchpad') {
+      if (e.type == 'mousedown') {
+        mouseEnabled = !mouseEnabled;
+      }
       return;
     }
     this.#deviceConnection.sendControlMessage(JSON.stringify({
