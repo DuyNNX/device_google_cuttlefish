@@ -184,6 +184,7 @@ class DeviceControlApp {
     this.#showDeviceUI();
   }
 
+
   #showDeviceUI() {
     // Set up control panel buttons
     addMouseListeners(
@@ -298,6 +299,8 @@ class DeviceControlApp {
 
     createSliderListener('rotation-slider', () => this.#onMotionChanged(this.#deviceConnection));
 
+    trackMouseEvents(this.#deviceConnection, document.getElementById('mouse_touchpad_btn'));
+
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
       document.getElementById('control-panel-custom-buttons').style.display =
@@ -351,7 +354,11 @@ class DeviceControlApp {
     }
 
     // Set up keyboard and wheel capture
-    this.#startKeyboardCapture();
+    // Since when pointer lock to the mouse_touchpad_btn, keyboard events will
+    // be sent to the button instead of displays. So the button should also
+    // be able to handle the keyboard events.
+    this.#startKeyboardCapture(document.querySelector('#device-displays'));
+    this.#startKeyboardCapture(document.getElementById('mouse_touchpad_btn'));
     this.#startWheelCapture();
 
     this.#updateDeviceHardwareDetails(
@@ -976,10 +983,9 @@ class DeviceControlApp {
     }));
   }
 
-  #startKeyboardCapture() {
-    const deviceArea = document.querySelector('#device-displays');
-    deviceArea.addEventListener('keydown', evt => this.#onKeyEvent(evt));
-    deviceArea.addEventListener('keyup', evt => this.#onKeyEvent(evt));
+  #startKeyboardCapture(elem) {
+    elem.addEventListener('keydown', evt => this.#onKeyEvent(evt));
+    elem.addEventListener('keyup', evt => this.#onKeyEvent(evt));
   }
 
   #onKeyEvent(e) {
