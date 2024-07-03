@@ -276,13 +276,13 @@ class DeviceConnection {
     this.#inputChannel.send(JSON.stringify(evt));
   }
 
-  sendMousePosition({x, y, down, display_label}) {
+  sendMousePosition({x, y, down, device_label}) {
     this.#sendJsonInput({
       type: 'mouse',
       down: down ? 1 : 0,
       x,
       y,
-      display_label,
+      device_label,
     });
   }
 
