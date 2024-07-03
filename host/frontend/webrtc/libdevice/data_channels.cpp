@@ -98,18 +98,18 @@ class InputChannelHandler : public DataChannelHandler {
     auto event_type = evt["type"].asString();
 
     if (event_type == "mouse") {
-      CF_EXPECT(ValidateJsonObject(
-          evt, "mouse",
-          {{"down", Json::ValueType::intValue},
-           {"x", Json::ValueType::intValue},
-           {"y", Json::ValueType::intValue},
-           {"display_label", Json::ValueType::stringValue}}));
+      CF_EXPECT(
+          ValidateJsonObject(evt, "mouse",
+                             {{"down", Json::ValueType::intValue},
+                              {"x", Json::ValueType::intValue},
+                              {"y", Json::ValueType::intValue},
+                              {"device_label", Json::ValueType::stringValue}}));
       auto label = evt["device_label"].asString();
       int32_t down = evt["down"].asInt();
       int32_t x = evt["x"].asInt();
       int32_t y = evt["y"].asInt();
 
-      CF_EXPECT(observer()->OnTouchEvent(label, x, y, down));
+      CF_EXPECT(observer()->OnMouseEvent(label, x, y, down));
     } else if (event_type == "multi-touch") {
       CF_EXPECT(
           ValidateJsonObject(evt, "multi-touch",

@@ -16,6 +16,8 @@
 
 'use strict';
 
+let mouseEnabled = false;
+
 function trackPointerEvents(touchInputElement, dc, scaleCoordinates) {
   let activePointers = new Set();
 
@@ -23,7 +25,18 @@ function trackPointerEvents(touchInputElement, dc, scaleCoordinates) {
     // Can't prevent event default behavior to allow the element gain focus
     // when touched and start capturing keyboard input in the parent.
     activePointers.add(e.pointerId);
-    sendEventUpdate(dc, e.target, [{x: e.offsetX, y: e.offsetY, id: e.pointerId}], scaleCoordinates, true);
+    // Mousedown event when mouse is enabled and no pointer lock will trigger
+    // Pointer Lock.
+    if (mouseEnabled && document.pointerLockElement != e.target) {
+      e.target.requestPointerLock();
+      return;
+    }
+    // Send relative X/Y if mouse is enabled.
+    if (mouseEnabled) {
+      sendEventUpdate(dc, e.target, [{x:e.movementX, y:e.movementY, id: e.pointerId}], scaleCoordinates, true);
+    } else {
+      sendEventUpdate(dc, e.target, [{x:e.offsetX, y:e.offsetY, id: e.pointerId}], scaleCoordinates, true);
+    }
   }
 
   function onPointerUp(e) {
@@ -33,17 +46,37 @@ function trackPointerEvents(touchInputElement, dc, scaleCoordinates) {
     if (!wasDown) {
       return;
     }
-    sendEventUpdate(dc, e.target, [{x: e.offsetX, y: e.offsetY, id: e.pointerId}], scaleCoordinates, false);
+    // Send relative X/Y if mouse is enabled.
+    if (mouseEnabled) {
+      sendEventUpdate(dc, e.target, [{x:e.movementX, y:e.movementY, id: e.pointerId}], scaleCoordinates, false);
+    } else {
+      sendEventUpdate(dc, e.target, [{x:e.offsetX, y:e.offsetY, id: e.pointerId}], scaleCoordinates, false);
+    }
   }
 
   function onPointerMove(e) {
+
     // Can't prevent event default behavior to allow the element gain focus
     // when touched and start capturing keyboard input in the parent.
     if (!activePointers.has(e.pointerId)) {
       // This is just a mouse move, not a drag
+      if (mouseEnabled && document.pointerLockElement == e.target) {
+        // If mouse is enabled and it's Pointer Lock, move mouse cursor.
+        // Send relative X/Y if mouse is enabled.
+        if (mouseEnabled) {
+          sendEventUpdate(dc, e.target, [{x:e.movementX, y:e.movementY, id: e.pointerId}], scaleCoordinates, false);
+        } else {
+          sendEventUpdate(dc, e.target, [{x:e.offsetX, y:e.offsetY, id: e.pointerId}], scaleCoordinates, false);
+        }
+      }
       return;
     }
-    sendEventUpdate(dc, e.target, [{x: e.offsetX, y: e.offsetY, id: e.pointerId}], scaleCoordinates, true);
+    // Send relative X/Y if mouse is enabled.
+    if (mouseEnabled) {
+      sendEventUpdate(dc, e.target, [{x:e.movementX, y:e.movementY, id: e.pointerId}], scaleCoordinates, true);
+    } else {
+      sendEventUpdate(dc, e.target, [{x:e.offsetX, y:e.offsetY, id: e.pointerId}], scaleCoordinates, true);
+    }
   }
 
   touchInputElement.addEventListener('pointerdown', onPointerDown);
@@ -89,9 +122,14 @@ function sendEventUpdate(dc, touchInputElement, evs /*[{x, y, id}]*/, scaleCoord
       idArr.push(e.id);
   }
 
-  // NOTE: Rotation is handled automatically because the CSS rotation through
-  // transforms also rotates the coordinates of events on the object.
-  dc.sendMultiTouch(
-      {idArr, xArr, yArr, down: down, device_label});
+  if (mouseEnabled) {
+    // Send MouseEvent if mouse is enabled.
+    dc.sendMousePosition({x: xArr[0], y: yArr[0], down: down, device_label: device_label});
+  } else {
+    // NOTE: Rotation is handled automatically because the CSS rotation through
+    // transforms also rotates the coordinates of events on the object.
+    dc.sendMultiTouch(
+        {idArr, xArr, yArr, down: down, device_label});
+  }
 }
 
