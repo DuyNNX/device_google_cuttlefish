@@ -20,6 +20,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "absl/flags/flag.h"
@@ -35,6 +36,7 @@
 #include "host/commands/process_sandboxer/logs.h"
 #include "host/commands/process_sandboxer/policies.h"
 #include "host/commands/process_sandboxer/sandbox_manager.h"
+#include "host/commands/process_sandboxer/unique_fd.h"
 
 inline constexpr char kCuttlefishConfigEnvVarName[] = "CUTTLEFISH_CONFIG_FILE";
 
@@ -105,13 +107,13 @@ Status ProcessSandboxerMain(int argc, char** argv) {
   }
   auto sandbox_mgr = std::move(*sandbox_manager_res);
 
-  std::map<int, int> fds;
+  std::vector<std::pair<UniqueFd, int>> fds;
   for (const auto& inherited_fd : GetFlag(FLAGS_inherited_fds)) {
     int fd;
     if (!absl::SimpleAtoi(inherited_fd, &fd)) {
       return Status(StatusCode::kInvalidArgument, "non-int inherited_fd");
     }
-    fds[fd] = fd;  // RunProcess will close these
+    fds.emplace_back(UniqueFd(fd), fd);
   }
 
   auto status = sandbox_mgr->RunProcess(std::move(exe_argv), std::move(fds));
