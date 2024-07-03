@@ -33,6 +33,7 @@ cc_binary_host {
         "policies/process_sandboxer_test_hello_world.cpp",
         "poll_callback.cpp",
         "sandbox_manager.cpp",
+        "unique_fd.cpp",
     ],
     shared_libs: ["sandboxed_api_sandbox2"],
     static_libs: [
