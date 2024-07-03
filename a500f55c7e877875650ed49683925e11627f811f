@@ -34,6 +34,23 @@
       "parentUuid": "151af708_fb1339f0",
       "revId": "a500f55c7e877875650ed49683925e11627f811f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af779cd_f4d99c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-07-03T10:59:44Z",
+      "side": 1,
+      "message": "Is there something that can be done to ensure OpenJDK 21 is available in the Cuttlefish images? What is the alternative? I don\u0027t mind reverting the change, but I don\u0027t have any other path forward.",
+      "revId": "a500f55c7e877875650ed49683925e11627f811f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
