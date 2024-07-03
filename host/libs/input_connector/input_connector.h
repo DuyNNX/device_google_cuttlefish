@@ -39,6 +39,8 @@ class InputConnector {
   class EventSink {
    public:
     virtual ~EventSink() = default;
+    virtual Result<void> SendMouseEvent(const std::string& display, int x,
+                                        int y, int button, bool down) = 0;
     virtual Result<void> SendTouchEvent(const std::string& display, int x,
                                         int y, bool down) = 0;
     virtual Result<void> SendMultiTouchEvent(
