@@ -43,6 +43,7 @@
 
 #include "host/commands/process_sandboxer/policies.h"
 #include "host/commands/process_sandboxer/poll_callback.h"
+#include "host/commands/process_sandboxer/proxy_common.h"
 
 using absl::ErrnoToStatus;
 using absl::OkStatus;
@@ -95,16 +96,36 @@ class SandboxManager::SocketClient {
 
   int ClientFd() const { return client_fd_.Get(); }
 
-  absl::Status HandleMessage() {
-    char buf;
-    if (read(client_fd_.Get(), &buf, sizeof(buf)) < 0) {
-      return ErrnoToStatus(errno, "`read` failed");
+  Status HandleMessage() {
+    auto message_status = Message::RecvFrom(client_fd_.Get());
+    if (!message_status.ok()) {
+      return message_status.status();
+    }
+    auto creds_status = UpdateCredentials(message_status->Credentials());
+    if (!creds_status.ok()) {
+      return creds_status;
     }
     return Status(StatusCode::kUnimplemented, "TODO(schuffelen)");
   }
 
  private:
+  Status UpdateCredentials(const std::optional<ucred>& credentials) {
+    if (!credentials) {
+      return Status(StatusCode::kInvalidArgument, "got message without creds");
+    } else if (!credentials_) {
+      credentials_ = credentials;
+    } else if (credentials_->pid != credentials->pid) {
+      return Status(StatusCode::kPermissionDenied, "pid changed");
+    } else if (credentials_->uid != credentials->uid) {
+      return Status(StatusCode::kPermissionDenied, "uid changed");
+    } else if (credentials_->gid != credentials->gid) {
+      return Status(StatusCode::kPermissionDenied, "gid changed");
+    }
+    return OkStatus();
+  }
+
   UniqueFd client_fd_;
+  std::optional<ucred> credentials_;
 };
 
 StatusOr<std::unique_ptr<SandboxManager>> SandboxManager::Create(
