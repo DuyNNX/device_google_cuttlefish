@@ -482,6 +482,14 @@ void Streamer::Impl::OnOpen() {
       }
       custom_control_panel_buttons.append(button_entry);
     }
+    // Add mouse button conditionally.
+    if (config_.enable_mouse) {
+      Json::Value button_entry;
+      button_entry[kControlPanelButtonCommand] = "";
+      button_entry[kControlPanelButtonTitle] = "Mouse";
+      button_entry[kControlPanelButtonIconName] = "mouse";
+      custom_control_panel_buttons.append(button_entry);
+    }
     device_info[kCustomControlPanelButtonsField] = custom_control_panel_buttons;
     register_obj[cuttlefish::webrtc_signaling::kDeviceInfoField] = device_info;
     server_connection_->Send(register_obj);
