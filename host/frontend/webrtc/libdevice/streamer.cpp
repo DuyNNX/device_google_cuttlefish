@@ -71,6 +71,7 @@ constexpr auto kControlPanelButtonDeviceStates = "device_states";
 constexpr auto kControlPanelButtonLidSwitchOpen = "lid_switch_open";
 constexpr auto kControlPanelButtonHingeAngleValue = "hinge_angle_value";
 constexpr auto kCustomControlPanelButtonsField = "custom_control_panel_buttons";
+constexpr auto kMouseEnabled = "mouse_enabled";
 constexpr auto kGroupIdField = "group_id";
 
 constexpr int kRegistrationRetries = 3;
@@ -481,6 +482,11 @@ void Streamer::Impl::OnOpen() {
         button_entry[kControlPanelButtonDeviceStates] = device_states;
       }
       custom_control_panel_buttons.append(button_entry);
+    }
+    device_info[kMouseEnabled] = false;
+    // Add mouse button conditionally.
+    if (config_.enable_mouse) {
+      device_info[kMouseEnabled] = true;
     }
     device_info[kCustomControlPanelButtonsField] = custom_control_panel_buttons;
     register_obj[cuttlefish::webrtc_signaling::kDeviceInfoField] = device_info;
