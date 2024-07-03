@@ -42,6 +42,8 @@ class HostVirtualInputEventSink : public InputConnector::EventSink {
         host_virtual_input_(host_virtual_input) {}
 
   // EventSink implementation
+  Result<void> SendMouseEvent(const std::string& device_label, int x, int y,
+                              bool down) override;
   Result<void> SendTouchEvent(const std::string& device_label, int x, int y,
                               bool down) override;
   Result<void> SendMultiTouchEvent(const std::string& device_label,
@@ -55,6 +57,12 @@ class HostVirtualInputEventSink : public InputConnector::EventSink {
   std::unique_ptr<EventSink> android_mode_input_;
   HostVirtualInput& host_virtual_input_;
 };
+
+Result<void> HostVirtualInputEventSink::SendMouseEvent(
+    const std::string& device_label, int x, int y, bool down) {
+  ConfUiLog(INFO) << device_label << "," << x << "," << y << "," << down;
+  return android_mode_input_->SendMouseEvent(device_label, x, y, down);
+}
 
 Result<void> HostVirtualInputEventSink::SendTouchEvent(
     const std::string& device_label, int x, int y, bool down) {

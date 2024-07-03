@@ -184,6 +184,7 @@ class DeviceControlApp {
     this.#showDeviceUI();
   }
 
+
   #showDeviceUI() {
     // Set up control panel buttons
     addMouseListeners(
@@ -297,6 +298,8 @@ class DeviceControlApp {
       () => this.#setOrientation(-180));
 
     createSliderListener('rotation-slider', () => this.#onMotionChanged(this.#deviceConnection));
+
+    trackMouseEvents(this.#deviceConnection, document.getElementById('mouse_touchpad_btn'));
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
