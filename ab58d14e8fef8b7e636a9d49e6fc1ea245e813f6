@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e13eb8_48062e44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1807569
+      },
+      "writtenOn": "2024-07-08T05:43:37Z",
+      "side": 1,
+      "message": "The names added here were used to test the bridge listener CL (aosp/3160070) so I figured it might be good to kick off a discussion about what properties and values we ultimately want to use here. I\u0027m also not confident this is all that\u0027s required to add system properties.",
+      "revId": "ab58d14e8fef8b7e636a9d49e6fc1ea245e813f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
