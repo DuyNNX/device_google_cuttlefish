@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c71c7d3_c3c48515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-07-08T22:28:09Z",
+      "side": 1,
+      "message": "This depends on https://android-review.git.corp.google.com/c/platform/hardware/interfaces/+/3158821",
+      "revId": "21509ebf9a7686ff57bb96edf8e342a2e46b58f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
