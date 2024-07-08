@@ -50,6 +50,29 @@
       "message": "To. Sergio Rodriguez\nCould you review this commit? your review\u0027s needed for merging.",
       "revId": "06f79519616758bd25d5e05141ed30702f07eec5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9319197_402bce24",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-08T18:37:24Z",
+      "side": 1,
+      "message": "`document.querySelector` is never used in `cf_webrtc.js`, hence I\u0027m wary we might be violating the SRP with this change. Should we rather modify the `useMic` signature so the `document.querySelector` calls can be declared in `app.js` while also being aligned with Jorge\u0027s comment https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3139173/comment/b8d1518c_e73b7bc9/.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 72
+      },
+      "revId": "06f79519616758bd25d5e05141ed30702f07eec5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
