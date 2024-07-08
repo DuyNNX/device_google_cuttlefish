@@ -23,7 +23,7 @@ use lights::LightsService;
 
 const LOG_TAG: &str = "lights_service_cuttlefish";
 
-use log::LevelFilter;
+use log::{info, LevelFilter};
 
 fn main() {
     let logger_success = logger::init(
@@ -33,7 +33,8 @@ fn main() {
         panic!("{LOG_TAG}: Failed to start logger.");
     }
 
-    binder::ProcessState::set_thread_pool_max_thread_count(0);
+    info!("setting max thread count to 4 and then starting the thread pool.");
+    binder::ProcessState::set_thread_pool_max_thread_count(4);
 
     let lights_service = LightsService::default();
     let lights_service_binder = BnLights::new_binder(lights_service, BinderFeatures::default());
@@ -41,6 +42,7 @@ fn main() {
     let service_name = format!("{}/default", LightsService::get_descriptor());
     binder::add_service(&service_name, lights_service_binder.as_binder())
         .expect("Failed to register service");
+    binder::ProcessState::start_thread_pool();
 
     binder::ProcessState::join_thread_pool()
 }
