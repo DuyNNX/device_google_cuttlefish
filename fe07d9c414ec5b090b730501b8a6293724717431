@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822721ee_8becbc8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-09T22:38:22Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this change, but the output `cvd-host_package.tar.gz` and `cvd-host_package_x86_64.tar.gz` files look good. I also ran some performance testing, and for the standard case of modifying a host file in `device/google/cuttlefish`, this builds 3-4 seconds faster, so thank you!\n\nwith aosp/3139176 applied\n```\n#### build completed successfully (38 seconds) ####\n#### build completed successfully (28 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (26 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n```\nwithout aosp/3139176\n```\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (31 seconds) ####\n```",
+      "revId": "fe07d9c414ec5b090b730501b8a6293724717431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
