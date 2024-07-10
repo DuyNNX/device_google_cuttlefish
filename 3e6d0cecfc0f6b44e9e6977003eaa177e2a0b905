@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c9c765e_4bf01bd2",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-07-10T08:17:20Z",
+      "side": 1,
+      "message": "\u003e Aren\u0027t they installed with the dependencies?\n\n+1 to this question",
+      "parentUuid": "f363752f_ad244c0c",
+      "range": {
+        "startLine": 704,
+        "startChar": 16,
+        "endLine": 705,
+        "endChar": 39
+      },
+      "revId": "3e6d0cecfc0f6b44e9e6977003eaa177e2a0b905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea2a0cd9_298da226",
         "filename": "system_image/Android.bp",
         "patchSetId": 1
