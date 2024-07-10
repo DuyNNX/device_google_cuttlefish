@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "190039f0_8e47ec14",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-07-10T08:31:23Z",
+      "side": 1,
+      "message": "removed and added root modules here.",
+      "parentUuid": "4c9c765e_4bf01bd2",
+      "range": {
+        "startLine": 704,
+        "startChar": 16,
+        "endLine": 705,
+        "endChar": 39
+      },
+      "revId": "3e6d0cecfc0f6b44e9e6977003eaa177e2a0b905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea2a0cd9_298da226",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-07-10T08:08:40Z",
       "side": 1,
       "message": "These are from base_system.mk. Could you add \" // base_system\" for the future reference?",
+      "range": {
+        "startLine": 706,
+        "startChar": 16,
+        "endLine": 708,
+        "endChar": 27
+      },
+      "revId": "3e6d0cecfc0f6b44e9e6977003eaa177e2a0b905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220b969d_5a0b95c1",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-07-10T08:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea2a0cd9_298da226",
       "range": {
         "startLine": 706,
         "startChar": 16,
