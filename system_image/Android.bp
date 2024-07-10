@@ -295,6 +295,10 @@ android_system_image {
     base_dir: "system",
     dirs: android_rootdirs,
     symlinks: android_symlinks,
+    root_files: [
+        // TODO(b/351258461): create a Soong module.
+        "init.environ.rc",
+    ],
     file_contexts: ":plat_file_contexts",
     linker_config_src: "linker.config.json",
     fsverity: {
