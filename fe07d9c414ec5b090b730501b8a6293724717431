@@ -16,6 +16,24 @@
       "message": "I don\u0027t really understand this change, but the output `cvd-host_package.tar.gz` and `cvd-host_package_x86_64.tar.gz` files look good. I also ran some performance testing, and for the standard case of modifying a host file in `device/google/cuttlefish`, this builds 3-4 seconds faster, so thank you!\n\nwith aosp/3139176 applied\n```\n#### build completed successfully (38 seconds) ####\n#### build completed successfully (28 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (26 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (27 seconds) ####\n```\nwithout aosp/3139176\n```\n#### build completed successfully (27 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (31 seconds) ####\n#### build completed successfully (30 seconds) ####\n#### build completed successfully (31 seconds) ####\n```",
       "revId": "fe07d9c414ec5b090b730501b8a6293724717431",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af454d47_b7670e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2024-07-10T02:02:11Z",
+      "side": 1,
+      "message": "We are moving mk to build/cvd-host-package.go. Thanks for the validation.",
+      "parentUuid": "822721ee_8becbc8a",
+      "revId": "fe07d9c414ec5b090b730501b8a6293724717431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
