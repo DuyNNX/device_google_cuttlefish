@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdef18e_8d36f73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3361999
+      },
+      "writtenOn": "2024-07-11T23:42:50Z",
+      "side": 1,
+      "message": "Yes, I added brief comment about enabledFn, disabledFn.",
+      "revId": "395007deea9cd21c7d6a7ea96829b3b96c7d46ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
