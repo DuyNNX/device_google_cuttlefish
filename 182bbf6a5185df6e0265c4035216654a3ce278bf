@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ef56b0_12ecfaf0",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-11T19:54:37Z",
+      "side": 1,
+      "message": "Every iteration of the `for` loop overwrites `gpu_displays_string`, so only the final member of `instance.display_configs()` will be represented.\n\nShould the loop only produce the inner part of the array, and aggregate them together on the outside?",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 64
+      },
+      "revId": "182bbf6a5185df6e0265c4035216654a3ce278bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e27bf27_6ba02b86",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-11T19:54:37Z",
+      "side": 1,
+      "message": "Not related to this CL, but another way to write this would be something like\n\n```c++\nfmt::format(\"[mode\u003dwindowed[{0},{1}],dpi\u003d[{2},{2}],refresh-rate\u003d{3}]\",\n            display_config.width, display_config.height, display_config.dpi,\n            display_config.refresh_rate_hz)\n```",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 0
+      },
+      "revId": "182bbf6a5185df6e0265c4035216654a3ce278bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
