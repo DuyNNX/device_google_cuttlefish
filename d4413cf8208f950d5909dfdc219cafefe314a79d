@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbfba06_133cf376",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-11T20:53:43Z",
+      "side": 1,
+      "message": "For two displays this will look like\n\n`displays\u003d[[mode\u003dwindowed[1280x720],dpi\u003d[320,320],refresh-rate\u003d60,mode\u003dwindowed[1280x720],dpi\u003d[320,320],refresh-rate\u003d60]]`\n\nbut should it instead be\n\n`displays\u003d[[mode\u003dwindowed[1280x720],dpi\u003d[320,320],refresh-rate\u003d60],[mode\u003dwindowed[1280x720],dpi\u003d[320,320],refresh-rate\u003d60]]`\n\n(with a `],[` in the middle to separate the displays)?\n\nThat would be\n\n```c++\ngpu_displays_string \u003d\n    \"displays\u003d[[\" + android::base::Join(gpu_displays_strings, \"],[\") + \"]],\";\n```\ninstead.",
+      "range": {
+        "startLine": 400,
+        "startChar": 19,
+        "endLine": 400,
+        "endChar": 75
+      },
+      "revId": "d4413cf8208f950d5909dfdc219cafefe314a79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
