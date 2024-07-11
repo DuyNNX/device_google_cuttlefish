@@ -176,6 +176,7 @@ cvd_host_tools = [
     "cvd_update_location",
     "cvd_update_security_algorithm",
     "cvd_import_locations",
+    "sandboxer_proxy",
     "simg2img",
     "socket_vsock_proxy",
     "stop_cvd",
