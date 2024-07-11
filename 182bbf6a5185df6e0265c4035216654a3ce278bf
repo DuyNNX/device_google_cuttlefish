@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "455f25ae_e35ac3e1",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-07-11T20:01:03Z",
+      "side": 1,
+      "message": "whoops, novice mistake, working on it",
+      "parentUuid": "40ef56b0_12ecfaf0",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 64
+      },
+      "revId": "182bbf6a5185df6e0265c4035216654a3ce278bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e27bf27_6ba02b86",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 1
