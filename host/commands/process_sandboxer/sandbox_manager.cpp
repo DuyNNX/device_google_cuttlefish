@@ -26,6 +26,7 @@
 #include <memory>
 #include <sstream>
 #include <utility>
+#include "absl/strings/numbers.h"
 
 #include <absl/functional/bind_front.h>
 #include <absl/log/log.h>
@@ -41,6 +42,7 @@
 #include <sandboxed_api/util/path.h>
 #pragma clang diagnostic pop
 
+#include "host/commands/process_sandboxer/pidfd.h"
 #include "host/commands/process_sandboxer/policies.h"
 #include "host/commands/process_sandboxer/poll_callback.h"
 #include "host/commands/process_sandboxer/proxy_common.h"
@@ -91,7 +93,8 @@ class SandboxManager::ManagedProcess {
 
 class SandboxManager::SocketClient {
  public:
-  SocketClient(UniqueFd client_fd) : client_fd_(std::move(client_fd)) {}
+  SocketClient(SandboxManager& manager, UniqueFd client_fd)
+      : manager_(manager), client_fd_(std::move(client_fd)) {}
   SocketClient(SocketClient&) = delete;
 
   int ClientFd() const { return client_fd_.Get(); }
@@ -105,10 +108,49 @@ class SandboxManager::SocketClient {
     if (!creds_status.ok()) {
       return creds_status;
     }
-    return Status(StatusCode::kUnimplemented, "TODO(schuffelen)");
+
+    auto& message = message_status->Data();
+    switch (client_state_) {
+      case ClientState::kInitial:
+        if (message != "begin argv") {
+          return Status(StatusCode::kInternal, "Expected `begin argv`");
+        }
+        client_state_ = ClientState::kExpectingArgvLength;
+        return OkStatus();
+      case ClientState::kExpectingArgvLength:
+        if (!absl::SimpleAtoi(message, &argv_remaining_args_)) {
+          return Status(StatusCode::kInternal, "expected integer");
+        } else if (argv_remaining_args_ < 1) {
+          return Status(StatusCode::kInternal, "expected positive integer");
+        }
+        client_state_ = ClientState::kExpectingArgvMember;
+        return OkStatus();
+      case ClientState::kExpectingArgvMember:
+        argv_.emplace_back(message);
+        argv_remaining_args_--;
+        if (argv_remaining_args_ == 0) {
+          client_state_ = ClientState::kExpectingArgvEnd;
+        }
+        return OkStatus();
+      case ClientState::kExpectingArgvEnd:
+        if (message != "end argv") {
+          return Status(StatusCode::kInternal, "Expected `end argv`");
+        }
+        return LaunchProcess();
+      case ClientState::kWaitingForExit:
+        return Status(StatusCode::kInternal, "Not accepting further messages");
+    }
   }
 
  private:
+  enum class ClientState {
+    kInitial,
+    kExpectingArgvLength,
+    kExpectingArgvMember,
+    kExpectingArgvEnd,
+    kWaitingForExit,
+  };
+
   Status UpdateCredentials(const std::optional<ucred>& credentials) {
     if (!credentials) {
       return Status(StatusCode::kInvalidArgument, "got message without creds");
@@ -121,11 +163,35 @@ class SandboxManager::SocketClient {
     } else if (credentials_->gid != credentials->gid) {
       return Status(StatusCode::kPermissionDenied, "gid changed");
     }
+    if (!pid_fd_) {
+      auto pid_fd = PidFd::Create(credentials_->pid);
+      if (!pid_fd.ok()) {
+        return pid_fd.status();
+      }
+      pid_fd_ = std::move(*pid_fd);
+    }
     return OkStatus();
   }
 
+  Status LaunchProcess() {
+    if (!pid_fd_) {
+      return Status(StatusCode::kInternal, "missing pid_fd_");
+    }
+    auto fds = pid_fd_->AllFds();
+    if (!fds.ok()) {
+      return fds.status();
+    }
+    return manager_.RunProcess(argv_, std::move(*fds));
+  }
+
+  SandboxManager& manager_;
   UniqueFd client_fd_;
   std::optional<ucred> credentials_;
+  std::unique_ptr<PidFd> pid_fd_;
+
+  ClientState client_state_ = ClientState::kInitial;
+  int argv_remaining_args_ = -1;
+  std::vector<std::string> argv_;
 };
 
 StatusOr<std::unique_ptr<SandboxManager>> SandboxManager::Create(
@@ -315,7 +381,7 @@ Status SandboxManager::NewClient(short revents) {
   if (client.Get() < 0) {
     return ErrnoToStatus(errno, "`accept` failed");
   }
-  clients_.emplace_back(new SocketClient(std::move(client)));
+  clients_.emplace_back(new SocketClient(*this, std::move(client)));
   return OkStatus();
 }
 
