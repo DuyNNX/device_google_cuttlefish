@@ -20,12 +20,14 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include <fstream>
 #include <memory>
 #include <utility>
 #include <vector>
 
 #include <absl/status/statusor.h>
 #include <absl/strings/numbers.h>
+#include <absl/strings/str_split.h>
 
 #include "host/commands/process_sandboxer/unique_fd.h"
 
@@ -33,6 +35,8 @@ using absl::ErrnoToStatus;
 using absl::Status;
 using absl::StatusCode;
 using absl::StatusOr;
+using absl::StrFormat;
+using absl::StrSplit;
 
 namespace cuttlefish {
 namespace process_sandboxer {
@@ -50,7 +54,7 @@ PidFd::PidFd(UniqueFd fd, pid_t pid) : fd_(std::move(fd)), pid_(pid) {}
 StatusOr<std::vector<std::pair<UniqueFd, int>>> PidFd::AllFds() {
   std::vector<std::pair<UniqueFd, int>> fds;
 
-  std::string dir_name = absl::StrFormat("/proc/%d/fd", pid_);
+  std::string dir_name = StrFormat("/proc/%d/fd", pid_);
   std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(dir_name.c_str()), closedir);
   if (dir.get() == nullptr) {
     return ErrnoToStatus(errno, "`opendir` failed");
@@ -74,6 +78,28 @@ StatusOr<std::vector<std::pair<UniqueFd, int>>> PidFd::AllFds() {
   }
 
   return fds;
+}
+
+StatusOr<std::vector<std::string>> PidFd::Argv() {
+  auto path = StrFormat("/proc/%d/cmdline", pid_);
+  std::ifstream cmdline_file(path, std::ios::binary);
+  if (!cmdline_file) {
+    auto err = StrFormat("Failed to open '%v'", path);
+    return Status(StatusCode::kInternal, err);
+  }
+  std::stringstream buffer;
+  buffer << cmdline_file.rdbuf();
+  if (!cmdline_file) {
+    auto err = StrFormat("Failed to read '%v'", path);
+    return Status(StatusCode::kInternal, err);
+  }
+  std::vector<std::string> argv = StrSplit(buffer.str(), '\0');
+  if (argv.empty()) {
+    return Status(StatusCode::kInternal, StrFormat("no argv in '%v'", path));
+  } else if (argv.back() == "") {
+    argv.pop_back();  // argv ends in an empty string
+  }
+  return argv;
 }
 
 }  // namespace process_sandboxer
