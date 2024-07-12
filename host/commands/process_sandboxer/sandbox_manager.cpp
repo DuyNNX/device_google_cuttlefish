@@ -26,6 +26,7 @@
 #include <memory>
 #include <sstream>
 #include <utility>
+#include "absl/strings/numbers.h"
 
 #include <absl/functional/bind_front.h>
 #include <absl/log/log.h>
@@ -41,6 +42,7 @@
 #include <sandboxed_api/util/path.h>
 #pragma clang diagnostic pop
 
+#include "host/commands/process_sandboxer/pidfd.h"
 #include "host/commands/process_sandboxer/policies.h"
 #include "host/commands/process_sandboxer/poll_callback.h"
 #include "host/commands/process_sandboxer/proxy_common.h"
@@ -50,6 +52,7 @@ using absl::OkStatus;
 using absl::Status;
 using absl::StatusCode;
 using absl::StatusOr;
+using absl::StrFormat;
 using sandbox2::Executor;
 using sandbox2::Policy;
 using sandbox2::Sandbox2;
@@ -91,7 +94,8 @@ class SandboxManager::ManagedProcess {
 
 class SandboxManager::SocketClient {
  public:
-  SocketClient(UniqueFd client_fd) : client_fd_(std::move(client_fd)) {}
+  SocketClient(SandboxManager& manager, UniqueFd client_fd)
+      : manager_(manager), client_fd_(std::move(client_fd)) {}
   SocketClient(SocketClient&) = delete;
 
   int ClientFd() const { return client_fd_.Get(); }
@@ -105,10 +109,58 @@ class SandboxManager::SocketClient {
     if (!creds_status.ok()) {
       return creds_status;
     }
-    return Status(StatusCode::kUnimplemented, "TODO(schuffelen)");
+
+    /* This handshake process is to reliably build a `pidfd` based on the pid
+     * supplied in the process `ucreds`, through the following steps:
+     * 1. Proxy process opens a socket and sends an opening message.
+     * 2. Server receives opening message with a kernel-validated `ucreds`
+     *    containing the outside-sandbox pid.
+     * 3. Server opens a pidfd matching this pid.
+     * 4. Server sends a message to the client with some unique data.
+     * 5. Client responds with the unique data.
+     * 6. Server validates the unique data and credentials match.
+     * 7. Server launches a possible sandboxed subprocess based on the pidfd and
+     *    /proc/{pid}/
+     *
+     * Step 5 builds confidence that the pidfd opened in step 3 still
+     * corresponds to the client sending messages on the client socket. The
+     * pidfd and /proc/{pid} data provide everything necessary to launch the
+     * subprocess.
+     */
+    auto& message = message_status->Data();
+    switch (client_state_) {
+      case ClientState::kInitial: {
+        if (message != "hello") {
+          auto error = StrFormat("Expected 'hello', got '%v'", message);
+          return Status(StatusCode::kInternal, error);
+        }
+        pingback_ = std::chrono::steady_clock::now().time_since_epoch().count();
+        auto stat = SendStringMsg(client_fd_.Get(), std::to_string(pingback_));
+        if (stat.ok()) {
+          client_state_ = ClientState::kPingback;
+        }
+        return stat.status();
+      }
+      case ClientState::kPingback: {
+        size_t compare;
+        if (!absl::SimpleAtoi(message, &compare)) {
+          auto error = StrFormat("Expected integer, got '%v'", message);
+          return Status(StatusCode::kInternal, error);
+        } else if (compare != pingback_) {
+          auto err = StrFormat("Bad pingback '%v' != '%v'", compare, pingback_);
+          return Status(StatusCode::kInternal, err);
+        }
+        client_state_ = ClientState::kWaitingForExit;
+        return LaunchProcess();
+      }
+      case ClientState::kWaitingForExit:
+        return Status(StatusCode::kInternal, "Not accepting further messages");
+    }
   }
 
  private:
+  enum class ClientState { kInitial, kPingback, kWaitingForExit };
+
   Status UpdateCredentials(const std::optional<ucred>& credentials) {
     if (!credentials) {
       return Status(StatusCode::kInvalidArgument, "got message without creds");
@@ -121,11 +173,38 @@ class SandboxManager::SocketClient {
     } else if (credentials_->gid != credentials->gid) {
       return Status(StatusCode::kPermissionDenied, "gid changed");
     }
+    if (!pid_fd_) {
+      auto pid_fd = PidFd::Create(credentials_->pid);
+      if (!pid_fd.ok()) {
+        return pid_fd.status();
+      }
+      pid_fd_ = std::move(*pid_fd);
+    }
     return OkStatus();
   }
 
+  Status LaunchProcess() {
+    if (!pid_fd_) {
+      return Status(StatusCode::kInternal, "missing pid_fd_");
+    }
+    auto argv = pid_fd_->Argv();
+    if (!argv.ok()) {
+      return argv.status();
+    }
+    auto fds = pid_fd_->AllFds();
+    if (!fds.ok()) {
+      return fds.status();
+    }
+    return manager_.RunProcess(std::move(*argv), std::move(*fds));
+  }
+
+  SandboxManager& manager_;
   UniqueFd client_fd_;
   std::optional<ucred> credentials_;
+  std::unique_ptr<PidFd> pid_fd_;
+
+  ClientState client_state_ = ClientState::kInitial;
+  size_t pingback_;
 };
 
 StatusOr<std::unique_ptr<SandboxManager>> SandboxManager::Create(
@@ -315,7 +394,7 @@ Status SandboxManager::NewClient(short revents) {
   if (client.Get() < 0) {
     return ErrnoToStatus(errno, "`accept` failed");
   }
-  clients_.emplace_back(new SocketClient(std::move(client)));
+  clients_.emplace_back(new SocketClient(*this, std::move(client)));
   return OkStatus();
 }
 
