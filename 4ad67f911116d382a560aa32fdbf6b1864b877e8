@@ -22,6 +22,30 @@
       },
       "revId": "4ad67f911116d382a560aa32fdbf6b1864b877e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc18565_f72e9db2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-16T00:19:27Z",
+      "side": 1,
+      "message": "Nothing uses this file anymore, so the behavioral change is that if an older device creates this file, the newer build would no longer delete it. Running the older device again would still replace the file.\n\nDoes this sound reasonable?",
+      "parentUuid": "b36229f0_96747d37",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "4ad67f911116d382a560aa32fdbf6b1864b877e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
