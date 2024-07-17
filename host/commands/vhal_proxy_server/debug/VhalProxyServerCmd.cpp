@@ -21,6 +21,8 @@
 #include <grpc++/grpc++.h>
 #include "common/libs/utils/flag_parser.h"
 
+namespace {
+
 using ::android::hardware::automotive::vehicle::proto::DumpOptions;
 using ::android::hardware::automotive::vehicle::proto::DumpResult;
 using ::android::hardware::automotive::vehicle::proto::VehicleServer;
@@ -32,7 +34,10 @@ using ::grpc::CreateChannel;
 using ::grpc::InsecureChannelCredentials;
 using ::grpc::Status;
 
-static constexpr int DEFAULT_ETH_PORT = 9300;
+constexpr std::string_view ETH_ADDR = "192.168.98.1";
+constexpr int DEFAULT_ETH_PORT = 9300;
+
+}  // namespace
 
 // A GRPC server for VHAL running on the guest Android.
 // argv[1]: Config directory path containing property config file (e.g.
@@ -54,7 +59,7 @@ int main(int argc, char* argv[]) {
     dump_options.add_options(arg);
   }
 
-  auto eth_addr = fmt::format("localhost:{}", eth_port);
+  auto eth_addr = fmt::format("{}:{}", ETH_ADDR, eth_port);
 
   auto channel = CreateChannel(eth_addr, InsecureChannelCredentials());
   auto stub = VehicleServer::NewStub(channel);

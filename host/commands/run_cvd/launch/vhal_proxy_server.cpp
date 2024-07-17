@@ -22,6 +22,10 @@
 
 #include <linux/vm_sockets.h>
 
+namespace {
+constexpr std::string_view ETH_ADDR = "192.168.98.1";
+}  // namespace
+
 namespace cuttlefish {
 
 std::optional<MonitorCommand> VhalProxyServer(
@@ -33,7 +37,7 @@ std::optional<MonitorCommand> VhalProxyServer(
   int port = config.vhal_proxy_server_port();
   Command command = Command(VhalProxyServerBinary())
                         .AddParameter(VhalProxyServerConfig())
-                        .AddParameter(fmt::format("localhost:{}", port));
+                        .AddParameter(fmt::format("{}:{}", ETH_ADDR, port));
   if (instance.vhost_user_vsock()) {
     command.AddParameter(
         fmt::format("unix://{}", SharedFD::GetVhostUserVsockServerAddr(
