@@ -496,11 +496,13 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--vhost-net");
   }
 
+  /*
   if (config.virtio_mac80211_hwsim() &&
       !environment.vhost_user_mac80211_hwsim().empty()) {
     crosvm_cmd.Cmd().AddParameter("--vhost-user=mac80211-hwsim,socket=",
                                   environment.vhost_user_mac80211_hwsim());
   }
+  */
 
   if (instance.protected_vm()) {
     crosvm_cmd.Cmd().AddParameter("--protected-vm");
