@@ -24,6 +24,7 @@
 #include <utility>
 #include <vector>
 
+#include <absl/log/log.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/numbers.h>
 
@@ -58,7 +59,11 @@ StatusOr<std::vector<std::pair<UniqueFd, int>>> PidFd::AllFds() {
   for (dirent* ent = readdir(dir.get()); ent; ent = readdir(dir.get())) {
     int other_fd;
     // `d_name` is guaranteed to be null terminated
-    if (!absl::SimpleAtoi(ent->d_name, &other_fd)) {
+    std::string_view name{ent->d_name};
+    if (name == "." || name == "..") {
+      continue;
+    }
+    if (!absl::SimpleAtoi(name, &other_fd)) {
       return Status(StatusCode::kInternal, "invalid /proc/*/fd entry");
     }
     //  Always CLOEXEC

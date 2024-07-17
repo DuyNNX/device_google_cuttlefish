@@ -17,6 +17,7 @@
 
 #include <sys/socket.h>
 
+#include <absl/log/log.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/numbers.h>
 
@@ -43,7 +44,7 @@ StatusOr<Message> Message::RecvFrom(int sock) {
 
   iovec msg_iovec = iovec{
       .iov_base = (void*)message.data_.data(),
-      .iov_len = 1,
+      .iov_len = (size_t)len,
   };
 
   union {
@@ -81,6 +82,7 @@ const std::optional<ucred>& Message::Credentials() const {
 }
 
 StatusOr<size_t> SendStringMsg(int sock, std::string_view msg) {
+  // LOG(ERROR) << "Writing \"" << msg << "\"";
   iovec msg_iovec = iovec{
       .iov_base = (void*)msg.data(),
       .iov_len = msg.length(),
