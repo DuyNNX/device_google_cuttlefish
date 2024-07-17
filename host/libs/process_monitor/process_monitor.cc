@@ -245,7 +245,7 @@ Result<void> ProcessMonitor::StartSubprocesses(
     if (Contains(properties_.strace_commands_, short_name)) {
       options.Strace(properties.strace_log_dir_ + "/strace-" + short_name);
     }
-    if (properties.sandbox_processes_ && monitored.can_sandbox) {
+    if (false && properties.sandbox_processes_ && monitored.can_sandbox) {
       std::vector<std::string> sandbox_arguments = {
           HostBinaryPath("process_sandboxer"),
           "--log_dir=" + properties.strace_log_dir_,
