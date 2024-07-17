@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41877a6e_3f6640dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-17T18:37:32Z",
+      "side": 1,
+      "message": "nit: *to* ask?",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "9605cd16f5a85f4cc5779b52fcde676354f73798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289c8da1_b3b1bd0a",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-17T18:37:32Z",
+      "side": 1,
+      "message": "Can SharedFD be used here?",
+      "fixSuggestions": [
+        {
+          "fixId": "26d1a532_8c39dcd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/sandbox_manager.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "#include \"host/commands/process_sandboxer/shared_fd.h\"\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/sandbox_manager.cpp",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(manager-\u003eserver_socket_fd_,\n                   SharedFD::Socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0));\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/sandbox_manager.cpp",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "  RETURN_IF_ERROR(manager-\u003eserver_socket_fd_.Bind(sockname_ptr,\n                                                  sizeof(socket_name)));\n  RETURN_IF_ERROR(manager-\u003eserver_socket_fd_.Listen(10));\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/sandbox_manager.cpp",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "      ASSIGN_OR_RETURN(int client, server_socket_fd_.Accept());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9605cd16f5a85f4cc5779b52fcde676354f73798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
