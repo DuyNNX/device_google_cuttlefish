@@ -55,6 +55,7 @@ std::unique_ptr<sandbox2::Policy> PolicyForExecutable(
       KernelLogMonitorPolicy;
   builders[JoinPath(host.artifacts_path, "bin", "logcat_receiver")] =
       LogcatReceiverPolicy;
+  builders[JoinPath(host.artifacts_path, "bin", "run_cvd")] = RunCvdPolicy;
   builders[JoinPath(host.artifacts_path, "bin", "secure_env")] =
       SecureEnvPolicy;
 
