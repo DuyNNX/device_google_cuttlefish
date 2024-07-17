@@ -15,18 +15,22 @@
  */
 #include "host/commands/process_sandboxer/sandbox_manager.h"
 
+#include <fcntl.h>
+#include <linux/prctl.h>
+#include <linux/sched.h>
 #include <signal.h>
 #include <sys/eventfd.h>
+#include <sys/prctl.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
+#include <sys/syscall.h>
 #include <sys/un.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
-#include <algorithm>
 #include <memory>
 #include <sstream>
 #include <utility>
-#include "absl/strings/numbers.h"
 
 #include <absl/functional/bind_front.h>
 #include <absl/log/log.h>
@@ -34,6 +38,8 @@
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
+#include <absl/strings/str_join.h>
+#include "absl/strings/numbers.h"
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-parameter"
 #include <sandboxed_api/sandbox2/executor.h>
@@ -53,6 +59,7 @@ using absl::Status;
 using absl::StatusCode;
 using absl::StatusOr;
 using absl::StrFormat;
+using absl::StrJoin;
 using sandbox2::Executor;
 using sandbox2::Policy;
 using sandbox2::Sandbox2;
@@ -64,8 +71,14 @@ namespace process_sandboxer {
 
 class SandboxManager::ManagedProcess {
  public:
-  ManagedProcess(UniqueFd event_fd, std::unique_ptr<Sandbox2> sandbox)
-      : event_fd_(std::move(event_fd)), sandbox_(std::move(sandbox)) {
+  ManagedProcess(std::optional<int> client_fd, UniqueFd event_fd,
+                 std::unique_ptr<Sandbox2> sandbox)
+      : client_fd_(client_fd),
+        event_fd_(std::move(event_fd)),
+        sandbox_(std::move(sandbox)) {
+    if (!sandbox_) {
+      return;
+    }
     waiter_thread_ = std::thread([this]() {
       sandbox_->AwaitResult().IgnoreResult();
       uint64_t buf = 1;
@@ -76,6 +89,9 @@ class SandboxManager::ManagedProcess {
   }
   ManagedProcess(ManagedProcess&) = delete;
   ~ManagedProcess() {
+    if (!sandbox_) {
+      return;
+    }
     sandbox_->Kill();
     waiter_thread_.join();
     auto res = sandbox_->AwaitResult().ToStatus();
@@ -84,9 +100,34 @@ class SandboxManager::ManagedProcess {
     }
   }
 
+  const std::optional<int>& ClientFd() const { return client_fd_; }
   int EventFd() const { return event_fd_.Get(); }
 
+  StatusOr<uintptr_t> ExitCode() {
+    if (sandbox_) {
+      return sandbox_->AwaitResult().reason_code();
+    }
+    siginfo_t infop;
+    if (waitid((idtype_t)3 /* P_PIDFD */, event_fd_.Get(), &infop, WEXITED) <
+        0) {
+      return ErrnoToStatus(errno, "`waitid` failed");
+    }
+    switch (infop.si_code) {
+      case CLD_EXITED:
+        return infop.si_status;
+      case CLD_DUMPED:
+      case CLD_KILLED:
+        LOG(ERROR) << "Child killed by signal " << infop.si_code;
+        return 255;
+      default:
+        LOG(ERROR) << "Unexpected si_code: " << infop.si_code;
+        return 255;
+    }
+  }
+
  private:
+  // TODO(schuffelen): Determine if pid reuse is an issue
+  std::optional<int> client_fd_;
   UniqueFd event_fd_;
   std::thread waiter_thread_;
   std::unique_ptr<Sandbox2> sandbox_;
@@ -158,6 +199,15 @@ class SandboxManager::SocketClient {
     }
   }
 
+  Status SendExitCode(int code) {
+    auto send_exit_status = SendStringMsg(client_fd_.Get(), "exit");
+    if (!send_exit_status.ok()) {
+      return send_exit_status.status();
+    }
+
+    return SendStringMsg(client_fd_.Get(), std::to_string(code)).status();
+  }
+
  private:
   enum class ClientState { kInitial, kPingback, kWaitingForExit };
 
@@ -167,6 +217,8 @@ class SandboxManager::SocketClient {
     } else if (!credentials_) {
       credentials_ = credentials;
     } else if (credentials_->pid != credentials->pid) {
+      LOG(ERROR) << "pid changed from '" << credentials_->pid << "' to '"
+                 << credentials->pid << "'";
       return Status(StatusCode::kPermissionDenied, "pid changed");
     } else if (credentials_->uid != credentials->uid) {
       return Status(StatusCode::kPermissionDenied, "uid changed");
@@ -195,7 +247,8 @@ class SandboxManager::SocketClient {
     if (!fds.ok()) {
       return fds.status();
     }
-    return manager_.RunProcess(std::move(*argv), std::move(*fds));
+    return manager_.RunProcess(client_fd_.Get(), std::move(*argv),
+                               std::move(*fds));
   }
 
   SandboxManager& manager_;
@@ -250,6 +303,13 @@ StatusOr<std::unique_ptr<SandboxManager>> SandboxManager::Create(
   if (bind(manager->server_fd_.Get(), sockname_ptr, sizeof(socket_name)) < 0) {
     return ErrnoToStatus(errno, "`bind` failed");
   }
+
+  int enable = 1;
+  if (setsockopt(manager->server_fd_.Get(), SOL_SOCKET, SO_PASSCRED, &enable,
+                 sizeof(enable)) < 0) {
+    return ErrnoToStatus(errno, "`setsockopt(..., SO_PASSCRED, ...)` failed");
+  }
+
   if (listen(manager->server_fd_.Get(), 10) < 0) {
     return ErrnoToStatus(errno, "`listen` failed");
   }
@@ -269,12 +329,44 @@ SandboxManager::~SandboxManager() {
   }
 }
 
-Status SandboxManager::RunProcess(const std::vector<std::string>& argv,
+Status SandboxManager::RunProcess(std::optional<int> client_fd,
+                                  const std::vector<std::string>& argv,
                                   std::vector<std::pair<UniqueFd, int>> fds) {
   if (argv.empty()) {
     return Status(StatusCode::kInvalidArgument, "Not enough arguments");
   }
+  bool stdio_mapped[3] = {false, false, false};
+  for (const auto& [input_fd, target_fd] : fds) {
+    if (0 <= target_fd && target_fd <= 2) {
+      stdio_mapped[target_fd] = true;
+    }
+  }
+  // If stdio is not filled in, file descriptors opened by the target process
+  // may occupy the standard stdio positions. This can cause unexpected
+  for (int i = 0; i <= 2; i++) {
+    if (stdio_mapped[i]) {
+      continue;
+    }
+    auto& [stdio_dup, stdio] = fds.emplace_back(dup(i), i);
+    if (stdio_dup.Get() < 0) {
+      return ErrnoToStatus(errno, "Failed to `dup` stdio descriptor");
+    }
+  }
+  auto exe = CleanPath(argv[0]);
+  // TODO(schuffelen): Introduce an allow-list for executables to run outside
+  // any sandbox.
+  auto policy = PolicyForExecutable(host_info_, ServerSocketOutsidePath(), exe);
+  if (policy) {
+    return RunSandboxedProcess(client_fd, argv, std::move(fds),
+                               std::move(policy));
+  } else {
+    return RunProcessNoSandbox(client_fd, argv, std::move(fds));
+  }
+}
 
+Status SandboxManager::RunSandboxedProcess(
+    std::optional<int> client_fd, const std::vector<std::string>& argv,
+    std::vector<std::pair<UniqueFd, int>> fds, std::unique_ptr<Policy> policy) {
   if (VLOG_IS_ON(1)) {
     std::stringstream process_stream;
     process_stream << "Launching executable with argv: [\n";
@@ -309,10 +401,9 @@ Status SandboxManager::RunProcess(const std::vector<std::string>& argv,
     return ErrnoToStatus(errno, "`eventfd` failed");
   }
 
-  std::unique_ptr<Sandbox2> sandbox(
-      new Sandbox2(std::move(executor), PolicyForExecutable(host_info_, exe)));
-  if (!sandbox->RunAsync()) {
-    return sandbox->AwaitResult().ToStatus();
+  auto sbx = std::make_unique<Sandbox2>(std::move(executor), std::move(policy));
+  if (!sbx->RunAsync()) {
+    return sbx->AwaitResult().ToStatus();
   }
 
   // A pidfd over the sandbox is another option, but there are two problems:
@@ -332,9 +423,70 @@ Status SandboxManager::RunProcess(const std::vector<std::string>& argv,
   // exited.
 
   sandboxes_.emplace_back(
-      new ManagedProcess(std::move(event_fd), std::move(sandbox)));
+      new ManagedProcess(client_fd, std::move(event_fd), std::move(sbx)));
 
   return OkStatus();
+}
+
+Status SandboxManager::RunProcessNoSandbox(
+    std::optional<int> client_fd, const std::vector<std::string>& argv,
+    std::vector<std::pair<UniqueFd, int>> fds) {
+  int pidfd;
+  clone_args args_for_clone = clone_args{
+      .flags = CLONE_PIDFD,
+      .pidfd = reinterpret_cast<std::uintptr_t>(&pidfd),
+  };
+
+  long res = syscall(SYS_clone3, &args_for_clone, sizeof(args_for_clone));
+  if (res < 0) {
+    auto error = StrFormat("clone3 failed: argv=['%v']", StrJoin(argv, "','"));
+    return ErrnoToStatus(errno, error);
+  } else if (res > 0) {
+    VLOG(1) << res << ": Running w/o sandbox ['" << StrJoin(argv, "','") << "]";
+    sandboxes_.emplace_back(
+        new ManagedProcess(client_fd, UniqueFd(pidfd), nullptr));
+    return OkStatus();
+  }
+
+  /* Duplicate every input in `fds` into a range higher than the highest output
+   * in `fds`, in case there is any overlap between inputs and outputs. */
+  int minimum_backup_fd = -1;
+  for (const auto& [my_fd, target_fd] : fds) {
+    if (target_fd + 1 > minimum_backup_fd) {
+      minimum_backup_fd = target_fd + 1;
+    }
+  }
+
+  std::unordered_map<int, int> backup_mapping;
+  for (const auto& [my_fd, target_fd] : fds) {
+    int backup = fcntl(my_fd.Get(), F_DUPFD, minimum_backup_fd);
+    PCHECK(backup >= 0) << "fcntl(..., F_DUPFD) failed";
+    int flags = fcntl(backup, F_GETFD);
+    PCHECK(flags >= 0) << "fcntl(..., F_GETFD failed";
+    flags &= FD_CLOEXEC;
+    PCHECK(fcntl(backup, F_SETFD, flags) >= 0) << "fcntl(..., F_SETFD failed";
+    backup_mapping[backup] = target_fd;
+  }
+
+  for (const auto& [backup_fd, target_fd] : backup_mapping) {
+    // dup2 always unsets FD_CLOEXEC
+    PCHECK(dup2(backup_fd, target_fd) >= 0) << "dup2 failed";
+  }
+
+  std::vector<std::string> argv_clone = argv;
+  std::vector<char*> argv_cstr;
+  for (auto& arg : argv_clone) {
+    argv_cstr.emplace_back(arg.data());
+  }
+  argv_cstr.emplace_back(nullptr);
+
+  if (prctl(PR_SET_PDEATHSIG, SIGHUP) < 0) {  // Die when parent dies
+    PLOG(FATAL) << "prctl failed";
+  }
+
+  execv(argv_cstr[0], argv_cstr.data());
+
+  PLOG(FATAL) << "execv failed";
 }
 
 bool SandboxManager::Running() const { return running_; }
@@ -399,6 +551,23 @@ Status SandboxManager::NewClient(short revents) {
 }
 
 Status SandboxManager::ProcessExit(SandboxManager::SboxIter it, short revents) {
+  if ((*it)->ClientFd()) {
+    int client_fd = *(*it)->ClientFd();
+    for (auto& client : clients_) {
+      if (client->ClientFd() != client_fd) {
+        continue;
+      }
+      auto exit_code = (*it)->ExitCode();
+      if (!exit_code.ok()) {
+        LOG(ERROR) << exit_code.status();
+      }
+      // TODO(schuffelen): Forward more complete exit information
+      auto send_res = client->SendExitCode(exit_code.value_or(254));
+      if (!send_res.ok()) {
+        return send_res;
+      }
+    }
+  }
   sandboxes_.erase(it);
   static const constexpr char kErr[] = "eventfd exited";
   return revents == POLLIN ? OkStatus() : Status(StatusCode::kInternal, kErr);
