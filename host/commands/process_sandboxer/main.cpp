@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <fcntl.h>
 #include <stdlib.h>
 
 #include <memory>
@@ -41,15 +42,19 @@
 inline constexpr char kCuttlefishConfigEnvVarName[] = "CUTTLEFISH_CONFIG_FILE";
 
 ABSL_FLAG(std::string, host_artifacts_path, "", "Host exes and libs");
-ABSL_FLAG(std::string, log_dir, "", "Where to write log files");
+ABSL_FLAG(std::string, environments_dir, "", "Cross-instance environment dir");
+ABSL_FLAG(std::string, environments_uds_dir, "", "Environment unix sockets");
 ABSL_FLAG(std::vector<std::string>, inherited_fds, std::vector<std::string>(),
           "File descriptors to keep in the sandbox");
-ABSL_FLAG(std::string, runtime_dir, "",
-          "Working directory of host executables");
+ABSL_FLAG(std::string, instance_uds_dir, "", "Instance unix domain sockets");
+ABSL_FLAG(std::string, log_dir, "", "Where to write log files");
 ABSL_FLAG(std::vector<std::string>, log_files, std::vector<std::string>(),
           "File paths outside the sandbox to write logs to");
+ABSL_FLAG(std::string, runtime_dir, "",
+          "Working directory of host executables");
 ABSL_FLAG(bool, verbose_stderr, false, "Write debug messages to stderr");
 
+using absl::ErrnoToStatus;
 using absl::GetFlag;
 using absl::OkStatus;
 using absl::Status;
@@ -87,12 +92,19 @@ Status ProcessSandboxerMain(int argc, char** argv) {
 
   VLOG(1) << "Entering ProcessSandboxerMain";
 
-  HostInfo host;
-  host.artifacts_path = CleanPath(GetFlag(FLAGS_host_artifacts_path));
-  host.cuttlefish_config_path =
-      CleanPath(FromEnv(kCuttlefishConfigEnvVarName).value_or(""));
-  host.log_dir = CleanPath(GetFlag(FLAGS_log_dir));
-  host.runtime_dir = CleanPath(GetFlag(FLAGS_runtime_dir));
+  HostInfo host{
+      .artifacts_path = CleanPath(GetFlag(FLAGS_host_artifacts_path)),
+      .cuttlefish_config_path =
+          CleanPath(FromEnv(kCuttlefishConfigEnvVarName).value_or("")),
+      .environments_dir = CleanPath(GetFlag(FLAGS_environments_dir)),
+      .environments_uds_dir = CleanPath(GetFlag(FLAGS_environments_uds_dir)),
+      .instance_uds_dir = CleanPath(GetFlag(FLAGS_instance_uds_dir)),
+      .log_dir = CleanPath(GetFlag(FLAGS_log_dir)),
+      .runtime_dir = CleanPath(GetFlag(FLAGS_runtime_dir)),
+  };
+
+  VLOG(1) << host;
+
   setenv("LD_LIBRARY_PATH", JoinPath(host.artifacts_path, "lib64").c_str(), 1);
 
   if (args.size() < 2) {
@@ -107,16 +119,40 @@ Status ProcessSandboxerMain(int argc, char** argv) {
   }
   auto sandbox_mgr = std::move(*sandbox_manager_res);
 
+  bool forwards_stdio[3] = {false, false, false};
   std::vector<std::pair<UniqueFd, int>> fds;
   for (const auto& inherited_fd : GetFlag(FLAGS_inherited_fds)) {
     int fd;
     if (!absl::SimpleAtoi(inherited_fd, &fd)) {
       return Status(StatusCode::kInvalidArgument, "non-int inherited_fd");
+    } else if (fd < 0) {
+      return Status(StatusCode::kInvalidArgument, "negative inherited fd");
     }
-    fds.emplace_back(UniqueFd(fd), fd);
+    if (fd <= 2) {
+      forwards_stdio[fd] = true;
+      auto duped = fcntl(fd, F_DUPFD_CLOEXEC, 0);
+      if (duped < 0) {
+        return ErrnoToStatus(errno,
+                             "Failed to `dup` requested file descriptor");
+      }
+      fds.emplace_back(UniqueFd(duped), fd);
+    } else {
+      fds.emplace_back(UniqueFd(fd), fd);
+    }
+  }
+  for (int i = 0; i <= 2; i++) {
+    if (forwards_stdio[i]) {
+      continue;
+    }
+    auto duped = fcntl(i, F_DUPFD_CLOEXEC, 0);
+    if (duped < 0) {
+      return ErrnoToStatus(errno, "Failed to `dup` stdio file descriptor");
+    }
+    fds.emplace_back(UniqueFd(duped), i);
   }
 
-  auto status = sandbox_mgr->RunProcess(std::move(exe_argv), std::move(fds));
+  auto status = sandbox_mgr->RunProcess(std::nullopt, std::move(exe_argv),
+                                        std::move(fds));
   if (!status.ok()) {
     return status;
   }
