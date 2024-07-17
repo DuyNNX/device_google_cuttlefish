@@ -31,7 +31,9 @@ $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
 # Extend cuttlefish common sepolicy with auto-specific functionality
 BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy \
-                       device/google/cuttlefish/shared/auto/sepolicy/vendor
+                       device/google/cuttlefish/shared/auto/sepolicy/vendor \
+
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy/system_ext/private
 
 ################################################
 # Begin general Android Auto Embedded configurations

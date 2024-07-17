@@ -25,10 +25,16 @@
 
 #include <memory>
 
+namespace {
+
 using ::android::hardware::automotive::utils::VsockConnectionInfo;
 using ::android::hardware::automotive::vehicle::fake::FakeVehicleHardware;
 using ::android::hardware::automotive::vehicle::virtualization::
     GrpcVehicleProxyServer;
+
+const std::string ETH_ADDR = "192.168.98.1";
+
+}  // namespace
 
 // A GRPC server for VHAL running on the guest Android.
 // argv[1]: Config directory path containing property config file (e.g.
@@ -43,7 +49,7 @@ int main(int argc, char* argv[]) {
       << "Failed to parse port as uint";
   VsockConnectionInfo vsock = {.cid = VMADDR_CID_HOST, .port = port};
 
-  auto eth_addr = fmt::format("localhost:{}", port);
+  auto eth_addr = fmt::format("{}:{}", ETH_ADDR, port);
   std::vector<std::string> listen_addrs = {vsock.str(), eth_addr};
 
   auto fake_hardware =

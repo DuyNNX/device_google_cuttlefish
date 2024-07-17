@@ -21,6 +21,8 @@
 #include <string>
 #include <vector>
 
+#include <android-base/parseint.h>
+
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -203,6 +205,12 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
   if (config.vhal_proxy_server_port()) {
     bootconfig_args["androidboot.vhal_proxy_server_port"] =
         std::to_string(config.vhal_proxy_server_port());
+    int32_t instance_id;
+    CHECK(android::base::ParseInt(instance.id(), &instance_id))
+        << "instance ID: " << instance.id() << " is not valid int";
+    // Base host addr is from 3.
+    bootconfig_args["androidboot.auto_eth_host_addr"] =
+        std::to_string(instance_id + 2);
   }
 
   std::vector<std::string> args = instance.extra_bootconfig_args();

@@ -1,0 +1,24 @@
+# Copyright 2024 Google LLC
+
+# Initialize network configuration before init so that routes are configured
+# before services are started
+
+on post-fs
+    exec_start auto-ethernet-setup
+    exec_start auto-ethernet-namespace-setup
+
+# This would setup the main ethernet ip address and routing
+# Create network namespace auto_eth
+service auto-ethernet-setup /system_ext/bin/ethernet/ethernet.sh
+    class core
+    user root
+    group shell
+    oneshot
+
+# Setup routing rule for network namespace auto_eth
+service auto-ethernet-namespace-setup /system_ext/bin/ethernet/ethernet_auto_eth.sh
+    enter_namespace net /mnt/run/auto_eth
+    class core
+    user root
+    group shell
+    oneshot
