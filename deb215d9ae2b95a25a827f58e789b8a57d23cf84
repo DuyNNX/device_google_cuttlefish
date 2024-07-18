@@ -124,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fc1d60_8094cacf",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-07-18T21:15:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0cb4447_0dd2e61d",
+      "range": {
+        "startLine": 1657,
+        "startChar": 4,
+        "endLine": 1657,
+        "endChar": 53
+      },
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8daaccc_8c851899",
@@ -161,6 +185,30 @@
           ]
         }
       ],
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fb8b6d_f8e1e984",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-07-18T21:15:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8daaccc_8c851899",
+      "range": {
+        "startLine": 258,
+        "startChar": 37,
+        "endLine": 258,
+        "endChar": 63
+      },
       "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -259,6 +307,30 @@
           ]
         }
       ],
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c44ec18_55261922",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-07-18T21:15:33Z",
+      "side": 1,
+      "message": "I assume you mean --cpus clusters\u003d[[..]..] , note that comment has a typo as well since --cpu is not a real option. I can use the clusters option and parse it as part of the string in line 539. But it\u0027s a bit awkward since the other cpu options such as affinity/capacity/frequencies that don\u0027t support the serdes_key parsing that\u0027s used in CpuOptions still need to be kept separate. When I spoke to Daniel V. he\u0027s fine with using the deprecated options for now until we migrate the rest of the options under CpuOptions, part of the problem is serdes doesn\u0027t support TreeMaps atm. How do you feel about keeping it together with the rest of the options until the migrations happen altogether?",
+      "parentUuid": "0b24e579_1ff51374",
+      "range": {
+        "startLine": 557,
+        "startChar": 38,
+        "endLine": 557,
+        "endChar": 51
+      },
       "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
