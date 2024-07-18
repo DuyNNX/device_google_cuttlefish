@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66607cf8_566bf444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-07-18T15:28:20Z",
+      "side": 1,
+      "message": "Does QEMU also support this feature? If so - can you add support for it while you\u0027re adding it? Maybe as a follow up change?",
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
