@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ca9886c_b7e1c283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-07-18T20:49:51Z",
+      "side": 1,
+      "message": "QEMU currently does not have emulation for the virtual cpufreq device. If support does get introduced there, I can revisit this and add, how does that sound?",
+      "parentUuid": "66607cf8_566bf444",
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f11fcdc_0ca4fe05",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-18T15:36:14Z",
       "side": 1,
       "message": "nit - rename to vcpu_config_path? And the corresponding setter as well? To match the existing pattern for these functions.",
+      "range": {
+        "startLine": 1657,
+        "startChar": 13,
+        "endLine": 1657,
+        "endChar": 28
+      },
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4b35fa_3a36b1b6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-07-18T20:49:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f11fcdc_0ca4fe05",
       "range": {
         "startLine": 1657,
         "startChar": 13,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-07-18T15:36:14Z",
       "side": 1,
       "message": "Can you add an error check here to verify the number of configs is the same as the number of cpus?",
+      "range": {
+        "startLine": 550,
+        "startChar": 4,
+        "endLine": 550,
+        "endChar": 47
+      },
+      "revId": "deb215d9ae2b95a25a827f58e789b8a57d23cf84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e1883e_bdc1e096",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-07-18T20:49:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb71cb85_7ec34ec5",
       "range": {
         "startLine": 550,
         "startChar": 4,
