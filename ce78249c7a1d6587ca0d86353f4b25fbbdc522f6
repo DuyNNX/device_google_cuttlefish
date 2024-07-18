@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07634cce_77b81551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T01:59:41Z",
+      "side": 1,
+      "message": "TODO: read from `/proc/pid/cmdline` instead of having the process write this information.",
+      "revId": "ce78249c7a1d6587ca0d86353f4b25fbbdc522f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
