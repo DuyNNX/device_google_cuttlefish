@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c8fe4f_cd783ab9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T01:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41877a6e_3f6640dc",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "9605cd16f5a85f4cc5779b52fcde676354f73798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289c8da1_b3b1bd0a",
@@ -85,6 +109,24 @@
           ]
         }
       ],
+      "revId": "9605cd16f5a85f4cc5779b52fcde676354f73798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903b04ae_2efd9197",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T01:02:27Z",
+      "side": 1,
+      "message": "I\u0027d rather not bring in the dependency considering the merge path this code will take to the Google internal repository.",
+      "parentUuid": "289c8da1_b3b1bd0a",
       "revId": "9605cd16f5a85f4cc5779b52fcde676354f73798",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
