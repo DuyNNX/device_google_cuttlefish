@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0167ebb_05d24326",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "Please use [`CF_EXPECT`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result.h;l\u003d379;drc\u003de36b3d8b8bd5a3de3109ed73959294a60d08f756) rather than `CHECK` which interacts with the `Result` return type of the function.\n\nThis becomes either\n\n```\nCF_EXPECTF(android::base::ParseInt(instance.id(), \u0026instance_id),\n           \"instance id: {} is not a valid int\", instance.id())`\n```\nor\n```\nCF_EXPECT(android::base::ParseInt(instance.id(), \u0026instance_id),\n          \"instance id: \" \u003c\u003c instance.id() \u003c\u003c \" is not a valid int\");\n```\n(first is preferred)",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327c1de0_18203fae",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "nit: please use `constexpr std::string_view` to satisfy the [style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) rule\n\n\u003e Objects with [static storage duration](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) are forbidden unless they are [trivially destructible](http://en.cppreference.com/w/cpp/types/is_destructible).\n\n`constexpr` values are guaranteed to be trivially destructible.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a5d3752_e0813988",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "constexpr std::string_view ETH_ADDR \u003d \"192.168.98.1\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ece4c28_ffbc5277",
+        "filename": "host/commands/vhal_proxy_server/debug/VhalProxyServerCmd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "nit: please use `constexpr std::string_view` to satisfy the [style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) rule\n\n\u003e Objects with [static storage duration](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) are forbidden unless they are [trivially destructible](http://en.cppreference.com/w/cpp/types/is_destructible).\n\n`constexpr` values are guaranteed to be trivially destructible.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc8e448_47a155e9",
+        "filename": "shared/auto/auto_ethernet/ethernet.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "nit: new files should have the [full copyright header](https://source.android.com/docs/setup/contribute/licenses#follow_license_and_copyright_best_practices)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 27
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f838d43_d71c690e",
+        "filename": "shared/auto/auto_ethernet/ethernet.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "nit: new files should have the [full copyright header](https://source.android.com/docs/setup/contribute/licenses#follow_license_and_copyright_best_practices)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffdc04b_2143a9a4",
+        "filename": "shared/auto/auto_ethernet/ethernet_auto_eth.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "Should this script emit a signal when the network is set up inside the namespace, so dependent processes can wait for the signal and not try to use the network too early?",
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fca6f7_75470b6e",
+        "filename": "shared/auto/auto_ethernet/ethernet_auto_eth.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "nit: new files should have the [full copyright header](https://source.android.com/docs/setup/contribute/licenses#follow_license_and_copyright_best_practices)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f49de2c_e5603948",
+        "filename": "shared/auto/rro_overlay/ConnectivityOverlay/res/values/config.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T00:55:56Z",
+      "side": 1,
+      "message": "Can this be removed rather than commented out?",
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
