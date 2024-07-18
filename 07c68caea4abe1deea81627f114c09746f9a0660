@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec608a7_b0902bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-18T23:18:05Z",
+      "side": 1,
+      "message": "Thanks for reviewing!\n\nFYI, I\u0027ve changed the protocol since it was first reviewed to be simpler.",
+      "revId": "07c68caea4abe1deea81627f114c09746f9a0660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
