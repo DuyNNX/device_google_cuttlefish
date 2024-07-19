@@ -977,6 +977,26 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_root_dir(root_dir);
 
+  // Try to use /tmp/cf_env_{uid}/ for UDS directory.
+  // If it fails, use HOME directory instead.
+  std::string environments_uds_dir = "/tmp/cf_env_" + std::to_string(getuid());
+  if (DirectoryExists(environments_uds_dir) &&
+      !CanAccess(environments_uds_dir, R_OK | W_OK | X_OK)) {
+    environments_uds_dir = tmp_config_obj.environments_dir();
+  }
+  tmp_config_obj.set_environments_uds_dir(environments_uds_dir);
+
+  // Try to use /tmp/cf_avd_{uid}/ for UDS directory.
+  // If it fails, use HOME directory(legacy) instead.
+
+  auto instances_uds_dir = "/tmp/cf_avd_" + std::to_string(getuid());
+
+  if (DirectoryExists(instances_uds_dir) &&
+      !CanAccess(instances_uds_dir, R_OK | W_OK | X_OK)) {
+    instances_uds_dir = tmp_config_obj.instances_dir();
+  }
+  tmp_config_obj.set_instances_uds_dir(instances_uds_dir);
+
   auto instance_nums =
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
 
