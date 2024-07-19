@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48649a30_86bebc88",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-19T21:02:09Z",
+      "side": 1,
+      "message": "NIT: this include should be grouped with the other `absl/strings/` include below",
+      "revId": "a228fc054e0a08af15014019170d34ed5c57b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd143d9b_7511a08a",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-19T21:02:09Z",
+      "side": 1,
+      "message": "NIT: make this a constant and share the value with the send in `sandboxer_proxy::ProcessSandboxerMain` to avoid errors with the value falling out-of-sync.",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "a228fc054e0a08af15014019170d34ed5c57b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31a223c_1704c308",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-19T21:02:09Z",
+      "side": 1,
+      "message": "extremely minor NIT: no need to change if you feel `kInternal` fits the handshake semantics better, but consider `kInvalidArgument` here and for the bad pingback cases.",
+      "range": {
+        "startLine": 135,
+        "startChar": 36,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "a228fc054e0a08af15014019170d34ed5c57b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
