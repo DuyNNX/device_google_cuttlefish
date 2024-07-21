@@ -563,6 +563,7 @@ android_system_image {
                 "android.test.runner", // base_system
                 "aosp_cf_x86_64_system-build.prop",
                 "aosp_mainline_modules", // ok
+                "approved-ogki-builds.xml", // base_system
                 "BackupRestoreConfirmation", // base_system
                 "BasicDreams", // handheld_system
                 "BlockedNumberProvider", // handheld_system
@@ -615,6 +616,7 @@ android_system_image {
                 "InputDevices", // handheld_system
                 "IntentResolver", // base_system
                 "javax.obex", // base_system
+                "kernel-lifetimes.xml", // base_system
                 "KeyChain", // handheld_system
                 "LiveWallpapersPicker", // generic_system, full_base
                 "llndk.libraries.txt", //ok
