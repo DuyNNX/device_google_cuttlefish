@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af65647_a6d77e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2024-07-22T01:33:33Z",
+      "side": 1,
+      "message": "I updated location of new modules to pass presubmit builds. PTAL.",
+      "revId": "0c72c47ad346df0a8883c2e84e413a2d1763ea13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
