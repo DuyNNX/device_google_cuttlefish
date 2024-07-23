@@ -141,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9b9d85_1b6cdb44",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-23T22:48:53Z",
+      "side": 1,
+      "message": "I see. Adding the `launcher.log` file to the policy unconditionally would keep it simple and potentially require less maintenance if something changes in that logic, it doesn\u0027t make much difference if the file is written to or not, the important thing is that it\u0027s allowed.",
+      "parentUuid": "040f4332_cad6ce70",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "bd817ae2c9679204803bde4c91cfda25cc8aacd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e67d09d7_9291d412",
