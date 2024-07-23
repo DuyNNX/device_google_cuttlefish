@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d552916f_ff9dfa54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-07-23T23:55:50Z",
+      "side": 1,
+      "message": "What configures which variables are \"product variables\"? is it just by variable name?",
+      "revId": "06f38c8a1b84db712b2ced89bb81ba815e108ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
