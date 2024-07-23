@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c3e141_f1c3e1a3",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T02:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48649a30_86bebc88",
+      "revId": "a228fc054e0a08af15014019170d34ed5c57b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd143d9b_7511a08a",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea0c526_70f25ef2",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T02:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd143d9b_7511a08a",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "a228fc054e0a08af15014019170d34ed5c57b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c31a223c_1704c308",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-07-19T21:02:09Z",
       "side": 1,
       "message": "extremely minor NIT: no need to change if you feel `kInternal` fits the handshake semantics better, but consider `kInvalidArgument` here and for the bad pingback cases.",
+      "range": {
+        "startLine": 135,
+        "startChar": 36,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "a228fc054e0a08af15014019170d34ed5c57b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409d88c8_dbcccfc5",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T02:57:41Z",
+      "side": 1,
+      "message": "My understanding is that `kInvalidArgument` is [narrowly scoped to function arguments](https://cs.android.com/android/platform/superproject/main/+/main:external/abseil-cpp/absl/status/status.h;l\u003d125;drc\u003d55621d1af55be7bf9a2c8e5dcef4368d9a6d4e51), but I don\u0027t have a strong opinion here.",
+      "parentUuid": "c31a223c_1704c308",
       "range": {
         "startLine": 135,
         "startChar": 36,
