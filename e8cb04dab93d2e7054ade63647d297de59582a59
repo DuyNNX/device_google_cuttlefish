@@ -40,6 +40,30 @@
       ],
       "revId": "e8cb04dab93d2e7054ade63647d297de59582a59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f767fe9f_85727e40",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T01:43:16Z",
+      "side": 1,
+      "message": "Done.\n\nWas a holdover from trying to avoid line-wrapping when the function calls were longer.",
+      "parentUuid": "dee97225_653032c8",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "e8cb04dab93d2e7054ade63647d297de59582a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
