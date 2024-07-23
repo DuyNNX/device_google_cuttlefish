@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "040f4332_cad6ce70",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T19:08:04Z",
+      "side": 1,
+      "message": "This mirrors the logic in [`DefaultSubprocessLogging`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/logging.cpp;l\u003d40;drc\u003dec1ab3cae003c16f3c2e6789498b9f4ad34ba4bc) and [`log_tee`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/log_tee/log_tee.cpp;l\u003d67;drc\u003dec1ab3cae003c16f3c2e6789498b9f4ad34ba4bc). In `--daemon` mode, `stderr` for `run_cvd` and its children is redirected to `launcher.log`, while for non-`-daemon` mode `stderr` goes to the console.\n\nWith the redirect active, writing log messages to both `stderr` and `launcher.log` results in duplicate writes.\n\nWithout the redirect, writing log messages only to `launcher.log` leaves out the console.",
+      "parentUuid": "bb6446e7_486eba2c",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "bd817ae2c9679204803bde4c91cfda25cc8aacd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e67d09d7_9291d412",
