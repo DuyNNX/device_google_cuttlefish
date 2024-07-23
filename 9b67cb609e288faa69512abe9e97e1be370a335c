@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da90b7f9_7434606f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T22:57:37Z",
+      "side": 1,
+      "message": "Alternatively, this file and its tests could also be deleted here and removed with from the [import list](https://github.com/google/android-cuttlefish/blob/9bd1aa6dc3ec75cc7a9d1107038fa8ea28782760/tools/minimerge/cuttlefish_args.txt#L58), because this code has no callers in AOSP.",
+      "revId": "9b67cb609e288faa69512abe9e97e1be370a335c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
