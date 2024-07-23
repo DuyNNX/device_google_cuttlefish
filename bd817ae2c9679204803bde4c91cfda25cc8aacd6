@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6446e7_486eba2c",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-23T18:41:23Z",
+      "side": 1,
+      "message": "Why is `launcher.log` only added when not running as daemon? It gets written to in both cases IIRC.",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61648c78_032b191e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/start/main.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "    sandbox_arguments.emplace_back(\n        \"--log_files\u003d\" + instance.PerInstanceLogPath(\"/sandbox.log\") + \",\" +\n        instance.PerInstanceLogPath(\"launcher.log\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd817ae2c9679204803bde4c91cfda25cc8aacd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efda5a6a_2c7f43a6",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-23T18:41:23Z",
+      "side": 1,
+      "message": "nit: The code would be easier to read if the if only applied to the files list, something like this\n```\nstd::string log_files \u003d instance.PerInstanceLogPath(\"/sandbox.log\");\nif (!instance.run_as_daemon()) {\n  log_files +\u003d \",\" + instance.PerInstanceLogPath(\"launcher.log\");\n}\nsandbox_arguments.emplace_back(\"--log_files\u003d\" + log_files);\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69cbdd77_ab6c9396",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/start/main.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    std::string log_files \u003d instance.PerInstanceLogPath(\"/sandbox.log\");\n    if (!instance.run_as_daemon()) {\n      log_files +\u003d \",\" + instance.PerInstanceLogPath(\"launcher.log\");\n"
+            },
+            {
+              "path": "host/commands/start/main.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "    sandbox_arguments.emplace_back(\"--log_files\u003d\" + log_files);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd817ae2c9679204803bde4c91cfda25cc8aacd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67d09d7_9291d412",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-23T18:41:23Z",
+      "side": 1,
+      "message": "Please add a comment mentioning why this `false \u0026\u0026` is here if this is intentional.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2541820_1b1d876f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(b/280651111): Re-enable sandboxer once it is fixed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd817ae2c9679204803bde4c91cfda25cc8aacd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
