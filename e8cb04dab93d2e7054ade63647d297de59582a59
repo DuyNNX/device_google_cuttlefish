@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee97225_653032c8",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-07-23T01:34:49Z",
+      "side": 1,
+      "message": "optional: looks like most other lines put the string directly in the error",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbda8475_6f7d32f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/sandbox_manager.cpp",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "    return absl::InternalError(\"read(signal_fd_, ...) returned EOF\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8cb04dab93d2e7054ade63647d297de59582a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
