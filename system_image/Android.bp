@@ -549,7 +549,9 @@ android_system_image {
             "unwind_symbols",
             "update_engine_client",
         ],
-
+        false: [
+            "logpersist.start",
+        ],
         default: [],
     }),
     multilib: {
