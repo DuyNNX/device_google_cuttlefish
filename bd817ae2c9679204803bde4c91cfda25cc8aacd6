@@ -165,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0e47f3_fae20289",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T22:54:22Z",
+      "side": 1,
+      "message": "Not sure I understand your comment.\n\n`--log_files` isn\u0027t about the security policy for `run_cvd`, but rather the behavior of `process_sandboxer` itself.",
+      "parentUuid": "ab9b9d85_1b6cdb44",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "bd817ae2c9679204803bde4c91cfda25cc8aacd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e67d09d7_9291d412",
