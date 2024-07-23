@@ -16,6 +16,24 @@
       "message": "According to the [style guidelines](https://google.github.io/styleguide/cppguide.html#Casting) we should prefer\n\n```\n.iov_base \u003d reinterpret_cast\u003cvoid*\u003e(message.data_.data()),\n.iov_len \u003d static_cast\u003csize_t\u003e(len),\n```\n\ntype of casting.",
       "revId": "4ab6afc4f84c7768904ebeeac6deb338c41531ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e30ebe8_9e1c3208",
+        "filename": "host/commands/process_sandboxer/proxy_common.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-23T00:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3487b0bf_f7819299",
+      "revId": "4ab6afc4f84c7768904ebeeac6deb338c41531ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
