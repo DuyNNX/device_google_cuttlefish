@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9070958b_d07b3c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-07-24T00:00:53Z",
+      "side": 1,
+      "message": "ah, cuttlefish user-vairant needs this packages as well because cf user-variant enables debuggable by default for the testing: b/332663130, aosp/3081427. So how about merging this CL, and then finding another solution for the bug instead of adding logpersist.start..?",
+      "parentUuid": "da1be690_7792dfe0",
+      "revId": "e6664b4fca282214c85d18d75f0a31f573bbd97a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56283396_bb8cd317",
         "filename": "system_image/Android.bp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-23T06:56:36Z",
       "side": 1,
       "message": "Can we just move this to non-select area? `true` also contains this module.",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 31
+      },
+      "revId": "e6664b4fca282214c85d18d75f0a31f573bbd97a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec5cbf9_a354e7eb",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-07-24T00:00:53Z",
+      "side": 1,
+      "message": "oh, i missed that, done.",
+      "parentUuid": "56283396_bb8cd317",
       "range": {
         "startLine": 553,
         "startChar": 12,
