@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c68318_af6f569c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-07-24T02:08:50Z",
+      "side": 1,
+      "message": "Is it the recommended action for managing cvd related code between github and AOSP? Naively I thought applying same code into AOSP as Github did. But this kind of action can make our code diverged. HDYT?",
+      "revId": "b111e46abd4c102de79e72a5a38c9504bece2342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
