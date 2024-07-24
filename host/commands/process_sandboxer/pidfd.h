@@ -18,7 +18,6 @@
 
 #include <sys/types.h>
 
-#include <memory>
 #include <utility>
 #include <vector>
 
@@ -44,6 +43,9 @@ class PidFd {
    */
   absl::StatusOr<std::vector<std::pair<UniqueFd, int>>> AllFds();
   absl::StatusOr<std::vector<std::string>> Argv();
+
+  absl::Status HaltHierarchy();
+  absl::Status HaltChildHierarchy();
 
  private:
   UniqueFd fd_;
