@@ -16,6 +16,24 @@
       "message": "What configures which variables are \"product variables\"? is it just by variable name?",
       "revId": "06f38c8a1b84db712b2ced89bb81ba815e108ba0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5806b4_13e67c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2024-07-24T00:27:39Z",
+      "side": 1,
+      "message": "It is by mainly by name. Product variables have to be declared here:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:build/make/core/product.mk;l\u003d25?q\u003dPRODUCT_PROPERTY_OVERRIDES\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain",
+      "parentUuid": "d552916f_ff9dfa54",
+      "revId": "06f38c8a1b84db712b2ced89bb81ba815e108ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
