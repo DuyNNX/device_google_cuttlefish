@@ -16,17 +16,22 @@
 #include "host/commands/process_sandboxer/pidfd.h"
 
 #include <dirent.h>
+#include <signal.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
 #include <unistd.h>
 
 #include <fstream>
+#include <list>
 #include <memory>
 #include <utility>
 #include <vector>
 
+#include <absl/log/log.h>
+#include <absl/status/status.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/numbers.h>
+#include <absl/strings/str_cat.h>
 #include <absl/strings/str_format.h>
 #include <absl/strings/str_split.h>
 
@@ -40,7 +45,7 @@ absl::StatusOr<std::unique_ptr<PidFd>> PidFd::Create(pid_t pid) {
   if (fd.Get() < 0) {
     return absl::ErrnoToStatus(errno, "`pidfd_open` failed");
   }
-  return std::unique_ptr<PidFd>(new PidFd(std::move(fd), pid));
+  return std::make_unique<PidFd>(std::move(fd), pid);
 }
 
 PidFd::PidFd(UniqueFd fd, pid_t pid) : fd_(std::move(fd)), pid_(pid) {}
@@ -97,6 +102,88 @@ absl::StatusOr<std::vector<std::string>> PidFd::Argv() {
     argv.pop_back();  // argv ends in an empty string
   }
   return argv;
+}
+
+absl::Status PidFd::HaltHierarchy() {
+  if (syscall(SYS_pidfd_send_signal, fd_.Get(), SIGSTOP, nullptr, 0) < 0) {
+    return absl::ErrnoToStatus(errno, "pidfd_send_signal failed");
+  }
+  absl::Status halt_children = HaltChildHierarchy();
+  if (!halt_children.ok()) {
+    return halt_children;
+  }
+  if (syscall(SYS_pidfd_send_signal, fd_.Get(), SIGKILL, nullptr, 0) < 0) {
+    return absl::ErrnoToStatus(errno, "pidfd_send_signal failed");
+  }
+  return absl::OkStatus();
+}
+
+absl::Status PidFd::HaltChildHierarchy() {
+  std::vector<std::unique_ptr<PidFd>> stopped_children;
+  std::list<pid_t> unexamined_processes = {pid_};
+
+  // Depth-first search on child processes
+  while (!unexamined_processes.empty()) {
+    pid_t pid = unexamined_processes.front();
+    unexamined_processes.pop_front();
+
+    if (pid != pid_) {
+      absl::StatusOr<std::unique_ptr<PidFd>> child_pidfd = Create(pid);
+      if (!child_pidfd.ok()) {
+        return child_pidfd.status();
+      }
+      // Unconditionally pause the child so it cannot spawn more children or
+      // reap its own children while this code builds the hierarchy.
+      if (syscall(SYS_pidfd_send_signal, (*child_pidfd)->Get(), SIGSTOP,
+                  nullptr, 0) < 0) {
+        return absl::ErrnoToStatus(errno, "pidfd_send_signal failed");
+      }
+      stopped_children.emplace_back(std::move(*child_pidfd));
+    }
+
+    std::string task_dir = absl::StrFormat("/proc/%d/task", pid);
+    std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(task_dir.c_str()),
+                                            closedir);
+    if (dir.get() == nullptr) {
+      return absl::ErrnoToStatus(errno, "`opendir` failed");
+    }
+    while (dirent* ent = readdir(dir.get())) {
+      // `d_name` is guaranteed to be null terminated
+      std::string_view name{ent->d_name};
+      if (name == "." || name == "..") {
+        continue;
+      }
+      std::string children_file =
+          absl::StrFormat("/proc/%d/task/%s/children", pid, name);
+      std::ifstream children_stream(children_file);
+      if (!children_stream) {
+        return absl::InternalError(
+            absl::StrCat("failed to read children file ", children_file));
+      }
+
+      std::string children_str;
+      std::getline(children_stream, children_str);
+      for (std::string_view child_str : absl::StrSplit(children_str, " ")) {
+        if (child_str.empty()) {
+          continue;
+        }
+        int child_pid;
+        if (!absl::SimpleAtoi(child_str, &child_pid)) {
+          std::string error = absl::StrFormat("'%s' is not an int", child_str);
+          return absl::InternalError(error);
+        }
+        unexamined_processes.push_back(child_pid);
+      }
+    }
+  }
+
+  for (std::unique_ptr<PidFd>& child : stopped_children) {
+    if (syscall(SYS_pidfd_send_signal, child->Get(), SIGKILL, nullptr, 0) < 0) {
+      return absl::ErrnoToStatus(errno, "pidfd_send_signal failed");
+    }
+  }
+
+  return absl::OkStatus();
 }
 
 }  // namespace process_sandboxer
