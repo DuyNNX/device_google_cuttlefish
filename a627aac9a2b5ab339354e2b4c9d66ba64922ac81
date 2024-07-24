@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c89b343_0f85e4a6",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:28:08Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "0634a5c0_f40f1ebe",
+      "revId": "a627aac9a2b5ab339354e2b4c9d66ba64922ac81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c9e367e_adc0913a",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-24T18:14:21Z",
       "side": 1,
       "message": "This base method is missing the `\u003d 0`.",
+      "revId": "a627aac9a2b5ab339354e2b4c9d66ba64922ac81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4a09b0_6c32446f",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:28:08Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "f5eabb78_77937d97",
       "revId": "a627aac9a2b5ab339354e2b4c9d66ba64922ac81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
