@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4fc49a_ce15674c",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:33:23Z",
+      "side": 1,
+      "message": "Implemented with recursion instead.",
+      "parentUuid": "53068723_21fab847",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2323fad5_23da7708",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cbc291_700831ac",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:33:23Z",
+      "side": 1,
+      "message": "Actually made it depth-first with recursion.",
+      "parentUuid": "2323fad5_23da7708",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 16
+      },
       "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -174,6 +222,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f31d2da_e81d584d",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:33:23Z",
+      "side": 1,
+      "message": "Replaced with recursive depth-first search.",
+      "parentUuid": "9bb76c50_4ca112a8",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 20
+      },
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e911f30_399e5eed",
@@ -205,6 +277,24 @@
           ]
         }
       ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7587d546_938bc97c",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:33:23Z",
+      "side": 1,
+      "message": "Even if the child exits, `pidfd_open` and `pidfd_send_signal` should still work as long as the child hasn\u0027t been reaped.\n\nhttps://godbolt.org/z/r6fYverbM\n\n`SIGSTOP`-ing the intermediate parents should stop it being reaped, so an error here would indicate some deeper problem, and I\u0027d prefer to make those more visible.",
+      "parentUuid": "2e911f30_399e5eed",
       "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -300,6 +390,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26111049_c2158cf6",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9525d4_6df06b77",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 7
+      },
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6e4999f_26442118",
@@ -357,6 +471,30 @@
           ]
         }
       ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7b7c74_a72298b5",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T21:33:23Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "e6e4999f_26442118",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 5
+      },
       "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
