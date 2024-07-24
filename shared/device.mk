@@ -83,7 +83,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 ifeq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.adb.secure=0 \
-    ro.debuggable=1
+    ro.debuggable=1 \
+    service.adb.root=0
 
 PRODUCT_PACKAGES += \
     logpersist.start
