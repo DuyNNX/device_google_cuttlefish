@@ -34,6 +34,41 @@
       "parentUuid": "b9c68318_af6f569c",
       "revId": "b111e46abd4c102de79e72a5a38c9504bece2342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2658cd41_914acb59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T02:49:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b111e46abd4c102de79e72a5a38c9504bece2342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37edcca4_0a5d48ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-24T02:49:10Z",
+      "side": 1,
+      "message": "It diverges if the same file has different contents on each side, but a file only present on one side cannot diverge :)",
+      "parentUuid": "8357b2bb_e8ab2e47",
+      "revId": "b111e46abd4c102de79e72a5a38c9504bece2342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
