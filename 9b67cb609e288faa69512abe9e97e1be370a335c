@@ -16,6 +16,24 @@
       "message": "Alternatively, this file and its tests could also be deleted here and removed with from the [import list](https://github.com/google/android-cuttlefish/blob/9bd1aa6dc3ec75cc7a9d1107038fa8ea28782760/tools/minimerge/cuttlefish_args.txt#L58), because this code has no callers in AOSP.",
       "revId": "9b67cb609e288faa69512abe9e97e1be370a335c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3baca063_de18dace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-07-24T01:29:19Z",
+      "side": 1,
+      "message": "Since `unique_resource_allocator` and its related files are only used by GitHub side, it looks like good idea to remove from AOSP and manage it only at GibHub side. I\u0027ll abandon this CL and upload another CL for that. Thanks!",
+      "parentUuid": "da90b7f9_7434606f",
+      "revId": "9b67cb609e288faa69512abe9e97e1be370a335c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
