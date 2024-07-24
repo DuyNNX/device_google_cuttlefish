@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0634a5c0_f40f1ebe",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-24T18:14:21Z",
+      "side": 1,
+      "message": "NIT: `override` keyword to enforce the base destructor is actually `virtual`.",
+      "revId": "a627aac9a2b5ab339354e2b4c9d66ba64922ac81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9e367e_adc0913a",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-24T18:14:21Z",
+      "side": 1,
+      "message": "NIT:  I feel like this comment is also relevant in the new SandboxedProcess::SandboxedProcess(...)` constructor and `SandboxedProcess::WaitForExit` method to explain the purpose of the `waiter_thread_`.  \n\nI am somewhat concerned about the future accuracy(or inaccuracy) of the couple of large comment blocks in this code.  They are useful context for understanding multiple portions of the sandbox code right now.  I am not advocating for getting rid of them because they help, but I wonder if there is any way to help make the relevant code more obvious or if there could/should be some low-level design for the sandbox manager.\n\nHappy to chat and help brainstorm about this, but I also understand if the plan is to get this working and leave it alone.  Unsure how many future plans there are related to these sandboxes.",
+      "revId": "a627aac9a2b5ab339354e2b4c9d66ba64922ac81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5eabb78_77937d97",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-07-24T18:14:21Z",
+      "side": 1,
+      "message": "This base method is missing the `\u003d 0`.",
+      "revId": "a627aac9a2b5ab339354e2b4c9d66ba64922ac81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
