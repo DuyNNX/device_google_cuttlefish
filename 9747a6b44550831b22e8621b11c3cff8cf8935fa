@@ -1,0 +1,364 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53068723_21fab847",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-24T18:10:01Z",
+      "side": 1,
+      "message": "nit: an `std::deque` is a better choice for this container: it can have better performance as it\u0027s based on arrays and more clearly indicates a queue is being used. Alternatively, if you want to use DFS it could be an `std::stack`.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f10c833a_a838adc6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cdeque\u003e\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  std::deque\u003cpid_t\u003e unexamined_processes \u003d {pid_};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2323fad5_23da7708",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-24T18:10:01Z",
+      "side": 1,
+      "message": "This is actually doing breath-first search because `unexamined_processes` is using FIFO (`push_back` + `pop_front`).",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45900e3c_9da8b5a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  // Breadth-first search on child processes\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb76c50_4ca112a8",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-24T18:10:01Z",
+      "side": 1,
+      "message": "nit: This check could be removed if `unexamined_processes` is initialized with the children of `pid_` instead of `pid_` itself. Doing this should be a lot easier after encapsulating the children-finding-code in a function as I mentioned in another comment.",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "effe498d_76e9e320",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cqueue\u003e\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  std::queue\u003cpid_t\u003e unexamined_processes;\n  std::string children_file \u003d absl::StrFormat(\"/proc/%d/task/%d/children\", pid_,\n                                              pid_);\n  std::ifstream children_stream(children_file);\n  if (!children_stream) {\n    return absl::InternalError(\n        absl::StrCat(\"failed to read children file \", children_file));\n  }\n\n  std::string children_str;\n  std::getline(children_stream, children_str);\n  for (std::string_view child_str : absl::StrSplit(children_str, \" \")) {\n    if (child_str.empty()) {\n      continue;\n    }\n    int child_pid;\n    if (!absl::SimpleAtoi(child_str, \u0026child_pid)) {\n      std::string error \u003d absl::StrFormat(\"\u0027%s\u0027 is not an int\", child_str);\n      return absl::InternalError(error);\n    }\n    unexamined_processes.push(child_pid);\n  }\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "    absl::StatusOr\u003cstd::unique_ptr\u003cPidFd\u003e\u003e child_pidfd \u003d Create(pid);\n    if (!child_pidfd.ok()) {\n      return child_pidfd.status();\n    }\n    // Unconditionally pause the child so it cannot spawn more children or\n    // reap its own children while this code builds the hierarchy.\n    if (syscall(SYS_pidfd_send_signal, (*child_pidfd)-\u003eGet(), SIGSTOP,\n                nullptr, 0) \u003c 0) {\n      return absl::ErrnoToStatus(errno, \"pidfd_send_signal failed\");\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "    stopped_children.emplace_back(std::move(*child_pidfd));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e911f30_399e5eed",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-24T18:10:01Z",
+      "side": 1,
+      "message": "Would it make sense to continue reaping other processes when this happens? One scenario I can think of is a process exiting/crashing between storing its pid in the container and this code.\n\nThe same comment applies to many `return` statements below.",
+      "fixSuggestions": [
+        {
+          "fixId": "5aedcf7a_2377f50b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "        LOG(ERROR) \u003c\u003c \"Failed to create pidfd for \" \u003c\u003c pid \u003c\u003c \": \"\n                   \u003c\u003c child_pidfd.status();\n        continue;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9525d4_6df06b77",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-24T18:10:01Z",
+      "side": 1,
+      "message": "nit: encapsulate this into a function that sends a signal to the process and reuse it when killing the process later.",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "665d684e_2a377a67",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "absl::Status PidFd::SendSignal(int signal) {\n  if (syscall(SYS_pidfd_send_signal, fd_.Get(), signal, nullptr, 0) \u003c 0) {\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "  return absl::OkStatus();\n}\n\nabsl::Status PidFd::HaltHierarchy() {\n  absl::Status halt_self \u003d SendSignal(SIGSTOP);\n  if (!halt_self.ok()) {\n    return halt_self;\n  }\n\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\n  absl::Status kill_self \u003d SendSignal(SIGKILL);\n  if (!kill_self.ok()) {\n    return kill_self;\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "      absl::Status halt_child \u003d (*child_pidfd)-\u003eSendSignal(SIGSTOP);\n      if (!halt_child.ok()) {\n        return halt_child;\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "    absl::Status kill_child \u003d child-\u003eSendSignal(SIGKILL);\n    if (!kill_child.ok()) {\n      return kill_child;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e4999f_26442118",
+        "filename": "host/commands/process_sandboxer/pidfd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-24T18:10:01Z",
+      "side": 1,
+      "message": "nit: encapsulating this code in a function that returns the list of child pids would make it easier to read.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2eb1869_fc0f8b44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\nabsl::StatusOr\u003cstd::list\u003cpid_t\u003e\u003e PidFd::Children(pid_t pid) {\n  std::list\u003cpid_t\u003e children;\n  std::string task_dir \u003d absl::StrFormat(\"/proc/%d/task\", pid);\n  std::unique_ptr\u003cDIR, int (*)(DIR*)\u003e dir(opendir(task_dir.c_str()),\n                                          closedir);\n  if (dir.get() \u003d\u003d nullptr) {\n    return absl::ErrnoToStatus(errno, \"`opendir` failed\");\n  }\n  while (dirent* ent \u003d readdir(dir.get())) {\n    // `d_name` is guaranteed to be null terminated\n    std::string_view name{ent-\u003ed_name};\n    if (name \u003d\u003d \".\" || name \u003d\u003d \"..\") {\n      continue;\n    }\n    std::string children_file \u003d\n        absl::StrFormat(\"/proc/%d/task/%s/children\", pid, name);\n    std::ifstream children_stream(children_file);\n    if (!children_stream) {\n      return absl::InternalError(\n          absl::StrCat(\"failed to read children file \", children_file));\n    }\n\n    std::string children_str;\n    std::getline(children_stream, children_str);\n    for (std::string_view child_str : absl::StrSplit(children_str, \" \")) {\n      if (child_str.empty()) {\n        continue;\n      }\n      int child_pid;\n      if (!absl::SimpleAtoi(child_str, \u0026child_pid)) {\n        std::string error \u003d absl::StrFormat(\"\u0027%s\u0027 is not an int\", child_str);\n        return absl::InternalError(error);\n      }\n      children.push_back(child_pid);\n    }\n  }\n  return children;\n}\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "    absl::StatusOr\u003cstd::list\u003cpid_t\u003e\u003e children \u003d Children(pid);\n    if (!children.ok()) {\n      return children.status();\n"
+            },
+            {
+              "path": "host/commands/process_sandboxer/pidfd.cpp",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "    for (pid_t child_pid : *children) {\n      unexamined_processes.push_back(child_pid);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9747a6b44550831b22e8621b11c3cff8cf8935fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
