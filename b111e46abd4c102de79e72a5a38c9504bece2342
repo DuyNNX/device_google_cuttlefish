@@ -16,6 +16,24 @@
       "message": "Is it the recommended action for managing cvd related code between github and AOSP? Naively I thought applying same code into AOSP as Github did. But this kind of action can make our code diverged. HDYT?",
       "revId": "b111e46abd4c102de79e72a5a38c9504bece2342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8357b2bb_e8ab2e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-07-24T02:16:09Z",
+      "side": 1,
+      "message": "Discussed offline, this CL is for making files managed only at GibHub side.\n\nSo also uploaded CL for stop merging these files from AOSP to GitHub\n\nhttps://github.com/google/android-cuttlefish/pull/631",
+      "parentUuid": "b9c68318_af6f569c",
+      "revId": "b111e46abd4c102de79e72a5a38c9504bece2342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
