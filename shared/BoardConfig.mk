@@ -355,6 +355,8 @@ ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
   BOARD_KERNEL_CMDLINE += kunit.enable=1
 endif
 
+BOARD_KERNEL_CMDLINE += nopat
+
 BOARD_BOOTCONFIG += androidboot.hardware=cutf_cvm
 
 # TODO(b/182417593): vsock transport is a module on some kernels and builtin

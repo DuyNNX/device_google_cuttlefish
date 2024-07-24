@@ -122,6 +122,8 @@ BOARD_KERNEL_CMDLINE += cma=0
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/etc/
 BOARD_KERNEL_CMDLINE += loop.max_part=7
 BOARD_KERNEL_CMDLINE += init=/init
+BOARD_KERNEL_CMDLINE += nopat
+
 BOARD_BOOTCONFIG += androidboot.hardware=$(LOCAL_ANDROIDBOOT_HARDWARE)
 BOARD_BOOTCONFIG += \
     androidboot.init_rc=$(LOCAL_ANDROIDBOOT_INIT_RC)
