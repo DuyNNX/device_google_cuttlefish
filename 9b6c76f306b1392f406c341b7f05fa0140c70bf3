@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e145925_8eb6127a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-07-25T04:38:55Z",
+      "side": 1,
+      "message": "Somehow Lint doesn\u0027t give Exempt +1. Can I get +2?",
+      "revId": "9b6c76f306b1392f406c341b7f05fa0140c70bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
