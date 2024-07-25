@@ -46,6 +46,30 @@
       },
       "revId": "a66773ae1eef800bf77a30416c5a993acdca8574",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbb2ac4_e45c950c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-07-25T01:38:25Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "c57c800c_92ccb294",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "a66773ae1eef800bf77a30416c5a993acdca8574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
