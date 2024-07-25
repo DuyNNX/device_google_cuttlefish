@@ -86,6 +86,8 @@ struct AngleFeatures {
   // b/264575911: Nvidia seems to have issues with YUV samplers with
   // 'lowp' and 'mediump' precision qualifiers.
   bool ignore_precision_qualifiers = false;
+
+  bool prefer_host_cached_for_non_static_buffer_usage = true;
 };
 
 std::ostream& operator<<(std::ostream& stream, const AngleFeatures& features) {
@@ -113,6 +115,7 @@ Result<AngleFeatures> GetNeededAngleFeaturesBasedOnQuirks(
             .has_issue_with_precision_qualifiers_on_yuv_samplers()) {
       features.ignore_precision_qualifiers = true;
     }
+    features.prefer_host_cached_for_non_static_buffer_usage = true;
   }
   return features;
 }
@@ -171,6 +174,9 @@ Result<AngleFeatureOverrides> GetNeededAngleFeatures(
   }
   if (features.ignore_precision_qualifiers) {
     disable_feature_strings.push_back("enablePrecisionQualifiers");
+  }
+  if (features.prefer_host_cached_for_non_static_buffer_usage) {
+    enable_feature_strings.push_back("preferHostCachedForNonStaticBufferUsage");
   }
 
   return AngleFeatureOverrides{
