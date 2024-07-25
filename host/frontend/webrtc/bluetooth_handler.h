@@ -19,6 +19,7 @@
 #include <memory>
 #include <thread>
 
+#include "common/libs/fs/shared_event_fd.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 
@@ -40,7 +41,7 @@ struct BluetoothHandler {
   void ReadLoop();
 
   SharedFD rootcanal_socket_;
-  SharedFD shutdown_;
+  SharedEventFd shutdown_;
   SharedFDSet read_set_;
   std::thread read_thread_;
 };

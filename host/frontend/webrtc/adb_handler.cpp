@@ -20,6 +20,8 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_event_fd.h"
+
 using namespace android;
 
 namespace cuttlefish {
@@ -59,12 +61,10 @@ AdbHandler::AdbHandler(
     std::function<void(const uint8_t *, size_t)> send_to_client)
     : send_to_client_(send_to_client),
       adb_socket_(SetupAdbSocket(adb_host_and_port)),
-      shutdown_(SharedFD::Event(0,0))
-{
-    std::thread loop([this]() { ReadLoop(); });
-    read_thread_.swap(loop);
+      shutdown_(SharedEventFd::Create()) {
+  std::thread loop([this]() { ReadLoop(); });
+  read_thread_.swap(loop);
 }
-
 
 AdbHandler::~AdbHandler() {
     // Send a message to the looper to shut down.

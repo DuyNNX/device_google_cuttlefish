@@ -420,13 +420,6 @@ bool SharedFD::Pipe(SharedFD* fd0, SharedFD* fd1) {
   return false;
 }
 
-#ifdef __linux__
-SharedFD SharedFD::Event(int initval, int flags) {
-  int fd = eventfd(initval, flags);
-  return std::shared_ptr<FileInstance>(new FileInstance(fd, errno));
-}
-#endif
-
 SharedFD SharedFD::MemfdCreate(const std::string& name, unsigned int flags) {
   int fd = memfd_create_wrapper(name.c_str(), flags);
   int error_num = errno;
@@ -926,14 +919,6 @@ ssize_t FileInstance::Read(void* buf, size_t count) {
   return TEMP_FAILURE_RETRY(read(fd_, buf, count));
 }
 
-#ifdef __linux__
-int FileInstance::EventfdRead(eventfd_t* value) {
-  LocalErrno record_errno(errno_);
-
-  return eventfd_read(fd_, value);
-}
-#endif
-
 ssize_t FileInstance::Send(const void* buf, size_t len, int flags) {
   LocalErrno record_errno(errno_);
 
@@ -1019,14 +1004,6 @@ ssize_t FileInstance::Write(const void* buf, size_t count) {
 
   return TEMP_FAILURE_RETRY(write(fd_, buf, count));
 }
-
-#ifdef __linux__
-int FileInstance::EventfdWrite(eventfd_t value) {
-  LocalErrno record_errno(errno_);
-
-  return eventfd_write(fd_, value);
-}
-#endif
 
 bool FileInstance::IsATTY() {
   LocalErrno record_errno(errno_);

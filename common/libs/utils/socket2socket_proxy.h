@@ -20,6 +20,7 @@
 #include <memory>
 #include <thread>
 
+#include "common/libs/fs/shared_event_fd.h"
 #include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
@@ -31,7 +32,7 @@ class ProxyServer {
   ~ProxyServer();
 
  private:
-  SharedFD stop_fd_;
+  SharedEventFd stop_fd_;
   std::thread server_;
 };
 

@@ -31,13 +31,14 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_event_fd.h"
+
 namespace cuttlefish {
 namespace {
 
 class ProxyPair {
  public:
-  ProxyPair()
-      : stop_fd_(SharedFD::Event()) {
+  ProxyPair() : stop_fd_(SharedEventFd::Create()) {
     if (!stop_fd_->IsOpen()) {
       LOG(FATAL) << "Failed to open eventfd: " << stop_fd_->StrError();
       return;
@@ -102,7 +103,7 @@ class ProxyPair {
   }
 
   bool started_;
-  SharedFD stop_fd_;
+  SharedEventFd stop_fd_;
   std::atomic<bool> c2t_running_;
   std::atomic<bool> t2c_running_;
   std::thread c2t_;
@@ -111,8 +112,9 @@ class ProxyPair {
 
 }  // namespace
 
-ProxyServer::ProxyServer(SharedFD server, std::function<SharedFD()> clients_factory)
-    : stop_fd_(SharedFD::Event()) {
+ProxyServer::ProxyServer(SharedFD server,
+                         std::function<SharedFD()> clients_factory)
+    : stop_fd_(SharedEventFd::Create()) {
   if (!stop_fd_->IsOpen()) {
     LOG(FATAL) << "Failed to open eventfd: " << stop_fd_->StrError();
     return;
