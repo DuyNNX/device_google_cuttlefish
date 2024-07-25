@@ -21,7 +21,6 @@
 
 #ifdef __linux__
 #include <sys/epoll.h>
-#include <sys/eventfd.h>
 #endif
 #include <sys/inotify.h>
 #include <sys/ioctl.h>
@@ -126,8 +125,6 @@ struct VsockCid;
  * reported with a new, closed FileInstance with the errno set.
  */
 class SharedFD {
-  // Give WeakFD access to the underlying shared_ptr.
-  friend class WeakFD;
  public:
   inline SharedFD();
   SharedFD(const std::shared_ptr<FileInstance>& in) : value_(in) {}
@@ -149,9 +146,6 @@ class SharedFD {
   static int Fchdir(SharedFD);
   static Result<SharedFD> Fifo(const std::string& pathname, mode_t mode);
   static bool Pipe(SharedFD* fd0, SharedFD* fd1);
-#ifdef __linux__
-  static SharedFD Event(int initval = 0, int flags = 0);
-#endif
   static SharedFD MemfdCreate(const std::string& name, unsigned int flags = 0);
   static SharedFD MemfdCreateWithData(const std::string& name, const std::string& data, unsigned int flags = 0);
   static SharedFD Mkstemp(std::string* path);
@@ -218,6 +212,9 @@ class SharedFD {
   FileInstance& operator*() { return *value_; }
 
  private:
+  friend class SharedEventFd;  // Privileged subclass.
+  friend class WeakFD;  // Give WeakFD access to the underlying shared_ptr.
+
   static SharedFD ErrorFD(int error);
 
   std::shared_ptr<FileInstance> value_;
@@ -285,10 +282,6 @@ class ScopedMMap {
  * that has access. We may eventually have ScopedFD and WeakFD.
  */
 class FileInstance {
-  // Give SharedFD access to the aliasing constructor.
-  friend class SharedFD;
-  friend class Epoll;
-
  public:
   virtual ~FileInstance() { Close(); }
 
@@ -351,9 +344,6 @@ class FileInstance {
   ssize_t Recv(void* buf, size_t len, int flags);
   ssize_t RecvMsg(struct msghdr* msg, int flags);
   ssize_t Read(void* buf, size_t count);
-#ifdef __linux__
-  int EventfdRead(eventfd_t* value);
-#endif
   ssize_t Send(const void* buf, size_t len, int flags);
   ssize_t SendMsg(const struct msghdr* msg, int flags);
 
@@ -384,9 +374,6 @@ class FileInstance {
    *
    */
   ssize_t Write(const void* buf, size_t count);
-#ifdef __linux__
-  int EventfdWrite(eventfd_t value);
-#endif
   bool IsATTY();
 
   int Futimens(const struct timespec times[2]);
@@ -400,6 +387,10 @@ class FileInstance {
   void InotifyRmWatch(int watch);
 
  private:
+  friend class Epoll;
+  friend class EventFileInstance;  // Privileged subclass.
+  friend class SharedFD;  // Give SharedFD access to the aliasing constructor.
+
   FileInstance(int fd, int in_errno);
   FileInstance* Accept(struct sockaddr* addr, socklen_t* addrlen) const;
 

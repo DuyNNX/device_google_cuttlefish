@@ -18,6 +18,7 @@
 
 #include <android-base/logging.h>
 
+#include <common/libs/fs/shared_event_fd.h>
 #include <common/libs/fs/shared_select.h>
 #include <host/commands/kernel_log_monitor/kernel_log_server.h>
 #include <host/commands/kernel_log_monitor/utils.h>
@@ -27,10 +28,9 @@ using namespace android;
 
 namespace cuttlefish {
 
-KernelLogEventsHandler::KernelLogEventsHandler(
-    SharedFD kernel_log_fd)
+KernelLogEventsHandler::KernelLogEventsHandler(SharedFD kernel_log_fd)
     : kernel_log_fd_(kernel_log_fd),
-      eventfd_(SharedFD::Event()),
+      eventfd_(SharedEventFd::Create()),
       running_(true),
       read_thread_([this]() { ReadLoop(); }) {}
 

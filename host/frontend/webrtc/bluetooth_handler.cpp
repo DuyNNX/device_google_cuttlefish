@@ -20,6 +20,8 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_event_fd.h"
+
 using namespace android;
 
 namespace cuttlefish {
@@ -31,7 +33,7 @@ BluetoothHandler::BluetoothHandler(
     : send_to_client_(send_to_client),
       rootcanal_socket_(
           SharedFD::SocketLocalClient(rootCanalTestPort, SOCK_STREAM)),
-      shutdown_(SharedFD::Event(0, 0)) {
+      shutdown_(SharedEventFd::Create()) {
   std::thread loop([this]() { ReadLoop(); });
   read_thread_.swap(loop);
 }

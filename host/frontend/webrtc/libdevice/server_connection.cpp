@@ -18,6 +18,7 @@
 #include <android-base/logging.h>
 #include <libwebsockets.h>
 
+#include "common/libs/fs/shared_event_fd.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
@@ -45,7 +46,7 @@ class UnixServerConnection : public ServerConnection {
   std::weak_ptr<ServerConnectionObserver> observer_;
   // The event fd must be declared before the thread to ensure it's initialized
   // before the thread starts and is safe to be accessed from it.
-  SharedFD thread_notifier_;
+  SharedEventFd thread_notifier_;
   std::atomic_bool running_ = false;
   std::thread thread_;
 };
@@ -205,7 +206,7 @@ void UnixServerConnection::Connect() {
     }
     return;
   }
-  thread_notifier_ = SharedFD::Event();
+  thread_notifier_ = SharedEventFd::Create();
   if (!thread_notifier_->IsOpen()) {
     LOG(ERROR) << "Failed to create eventfd for background thread: "
                << thread_notifier_->StrError();

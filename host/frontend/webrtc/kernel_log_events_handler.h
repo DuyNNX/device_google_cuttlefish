@@ -25,6 +25,7 @@
 
 #include <json/json.h>
 
+#include "common/libs/fs/shared_event_fd.h"
 #include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
@@ -42,7 +43,7 @@ struct KernelLogEventsHandler {
   void DeliverEvent(const Json::Value& event);
 
   SharedFD kernel_log_fd_;
-  SharedFD eventfd_;
+  SharedEventFd eventfd_;
   std::atomic<bool> running_;
   std::thread read_thread_;
   std::map<int, std::function<void(const Json::Value&)>> subscribers_;
