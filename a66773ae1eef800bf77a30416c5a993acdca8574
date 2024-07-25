@@ -22,6 +22,30 @@
       },
       "revId": "a66773ae1eef800bf77a30416c5a993acdca8574",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57c800c_92ccb294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-07-25T01:34:23Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve test this code without config.json and it worked as before.",
+      "parentUuid": "c6e6618f_d8ea0fa6",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "a66773ae1eef800bf77a30416c5a993acdca8574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
