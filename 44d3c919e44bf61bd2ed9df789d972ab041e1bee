@@ -132,6 +132,29 @@
       "message": "Needs a virtual destructor.",
       "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e96410_dd4b5f25",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-26T01:16:18Z",
+      "side": 1,
+      "message": "Needs a virtual destructor.",
+      "range": {
+        "startLine": 284,
+        "startChar": 6,
+        "endLine": 284,
+        "endChar": 18
+      },
+      "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
