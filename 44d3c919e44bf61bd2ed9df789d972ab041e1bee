@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8562ed5_198e8167",
+        "filename": "common/libs/fs/shared_event_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-26T00:49:56Z",
+      "side": 1,
+      "message": "Publicly inheriting from `FileInstance` means `SharedEventFd` will expose operations that don\u0027t make sense for an eventfd file descriptor, like `listen`. Using private inheritance or composition would allow exposing just the functions that make sense, but that will add some boilerplate.",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "017eeacc_617e1173",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/fs/shared_event_fd.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "class EventFileInstance {\n"
+            },
+            {
+              "path": "common/libs/fs/shared_event_fd.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\n  FileInstance file_instance_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2bbb3a_bf14e880",
+        "filename": "common/libs/fs/shared_event_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-26T00:49:56Z",
+      "side": 1,
+      "message": "Add a `Dup` static function similar to the one in `SharedFD` that returns `SharedEventFd`",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a683d95_cdc980c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/fs/shared_event_fd.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  static SharedEventFd Dup(int fd);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
