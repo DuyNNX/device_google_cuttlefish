@@ -16,8 +16,10 @@
 
 #include <stdio.h>
 #include <fstream>
+#include <future>
 #include <string>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
@@ -25,6 +27,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "ziparchive/zip_writer.h"
@@ -70,6 +73,24 @@ void AddNetsimdLogs(ZipWriter& writer) {
   }
 }
 
+Result<std::string> CreateDeviceBugreport(
+    const CuttlefishConfig::InstanceSpecific& ins) {
+  std::string out_dir = "/tmp/cvd_dbrXXXXXX";
+  CF_EXPECTF(mkdtemp(out_dir.data()) != nullptr, "mkdtemp failed: '{}'",
+             strerror(errno));
+  Command adb_command(HostBinaryPath("adb"));
+  adb_command.SetWorkingDirectory(
+      "/");  // Use a deterministic working directory
+  adb_command.AddParameter("-s").AddParameter(ins.adb_ip_and_port());
+  adb_command.AddParameter("wait-for-device");
+  adb_command.AddParameter("bugreport");
+  adb_command.AddParameter(out_dir);
+  CF_EXPECT_EQ(adb_command.Start().Wait(), 0);
+  auto names = CF_EXPECT(DirectoryContents(out_dir));
+  CF_EXPECT(names.size() == 1, "`adb bugreport` generates a single .zip file");
+  return out_dir + "/" + names[0];
+}
+
 Result<void> CvdHostBugreportMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
@@ -98,6 +119,9 @@ Result<void> CvdHostBugreportMain(int argc, char** argv) {
   save("cuttlefish_config.json");
 
   for (const auto& instance : config->Instances()) {
+    std::future<Result<std::string>> create_br =
+        std::async(std::launch::async,
+                   [&instance] { return CreateDeviceBugreport(instance); });
     auto save = [&writer, instance](const std::string& path) {
       const auto& zip_name = instance.instance_name() + "/" + path;
       const auto& file_name = instance.PerInstancePath(path.c_str());
@@ -142,6 +166,16 @@ Result<void> CvdHostBugreportMain(int argc, char** argv) {
         }
       } else {
         LOG(ERROR) << "Cannot read from recording directory: "
+                   << result.error().Message();
+      }
+    }
+
+    {
+      auto result = create_br.get();
+      if (result.ok()) {
+        SaveFile(writer, cpp_basename(result.value()), result.value());
+      } else {
+        LOG(ERROR) << "Failed to create device bugreport: "
                    << result.error().Message();
       }
     }
