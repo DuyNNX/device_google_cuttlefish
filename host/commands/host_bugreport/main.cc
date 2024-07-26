@@ -15,9 +15,12 @@
  */
 
 #include <stdio.h>
+#include <filesystem>
 #include <fstream>
+#include <future>
 #include <string>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
@@ -25,6 +28,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/subprocess.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "ziparchive/zip_writer.h"
 
@@ -67,6 +71,38 @@ Result<void> AddNetsimdLogs(ZipWriter& writer) {
   return {};
 }
 
+static std::string SubtoolPath(const std::string& subtool_name) {
+  auto my_own_dir = android::base::GetExecutableDirectory();
+  std::stringstream subtool_path_stream;
+  subtool_path_stream << my_own_dir << "/" << subtool_name;
+  auto subtool_path = subtool_path_stream.str();
+  if (my_own_dir.empty() || !FileExists(subtool_path)) {
+    return HostBinaryPath(subtool_name);
+  }
+  return subtool_path;
+}
+
+Result<std::string> CreateDeviceBugreport(
+    const CuttlefishConfig::InstanceSpecific& ins) {
+  std::string out_dir =
+      std::format("/tmp/cvd_device_bugreport_{}-{}_{}", ins.group_id(),
+                  ins.id(), std::to_string((uint64_t)std::time(nullptr)));
+  CF_EXPECTF(mkdir(out_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) == 0,
+             "Failed to create bugreport output directory: '{}'. error: '{}'",
+             out_dir, strerror(errno));
+  Command adb_command(SubtoolPath("adb"));
+  adb_command.SetWorkingDirectory(
+      "/");  // Use a deterministic working directory
+  adb_command.AddParameter("-s").AddParameter(ins.adb_ip_and_port());
+  adb_command.AddParameter("wait-for-device");
+  adb_command.AddParameter("bugreport");
+  adb_command.AddParameter(out_dir);
+  CF_EXPECT_EQ(adb_command.Start().Wait(), 0);
+  auto names = CF_EXPECT(DirectoryContents(out_dir));
+  CF_EXPECT(names.size() == 1, "`adb bugreport` generates a single .zip file");
+  return out_dir + "/" + names[0];
+}
+
 Result<void> CvdHostBugreportMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
@@ -85,6 +121,9 @@ Result<void> CvdHostBugreportMain(int argc, char** argv) {
   save("cuttlefish_config.json");
 
   for (const auto& instance : config->Instances()) {
+    std::future<Result<std::string>> create_br =
+        std::async(std::launch::async,
+                   [&instance] { return CreateDeviceBugreport(instance); });
     auto save = [&writer, instance](const std::string& path) {
       const auto& zip_name = instance.instance_name() + "/" + path;
       const auto& file_name = instance.PerInstancePath(path.c_str());
@@ -116,6 +155,9 @@ Result<void> CvdHostBugreportMain(int argc, char** argv) {
     for (const auto& recording : recordings) {
       save("recording/" + recording);
     }
+
+    std::string path = CF_EXPECT(create_br.get());
+    SaveFile(writer, std::filesystem::path(path).filename(), path);
   }
 
   CF_EXPECT(AddNetsimdLogs(writer));
