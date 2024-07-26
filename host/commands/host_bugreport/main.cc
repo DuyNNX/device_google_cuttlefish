@@ -20,7 +20,6 @@
 #include <future>
 #include <string>
 
-#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
@@ -29,6 +28,7 @@
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/libs/command_util/util.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "ziparchive/zip_writer.h"
 
@@ -69,17 +69,6 @@ Result<void> AddNetsimdLogs(ZipWriter& writer) {
     SaveFile(writer, "netsimd/" + name, dir + "/" + name);
   }
   return {};
-}
-
-static std::string SubtoolPath(const std::string& subtool_name) {
-  auto my_own_dir = android::base::GetExecutableDirectory();
-  std::stringstream subtool_path_stream;
-  subtool_path_stream << my_own_dir << "/" << subtool_name;
-  auto subtool_path = subtool_path_stream.str();
-  if (my_own_dir.empty() || !FileExists(subtool_path)) {
-    return HostBinaryPath(subtool_name);
-  }
-  return subtool_path;
 }
 
 Result<std::string> CreateDeviceBugreport(

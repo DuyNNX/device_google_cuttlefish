@@ -21,9 +21,12 @@
 
 #include <string>
 
+#include <android-base/file.h>
+
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/command_util/runner/defs.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -186,6 +189,17 @@ Result<void> RunLauncherAction(
             "Error reading LauncherResponse");
   CF_EXPECT_EQ((int)response, (int)LauncherResponse::kSuccess);
   return {};
+}
+
+std::string SubtoolPath(const std::string& name) {
+  auto my_own_dir = android::base::GetExecutableDirectory();
+  std::stringstream subtool_path_stream;
+  subtool_path_stream << my_own_dir << "/" << name;
+  auto subtool_path = subtool_path_stream.str();
+  if (my_own_dir.empty() || !FileExists(subtool_path)) {
+    return HostBinaryPath(name);
+  }
+  return subtool_path;
 }
 
 }  // namespace cuttlefish

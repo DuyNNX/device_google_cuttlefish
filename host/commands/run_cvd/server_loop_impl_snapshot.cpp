@@ -50,17 +50,6 @@ ServerLoopImpl::InitializeVmToControlSockPath(
   };
 }
 
-static std::string SubtoolPath(const std::string& subtool_name) {
-  auto my_own_dir = android::base::GetExecutableDirectory();
-  std::stringstream subtool_path_stream;
-  subtool_path_stream << my_own_dir << "/" << subtool_name;
-  auto subtool_path = subtool_path_stream.str();
-  if (my_own_dir.empty() || !FileExists(subtool_path)) {
-    return HostBinaryPath(subtool_name);
-  }
-  return subtool_path;
-}
-
 static std::string GetSocketPath(
     const std::string name,
     std::unordered_map<std::string, std::string>& vm_name_to_control_sock_) {

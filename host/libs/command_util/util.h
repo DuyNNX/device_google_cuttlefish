@@ -54,4 +54,10 @@ Result<void> RunLauncherAction(
     const run_cvd::ExtendedLauncherAction& extended_action,
     std::optional<int> timeout_seconds);
 
+// Returns full path of the passed cvd host binary tool.
+//
+// IMPORTANT! This logic is based on the path of the current executable, hence
+// it should be called from another cvd host binary tool only.
+std::string SubtoolPath(const std::string& name);
+
 }  // namespace cuttlefish

@@ -280,17 +280,6 @@ class CvdBootStateMachine : public SetupFeature, public KernelLogPipeConsumer {
                 << ": " << status.error_message();
             LOG(DEBUG) << "OpenWRT `service network restart` response: "
                        << response.result();
-
-            auto SubtoolPath = [](const std::string& subtool_name) {
-              auto my_own_dir = android::base::GetExecutableDirectory();
-              std::stringstream subtool_path_stream;
-              subtool_path_stream << my_own_dir << "/" << subtool_name;
-              auto subtool_path = subtool_path_stream.str();
-              if (my_own_dir.empty() || !FileExists(subtool_path)) {
-                return HostBinaryPath(subtool_name);
-              }
-              return subtool_path;
-            };
             // Run the in-guest post-restore script.
             Command adb_command(SubtoolPath("adb"));
             // Avoid the adb server being started in the runtime directory and

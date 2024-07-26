@@ -35,6 +35,7 @@
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/start/filesystem_explorer.h"
 #include "host/commands/start/flag_forwarder.h"
+#include "host/libs/command_util/util.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/fetcher_config.h"
 #include "host/libs/config/host_tools_version.h"
@@ -94,17 +95,6 @@ void ShareSchedCore() {
   }
 }
 #endif
-
-std::string SubtoolPath(const std::string& subtool_base) {
-  auto my_own_dir = android::base::GetExecutableDirectory();
-  std::stringstream subtool_path_stream;
-  subtool_path_stream << my_own_dir << "/" << subtool_base;
-  auto subtool_path = subtool_path_stream.str();
-  if (my_own_dir.empty() || !FileExists(subtool_path)) {
-    return HostBinaryPath(subtool_base);
-  }
-  return subtool_path;
-}
 
 std::string kAssemblerBin = SubtoolPath("assemble_cvd");
 std::string kRunnerBin = SubtoolPath("run_cvd");
