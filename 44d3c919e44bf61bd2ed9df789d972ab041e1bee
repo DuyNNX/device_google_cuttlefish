@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7407c5a3_8090d341",
+        "filename": "common/libs/fs/shared_event_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-26T01:15:34Z",
+      "side": 1,
+      "message": "It\u0027s already true that operations that don\u0027t work for eventfds are exposed, but that surface decreases when more subclasses are extracted.\n\n[`static_pointer_cast`](https://en.cppreference.com/w/cpp/memory/shared_ptr/pointer_cast) which is used on the `shared_ptr`s is only well-formed if the inner types can be [`static_cast`](https://en.cppreference.com/w/cpp/language/static_cast), which is only valid with public inheritance.",
+      "parentUuid": "d8562ed5_198e8167",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd2bbb3a_bf14e880",
         "filename": "common/libs/fs/shared_event_fd.h",
         "patchSetId": 2
@@ -89,6 +113,23 @@
           ]
         }
       ],
+      "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24e7249_62293438",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-26T01:15:34Z",
+      "side": 1,
+      "message": "Needs a virtual destructor.",
       "revId": "44d3c919e44bf61bd2ed9df789d972ab041e1bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
