@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3d10b1_214da532",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-27T01:12:53Z",
+      "side": 1,
+      "message": "This should use `cuttlefish::HostBinaryPath`, which in turn should be implemented as \u003cdirectory_of_current_executable\u003e/\u003ctool\u003e",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "1db8bc9cc7a53b82fa6d856d37b0aff430290315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
