@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969e9bde_a750e205",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-27T01:10:08Z",
+      "side": 1,
+      "message": "This header is disallowed by the style guide: go/cstyle#Disallowed_Stdlib.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "518e9114_cd8115a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "    SaveFile(writer, std::string(std::filesystem::path(path).filename()), path);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818f0f64_28ef97c4",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-27T01:10:08Z",
+      "side": 1,
+      "message": "You can probably do this with [HostBinaryPath](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/config_utils.h;l\u003d51).",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "07b814dc_e8822be6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "  Command adb_command(HostBinaryPath(\"adb\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382c7e7b_42712016",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-27T01:10:08Z",
+      "side": 1,
+      "message": "[cuttlefish::Execute](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d356)",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "656630fe_24b412b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  CF_EXPECT_EQ(Execute(adb_command), 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a742a97c_954221b7",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-27T01:10:08Z",
+      "side": 1,
+      "message": "Even if taking a bugreport fails the log files, tombstones and other artifacts are useful and should be returned. This should be a warning, possibly written a log of this command\u0027s actions that gets also included in the returned bugreport.\n\nThis same issue is present on other lines not introduced by this cl, you don\u0027t have to fix those now, but don\u0027t compound it either.",
+      "range": {
+        "startLine": 159,
+        "startChar": 23,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c855363f_8a7e434f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "    auto path \u003d create_br.get();\n    if (path.ok()) {\n      SaveFile(writer, std::filesystem::path(path.value()).filename(),\n               path.value());\n    } else {\n      LOG(WARNING) \u003c\u003c \"Failed to create device bugreport: \"\n                   \u003c\u003c path.error().Message();\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
