@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7380636d_19ed40a0",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-07-29T23:14:22Z",
+      "side": 1,
+      "message": "Consider using `SharedFD::Mkstemp` instead.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d16b733a_15e0dfa5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  auto log_fd \u003d SharedFD::Mkstemp(\"/tmp/cvd_host_bugreport_{}_{}.log\",\n                                  getpid(), std::to_string(time(nullptr)));\n  android::base::SetLogger(LogToStderrAndFiles({log_fd}));\n"
+            },
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "  SaveFile(writer, \"cvd_host_bugreport.log\", log_fd-\u003epath());\n"
+            },
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "  if (!RemoveFile(log_fd-\u003epath())) {\n    LOG(INFO) \u003c\u003c \"Failed to remove host bug report log file: \"\n              \u003c\u003c log_fd-\u003epath();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ffe9a52781f84b441ff99577adfd4af9d14925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
