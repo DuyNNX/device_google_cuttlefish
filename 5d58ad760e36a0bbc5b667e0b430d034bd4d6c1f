@@ -105,6 +105,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb8cde81_290b0d1b",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-29T21:50:02Z",
+      "side": 1,
+      "message": "Please use either concatenation of `string`s with conversion using `std::to_string`, or pass non-string arguments to `std::format`, which can do the conversion to strings itself.",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86892ff8_50738665",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "      std::format(\"/tmp/cvd_device_bugreport_{}_{}_{}\", ins.group_id(),\n                  ins.id(), (uint64_t)std::time(nullptr));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd624dd_0c591420",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-29T21:50:02Z",
+      "side": 1,
+      "message": "Can this use [`mkdtemp`](https://man7.org/linux/man-pages/man3/mkdtemp.3.html) to have a guaranteed unique directory? It\u0027s fine to include any other information in the input to `mkdtemp` to make the path name more distinguishable for debugging, but it should rely on `mkdtemp` for the uniqueness guarantees, not something like timestamps.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "382c7e7b_42712016",
         "filename": "host/commands/host_bugreport/main.cc",
         "patchSetId": 1
