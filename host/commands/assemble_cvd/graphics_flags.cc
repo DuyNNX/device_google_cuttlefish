@@ -274,7 +274,7 @@ Result<std::string> SelectGpuMode(
       LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
                    "accelerated rendering support, enabling "
                    "--gpu_mode=guest_swiftshader.";
-      return kGpuModeGuestSwiftshader;
+      return kGpuModeGfxstreamGuestAngleHostSwiftShader;
     }
   }
 
