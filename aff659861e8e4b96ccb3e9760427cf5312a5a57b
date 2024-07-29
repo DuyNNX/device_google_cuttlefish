@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3ea731_77e9b56c",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-29T23:55:11Z",
+      "side": 1,
+      "message": "nit: can this report information from `names.error()` like the other `Result` handling code?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "aff659861e8e4b96ccb3e9760427cf5312a5a57b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e8654e_2f2306f3",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-29T23:55:11Z",
+      "side": 1,
+      "message": "Rather than `error().Message()`, can these error reporting pieces use [`error().FormatForEnv(/* color \u003d */ false)`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result.h;l\u003d201;drc\u003de36b3d8b8bd5a3de3109ed73959294a60d08f756)?",
+      "range": {
+        "startLine": 113,
+        "startChar": 36,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "aff659861e8e4b96ccb3e9760427cf5312a5a57b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
