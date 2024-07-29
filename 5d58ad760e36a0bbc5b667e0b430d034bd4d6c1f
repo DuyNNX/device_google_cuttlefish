@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f025f5_d547e383",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-29T23:14:34Z",
+      "side": 1,
+      "message": "Good to know. Removed it.",
+      "parentUuid": "969e9bde_a750e205",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "818f0f64_28ef97c4",
@@ -103,6 +127,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5040c2a4_22f48777",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-29T23:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818f0f64_28ef97c4",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8cde81_290b0d1b",
@@ -144,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "132e7242_32149cc2",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-29T23:14:34Z",
+      "side": 1,
+      "message": "no longer needed after using `mkdtemp` suggestion.",
+      "parentUuid": "eb8cde81_290b0d1b",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bd624dd_0c591420",
@@ -157,6 +229,30 @@
       "writtenOn": "2024-07-29T21:50:02Z",
       "side": 1,
       "message": "Can this use [`mkdtemp`](https://man7.org/linux/man-pages/man3/mkdtemp.3.html) to have a guaranteed unique directory? It\u0027s fine to include any other information in the input to `mkdtemp` to make the path name more distinguishable for debugging, but it should rely on `mkdtemp` for the uniqueness guarantees, not something like timestamps.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5ae358_b5aa245d",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-29T23:14:34Z",
+      "side": 1,
+      "message": "Good to know about `mkdtemp`, thanks!",
+      "parentUuid": "7bd624dd_0c591420",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -208,6 +304,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfdfd3f_b1adac88",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-29T23:14:34Z",
+      "side": 1,
+      "message": "With `cuttlefish::Execute` we cannot set the working directory.",
+      "parentUuid": "382c7e7b_42712016",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a742a97c_954221b7",
@@ -245,6 +365,30 @@
           ]
         }
       ],
+      "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9ca57a_16239d31",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-29T23:14:34Z",
+      "side": 1,
+      "message": "Agree, pushed other commits to the stack to support this behavior.",
+      "parentUuid": "a742a97c_954221b7",
+      "range": {
+        "startLine": 159,
+        "startChar": 23,
+        "endLine": 159,
+        "endChar": 32
+      },
       "revId": "5d58ad760e36a0bbc5b667e0b430d034bd4d6c1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
