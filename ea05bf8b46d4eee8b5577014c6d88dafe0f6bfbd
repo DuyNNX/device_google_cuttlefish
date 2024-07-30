@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc70026c_12dd3c30",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-30T00:33:55Z",
+      "side": 1,
+      "message": "Since this already has `fd`, it could create a `TeeLogger` directly similar to [`assemble_cvd.cc`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d284;drc\u003da44fee955aeb3dc8f4cf3de078ba02c75386c502) rather than re-opening the file.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 66
+      },
+      "revId": "ea05bf8b46d4eee8b5577014c6d88dafe0f6bfbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
