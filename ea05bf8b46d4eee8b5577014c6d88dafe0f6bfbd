@@ -22,6 +22,30 @@
       },
       "revId": "ea05bf8b46d4eee8b5577014c6d88dafe0f6bfbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54f0fbe_c8389f5b",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-07-30T16:01:11Z",
+      "side": 1,
+      "message": "Good to know, thanks! Done.",
+      "parentUuid": "fc70026c_12dd3c30",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 66
+      },
+      "revId": "ea05bf8b46d4eee8b5577014c6d88dafe0f6bfbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
