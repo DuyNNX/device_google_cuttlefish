@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71b7af4_9647de80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-31T19:12:16Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "8ae8af8c87861389526bc307dd758030bab307af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "916cd669_373fc45b",
@@ -48,6 +65,30 @@
           ]
         }
       ],
+      "revId": "8ae8af8c87861389526bc307dd758030bab307af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9c5740_20da7361",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-07-31T19:12:16Z",
+      "side": 1,
+      "message": "No, `CF_EXPECT`/`CF_EXPECTF` are designed to accept both `bool`s and `Result`s, so that the migration to `Result`s can be performed top-down.",
+      "parentUuid": "916cd669_373fc45b",
+      "range": {
+        "startLine": 336,
+        "startChar": 13,
+        "endLine": 336,
+        "endChar": 27
+      },
       "revId": "8ae8af8c87861389526bc307dd758030bab307af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
