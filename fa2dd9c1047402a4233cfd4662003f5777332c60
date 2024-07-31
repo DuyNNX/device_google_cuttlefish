@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "fa2dd9c1047402a4233cfd4662003f5777332c60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72567a62_2e1b51c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2024-07-31T02:34:27Z",
+      "side": 1,
+      "message": "Thanks Eric for the fix!",
+      "revId": "fa2dd9c1047402a4233cfd4662003f5777332c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
