@@ -17,13 +17,13 @@
 <module name="primary" halVersion="7.0">
   <attachedDevices>
     <item>bus0_usage_main</item>
-    <!-- todo: b/377752500 enable complex topoloby once multi audio backend supported on virtual target -->
-    <!--item>bus1_usage_nav_guidance</item>
+    <item>bus1_usage_nav_guidance</item>
     <item>bus2_usage_notification</item>
     <item>bus3_usage_voice</item>
     <item>bus4_usage_assistant</item>
     <item>bus5_usage_system</item>
-    <item>speaker</item>
+    <!-- todo: b/377752500 enable complex topoloby once multi audio backend supported on virtual target -->
+    <!--item>speaker</item>
     <item>3rdPartyVr</item-->
     <item>builtin_mic</item>
     <item>fm_tuner</item>
@@ -41,6 +41,21 @@
            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_IN_STEREO" />
         </mixPort>
         <mixPort name="mixport_bus0_usage_main_output" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus1_usage_nav_guidance_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus2_usage_notification_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus3_usage_voice_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus4_usage_assistant_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus5_usage_system_output" role="source">
             <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
         </mixPort>
         <mixPort name="hfp_tx_mix" role="source">
@@ -67,6 +82,41 @@
                 <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
             </gains>
         </devicePort>
+        <devicePort tagName="bus1_usage_nav_guidance" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+            address="BUS01_NAV_GUIDANCE_CARD_0_DEV_1">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus1_usage_nav_guidance" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus2_usage_notification" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+            address="BUS02_NOTIFICATION_CARD_0_DEV_2">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus2_usage_notification" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus3_usage_voice" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+            address="BUS03_PHONE_CARD_0_DEV_3">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus3_usage_voice" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus4_usage_assistant" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+            address="BUS04_ASSISTANT_CARD_0_DEV_4">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus4_usage_assistant" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus5_usage_system" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+            address="BUS05_SYSTEM_CARD_0_DEV_5">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus5_usage_system" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
         <devicePort tagName="telephony_tx" type="AUDIO_DEVICE_OUT_TELEPHONY_TX" role="sink" address="hfp_client_out">
             <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
             <gains>
@@ -84,7 +134,12 @@
     <routes>
         <route type="mix" sink="primary_input" sources="builtin_mic" />
         <route type="mix" sink="radio_input" sources="fm_tuner" />
-        <route type="mix" sink="bus0_usage_main" sources="mixport_bus0_usage_main_output" />
+        <route type="mix" sink="bus0_usage_main" sources="mixport_bus0_usage_main_output"/>
+        <route type="mix" sink="bus1_usage_nav_guidance" sources="mixport_bus1_usage_nav_guidance_output"/>
+        <route type="mix" sink="bus2_usage_notification" sources="mixport_bus2_usage_notification_output"/>
+        <route type="mix" sink="bus3_usage_voice" sources="mixport_bus3_usage_voice_output"/>
+        <route type="mix" sink="bus4_usage_assistant" sources="mixport_bus4_usage_assistant_output"/>
+        <route type="mix" sink="bus5_usage_system" sources="mixport_bus5_usage_system_output"/>
         <route type="mix" sink="telephony_tx" sources="builtin_mic,hfp_tx_mix" />
         <route type="mix" sink="hfp_rx_mix" sources="telephony_rx" />
     </routes>
