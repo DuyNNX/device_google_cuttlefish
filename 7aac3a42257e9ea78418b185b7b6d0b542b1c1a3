@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c8543e_5241dea6",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-07-31T16:41:52Z",
+      "side": 1,
+      "message": "use `auto` or `auto\u0026\u0026`",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d99d4da_385927e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "  auto\u0026\u0026 avbtool_path \u003d AvbToolBinary();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7aac3a42257e9ea78418b185b7b6d0b542b1c1a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6d3e70_3e297647",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-07-31T16:41:52Z",
+      "side": 1,
+      "message": "`auto` or `auto\u0026\u0026` to automatically follow type on RHS",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70ccecf1_77498cb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "  auto env_path \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7aac3a42257e9ea78418b185b7b6d0b542b1c1a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
