@@ -29,7 +29,7 @@
     <!--  Maximum number of users allowed on the device. -->
     <integer name="config_multiuserMaximumUsers" translatable="false">4</integer>
     <!-- Car uses hardware amplifier for volume. -->
-    <bool name="config_useFixedVolume">true</bool>
+    <bool name="config_useFixedVolume">false</bool>
     <!--
       Handle volume keys directly in CarAudioService without passing them to the foreground app
     -->
