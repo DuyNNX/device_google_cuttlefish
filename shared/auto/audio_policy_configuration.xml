@@ -27,13 +27,28 @@
     <modules>
       <module name="primary" halVersion="2.0">
         <attachedDevices>
-            <item>Speaker</item>
+            <item>CARD_0_DEV_0</item>
+            <item>CARD_0_DEV_1</item>
+            <item>CARD_0_DEV_2</item>
+            <item>CARD_0_DEV_3</item>
             <item>Built-In Mic</item>
             <item>FM Tuner</item>
         </attachedDevices>
-        <defaultOutputDevice>Speaker</defaultOutputDevice>
+        <defaultOutputDevice>CARD_0_DEV_0</defaultOutputDevice>
         <mixPorts>
             <mixPort name="primary output" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                    samplingRates="44100" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+            </mixPort>
+            <mixPort name="primary output 1" role="source">
+                <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                    samplingRates="44100" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+            </mixPort>
+            <mixPort name="primary output 2" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                    samplingRates="44100" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+            </mixPort>
+            <mixPort name="primary output 3" role="source">
                 <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
                     samplingRates="44100" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
             </mixPort>
@@ -47,8 +62,35 @@
             </mixPort>
         </mixPorts>
         <devicePorts>
-            <devicePort tagName="Speaker" role="sink" type="AUDIO_DEVICE_OUT_BUS"
-                address="Speaker">
+            <devicePort tagName="CARD_0_DEV_0" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+                address="CARD_0_DEV_0">
+                <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                    samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                <gains>
+                    <gain name="" mode="AUDIO_GAIN_MODE_JOINT"
+                        minValueMB="-3200" maxValueMB="600" defaultValueMB="0" stepValueMB="100"/>
+                </gains>
+            </devicePort>
+            <devicePort tagName="CARD_0_DEV_1" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+                address="CARD_0_DEV_1">
+                <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                    samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                <gains>
+                    <gain name="" mode="AUDIO_GAIN_MODE_JOINT"
+                        minValueMB="-3200" maxValueMB="600" defaultValueMB="0" stepValueMB="100"/>
+                </gains>
+            </devicePort>
+            <devicePort tagName="CARD_0_DEV_2" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+                address="CARD_0_DEV_2">
+                <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                    samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                <gains>
+                    <gain name="" mode="AUDIO_GAIN_MODE_JOINT"
+                        minValueMB="-3200" maxValueMB="600" defaultValueMB="0" stepValueMB="100"/>
+                </gains>
+            </devicePort>
+            <devicePort tagName="CARD_0_DEV_3" role="sink" type="AUDIO_DEVICE_OUT_BUS"
+                address="CARD_0_DEV_3">
                 <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
                     samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
                 <gains>
@@ -65,14 +107,20 @@
                 <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
                     samplingRates="48000" channelMasks="AUDIO_CHANNEL_IN_STEREO"/>
                 <gains>
-                    <gain name="" mode="AUDIO_GAIN_MODE_JOINT"
+                    <gain name="true" mode="AUDIO_GAIN_MODE_JOINT"
                         minValueMB="-3200" maxValueMB="600" defaultValueMB="0" stepValueMB="100"/>
                 </gains>
             </devicePort>
         </devicePorts>
         <routes>
-            <route type="mix" sink="Speaker"
+            <route type="mix" sink="CARD_0_DEV_0"
                 sources="primary output"/>
+            <route type="mix" sink="CARD_0_DEV_1"
+                sources="primary output 1"/>
+            <route type="mix" sink="CARD_0_DEV_2"
+                sources="primary output 2"/>
+            <route type="mix" sink="CARD_0_DEV_3"
+                sources="primary output 3"/>
             <route type="mix" sink="primary input"
                 sources="Built-In Mic"/>
             <route type="mix" sink="mixport_tuner0"
