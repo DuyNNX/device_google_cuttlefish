@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916cd669_373fc45b",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-07-31T14:49:59Z",
+      "side": 1,
+      "message": "Will the areas where this function is called have to be updated? https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/disk/kernel_ramdisk_repacker.cpp;l\u003d37",
+      "range": {
+        "startLine": 336,
+        "startChar": 13,
+        "endLine": 336,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b166ffeb_2e3a2f75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+              "range": {
+                "startLine": 336,
+                "startChar": 0,
+                "endLine": 337,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cvoid\u003e BuildDlkmImage(const std::string\u0026 src_dir,\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 342,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8ae8af8c87861389526bc307dd758030bab307af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
