@@ -54,6 +54,8 @@ class ConnectionObserver {
   virtual Result<void> OnKeyboardEvent(uint16_t keycode, bool down) = 0;
 
   virtual Result<void> OnWheelEvent(int pixels) = 0;
+  virtual Result<void> OnMouseMoveEvent(int relx, int rely) = 0;
+  virtual Result<void> OnMouseButtonEvent(int button, bool is_down) = 0;
 
   virtual void OnAdbChannelOpen(
       std::function<bool(const uint8_t*, size_t)> adb_message_sender) = 0;

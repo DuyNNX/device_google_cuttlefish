@@ -215,6 +215,7 @@ struct InputDevices {
   std::map<std::string, TouchDevice> multitouch_devices;
   std::map<std::string, TouchDevice> touch_devices;
 
+  std::unique_ptr<InputSocket> mouse;
   std::unique_ptr<InputSocket> keyboard;
   std::unique_ptr<InputSocket> switches;
   std::unique_ptr<InputSocket> rotary;
@@ -233,6 +234,8 @@ class InputSocketsEventSink : public InputConnector::EventSink {
                                    const std::vector<MultitouchSlot>& slots,
                                    bool down) override;
   Result<void> SendKeyboardEvent(uint16_t code, bool down) override;
+  Result<void> SendMouseMoveEvent(int relx, int rely) override;
+  Result<void> SendMouseButtonEvent(int code, bool down) override;
   Result<void> SendRotaryEvent(int pixels) override;
   Result<void> SendSwitchesEvent(uint16_t code, bool state) override;
 
@@ -340,6 +343,45 @@ Result<void> InputSocketsEventSink::SendKeyboardEvent(uint16_t code,
   return {};
 }
 
+Result<void> InputSocketsEventSink::SendMouseMoveEvent(int relx, int rely) {
+  CF_EXPECT(input_devices_.mouse != nullptr, "No mouse device setup");
+  auto buffer = CreateBuffer(input_devices_.event_type, 2);
+  CF_EXPECT(buffer != nullptr, "Failed to allocate input events buffer");
+  if (relx) {
+    buffer->AddEvent(EV_REL, REL_X, relx);
+  }
+  if (rely) {
+    buffer->AddEvent(EV_REL, REL_Y, rely);
+  }
+  buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
+  input_devices_.mouse->WriteEvents(std::move(buffer));
+  return {};
+}
+
+Result<void> InputSocketsEventSink::SendMouseButtonEvent(
+    int button, bool down) {
+  CF_EXPECT(input_devices_.mouse != nullptr, "No mouse device setup");
+  auto buffer = CreateBuffer(input_devices_.event_type, 2);
+  CF_EXPECT(buffer != nullptr, "Failed to allocate input events buffer");
+
+  int event_code;
+
+  // Javascript mouse button codes:
+  // https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button#value
+  switch (button) {
+    case 0: event_code = BTN_LEFT; break;
+    case 1: event_code = BTN_MIDDLE; break;
+    case 2: event_code = BTN_RIGHT; break;
+    case 3: event_code = BTN_BACK; break;
+    case 4: event_code = BTN_FORWARD; break;
+    default: return CF_ERR("unknown Javascript mouse button code: ") << button;
+  }
+  buffer->AddEvent(EV_KEY, event_code, down ? 1 : 0);
+  buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
+
+  return input_devices_.mouse->WriteEvents(std::move(buffer));
+}
+
 Result<void> InputSocketsEventSink::SendRotaryEvent(int pixels) {
   CF_EXPECT(input_devices_.rotary != nullptr, "No rotary device setup");
   auto buffer = CreateBuffer(input_devices_.event_type, 2);
@@ -412,6 +454,11 @@ void InputSocketsConnectorBuilder::WithTouchDevice(
 void InputSocketsConnectorBuilder::WithKeyboard(SharedFD server) {
   CHECK(!connector_->devices_.keyboard) << "Keyboard already specified";
   connector_->devices_.keyboard.reset(new InputSocket(server));
+}
+
+void InputSocketsConnectorBuilder::WithMouse(SharedFD server) {
+  CHECK(!connector_->devices_.mouse) << "Mouse already specified";
+  connector_->devices_.mouse.reset(new InputSocket(server));
 }
 
 void InputSocketsConnectorBuilder::WithSwitches(SharedFD server) {

@@ -143,6 +143,7 @@ class DeviceControlApp {
   #deviceCount = 0;
   #micActive = false;
   #adbConnected = false;
+  #mouseLockBtn = null;
 
   constructor(deviceConnection, parentController) {
     this.#deviceConnection = deviceConnection;
@@ -174,6 +175,8 @@ class DeviceControlApp {
     audioElm.onplay = () => audioPlaybackCtrl.Set(true);
     audioElm.onpause = () => audioPlaybackCtrl.Set(false);
 
+    this.#mouseLockBtn = document.getElementById('mouse-lock-button');
+
     // Enable non-ADB buttons, these buttons use data channels to communicate
     // with the host, so they're ready to go as soon as the webrtc connection is
     // established.
@@ -182,6 +185,30 @@ class DeviceControlApp {
         .forEach(b => b.disabled = false);
 
     this.#showDeviceUI();
+  }
+
+  #onMouseLockButton(evt) {
+    if (!document.pointerLockElement) {
+      if (evt.type == 'mousedown') {
+        this.#mouseLockBtn.requestPointerLock({});
+      }
+
+      return;
+    }
+
+    switch (evt.type) {
+      case 'mousedown':
+        this.#deviceConnection.sendMouseButtonEvent(evt.button, true);
+        break;
+
+      case 'mouseup':
+        this.#deviceConnection.sendMouseButtonEvent(evt.button, false);
+        break;
+
+      case 'mousemove':
+        this.#deviceConnection.sendMouseMoveEvent(evt.movementX, evt.movementY);
+        break;
+    }
   }
 
   #showDeviceUI() {
@@ -212,6 +239,13 @@ class DeviceControlApp {
         evt => this.#onControlPanelButton(evt, 'volumedown'));
     addMouseListeners(
         document.querySelector('#mic_btn'), evt => this.#onMicButton(evt));
+
+    this.#mouseLockBtn.addEventListener(
+        'mousedown', evt => this.#onMouseLockButton(evt));
+    this.#mouseLockBtn.addEventListener(
+        'mouseup', evt => this.#onMouseLockButton(evt));
+    this.#mouseLockBtn.addEventListener(
+        'mousemove', evt => this.#onMouseLockButton(evt));
 
     createModalButton(
         'device-details-button', 'device-details-modal',
@@ -350,8 +384,13 @@ class DeviceControlApp {
           .catch(e => console.error('Unable to get audio stream: ', e));
     }
 
-    // Set up keyboard and wheel capture
-    this.#startKeyboardCapture();
+    // Set up keyboard and wheel capture. We have the mouse lock button also
+    // receive keyboard events, since it will have focus while the mouse is
+    // locked. The alternative workaround is to require the user to click on the
+    // display area after clicking on the capture button, and keep the lock
+    // button toggled on, so future locks only require one click.
+    this.#startKeyboardCapture(document.querySelector('#device-displays'));
+    this.#startKeyboardCapture(this.#mouseLockBtn);
     this.#startWheelCapture();
 
     this.#updateDeviceHardwareDetails(
@@ -976,10 +1015,9 @@ class DeviceControlApp {
     }));
   }
 
-  #startKeyboardCapture() {
-    const deviceArea = document.querySelector('#device-displays');
-    deviceArea.addEventListener('keydown', evt => this.#onKeyEvent(evt));
-    deviceArea.addEventListener('keyup', evt => this.#onKeyEvent(evt));
+  #startKeyboardCapture(el) {
+    el.addEventListener('keydown', evt => this.#onKeyEvent(evt));
+    el.addEventListener('keyup', evt => this.#onKeyEvent(evt));
   }
 
   #onKeyEvent(e) {

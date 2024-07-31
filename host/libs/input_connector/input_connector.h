@@ -45,6 +45,8 @@ class InputConnector {
         const std::string& device_label,
         const std::vector<MultitouchSlot>& slots, bool down) = 0;
     virtual Result<void> SendKeyboardEvent(uint16_t code, bool down) = 0;
+    virtual Result<void> SendMouseMoveEvent(int relx, int rely) = 0;
+    virtual Result<void> SendMouseButtonEvent(int code, bool down) = 0;
     virtual Result<void> SendRotaryEvent(int pixels) = 0;
     virtual Result<void> SendSwitchesEvent(uint16_t code, bool state) = 0;
   };

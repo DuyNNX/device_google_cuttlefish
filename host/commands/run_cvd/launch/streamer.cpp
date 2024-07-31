@@ -111,6 +111,7 @@ class StreamerSockets : public virtual SetupFeature {
         cmd.AppendToLastParameter(",", touch_servers_[i]);
       }
     }
+    cmd.AddParameter("-mouse_fd=", mouse_server_);
     cmd.AddParameter("-rotary_fd=", rotary_server_);
     cmd.AddParameter("-keyboard_fd=", keyboard_server_);
     cmd.AddParameter("-frame_server_fd=", frames_server_);
@@ -149,6 +150,9 @@ class StreamerSockets : public virtual SetupFeature {
     CF_EXPECT(rotary_server_->IsOpen(), rotary_server_->StrError());
     keyboard_server_ = CreateUnixInputServer(instance_.keyboard_socket_path());
     CF_EXPECT(keyboard_server_->IsOpen(), keyboard_server_->StrError());
+
+    mouse_server_ = CreateUnixInputServer(instance_.mouse_socket_path());
+    CF_EXPECT(mouse_server_->IsOpen(), mouse_server_->StrError());
 
     frames_server_ = CreateUnixInputServer(instance_.frames_socket_path());
     CF_EXPECT(frames_server_->IsOpen(), frames_server_->StrError());
@@ -189,6 +193,7 @@ class StreamerSockets : public virtual SetupFeature {
   std::vector<SharedFD> touch_servers_;
   SharedFD rotary_server_;
   SharedFD keyboard_server_;
+  SharedFD mouse_server_;
   SharedFD frames_server_;
   SharedFD audio_server_;
   SharedFD confui_in_fd_;   // host -> guest

@@ -42,6 +42,7 @@ class InputSocketsConnectorBuilder {
   void WithMultitouchDevice(const std::string& device_label, SharedFD server);
   void WithTouchDevice(const std::string& device_label, SharedFD server);
   void WithKeyboard(SharedFD server);
+  void WithMouse(SharedFD server);
   void WithSwitches(SharedFD server);
   void WithRotary(SharedFD server);
   // This object becomes invalid after calling Build(), the rvalue reference

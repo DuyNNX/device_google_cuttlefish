@@ -48,6 +48,8 @@ class HostVirtualInputEventSink : public InputConnector::EventSink {
                                    const std::vector<MultitouchSlot>& slots,
                                    bool down) override;
   Result<void> SendKeyboardEvent(uint16_t code, bool down) override;
+  Result<void> SendMouseMoveEvent(int relx, int rely) override;
+  Result<void> SendMouseButtonEvent(int button, bool is_down) override;
   Result<void> SendRotaryEvent(int pixels) override;
   Result<void> SendSwitchesEvent(uint16_t code, bool state) override;
 
@@ -97,6 +99,25 @@ Result<void> HostVirtualInputEventSink::SendKeyboardEvent(uint16_t code,
     return {};
   }
   ConfUiLog(VERBOSE) << "keyboard event ignored in confirmation UI mode";
+  return {};
+}
+
+Result<void> HostVirtualInputEventSink::SendMouseMoveEvent(int relx, int rely) {
+  if (!host_virtual_input_.IsConfUiActive()) {
+    CF_EXPECT(android_mode_input_->SendMouseMoveEvent(relx, rely));
+    return {};
+  }
+  ConfUiLog(VERBOSE) << "mouse event ignored in confirmation UI mode";
+  return {};
+}
+
+Result<void> HostVirtualInputEventSink::SendMouseButtonEvent(
+    int button, bool down) {
+  if (!host_virtual_input_.IsConfUiActive()) {
+    CF_EXPECT(android_mode_input_->SendMouseButtonEvent(button, down));
+    return {};
+  }
+  ConfUiLog(VERBOSE) << "mouse event ignored in confirmation UI mode";
   return {};
 }
 

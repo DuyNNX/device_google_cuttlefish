@@ -109,6 +109,16 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
     return {};
   }
 
+  Result<void> OnMouseMoveEvent(int relx, int rely) {
+    CF_EXPECT(input_events_sink_->SendMouseMoveEvent(relx, rely));
+    return {};
+  }
+
+  Result<void> OnMouseButtonEvent(int button, bool is_down) {
+    CF_EXPECT(input_events_sink_->SendMouseButtonEvent(button, is_down));
+    return {};
+  }
+
   Result<void> OnSwitchEvent(uint16_t code, bool state) {
     CF_EXPECT(input_events_sink_->SendSwitchesEvent(code, state));
     return {};

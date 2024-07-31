@@ -380,6 +380,7 @@ class CuttlefishConfig {
     std::string rotary_socket_path() const;
     std::string keyboard_socket_path() const;
     std::string switches_socket_path() const;
+    std::string mouse_socket_path() const;
 
     std::string access_kregistry_path() const;
 

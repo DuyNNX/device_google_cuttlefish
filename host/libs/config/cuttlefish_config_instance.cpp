@@ -1849,6 +1849,10 @@ std::string CuttlefishConfig::InstanceSpecific::switches_socket_path() const {
   return PerInstanceInternalUdsPath("switches.sock");
 }
 
+std::string CuttlefishConfig::InstanceSpecific::mouse_socket_path() const {
+  return PerInstanceInternalUdsPath("mouse.sock");
+}
+
 static constexpr char kFrameSockPath[] = "frame_sock_path";
 void CuttlefishConfig::MutableInstanceSpecific::set_frames_socket_path(
     const std::string& frame_socket_path) {

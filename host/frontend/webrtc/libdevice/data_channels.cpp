@@ -97,19 +97,24 @@ class InputChannelHandler : public DataChannelHandler {
                evt.toStyledString());
     auto event_type = evt["type"].asString();
 
-    if (event_type == "mouse") {
+    if (event_type == "mouseMove") {
       CF_EXPECT(ValidateJsonObject(
-          evt, "mouse",
-          {{"down", Json::ValueType::intValue},
-           {"x", Json::ValueType::intValue},
-           {"y", Json::ValueType::intValue},
-           {"display_label", Json::ValueType::stringValue}}));
-      auto label = evt["device_label"].asString();
-      int32_t down = evt["down"].asInt();
-      int32_t x = evt["x"].asInt();
-      int32_t y = evt["y"].asInt();
+          evt, "mouseMove",
+          {{"relx", Json::ValueType::intValue},
+           {"rely", Json::ValueType::intValue}}));
+      int32_t relx = evt["relx"].asInt();
+      int32_t rely = evt["rely"].asInt();
 
-      CF_EXPECT(observer()->OnTouchEvent(label, x, y, down));
+      CF_EXPECT(observer()->OnMouseMoveEvent(relx, rely));
+    } else if (event_type == "mouseButton") {
+      CF_EXPECT(ValidateJsonObject(
+          evt, "mouseButton",
+          {{"button", Json::ValueType::intValue},
+           {"is_down", Json::ValueType::booleanValue}}));
+      int32_t button = evt["button"].asInt();
+      bool is_down = evt["is_down"].asBool();
+
+      CF_EXPECT(observer()->OnMouseButtonEvent(button, is_down));
     } else if (event_type == "multi-touch") {
       CF_EXPECT(
           ValidateJsonObject(evt, "multi-touch",
