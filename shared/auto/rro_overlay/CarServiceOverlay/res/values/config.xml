@@ -39,6 +39,9 @@
           volume or higher than max activation volume respectively. If this is set to false, no
           volume level will be changed during activation.-->
     <bool name="audioUseMinMaxActivationVolume">true</bool>
+    <!--  Configuration to enable usage of core audio volume API, aka using AudioManager's
+      AudioAttributes based volume API. Volume application is delegated to AudioPolicyManager. -->
+    <bool name="audioUseCoreVolume">true</bool>
 
     <!--
     Lists all occupant (= driver + passenger) zones available in the car.
