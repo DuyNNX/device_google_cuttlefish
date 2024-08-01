@@ -26,6 +26,8 @@
     <string-array translatable="false" name="config_ethernet_interfaces">
         <!-- Not metered, trusted, not vpn, vehicle, not vcn managed, restricted -->
         <item>macsec0;11,14,15,27,28;</item>
+        <!-- The following interfaces are used for testing within EthernetManagerTest. -->
+        <item>v4-testtap0;;;</item>
     </string-array>
     <string translatable="false" name="config_ethernet_iface_regex">(eth|macsec)\\d+</string>
 </resources>
