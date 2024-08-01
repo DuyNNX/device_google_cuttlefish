@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b9baed_30d3bf92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-01T22:30:15Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027re interested in preserving this behavior.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10d0bb5_b65f2460",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-01T22:30:15Z",
+      "side": 1,
+      "message": "Rather than introduce a new flag, can this always be the behavior of restoring from a snapshot?\n\nThere is already some code to introduce a marker to make the restore points obvious: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d313;drc\u003da44fee955aeb3dc8f4cf3de078ba02c75386c502",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
