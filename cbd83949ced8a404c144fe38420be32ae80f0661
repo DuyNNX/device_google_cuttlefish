@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae9c841_45e55371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-01T18:03:22Z",
+      "side": 1,
+      "message": "Pointer events are tracked per screen (cuttlefish can have more than one) because each screen is a different touch device, but typically there is only one mouse per cuttlefish device. There is also some code here to transform coordinates in the `\u003cvideo\u003e` element to coordinates in the touchscreen device. In conclusion: `trackPointerEvents` is not the best place to handle mouse events.\n\nI suggest to request the pointer lock from the control pannel button event handler (the one that toggles mouse on or off) and then send the event directly to the device connection, skipping the `SendEventUpdate` function from touch.js. In fact, none of this should be in touch.js, you can put it in app.js if it\u0027s not too much extra code or move it to a new mouse.js file. There must be a way to exit from the pointer lock state, my guess is it would require keyboard intput as anything the mouse does should be sent to the device, whatever that way is there should be a message printed for the user to know how to exit the lock state. IIRC some VMMs use the right CONTROL key for that, but any reasonably uncommon key combination would be OK.",
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c42214f_e1e3bf57",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-01T18:03:22Z",
+      "side": 1,
+      "message": "Don\u0027t reuse the `#onControlPanelButton` function for this, write a new handler for the mouse toggle event. Similar to how `#mic_btn` is handled.",
+      "range": {
+        "startLine": 976,
+        "startChar": 4,
+        "endLine": 981,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64052a17_3e709e35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "    addMouseListeners(\n        document.querySelector(\u0027#mouse_touchpad_btn\u0027),\n        evt \u003d\u003e this.#onMouseTouchpadButton(evt));\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 976,
+                "startChar": 0,
+                "endLine": 982,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 987,
+                "startChar": 0,
+                "endLine": 987,
+                "endChar": 0
+              },
+              "replacement": "\n  #onMouseTouchpadButton(e) {\n    if (e.type \u003d\u003d \u0027mousedown\u0027) {\n      mouseEnabled \u003d !mouseEnabled;\n    }\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2fb7f8_364e0a9c",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-01T18:03:22Z",
+      "side": 1,
+      "message": "I don\u0027t see the corresponding `exitPointerLock` call. How is the pointer released for use with the rest of the UI?",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c8b546f_ed5fcb89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/touch.js",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/touch.js",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "      sendEventUpdate(dc, e.target, [{x, y, id: e.pointerId}], scaleCoordinates, false);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/touch.js",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\n  // Mousedown event when mouse is enabled and no pointer lock will trigger\n  // Pointer Lock.\n  if (mouseEnabled) {\n    touchInputElement.addEventListener(\u0027mousedown\u0027, (e) \u003d\u003e {\n      if (document.pointerLockElement !\u003d e.target) {\n        e.target.requestPointerLock();\n      }\n    });\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a66a886_4f5c6719",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-01T18:03:22Z",
+      "side": 1,
+      "message": "nit: This should be an if-else",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faff3bb6_b7d874e4",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-01T18:03:22Z",
+      "side": 1,
+      "message": "nit: This should be an if-else",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94811d4e_369e1caf",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-01T18:03:22Z",
+      "side": 1,
+      "message": "nit: This should be an if-else",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19316346_f98849c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/touch.js",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/touch.js",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "      // Send relative X/Y if mouse is enabled.\n      sendEventUpdate(dc, e.target, [{x: e.movementX, y: e.movementY, id: e.pointerId}], scaleCoordinates, true);\n    } else {\n      sendEventUpdate(dc, e.target, [{x: e.offsetX, y: e.offsetY, id: e.pointerId}], scaleCoordinates, true);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
