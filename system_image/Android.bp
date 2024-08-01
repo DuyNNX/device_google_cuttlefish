@@ -330,7 +330,6 @@ android_system_image {
         "android.system.suspend-service",
         "android_vintf_compatibility_matrix_device",
         "android_vintf_manifest",
-        "aosp_cf_x86_64_system-init.environ.rc",
         "apexd",
         "appops",
         "approved-ogki-builds.xml", // base_system
@@ -392,13 +391,13 @@ android_system_image {
         "incident-helper-cmd",
         "incident_helper",
         "incidentd",
-        "init_first_stage", // for boot partition
-        // "init.environ.rc", // TODO: move to soong
+        "init.environ.rc-soong",
         "init.usb.configfs.rc",
         "init.usb.rc",
         "init.zygote32.rc",
         "init.zygote64.rc",
         "init.zygote64_32.rc",
+        "init_first_stage", // for boot partition
         "initial-package-stopped-states.xml",
         "input",
         "installd",
@@ -821,10 +820,17 @@ prebuilt_etc {
     no_full_install: true,
 }
 
+<<<<<<< PATCH SET (b42db1 Revert^2 "Remove hard-coded init.environ.rc")
+build_prop {
+    name: "aosp_cf_x86_64_system-build.prop",
+    stem: "build.prop",
+    product_config: ":product_config",
+=======
 prebuilt_root {
     name: "aosp_cf_x86_64_system-init.environ.rc",
     src: "init.environ.rc",
     filename: "init.environ.rc",
     install_in_root: true,
+>>>>>>> BASE      (7526f5 Merge "Add a namespace-only sandbox policy for `tcp_connecto)
     no_full_install: true,
 }
