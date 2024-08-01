@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "114e87fc_3d54b508",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-08-01T22:47:26Z",
+      "side": 1,
+      "message": "For CI, it\u0027s definitely not the desired behavior.\n\nBut for individual cases, it may be intentional to want to revert back to the previous log to avoid noise between runs. If someone is only interested in the latest run without the previous runs, they\u0027d get larger logs with no additional value.\n\nThinking of cases where testing an app might make use of restore instead of wiping data/booting a new VM.",
+      "parentUuid": "d9b9baed_30d3bf92",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f10d0bb5_b65f2460",
         "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-01T22:30:15Z",
       "side": 1,
       "message": "Rather than introduce a new flag, can this always be the behavior of restoring from a snapshot?\n\nThere is already some code to introduce a marker to make the restore points obvious: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d313;drc\u003da44fee955aeb3dc8f4cf3de078ba02c75386c502",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e80b151_4680ce36",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-08-01T22:47:26Z",
+      "side": 1,
+      "message": "Addressed in other comment as to why I think this should be behind a flag.\n\nThe indicator is good, but doesn\u0027t solve the point I\u0027m making in the other comment. Resolving this comment as I think the discussions could be centralized in https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3204821/comment/d9b9baed_30d3bf92/",
+      "parentUuid": "f10d0bb5_b65f2460",
       "range": {
         "startLine": 65,
         "startChar": 0,
