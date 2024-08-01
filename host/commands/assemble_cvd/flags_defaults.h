@@ -206,6 +206,9 @@
 // USB Passhtrough default parameters
 #define CF_DEFAULTS_ENABLE_USB false
 
+// Keep logs on restore
+#define CF_DEFAULTS_KEEP_LOGS_ON_RESTORE false
+
 // Streaming default parameters
 #define CF_DEFAULTS_START_WEBRTC false
 #define CF_DEFAULTS_START_WEBRTC_SIG_SERVER true

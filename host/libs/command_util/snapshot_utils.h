@@ -31,9 +31,9 @@ namespace cuttlefish {
 Result<void> CopyDirectoryRecursively(
     const std::string& src_dir_path, const std::string& dest_dir_path,
     const bool verify_dest_dir_empty = false,
-    std::function<bool(const std::string&)> predicate = [](const std::string&) {
-      return true;
-    });
+    std::function<bool(const std::string&)> predicate =
+        [](const std::string&) { return true; },
+    const bool keep_logs_on_restore = false);
 
 Result<Json::Value> CreateMetaInfo(const CuttlefishConfig& config,
                                    const std::string& snapshot_path);

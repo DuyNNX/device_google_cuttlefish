@@ -66,7 +66,8 @@ Result<std::string> HandleHostGroupSnapshot(const std::string& path) {
   auto always_true = [](const std::string&) -> bool { return true; };
   CF_EXPECTF(CopyDirectoryRecursively(cuttlefish_root, snapshot_path,
                                       /* verify_dest_dir_empty */ true,
-                                      /* predicate */ std::move(always_true)),
+                                      /* predicate */ std::move(always_true),
+                                      /* keep logs on restore */ false),
              "\"cp -r {} {} failed.\"", cuttlefish_root, snapshot_path);
 
   const auto meta_json =

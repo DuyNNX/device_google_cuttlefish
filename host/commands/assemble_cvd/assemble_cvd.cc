@@ -62,6 +62,10 @@ DEFINE_bool(resume, CF_DEFAULTS_RESUME,
             "images have been updated since the first launch."
             "If the device starts from a snapshot, this will be always true.");
 
+DEFINE_bool(keep_logs_on_restore, CF_DEFAULTS_KEEP_LOGS_ON_RESTORE,
+            "Keep logs of previous CF instance while restoring the device to "
+            "the previous state");
+
 DECLARE_bool(use_overlay);
 
 namespace cuttlefish {
@@ -177,7 +181,8 @@ Result<void> CreateLegacySymlinks(
 }
 
 Result<void> RestoreHostFiles(const std::string& cuttlefish_root_dir,
-                              const std::string& snapshot_dir_path) {
+                              const std::string& snapshot_dir_path,
+                              const bool keepLogsOnRestore) {
   const auto meta_json_path = SnapshotMetaJsonPath(snapshot_dir_path);
 
   auto guest_snapshot_dirs =
@@ -189,7 +194,7 @@ Result<void> RestoreHostFiles(const std::string& cuttlefish_root_dir,
   // cp -r snapshot_dir_path HOME
   CF_EXPECT(CopyDirectoryRecursively(snapshot_dir_path, cuttlefish_root_dir,
                                      /* delete destination first */ false,
-                                     filter_guest_dir));
+                                     filter_guest_dir, keepLogsOnRestore));
 
   return {};
 }
@@ -304,7 +309,8 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
 
     const std::string snapshot_path = FLAGS_snapshot_path;
     if (!snapshot_path.empty()) {
-      CF_EXPECT(RestoreHostFiles(config.root_dir(), snapshot_path));
+      CF_EXPECT(RestoreHostFiles(config.root_dir(), snapshot_path,
+                                 FLAGS_keep_logs_on_restore));
 
       // Add a delimiter to each log file so that we can clearly tell what
       // happened before vs after the restore.

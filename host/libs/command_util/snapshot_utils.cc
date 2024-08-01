@@ -57,7 +57,8 @@ bool IsRegular(const struct stat& file_stat) {
 // different directories.
 Result<void> CopyDirectoryImpl(
     const std::string& src_dir_path, const std::string& dest_dir_path,
-    const std::function<bool(const std::string&)>& predicate) {
+    const std::function<bool(const std::string&)>& predicate,
+    const bool keep_logs_on_restore) {
   // create an empty dest_dir_path with the same permission as src_dir_path
   // and then, recursively copy the contents
   LOG(DEBUG) << "Making sure " << dest_dir_path
@@ -74,6 +75,11 @@ Result<void> CopyDirectoryImpl(
     std::string dest_path = dest_dir_path + "/" + src_base_path;
 
     LOG(DEBUG) << "Handling... " << src_path;
+    // skip copying logs if keep logs is set.
+    if (keep_logs_on_restore &&
+        src_base_path.find("logs") != std::string::npos) {
+      continue;
+    }
 
     struct stat src_stat;
     CF_EXPECTF(lstat(src_path.data(), &src_stat) != -1, "Failed in lstat({})",
@@ -101,7 +107,8 @@ Result<void> CopyDirectoryImpl(
     if (DirectoryExists(src_path)) {
       LOG(DEBUG) << "Recursively calling CopyDirectoryImpl(" << src_path << ", "
                  << dest_path << ")";
-      CF_EXPECT(CopyDirectoryImpl(src_path, dest_path, predicate));
+      CF_EXPECT(CopyDirectoryImpl(src_path, dest_path, predicate,
+                                  keep_logs_on_restore));
       LOG(DEBUG) << "Returned from Recursive call CopyDirectoryImpl("
                  << src_path << ", " << dest_path << ")";
       continue;
@@ -159,7 +166,8 @@ std::string RealpathOrSelf(const std::string& path) {
 Result<void> CopyDirectoryRecursively(
     const std::string& src_dir_path, const std::string& dest_dir_path,
     const bool verify_dest_dir_empty,
-    std::function<bool(const std::string&)> predicate) {
+    std::function<bool(const std::string&)> predicate,
+    const bool keep_logs_on_restore) {
   CF_EXPECTF(FileExists(src_dir_path),
              "A file/directory \"{}\" does not exist.", src_dir_path);
   CF_EXPECTF(DirectoryExists(src_dir_path), "\"{}\" is not a directory.",
@@ -185,7 +193,8 @@ Result<void> CopyDirectoryRecursively(
    * we don't delete the runtime directory, eventually. We could, however,
    * start with deleting it.
    */
-  CF_EXPECT(CopyDirectoryImpl(src_final_target, dest_final_target, predicate));
+  CF_EXPECT(CopyDirectoryImpl(src_final_target, dest_final_target, predicate,
+                              keep_logs_on_restore));
   return {};
 }
 
