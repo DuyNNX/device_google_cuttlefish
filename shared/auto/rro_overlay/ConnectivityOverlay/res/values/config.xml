@@ -26,6 +26,13 @@
     <string-array translatable="false" name="config_ethernet_interfaces">
         <!-- Not metered, trusted, not vpn, vehicle, not vcn managed, restricted -->
         <item>macsec0;11,14,15,27,28;</item>
+<<<<<<< PATCH SET (dca441 Add test config_ethernet_interfaces to config.xml)
+        <!-- The following interfaces are used for testing within EthernetManagerTest. -->
+        <item>v4-testtap0;;;</item>
+||||||| BASE
+        <item>eth1;11,14,15,27,28;</item>
+=======
+>>>>>>> BASE      (fc6c34 Merge "Ignore -Wmain for Simulator_fp.h" into main)
     </string-array>
     <string translatable="false" name="config_ethernet_iface_regex">(eth|macsec)\\d+</string>
 </resources>
