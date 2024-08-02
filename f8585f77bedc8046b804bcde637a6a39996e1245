@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd50afb4_07541d63",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-08-02T18:10:12Z",
+      "side": 1,
+      "message": "nit: do we need a local CHECKSUM check for this download similar to what we have when downloading NodeJS https://github.com/google/android-cuttlefish/blob/main/frontend/setup-nodejs-env.sh#L31.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 169
+      },
+      "revId": "f8585f77bedc8046b804bcde637a6a39996e1245",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
