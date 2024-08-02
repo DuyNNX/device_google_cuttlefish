@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9698404b_093019ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-02T20:34:05Z",
+      "side": 1,
+      "message": "If it has to be an option I\u0027d prefer it default-enabled, but consider [Why not add an option for that?](https://neugierig.org/software/blog/2018/07/options.html)\n\n\u003e Users are concerned about their particular use case, and tunnel on solving it without consideration for the whole system. \"When I do X it takes three clicks,\" they think, \"so you should add an checkbox like `[] make it two clicks.`\"\n\u003e \n\u003e This even comes up sometimes when a program has a genuine bug, like say it deletes the user\u0027s work in some circumstance, and the user will request \"add an option to make it not delete my work\" rather than the more obvious solution of not losing their work.\n\n\"log filesize on disk\" seems like a separate problem to solve.",
+      "parentUuid": "114e87fc_3d54b508",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f10d0bb5_b65f2460",
         "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
         "patchSetId": 1
