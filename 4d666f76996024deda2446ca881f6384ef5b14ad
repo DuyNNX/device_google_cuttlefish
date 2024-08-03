@@ -117,6 +117,29 @@
       },
       "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029a0107_6fb24ff0",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-08-03T01:25:20Z",
+      "side": 1,
+      "message": "this looks like something the caller can implement using the `predicate` argument. can you give that a try?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
