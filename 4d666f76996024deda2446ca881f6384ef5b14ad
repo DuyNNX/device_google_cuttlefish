@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9244f3c_060d569f",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-08-03T01:30:31Z",
+      "side": 1,
+      "message": "+1 to enabling by default (if we decide to keep the option)\n\nit seems like better default behavior and allows us to skip the tradefed change: faster rollout and no cmdline backcompat issues (as Julien warned about in https://r.android.com/3202227)",
+      "parentUuid": "5e80b151_4680ce36",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "029a0107_6fb24ff0",
         "filename": "host/libs/command_util/snapshot_utils.cc",
         "patchSetId": 1
