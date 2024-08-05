@@ -26,9 +26,9 @@ rust_binary {
         "libandroid_logger",
         "libbinder_rs",
         "libhex",
-        "libkmr_wire",
         "libkmr_hal",
         "libkmr_hal_nonsecure",
+        "libkmr_wire",
         "liblibc",
         "liblog_rust",
     ],
@@ -40,6 +40,13 @@ prebuilt_etc {
     name: "android.hardware.security.keymint-service.rust.rc",
     vendor: true,
     src: "android.hardware.security.keymint-service.rust.rc",
+}
+
+// init_rc (trusty.nonsecure)
+prebuilt_etc {
+    name: "android.hardware.security.keymint-service.rust.trusty.nonsecure.rc",
+    vendor: true,
+    src: "android.hardware.security.keymint-service.rust.trusty.nonsecure.rc",
 }
 
 // vintf_fragments
@@ -72,25 +79,45 @@ prebuilt_etc {
     src: "android.hardware.hardware_keystore.rust-keymint.xml",
 }
 
-apex {
-    name: "com.android.hardware.keymint.rust_cf_remote",
+apex_defaults {
+    name: "com.android.hardware.keymint.rust_defaults",
     manifest: "manifest.json",
-    file_contexts: "file_contexts",
     key: "com.google.cf.apex.key",
     certificate: ":com.google.cf.apex.certificate",
     soc_specific: true,
     updatable: false,
-    binaries: [
-        "android.hardware.security.keymint-service.rust",
-    ],
     prebuilts: [
-        // init_rc
-        "android.hardware.security.keymint-service.rust.rc",
         // vintf_fragments
         "android.hardware.security.keymint-service.rust.xml",
         "android.hardware.security.secureclock-service.rust.xml",
         "android.hardware.security.sharedsecret-service.rust.xml",
         // permissions
         "android.hardware.hardware_keystore.rust-keymint.xml",
+    ],
+}
+
+apex {
+    name: "com.android.hardware.keymint.rust_cf_remote",
+    defaults: ["com.android.hardware.keymint.rust_defaults"],
+    file_contexts: "file_contexts",
+    binaries: [
+        "android.hardware.security.keymint-service.rust",
+    ],
+    prebuilts: [
+        // init_rc
+        "android.hardware.security.keymint-service.rust.rc",
+    ],
+}
+
+apex {
+    name: "com.android.hardware.keymint.rust_cf_trusty",
+    defaults: ["com.android.hardware.keymint.rust_defaults"],
+    file_contexts: "file_contexts_trusty",
+    binaries: [
+        "android.hardware.security.keymint-service.rust.trusty.nonsecure",
+    ],
+    prebuilts: [
+        // init_rc
+        "android.hardware.security.keymint-service.rust.trusty.nonsecure.rc",
     ],
 }
