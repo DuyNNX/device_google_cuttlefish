@@ -50,8 +50,21 @@
 /dev/ttyAMA[0-9]*  u:object_r:serial_device:s0
 
 #############################
+# sockets
+/dev/socket/rpmb_mock        u:object_r:rpmb_dev_socket:s0
+
+#############################
 # data files
 /data/vendor/mediadrm(/.*)?  u:object_r:mediadrm_vendor_data_file:s0
+/data/vendor/ss(/.*)?        u:object_r:tee_data_file:s0
+
+#############################
+# persist files
+/mnt/vendor/persist/ss(/.*)?  u:object_r:tee_data_file:s0
+
+#############################
+# vendor persist files within /metadata
+/metadata/vendor(/.*)?        u:object_r:mnt_vendor_file:s0
 
 #############################
 # sys files
