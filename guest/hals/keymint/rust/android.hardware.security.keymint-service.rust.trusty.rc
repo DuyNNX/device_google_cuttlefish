@@ -1,0 +1,4 @@
+on init
+    # Vendors init Trusty VM and KeyMint VM through system properties
+    setprop ro.hardware.security.trusty_vm.system 1
+    setprop ro.hardware.security.keymint.trusty.system 1
