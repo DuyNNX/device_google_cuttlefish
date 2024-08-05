@@ -16,6 +16,52 @@
       "message": "Hi Cody,\n\nThank you for your advice in the chat! I have arranged our KeyMint HAL setup as you suggested. Could you please take a look and let me know if this part is aligned with what you had in mind?",
       "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3380d29_50c77a65",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-05T19:53:46Z",
+      "side": 1,
+      "message": "The other \"insecure\" version all run as processes inside the Android VM, IIUC the plan is to run on the host as a companion VM, which seems at least relatively more secure.\n\nMaybe `kHostKeymintTrusty`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2578457c_e21f57ce",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-05T19:53:46Z",
+      "side": 1,
+      "message": "Would prefer `rust_cf_trusty`, unless there is an explicitly `secure` variant of Trusty coming later. Maybe `rust_cf_host_trusty` if there are plans for a nested VM version later?",
+      "range": {
+        "startLine": 420,
+        "startChar": 30,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
