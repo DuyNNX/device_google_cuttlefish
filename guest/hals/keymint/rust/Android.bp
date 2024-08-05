@@ -26,9 +26,9 @@ rust_binary {
         "libandroid_logger",
         "libbinder_rs",
         "libhex",
-        "libkmr_wire",
         "libkmr_hal",
         "libkmr_hal_nonsecure",
+        "libkmr_wire",
         "liblibc",
         "liblog_rust",
     ],
@@ -40,6 +40,13 @@ prebuilt_etc {
     name: "android.hardware.security.keymint-service.rust.rc",
     vendor: true,
     src: "android.hardware.security.keymint-service.rust.rc",
+}
+
+// init_rc (trusty.nonsecure)
+prebuilt_etc {
+    name: "android.hardware.security.keymint-service.rust.trusty.rc",
+    vendor: true,
+    src: "android.hardware.security.keymint-service.rust.trusty.rc",
 }
 
 // vintf_fragments
@@ -72,20 +79,14 @@ prebuilt_etc {
     src: "android.hardware.hardware_keystore.rust-keymint.xml",
 }
 
-apex {
-    name: "com.android.hardware.keymint.rust_cf_remote",
+apex_defaults {
+    name: "com.android.hardware.keymint.rust_defaults",
     manifest: "manifest.json",
-    file_contexts: "file_contexts",
     key: "com.google.cf.apex.key",
     certificate: ":com.google.cf.apex.certificate",
     soc_specific: true,
     updatable: false,
-    binaries: [
-        "android.hardware.security.keymint-service.rust",
-    ],
     prebuilts: [
-        // init_rc
-        "android.hardware.security.keymint-service.rust.rc",
         // vintf_fragments
         "android.hardware.security.keymint-service.rust.xml",
         "android.hardware.security.secureclock-service.rust.xml",
@@ -93,4 +94,43 @@ apex {
         // permissions
         "android.hardware.hardware_keystore.rust-keymint.xml",
     ],
+}
+
+apex {
+    name: "com.android.hardware.keymint.rust_cf_remote",
+    defaults: ["com.android.hardware.keymint.rust_defaults"],
+    file_contexts: "file_contexts",
+    binaries: [
+        "android.hardware.security.keymint-service.rust",
+    ],
+    prebuilts: [
+        // init_rc
+        "android.hardware.security.keymint-service.rust.rc",
+    ],
+}
+
+apex {
+    name: "com.android.hardware.keymint.rust_cf_host_trusty",
+    defaults: ["com.android.hardware.keymint.rust_defaults"],
+    file_contexts: "file_contexts_trusty",
+    binaries: [
+        "android.hardware.security.keymint-service.rust.trusty.nonsecure",
+    ],
+    prebuilts: [
+        // init_rc
+        "android.hardware.security.keymint-service.rust.trusty.rc",
+        "trusty_vm",
+    ],
+}
+
+prebuilt_etc {
+    name: "trusty_vm",
+    sub_dir: "bin",
+    filename: "lk.elf",
+    arch: {
+        x86_64: {
+            src: "//device/google/cuttlefish_prebuilts/trusty:trusty_generic-x86_64-test.lk.elf",
+        },
+    },
+    src: ":empty_file",
 }
