@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e5efbb_33fca4a4",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-05T20:48:12Z",
+      "side": 1,
+      "message": "Done.  I call it `nonsecure` mainly because the RootOfTrust for KeyMint is fake data.",
+      "parentUuid": "a3380d29_50c77a65",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2578457c_e21f57ce",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-05T19:53:46Z",
       "side": 1,
       "message": "Would prefer `rust_cf_trusty`, unless there is an explicitly `secure` variant of Trusty coming later. Maybe `rust_cf_host_trusty` if there are plans for a nested VM version later?",
+      "range": {
+        "startLine": 420,
+        "startChar": 30,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f7a1e5_9f39380f",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-05T20:48:12Z",
+      "side": 1,
+      "message": "\u003e Would prefer rust_cf_trusty, \n\nDone.\n\nActually, I\u0027d like to package the VM (launched by [trusty_vm.rc](https://r.android.com/c/device/google/cuttlefish_prebuilts/+/3198694/4/trusty/trusty_vm.rc)) in this same apex later, as that should always be bundled with the rust rust binary. wdyt?\n\n\u003e if there are plans for a nested VM version later?\n\nLater, we will run another VM to simulate the Trusty TEE environment on Cuttlefish. This will result in one Android VM + two Trusty VMs launched by crosvm, to simulate this [architecture](https://docs.google.com/document/d/1ahSK_FiY6BiLjuuATS43f6QnEYQbFhAsnbMHuTjXdpA/edit?resourcekey\u003d0-5X8UGd6zcFwWbd3wPDMmuw\u0026tab\u003dt.0#bookmark\u003did.ff1ajf45xxh) on device on a real device. There is no nesting between the 2 Trusty VMs.",
+      "parentUuid": "2578457c_e21f57ce",
       "range": {
         "startLine": 420,
         "startChar": 30,
