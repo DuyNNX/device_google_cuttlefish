@@ -110,6 +110,30 @@
       },
       "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d084a60_b99e8bdf",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-05T23:25:14Z",
+      "side": 1,
+      "message": "\u003e There is no nesting between the 2 Trusty VMs.\n\nSorry I was unclear, I was thinking of nesting from the perspective of Cuttlefish, where there\u0027s already a `crosvm` process running outside Android, making any use of `crosvm` / VMs inside Android a nested VM.\n\n\u003e Actually, I\u0027d like to package the VM (launched by trusty_vm.rc) in this same apex later, as that should always be bundled with the rust rust binary\n\nCan that be a fourth vendor APEX? It\u0027s fine to have some duplication and bundle the Trusty HAL together with both. Then we can reuse the \"choose a vendor APEX\" logic rather than introducing new logic for \"tell this HAL which mode to run in.\"",
+      "parentUuid": "29f7a1e5_9f39380f",
+      "range": {
+        "startLine": 420,
+        "startChar": 30,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
