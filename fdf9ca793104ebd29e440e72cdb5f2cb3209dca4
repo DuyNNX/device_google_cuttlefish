@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607ee292_985c3248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-05T16:32:09Z",
+      "side": 1,
+      "message": "Hi Cody,\n\nThank you for your advice in the chat! I have arranged our KeyMint HAL setup as you suggested. Could you please take a look and let me know if this part is aligned with what you had in mind?",
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
