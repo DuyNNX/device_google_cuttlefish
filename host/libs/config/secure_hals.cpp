@@ -36,6 +36,8 @@ NoDestructor<std::unordered_map<std::string_view, SecureHal>> kMapping([] {
       {"keymint", SecureHal::kHostKeymintSecure},
       {"host_secure_keymint", SecureHal::kHostKeymintSecure},
       {"host_keymint_secure", SecureHal::kHostKeymintSecure},
+      {"host_keymint_trusty", SecureHal::kHostKeymintTrusty},
+      {"host_trusty_keymint", SecureHal::kHostKeymintTrusty},
       {"guest_gatekeeper_insecure", SecureHal::kGuestGatekeeperInsecure},
       {"guest_insecure_gatekeeper", SecureHal::kGuestGatekeeperInsecure},
       {"guest_insecure_keymint", SecureHal::kGuestKeymintInsecure},
@@ -72,6 +74,7 @@ Result<std::set<SecureHal>> ParseSecureHals(const std::string& hals) {
 
 Result<void> ValidateSecureHals(const std::set<SecureHal>& secure_hals) {
   auto keymint_impls = secure_hals.count(SecureHal::kGuestKeymintInsecure) +
+                       secure_hals.count(SecureHal::kHostKeymintTrusty) +
                        secure_hals.count(SecureHal::kHostKeymintInsecure) +
                        secure_hals.count(SecureHal::kHostKeymintSecure);
   CF_EXPECT_LE(keymint_impls, 1, "Choose at most one keymint implementation");
@@ -96,6 +99,8 @@ std::string ToString(SecureHal hal_in) {
       return "guest_gatekeeper_insecure";
     case SecureHal::kGuestKeymintInsecure:
       return "guest_keymint_insecure";
+    case SecureHal::kHostKeymintTrusty:
+      return "host_keymint_trusty";
     case SecureHal::kHostKeymintInsecure:
       return "host_keymint_insecure";
     case SecureHal::kHostKeymintSecure:
