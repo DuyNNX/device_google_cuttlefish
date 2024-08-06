@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6748ee39_1f3d6eb2",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-08-06T10:11:41Z",
+      "side": 1,
+      "message": "@schuffelen@google.com, this plan has changed thanks to the newly added support for early boot of an AVF VM. So now the Trusty VM will be a proper AVF VM started from the Android Guest VM.\nIn that context, Alice\u0027s naming is making more sense: kGuestKeymintTrustyInsecure.\nAs you can see we don\u0027t even need an update to the launcher and a vsock port forwarding, which is a great simplification!\nHope that clarifies.",
+      "parentUuid": "91e5efbb_33fca4a4",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2578457c_e21f57ce",
