@@ -16,6 +16,24 @@
       "message": "We can centralize activity on ruki\u0027s CL https://r.android.com/3203711 - I will mark mine as WIP and leave it for reference until ruki\u0027s is submitted.",
       "revId": "fba8a12f797e7b20a8d6c0ed36f7b9f0f0a4b1cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a7c4c5_ec7eedef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-06T00:33:49Z",
+      "side": 1,
+      "message": "SG. You could also abandon it, it won\u0027t delete it (there is no way to do that), so it can still be used as reference, but makes it explicit that there is no intention to merge it.",
+      "parentUuid": "39bc2638_b4bd7b25",
+      "revId": "fba8a12f797e7b20a8d6c0ed36f7b9f0f0a4b1cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
