@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b997de45_950a8420",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-06T18:40:18Z",
+      "side": 1,
+      "message": "nit: This can be named `mouse_btn` now, since it no longers shows the touchpad icon.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dafe4dd_bb74d322",
+        "filename": "host/frontend/webrtc/html_client/js/mouse.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-06T18:40:18Z",
+      "side": 1,
+      "message": "This isn\u0027t needed. Button state information can be obtained from the [buttons](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons) property of `MouseEvent`. Something like `(evt.buttons \u0026 1) !\u003d 0` should give you the state of the primary button.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e38b71b7_6b1b93fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    dc.sendMousePosition({x: evt.movementX, y: evt.movementY, down: true, device_label: evt.target.id});\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "      dc.sendMousePosition({x: evt.movementX, y: evt.movementY, down: false, device_label: evt.target.id});\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "      dc.sendMousePosition({x: evt.movementX, y: evt.movementY, down: evt.buttons \u003e 0, device_label: evt.target.id});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8092ad82_90df6b6b",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-06T18:40:18Z",
+      "side": 1,
+      "message": "mice usually have more than one button, typically 3. Those are reported using `BTN_LEFT`, `BTN_MIDDLE`, `BTN_RIGHT`, `BTN_4`, etc.\nThis function signature won\u0027t let you handle those types of events. This function should take instead a list of currently pressed buttons or a list of `(button, down)` pairs. Similarly, all the pipeline back to the UI layer would need a bit of refactoring to transmit this information, including the event handlers where you can use `evt.button` on `mouseup` and `mousedown`, or `evt.buttons` for all events.",
+      "range": {
+        "startLine": 264,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a57217f9_45ef6fa9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/socket_input_connector.cpp",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "                              bool down, uint16_t button) override;\n"
+            },
+            {
+              "path": "host/libs/input_connector/socket_input_connector.cpp",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "    const std::string\u0026 device_label, int x, int y, bool down,\n    uint16_t button) {\n"
+            },
+            {
+              "path": "host/libs/input_connector/socket_input_connector.cpp",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "  buffer-\u003eAddEvent(EV_KEY, button, down);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
