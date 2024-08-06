@@ -206,6 +206,30 @@
       },
       "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df257e9b_6062b619",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-06T15:21:21Z",
+      "side": 1,
+      "message": "Sorry, after some consideration, I think it would be more convenient to just package the VM kernel in the same apex to start. Currently, I only have a prebuilt binary for the VM, which is always bundled with the apex `rust_cf_host_trusty`. The VM itself doesn\u0027t have any VINTF or stable API to access. It would be more convenient to start with one apex. In the future, once we have a VINTF interface for the service served in the VM, it would make more sense to split this into two apexes.",
+      "parentUuid": "cc451546_2c63c00b",
+      "range": {
+        "startLine": 420,
+        "startChar": 30,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
