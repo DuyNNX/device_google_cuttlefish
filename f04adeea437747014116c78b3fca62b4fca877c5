@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a2402f_e098141e",
+        "filename": "guest/hals/keymint/rust/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-06T07:08:09Z",
+      "side": 1,
+      "message": "Done. No worry :)",
+      "parentUuid": "d669012a_3a5fed85",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "f04adeea437747014116c78b3fca62b4fca877c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0012388_194dee3d",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-08-05T23:25:40Z",
       "side": 1,
       "message": "Nit: rename from `nonsecure`?",
+      "revId": "f04adeea437747014116c78b3fca62b4fca877c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc0f0ca_13efc910",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.trusty.nonsecure.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-06T07:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0012388_194dee3d",
       "revId": "f04adeea437747014116c78b3fca62b4fca877c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

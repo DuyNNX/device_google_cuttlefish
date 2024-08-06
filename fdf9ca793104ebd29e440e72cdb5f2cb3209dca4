@@ -134,6 +134,30 @@
       },
       "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc451546_2c63c00b",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-06T07:08:09Z",
+      "side": 1,
+      "message": "\u003e Can that be a fourth vendor APEX?\n\nSure, that\u0027s also possible. Although the role of that apex will be different from the three existing ones, while all the current CF KM apexes run on the Android side, that apex will mostly function as the `secure_env`, which `rust_cf_host_trusty` will connect to. We could also package the second Trusty VM in that new apex, so that at least the two Trusty VMs stay together. What do you think?",
+      "parentUuid": "9d084a60_b99e8bdf",
+      "range": {
+        "startLine": 420,
+        "startChar": 30,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
