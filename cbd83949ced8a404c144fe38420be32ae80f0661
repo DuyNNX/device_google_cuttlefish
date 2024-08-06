@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0658ae_40daca39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-06T14:36:46Z",
+      "side": 1,
+      "message": "Changed the implementation to pointer lock to the mouse_on_off button and moved the logic to mouse.js (diff between patchset 2 and patchset 3 for the changes).\nBut this implementation will result in keyboard not work(since the keyboard event will go to the button), so need to add L360-L361 to app.js(not sure upstream is ok with this change); also, since now the pointer is locked on the button, the wheel also won\u0027t work, may need to add more event handlers to the button(need to investigate on this).\nWhile for my previous implementation (pointer lock per display screen), the keyboard and wheel both naturally supported; and the coordinates transformation logic doesn\u0027t affect at all, if you worried about that, you could check a demo(http://screencast/cast/NjI3MDY3Mjc2NTQ1MjI4OHw0M2EyNDk2ZC00Nw) in b/349756646 to understand how does it look like for my previous implementation.\nActually I also wonder what\u0027s the advantage for pointer lock to the mouse_on_off button ? If not, could we just keep the previous per-display pointer lock, so we could reduce some extra effort? I think I can rename/refactor the touch.js so it should be able handle both touch event and mouse event.\nFor exit from the pointer lock state, it\u0027s handled by the browser for \"ESC\" key and the message will be shown on top of screen when it entered pointer lock.",
+      "parentUuid": "fae9c841_45e55371",
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c42214f_e1e3bf57",
@@ -89,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15ec7b9_f3fcff3e",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-06T14:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c42214f_e1e3bf57",
+      "range": {
+        "startLine": 976,
+        "startChar": 4,
+        "endLine": 981,
+        "endChar": 5
+      },
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d2fb7f8_364e0a9c",
@@ -150,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd28325_4474ade3",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-06T14:36:46Z",
+      "side": 1,
+      "message": "The exit pointer lock is handled by the browser for \"ESC\" key and it will be show on top of window when it entered pointer lock. But if you mean addEventListener, you could check the end of function trackPointerEvents (L83-L87).",
+      "parentUuid": "8d2fb7f8_364e0a9c",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a66a886_4f5c6719",
@@ -173,6 +239,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63787678_0b640edd",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-06T14:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a66a886_4f5c6719",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faff3bb6_b7d874e4",
@@ -186,6 +276,30 @@
       "writtenOn": "2024-08-01T18:03:22Z",
       "side": 1,
       "message": "nit: This should be an if-else",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4135eb_63fd05c9",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-06T14:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faff3bb6_b7d874e4",
       "range": {
         "startLine": 51,
         "startChar": 3,
@@ -243,6 +357,30 @@
           ]
         }
       ],
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d69189_88549627",
+        "filename": "host/frontend/webrtc/html_client/js/touch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-06T14:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94811d4e_369e1caf",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 5
+      },
       "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
