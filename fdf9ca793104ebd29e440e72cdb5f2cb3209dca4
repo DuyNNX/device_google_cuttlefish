@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d218c71_5c396b64",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-08-06T10:18:52Z",
+      "side": 1,
+      "message": "unresolving",
+      "parentUuid": "6748ee39_1f3d6eb2",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2578457c_e21f57ce",
         "filename": "shared/device.mk",
         "patchSetId": 2
