@@ -419,6 +419,10 @@ PRODUCT_PACKAGES += \
 	com.android.hardware.keymint.rust_nonsecure \
 	com.android.hardware.keymint.rust_cf_host_trusty \
 
+PRODUCT_PACKAGES += \
+    rpmb_dev \
+    storageproxyd \
+
 # Indicate that KeyMint includes support for the ATTEST_KEY key purpose.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
