@@ -1,0 +1,7 @@
+type rpmb_dev, domain;
+type rpmb_dev_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(rpmb_dev)
+
+type storageproxyd, domain;
+type storageproxyd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(storageproxyd)
