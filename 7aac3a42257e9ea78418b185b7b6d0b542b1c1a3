@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8e8752_460f3952",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-08-06T15:11:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4795db0d_c49062ef",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 13
+      },
+      "revId": "7aac3a42257e9ea78418b185b7b6d0b542b1c1a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e6d3e70_3e297647",
@@ -121,6 +145,30 @@
       "side": 1,
       "message": "The [style guide](https://google.github.io/styleguide/cppguide.html#Type_deduction) writes\n\n\u003e Type Deduction (including auto)\n\u003e\n\u003e Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.\n\ngo/totw/232 explicitly mentions a few cases where `auto` is an improvement, and recommends against it otherwise.",
       "parentUuid": "3e6d3e70_3e297647",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 13
+      },
+      "revId": "7aac3a42257e9ea78418b185b7b6d0b542b1c1a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74184e2b_7a28c058",
+        "filename": "host/commands/assemble_cvd/vendor_dlkm_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-08-06T15:11:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3602eeb_f7adca7b",
       "range": {
         "startLine": 299,
         "startChar": 2,
