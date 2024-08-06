@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de659179_52210e95",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-06T20:59:27Z",
+      "side": 1,
+      "message": "Thanks for the explanation, I was still thinking in terms of the previous plan. The naming in the original version of this CL makes sense then.\n\nFYI, Using an AVF VM means this won\u0027t be usable on current Cuttlefish arm64 devices, due to limitations of the host hardware.",
+      "parentUuid": "1d218c71_5c396b64",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2578457c_e21f57ce",
         "filename": "shared/device.mk",
         "patchSetId": 2
