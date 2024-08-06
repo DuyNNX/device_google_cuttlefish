@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c441b5e5_c2a60cf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-08-06T21:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9698404b_093019ec",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10d0bb5_b65f2460",
@@ -143,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1d6c28_dfd38491",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-08-06T21:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9244f3c_060d569f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "029a0107_6fb24ff0",
@@ -156,6 +204,30 @@
       "writtenOn": "2024-08-03T01:25:20Z",
       "side": 1,
       "message": "this looks like something the caller can implement using the `predicate` argument. can you give that a try?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "4d666f76996024deda2446ca881f6384ef5b14ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6240d4b_aca2a50c",
+        "filename": "host/libs/command_util/snapshot_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-08-06T21:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "029a0107_6fb24ff0",
       "range": {
         "startLine": 78,
         "startChar": 0,
