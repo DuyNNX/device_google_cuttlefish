@@ -39,6 +39,30 @@
       },
       "revId": "bcb38ccaa8441c0a6e6c39de8d00d719b391adcd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce43600_6288e799",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-08-07T15:53:32Z",
+      "side": 1,
+      "message": "Sounds reasonable, and I think it should be doable.\nCreated b/358098220 to track it as it\u0027s probably going to require a bit of work.",
+      "parentUuid": "a5965ab0_a8a9b799",
+      "range": {
+        "startLine": 188,
+        "startChar": 21,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "bcb38ccaa8441c0a6e6c39de8d00d719b391adcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
