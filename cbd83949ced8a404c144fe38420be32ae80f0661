@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2efc63c_adcc73a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-07T19:14:40Z",
+      "side": 1,
+      "message": "- handling keyboard events from the mouse button too sounds good, the way you did it in app.js is fine\n- I wasn\u0027t aware that we handle wheel events, so I don\u0027t know how those are supposed to work today (just launched a device and the wheel doesn\u0027t do anything?). When the mouse is locked you should capture those events just like clicks and movements and send them to the device.\n- locking on the button is just better user experience in my opinion: Cuttlefish can have more than one display, locking mouse on a click on a display hints at the mouse being specific to the display. It\u0027s also one less click required, your original proposal requires two clicks: one on the button to switch to mouse mode and one on the display. And more importantly, by not reacting to clicks on the screen it\u0027s going to be easier to support touch and mouse events at the same time if you view that page from a device with a touchscreen: you can lock the mouse to the button and still touch the screen.\n- reworking the touch stuff to support both is bound to become complex, because you\u0027ll be trying to handle two different types of events in the same way. It\u0027s cleaner to keep a clear separation between mouse and touch.",
+      "parentUuid": "91935d5d_5e71c9d0",
+      "revId": "cbd83949ced8a404c144fe38420be32ae80f0661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c42214f_e1e3bf57",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 1
