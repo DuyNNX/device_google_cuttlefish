@@ -16,6 +16,29 @@
       "message": "thanks for fixing this, didn\u0027t expect it to be so simple! excited to see the missing logs",
       "revId": "bcb38ccaa8441c0a6e6c39de8d00d719b391adcd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5965ab0_a8a9b799",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-07T01:42:57Z",
+      "side": 1,
+      "message": "nit: This is particularly hacky. Does Cuttlefish have an exact list of files/the layout here? (I know it doesn\u0027t) Could we do the full list? I mean, it works, but it\u0027s not exacting. Here are the problems that might happen:\n- If people add more files, they won\u0027t be forced to make the decision and accidents happen (e.g. if we have a btlog file, it won\u0027t get caught here)\n- someone will add a file like \"firmware_catalogs\" and this rule will break snapshotting.\n\nOne option you could consider is like:\n\n```\nstruct HostFileAction {\n    bool restore;\n...\n};\nconst std::map\u003cstd::string, HostFileAction\u003e gMap \u003d {\n    \"kernel_logs\": HostFileAction { .restore \u003d true },\n    \"some_other_folder\": HostFileAction { .restore \u003d false },\n    ...\n};\n```\n\nThen, error if the relative file path is not in gMap. I mean, this is not super typical (due to .DS_Store type files), generally you don\u0027t want to be too assertive of what everything is in the directory, but we want some explicit realization in code of what every file is in the cuttlefish host directory, and understand which code creates it and what associated behaviors should be. This will also make sure we\u0027re not copying files that random other things are creating.",
+      "range": {
+        "startLine": 188,
+        "startChar": 21,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "bcb38ccaa8441c0a6e6c39de8d00d719b391adcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
