@@ -7,6 +7,7 @@ android_rootdirs = [
     "data_mirror",
     "debug_ramdisk",
     "dev",
+    "early-vm",
     "linkerconfig",
     "metadata",
     "mnt",
