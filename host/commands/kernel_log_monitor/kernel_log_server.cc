@@ -64,6 +64,7 @@ constexpr struct {
     {kKernelLoadedMessage, Event::KernelLoaded, kBare},
     {kDisplayPowerModeChangedMessage, Event::DisplayPowerModeChanged,
      kKeyValuePair},
+    {kHibernationExitMessage, Event::HibernationExited, kBare},
 };
 
 void ProcessSubscriptions(Json::Value message,

@@ -38,6 +38,8 @@ DEFINE_int32(
 DEFINE_int32(boot_timeout, 1000, "How many seconds to wait for the device to "
                                  "reboot.");
 
+DEFINE_bool(hibernation, false, "If resume from hibernation should be used.");
+
 namespace cuttlefish {
 namespace {
 
@@ -48,7 +50,11 @@ Result<void> RestartCvdMain() {
       GetLauncherMonitor(*config, FLAGS_instance_num, FLAGS_wait_for_launcher));
 
   LOG(INFO) << "Requesting restart";
-  CF_EXPECT(RunLauncherAction(monitor_socket, LauncherAction::kRestart,
+  cuttlefish::LauncherAction launcherAction = LauncherAction::kRestart;
+  if (FLAGS_hibernation) {
+    launcherAction = LauncherAction::kResumeHibernation;
+  }
+  CF_EXPECT(RunLauncherAction(monitor_socket, launcherAction,
                               FLAGS_wait_for_launcher));
 
   LOG(INFO) << "Waiting for device to boot up again";

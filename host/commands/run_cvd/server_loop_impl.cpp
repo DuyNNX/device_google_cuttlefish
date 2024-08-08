@@ -194,6 +194,7 @@ Result<void> ServerLoopImpl::HandleExtended(
 void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
                                             const SharedFD& client,
                                             ProcessMonitor& process_monitor) {
+  bool hiber = false;
   switch (action) {
     case LauncherAction::kStop: {
       auto stop = process_monitor.StopMonitoredProcesses();
@@ -257,13 +258,16 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
       auto response = LauncherResponse::kSuccess;
       client->Write(&response, sizeof(response));
 
-      RestartRunCvd(client->UNMANAGED_Dup());
+      RestartRunCvd(client->UNMANAGED_Dup(), false);
       // RestartRunCvd should not return, so something went wrong.
       response = LauncherResponse::kError;
       client->Write(&response, sizeof(response));
       LOG(FATAL) << "run_cvd in a bad state";
       break;
     }
+    case LauncherAction::kResumeHibernation:
+      hiber = true;
+      [[fallthrough]];
     case LauncherAction::kRestart: {
       auto stop = process_monitor.StopMonitoredProcesses();
       if (!stop.ok()) {
@@ -277,7 +281,7 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
 
       auto response = LauncherResponse::kSuccess;
       client->Write(&response, sizeof(response));
-      RestartRunCvd(client->UNMANAGED_Dup());
+      RestartRunCvd(client->UNMANAGED_Dup(), hiber);
       // RestartRunCvd should not return, so something went wrong.
       response = LauncherResponse::kError;
       client->Write(&response, sizeof(response));
@@ -386,7 +390,7 @@ bool ServerLoopImpl::PowerwashFiles() {
   return true;
 }
 
-void ServerLoopImpl::RestartRunCvd(int notification_fd) {
+void ServerLoopImpl::RestartRunCvd(int notification_fd, bool hibernation) {
   // On device creation, if the file "restore" exists, a restore of the device
   // occurs. This means a restart will instead perform a restore, which is
   // undesired behavior. Always try to delete the file "restore" if a restart is
@@ -401,7 +405,7 @@ void ServerLoopImpl::RestartRunCvd(int notification_fd) {
   followup_stdin->UNMANAGED_Dup2(0);
 
   auto argv_vec = gflags::GetArgvs();
-  std::unique_ptr<char*[]> argv(new char*[argv_vec.size() + 2]);
+  std::unique_ptr<char*[]> argv(new char*[argv_vec.size() + 2 + hibernation]);
   for (size_t i = 0; i < argv_vec.size(); i++) {
     argv[i] = argv_vec[i].data();
   }
@@ -409,7 +413,11 @@ void ServerLoopImpl::RestartRunCvd(int notification_fd) {
   std::string reboot_notification =
       "-reboot_notification_fd=" + std::to_string(notification_fd);
   argv[argv_vec.size()] = reboot_notification.data();
-  argv[argv_vec.size() + 1] = nullptr;
+  std::string hibernation_notification = "-hibernation=true";
+  if (hibernation) {
+    argv[argv_vec.size() + hibernation] = hibernation_notification.data();
+  }
+  argv[argv_vec.size() + 1 + hibernation] = nullptr;
 
   execv("/proc/self/exe", argv.get());
   // execve should not return, so something went wrong.
