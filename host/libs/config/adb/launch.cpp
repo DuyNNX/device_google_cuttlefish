@@ -24,6 +24,7 @@
 #include <gflags/gflags.h>
 
 #include "common/libs/utils/result.h"
+#include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"

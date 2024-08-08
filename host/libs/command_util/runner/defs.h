@@ -60,6 +60,7 @@ enum class LauncherAction : char {
   kRestart = 'R',
   kStatus = 'I',
   kStop = 'X',
+  kResumeHibernation = 'H',
 };
 
 // Responses from the launcher server
