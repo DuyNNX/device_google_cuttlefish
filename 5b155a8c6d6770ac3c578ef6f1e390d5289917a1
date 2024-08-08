@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c734c76_78958382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-08T09:42:33Z",
+      "side": 1,
+      "message": "Will either need to wait for b/357929030 or cherry-pick this change to Android\u0027s `external/crosvm` and put it in a topic with this one.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "5b155a8c6d6770ac3c578ef6f1e390d5289917a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
