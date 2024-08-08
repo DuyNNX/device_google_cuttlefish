@@ -39,6 +39,7 @@ bool IsShortAction(const LauncherAction action) {
     case LauncherAction::kRestart:
     case LauncherAction::kStatus:
     case LauncherAction::kStop:
+    case LauncherAction::kResumeHibernation:
       return true;
     default:
       return false;

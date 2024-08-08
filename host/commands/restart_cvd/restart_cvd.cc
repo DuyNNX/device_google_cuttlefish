@@ -48,7 +48,7 @@ Result<void> RestartCvdMain() {
       GetLauncherMonitor(*config, FLAGS_instance_num, FLAGS_wait_for_launcher));
 
   LOG(INFO) << "Requesting restart";
-  CF_EXPECT(RunLauncherAction(monitor_socket, LauncherAction::kRestart,
+  CF_EXPECT(RunLauncherAction(monitor_socket, launcherAction,
                               FLAGS_wait_for_launcher));
 
   LOG(INFO) << "Waiting for device to boot up again";

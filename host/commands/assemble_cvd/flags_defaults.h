@@ -254,3 +254,6 @@
 
 // Virtual Cpufreq default configuration path
 #define CF_DEFAULTS_VCPU_CONFIG_PATH ""
+
+// Whether to resume from hibernation
+#define CF_DEFAULTS_HIBERNATION false

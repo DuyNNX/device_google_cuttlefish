@@ -24,10 +24,13 @@
 #include <gflags/gflags.h>
 
 #include "common/libs/utils/result.h"
+#include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
+
+DEFINE_bool(hibernation, CF_DEFAULTS_HIBERNATION, "Hibernation is set.");
 
 namespace cuttlefish {
 namespace {
@@ -144,7 +147,12 @@ class SocketVsockProxy : public CommandSource, public KernelLogPipeConsumer {
     adb_tunnel.AddParameter("--vhost_user_vsock=",
                             instance_.vhost_user_vsock());
     adb_tunnel.AddParameter("--events_fd=", kernel_log_pipe_);
-    adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+    if (FLAGS_hibernation) {
+      adb_tunnel.AddParameter("--start_event_id=",
+                              monitor::Event::HibernationExited);
+    } else {
+      adb_tunnel.AddParameter("--start_event_id=", monitor::Event::AdbdStarted);
+    }
     adb_tunnel.AddParameter("--stop_event_id=",
                             monitor::Event::FastbootStarted);
     // We assume that snapshots are always taken after ADBD has started. That
