@@ -264,6 +264,8 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
       LOG(FATAL) << "run_cvd in a bad state";
       break;
     }
+    case LauncherAction::kResumeHibernation:
+      [[fallthrough]];
     case LauncherAction::kRestart: {
       auto stop = process_monitor.StopMonitoredProcesses();
       if (!stop.ok()) {
