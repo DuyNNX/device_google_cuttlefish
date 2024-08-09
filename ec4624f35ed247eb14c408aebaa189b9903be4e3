@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c7c65f_11c14f39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T18:59:34Z",
+      "side": 1,
+      "message": "nit: resuming",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8dacaac3_fd67bf53",
@@ -14,6 +37,184 @@
       "writtenOn": "2024-08-09T18:29:09Z",
       "side": 1,
       "message": "Hi Jorge, should this change go to the https://github.com/google/android-cuttlefish first?",
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df085cd4_902fd6dc",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T18:59:34Z",
+      "side": 1,
+      "message": "This should be a new command entirely, something like `resume` or `resume_cvd`.\n\nRestart expects a running device to turn off and on again. Resume expects a hibernating device to turn back on. Those are different enough to merit different names and therefore commands.\n\nThis file is short enough that copying it to a new command under `/host/commands` is no problem. That will also allow to print more adequate messages like \"Requesting resume\" and \"Resume failed\" below.\n\nFYI: The new command needs to be added to the [cvd_host_tools list](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/build/Android.bp;l\u003d100), just like restart_cvd is.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "814aa58b_251f74b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/restart_cvd/restart_cvd.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/restart_cvd/restart_cvd.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  CF_EXPECT(RunLauncherAction(monitor_socket, LauncherAction::kRestart,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a3a365_2efb16e2",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T18:59:34Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer something like `hibernation?1:0`.\n\nEven though bool to int conversion seems to be standard in C++, it takes extra brain power to figure out why you\u0027re adding a bool to an int. The ternary operator makes the intent clearer IMHO.",
+      "range": {
+        "startLine": 408,
+        "startChar": 61,
+        "endLine": 408,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00992111_8e7bb650",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/server_loop_impl.cpp",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 409,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cchar*[]\u003e argv(\n      new char*[argv_vec.size() + 2 + (hibernation ? 1 : 0)]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c6b14e_8bbac8ad",
+        "filename": "host/commands/run_cvd/server_loop_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T18:59:34Z",
+      "side": 1,
+      "message": "New function, don\u0027t reuse this one.",
+      "fixSuggestions": [
+        {
+          "fixId": "1a94a04e_8202b3e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/server_loop_impl.h",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  void RestartRunCvd(int notification_fd);\n  void RestartRunCvdForHibernation(int notification_fd);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec5c754_e234b529",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T18:59:34Z",
+      "side": 1,
+      "message": "The event producer could trigger `AdbdStarted` in addition to `HibernationExited` and this code wouldn\u0027t need to know whether it\u0027s resuming from hybernation or not (which it shouldn\u0027t need to know).",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b69e898c_7f26f1bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/config/adb/launch.cpp",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/libs/config/adb/launch.cpp",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "    adb_tunnel.AddParameter(\"--start_event_id\u003d\", monitor::Event::AdbdStarted);\n"
+            }
+          ]
+        }
+      ],
       "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
