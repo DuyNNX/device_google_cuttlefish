@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43974a8_c96dac37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-08-09T01:24:37Z",
+      "side": 1,
+      "message": "... but we may not need this if we change the path to /mnt/vm.",
+      "revId": "e4fce3e5c48af5dd85a97fec9ab375594ece6577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
