@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73898a1_59969e4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-09T22:20:01Z",
+      "side": 1,
+      "message": "Resuming from hibernation does not trigger an \"init: starting service \u0027adbd\u0027...\" event. https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/config_constants.h;l\u003d40?q\u003ddevice%2Fgoogle%2Fcuttlefish%2Fhost%2Flibs%2Fconfig%2Fconfig_constants.h\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main\n\nThis listens to the event on the kernel logs, so unless we want to plop a \"init: starting service \u0027adbd\u0027...\" in the kernel (Which does work), we would need to add this.",
+      "parentUuid": "fe7781c7_742cf296",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8dacaac3_fd67bf53",
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "Yes, resuming from kernel hibernation is essentially restarting CF.\n\nThe problem is that in a regular restart the host would try to connect to the guest adbd when the host sees \"starting service adbd\".\nBut in the case of resuming from hibernation, once the guest reloads the previous state, adbd is already running, which means there is no \"starting service adbd\" in the log that the host is waiting for.\n\nSo I think Terry is trying to wait for \"hibernation exit\" instead",
       "parentUuid": "67017fda_c3873da9",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0deb7e5b_14c3a074",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-09T22:20:01Z",
+      "side": 1,
+      "message": "I didn\u0027t realize that we can add more than one event per message. We can completely resuse cvd restart and still get adb to reconnect. I\u0027m not sure if we need to make a new command for resuming or if we can reuse restart.",
+      "parentUuid": "0aeba5e0_8e3a711f",
       "range": {
         "startLine": 41,
         "startChar": 0,
