@@ -201,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aeba5e0_8e3a711f",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2024-08-09T21:55:13Z",
+      "side": 1,
+      "message": "Yes, resuming from kernel hibernation is essentially restarting CF.\n\nThe problem is that in a regular restart the host would try to connect to the guest adbd when the host sees \"starting service adbd\".\nBut in the case of resuming from hibernation, once the guest reloads the previous state, adbd is already running, which means there is no \"starting service adbd\" in the log that the host is waiting for.\n\nSo I think Terry is trying to wait for \"hibernation exit\" instead",
+      "parentUuid": "67017fda_c3873da9",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97a3a365_2efb16e2",
         "filename": "host/commands/run_cvd/server_loop_impl.cpp",
         "patchSetId": 1
