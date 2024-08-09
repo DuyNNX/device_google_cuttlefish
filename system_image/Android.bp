@@ -408,6 +408,7 @@ android_system_image {
         "keylayout_data",
         "keystore2",
         "ld.mc",
+        "libcgrouprc",
         "llkd", // base_system
         "lmkd", // base_system
         "local_time.default", // handheld_vendo
@@ -728,6 +729,7 @@ android_system_image {
                 "libbinder_ndk",
                 "libbinder_rpc_unstable",
                 "libcamera2ndk",
+                "libcgrouprc",
                 "libclang_rt.asan",
                 "libcompiler_rt",
                 "libcutils", // used by many libs
