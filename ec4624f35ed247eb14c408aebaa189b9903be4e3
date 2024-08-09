@@ -59,6 +59,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f12cbb2_89ff9ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T21:02:37Z",
+      "side": 1,
+      "message": "Yes, this is the first place where it needs to land. You can add a subcommand to cvd that depends on this once this cl is submitted.",
+      "parentUuid": "87d09f11_be1f4023",
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df085cd4_902fd6dc",
