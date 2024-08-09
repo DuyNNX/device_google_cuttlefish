@@ -136,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67017fda_c3873da9",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-09T21:00:00Z",
+      "side": 1,
+      "message": "I prefer a new command, if resume is already taken we can use a different name. \"wakeup\" maybe?\n\nIIUC hybernation is basically a shutdown with some state saved to disk so the machine can be started later and pick up where it left off. That translated into cuttlefish would mean a stop-like operation after hybernation is completed, and then the \"resume\" operation should be exactly the same as the launch operation. No need for the extra command. Is there a reason why this is not being implemented like that?",
+      "parentUuid": "4dce4162_8790279b",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97a3a365_2efb16e2",
         "filename": "host/commands/run_cvd/server_loop_impl.cpp",
         "patchSetId": 1
