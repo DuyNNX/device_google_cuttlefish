@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dce4162_8790279b",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2024-08-09T20:43:59Z",
+      "side": 1,
+      "message": "There is already a `resume` command, but that is based on a totally different technique. What we are trying to enable here is guest-driven snapshotting based on Linux kernel hibernation feature.\n\nDo you think we should (1) create a new command (e.g. resume_from_kernel_hibernation) OR (2) create an option under the existing `resume` command? (IMHO resuming from kernel hibernation is closer to `restart` than `resume`, so it probably makes more sense to create an option under `restart`.)",
+      "parentUuid": "df085cd4_902fd6dc",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97a3a365_2efb16e2",
         "filename": "host/commands/run_cvd/server_loop_impl.cpp",
         "patchSetId": 1
