@@ -76,10 +76,10 @@ std::unique_ptr<sandbox2::Policy> PolicyForExecutable(
     return (it->second)(host)
         .AddFileAt(server_socket_outside_path, kManagerSocketPath, false)
         .BuildOrDie();
-  } else {
-    // TODO(schuffelen): Explicitly cover which executables need policies
-    LOG(WARNING) << "No policy defined for '" << executable << "'";
+  } else if (NoPolicy(host).count(std::string(executable))) {
     return nullptr;
+  } else {
+    LOG(FATAL) << "Unknown executable '" << executable << "'";
   }
 }
 
