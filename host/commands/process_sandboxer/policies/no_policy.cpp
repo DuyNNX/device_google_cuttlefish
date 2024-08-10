@@ -45,7 +45,6 @@ std::set<std::string> NoPolicy(const HostInfo& host) {
       host.HostToolExe("operator_proxy"),
       host.HostToolExe("root-canal"),
       host.HostToolExe("simg2img"),
-      host.HostToolExe("tombstone_receiver"),
       host.HostToolExe("vhost_device_vsock"),
       host.HostToolExe("webrtc_operator"),
       host.HostToolExe("wmediumd"),
