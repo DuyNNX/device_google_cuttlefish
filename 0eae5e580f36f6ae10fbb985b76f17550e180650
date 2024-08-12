@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331dd0f1_20f050e0",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-12T20:17:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like this constant is used.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 37
+      },
+      "revId": "0eae5e580f36f6ae10fbb985b76f17550e180650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
