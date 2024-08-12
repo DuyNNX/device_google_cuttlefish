@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9164153_4900235e",
+        "filename": "host/frontend/webrtc/gpx_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-12T23:04:26Z",
+      "side": 1,
+      "message": "This looks redundant, could `SendGpsLocations` return either `grpc::Status` or `Result\u003cvoid\u003e` instead?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54e9c8b8_4aafd941",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/gpx_locations_handler.cpp",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  grpc::Status reply \u003d gpsclient.SendGpsLocations(1000, coordinates);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/gpx_locations_handler.cpp",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    LOG(ERROR) \u003c\u003c reply.error_message();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "907fbc6b3496a575fc9cd94616ba8faba504bd86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
