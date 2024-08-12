@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac932de_b21f0968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-12T20:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c7c65f_11c14f39",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7781c7_742cf296",
@@ -312,6 +336,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3237dcd2_a615ef03",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-12T20:28:08Z",
+      "side": 1,
+      "message": "Done, not needed anymore",
+      "parentUuid": "97a3a365_2efb16e2",
+      "range": {
+        "startLine": 408,
+        "startChar": 61,
+        "endLine": 408,
+        "endChar": 75
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c6b14e_8bbac8ad",
@@ -343,6 +391,24 @@
           ]
         }
       ],
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd88cda2_441b4dc3",
+        "filename": "host/commands/run_cvd/server_loop_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-12T20:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c6b14e_8bbac8ad",
       "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -394,6 +460,30 @@
           ]
         }
       ],
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0284cd48_4b5ce0f1",
+        "filename": "host/libs/config/adb/launch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-12T20:28:08Z",
+      "side": 1,
+      "message": "I will piggyback off restart for now.",
+      "parentUuid": "3ec5c754_e234b529",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 5
+      },
       "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
