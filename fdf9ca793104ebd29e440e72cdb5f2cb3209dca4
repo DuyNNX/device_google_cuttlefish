@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c34be36_7c6fbbaf",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-08-12T10:17:56Z",
+      "side": 1,
+      "message": "Thanks for reminding me of this.\n\nWe like the option GuestKeymintTrustyInsecure option as it can be used to continuously test some AVF new features such as service discovery and early boot VM with the Trusty VM.\n\nHowever we should probably also enable the kHostKeymintTrustyInsecure as well, but it would mostly require the launcher to be updated to launch the Trusty VM as another GuestVM and establish a vhost-user-vsock port forwarding.\nWould you concur and have time to help on the latter?",
+      "parentUuid": "de659179_52210e95",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2578457c_e21f57ce",
         "filename": "shared/device.mk",
         "patchSetId": 2
@@ -245,6 +269,30 @@
       "writtenOn": "2024-08-06T15:21:21Z",
       "side": 1,
       "message": "Sorry, after some consideration, I think it would be more convenient to just package the VM kernel in the same apex to start. Currently, I only have a prebuilt binary for the VM, which is always bundled with the apex `rust_cf_host_trusty`. The VM itself doesn\u0027t have any VINTF or stable API to access. It would be more convenient to start with one apex. In the future, once we have a VINTF interface for the service served in the VM, it would make more sense to split this into two apexes.",
+      "parentUuid": "cc451546_2c63c00b",
+      "range": {
+        "startLine": 420,
+        "startChar": 30,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0337a4d_f97fad76",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-08-12T10:17:56Z",
+      "side": 1,
+      "message": "@schuffelen@google.com with the new context where the Trusty VM is an AVF VM, I hope it makes now sense to package both the Keymint HAL and its VM in same apex",
       "parentUuid": "cc451546_2c63c00b",
       "range": {
         "startLine": 420,
