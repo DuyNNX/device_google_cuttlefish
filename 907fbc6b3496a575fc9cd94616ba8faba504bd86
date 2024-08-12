@@ -50,6 +50,30 @@
       ],
       "revId": "907fbc6b3496a575fc9cd94616ba8faba504bd86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cc3906_0aa52d95",
+        "filename": "host/frontend/webrtc/gpx_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-12T23:33:59Z",
+      "side": 1,
+      "message": "Good point. Reduced down to `Result\u003cvoid\u003e`.",
+      "parentUuid": "f9164153_4900235e",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "907fbc6b3496a575fc9cd94616ba8faba504bd86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
