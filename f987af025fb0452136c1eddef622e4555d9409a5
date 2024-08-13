@@ -16,6 +16,24 @@
       "message": "Checking my understanding of the linked documentation and the tap-checking here:\n\nIn the host sandbox case, the sandbox management logic is creating different namespaces for each of host executables (or eventually will be), and since we never remount `/proc` those processes will never appear here in the `DirectoryContents(\"/proc\")` call?",
       "revId": "f987af025fb0452136c1eddef622e4555d9409a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e8cbb3_fff855aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-13T19:11:59Z",
+      "side": 1,
+      "message": "I had this backwards. I thought what mattered was which process was observing the filesystem, but what matters is which process did the `/proc` mount.\n\nIn the case of `sandbox2`, the outcome is the same because it [always creates a new `/proc` mount in the child pid namespace](https://cs.android.com/android/platform/superproject/main/+/main:external/sandboxed-api/sandboxed_api/sandbox2/namespace.cc;l\u003d234;drc\u003d37f00991b9d4d979a8c717bcdaf21e1152d48cea).",
+      "parentUuid": "1d8d4e29_b06c315b",
+      "revId": "f987af025fb0452136c1eddef622e4555d9409a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
