@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21a06ff0_f36e290e",
+        "filename": "host/libs/config/secure_hals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-13T22:03:38Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ve asked someone else on the Cuttlefish team to help with this.",
+      "parentUuid": "5c34be36_7c6fbbaf",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "fdf9ca793104ebd29e440e72cdb5f2cb3209dca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2578457c_e21f57ce",
         "filename": "shared/device.mk",
         "patchSetId": 2
