@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8d4e29_b06c315b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-08-13T18:09:46Z",
+      "side": 1,
+      "message": "Checking my understanding of the linked documentation and the tap-checking here:\n\nIn the host sandbox case, the sandbox management logic is creating different namespaces for each of host executables (or eventually will be), and since we never remount `/proc` those processes will never appear here in the `DirectoryContents(\"/proc\")` call?",
+      "revId": "f987af025fb0452136c1eddef622e4555d9409a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
