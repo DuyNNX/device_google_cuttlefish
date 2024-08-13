@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9514e0_ab17b5ba",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-13T23:29:48Z",
+      "side": 1,
+      "message": "nit: Missing the b in the link",
+      "range": {
+        "startLine": 166,
+        "startChar": 13,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1f960cb_ef4b25a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/host_bugreport/main.cc",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "      // TODO(b/359657254) Create the `adb bugreport` asynchronously.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "91adffe7b3951094bdad99dc1cfc61d9c540eb6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
