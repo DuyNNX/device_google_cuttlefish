@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8c96c84d_41468a1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-13T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73898a1_59969e4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8dacaac3_fd67bf53",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -285,6 +309,30 @@
       "side": 1,
       "message": "I didn\u0027t realize that we can add more than one event per message. We can completely resuse cvd restart and still get adb to reconnect. I\u0027m not sure if we need to make a new command for resuming or if we can reuse restart.",
       "parentUuid": "0aeba5e0_8e3a711f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "ec4624f35ed247eb14c408aebaa189b9903be4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6d4bd4_18ea02e1",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-13T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0deb7e5b_14c3a074",
       "range": {
         "startLine": 41,
         "startChar": 0,
