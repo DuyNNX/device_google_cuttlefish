@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1603ff_04e8c11e",
+        "filename": "host/frontend/webrtc/html_client/js/mouse.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-14T17:39:55Z",
+      "side": 1,
+      "message": "The `device_label` isn\u0027t needed for a mouse. It\u0027s included in the touch events because there could be multiple touch screens, each with their own set of coordinates, but the mouse is not constrained to a display.",
+      "range": {
+        "startLine": 30,
+        "startChar": 97,
+        "endLine": 30,
+        "endChar": 124
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29b29f87_c1bba16f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "    dc.sendMousePosition({x: evt.movementX, y: evt.movementY, button: evt.button, down: true});\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "      dc.sendMousePosition({x: evt.movementX, y: evt.movementY, button: evt.button, down: false});\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "      dc.sendMousePosition({x: evt.movementX, y: evt.movementY, button: evt.button, down: evt.buttons \u003e 0});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "edf273eb2e6bc36b0ed05b7d192fa870616f4a56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5036229b_8b70d7cc",
+        "filename": "host/frontend/webrtc/html_client/js/mouse.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-14T17:39:55Z",
+      "side": 1,
+      "message": "This hints at only one button being active while the mouse moves, which may not be true if, for example, both the primary and secondary buttons are pressed during the move. This is ok for `mouseup` and `mousedown` events, but not for `mousemove`.\n\nI think the problem is in the `sendMousePosition`\u0027s accepted parameters, that doesn\u0027t provide the required api to fully express possible mouse states. One way to fix it could be to split it into two functions, one sends the mouse move events, so the `x` and `y` relative movement values, and the other one the button events with only the `button` and `down` properties.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 136
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1dc10f42_8b2af99a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "      dc.sendMousePosition({x: evt.movementX, y: evt.movementY, button: evt.button, down: evt.buttons \u003e 0, device_label: evt.target.id}); // TODO: this hints at only one button being active while the mouse moves, which may not be true if, for example, both the primary and secondary buttons are pressed during the move. This is ok for `mouseup and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "edf273eb2e6bc36b0ed05b7d192fa870616f4a56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7412bcee_75bb2ae7",
+        "filename": "host/frontend/webrtc/html_client/js/mouse.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-08-14T17:39:55Z",
+      "side": 1,
+      "message": "According to https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button, this property should not be relied on for mousemove events:\n\nThis property only guarantees to indicate which buttons are pressed during events caused by pressing or releasing one or multiple buttons. As such, it is not reliable for events such as mouseenter, mouseleave, mouseover, mouseout, or mousemove.",
+      "range": {
+        "startLine": 36,
+        "startChar": 64,
+        "endLine": 36,
+        "endChar": 82
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85167eee_c144fa6e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/mouse.js",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "      dc.sendMousePosition({x: evt.movementX, y: evt.movementY, button: evt.button, down: evt.buttons \u003e 0, device_label: evt.target.id, movement_x: evt.movementX, movement_y: evt.movementY});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "edf273eb2e6bc36b0ed05b7d192fa870616f4a56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
