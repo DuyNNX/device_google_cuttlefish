@@ -51,6 +51,24 @@
       "parentUuid": "c0770af3_30fa015b",
       "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b8eae1_9f3692e0",
+        "filename": "host/commands/process_sandboxer/policies/openwrt_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-08-14T05:56:20Z",
+      "side": 1,
+      "message": "Acknowledged. Thanks for sharing!",
+      "parentUuid": "b2d4aa61_11f1103e",
+      "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
