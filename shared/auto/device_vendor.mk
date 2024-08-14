@@ -139,6 +139,9 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/auto/evs/evs_app_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/automotive/evs/config_override.json
 endif
 
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/shared/auto/hibernation_swap/hibernation_swap.img:hibernation_swap.img
+
 BOARD_IS_AUTOMOTIVE := true
 
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/shared/auto/overlay
