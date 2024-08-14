@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb8d0b0_566efd2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-14T17:35:11Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "69730a69e6d9f967d5019fb109b4b26d4a3c1d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48346ba2_8592e7f8",
@@ -32,6 +49,24 @@
           ]
         }
       ],
+      "revId": "69730a69e6d9f967d5019fb109b4b26d4a3c1d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afe6560_a1987026",
+        "filename": "host/commands/process_sandboxer/policies/wmediumd_gen_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-14T17:35:11Z",
+      "side": 1,
+      "message": "`env-1` is bind-mounted as read-write, so `wmediumd_gen_config` can create the file `wmediumd.cfg` inside that directory.\n\nThe problem is that the policy is evaluated and the paths bind-mounted before `wmediumd_gen_config` runs, and it\u0027s only possible to bind-mount paths to files and directories that already exist.",
+      "parentUuid": "48346ba2_8592e7f8",
       "revId": "69730a69e6d9f967d5019fb109b4b26d4a3c1d71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
