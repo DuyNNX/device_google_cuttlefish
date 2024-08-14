@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48346ba2_8592e7f8",
+        "filename": "host/commands/process_sandboxer/policies/wmediumd_gen_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2024-08-14T07:22:42Z",
+      "side": 1,
+      "message": "Not sure, but does this need to add\n\n```\n.AddFile(JoinPath(host.environments_dir, \"env-1\", \"wmediumd.cfg\"),\n               /* is_ro\u003d */ false)\n```\n\nBecause this creates wmediumd.cfg file.",
+      "fixSuggestions": [
+        {
+          "fixId": "cece384e_3865986e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/policies/wmediumd_gen_config.cpp",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "      .AddFile(JoinPath(host.environments_dir, \"env-1\", \"wmediumd.cfg\"),\n               /* is_ro\u003d */ false)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69730a69e6d9f967d5019fb109b4b26d4a3c1d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
