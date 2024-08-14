@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0770af3_30fa015b",
+        "filename": "host/commands/process_sandboxer/policies/openwrt_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-08-14T04:29:38Z",
+      "side": 1,
+      "message": "The code looks fine, but I\u0027m not clear what this code is for. What\u0027s the final goal for applying sandbox on each process running in CF host?",
+      "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
