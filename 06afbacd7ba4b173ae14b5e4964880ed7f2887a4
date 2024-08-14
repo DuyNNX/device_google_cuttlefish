@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e489e3e9_42c489a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-14T05:37:06Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0770af3_30fa015b",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-08-14T04:29:38Z",
       "side": 1,
       "message": "The code looks fine, but I\u0027m not clear what this code is for. What\u0027s the final goal for applying sandbox on each process running in CF host?",
+      "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d4aa61_11f1103e",
+        "filename": "host/commands/process_sandboxer/policies/openwrt_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-14T05:37:06Z",
+      "side": 1,
+      "message": "See b/287353066 and go/cf-snowglobe, the goal is to run crosvm on production machines without using nested virtualization on GCE.",
+      "parentUuid": "c0770af3_30fa015b",
       "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
