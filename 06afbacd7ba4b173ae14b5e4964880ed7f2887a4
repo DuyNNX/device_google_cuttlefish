@@ -69,6 +69,24 @@
       "parentUuid": "b2d4aa61_11f1103e",
       "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27007d4f_72096755",
+        "filename": "host/commands/process_sandboxer/policies/openwrt_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-14T07:59:50Z",
+      "side": 1,
+      "message": "Let me go into more detail:\n\nThe plan is to run AOSP built executables on production servers without an intermediate VM like GCE, which have the requirement of go/verifiable-builds. Using sandbox policies, we can have a combination of verifiably-built executables and sandboxed executables.\n\nRunning without an intermediate VM should give us performance improvements on x86_64, and allow us to use arm64 production servers where nested virtualization is not available.",
+      "parentUuid": "60b8eae1_9f3692e0",
+      "revId": "06afbacd7ba4b173ae14b5e4964880ed7f2887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
