@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3319b3b_eb759e38",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-14T10:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b997de45_950a8420",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dafe4dd_bb74d322",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6663074c_f2e5821a",
+        "filename": "host/frontend/webrtc/html_client/js/mouse.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-14T10:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dafe4dd_bb74d322",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8092ad82_90df6b6b",
@@ -152,6 +200,30 @@
           ]
         }
       ],
+      "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b51bc80_e1bcfde3",
+        "filename": "host/libs/input_connector/socket_input_connector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-08-14T10:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8092ad82_90df6b6b",
+      "range": {
+        "startLine": 264,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 60
+      },
       "revId": "585d833be4c6126386a13622dc444ee46401ccc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
