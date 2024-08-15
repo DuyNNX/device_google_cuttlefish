@@ -40,6 +40,30 @@
       ],
       "revId": "e40c2231055c10c070f7489a690c8b166d50d5cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474867b7_1ff8a980",
+        "filename": "host/commands/process_sandboxer/policies/mkenvimage_slim.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-15T18:52:14Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "e26afa91_67a3da49",
+      "range": {
+        "startLine": 26,
+        "startChar": 48,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "e40c2231055c10c070f7489a690c8b166d50d5cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
