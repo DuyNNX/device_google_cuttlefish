@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b606ddbc_0e3d7967",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3364509
+      },
+      "writtenOn": "2024-08-15T01:26:43Z",
+      "side": 1,
+      "message": "Seems not yet",
+      "parentUuid": "05ea6786_4767c58a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "5b155a8c6d6770ac3c578ef6f1e390d5289917a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6962ceb9_7f118353",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 1
