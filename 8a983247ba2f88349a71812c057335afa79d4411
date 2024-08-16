@@ -182,6 +182,30 @@
       },
       "revId": "8a983247ba2f88349a71812c057335afa79d4411",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4953e60_9c6e39e7",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2024-08-16T23:16:32Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "parentUuid": "9401b4c1_e10fd21a",
+      "range": {
+        "startLine": 44,
+        "startChar": 63,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "8a983247ba2f88349a71812c057335afa79d4411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
