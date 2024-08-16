@@ -110,6 +110,30 @@
       },
       "revId": "8a983247ba2f88349a71812c057335afa79d4411",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa515d9_a9e82a6c",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2024-08-16T21:50:43Z",
+      "side": 1,
+      "message": "I mean something like:\n```\nHIB_SWAP_IMAGE_SIZE_GB ?\u003d 4\nifeq (\"$(wildcard $(PRODUCT_OUT)/hibernation_swap.img)\", \"\")\n$(shell dd if\u003d/dev/zero of\u003d$(PRODUCT_OUT)/hibernation_swap.img bs\u003d1K count\u003d$(HIB_SWAP_IMAGE_SIZE_GB)M)\n```",
+      "parentUuid": "5866854f_da29fdbc",
+      "range": {
+        "startLine": 44,
+        "startChar": 63,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "8a983247ba2f88349a71812c057335afa79d4411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
