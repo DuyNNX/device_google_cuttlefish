@@ -39,6 +39,30 @@
       },
       "revId": "8a983247ba2f88349a71812c057335afa79d4411",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc17d43c_a9c78126",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-08-16T20:43:46Z",
+      "side": 1,
+      "message": "I tried adding it to the shared/auto/device_vendor.mk (which seems like the more appropriate place to put this), but it seems like $(PRODUCT_OUT) is not yet defined triggering a build error.",
+      "parentUuid": "8a2ba630_1b8dc6cd",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "8a983247ba2f88349a71812c057335afa79d4411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
