@@ -63,6 +63,29 @@
       },
       "revId": "8a983247ba2f88349a71812c057335afa79d4411",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d59aa0_13b9c7f8",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2024-08-16T21:07:11Z",
+      "side": 1,
+      "message": "Should we make make the image size a configurable build time variable?",
+      "range": {
+        "startLine": 44,
+        "startChar": 63,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "8a983247ba2f88349a71812c057335afa79d4411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
