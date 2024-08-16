@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8b462a_19f6d734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-16T20:35:31Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "c93dd7ff6b07ddeab82ed1a2b4d6d91d5727ca86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f4fd5f_8c84548d",
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "c93dd7ff6b07ddeab82ed1a2b4d6d91d5727ca86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22167470_6d91f8e3",
+        "filename": "host/commands/process_sandboxer/policies/casimir_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-16T20:35:31Z",
+      "side": 1,
+      "message": "That link gives me a page saying \n\n\u003e The requested conversation has been deleted and is no longer available. [Click here](https://mail.google.com/) to go to your Gmail account.\n\nThe AOSP [Follow license and copyright best practices](\nhttps://source.android.com/docs/setup/contribute/licenses#follow_license_and_copyright_best_practices) section includes the `(C)`. However, the [Google Copyright Notice Usage](https://opensource.google/documentation/reference/copyright) follows your comment.\n\nI see that you\u0027ve [researched this](https://yaqs.corp.google.com/eng/q/1470942048801521664) in [the past](https://groups.google.com/a/google.com/g/android-chatty-eng/c/MzNy5Q1Cytk/m/SGWoIIEiBQAJ) but neither of these posts come to a definite conclusion on the format.",
+      "parentUuid": "34f4fd5f_8c84548d",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
       "revId": "c93dd7ff6b07ddeab82ed1a2b4d6d91d5727ca86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
