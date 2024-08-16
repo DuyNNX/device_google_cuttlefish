@@ -16,6 +16,29 @@
       "message": "Accidently removed performance crystalball, rerunning presubmit.",
       "revId": "8a983247ba2f88349a71812c057335afa79d4411",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2ba630_1b8dc6cd",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-16T20:20:44Z",
+      "side": 1,
+      "message": "Rather than a conditional here, can the inner segment go in a file like [`shared/auto/device_vendor.mk`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/auto/device_vendor.mk;drc\u003d7aaac009d634934a51f26991649397d83becb815)?\n\n(I don\u0027t really understand the distinction between `BoardConfig.mk` and the `inherit-product` hierarchy so this might not make sense)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "8a983247ba2f88349a71812c057335afa79d4411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
