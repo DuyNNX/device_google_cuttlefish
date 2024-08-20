@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b735ce9c_e34db156",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-08-20T00:42:37Z",
+      "side": 1,
+      "message": "Ah, that makes sense. Thanks.",
+      "parentUuid": "efafbb80_e476df4a",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "bbf74f9bb7478a782cb8f2b80fd8d1fb66bb9f37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54fc9593_79b00ea2",
