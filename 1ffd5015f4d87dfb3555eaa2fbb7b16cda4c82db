@@ -74,6 +74,30 @@
       ],
       "revId": "1ffd5015f4d87dfb3555eaa2fbb7b16cda4c82db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c2c50a_7c821b3e",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2024-08-20T07:01:34Z",
+      "side": 1,
+      "message": "This change is to limit hosttar to cf targets.",
+      "parentUuid": "6dd8bd7c_239d31b1",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 20
+      },
+      "revId": "1ffd5015f4d87dfb3555eaa2fbb7b16cda4c82db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
