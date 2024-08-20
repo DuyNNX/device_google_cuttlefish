@@ -93,45 +93,25 @@ cc_defaults {
     ],
 }
 
-soong_config_module_type {
-    name: "cf_cc_defaults",
-    module_type: "cc_defaults",
-    config_namespace: "cvdhost",
-    bool_variables: ["enforce_mac80211_hwsim"],
-    value_variables: [
-        "board_f2fs_blocksize",
-        "default_userdata_fs_type",
-    ],
-    properties: ["cflags"],
-}
-
 // This is the customization layer driven by soong config variables.
-cf_cc_defaults {
+cc_defaults {
     name: "cvd_cc_defaults",
-    soong_config_variables: {
-        // PRODUCT_ENFORCE_MAC80211_HWSIM sets this
-        enforce_mac80211_hwsim: {
-            cflags: ["-DENFORCE_MAC80211_HWSIM=true"],
-            conditions_default: {
-                cflags: [],
-            },
-        },
+    // PRODUCT_ENFORCE_MAC80211_HWSIM sets this
+    cflags: select(soong_config_variable("cvdhost", "enforce_mac80211_hwsim"), {
+        true: ["-DENFORCE_MAC80211_HWSIM=true"],
+        default: [],
+    }) +
         // TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE sets this from BoardConfig.mk
         // The only user is the page agnostic cf target
-        default_userdata_fs_type: {
-            cflags: ["-DUSERDATA_FILE_SYSTEM_TYPE=\"%s\""],
-            conditions_default: {
-                cflags: ["-DUSERDATA_FILE_SYSTEM_TYPE=\"f2fs\""],
-            },
-        },
+        select(soong_config_variable("cvdhost", "default_userdata_fs_type"), {
+            any @ fstype: ["-DUSERDATA_FILE_SYSTEM_TYPE=\"" + fstype + "\""],
+            default: ["-DUSERDATA_FILE_SYSTEM_TYPE=\"f2fs\""],
+        }) +
         // PRODUCT_F2FS_BLOCKSIZE sets this
-        board_f2fs_blocksize: {
-            cflags: ["-DF2FS_BLOCKSIZE=\"%s\""],
-            conditions_default: {
-                cflags: ["-DF2FS_BLOCKSIZE=\"4096\""],
-            },
-        },
-    },
+        select(soong_config_variable("cvdhost", "board_f2fs_blocksize"), {
+            any @ blocksize: ["-DF2FS_BLOCKSIZE=\"" + blocksize + "\""],
+            default: ["-DF2FS_BLOCKSIZE=\"4096\""],
+        }),
 }
 
 // Defaults for cuttlefish modules that are available only in the guest OS (i.e. cuttlefish running

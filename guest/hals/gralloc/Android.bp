@@ -16,19 +16,7 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-soong_config_module_type {
-    name: "cf_apex",
-    module_type: "apex",
-    config_namespace: "cvd",
-    bool_variables: [
-        "RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL",
-    ],
-    properties: [
-        "defaults",
-    ],
-}
-
-cf_apex {
+apex {
     name: "com.google.cf.gralloc",
     manifest: "apex_manifest.json",
     key: "com.google.cf.apex.key",
@@ -48,13 +36,10 @@ cf_apex {
         "android.hardware.graphics.allocator-service.minigbm",
     ],
 
-    soong_config_variables: {
-        RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL: {
-            defaults: [
-                "com.google.cf.gralloc-mapper-defaults",
-            ],
-        },
-    },
+    defaults: select(release_flag("RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL"), {
+        true: ["com.google.cf.gralloc-mapper-defaults"],
+        default: [],
+    }),
 }
 
 apex_defaults {
