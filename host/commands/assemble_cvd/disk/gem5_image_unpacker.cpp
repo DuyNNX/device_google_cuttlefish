@@ -16,6 +16,8 @@
 
 #include "host/commands/assemble_cvd/disk/disk.h"
 
+#include <android-base/file.h>
+
 #include "common/libs/utils/files.h"
 #include "host/commands/assemble_cvd/boot_image_utils.h"
 #include "host/libs/config/feature.h"
@@ -72,13 +74,13 @@ Result<void> Gem5ImageUnpacker(
       "\"" << binaries_dir << "\": " << strerror(errno));
   CF_EXPECT(cuttlefish::Copy(
       instance_.bootloader(),
-      binaries_dir + "/" + cpp_basename(instance_.bootloader())));
+      binaries_dir + "/" + android::base::Basename(instance_.bootloader())));
 
   // Gem5 also needs the ARM version of the bootloader, even though it
   // doesn't use it. It'll even open it to check it's a valid ELF file.
   // Work around this by copying such a named file from the same directory
-  CF_EXPECT(cuttlefish::Copy(cpp_dirname(instance_.bootloader()) + "/boot.arm",
-                             binaries_dir + "/boot.arm"));
+  CF_EXPECT(Copy(android::base::Dirname(instance_.bootloader()) + "/boot.arm",
+                 binaries_dir + "/boot.arm"));
 
   return {};
 }
