@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e83d80_f65baec1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2024-08-20T06:57:43Z",
+      "side": 1,
+      "message": "According to aops/3189510/1/Android.mk, the `cvd-host_package` is only required when the `TARGET_BOARD_PLATFORM` is one of `vsoc_arm`, `vsoc_arm64`, `vsoc_riscv64`, `vsoc_x86`, or `vsoc_x86_64`.\n\nBy restricting its build to only `Cuttlefish` targets instead of all `droidcore` targets, we can improve build performance and significantly reduce storage usage.",
+      "revId": "1ffd5015f4d87dfb3555eaa2fbb7b16cda4c82db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3590c48_00471f54",
@@ -14,6 +31,47 @@
       "writtenOn": "2024-08-20T06:50:18Z",
       "side": 1,
       "message": "Validation: the cvd host package is in the presubmit result of cf_gwear_x86-trunk_staging-userdebug. But it is not buid in eos-trunk_staging-userdebug and raven-trunk_food-eng.",
+      "revId": "1ffd5015f4d87dfb3555eaa2fbb7b16cda4c82db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd8bd7c_239d31b1",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2024-08-20T06:57:43Z",
+      "side": 1,
+      "message": "Does `hosttar` also need to be restricted to Cuttlefish targets?",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fe173cb_062f7c4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "build/cvd-host-package.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Phony(\"cvd-host_package\", cvdHostPackageTarball...)\n"
+            }
+          ]
+        }
+      ],
       "revId": "1ffd5015f4d87dfb3555eaa2fbb7b16cda4c82db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
