@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2ee625_5e81b821",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2024-08-20T17:52:47Z",
+      "side": 1,
+      "message": "Soong shouldn\u0027t need to get this from the environment, it should go through `soong.variables` instead.",
+      "revId": "4c5499c2a62df018b7d271abe0f2f261cfef4e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
