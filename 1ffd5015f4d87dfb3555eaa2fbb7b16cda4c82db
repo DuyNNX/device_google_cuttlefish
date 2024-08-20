@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f99876_b5314f3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2024-08-20T07:12:49Z",
+      "side": 1,
+      "message": "Thanks for the advice. Update commit message to make it clear.",
+      "parentUuid": "64e83d80_f65baec1",
+      "revId": "1ffd5015f4d87dfb3555eaa2fbb7b16cda4c82db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3590c48_00471f54",
