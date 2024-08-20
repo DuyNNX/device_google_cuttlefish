@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efafbb80_e476df4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1930620
+      },
+      "writtenOn": "2024-08-20T00:40:45Z",
+      "side": 1,
+      "message": "It\u0027s a LLNDK interface that we can\u0027t just remove, even if nobody uses it. Will update.",
+      "parentUuid": "69fd389a_191ebda5",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "bbf74f9bb7478a782cb8f2b80fd8d1fb66bb9f37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54fc9593_79b00ea2",
         "filename": "system_image/Android.bp",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2024-08-20T00:19:56Z",
       "side": 1,
       "message": "I don\u0027t think this line is needed as it is also added to multilib.both.deps in the below.",
+      "revId": "bbf74f9bb7478a782cb8f2b80fd8d1fb66bb9f37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73aed77a_4dd52f59",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1930620
+      },
+      "writtenOn": "2024-08-20T00:40:45Z",
+      "side": 1,
+      "message": "I think you\u0027re right. Lemme test.",
+      "parentUuid": "54fc9593_79b00ea2",
       "revId": "bbf74f9bb7478a782cb8f2b80fd8d1fb66bb9f37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
