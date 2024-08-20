@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed383b68_74480497",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3376383
+      },
+      "writtenOn": "2024-08-20T12:28:27Z",
+      "side": 1,
+      "message": "For the reference, if we emulate VSync properly (sending out frames corresponding to the timings in https://cs.android.com/android/platform/superproject/main/+/main:device/generic/goldfish-opengl/system/hwc3/VsyncThread.cpp), then we don\u0027t need to have the \"slightly lower FPS\" magic value.\n\nThe 20ms trick is pretty neat in that it doesn\u0027t require plumbing though, so feel free to merge this as-is and evaluate whether integrating VSync is worthwhile separately.",
+      "revId": "782bdb543ac155e466abfee986e059f05423c31d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
