@@ -81,6 +81,30 @@
       },
       "revId": "c93dd7ff6b07ddeab82ed1a2b4d6d91d5727ca86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04d58d4_1c326c20",
+        "filename": "host/commands/process_sandboxer/policies/casimir_control_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-21T20:24:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22167470_6d91f8e3",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "c93dd7ff6b07ddeab82ed1a2b4d6d91d5727ca86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
