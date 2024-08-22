@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77068c2c_65a1d948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2024-08-22T05:44:07Z",
+      "side": 1,
+      "message": "confirmed in b/361249686#comment15, let\u0027s revert this ASAP",
+      "revId": "653d6e8635acfc1757061006c59d77a094da04c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
