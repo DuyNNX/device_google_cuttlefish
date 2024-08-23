@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "853457bc_2e1a7039",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-08-23T17:58:52Z",
+      "side": 1,
+      "message": "Could you double check with a 50 instance ABTD run of `snapshot_powerwash_feature_test` to test that this won\u0027t trigger b/361249686 again?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "9a169dca16057eba649428b4993d855a086f0965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7eea16c_b7b833c4",
@@ -14,6 +37,75 @@
       "writtenOn": "2024-08-23T17:36:52Z",
       "side": 1,
       "message": "Ran 100 iterations of the affected test with this cl: https://android-build.corp.google.com/abtd/run/L34900030006027055/\nFailed once, with an error that seems unreleated.",
+      "revId": "9a169dca16057eba649428b4993d855a086f0965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a31240_e46bf47b",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-08-23T17:58:52Z",
+      "side": 1,
+      "message": "Does this need a\n\n```suggestion\n    if (display_handler) {\n      display_handler-\u003eRequestRepeatingFrames(false);\n    }\n```\n\ngiven the `std::weak_ptr` lock?",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 51
+      },
+      "revId": "9a169dca16057eba649428b4993d855a086f0965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126739a3_62fcdb7f",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-08-23T17:58:52Z",
+      "side": 1,
+      "message": "Ditto:\n\n\n\n```suggestion\n    if (display_handler) {\n      display_handler-\u003eRequestRepeatingFrames(true);\n    }\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "9a169dca16057eba649428b4993d855a086f0965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0d88fd_b297373f",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-08-23T17:58:52Z",
+      "side": 1,
+      "message": "optional: WDYT about renaming this to `num_active_clients_` and  splitting `RequestRepeatingFrames()` into `AddDisplayClient()` and `RemoveDisplayClient()`? I think that could make it a little easier for readers of `display_handler.cpp` that there should always be one \"request\" per client.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 35
+      },
       "revId": "9a169dca16057eba649428b4993d855a086f0965",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
