@@ -191,7 +191,7 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
   const auto& secure_hals = CF_EXPECT(config.secure_hals());
   bootconfig_args["androidboot.vendor.apex.com.android.hardware.keymint"] =
       secure_hals.count(SecureHal::kGuestKeymintInsecure)
-          ? "com.android.hardware.keymint.rust_nonsecure"
+          ? "com.android.hardware.keymint.cpp_nonsecure"
           : "com.android.hardware.keymint.rust_cf_remote";
 
   // Preemptive for when we set up the HAL to be runtime selectable
