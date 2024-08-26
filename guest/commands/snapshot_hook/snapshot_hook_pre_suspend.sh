@@ -22,3 +22,5 @@ set -eux
 /system/bin/cmd bluetooth_manager disable
 /system/bin/cmd bluetooth_manager wait-for-state:STATE_OFF
 /system/bin/cmd uwb disable-uwb
+
+/system/bin/sleep 5s
