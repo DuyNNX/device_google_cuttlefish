@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca616b1f_452e3c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-08-26T22:19:05Z",
+      "side": 1,
+      "message": "We\u0027ll have to keep this kernel-commandline in.\n\nFor run-time swaps of older kernels (14-6.1) on this aosp build - we have to support kunit which is built in. Since AOSP doesn\u0027t get bumped to Android 16 (when it no longer supports launch kernels of 14-6,1) until after the AOSP push in October - this shouldn\u0027t be landed until then.",
+      "revId": "2d92bee08e0536bae22fec5a50bd7690a504aa87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
