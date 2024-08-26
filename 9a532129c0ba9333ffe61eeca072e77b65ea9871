@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9befade_84244dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-08-26T04:32:14Z",
+      "side": 1,
+      "message": "Do we still need this revert? Other than plugging in a virtio-mouse device to the VM this is a pure frontend change.",
+      "revId": "9a532129c0ba9333ffe61eeca072e77b65ea9871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
