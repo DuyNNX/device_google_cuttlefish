@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db459e2_20308640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-26T22:20:39Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "26159620337d0bea0fa7ef41349270e8050a1e8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46d17872_dae8a286",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-08-26T22:00:41Z",
       "side": 1,
       "message": "Is 0 really a valid port for this flag? IIUC that\u0027s used to let the kernel pick a port for you.",
+      "range": {
+        "startLine": 460,
+        "startChar": 30,
+        "endLine": 460,
+        "endChar": 33
+      },
+      "revId": "26159620337d0bea0fa7ef41349270e8050a1e8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ad7ba3_44311260",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-26T22:20:39Z",
+      "side": 1,
+      "message": "If the kernel picks a port this should still work, but it may be difficult to access.",
+      "parentUuid": "46d17872_dae8a286",
       "range": {
         "startLine": 460,
         "startChar": 30,
