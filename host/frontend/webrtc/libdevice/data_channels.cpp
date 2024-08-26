@@ -136,10 +136,17 @@ class InputChannelHandler : public DataChannelHandler {
       CF_EXPECT(
           ValidateJsonObject(evt, "keyboard",
                              {{"event_type", Json::ValueType::stringValue},
-                              {"keycode", Json::ValueType::stringValue}}));
+                              {"keycode", Json::ValueType::stringValue},
+                              {"key_map", Json::ValueType::objectValue}}));
       auto down = evt["event_type"].asString() == std::string("keydown");
       auto code = DomKeyCodeToLinux(evt["keycode"].asString());
-      CF_EXPECT(observer()->OnKeyboardEvent(code, down));
+      auto alt_key = evt["key_map"]["alt_key"].asBool();
+      // Use alt-w to replace alt-tab since it's captured by OS as priority.
+      if (alt_key && evt["keycode"].asString() == "KeyW") {
+        CF_EXPECT(observer()->OnKeyboardEvent(DomKeyCodeToLinux("Tab"), down));
+      } else {
+        CF_EXPECT(observer()->OnKeyboardEvent(code, down));
+      }
     } else if (event_type == "wheel") {
       CF_EXPECT(ValidateJsonObject(evt, "wheel",
                                    {{"pixels", Json::ValueType::intValue}}));

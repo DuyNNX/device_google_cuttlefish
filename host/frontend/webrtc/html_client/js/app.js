@@ -993,7 +993,9 @@ class DeviceControlApp {
       // focus, if the default behavior is not prevented.
       e.preventDefault();
     }
-    this.#deviceConnection.sendKeyEvent(e.code, e.type);
+
+    let keyMap = {alt_key: e.altKey};
+    this.#deviceConnection.sendKeyEvent(e.code, e.type, keyMap);
   }
 
   #startWheelCapture(elm) {

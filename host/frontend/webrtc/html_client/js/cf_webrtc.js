@@ -306,8 +306,8 @@ class DeviceConnection {
     this.#sendJsonInput(events);
   }
 
-  sendKeyEvent(code, type) {
-    this.#sendJsonInput({type: 'keyboard', keycode: code, event_type: type});
+  sendKeyEvent(code, type, key_map) {
+    this.#sendJsonInput({type: 'keyboard', keycode: code, event_type: type, key_map: key_map});
   }
 
   sendWheelEvent(pixels) {
