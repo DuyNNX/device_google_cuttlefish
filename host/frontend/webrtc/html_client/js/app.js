@@ -987,13 +987,28 @@ class DeviceControlApp {
     elem.addEventListener('keyup', evt => this.#onKeyEvent(evt));
   }
 
+  #convertSpecificKey(keyCode) {
+    const keyMap = new Map([
+      ["KeyW", "Tab"]
+    ]);
+    if (keyMap.has(keyCode)) {
+      return keyMap.get(keyCode);
+    }
+    return keyCode;
+  }
+
   #onKeyEvent(e) {
     if (e.cancelable) {
       // Some keyboard events cause unwanted side effects, like elements losing
       // focus, if the default behavior is not prevented.
       e.preventDefault();
     }
-    this.#deviceConnection.sendKeyEvent(e.code, e.type);
+    // Use alt-w to replace alt-tab since it's captured by OS as priority.
+    if (e.altKey) {
+      this.#deviceConnection.sendKeyEvent(this.#convertSpecificKey(e.code), e.type);
+    } else {
+      this.#deviceConnection.sendKeyEvent(e.code, e.type);
+    }
   }
 
   #startWheelCapture(elm) {
