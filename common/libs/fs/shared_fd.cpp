@@ -752,6 +752,13 @@ SharedFD SharedFD::VsockServer(
   return VsockServer(VMADDR_PORT_ANY, type, vhost_user_vsock_listening_cid);
 }
 
+std::string SharedFD::GetVhostUserVsockAddr(
+    unsigned int port, int vhost_user_vsock_listening_cid) {
+  return fmt::format("/tmp/vsock_{}_{}/vm.vsock_{}",
+                     vhost_user_vsock_listening_cid, std::to_string(getuid()),
+                     port);
+}
+
 SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type,
                                bool vhost_user) {
 #ifndef CUTTLEFISH_HOST
