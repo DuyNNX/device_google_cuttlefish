@@ -16,6 +16,24 @@
       "message": "We\u0027ll have to keep this kernel-commandline in.\n\nFor run-time swaps of older kernels (14-6.1) on this aosp build - we have to support kunit which is built in. Since AOSP doesn\u0027t get bumped to Android 16 (when it no longer supports launch kernels of 14-6,1) until after the AOSP push in October - this shouldn\u0027t be landed until then.",
       "revId": "2d92bee08e0536bae22fec5a50bd7690a504aa87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f586c573_cfe80a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123518
+      },
+      "writtenOn": "2024-08-27T00:01:05Z",
+      "side": 1,
+      "message": "KUnit build rules were not backported to android14-6.1, and we don\u0027t have plan to support it on android14-6.1.",
+      "parentUuid": "ca616b1f_452e3c2e",
+      "revId": "2d92bee08e0536bae22fec5a50bd7690a504aa87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
