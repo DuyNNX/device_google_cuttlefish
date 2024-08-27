@@ -42,6 +42,9 @@ std::vector<std::string> VmManagerKernelCmdline(
     const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<std::string> vm_manager_cmdline;
+
+  vm_manager_cmdline.push_back("clock=kvm-clock");
+
   if (config.vm_manager() == VmmMode::kQemu) {
     Arch target_arch = instance.target_arch();
     if (target_arch == Arch::Arm64 || target_arch == Arch::Arm) {
