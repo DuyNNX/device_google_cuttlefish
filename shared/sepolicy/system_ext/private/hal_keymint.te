@@ -1,0 +1,31 @@
+type hal_keymint_server_system, domain, coredomain;
+type hal_keymint_server_system_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(hal_keymint_server_system)
+
+# todo: create a hal_keymint_system base profile in order to be able to use
+# the macro hal_server_domain:
+# hal_server_domain(hal_keymint_server_system, hal_keymint)
+
+# todo: figure a new profile hal_keymint_client
+#binder_call(hal_keymint_client, hal_keymint_server_system)
+
+binder_call(hal_keymint_server_system, servicemanager)
+
+# Let hal_keymint_server_system to create vsock connection from the guest Trusty VMs
+allow hal_keymint_server_system self:vsock_socket { create_socket_perms_no_ioctl };
+neverallow { domain -hal_keymint_server_system } hal_keymint_server_system:vsock_socket { create };
+
+
+# todo: review below and confirm they are not needed for a system hal
+# type keymint_device_system, dev_type;
+
+# allow hal_keymint_server_system device:dir r_dir_perms;
+# allow hal_keymint_server_system keymint_device_system:chr_file rw_file_perms;
+
+# Write to kernel log (/dev/kmsg)
+#allow hal_keymint_server_system kmsg_device:chr_file w_file_perms;
+#allow hal_keymint_server_system kmsg_device:chr_file getattr;
+
+#get_prop(hal_keymint_server_system, vendor_security_patch_level_prop)
+#get_prop(hal_keymint_server_system, vendor_boot_security_patch_level_prop)
+#get_prop(hal_keymint_server_system, serialno_prop)
