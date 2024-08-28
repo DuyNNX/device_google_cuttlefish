@@ -194,7 +194,7 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
         "com.android.hardware.keymint.rust_nonsecure";
   } else if (secure_hals.count(SecureHal::kGuestKeymintTrustyInsecure)) {
     bootconfig_args["androidboot.vendor.apex.com.android.hardware.keymint"] =
-        "com.android.hardware.keymint.rust_cf_host_trusty";
+        "com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure";
   } else {
     bootconfig_args["androidboot.vendor.apex.com.android.hardware.keymint"] =
         "com.android.hardware.keymint.rust_cf_remote";

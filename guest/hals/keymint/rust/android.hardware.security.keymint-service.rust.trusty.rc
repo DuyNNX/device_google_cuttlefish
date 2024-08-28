@@ -1,25 +1,8 @@
+# `on init` is normally not available for .rc files in vendor apexes
+# But the keymint apex is okay because it's bootstrap APEX.
+# For bootstrap APEXes, `on init` is the earliest available trigger.
 on init
-    start trusty_vm
-
-on late-init
-    # TODO(b/357821690): Wait for the system property set in Trusty VM when it is ready instead
-    wait /dev/trusty-ipc-dev0 20
-    start vendor.keymint.rust-cf-trusty
-
-# TODO: remove --disable-sandbox. This is workaround for a missing /var/empty directory
-# TODO(b/325851928): Remove the raw crosvm binary call with AVF APIs once the early-boot solution
-# is in place.
-service trusty_vm /apex/com.android.virt/bin/crosvm --syslog-tag="trusty-vm-test" run \
-        /apex/com.android.hardware.keymint/etc/bin/lk.elf \
-        --disable-sandbox --vsock ${ro.hardware.trusty_vm_cid} \
-        --serial type=syslog --mem size=256
-    user nobody
-    disabled
-
-service vendor.keymint.rust-cf-trusty /apex/com.android.hardware.keymint/bin/hw/android.hardware.security.keymint-service.rust.trusty.nonsecure \
-  --dev ${ro.hardware.trusty_ipc_dev.keymint:-/dev/trusty-ipc-dev0}
-    user nobody
-    # The keymint service is not allowed to restart.
-    # If it crashes, a device restart is required.
-    oneshot
-    disabled
+    # ro properties (set only once by init.rc)
+    # to enable the system Keymint HAL implemented with the system Trusty VM
+    setprop ro.hardware.security.trusty_vm.system 1
+    setprop ro.hardware.security.keymint.trusty.system 1
