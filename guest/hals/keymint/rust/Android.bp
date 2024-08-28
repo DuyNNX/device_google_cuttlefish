@@ -110,27 +110,11 @@ apex {
 }
 
 apex {
-    name: "com.android.hardware.keymint.rust_cf_host_trusty",
+    name: "com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure",
     defaults: ["com.android.hardware.keymint.rust_defaults"],
     file_contexts: "file_contexts_trusty",
-    binaries: [
-        "android.hardware.security.keymint-service.rust.trusty.nonsecure",
-    ],
     prebuilts: [
         // init_rc
         "android.hardware.security.keymint-service.rust.trusty.rc",
-        "trusty_vm",
     ],
-}
-
-prebuilt_etc {
-    name: "trusty_vm",
-    sub_dir: "bin",
-    filename: "lk.elf",
-    arch: {
-        x86_64: {
-            src: "//device/google/cuttlefish_prebuilts/trusty:trusty_generic-x86_64-test.lk.elf",
-        },
-    },
-    src: ":empty_file",
 }
