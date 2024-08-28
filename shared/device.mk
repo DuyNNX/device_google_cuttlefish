@@ -413,6 +413,21 @@ PRODUCT_PACKAGES += \
 endif
 
 #
+# Trusty VM for Keymint and Gatekeeper HAL
+#
+PRODUCT_SOONG_NAMESPACES += device/google/cuttlefish_prebuilts/trusty
+TRUSTY_KEYMINT_IMPL ?= rust
+TRUSTY_SYSTEM_VM ?= nonsecure
+$(call inherit-product, system/core/trusty/keymint/trusty-keymint.mk)
+$(call inherit-product, system/core/trusty/trusty-storage-cf.mk)
+$(call inherit-product, device/google/cuttlefish_prebuilts/trusty/trusty-vm.mk)
+
+PRODUCT_PACKAGES += \
+    keystore2 \
+    tipc-test \
+    trusty-ut-ctrl \
+
+#
 # KeyMint HAL
 #
 PRODUCT_PACKAGES += \
