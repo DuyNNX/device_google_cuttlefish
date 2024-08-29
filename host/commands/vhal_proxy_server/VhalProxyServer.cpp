@@ -34,6 +34,7 @@ using ::android::hardware::automotive::vehicle::virtualization::
 // argv[1]: Config directory path containing property config file (e.g.
 // DefaultProperties.json).
 // argv[2]: The vsock port number used by this server.
+// argv[3] (optional): The vhost user vsock path if vhost user vsock is used.
 int main(int argc, char* argv[]) {
   CHECK(argc >= 3) << "Not enough arguments, require at least 2: config file "
                       "path and vsock port";
@@ -41,17 +42,26 @@ int main(int argc, char* argv[]) {
   unsigned int port;
   CHECK(android::base::ParseUint(argv[2], &port))
       << "Failed to parse port as uint";
-  VsockConnectionInfo vsock = {.cid = VMADDR_CID_HOST, .port = port};
-
   auto eth_addr = fmt::format("localhost:{}", port);
-  std::vector<std::string> listen_addrs = {vsock.str(), eth_addr};
+
+  std::string grpc_server_addr;
+
+  if (argc == 3) {
+    // If we only have 3 arguments, we are not using vhost user vsock.
+    VsockConnectionInfo vsock = {.cid = VMADDR_CID_HOST, .port = port};
+    grpc_server_addr = vsock.str();
+  } else {
+    // Otherwise, the 4th argument is the vhost user vsock path.
+    grpc_server_addr = fmt::format("unix://{}", argv[3]);
+  }
+  std::vector<std::string> listen_addrs = {grpc_server_addr, eth_addr};
 
   auto fake_hardware =
       std::make_unique<FakeVehicleHardware>(argv[1], "", false);
   auto proxy_server = std::make_unique<GrpcVehicleProxyServer>(
       listen_addrs, std::move(fake_hardware));
 
-  LOG(INFO) << "VHAL Server is listening on " << vsock.str() << ", "
+  LOG(INFO) << "VHAL Server is listening on " << grpc_server_addr << ", "
             << eth_addr;
 
   proxy_server->Start().Wait();

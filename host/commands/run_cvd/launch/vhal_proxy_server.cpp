@@ -15,6 +15,7 @@
 
 #include "host/commands/run_cvd/launch/launch.h"
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/known_paths.h"
@@ -27,9 +28,15 @@ std::optional<MonitorCommand> VhalProxyServer(
   if (!instance.start_vhal_proxy_server()) {
     return {};
   }
-  return Command(VhalProxyServerBinary())
-      .AddParameter(VhalProxyServerConfig())
-      .AddParameter(config.vhal_proxy_server_port());
+  Command command = Command(VhalProxyServerBinary())
+                        .AddParameter(VhalProxyServerConfig())
+                        .AddParameter(config.vhal_proxy_server_port());
+  if (instance.vhost_user_vsock()) {
+    std::string vhost_user_vsock_addr = SharedFD::GetVhostUserVsockServerAddr(
+        config.vhal_proxy_server_port(), instance.vsock_guest_cid());
+    command.AddParameter(vhost_user_vsock_addr);
+  }
+  return command;
 }
 
 }  // namespace cuttlefish
