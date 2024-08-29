@@ -16,6 +16,24 @@
       "message": "Thanks! can you update `tools/launch_cvd_arm64_server_docker.sh` as well?",
       "revId": "e226116bb3ea502388526bade562ec211b648e9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba5437c_f8a62c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-08-29T01:49:16Z",
+      "side": 1,
+      "message": "Done, ptal",
+      "parentUuid": "f7d90341_b6f36d6d",
+      "revId": "e226116bb3ea502388526bade562ec211b648e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
