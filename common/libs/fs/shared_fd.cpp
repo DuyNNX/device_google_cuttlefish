@@ -715,11 +715,9 @@ SharedFD SharedFD::VsockServer(
          "guest";
 #endif
   if (vhost_user_vsock_listening_cid) {
-    // TODO(b/277909042): better path than /tmp/vsock_{}/vm.vsock_{}
+
     return SharedFD::SocketLocalServer(
-        fmt::format("/tmp/vsock_{}_{}/vm.vsock_{}",
-                    *vhost_user_vsock_listening_cid, std::to_string(getuid()),
-                    port),
+        GetVhostUserVsockAddr(port, *vhost_user_vsock_listening_cid),
         false /* abstract */, type, 0666 /* mode */);
   }
 
@@ -750,6 +748,14 @@ SharedFD SharedFD::VsockServer(
 SharedFD SharedFD::VsockServer(
     int type, std::optional<int> vhost_user_vsock_listening_cid) {
   return VsockServer(VMADDR_PORT_ANY, type, vhost_user_vsock_listening_cid);
+}
+
+std::string SharedFD::GetVhostUserVsockAddr(
+    unsigned int port, int vhost_user_vsock_listening_cid) {
+  // TODO(b/277909042): better path than /tmp/vsock_{}/vm.vsock_{}
+  return fmt::format("/tmp/vsock_{}_{}/vm.vsock_{}",
+                     vhost_user_vsock_listening_cid, std::to_string(getuid()),
+                     port);
 }
 
 SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type,
