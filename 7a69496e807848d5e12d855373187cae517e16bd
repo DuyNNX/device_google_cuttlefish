@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfdbaba_42bbf6d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249497
+      },
+      "writtenOn": "2024-08-29T20:36:24Z",
+      "side": 1,
+      "message": "Thanks for the quick review.  I\u0027ll wait for Ashish to to also approve before submitting.",
+      "revId": "7a69496e807848d5e12d855373187cae517e16bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
