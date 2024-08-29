@@ -22,6 +22,53 @@
       },
       "revId": "898a2fd9ed79aeedd06a6670c548210ca558de78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e5bc35_fd084700",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-08-29T02:00:23Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1dc03132_c9f0c45a",
+      "range": {
+        "startLine": 757,
+        "startChar": 21,
+        "endLine": 757,
+        "endChar": 50
+      },
+      "revId": "898a2fd9ed79aeedd06a6670c548210ca558de78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15efac4_6e3c1661",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-08-29T02:00:23Z",
+      "side": 1,
+      "message": "what if making argv[2] is just a path? (either `vsock:2:\u003cport\u003e` or `unix://tmp/vsock_{}_{}/vm.vsock_{}`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "898a2fd9ed79aeedd06a6670c548210ca558de78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
