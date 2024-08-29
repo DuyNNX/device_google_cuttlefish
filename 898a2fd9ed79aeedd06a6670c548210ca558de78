@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc03132_c9f0c45a",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-29T01:13:23Z",
+      "side": 1,
+      "message": "Can this share code with the path calculation in `VsockClient` so the two stay synchronized?",
+      "range": {
+        "startLine": 757,
+        "startChar": 21,
+        "endLine": 757,
+        "endChar": 50
+      },
+      "revId": "898a2fd9ed79aeedd06a6670c548210ca558de78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
