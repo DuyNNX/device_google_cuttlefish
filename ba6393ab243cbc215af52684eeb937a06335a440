@@ -16,6 +16,23 @@
       "message": "I wonder whether this CL shoud instead be squashed with the previous one.\n@aliceywang let me know what you think!",
       "revId": "ba6393ab243cbc215af52684eeb937a06335a440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d3b0d5_8de1c74b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-08-30T12:55:39Z",
+      "side": 1,
+      "message": "I squashed this cl into the previous one as it mostly reverts some changes made in that cl \u003d\u003e https://r.android.com/3206879",
+      "revId": "ba6393ab243cbc215af52684eeb937a06335a440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
