@@ -41,7 +41,7 @@ cc_binary {
     ],
     defaults: [
         "tombstone_transmit_defaults",
-        "cuttlefish_guest_product_only"
+        "cuttlefish_guest_only"
     ],
 }
 
@@ -70,5 +70,5 @@ cc_binary {
     srcs: [
         "tombstone_producer.cpp",
     ],
-    defaults: ["cuttlefish_guest_product_only"],
+    defaults: ["cuttlefish_guest_only"],
 }

@@ -1,0 +1,11 @@
+type tombstone_transmit, domain;
+type tombstone_transmit_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(tombstone_transmit);
+
+get_prop(tombstone_transmit, vendor_vsock_tombstone_port_prop)
+
+net_domain(tombstone_transmit)
+r_dir_file(tombstone_transmit, tombstone_data_file)
+
+allow tombstone_transmit self:{ vsock_socket } { create_socket_perms_no_ioctl };
