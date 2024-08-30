@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab2d7b8_94368f69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-08-30T05:29:21Z",
+      "side": 1,
+      "message": "I wonder whether this CL shoud instead be squashed with the previous one.\n@aliceywang let me know what you think!",
+      "revId": "ba6393ab243cbc215af52684eeb937a06335a440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
