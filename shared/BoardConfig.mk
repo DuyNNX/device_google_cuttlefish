@@ -350,7 +350,7 @@ BOARD_KERNEL_CMDLINE += panic=-1
 BOARD_KERNEL_CMDLINE += 8250.nr_uarts=1
 
 # Cuttlefish doesn't use CMA, so don't reserve RAM for it
-BOARD_KERNEL_CMDLINE += cma=0
+BOARD_KERNEL_CMDLINE += cma=32M
 
 # Default firmware load path
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/etc/
