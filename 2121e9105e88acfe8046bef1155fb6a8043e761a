@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5100e3c3_f9c97de1",
+        "filename": "shared/sepolicy/system_ext/private/hal_keymint.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-08-30T05:26:35Z",
+      "side": 1,
+      "message": "@aliceywang@google.com please review these carefully and recommend how to tighten the sepolicy.",
+      "revId": "2121e9105e88acfe8046bef1155fb6a8043e761a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
