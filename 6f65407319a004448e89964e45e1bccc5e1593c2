@@ -16,6 +16,41 @@
       "message": "just out of curiosity, can we maintain these rules by static files(like https://cs.android.com/search?q\u003dseccomp%20f:%5C.policy\u0026sq\u003d\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain) instead of code?",
       "revId": "6f65407319a004448e89964e45e1bccc5e1593c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96ee26b_109123a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-31T01:48:12Z",
+      "side": 1,
+      "message": "This is an implementation detail of minijail versus sandbox2, which are both frontends over [`seccomp`](https://man7.org/linux/man-pages/man2/seccomp.2.html). minijail has a [config parser](https://cs.android.com/android/platform/superproject/main/+/main:external/minijail/config_parser.c;drc\u003d4c33189fa48ba225ad4e9e2133020ea5f52b5486) to interpret these text files, but sandbox2 does not, instead only supporting these policies as code.\n\nSandbox2 is [recommended](https://docs.google.com/document/d/1MhbQQcqr458DSxVuvweiuuU3uKxWIu7g31C_oMelIFU/edit?resourcekey\u003d0-uy0sejAOqraIFi-wbecw5g\u0026disco\u003dAAAA0bM8Wwo) by the team that performed the security review for this project, since the library is owned by their team.",
+      "parentUuid": "212af626_cc9c1289",
+      "revId": "6f65407319a004448e89964e45e1bccc5e1593c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34c29ff_5cefeef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-08-31T01:48:12Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "6f65407319a004448e89964e45e1bccc5e1593c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
