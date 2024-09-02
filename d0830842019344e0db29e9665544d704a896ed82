@@ -22,6 +22,30 @@
       },
       "revId": "d0830842019344e0db29e9665544d704a896ed82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742da354_1880516f",
+        "filename": "host/commands/process_sandboxer/policies/wmediumd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-02T02:03:44Z",
+      "side": 1,
+      "message": "I\u0027m confused by something making `socket(AF_INET, ...)` and `socket(AF_INET6, ...)` system calls despite the gRPC server only being configured for [`AddListeningPort(\"unix:...\")`](https://cs.android.com/android/platform/superproject/main/+/main:external/wmediumd/wmediumd_server/wmediumd_server.cc;l\u003d384;drc\u003daed623b43b083a41325352643b8da02d2cc88cbf). This behavior is coming up for all of the executables that use gRPC so I don\u0027t think it\u0027s `wmediumd`-specific.\n\nSetting up the system call to fail with `EACCES` doesn\u0027t seem to break anything, but I would like to know eventually where this is coming from and if it\u0027s possible to avoid the system call.",
+      "parentUuid": "70d39f0d_2ae89793",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "d0830842019344e0db29e9665544d704a896ed82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
