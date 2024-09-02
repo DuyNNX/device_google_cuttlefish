@@ -16,6 +16,24 @@
       "message": "@aliceywang@google.com please review these carefully and recommend how to tighten the sepolicy.",
       "revId": "2121e9105e88acfe8046bef1155fb6a8043e761a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad79e18b_f3e350d3",
+        "filename": "shared/sepolicy/system_ext/private/hal_keymint.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-02T12:36:32Z",
+      "side": 1,
+      "message": "Let\u0027s first make it work in selinux permissive mode and then fix the selinux :)",
+      "parentUuid": "5100e3c3_f9c97de1",
+      "revId": "2121e9105e88acfe8046bef1155fb6a8043e761a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

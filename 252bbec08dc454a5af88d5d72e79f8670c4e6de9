@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90646183_4304a371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-02T12:36:32Z",
+      "side": 1,
+      "message": "I\u0027ve squashed the cl aosp/2817998 into this one as this cl also defines secure storage related permissions.",
+      "revId": "252bbec08dc454a5af88d5d72e79f8670c4e6de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b26752_edf50865",
+        "filename": "shared/sepolicy/system_ext/private/hal_keymint.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-02T12:36:32Z",
+      "side": 1,
+      "message": "I changed this to `hal_server_domain` to make it conform to the HAL selinux rules.\n\n[1] https://source.android.com/docs/core/architecture/aidl/aidl-hals#sepolicy",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "252bbec08dc454a5af88d5d72e79f8670c4e6de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
