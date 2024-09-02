@@ -46,6 +46,30 @@
       },
       "revId": "d0830842019344e0db29e9665544d704a896ed82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb87693_8a873356",
+        "filename": "host/commands/process_sandboxer/policies/wmediumd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-09-02T02:20:44Z",
+      "side": 1,
+      "message": "```\n[00007f3a9d105b87] socket(AF_INET, SOCK_STREAM, IPPROTO_IP) \u003d 4\n \u003e /usr/lib/x86_64-linux-gnu/libc.so.6(__socket+0x7) [0x10cb87]\n \u003e out/host/linux-x86/lib64/libgrpc++_unsecure.so(probe_so_reuseport_once()+0x25) [0x3957f5]\n\n\n[00007f3a9d105b87] socket(AF_INET, SOCK_STREAM, IPPROTO_IP) \u003d 4\n \u003e /usr/lib/x86_64-linux-gnu/libc.so.6(__socket+0x7) [0x10cb87]\n \u003e out/host/linux-x86/lib64/libgrpc++_unsecure.so(grpc_event_engine::experimental::PosixSocketWrapper::IsSocketReusePortSupported()::$_0::operator()() const+0x25) [0x3656c5]\n```\n\nIt looks like it\u0027s called during some checks about ports(from strace), but still not sure about if it is necessary for UDS case.",
+      "parentUuid": "742da354_1880516f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "d0830842019344e0db29e9665544d704a896ed82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
