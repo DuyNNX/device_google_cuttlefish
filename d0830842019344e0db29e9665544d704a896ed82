@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d39f0d_2ae89793",
+        "filename": "host/commands/process_sandboxer/policies/wmediumd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2024-09-02T01:56:55Z",
+      "side": 1,
+      "message": "Could you elaborate more?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "d0830842019344e0db29e9665544d704a896ed82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
