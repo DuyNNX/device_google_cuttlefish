@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e643682c_d855ae29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-03T08:45:34Z",
+      "side": 1,
+      "message": "Hi Cody,\n\nCould you please take another look at this cl? I’ve adjusted the partition of the KM HAL based on our discussion with the binder team (b/358091359). Now, the vendor KM VM apex still contains the VINTF declaration, while the HAL registration and the binaries for secure storage have been moved to `/system_ext`, compared to the PS you reviewed.\n\nThank you!",
+      "revId": "ecb554732425dfc1bd0df3cf2d76ee66efcdb35c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
