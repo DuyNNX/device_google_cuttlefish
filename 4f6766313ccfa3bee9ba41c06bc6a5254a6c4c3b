@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e937d6_8a0fb299",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-03T20:57:51Z",
+      "side": 1,
+      "message": "Do I understand correctly that there is an ordering guarantee here of `on fs` happens before `class_start early_hal` and `rust_cf_guest_trusty_nonsecure` is an `early_hal` service?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "4f6766313ccfa3bee9ba41c06bc6a5254a6c4c3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
