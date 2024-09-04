@@ -22,6 +22,30 @@
       },
       "revId": "4f6766313ccfa3bee9ba41c06bc6a5254a6c4c3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a413f46_4009fdd5",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-04T09:56:36Z",
+      "side": 1,
+      "message": "Yes. `early_hal` is stared in `late-fs` and `fs` happens before that. I want to mount `/mnt/vendor/persist` for the secure storage proxy set up in the next step `post-fs`. \n\nYou can find the detailed design about KeyMint pVM boot sequence in go/trusty-keymint-pvm \u003e Boot Sequence or the diagram go/keymint-vm-boot-sequence.",
+      "parentUuid": "85e937d6_8a0fb299",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "4f6766313ccfa3bee9ba41c06bc6a5254a6c4c3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
