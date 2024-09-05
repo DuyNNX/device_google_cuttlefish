@@ -420,6 +420,8 @@ ifeq ($(TRUSTY_SYSTEM_VM),nonsecure)
     $(call inherit-product, system/core/trusty/keymint/trusty-keymint.mk)
     PRODUCT_PACKAGES += \
         trusty_vm_nonsecure \
+        storageproxyd \
+        rpmb_dev.system \
 
 endif
 
