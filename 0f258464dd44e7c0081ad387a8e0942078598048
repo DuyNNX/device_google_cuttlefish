@@ -56,6 +56,29 @@
       "message": "Hey, this is breaking x86_64 CF -\u003e http://r.android.com/3256042",
       "revId": "0f258464dd44e7c0081ad387a8e0942078598048",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697c72c8_786a6e38",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-09-05T23:47:24Z",
+      "side": 1,
+      "message": "also I think this is set unconditionally in device/google/cuttlefish/vsoc_arm64/phone/aosp_cf.mk, since if the device is 4KB, we still want to be able to switch to 16KB\n\nis there another device that you didn\u0027t want this on? Did you test this change on any device?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "0f258464dd44e7c0081ad387a8e0942078598048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
