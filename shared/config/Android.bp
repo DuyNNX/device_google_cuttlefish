@@ -30,6 +30,8 @@ license {
     license_text: ["LICENSE_BSD"],
 }
 
+<<<<<<< PATCH SET (7f38d2 Move config json fragments)
+=======
 prebuilt_etc_host {
     name: "cvd_config_auto.json",
     src: "config_auto.json",
@@ -102,6 +104,7 @@ prebuilt_etc_host {
     sub_dir: "cvd_config",
 }
 
+>>>>>>> BASE      (864a17 Merge "Tidy up OWNERS" into main)
 prebuilt_etc {
     name: "wpa_supplicant_overlay.conf.cf",
     src: "wpa_supplicant_overlay.conf",
