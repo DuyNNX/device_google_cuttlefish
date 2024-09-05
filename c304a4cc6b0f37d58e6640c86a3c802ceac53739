@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63759b1_f5e2e641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-05T12:50:43Z",
+      "side": 1,
+      "message": "Hi Cody, could you please review this cl? This is part of the original cl you have reviewed \u003d\u003e https://r.android.com/3206879",
+      "revId": "c304a4cc6b0f37d58e6640c86a3c802ceac53739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
