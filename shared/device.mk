@@ -573,6 +573,10 @@ PRODUCT_PACKAGES += \
     com.android.hardware.threadnetwork \
     ThreadNetworkDemoApp
 
+# Some vendor tests require the ability to apply task profiles
+PRODUCT_PACKAGES += \
+    libprocessgroup.vendor
+
 PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
 
 PRODUCT_CHECK_DEV_TYPE_VIOLATIONS := true
