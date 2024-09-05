@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f79014_bd09e23e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-09-05T21:44:53Z",
+      "side": 1,
+      "message": "We\u0027ll have to transfer this file to snehbansal@. They use it for a target on internal.",
+      "revId": "bf9dfde5c3afe9b1748876548a5a570c909f1eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
