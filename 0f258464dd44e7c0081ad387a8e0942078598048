@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc37a65_2afc7e0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-09-06T15:19:05Z",
+      "side": 1,
+      "message": "I\u0027m sorry about that! I\u0027m new to Android development, and based on other CLs nearby I thought this was standard, and that presubmit would include sufficient testing. I infer that no, I should be manually test as well―is that correct?",
+      "parentUuid": "fb788043_5eeab9ef",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "0f258464dd44e7c0081ad387a8e0942078598048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a6c88104_637d30b4",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0296802f_6b5bdb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-09-06T15:19:05Z",
+      "side": 1,
+      "message": "Whoops. I\u0027m sorry for the trouble! Thanks for the feedback, I\u0027ll be more careful in the future.",
+      "parentUuid": "d7e7b207_44b223ae",
+      "revId": "0f258464dd44e7c0081ad387a8e0942078598048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "697c72c8_786a6e38",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-09-05T23:47:24Z",
       "side": 1,
       "message": "also I think this is set unconditionally in device/google/cuttlefish/vsoc_arm64/phone/aosp_cf.mk, since if the device is 4KB, we still want to be able to switch to 16KB\n\nis there another device that you didn\u0027t want this on? Did you test this change on any device?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "0f258464dd44e7c0081ad387a8e0942078598048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6531d0d_fb5d54a8",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-09-06T15:19:05Z",
+      "side": 1,
+      "message": "\u003e also I think this is set unconditionally in device/google/cuttlefish/vsoc_arm64/phone/aosp_cf.mk, since if the device is 4KB, we still want to be able to switch to 16KB\n\nGot it ― I must have misunderstood how the option works. My apologies!\n\n\u003e is there another device that you didn\u0027t want this on?\n\nI was thinking about `cf_arm64_al`, for which AFAIK we aren\u0027t currently building a 16K kernel.\n\n\u003e Did you test this change on any device?\n\nNo: as I mention in another thread, I thought that presubmit would sufficiently test this on all relevant devices. My apologies, I\u0027m new to Android development. I infer that I should actually test changes like this on my machine before submitting.",
+      "parentUuid": "697c72c8_786a6e38",
       "range": {
         "startLine": 98,
         "startChar": 0,
