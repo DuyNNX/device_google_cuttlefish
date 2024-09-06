@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e39cb7_6a9ccca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-09-06T15:14:29Z",
+      "side": 1,
+      "message": "Should be handled by https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3256042",
+      "revId": "48abc4db94a4f78e6c9260440895c4b0544b6314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
