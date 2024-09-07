@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cf720a_036135f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3608517
+      },
+      "writtenOn": "2024-09-07T18:44:18Z",
+      "side": 1,
+      "message": "I’m just saying you can have it",
+      "revId": "c2281811e6bddfe4a0c2ee191eabf26899a688a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
