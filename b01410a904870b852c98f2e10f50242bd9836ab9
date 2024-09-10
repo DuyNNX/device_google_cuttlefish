@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7427b4_d26ccc38",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-10T21:29:29Z",
+      "side": 1,
+      "message": "nit: unnecessary parentheses",
+      "range": {
+        "startLine": 457,
+        "startChar": 56,
+        "endLine": 457,
+        "endChar": 70
+      },
+      "revId": "b01410a904870b852c98f2e10f50242bd9836ab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
