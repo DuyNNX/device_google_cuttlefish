@@ -205,12 +205,6 @@ GetNeededVhostUserGpuHostRendererFeatures(
     const ::gfxstream::proto::GraphicsAvailability& availability) {
   VhostUserGpuHostRendererFeatures features = {};
 
-  CF_EXPECT(
-      mode == RenderingMode::kGfxstream ||
-          mode == RenderingMode::kGfxstreamGuestAngle,
-      "vhost-user-gpu is only currently supported with --gpu_mode=gfxstream "
-      "and --gpu_mode=gfxstream_guest_angle");
-
   features.external_blob = true;
 
   const bool has_external_memory_host =
