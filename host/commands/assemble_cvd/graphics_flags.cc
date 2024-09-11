@@ -205,12 +205,6 @@ GetNeededVhostUserGpuHostRendererFeatures(
     const ::gfxstream::proto::GraphicsAvailability& availability) {
   VhostUserGpuHostRendererFeatures features = {};
 
-  CF_EXPECT(
-      mode == RenderingMode::kGfxstream ||
-          mode == RenderingMode::kGfxstreamGuestAngle,
-      "vhost-user-gpu is only currently supported with --gpu_mode=gfxstream "
-      "and --gpu_mode=gfxstream_guest_angle");
-
   features.external_blob = true;
 
   const bool has_external_memory_host =
@@ -219,10 +213,12 @@ GetNeededVhostUserGpuHostRendererFeatures(
       Contains(availability.vulkan().physical_devices(0).extensions(),
                "VK_EXT_external_memory_host");
 
-  CF_EXPECT(
-      has_external_memory_host || mode != RenderingMode::kGfxstreamGuestAngle,
-      "VK_EXT_external_memory_host is required for running with "
-      "--gpu_mode=gfxstream_guest_angle and --enable_gpu_vhost_user=true");
+  CF_EXPECT(has_external_memory_host ||
+                (mode != RenderingMode::kGfxstreamGuestAngle &&
+                 mode != RenderingMode::kGfxstreamGuestAngleHostSwiftshader),
+            "VK_EXT_external_memory_host is required for running with "
+            "--gpu_mode=gfxstream_guest_angle[_host_swiftshader] and "
+            "--enable_gpu_vhost_user=true");
 
   features.system_blob = has_external_memory_host;
 
@@ -305,8 +301,7 @@ Result<bool> SelectGpuVhostUserMode(const std::string& gpu_mode,
             gpu_vhost_user_mode_arg == kGpuVhostUserModeOn ||
             gpu_vhost_user_mode_arg == kGpuVhostUserModeOff);
   if (gpu_vhost_user_mode_arg == kGpuVhostUserModeAuto) {
-    if (gpu_mode == kGpuModeGuestSwiftshader ||
-        gpu_mode == kGpuModeGfxstreamGuestAngleHostSwiftShader) {
+    if (gpu_mode == kGpuModeGuestSwiftshader) {
       LOG(INFO) << "GPU vhost user auto mode: not needed for --gpu_mode="
                 << gpu_mode << ". Not enabling vhost user gpu.";
       return false;
@@ -319,8 +314,9 @@ Result<bool> SelectGpuVhostUserMode(const std::string& gpu_mode,
     }
 
     // Android built ARM host tools seem to be incompatible with host GPU
-    // libraries. Enable vhost user gpu which will run the virtio GPU device
-    // in a separate process with a VMM prebuilt. See b/200592498.
+    // libraries (both drivers and the Vulkan loader). Enable vhost user gpu
+    // which will run the virtio GPU device in a separate process with a VMM
+    // prebuilt. See b/200592498.
     const auto host_arch = HostArch();
     if (host_arch == Arch::Arm64) {
       LOG(INFO) << "GPU vhost user auto mode: detected arm64 host. Enabling "
