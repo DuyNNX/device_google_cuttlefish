@@ -49,6 +49,8 @@ class ScreenConnectorInputMultiplexer {
     multiplexer_.Push(sc_confui_queue_id_, std::move(t));
   }
 
+  int SemCount() { return multiplexer_.SemCount(); }
+
   // customize Pop()
   ProcessedFrameType Pop() {
     on_next_frame_cnt_++;

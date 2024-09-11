@@ -106,8 +106,7 @@ class ScreenConnector : public ScreenConnectorInfo,
     std::lock_guard<std::mutex> lock(streamer_callback_mutex_);
     callback_from_streamer_ = std::move(frame_callback);
     streamer_callback_set_cv_.notify_all();
-
-    sc_android_src_.SetFrameCallback(
+    frame_callback_ =
         [this](std::uint32_t display_number, std::uint32_t frame_w,
                std::uint32_t frame_h, std::uint32_t frame_fourcc_format,
                std::uint32_t frame_stride_bytes, std::uint8_t* frame_bytes) {
@@ -126,7 +125,8 @@ class ScreenConnector : public ScreenConnectorInfo,
           }
 
           sc_frame_multiplexer_.PushToAndroidQueue(std::move(processed_frame));
-        });
+        };
+    sc_android_src_.SetFrameCallback(frame_callback_);
   }
 
   bool IsCallbackSet() const override {
@@ -146,6 +146,8 @@ class ScreenConnector : public ScreenConnectorInfo,
    * NOTE THAT THIS IS THE ONLY CONSUMER OF THE TWO QUEUES
    */
   ProcessedFrameType OnNextFrame() { return sc_frame_multiplexer_.Pop(); }
+
+  bool SemCount() { return sc_frame_multiplexer_.SemCount(); }
 
   /**
    * ConfUi calls this when it has frames to render
@@ -179,6 +181,7 @@ class ScreenConnector : public ScreenConnectorInfo,
     sc_frame_multiplexer_.PushToConfUiQueue(std::move(processed_frame));
     return true;
   }
+  GenerateProcessedFrameCallbackImpl frame_callback_;
 
  protected:
   ScreenConnector() = delete;
