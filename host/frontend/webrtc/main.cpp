@@ -27,6 +27,7 @@
 #include "common/libs/utils/files.h"
 #include "host/frontend/webrtc/audio_handler.h"
 #include "host/frontend/webrtc/client_server.h"
+#include "host/frontend/webrtc/composition_manager.h"
 #include "host/frontend/webrtc/connection_observer.h"
 #include "host/frontend/webrtc/display_handler.h"
 #include "host/frontend/webrtc/kernel_log_events_handler.h"
@@ -71,6 +72,10 @@ DEFINE_int32(audio_server_fd, -1, "An fd to listen on for audio frames");
 DEFINE_int32(camera_streamer_fd, -1, "An fd to send client camera frames");
 DEFINE_string(client_dir, "webrtc", "Location of the client files");
 DEFINE_string(group_id, "", "The group id of device");
+DEFINE_string(cluster_index, "",
+              "Position of this device + '/' + number of devices");
+DEFINE_string(cluster_uuid, "", "Unique cluster identifier");
+DEFINE_string(overlays, "", "Displays to be overlaid");
 
 using cuttlefish::AudioHandler;
 using cuttlefish::CfConnectionObserverFactory;
@@ -138,6 +143,13 @@ int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
+  LOG(INFO) << "webrtc :: main.cpp :: main(): FLAGS_cluster_index:"
+            << FLAGS_cluster_index << "\n";
+
+  auto cluster_info = android::base::Split(FLAGS_cluster_index, "/");
+  int cluster_index_current = std::stoi(cluster_info[0]);
+  int cluster_index_max = std::stoi(cluster_info[1]);
+
   auto control_socket = cuttlefish::SharedFD::Dup(FLAGS_command_fd);
   close(FLAGS_command_fd);
 
@@ -150,9 +162,11 @@ int main(int argc, char** argv) {
 
   const auto display_count = instance.display_configs().size();
   const auto touch_fds = android::base::Split(FLAGS_touch_fds, ",");
+
   CHECK(touch_fds.size() == display_count + instance.touchpad_configs().size())
       << "Number of touch FDs does not match the number of configured displays "
          "and touchpads";
+
   for (int i = 0; i < touch_fds.size(); i++) {
     int touch_fd;
     CHECK(android::base::ParseInt(touch_fds[i], &touch_fd))
@@ -266,8 +280,10 @@ int main(int argc, char** argv) {
       Streamer::Create(streamer_config, recording_manager, observer_factory);
   CHECK(streamer) << "Could not create streamer";
 
+  cuttlefish::CompositionManager cm(cluster_index_current, FLAGS_cluster_uuid,
+                                    FLAGS_overlays);
   auto display_handler =
-      std::make_shared<DisplayHandler>(*streamer, screen_connector);
+      std::make_shared<DisplayHandler>(*streamer, screen_connector, cm);
 
   if (instance.camera_server_port()) {
     auto camera_controller = streamer->AddCamera(instance.camera_server_port(),
