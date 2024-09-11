@@ -309,6 +309,7 @@ Result<SharedFD> SetLogger(std::string runtime_dir_parent) {
   }
   if (!log_file->IsOpen()) {
     LOG(ERROR) << "Could not open initial log file: " << log_file->StrError();
+    LOG(ERROR) << "Log path was: " << runtime_dir_parent;
   } else {
     android::base::SetLogger(TeeLogger({
         {ConsoleSeverity(), SharedFD::Dup(2), MetadataLevel::ONLY_MESSAGE},

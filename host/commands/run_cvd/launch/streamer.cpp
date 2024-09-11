@@ -24,6 +24,7 @@
 #include <android-base/logging.h>
 #include <fruit/fruit.h>
 
+#include <fmt/ranges.h>
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
@@ -34,7 +35,6 @@
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
-
 namespace cuttlefish {
 
 namespace {
@@ -124,6 +124,27 @@ class StreamerSockets : public virtual SetupFeature {
     cmd.AddParameter("--confui_out_fd=", confui_out_fd_);
     cmd.AddParameter("--sensors_in_fd=", sensors_host_to_guest_fd_);
     cmd.AddParameter("--sensors_out_fd=", sensors_guest_to_host_fd_);
+
+    // Calculate the instance's position within cluster
+    // For display overlay config calculations
+    int instance_index = 0;
+    for (auto i : config_.Instances()) {
+      if (i.serial_number() == instance_.serial_number()) {
+        break;
+      }
+      instance_index++;
+    }
+    cmd.AddParameter(
+        "-cluster_index=",
+        std::format("{}/{}\n", instance_index + 1, config_.Instances().size()));
+    cmd.AddParameter("-cluster_uuid=", config_.cluster_uuid());
+
+    std::vector<std::string> overlay_join;
+    for (auto i : instance_.display_configs()) {
+      overlay_join.push_back(i.overlays);
+    }
+    cmd.AddParameter("-overlays=",
+                     fmt::format("{}", fmt::join(overlay_join, "|")));
   }
 
   // SetupFeature

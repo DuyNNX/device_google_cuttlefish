@@ -114,6 +114,7 @@ class CuttlefishConfig {
     int height;
     int dpi;
     int refresh_rate_hz;
+    std::string overlays;
   };
 
   struct TouchpadConfig {
@@ -276,6 +277,10 @@ class CuttlefishConfig {
   void set_straced_host_executables(const std::set<std::string>& executables);
 
   bool IsCrosvm() const;
+
+  std::string _cluster_uuid;
+  void set_cluster_uuid(const std::string& uuid);
+  std::string cluster_uuid() const;
 
   class InstanceSpecific;
   class MutableInstanceSpecific;
@@ -997,6 +1002,10 @@ class CuttlefishConfig {
 
   CuttlefishConfig(const CuttlefishConfig&) = delete;
   CuttlefishConfig& operator=(const CuttlefishConfig&) = delete;
+  static std::string gen_cluster_uuid() {
+    int tmp = 0;
+    return fmt::format("{}{}", std::time(0), rand());
+  }
 };
 
 // Whether the instance is restored from a snapshot. Stays true until the device
