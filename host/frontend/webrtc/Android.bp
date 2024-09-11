@@ -81,6 +81,7 @@ cc_binary_host {
         "audio_handler.cpp",
         "bluetooth_handler.cpp",
         "client_server.cpp",
+        "composition_manager.cpp",
         "connection_observer.cpp",
         "cvd_video_frame_buffer.cpp",
         "display_handler.cpp",
@@ -92,6 +93,7 @@ cc_binary_host {
         "screenshot_handler.cpp",
         "sensors_handler.cpp",
         "sensors_simulator.cpp",
+        "shmem.cpp",
     ],
     cflags: [
         // libwebrtc headers need this

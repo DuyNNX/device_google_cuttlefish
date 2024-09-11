@@ -558,6 +558,11 @@ std::set<std::string> CuttlefishConfig::straced_host_executables() const {
   return straced_host_executables;
 }
 
+void CuttlefishConfig::set_cluster_uuid(const std::string& uuid) {
+  _cluster_uuid = uuid;
+}
+std::string CuttlefishConfig::cluster_uuid() const { return _cluster_uuid; }
+
 /*static*/ CuttlefishConfig* CuttlefishConfig::BuildConfigImpl(
     const std::string& path) {
   auto ret = new CuttlefishConfig();
@@ -594,7 +599,8 @@ CuttlefishConfig::GetFromFile(const std::string& path) {
   return FileExists(real_file_path);
 }
 
-CuttlefishConfig::CuttlefishConfig() : dictionary_(new Json::Value()) {}
+CuttlefishConfig::CuttlefishConfig()
+    : _cluster_uuid(gen_cluster_uuid()), dictionary_(new Json::Value()) {}
 // Can't use '= default' on the header because the compiler complains of
 // Json::Value being an incomplete type
 CuttlefishConfig::~CuttlefishConfig() = default;
