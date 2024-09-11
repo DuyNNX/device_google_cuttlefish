@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4626f9_7027f1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-09-11T17:07:06Z",
+      "side": 1,
+      "message": "Echo\u0027ng Cody\u0027s comment from https://r.android.com/2961864 - \"include has somewhat [strange semantics](https://android-review.googlesource.com/plugins/code-owners/Documentation/backend-find-owners.html#include-keyword), maybe use [file](https://android-review.googlesource.com/plugins/code-owners/Documentation/backend-find-owners.html#fileKeyword)?\"",
+      "revId": "42e49b49ddbcb746d192c55dbf7e9b09d250bc78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
