@@ -16,6 +16,24 @@
       "message": "does this CL cause a merge conflict?",
       "revId": "695f00b1041d585d1c88c00b40e75c5a15ca5862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981da9ca_b26f37e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-09-12T14:08:20Z",
+      "side": 1,
+      "message": "Yes. There is one additional item in a downstream branch.\nI need to CP CLs to internal first.",
+      "parentUuid": "e2d871b2_d3d61dc7",
+      "revId": "695f00b1041d585d1c88c00b40e75c5a15ca5862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
