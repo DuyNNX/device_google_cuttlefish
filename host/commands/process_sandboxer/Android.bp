@@ -62,6 +62,7 @@ cc_binary_host {
         "sandbox_manager.cpp",
         "signal_fd.cpp",
         "unique_fd.cpp",
+        "util.cpp",
     ],
     shared_libs: ["sandboxed_api_sandbox2"],
     static_libs: [
