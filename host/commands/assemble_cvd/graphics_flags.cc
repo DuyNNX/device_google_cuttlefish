@@ -24,6 +24,7 @@
 #include <google/protobuf/text_format.h>
 
 #include "common/libs/utils/contains.h"
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/cuttlefish_config.h"
 
@@ -472,7 +473,8 @@ static std::unordered_set<std::string> kSupportedGpuContexts{
 }  // namespace
 
 gfxstream::proto::GraphicsAvailability
-GetGraphicsAvailabilityWithSubprocessCheck() {
+GetGraphicsAvailabilityWithSubprocessCheck(
+    const std::string& graphics_availability_path) {
 #ifdef __APPLE__
   return {};
 #else
@@ -485,21 +487,37 @@ GetGraphicsAvailabilityWithSubprocessCheck() {
     return {};
   }
 
+  LOG(DEBUG) << "Writing graphics availability to "
+             << graphics_availability_path;
+
   Command graphics_detector_cmd(graphics_detector_binary_result.value());
-  std::string graphics_detector_stdout;
+  graphics_detector_cmd.AddParameter(graphics_availability_path);
+
   auto ret = RunWithManagedStdio(std::move(graphics_detector_cmd), nullptr,
-                                 &graphics_detector_stdout, nullptr);
+                                 nullptr, nullptr);
   if (ret != 0) {
     LOG(ERROR) << "Failed to run graphics detector, bad return value: " << ret
                << ". Assuming no availability.";
     return {};
   }
 
+  auto availability_string_result =
+      ReadFileContents(graphics_availability_path);
+  if (!availability_string_result.ok()) {
+    LOG(ERROR) << "Failed to read graphics detector output from "
+               << graphics_availability_path;
+    LOG(ERROR) << availability_string_result.error().Trace();
+    LOG(ERROR) << "Assuming no graphics availability.";
+    return {};
+  }
+  const std::string availability_string =
+      std::move(availability_string_result.value());
+
   gfxstream::proto::GraphicsAvailability availability;
   google::protobuf::TextFormat::Parser parser;
-  if (!parser.ParseFromString(graphics_detector_stdout, &availability)) {
+  if (!parser.ParseFromString(availability_string, &availability)) {
     LOG(ERROR) << "Failed to parse graphics detector stdout: "
-               << graphics_detector_stdout << ". Assuming no availability.";
+               << availability_string << ". Assuming no availability.";
     return {};
   }
 

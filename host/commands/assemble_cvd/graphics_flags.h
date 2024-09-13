@@ -27,7 +27,8 @@
 namespace cuttlefish {
 
 gfxstream::proto::GraphicsAvailability
-GetGraphicsAvailabilityWithSubprocessCheck();
+GetGraphicsAvailabilityWithSubprocessCheck(
+    const std::string& graphics_availability_path);
 
 Result<std::string> ConfigureGpuSettings(
     const gfxstream::proto::GraphicsAvailability& graphics_availability,

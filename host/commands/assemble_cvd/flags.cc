@@ -1371,8 +1371,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     mutable_env_config.set_start_wmediumd(false);
   }
 
+  const auto graphics_availability_path =
+      env_config.PerEnvironmentUdsPath("graphics_availability.txt");
   const auto graphics_availability =
-      GetGraphicsAvailabilityWithSubprocessCheck();
+      GetGraphicsAvailabilityWithSubprocessCheck(graphics_availability_path);
 
   // Instance specific configs
   bool is_first_instance = true;
