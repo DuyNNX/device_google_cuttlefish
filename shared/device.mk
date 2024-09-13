@@ -418,9 +418,10 @@ TRUSTY_KEYMINT_IMPL ?= rust
 TRUSTY_SYSTEM_VM ?= nonsecure
 ifeq ($(TRUSTY_SYSTEM_VM),nonsecure)
     $(call inherit-product, system/core/trusty/keymint/trusty-keymint.mk)
-    PRODUCT_PACKAGES += \
-        trusty_vm_nonsecure \
-
+    PRODUCT_PACKAGES += lk_trusty.elf
+    ifeq ($(RELEASE_AVF_ENABLE_EARLY_VM),true)
+        PRODUCT_PACKAGES += trusty_vm_nonsecure cf-early_vms.xml
+    endif
 endif
 
 #

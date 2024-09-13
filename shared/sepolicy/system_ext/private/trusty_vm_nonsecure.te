@@ -1,0 +1,18 @@
+is_flag_enabled(RELEASE_AVF_ENABLE_EARLY_VM, `
+    type trusty_vm_nonsecure, domain, coredomain;
+    type trusty_vm_nonsecure_exec, system_file_type, exec_type, file_type;
+    type trusty_vm_nonsecure_tmpfs, file_type;
+
+    init_daemon_domain(trusty_vm_nonsecure)
+    domain_auto_trans(init, trusty_vm_nonsecure_exec, trusty_vm_nonsecure)
+
+    early_virtmgr_use(trusty_vm_nonsecure)
+    binder_use(trusty_vm_nonsecure)
+
+    allow trusty_vm_nonsecure kmsg_debug_device:chr_file rw_file_perms;
+    use_bootstrap_libs(trusty_vm_nonsecure)
+
+    allow trusty_vm_nonsecure self:global_capability_class_set { net_bind_service ipc_lock sys_resource };
+
+    tmpfs_domain(trusty_vm_nonsecure)
+')
