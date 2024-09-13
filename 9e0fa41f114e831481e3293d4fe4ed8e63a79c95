@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891bc09f_2ec4af37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-13T12:33:27Z",
+      "side": 1,
+      "message": "Hi Inseob, could you take a look at the selinux part? I remember we have lots of file permission macros.",
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

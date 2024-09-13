@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60623257_096ae670",
+        "filename": "shared/sepolicy/system_ext/private/secure_storage_system.te",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-13T12:33:27Z",
+      "side": 1,
+      "message": "I still see a need for the following permission though the cuttlefish can boot up without problem. Can we drop the action of setting the vendor property in the `storageproxyd_system` code.\n\n```\nallow storageproxyd_system vendor_default_prop:property_service set;\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "eb2a3203080be40bcdf05cedf97d7cf3d70f4587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
