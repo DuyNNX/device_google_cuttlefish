@@ -1,0 +1,38 @@
+cc_binary {
+    name: "trusty_vm_nonsecure",
+    srcs: ["main.cpp"],
+    static_libs: [
+        "android.system.virtualizationservice-ndk",
+        "libbase",
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+        "libbinder_rpc_unstable",
+        "liblog",
+    ],
+    init_rc: ["trusty_vm_nonsecure.rc"],
+    bootstrap: true,
+    apex_available: ["//apex_available:platform"],
+    system_ext_specific: true,
+    relative_install_path: "hw",
+    required: [
+        "cf-early_vms.xml",
+        "lk_trusty.elf",
+    ],
+    enabled: select(release_flag("RELEASE_AVF_ENABLE_EARLY_VM"), {
+        true: true,
+        false: false,
+    }),
+}
+
+prebuilt_etc {
+    name: "cf-early_vms.xml",
+    src: "early_vms.xml",
+    filename: "early_vms.xml",
+    relative_install_path: "avf",
+    system_ext_specific: true,
+    enabled: select(release_flag("RELEASE_AVF_ENABLE_EARLY_VM"), {
+        true: true,
+        false: false,
+    }),
+}
