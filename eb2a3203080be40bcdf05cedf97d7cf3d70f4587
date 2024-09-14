@@ -22,6 +22,30 @@
       },
       "revId": "eb2a3203080be40bcdf05cedf97d7cf3d70f4587",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0a0449_d35bd7d3",
+        "filename": "shared/sepolicy/system_ext/private/secure_storage_system.te",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-09-14T15:02:39Z",
+      "side": 1,
+      "message": "agree, I\u0027ll upload a specific CL for this; storageproxyd needs to use a system prop and not a vendor prop anymore",
+      "parentUuid": "60623257_096ae670",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "eb2a3203080be40bcdf05cedf97d7cf3d70f4587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
