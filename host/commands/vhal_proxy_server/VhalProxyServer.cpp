@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "FakeVehicleHardware.h"
+#include "CuttlefishVehicleHardware.h"
 #include "GRPCVehicleProxyServer.h"
 #include "vsockinfo.h"
 
@@ -24,7 +24,7 @@
 #include <memory>
 
 using ::android::hardware::automotive::utils::VsockConnectionInfo;
-using ::android::hardware::automotive::vehicle::fake::FakeVehicleHardware;
+using ::android::hardware::automotive::vehicle::fake::CuttlefishVehicleHardware;
 using ::android::hardware::automotive::vehicle::virtualization::
     GrpcVehicleProxyServer;
 
@@ -42,7 +42,7 @@ int main(int argc, char* argv[]) {
   std::vector<std::string> listen_addrs = {grpc_server_addr, eth_addr};
 
   auto fake_hardware =
-      std::make_unique<FakeVehicleHardware>(argv[1], "", false);
+      std::make_unique<CuttlefishVehicleHardware>(argv[1], "", false);
   auto proxy_server = std::make_unique<GrpcVehicleProxyServer>(
       listen_addrs, std::move(fake_hardware));
 
