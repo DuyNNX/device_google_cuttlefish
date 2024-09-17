@@ -26,9 +26,9 @@
 
 #include "common/libs/utils/contains.h"
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/in_sandbox.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/config_constants.h"
-#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 
@@ -156,6 +156,7 @@ std::string DefaultGuestImagePath(const std::string& file_name) {
 bool HostSupportsQemuCli() {
   static bool supported =
 #ifdef __linux__
+      InSandbox() ||
       RunWithManagedStdio(
           Command("/usr/lib/cuttlefish-common/bin/capability_query.py")
               .AddParameter("qemu_cli"),
