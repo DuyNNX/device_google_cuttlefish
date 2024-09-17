@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739bc1d9_f4c5cb9d",
+        "filename": "host/commands/assemble_cvd/graphics_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-17T21:28:34Z",
+      "side": 1,
+      "message": "FYI I\u0027d like to [stop `assemble_cvd` writing to `/tmp`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/process_sandboxer/policies/assemble_cvd.cpp;l\u003d42;drc\u003d47178d68cffb28dc689cd28b2f977b763e527233) but I don\u0027t have another place for these files yet that are created so early in the boot process, so I\u0027ll get back to this file when that happens.",
+      "range": {
+        "startLine": 499,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 43
+      },
+      "revId": "cdb08331c74ca6c60ed1f68aa4727ca7737b8886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
