@@ -22,6 +22,30 @@
       },
       "revId": "1ca5a4b4659689af01a6d235b581dd0383f6191a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10aedc39_b3fc9bc8",
+        "filename": "host/libs/config/config_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-17T19:55:08Z",
+      "side": 1,
+      "message": "Added a comment, we\u0027re not exactly relying on the `qemu_cli` check in particular at this point, but this is an easy early validation that the TAP devices and other host stuff is already set up. Added a comment about this.",
+      "parentUuid": "343b9f2b_d51fcc22",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "1ca5a4b4659689af01a6d235b581dd0383f6191a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
