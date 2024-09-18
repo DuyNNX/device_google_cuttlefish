@@ -46,6 +46,30 @@
       },
       "revId": "eb2a3203080be40bcdf05cedf97d7cf3d70f4587",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92acea67_82810fba",
+        "filename": "shared/sepolicy/system_ext/private/secure_storage_system.te",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-18T11:46:45Z",
+      "side": 1,
+      "message": "Sure. I filed a bug and assigned it to you b/367965796, just to be sure that this problem is on our radar.",
+      "parentUuid": "7f0a0449_d35bd7d3",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "eb2a3203080be40bcdf05cedf97d7cf3d70f4587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
