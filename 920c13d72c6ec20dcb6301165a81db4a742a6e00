@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f48a16_5fce0f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061229
+      },
+      "writtenOn": "2024-09-18T12:18:42Z",
+      "side": 1,
+      "message": "What has been changed ot address b/361232935? Can you run nexus_image_test_platform 10 times to make sure your CL won\u0027t cause the crash?",
+      "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
