@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff91bb10_ca6f386f",
+        "filename": "guest/services/trusty_vm_nonsecure/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "nit: It\u0027s a bit weird to put this launcher in `hw` as it\u0027s mostly an android userspace component, what about installing it directly without this relative path?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd63d85a_f7ae525c",
+        "filename": "guest/services/trusty_vm_nonsecure/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "out of curiosity, can we just write this as following?\n\n```suggestion\n    enabled: release_flag(\"RELEASE_AVF_ENABLE_EARLY_VM\"),\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6711df25_54fd29a9",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "Can Trusty VM already work with VM Callback ? I thought it only works if the Trusty VM connects to `VirtualMachineService`, which is not done yet.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea58d58_099e40ed",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "why don\u0027t we configure and use the normal android logger here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce632eeb_e5345ec5",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "Are these supposed to be fd for logs? Can we pipe the logs out for easier debugging?",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e91434e_250706d4",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "I think we can do this part differently to make this more clear\n\n\n```suggestion\n#\n# Trusty VM for Keymint and Gatekeeper HAL\n#\n```suggestion\nifeq ($(RELEASE_AVF_ENABLE_EARLY_VM),true)\n  TRUSTY_KEYMINT_IMPL ?\u003d rust\n  TRUSTY_SYSTEM_VM ?\u003d nonsecure\nendif\nifeq ($(TRUSTY_SYSTEM_VM),nonsecure)\n    $(call inherit-product, system/core/trusty/keymint/trusty-keymint.mk)\n    PRODUCT_PACKAGES +\u003d \\\n       lk_trusty.elf trusty_vm_nonsecure cf-early_vms.xml \\\n    \nendif\n```",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

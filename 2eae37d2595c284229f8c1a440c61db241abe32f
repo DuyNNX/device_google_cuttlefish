@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e032ae29_f4e0b06e",
+        "filename": "guest/services/trusty_vm_nonsecure/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "No. The current name is ok, since this VM is also used for GateKeeper, see go/trusty-keymint-pvm \u003e Deployment\n\nHowever, it\u0027s a bit confusing to name this binary `trusty_vm_*` as it is not exactly a VM and also doesn\u0027t rely on `hw`. Can we rename it to `trusty_vm_launcher` to make this more clear?",
+      "parentUuid": "6d578886_8e12c114",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 30
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e25fd4b3_4bd9d8cd",
         "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-19T06:09:40Z",
       "side": 1,
       "message": "Question to @aliceywang@google.com: Is this expected to be ended? I thought that it doesn\u0027t exit as long as Android is running.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfe63b3_2a4ec94b",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:10:25Z",
+      "side": 1,
+      "message": "Correct. KeyMint VM is expected to be always on.",
+      "parentUuid": "e25fd4b3_4bd9d8cd",
       "range": {
         "startLine": 75,
         "startChar": 0,
