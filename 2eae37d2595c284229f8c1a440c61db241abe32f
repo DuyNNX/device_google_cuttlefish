@@ -87,6 +87,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6b3b40_4ea8583e",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T06:16:11Z",
+      "side": 1,
+      "message": "yeah we don\u0027t need this. removed.",
+      "parentUuid": "549b22a5_1ada1c4a",
+      "range": {
+        "startLine": 422,
+        "startChar": 8,
+        "endLine": 422,
+        "endChar": 27
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0525405_dd8cdf39",
@@ -100,6 +124,30 @@
       "writtenOn": "2024-09-19T06:09:40Z",
       "side": 1,
       "message": "Does `trusty_vm_nonsecure` work if `RELEASE_AVF_ENABLE_EARLY_VM \u003d false` and `TRUSTY_SYSTEM_VM \u003d nonsecure`? If not, we\u0027d better to merge two `ifeq`.",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 0
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38b49b9_9c7e6326",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T06:16:11Z",
+      "side": 1,
+      "message": "if `RELEASE_AVF_ENABLE_EARLY_VM` is false, it will fall back to existing behavior that runs crosvm directly.",
+      "parentUuid": "b0525405_dd8cdf39",
       "range": {
         "startLine": 420,
         "startChar": 0,
