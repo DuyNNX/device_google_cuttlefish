@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3052b069_e773fd71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2024-09-19T01:55:20Z",
+      "side": 1,
+      "message": "Hey Kiyoung, would this conflict with your work to use vintf_fragment module for apex?",
+      "revId": "5998bc63e5f2f2e5836f605ac496a4cd5aa1f28d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
