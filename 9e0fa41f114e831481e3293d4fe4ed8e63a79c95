@@ -16,6 +16,29 @@
       "message": "Hi Inseob, could you take a look at the selinux part? I remember we have lots of file permission macros.",
       "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8fec27_f032b232",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T00:43:45Z",
+      "side": 1,
+      "message": "As these components are defined under a generic directory (system/core), I wonder if we can move these to system/sepolicy. Also for the te file.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 81
+      },
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
