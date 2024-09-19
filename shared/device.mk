@@ -421,6 +421,7 @@ ifeq ($(TRUSTY_SYSTEM_VM),nonsecure)
     $(call inherit-product, system/core/trusty/trusty-storage-cf.mk)
     PRODUCT_PACKAGES += \
         trusty_vm_nonsecure \
+        trusty-ut-ctrl \
 
 endif
 
