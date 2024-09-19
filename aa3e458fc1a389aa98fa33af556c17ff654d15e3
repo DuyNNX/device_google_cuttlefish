@@ -22,6 +22,30 @@
       },
       "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6012e3db_8b940fa6",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2024-09-19T06:38:52Z",
+      "side": 1,
+      "message": "notice_xml modules depend on the compliance metadata database built for SBOM, which contains information of all installed files, modules and some necessary build graph etc. The plan is to build all compliance related functions completely in soong using the compliance metadata database and replace the meta_lic design built in both make and soong. See go/soong-sbom-license for the details.",
+      "parentUuid": "1f6dec1e_1d75c502",
+      "range": {
+        "startLine": 438,
+        "startChar": 9,
+        "endLine": 438,
+        "endChar": 26
+      },
+      "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
