@@ -70,6 +70,30 @@
       },
       "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08bcb59_3b1d29eb",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2024-09-19T08:03:38Z",
+      "side": 1,
+      "message": "It looks there is something already: https://source.corp.google.com/search?q\u003dc:LOCAL_FILESYSTEM_FILELIST\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main\n\nI will need to take a look at it after I finish the code of filling in the content of NOTICE.xml. As long as we still have packaging logic in Make we have to find a way to communicate the installed files from Soong to Make. Thanks for pointing out it.",
+      "parentUuid": "3944915b_60ad6650",
+      "range": {
+        "startLine": 438,
+        "startChar": 9,
+        "endLine": 438,
+        "endChar": 26
+      },
+      "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
