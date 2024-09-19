@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db18ffb2_b3bc21b7",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-09-19T09:44:04Z",
+      "side": 1,
+      "message": "why is this needed? Won\u0027t it be found via PATH?",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 5
+      },
+      "revId": "9d54d0d3ab24be32b303cc38f9fd9ce40152549f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
