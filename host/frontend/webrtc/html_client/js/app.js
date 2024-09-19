@@ -357,8 +357,12 @@ class DeviceControlApp {
     }
 
     // Set up keyboard and wheel capture
-    this.#startKeyboardCapture(document.querySelector('#device-displays'));
-    this.#startWheelCapture(document.querySelector('#device-displays'));
+    // Since when pointer lock to the mouse_btn, wheel events will
+    // be sent to the button instead of displays. So the button should also
+    // be able to handle the wheel events.
+    this.#startKeyboardCapture(document.querySelector('#device-displays'), false);
+    this.#startWheelCapture(document.querySelector('#device-displays'), false);
+    this.#startWheelCapture(document.getElementById('mouse_btn'), true);
 
     this.#updateDeviceHardwareDetails(
         this.#deviceConnection.description.hardware);
@@ -996,16 +1000,16 @@ class DeviceControlApp {
     this.#deviceConnection.sendKeyEvent(e.code, e.type);
   }
 
-  #startWheelCapture(elm) {
-    elm.addEventListener('wheel', evt => this.#onWheelEvent(evt),
+  #startWheelCapture(elm, for_mouse) {
+    elm.addEventListener('wheel', evt => this.#onWheelEvent(evt, for_mouse),
                                 { passive: false });
   }
 
-  #onWheelEvent(e) {
+  #onWheelEvent(e, for_mouse) {
     e.preventDefault();
     // Vertical wheel pixel events only
     if (e.deltaMode == WheelEvent.DOM_DELTA_PIXEL && e.deltaY != 0.0) {
-      this.#deviceConnection.sendWheelEvent(e.deltaY);
+      this.#deviceConnection.sendWheelEvent(e.deltaY, for_mouse);
     }
   }
 
