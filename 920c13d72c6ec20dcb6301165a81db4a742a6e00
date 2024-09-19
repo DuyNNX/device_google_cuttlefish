@@ -124,6 +124,24 @@
       "parentUuid": "cca33c3f_aa56997e",
       "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc355d8e_28360763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061229
+      },
+      "writtenOn": "2024-09-19T09:45:58Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the same crash in b/361232935 on `loadPointerIcon`, so it\u0027s not yet fixed.",
+      "parentUuid": "c2d0334d_1bec5237",
+      "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
