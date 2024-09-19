@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3228a97_29c5a122",
+        "filename": "guest/services/trusty_vm_nonsecure/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e032ae29_f4e0b06e",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 30
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e25fd4b3_4bd9d8cd",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "It\u0027s expected and that\u0027s why we log `death_reason` here to debug unexpected termination.",
       "parentUuid": "3dfe63b3_2a4ec94b",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3d26ee_ca2fef0a",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e74f35_10635ed0",
       "range": {
         "startLine": 75,
         "startChar": 0,

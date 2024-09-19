@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7a7a23_5d5ad17e",
+        "filename": "guest/services/trusty_vm_nonsecure/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff91bb10_ca6f386f",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd63d85a_f7ae525c",
@@ -191,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd289521_a5466224",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "it shows like\n\n```\n09-19 14:20:24.927     0     0 W         : started trusty_vm_launcher VM\n```\n\nwe can fix this later when required. I\u0027d like to focus on booting early vm first.",
+      "parentUuid": "624b29e4_26e5f6a1",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce632eeb_e5345ec5",
         "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
         "patchSetId": 5
@@ -260,6 +308,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418c4d47_c732adef",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b7354a_b75a1a0f",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3b7941_32031bbf",
@@ -273,6 +345,30 @@
       "writtenOn": "2024-09-19T11:51:35Z",
       "side": 1,
       "message": "Armelle is renaming a couple of these properties and the cls will be merged once the presubmit ends \u003d\u003e aosp/3273812\n\nCould you adjust these property names after rebasing and test again if it works?\n\nThank you🙏\n\n@armellel@google.com fyi",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94559dd8_a812049e",
+        "filename": "guest/services/trusty_vm_nonsecure/trusty_vm_nonsecure.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3b7941_32031bbf",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -344,6 +440,30 @@
       "side": 1,
       "message": "The following configuration will not work if `RELEASE_AVF_ENABLE_EARLY_VM` is set to false:\n```\nTRUSTY_KEYMINT_IMPL \u003d rust\nTRUSTY_SYSTEM_VM \u003d nonsecure\n```\nCurrently we are using the `RELEASE_AVF_ENABLE_EARLY_VM` flag as the general flag for KeyMint VM.",
       "parentUuid": "632ccb3d_37a4cd1d",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebf0975_9f4a6eb4",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T14:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577fdea3_0a8b0770",
       "range": {
         "startLine": 414,
         "startChar": 0,
