@@ -46,6 +46,30 @@
       },
       "revId": "54f3288cd0a64319d9a2538b1d603b9504f3c07d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94056d7_7fb4eede",
+        "filename": "guest/services/trusty_vm_nonsecure/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T03:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965c18cd_d9e227b1",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "54f3288cd0a64319d9a2538b1d603b9504f3c07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
