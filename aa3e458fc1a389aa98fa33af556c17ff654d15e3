@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6dec1e_1d75c502",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-09-19T03:45:11Z",
+      "side": 1,
+      "message": "How does \"notice_xml_system\" collect the installed files of \"aosp_cf_system_x86_64\" as an independent module? Should this include the notices of all system available files instead of reading the packaging spec of \"aosp_cf_system_x86_64\"?",
+      "range": {
+        "startLine": 438,
+        "startChar": 9,
+        "endLine": 438,
+        "endChar": 26
+      },
+      "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
