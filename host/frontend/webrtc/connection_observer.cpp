@@ -45,7 +45,7 @@
 
 namespace cuttlefish {
 
-/**
+/**device/google/cuttlefish/host/frontend/webrtc/connection_observer.cpp
  * connection observer implementation for regular android mode.
  * i.e. when it is not in the confirmation UI mode (or TEE),
  * the control flow will fall back to this ConnectionObserverForAndroid
@@ -92,6 +92,11 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
 
   Result<void> OnMouseButtonEvent(int button, bool down) override {
     CF_EXPECT(input_events_sink_->SendMouseButtonEvent(button, down));
+    return {};
+  }
+
+  Result<void> OnMouseWheelEvent(int pixels) override {
+    CF_EXPECT(input_events_sink_->SendMouseWheelEvent(pixels));
     return {};
   }
 
