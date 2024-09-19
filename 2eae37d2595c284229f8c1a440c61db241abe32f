@@ -179,6 +179,30 @@
       },
       "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975ae9e3_deaf7345",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-19T08:36:27Z",
+      "side": 1,
+      "message": "yes, we are unconditionally making these as `//apex_available:platform`",
+      "parentUuid": "2a5485db_214fe83b",
+      "range": {
+        "startLine": 690,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 0
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
