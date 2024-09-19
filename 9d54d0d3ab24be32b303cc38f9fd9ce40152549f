@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcc96f5_58fc5b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-19T18:02:27Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "9d54d0d3ab24be32b303cc38f9fd9ce40152549f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db18ffb2_b3bc21b7",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-09-19T09:44:04Z",
       "side": 1,
       "message": "why is this needed? Won\u0027t it be found via PATH?",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 5
+      },
+      "revId": "9d54d0d3ab24be32b303cc38f9fd9ce40152549f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6065cc_31812d36",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-19T18:02:27Z",
+      "side": 1,
+      "message": "[`execve`](https://man7.org/linux/man-pages/man2/execve.2.html) which we [use](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/process_sandboxer/pidfd.cpp;l\u003d121;drc\u003ddef89b7537d7215ccc872b72128447d5d8b2cd82) for non-sandboxed launches doesn\u0027t search by `PATH`. That would be [`execvpe`](https://man7.org/linux/man-pages/man3/exec.3.html), but I\u0027d rather make the behavior more predictable",
+      "parentUuid": "db18ffb2_b3bc21b7",
       "range": {
         "startLine": 273,
         "startChar": 0,
