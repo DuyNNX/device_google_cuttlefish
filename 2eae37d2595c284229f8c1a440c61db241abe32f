@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d578886_8e12c114",
+        "filename": "guest/services/trusty_vm_nonsecure/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-09-19T06:09:40Z",
+      "side": 1,
+      "message": "@aliceywang@google.com Should we rename this to be more explicit? (e.g. `keymint_vm_nonsecure`?)",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 30
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25fd4b3_4bd9d8cd",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-09-19T06:09:40Z",
+      "side": 1,
+      "message": "Question to @aliceywang@google.com: Is this expected to be ended? I thought that it doesn\u0027t exit as long as Android is running.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549b22a5_1ada1c4a",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-09-19T06:09:40Z",
+      "side": 1,
+      "message": "Q) What happens if `RELEASE_AVF_ENABLE_EARLY_VM` isn\u0027t set? It\u0027s not enabled, so I wonder whether it\u0027s silently ignored.",
+      "range": {
+        "startLine": 422,
+        "startChar": 8,
+        "endLine": 422,
+        "endChar": 27
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0525405_dd8cdf39",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-09-19T06:09:40Z",
+      "side": 1,
+      "message": "Does `trusty_vm_nonsecure` work if `RELEASE_AVF_ENABLE_EARLY_VM \u003d false` and `TRUSTY_SYSTEM_VM \u003d nonsecure`? If not, we\u0027d better to merge two `ifeq`.",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 0
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5485db_214fe83b",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-09-19T06:09:40Z",
+      "side": 1,
+      "message": "Q) Is it OK to enable this regardless of the flags?",
+      "range": {
+        "startLine": 690,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 0
+      },
+      "revId": "2eae37d2595c284229f8c1a440c61db241abe32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
