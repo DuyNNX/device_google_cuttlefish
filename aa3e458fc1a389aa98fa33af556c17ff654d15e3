@@ -46,6 +46,30 @@
       },
       "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3944915b_60ad6650",
+        "filename": "system_image/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-09-19T07:22:16Z",
+      "side": 1,
+      "message": "So, it reads the list of installed files from the `ALL_DEFAULT_INSTALLED_MODULES`, that is not updated by this `android_system_image` module.\nFor now, we are monitoring any differences of the list of installed files between soong and make. But the ultimate goal is not to use the Make here. I am not sure if soong can update `ALL_DEFAULT_INSTALLED_MODULES` for the installed files.\nAnyway, this CL may work as long as we can build the system image in Make.",
+      "parentUuid": "6012e3db_8b940fa6",
+      "range": {
+        "startLine": 438,
+        "startChar": 9,
+        "endLine": 438,
+        "endChar": 26
+      },
+      "revId": "aa3e458fc1a389aa98fa33af556c17ff654d15e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
