@@ -70,6 +70,24 @@
       "parentUuid": "e142585c_487a9e99",
       "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb712be5_3c78f4bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-09-19T02:38:46Z",
+      "side": 1,
+      "message": "https://android-build.corp.google.com/test_investigate/invocation/I49400010317296428/test/TR28929448841619307/?blocking\u003dnonBlocking\u0026status\u003dnone\n\n\u003e Include filter \u0027{x86_64 v2/gnl-eng/unbundled/launcher/nexus_image_test_platform\u003d[v2/gnl-eng/unbundled/launcher/nexus_image_test_platform]}\u0027 was specified but resulted in an empty test set.\n\nYou should choose ATP instead of ATest https://screenshot.googleplex.com/89qgDiTYpoQVRza",
+      "parentUuid": "070f2ea2_a7be2a80",
+      "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
