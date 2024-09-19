@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "624b29e4_26e5f6a1",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:51:35Z",
+      "side": 1,
+      "message": "So like this we will only have two log level, info and error, right? How does this look like on logcat ooc?",
+      "parentUuid": "89fff6ff_7b19f6f3",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce632eeb_e5345ec5",
         "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
         "patchSetId": 5
@@ -214,6 +238,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08b7354a_b75a1a0f",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:51:35Z",
+      "side": 1,
+      "message": "Can we passed named parameters to improve readability a bit in this case?",
+      "parentUuid": "92acee6e_ffd73a00",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3b7941_32031bbf",
+        "filename": "guest/services/trusty_vm_nonsecure/trusty_vm_nonsecure.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:51:35Z",
+      "side": 1,
+      "message": "Armelle is renaming a couple of these properties and the cls will be merged once the presubmit ends \u003d\u003e aosp/3273812\n\nCould you adjust these property names after rebasing and test again if it works?\n\nThank you🙏\n\n@armellel@google.com fyi",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e91434e_250706d4",
         "filename": "shared/device.mk",
         "patchSetId": 5
@@ -249,6 +320,30 @@
       "side": 1,
       "message": "this is to support devices for `RELEASE_AVF_ENABLE_EARLY_VM` is false (in such case we fall back to the old way directly running crosvm). Do you think we don\u0027t need that?",
       "parentUuid": "0e91434e_250706d4",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577fdea3_0a8b0770",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T11:51:35Z",
+      "side": 1,
+      "message": "The following configuration will not work if `RELEASE_AVF_ENABLE_EARLY_VM` is set to false:\n```\nTRUSTY_KEYMINT_IMPL \u003d rust\nTRUSTY_SYSTEM_VM \u003d nonsecure\n```\nCurrently we are using the `RELEASE_AVF_ENABLE_EARLY_VM` flag as the general flag for KeyMint VM.",
+      "parentUuid": "632ccb3d_37a4cd1d",
       "range": {
         "startLine": 414,
         "startChar": 0,
