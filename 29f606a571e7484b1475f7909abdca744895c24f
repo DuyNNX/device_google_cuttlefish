@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe52c862_73d33949",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T15:19:53Z",
+      "side": 1,
+      "message": "Mm, it\u0027ll be hard to search the log without any tag, but I agree this is not blocking. Could you file a bug and add a todo in the code so we are sure that we don\u0027t forget this?",
+      "parentUuid": "bd289521_a5466224",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce632eeb_e5345ec5",
         "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
         "patchSetId": 5

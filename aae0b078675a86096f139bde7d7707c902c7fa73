@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bee61ef_7ac8dd20",
+        "filename": "guest/services/trusty_vm_launcher/src/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T15:19:53Z",
+      "side": 1,
+      "message": "Sorry, I just noticed this cl also modifies `system_image/Android.bp` and adds SELinux rules for Cuttlefish. However, except for this specified path, this code isn\u0027t Cuttlefish-specific. Could we parameterize this path and move the launcher code to `system/core/trusty` for reusability? This would allow us to launch the secure version of the Trusty VM later without duplicating this work.\n\n@armellel@google.com fyi",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf8fb84_8da873bc",
+        "filename": "guest/services/trusty_vm_launcher/trusty_vm_launcher.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-19T15:19:53Z",
+      "side": 1,
+      "message": "non-blocking: Could you set this parameter in `main.rs` after creating the `VmInstance` as a first step to for b/357821690?\n\nIdeally we should set it in one of the callback methods, but before `IVirtualMachineService` is supported in Trusty VM, it\u0027s still better to set it in code than here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
