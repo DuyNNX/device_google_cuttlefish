@@ -142,6 +142,24 @@
       "parentUuid": "c2d0334d_1bec5237",
       "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407efc82_9a316f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-09-20T03:35:55Z",
+      "side": 1,
+      "message": "That means b/362462770 isn\u0027t fully fixed. Let me reopen that bug.",
+      "parentUuid": "bc355d8e_28360763",
+      "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
