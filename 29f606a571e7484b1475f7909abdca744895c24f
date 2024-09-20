@@ -261,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27f9535_17f9929d",
+        "filename": "guest/services/trusty_vm_nonsecure/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-20T01:06:31Z",
+      "side": 1,
+      "message": "added a bug number and TODO",
+      "parentUuid": "fe52c862_73d33949",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "29f606a571e7484b1475f7909abdca744895c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce632eeb_e5345ec5",

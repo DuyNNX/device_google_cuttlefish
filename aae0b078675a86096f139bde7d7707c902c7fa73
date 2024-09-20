@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b28e8bb_7423123b",
+        "filename": "guest/services/trusty_vm_launcher/src/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-20T01:06:31Z",
+      "side": 1,
+      "message": "I think we can move it later when we really need to reuse this code, WDYT? For now I don\u0027t want to touch Android common code and I\u0027d like to keep everything under `device/google/cuttlefish` at least for a first step.",
+      "parentUuid": "3bee61ef_7ac8dd20",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed557032_eae07176",
         "filename": "guest/services/trusty_vm_launcher/src/main.rs",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-19T17:12:57Z",
       "side": 1,
       "message": "TODO for hardcoded instanceId?",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19667cdb_e8abf05c",
+        "filename": "guest/services/trusty_vm_launcher/src/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-20T01:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed557032_eae07176",
       "range": {
         "startLine": 40,
         "startChar": 52,
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-19T15:19:53Z",
       "side": 1,
       "message": "non-blocking: Could you set this parameter in `main.rs` after creating the `VmInstance` as a first step to for b/357821690?\n\nIdeally we should set it in one of the callback methods, but before `IVirtualMachineService` is supported in Trusty VM, it\u0027s still better to set it in code than here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6914bf93_547d76c5",
+        "filename": "guest/services/trusty_vm_launcher/trusty_vm_launcher.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-20T01:06:31Z",
+      "side": 1,
+      "message": "I\u0027d like to keep this here for now. To do that, we\u0027ll need to add a new label to a `.te` file and a new entry to `property_contexts`. But the naming is not following the convention (`{group}[.{subgroup}]*.{name}.{type}`), so we\u0027ll also need to consider renaming. All of them doesn\u0027t seem to be within the scope of this change.",
+      "parentUuid": "dcf8fb84_8da873bc",
       "range": {
         "startLine": 11,
         "startChar": 0,
