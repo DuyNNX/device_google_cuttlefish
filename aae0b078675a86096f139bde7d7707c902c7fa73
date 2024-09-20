@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20f028f_55119311",
+        "filename": "guest/services/trusty_vm_launcher/src/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-20T07:06:01Z",
+      "side": 1,
+      "message": "Acknowledged. Let\u0027s make it work first.",
+      "parentUuid": "9b28e8bb_7423123b",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed557032_eae07176",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I\u0027d like to keep this here for now. To do that, we\u0027ll need to add a new label to a `.te` file and a new entry to `property_contexts`. But the naming is not following the convention (`{group}[.{subgroup}]*.{name}.{type}`), so we\u0027ll also need to consider renaming. All of them doesn\u0027t seem to be within the scope of this change.",
       "parentUuid": "dcf8fb84_8da873bc",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "aae0b078675a86096f139bde7d7707c902c7fa73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97c9a47_67dffa2b",
+        "filename": "guest/services/trusty_vm_launcher/trusty_vm_launcher.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-20T07:06:01Z",
+      "side": 1,
+      "message": "Yeah, I forgot to mention that\u0027s for a subsequent cl if possible.",
+      "parentUuid": "6914bf93_547d76c5",
       "range": {
         "startLine": 11,
         "startChar": 0,
