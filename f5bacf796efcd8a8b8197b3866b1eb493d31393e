@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8aa23d_c925b168",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0167ebb_05d24326",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327c1de0_18203fae",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a1acc1_00471834",
+        "filename": "host/commands/vhal_proxy_server/VhalProxyServer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327c1de0_18203fae",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ece4c28_ffbc5277",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-07-18T00:55:56Z",
       "side": 1,
       "message": "nit: please use `constexpr std::string_view` to satisfy the [style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) rule\n\n\u003e Objects with [static storage duration](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) are forbidden unless they are [trivially destructible](http://en.cppreference.com/w/cpp/types/is_destructible).\n\n`constexpr` values are guaranteed to be trivially destructible.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4289eeb2_e823a044",
+        "filename": "host/commands/vhal_proxy_server/debug/VhalProxyServerCmd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ece4c28_ffbc5277",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "769a9540_ed139f79",
+        "filename": "shared/auto/auto_ethernet/ethernet.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc8e448_47a155e9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 27
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f838d43_d71c690e",
@@ -124,6 +220,30 @@
       "writtenOn": "2024-07-18T00:55:56Z",
       "side": 1,
       "message": "nit: new files should have the [full copyright header](https://source.android.com/docs/setup/contribute/licenses#follow_license_and_copyright_best_practices)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a348dea2_ed4f4eec",
+        "filename": "shared/auto/auto_ethernet/ethernet.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f838d43_d71c690e",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -151,6 +271,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b83846a_c2ea8bd8",
+        "filename": "shared/auto/auto_ethernet/ethernet_auto_eth.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done. Sorry for the long delay. We was discussing internally with the core network team is it possible to have a better way to support early Ethernet without using namespace. The discussion result is that it is not going to be supported in the near future.\n\nSo we go back to this CL\u0027s approach of using network namespace again. I have also updated many places, PTAL.",
+      "parentUuid": "4ffdc04b_2143a9a4",
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15fca6f7_75470b6e",
@@ -174,6 +312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d97ce9_1cad108e",
+        "filename": "shared/auto/auto_ethernet/ethernet_auto_eth.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fca6f7_75470b6e",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f49de2c_e5603948",
@@ -187,6 +349,24 @@
       "writtenOn": "2024-07-18T00:55:56Z",
       "side": 1,
       "message": "Can this be removed rather than commented out?",
+      "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1950de04_36f41bff",
+        "filename": "shared/auto/rro_overlay/ConnectivityOverlay/res/values/config.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-09-21T00:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f49de2c_e5603948",
       "revId": "f5bacf796efcd8a8b8197b3866b1eb493d31393e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
