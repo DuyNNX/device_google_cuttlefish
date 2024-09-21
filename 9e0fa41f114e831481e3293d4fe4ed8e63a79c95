@@ -39,6 +39,30 @@
       },
       "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35f55d4_7f9ff833",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-09-21T18:45:41Z",
+      "side": 1,
+      "message": "you\u0027re touching on a legacy issue here. Several years ago, the Trusty HALs (which were in essence vendor) got submitted in system/core.\nSo I guess we cannot really use the location of these as a criteria to decide on the best location for these seLinux policies.\n\nThese actually cover things that should go in system/sepolicy public and private and some that are better in cuttlefish system_ext.\nI meant to have a first increment all in cuttlefish as to not pollute system until we have a working solution on devices (where we expect to define block device policies). But I guess you\u0027re right, we should try to get the right partitioning.\nLet me give it a go and upload new cls.",
+      "parentUuid": "8e8fec27_f032b232",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 81
+      },
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
