@@ -1,0 +1,253 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d00543_e7066c0c",
+        "filename": "guest/hals/vehicle/VehicleService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-23T23:18:29Z",
+      "side": 1,
+      "message": "nit: `const`s should follow `kCamelCase`: [style guide](https://google.github.io/styleguide/cppguide.html#Constant_Names)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5015880_6de6e081",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "const char* kServiceName \u003d\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "const char* kBootconfigPort \u003d \"ro.boot.vhal_proxy_server_port\";\nconst char* kAutoEthNamespaceSetupProp \u003d\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "const char* kVsockServiceName \u003d \"vendor.vehicle-cf-vsock\";\nconst char* kEthServerAddr \u003d \"192.168.98.1\";\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    if (property_get_bool(kAutoEthNamespaceSetupProp, false)) {\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    property_set(\"ctl.oneshot_off\", kVsockServiceName);\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "      static_cast\u003cunsigned int\u003e(property_get_int32(kBootconfigPort, -1));\n  CHECK(port \u003e\u003d 0) \u003c\u003c \"Failed to read port number from: \" \u003c\u003c kBootconfigPort;\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "    serverAddr \u003d fmt::format(\"{}:{}\", kEthServerAddr, port);\n"
+            },
+            {
+              "path": "guest/hals/vehicle/VehicleService.cpp",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "      AServiceManager_addService(vhal-\u003easBinder().get(), kServiceName);\n  CHECK(err \u003d\u003d EX_NONE) \u003c\u003c \"Failed to register \" \u003c\u003c kServiceName\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccaca643_2392c58d",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-23T23:18:29Z",
+      "side": 1,
+      "message": "nit:\n\n`fmt::format(\"192.168.98.{}\", instance_id + 2)`",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5c92c83_08e93121",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/bootconfig_args.cpp",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "        fmt::format(\"192.168.98.{}\", instance_id + 2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c993f1c8_cf17ff23",
+        "filename": "host/commands/run_cvd/launch/vhal_proxy_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-23T23:18:29Z",
+      "side": 1,
+      "message": "Please name this `kEthAddr` ([style guide](https://google.github.io/styleguide/cppguide.html#Constant_Names))",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d708bfb6_4612b811",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/vhal_proxy_server.cpp",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "constexpr std::string_view kEthAddr \u003d \"192.168.98.1\";\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/vhal_proxy_server.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "                        .AddParameter(fmt::format(\"{}:{}\", kEthAddr, port));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11016254_d0683e4b",
+        "filename": "host/commands/vhal_proxy_server/debug/VhalProxyServerCmd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-23T23:18:29Z",
+      "side": 1,
+      "message": "Can this go in a header file somewhere so `vhal_proxy_server.cpp` and `VhalProxyServerCmd.cpp` can share the same constant?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084d2cc7_d270534d",
+        "filename": "shared/auto/auto_ethernet/ethernet.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-09-23T23:18:29Z",
+      "side": 1,
+      "message": "nit: `This sets up`",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
