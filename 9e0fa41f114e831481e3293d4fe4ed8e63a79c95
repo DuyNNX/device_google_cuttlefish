@@ -63,6 +63,30 @@
       },
       "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b5598a_1750c64f",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-23T01:13:06Z",
+      "side": 1,
+      "message": "ok, not a strong opinion. I\u0027m fine with leaving sepolicy here.",
+      "parentUuid": "c35f55d4_7f9ff833",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 81
+      },
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
