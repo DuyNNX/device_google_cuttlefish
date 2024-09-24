@@ -160,6 +160,24 @@
       "parentUuid": "bc355d8e_28360763",
       "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c54c8e_f823cf9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-09-24T07:48:12Z",
+      "side": 1,
+      "message": "Now added a config flag for adding mouse conditionally.",
+      "parentUuid": "407efc82_9a316f45",
+      "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
