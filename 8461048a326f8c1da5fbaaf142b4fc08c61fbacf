@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48759b72_8421b9eb",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-09-24T23:53:12Z",
+      "side": 1,
+      "message": "This seems like it could cause issues later. Is there any plan to model all of the files/state that constitute a CF snapshot or home directory, so that we can look at each piece within a type system?",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc43b38c_2259cce5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/assemble_cvd.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(b/171081111): This is a temporary fix to avoid copying logs\n    // directory from snapshot to home directory.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8461048a326f8c1da5fbaaf142b4fc08c61fbacf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
