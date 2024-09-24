@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6033a8e2_f264ecb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2024-09-24T17:56:10Z",
+      "side": 1,
+      "message": "I suggest lunching a suitable product that uses this file and check the value of the variable with:\n\n```\nbuild/soong/soong_ui.bash --dumpvar-mode PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "f9e0426f15e6914da389fb15177a582fa3c02449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
