@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10baaa93_317170fe",
+        "filename": "host/frontend/webrtc/html_client/js/mouse.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-09-24T18:36:53Z",
+      "side": 1,
+      "message": "nit: line too long",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 137
+      },
+      "revId": "048ef0f40f5dbff33b51cc109e8db1b39743abb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
