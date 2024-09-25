@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d909575_3cb03928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-09-25T16:28:51Z",
+      "side": 1,
+      "message": "nit: let\u0027s also b/366254000 to the description, thanks.",
+      "revId": "8461048a326f8c1da5fbaaf142b4fc08c61fbacf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48759b72_8421b9eb",
         "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
         "patchSetId": 1
