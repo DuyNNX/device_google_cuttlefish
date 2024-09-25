@@ -22,6 +22,30 @@
       },
       "revId": "f9e0426f15e6914da389fb15177a582fa3c02449",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8972fa48_98136566",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1965996
+      },
+      "writtenOn": "2024-09-25T10:34:56Z",
+      "side": 1,
+      "message": "Thanks, verified for multiple products",
+      "parentUuid": "6033a8e2_f264ecb9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "f9e0426f15e6914da389fb15177a582fa3c02449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
