@@ -40,6 +40,30 @@
       ],
       "revId": "8461048a326f8c1da5fbaaf142b4fc08c61fbacf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61de095f_b2dac779",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-09-25T00:03:32Z",
+      "side": 1,
+      "message": "We definitely should - though in a separate bug. There\u0027s also more work required either way for snapshot in CF, noted in the bug.\n\nWe\u0027ll probably want to separate them into separate bugs and then tackle those issues all while doing the necessary refactors.",
+      "parentUuid": "48759b72_8421b9eb",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 33
+      },
+      "revId": "8461048a326f8c1da5fbaaf142b4fc08c61fbacf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
