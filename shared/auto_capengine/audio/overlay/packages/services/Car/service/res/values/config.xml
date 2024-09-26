@@ -1,0 +1,54 @@
+<!-- Resources to configure car service based on each OEM's preference. -->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!--  Configuration to enable usage of dynamic audio routing. If this is set to false,
+          dynamic audio routing is disabled and audio works in legacy mode. It may be useful
+          during initial development where audio hal does not support bus based addressing yet. -->
+    <bool name="audioUseDynamicRouting">true</bool>
+
+    <!--  Configuration to enable muting of individual volume groups. If this is set to
+          false, muting of individual volume groups is disabled, instead muting will toggle master
+          mute. If this is set to true, car volume group muting is enabled and each individual
+          volume group can be muted separately. -->
+    <bool name="audioUseCarVolumeGroupMuting">true</bool>
+
+    <!--  Configuration to enable IAudioControl#onDevicesToDuckChange API to inform HAL when to
+          duck. If this is set to true, the API will receive signals indicating which output devices
+          to duck as well as what usages are currently holding focus. If set to false, the API will
+          not be called. -->
+    <bool name="audioUseHalDuckingSignals">true</bool>
+
+    <!--  Configuration to select version of volume adjustment context priority list.
+          Version 1 includes all audio contexts arranged in the following order:
+            NAVIGATION, CALL, MUSIC, ANNOUNCEMENT, VOICE_COMMAND, CALL_RING, SYSTEM_SOUND, SAFETY,
+            ALARM, NOTIFICATION, VEHICLE_STATUS, EMERGENCY.
+          Version 2 is limited to the following contexts in order:
+            CALL, MUSIC, ANNOUNCEMENTS, VOICE_COMMAND
+
+          audioVolumeAdjustmentContextsVersion - Integer version number currently limited to
+                                                 numbers listed above. -->
+    <integer name="audioVolumeAdjustmentContextsVersion">2</integer>
+
+    <!--  Configuration to persist global mute state. If this is set to true,
+          Android will restore the global mute state on boot. If audioUseCarVolumeGroupMuting is
+          true, this will have no impact on persisting mute changes as mute changes will be based
+          on individual volume group.-->
+    <bool name="audioPersistMasterMuteState">true</bool>
+
+    <!--  Configuration to indicate the timeout in milliseconds while a car volume group will be
+          considered active for volume control changes during volume key events. The configuration
+          will be used as follows:
+          - The timeout will be used to determine if a playback (audio context associated with the
+            playback's audio usage) can still be considered for automatic volume selection after it
+            has stopped playing.
+          - The timeout will also be used as the pause duration required in between automatic volume
+            adjustments to change what user is adjusting. -->
+    <integer name="audioVolumeKeyEventTimeoutMs">3000</integer>
+
+    <!-- Whether to block other audio while media audio is muted with display off. When set to true,
+         other sounds cannot be played either while display is off. If false, only media is muted
+         and other sounds can be still played. -->
+    <bool name="displayOffMuteLockAllAudio">true</bool>
+    <!-- End of Audio related resources -->
+</resources>

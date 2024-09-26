@@ -1,0 +1,6 @@
+soong_namespace {
+    imports: [
+        "frameworks/av/services/audiopolicy/config",
+        "frameworks/av/services/audiopolicy/engineconfigurable/parameter-framework/examples/Car",
+    ],
+}
