@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<volumeGroups>
+    <!-- Welcome sequence, even if sharing music bus, shall have its dedicated volume group
+         to prevent any side effects with AudioOFF or user mute and welcome sound. -->
+    <volumeGroup>
+        <name>wsvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <!-- Called "TA-Volume" also TA FM, TA DAB, SXM Sportflash. -->
+    <volumeGroup>
+        <name>tavol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <!-- AM/FM/HD Tuner, XM Tuner, DAB Tuner, DRM Tuner, RSE -In, I-Pod, USB,
+         Bluetooth audio streaming, SPI-Media, DTV. -->
+    <volumeGroup>
+        <name>entertainment</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+
+    <!-- Called also "navvol": Navigation speech, IPA-TTS, IPA_FAP, AD2_TTS, SPI-Info/Guide -->
+    <volumeGroup>
+        <name>navvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <!-- Called also "SdsVol": TCU-TTS, Driving-ECO, SDS, SMS-Reading, SXM-TTS, SPI-SDS -->
+    <volumeGroup>
+        <name>sdsvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>system</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+
+    <!-- Called also "TelVol": BT Phone, 3rd party voice comm. -->
+    <volumeGroup>
+        <name>telvol</name>
+        <indexMin>1</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <!-- Called also "ServiceCallVol": TCU-Unit xCall -->
+    <volumeGroup>
+        <name>servicecallvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <!-- Called also "TelRingVol": 3rd party application for voice comm with ringtone usage,
+         BT-Phone Outbandring. -->
+    <volumeGroup>
+        <name>telringvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>alliancesoundvol</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>enforced_audible</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+
+    <volumeGroup>
+         <!--as far as STREAM_TTS is aliased with STREAM_MUSIC, must share same volume curve profile-->
+        <name>tts</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+        <!--indexMin>0</indexMin>
+        <indexMax>15</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER">
+            <point>0,-0</point>
+            <point>100,0</point>
+        </volume-->
+    </volumeGroup>
+
+</volumeGroups>
+
