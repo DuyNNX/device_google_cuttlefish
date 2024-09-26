@@ -147,18 +147,31 @@ Result<void> ServerLoopImpl::ResumeGuest() {
 static Result<void> RunAdbShellCommand(
     const CuttlefishConfig::InstanceSpecific& ins,
     const std::vector<std::string>& command_args) {
-  Command adb_command(SubtoolPath("adb"));
+  // Make sure adbd is running and device is connected.
+  Command wait_for_device_cmd(SubtoolPath("adb"));
   // Avoid the adb server being started in the runtime directory and looking
   // like a process that is still using the directory.
-  adb_command.SetWorkingDirectory("/");
-  adb_command.AddParameter("-s").AddParameter(ins.adb_ip_and_port());
-  adb_command.AddParameter("wait-for-device");
+  wait_for_device_cmd.SetWorkingDirectory("/");
+  wait_for_device_cmd.AddParameter("connect");
+  wait_for_device_cmd.AddParameter(ins.adb_ip_and_port());
+  auto dev_null = SharedFD::Open("/dev/null", O_RDWR);
+  // Prevents .Wait() blocking on Read in case the adbd is being started with
+  // running this command.
+  wait_for_device_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut,
+                                    dev_null);
+  wait_for_device_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr,
+                                    dev_null);
+  CF_EXPECT_EQ(wait_for_device_cmd.Start().Wait(), 0);
 
-  adb_command.AddParameter("shell");
+  // Run shell command.
+  Command shell_cmd(SubtoolPath("adb"));
+  shell_cmd.AddParameter("-s").AddParameter(ins.adb_ip_and_port());
+  shell_cmd.AddParameter("wait-for-device");
+  shell_cmd.AddParameter("shell");
   for (const auto& argument : command_args) {
-    adb_command.AddParameter(argument);
+    shell_cmd.AddParameter(argument);
   }
-  CF_EXPECT_EQ(adb_command.Start().Wait(), 0);
+  CF_EXPECT_EQ(shell_cmd.Start().Wait(), 0);
   return {};
 }
 
