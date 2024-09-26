@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c36569_10b2af93",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-09-26T19:14:58Z",
+      "side": 1,
+      "message": "I must be misunderstanding something, but `Wait()` doesn\u0027t read from anywhere, it just calls `waitid`.\n\nCould you please rewrite the commit message and these comments to more clearly explain what the problem is?",
+      "range": {
+        "startLine": 158,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 38
+      },
+      "revId": "1fc244147fa03ce0562587eca2d365e5fe172da8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
