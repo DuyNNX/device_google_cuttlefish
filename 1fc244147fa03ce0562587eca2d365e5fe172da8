@@ -22,6 +22,30 @@
       },
       "revId": "1fc244147fa03ce0562587eca2d365e5fe172da8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a458d07f_eb2fea1c",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-09-26T19:57:31Z",
+      "side": 1,
+      "message": "Good point, wrongly assumed the stuck was due starting the daemon, which is not what\u0027s happening, `adb -s SERIAL wait-for-device shell ...` hangs until the device gets connected, as `adb_connector` is not running it will hang out indefinitely. Thanks.",
+      "parentUuid": "98c36569_10b2af93",
+      "range": {
+        "startLine": 158,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 38
+      },
+      "revId": "1fc244147fa03ce0562587eca2d365e5fe172da8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
