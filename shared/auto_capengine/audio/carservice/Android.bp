@@ -1,0 +1,5 @@
+prebuilt_etc {
+    name: "car_audio_configuration.xml",
+    vendor: true,
+    src: "car_audio_configuration.xml",
+}
