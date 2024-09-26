@@ -87,6 +87,30 @@
       },
       "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5af232e_feb113c9",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-09-26T22:50:29Z",
+      "side": 1,
+      "message": "I was looking at `trusty_vm_launcher.te` which is also in \n`cuttlefish/shared/sepolicy/system_ext/private`, so I guess that makes sense to keep secure storage (which is a proxy service to the system_ext Trusty VM) under cuttlefish.\nDo we all agree?\n@inseob@google.com @aliceywang@google.com",
+      "parentUuid": "42b5598a_1750c64f",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 81
+      },
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
