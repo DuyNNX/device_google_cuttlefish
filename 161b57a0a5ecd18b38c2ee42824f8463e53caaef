@@ -40,6 +40,30 @@
       ],
       "revId": "161b57a0a5ecd18b38c2ee42824f8463e53caaef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05d51a6_a4af740a",
+        "filename": "host/commands/run_cvd/server_loop_impl_snapshot.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-09-27T15:04:31Z",
+      "side": 1,
+      "message": "It\u0027s no longer needed, removed the line. Thanks.",
+      "parentUuid": "69b22cef_b9f370d3",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 44
+      },
+      "revId": "161b57a0a5ecd18b38c2ee42824f8463e53caaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
