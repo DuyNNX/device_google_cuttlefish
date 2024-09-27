@@ -111,6 +111,30 @@
       },
       "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf81361_ef1a92e6",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-09-27T09:14:05Z",
+      "side": 1,
+      "message": "The vm launcher and the two binaries (storageproxyd_system and rpmb_dev.system) introduced in this cl are not exactly the same. The launcher will be an Android-provided component in the `/system_ext` partition across all platforms.\n\nWhile based on the design outlined in [1], rpmb_dev is specific to Cuttlefish and won\u0027t be needed on other platforms, where vendors will handle this functionality with their own implementations. Although storageproxyd_system might be necessary in the future (as shown in figure 3 of [1]), it\u0027s not an immediate priority. In that sense, I\u0027m fine keeping them within the Cuttlefish repo for now.\n\n@inseob@google.com wdyt?\n\n[1] http://docs/document/d/1vlh8numCHucCYe7my0jeiZlIcnnNu5erkbqtLzIVE5Q?resourcekey\u003d0-HHS2q4ta2MV6QoVzeM4t2A\u0026tab\u003dt.0#heading\u003dh.tsvmuyygtvr",
+      "parentUuid": "c5af232e_feb113c9",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 81
+      },
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
