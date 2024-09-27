@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c909ab5_72985aa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2024-09-27T18:57:42Z",
+      "side": 1,
+      "message": "Kiyoung, Jiyong WDYT about making this explicit? We can port the existing behavior to Soong via a singleton module, but \n\n- Singleton modules will likely need to be redesigned for incremental/partial analysis, so it would be nice to not add a new module if possible\n- Explict deps make the dependency graph concise and easier to debug.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "7fd6e348e6ad715f3a3f1ad60cd7979f9615bda5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
