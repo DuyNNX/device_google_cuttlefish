@@ -646,6 +646,7 @@ android_system_image {
                 "framework-graphics", // base_system
                 "framework-location", // base_system
                 "framework-minus-apex-install-dependencies", // base_system
+                "framework-vcn", // base_system
                 "framework_compatibility_matrix.device.xml",
                 "hwservicemanager_compat_symlink_module", // base_system
                 "hyph-data",
