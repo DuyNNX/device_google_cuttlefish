@@ -39,6 +39,24 @@
       "message": "LGTM. We can simply make phony (or similar) definition for LLNDK in Android.bp if needed. \n\nHowever, Justin is going to move this definition into build/make - aosp/3265076. Can you please move this change to the location where Justin created more generic system image definition?",
       "revId": "7fd6e348e6ad715f3a3f1ad60cd7979f9615bda5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b40a5a6_98a70011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2024-09-28T01:21:39Z",
+      "side": 1,
+      "message": "Thanks! I have created https://r.android.com/3285860 to add this library to `generic_system_image`.\n\nBtw, would we replace [PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE](https://source.corp.google.com/h/googleplex-android/device/google/cuttlefish/+/67d5228982fe6fce09ec0f8b3ba61249e06eca36:vsoc_x86_64/phone/aosp_cf.mk;l\u003d70;bpv\u003d1;bpt\u003d0;drc\u003d59e597964a8a59daaab1b69612ee15b5482296a3) with `generic_system_image` as well. I believe this is currently used to diff the kati and soong built system images.",
+      "parentUuid": "cc4dd51d_6362bc46",
+      "revId": "7fd6e348e6ad715f3a3f1ad60cd7979f9615bda5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
