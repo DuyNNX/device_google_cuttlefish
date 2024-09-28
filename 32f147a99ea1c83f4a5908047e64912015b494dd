@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6554b023_ac27b730",
+        "filename": "shared/sepolicy/system_ext/private/secure_storage_system.te",
+        "patchSetId": 33
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-09-28T09:01:34Z",
+      "side": 1,
+      "message": "excellent thank you!",
+      "parentUuid": "a3246d88_c56e8b81",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "32f147a99ea1c83f4a5908047e64912015b494dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7f57dd_e8bc1ff2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-27T09:14:05Z",
       "side": 1,
       "message": "This looks like attempting to set up a property, is it still needed as the property set in storageproxyd has been dropped in https://r.android.com/3273001?\n\nI tested locally. It seems to work fine without these two lines.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "32f147a99ea1c83f4a5908047e64912015b494dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6050eb_816061b4",
+        "filename": "shared/sepolicy/system_ext/private/secure_storage_system.te",
+        "patchSetId": 33
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-09-28T09:01:34Z",
+      "side": 1,
+      "message": "ty!",
+      "parentUuid": "1b7f57dd_e8bc1ff2",
       "range": {
         "startLine": 30,
         "startChar": 0,
