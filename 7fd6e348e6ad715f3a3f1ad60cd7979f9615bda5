@@ -57,6 +57,24 @@
       "parentUuid": "cc4dd51d_6362bc46",
       "revId": "7fd6e348e6ad715f3a3f1ad60cd7979f9615bda5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b364f574_5384115b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2024-09-29T22:46:20Z",
+      "side": 1,
+      "message": "The CLs were split to avoid conflicts in cuttlefish/system_image/Android.bp.\nI will work on replacing it today.",
+      "parentUuid": "6b40a5a6_98a70011",
+      "revId": "7fd6e348e6ad715f3a3f1ad60cd7979f9615bda5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
