@@ -118,6 +118,60 @@
                 <usage value="AUDIO_USAGE_CALL_ASSISTANT" />
             </audioAttributes>
         </oemContext>
+        <oemContext name="oem_music_zone1">
+            <audioAttributes>
+                <usage value="AUDIO_USAGE_MEDIA" />
+                <usage value="AUDIO_USAGE_GAME" />
+                <usage value="AUDIO_USAGE_UNKNOWN"/>
+            </audioAttributes>
+        </oemContext>
+        <oemContext name="oem_music_zone2">
+            <audioAttributes>
+                <usage value="AUDIO_USAGE_MEDIA" />
+                <usage value="AUDIO_USAGE_GAME" />
+                <usage value="AUDIO_USAGE_UNKNOWN"/>
+            </audioAttributes>
+        </oemContext>
+        <oemContext name="oem_others_zone1">
+            <audioAttributes>
+                <usage value="AUDIO_USAGE_VOICE_COMMUNICATION" />
+                <usage value="AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING" />
+                <usage value="AUDIO_USAGE_CALL_ASSISTANT"/>
+                <usage value="AUDIO_USAGE_ALARM" />
+                <usage value="AUDIO_USAGE_NOTIFICATION" />
+                <usage value="AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE"/>
+                <usage value="AUDIO_USAGE_NOTIFICATION_EVENT" />
+                <usage value="AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY" />
+                <usage value="AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE"/>
+                <usage value="AUDIO_USAGE_ASSISTANCE_SONIFICATION" />
+                <usage value="AUDIO_USAGE_ASSISTANT"/>
+                <usage value="AUDIO_USAGE_CALL_ASSISTANT" />
+                <usage value="AUDIO_USAGE_EMERGENCY" />
+                <usage value="AUDIO_USAGE_SAFETY"/>
+                <usage value="AUDIO_USAGE_VEHICLE_STATUS" />
+                <usage value="AUDIO_USAGE_ANNOUNCEMENT"/>
+            </audioAttributes>
+        </oemContext>
+        <oemContext name="oem_others_zone2">
+            <audioAttributes>
+                <usage value="AUDIO_USAGE_VOICE_COMMUNICATION" />
+                <usage value="AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING" />
+                <usage value="AUDIO_USAGE_CALL_ASSISTANT"/>
+                <usage value="AUDIO_USAGE_ALARM" />
+                <usage value="AUDIO_USAGE_NOTIFICATION" />
+                <usage value="AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE"/>
+                <usage value="AUDIO_USAGE_NOTIFICATION_EVENT" />
+                <usage value="AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY" />
+                <usage value="AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE"/>
+                <usage value="AUDIO_USAGE_ASSISTANCE_SONIFICATION" />
+                <usage value="AUDIO_USAGE_ASSISTANT"/>
+                <usage value="AUDIO_USAGE_CALL_ASSISTANT" />
+                <usage value="AUDIO_USAGE_EMERGENCY" />
+                <usage value="AUDIO_USAGE_SAFETY"/>
+                <usage value="AUDIO_USAGE_VEHICLE_STATUS" />
+                <usage value="AUDIO_USAGE_ANNOUNCEMENT"/>
+            </audioAttributes>
+        </oemContext>
     </oemContexts>
     <zones>
         <zone isPrimary="true" name="primary zone" audioZoneId="0" occupantZoneId="0">
@@ -182,6 +236,103 @@
                         <group name="alliancesoundvol">
                             <device address="BUS01_SYS_NOTIFICATION">
                                 <context context="notification"/>
+                            </device>
+                        </group>
+                    </volumeGroups>
+                </zoneConfig>
+            </zoneConfigs>
+        </zone>
+
+        <zone name="rear seat zone 1" audioZoneId="1">
+            <zoneConfigs>
+                <zoneConfig name="rear seat zone 1 config 0" isDefault="true">
+                    <volumeGroups>
+                        <group name="entertainment_zone1">
+                            <device address="BUS100_AUDIO_ZONE_1">
+                                <context context="oem_music_zone1"/>
+                                <!--context context="oem_music"/-->
+                            </device>
+                        </group>
+                        <group name="otherszone1">
+                            <device address="BUS101_AUDIO_ZONE_1">
+                                <context context="oem_others_zone1"/>
+                                <!--context context="oem_navigation"/>
+                                <context context="oem_voice_command"/>
+                                <context context="oem_call_ring"/>
+                                <context context="oem_call"/>
+                                <context context="oem_alarm"/>
+                                <context context="oem_notification"/>
+                                <context context="oem_system_sound"/-->
+                            </device>
+                        </group>
+                    </volumeGroups>
+                </zoneConfig>
+                <zoneConfig name="rear seat zone 1 config 1">
+                    <volumeGroups>
+                        <group name="entertainment_zone1">
+                            <device address="BUS110_AUDIO_ZONE_1">
+                                <context context="oem_music_zone1"/>
+                                <!--context context="oem_music"/-->
+                            </device>
+                        </group>
+                        <group name="otherszone1">
+                            <device address="BUS111_AUDIO_ZONE_1">
+                                <context context="oem_others_zone1"/>
+                                <!--context context="oem_navigation"/>
+                                <context context="oem_voice_command"/>
+                                <context context="oem_call_ring"/>
+                                <context context="oem_call"/>
+                                <context context="oem_alarm"/>
+                                <context context="oem_notification"/>
+                                <context context="oem_system_sound"/-->
+                            </device>
+                        </group>
+                    </volumeGroups>
+                </zoneConfig>
+            </zoneConfigs>
+        </zone>
+        <zone name="rear seat zone 2"  audioZoneId="2">
+            <zoneConfigs>
+                <zoneConfig name="rear seat zone 2 config 0" isDefault="true">
+                    <volumeGroups>
+                        <group name="entertainment_zone2">
+                            <device address="BUS200_AUDIO_ZONE_2">
+                                <context context="oem_music_zone2"/>
+                                <!--context context="oem_music"/-->
+                            </device>
+                        </group>
+                        <group name="otherszone2">
+                            <device address="BUS201_AUDIO_ZONE_2">
+                                <context context="oem_others_zone2"/>
+                                <!--context context="oem_navigation"/>
+                                <context context="oem_voice_command"/>
+                                <context context="oem_call_ring"/>
+                                <context context="oem_call"/>
+                                <context context="oem_alarm"/>
+                                <context context="oem_notification"/>
+                                <context context="oem_system_sound"/-->
+                            </device>
+                        </group>
+                    </volumeGroups>
+                </zoneConfig>
+                <zoneConfig name="rear seat zone 2 config 1">
+                    <volumeGroups>
+                        <group name="entertainment_zone2">
+                            <device address="BUS210_AUDIO_ZONE_2">
+                                <context context="oem_music_zone2"/>
+                                <!--context context="oem_music"/-->
+                            </device>
+                        </group>
+                        <group name="otherszone2">
+                            <device address="BUS211_AUDIO_ZONE_2">
+                                <context context="oem_others_zone2"/>
+                                <!--context context="oem_navigation"/>
+                                <context context="oem_voice_command"/>
+                                <context context="oem_call_ring"/>
+                                <context context="oem_call"/>
+                                <context context="oem_alarm"/>
+                                <context context="oem_notification"/>
+                                <context context="oem_system_sound"/-->
                             </device>
                         </group>
                     </volumeGroups>
