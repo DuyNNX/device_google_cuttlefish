@@ -6,3 +6,5 @@ vendor_internal_prop(vendor_device_prop)
 vendor_internal_prop(vendor_uwb_prop)
 vendor_internal_prop(vendor_otsim_local_interface_prop)
 vendor_internal_prop(vendor_vhal_proxy_server_port_prop)
+
+dontaudit coredomain vendor_boot_security_patch_level_prop:file read;
