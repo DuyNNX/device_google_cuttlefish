@@ -102,5 +102,29 @@
         </volume-->
     </volumeGroup>
 
+    <volumeGroup>
+        <name>entertainment_zone1</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+    <volumeGroup>
+        <name>entertainment_zone2</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+    <volumeGroup>
+        <name>otherszone1</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+    <volumeGroup>
+        <name>otherszone2</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
 </volumeGroups>
 

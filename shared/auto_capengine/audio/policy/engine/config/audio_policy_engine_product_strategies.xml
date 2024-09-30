@@ -240,4 +240,59 @@
         </AttributesGroup>
     </ProductStrategy>
 
+
+    <ProductStrategy name="oem_music_zone1" id="1024" zoneId="1">
+        <AttributesGroup volumeGroup="entertainment_zone1">
+            <Attributes><Usage value="AUDIO_USAGE_MEDIA"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_GAME"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_UNKNOWN"/></Attributes>
+        </AttributesGroup>
+    </ProductStrategy>
+    <ProductStrategy name="oem_others_zone1" id="1025" zoneId="1">
+        <AttributesGroup volumeGroup="otherszone1">
+            <Attributes><Usage value="AUDIO_USAGE_VOICE_COMMUNICATION"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_CALL_ASSISTANT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ALARM"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_NOTIFICATION"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_NOTIFICATION_EVENT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANCE_SONIFICATION"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_CALL_ASSISTANT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_EMERGENCY"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_SAFETY"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_VEHICLE_STATUS"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ANNOUNCEMENT"/></Attributes>
+        </AttributesGroup>
+    </ProductStrategy>
+    <ProductStrategy name="oem_music_zone2" id="1026" zoneId="2">
+        <AttributesGroup volumeGroup="entertainment_zone2">
+            <Attributes><Usage value="AUDIO_USAGE_MEDIA"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_GAME"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_UNKNOWN"/></Attributes>
+        </AttributesGroup>
+    </ProductStrategy>
+    <ProductStrategy name="oem_others_zone2" id="1027" zoneId="2">
+        <AttributesGroup volumeGroup="otherszone2">
+            <Attributes><Usage value="AUDIO_USAGE_VOICE_COMMUNICATION"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_CALL_ASSISTANT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ALARM"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_NOTIFICATION"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_NOTIFICATION_EVENT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANCE_SONIFICATION"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ASSISTANT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_CALL_ASSISTANT"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_EMERGENCY"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_SAFETY"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_VEHICLE_STATUS"/></Attributes>
+            <Attributes><Usage value="AUDIO_USAGE_ANNOUNCEMENT"/></Attributes>
+        </AttributesGroup>
+    </ProductStrategy>
 </ProductStrategies>
