@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482d2d25_a4a169f5",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-09-30T20:27:11Z",
+      "side": 1,
+      "message": "The custom control panel buttons are meant for actions handled device-side, but the mouse button is handled guest side.\n\nInstead, this should set a `mouse_supported` (or similar) boolean property in the device_info field, to be read client side.",
+      "range": {
+        "startLine": 491,
+        "startChar": 5,
+        "endLine": 491,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4b1961b_cddfabe4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/libdevice/streamer.cpp",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "constexpr auto kMouseSupportedField \u003d \"mouse_supported\";\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/streamer.cpp",
+              "range": {
+                "startLine": 485,
+                "startChar": 0,
+                "endLine": 486,
+                "endChar": 0
+              },
+              "replacement": "    // Add mouse support conditionally.\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/streamer.cpp",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "      device_info[kMouseSupportedField] \u003d true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82cf7d9fe0c2cde4109d2ebf0809521f66dca86f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
