@@ -135,6 +135,30 @@
       },
       "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daf7640_11fbfd48",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-09-30T01:38:55Z",
+      "side": 1,
+      "message": "yes, let\u0027s keep sepolicy here. we can always move later when required.",
+      "parentUuid": "5bf81361_ef1a92e6",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 81
+      },
+      "revId": "9e0fa41f114e831481e3293d4fe4ed8e63a79c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
