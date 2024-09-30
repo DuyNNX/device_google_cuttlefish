@@ -422,3 +422,71 @@ supDomain: DeviceForProductStrategies
 			conf: Default
 				component: /Policy/policy/product_strategies/vx_1020/selected_output_devices/mask
 					bus = 0
+
+	supDomain: RearSeatMusicZone1
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1024/device_address = BUS100_AUDIO_ZONE_1
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS100_AUDIO_ZONE_1
+
+				component: /Policy/policy/product_strategies/vx_1024/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1024/selected_output_devices/mask
+					bus = 0
+
+	supDomain: RearSeatOthersZone1
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1025/device_address = BUS101_AUDIO_ZONE_1
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS101_AUDIO_ZONE_1
+
+				component: /Policy/policy/product_strategies/vx_1025/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1025/selected_output_devices/mask
+					bus = 0
+
+	supDomain: RearSeatMusicZone2
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1026/device_address = BUS200_AUDIO_ZONE_2
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS200_AUDIO_ZONE_2
+
+				component: /Policy/policy/product_strategies/vx_1026/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1026/selected_output_devices/mask
+					bus = 0
+
+	supDomain: RearSeatOthersZone2
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1027/device_address = BUS201_AUDIO_ZONE_2
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS201_AUDIO_ZONE_2
+
+				component: /Policy/policy/product_strategies/vx_1027/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1027/selected_output_devices/mask
+					bus = 0
