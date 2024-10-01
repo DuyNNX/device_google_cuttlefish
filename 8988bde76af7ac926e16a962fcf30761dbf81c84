@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736ab4a4_276d293c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-01T07:18:47Z",
+      "side": 1,
+      "message": "Confirmed mouse works locally with the flag enabled.",
+      "revId": "8988bde76af7ac926e16a962fcf30761dbf81c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
