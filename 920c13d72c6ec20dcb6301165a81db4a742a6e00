@@ -196,6 +196,24 @@
       "parentUuid": "62c54c8e_f823cf9c",
       "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2b48e9_a1b14be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-01T07:49:18Z",
+      "side": 1,
+      "message": "Scheduled tests at https://android-build.corp.google.com/test_investigate/invocation/I82200010321546389/test/TR53529463034698487/. Set it to run 10 times to reproduce flaky fails.\nSo far it shows some timeout issues, but not the loadPointerIcon crash we\u0027ve seen before.\n\nWe\u0027re no longer attaching a mouse device to the Cuttlefish VM unless the flag is explicitly enabled. In that sense this CL shouldn\u0027t risk breaking the test again.",
+      "parentUuid": "39c8b67a_01b5ae62",
+      "revId": "920c13d72c6ec20dcb6301165a81db4a742a6e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
