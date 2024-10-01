@@ -10,11 +10,14 @@ on early-init
     # specially load zram as it is a "leaf" GKI module
     exec u:r:modprobe:s0 -- /system/bin/modprobe -a -d /system/lib/modules zram.ko
 
+    export ASAN_OPTIONS detect_leaks=0
+
 on early-init && property:ro.boot.vendor.apex.com.android.hardware.keymint=\
 com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure
     # Enable Trusty VM and KeyMint VM
     setprop ro.hardware.security.trusty_vm.system 1
     setprop ro.hardware.security.keymint.trusty.system 1
+
 
 on init
     # ZRAM setup
@@ -40,6 +43,7 @@ on init
     chmod 0664 /dev/cpuctl/background/tasks
     chmod 0664 /dev/cpuctl/top-app/tasks
     chmod 0664 /dev/cpuctl/rt/tasks
+
 
 on fs
     mkdir /mnt/vendor/shared 0770 system system
