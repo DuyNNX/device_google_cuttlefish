@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754f98d0_73cfb1bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-10-01T17:22:45Z",
+      "side": 1,
+      "message": "b/370755706 this branch isn\u0027t taking merges from android15-tests",
+      "revId": "f012f05cca37119e7fcecde9b19f53d546e1e5fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
