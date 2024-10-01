@@ -60,6 +60,41 @@
       ],
       "revId": "82cf7d9fe0c2cde4109d2ebf0809521f66dca86f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8285b795_14c508cd",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-01T02:16:26Z",
+      "side": 1,
+      "message": "The test in question becomes flaky as long as a mouse device is attached to the Cuttlefish VM. This is where we add the mouse device to crosvm, so it needs to be behind the config flag.\n\n(The AI-suggested fix looks fine to me but please do test it, I\u0027m not familiar with the codebase)",
+      "fixSuggestions": [
+        {
+          "fixId": "3750e170_67f23625",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 668,
+                "startChar": 0,
+                "endLine": 670,
+                "endChar": 0
+              },
+              "replacement": "    if (instance.enable_mouse()) {\n      crosvm_cmd.Cmd().AddParameter(\n          \"--input\u003dmouse[path\u003d\", instance.mouse_socket_path(), \"]\");\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82cf7d9fe0c2cde4109d2ebf0809521f66dca86f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
