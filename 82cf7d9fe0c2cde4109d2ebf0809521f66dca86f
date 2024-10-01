@@ -95,6 +95,24 @@
       ],
       "revId": "82cf7d9fe0c2cde4109d2ebf0809521f66dca86f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ccfe8f_872ba9d2",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-10-01T05:30:16Z",
+      "side": 1,
+      "message": "Done. Thanks, also added check in streamer.cpp.",
+      "parentUuid": "8285b795_14c508cd",
+      "revId": "82cf7d9fe0c2cde4109d2ebf0809521f66dca86f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
