@@ -16,6 +16,24 @@
       "message": "Confirmed mouse works locally with the flag enabled.",
       "revId": "8988bde76af7ac926e16a962fcf30761dbf81c84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73698c90_4a0e8a7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061229
+      },
+      "writtenOn": "2024-10-01T10:46:28Z",
+      "side": 1,
+      "message": "Thanks, as long as there is no loadPointerIcon it\u0027s good to go.",
+      "parentUuid": "736ab4a4_276d293c",
+      "revId": "8988bde76af7ac926e16a962fcf30761dbf81c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
