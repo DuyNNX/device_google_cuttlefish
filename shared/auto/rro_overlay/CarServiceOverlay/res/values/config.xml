@@ -23,6 +23,9 @@
 -->
 <resources>
     <bool name="audioUseDynamicRouting">true</bool>
+    <bool name="audioUseCoreVolume">true</bool>
+    <bool name="audioUseCoreRouting">true</bool>
+    <bool name="audioUseCarVolumeGroupEvent">true</bool>
     <!--  Configuration to enable muting of individual volume groups. If this is set to
           false, muting of individual volume groups is disabled, instead muting will toggle master
           mute. If this is set to true, car volume group muting is enabled and each individual
