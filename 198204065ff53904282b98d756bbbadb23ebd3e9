@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4cb6af3_13fbf904",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-02T00:22:40Z",
+      "side": 1,
+      "message": "Had a chat with Mikhail and Raj, and we are thinking if we should just switch the current `aosp_cf_x86_64_auto` to use engine instead.\n\nIn the future we will also be adding multiple devices to default HAL and multi-stream to host, this should still work with CAPE.\n\nThis way we can reduce some of the depencies on changing some of the configurations.\n\nLet me know your thoughts here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "198204065ff53904282b98d756bbbadb23ebd3e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
