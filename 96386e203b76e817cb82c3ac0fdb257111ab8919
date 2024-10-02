@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e094888f_40fd415d",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-10-02T17:09:36Z",
+      "side": 1,
+      "message": "these two checks are redundant, only one is needed.",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3de12abc_f83b69ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/base64.cpp",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  while (it !\u003d data.rend() \u0026\u0026 *it \u003d\u003d \u0027\u003d\u0027) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78fdb50_7c0d6b2e",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-10-02T17:09:36Z",
+      "side": 1,
+      "message": "please do this before `pop_back` as that function invalidates iterators to the last element:\nhttps://en.cppreference.com/w/cpp/container/vector/pop_back",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce239c88_b229d77c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/base64.cpp",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "common/libs/utils/base64.cpp",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    buffer-\u003epop_back();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
