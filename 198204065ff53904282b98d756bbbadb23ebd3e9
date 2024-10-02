@@ -46,6 +46,30 @@
       },
       "revId": "198204065ff53904282b98d756bbbadb23ebd3e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d6536d_33f3cd5e",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-02T17:30:13Z",
+      "side": 1,
+      "message": "That would be fine, if we need to make any changes to default HAL to support this that is fine too.",
+      "parentUuid": "d0f28586_e5a65330",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "198204065ff53904282b98d756bbbadb23ebd3e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
