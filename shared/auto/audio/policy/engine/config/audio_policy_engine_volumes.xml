@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<volumeGroups>
+    <volumeGroup>
+        <name>entertainment</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>navvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>sdsvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>system</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>telvol</name>
+        <indexMin>1</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+        <name>telringvol</name>
+        <indexMin>5</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="NOT_MUTABLE_VOLUME_STEPS_CURVE_5TO40"/>
+    </volumeGroup>
+
+    <volumeGroup>
+         <!--as far as STREAM_TTS is aliased with STREAM_MUSIC, must share same volume curve profile-->
+        <name>tts</name>
+        <indexMin>0</indexMin>
+        <indexMax>40</indexMax>
+        <volume deviceCategory="DEVICE_CATEGORY_SPEAKER" ref="DEFAULT_VOLUME_STEPS_CURVE"/>
+    </volumeGroup>
+
+</volumeGroups>
+

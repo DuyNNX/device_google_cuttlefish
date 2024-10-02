@@ -1,0 +1,5 @@
+prebuilt_etc {
+    name: "audio_effects_config.xml",
+    vendor: true,
+    src: "audio_effects_config.xml",
+}
