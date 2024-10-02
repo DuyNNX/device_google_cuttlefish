@@ -22,6 +22,30 @@
       },
       "revId": "198204065ff53904282b98d756bbbadb23ebd3e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f28586_e5a65330",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-02T13:58:38Z",
+      "side": 1,
+      "message": "If i am \"allowed\" to switch current aosp_cf_x86_64_auto target, it is also suitable for me.\n\nShall I keep for now the basic policy configuration of aosp_cf_x86_64_auto and in a second step add multi devices ?",
+      "parentUuid": "c4cb6af3_13fbf904",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "198204065ff53904282b98d756bbbadb23ebd3e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
