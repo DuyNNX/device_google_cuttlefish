@@ -92,10 +92,12 @@ bool DecodeBase64(const std::string &data, std::vector<std::uint8_t> *buffer) {
     return false;
   }
 
-  // DecodeBlock leaves null characters at the end of the buffer when the
-  // decoded message is not a multiple of 3.
-  while (!buffer->empty() && buffer->back() == '\0') {
+  // EVP_DecodeBlock() returned length is not the true length of the
+  // result but includes any trailing padding of input (i.e. ‘=‘).
+  auto it = data.rbegin();
+  while (!buffer->empty() && it != data.rend() && *it == '=') {
     buffer->pop_back();
+    it++;
   }
 
   return true;
