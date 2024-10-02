@@ -59,5 +59,27 @@ TEST(Base64Test, DecodeNonMult3) {
   ASSERT_EQ(out, expected);
 }
 
+TEST(Base64Test, DecodeZerosNonMult3) {
+  std::string in = "AAAAAA==";
+  std::vector<uint8_t> expected{0, 0, 0, 0};
+  std::vector<uint8_t> out;
+  ASSERT_TRUE(DecodeBase64(in, &out));
+  ASSERT_EQ(out.size(), expected.size());
+  ASSERT_EQ(out, expected);
+}
 
+TEST(Base64Test, DecodeZerosMult3) {
+  std::string in = "AAAAAAAA";
+  std::vector<uint8_t> expected{0, 0, 0, 0, 0, 0};
+  std::vector<uint8_t> out;
+  ASSERT_TRUE(DecodeBase64(in, &out));
+  ASSERT_EQ(out.size(), expected.size());
+  ASSERT_EQ(out, expected);
+}
+
+TEST(Base64Test, DecodeInvalid) {
+  std::string in = "========";
+  std::vector<uint8_t> out;
+  ASSERT_FALSE(DecodeBase64(in, &out));
+}
 }

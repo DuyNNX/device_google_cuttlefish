@@ -83,21 +83,23 @@ bool DecodeBase64(const std::string &data, std::vector<std::uint8_t> *buffer) {
   if (!len_res) {
     return false;
   }
-  auto out_len = *len_res;
-  buffer->resize(out_len);
-  auto actual_len = EVP_DecodeBlock(buffer->data(),
-                                reinterpret_cast<const uint8_t *>(data.data()),
-                                data.size());
-  if (actual_len < 0) {
+  buffer->resize(*len_res);
+  EVP_ENCODE_CTX ctx;
+  EVP_DecodeInit(&ctx);
+  auto out = buffer->data();
+  int out_len = 0;
+  auto in = reinterpret_cast<const uint8_t *>(data.data());
+  auto in_len = data.size();
+  if (EVP_DecodeUpdate(&ctx, out, &out_len, in, in_len) < 0) {
     return false;
   }
-
-  // DecodeBlock leaves null characters at the end of the buffer when the
-  // decoded message is not a multiple of 3.
-  while (!buffer->empty() && buffer->back() == '\0') {
-    buffer->pop_back();
+  out += out_len;
+  int final_len = 0;
+  if (EVP_DecodeFinal(&ctx, out, &final_len) < 0) {
+    return false;
   }
-
+  out_len += final_len;
+  buffer->resize(out_len);
   return true;
 }
 
