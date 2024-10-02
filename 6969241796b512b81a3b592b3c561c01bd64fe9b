@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fccfd41_47493978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2024-10-02T16:25:34Z",
+      "side": 1,
+      "message": "Bypassing Lint, because it failed to run, and the CL has already been formatted and passed Lint, see ag/29612876.",
+      "revId": "6969241796b512b81a3b592b3c561c01bd64fe9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
