@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e565cec_485c05d2",
+        "filename": "vsoc_arm/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-10-03T18:07:21Z",
+      "side": 1,
+      "message": "If you use arm64, why not use existing vsoc_arm64 target?",
+      "revId": "a89f4f34482c1d126e6f10613429618c12c52635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
