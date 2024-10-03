@@ -83,6 +83,213 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad20a632_ef63d404",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd81be8_5dea997d",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_default_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a497805d_65405857",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "2024, I see you had this change for a while now 😄",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fe69a6_cabe1610",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "Can we make this more generic instead of mentioning such an specific third party?",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e289d8d0_4317306b",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "Is this still true? If so should we add a bug to fix this issue?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5c1035_d4813daf",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c51cd8_99709e95",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "I thought we removed this alias stuff already? @pvlad@google.com",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfafd45_0c7c8613",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583c2e09_815d99b7",
+        "filename": "shared/auto/audio_vendor.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a913c0a9_e58cf3b2",
         "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
         "patchSetId": 8
@@ -117,6 +324,52 @@
       "writtenOn": "2024-10-03T21:11:11Z",
       "side": 1,
       "message": "Please add a comment.",
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0a7521_e4f04b54",
+        "filename": "shared/auto/rro_overlay/CarServiceOverlay/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "For vendor freeze we added support to get this info from car_audio_configuration.xml\n\nCan you add this info there too.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eae9c7f_e2c63cb1",
+        "filename": "vsoc_x86_64_only/auto/aosp_cf.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-03T22:43:30Z",
+      "side": 1,
+      "message": "can we rename this audio_policy_engine.mk?",
+      "range": {
+        "startLine": 50,
+        "startChar": 61,
+        "endLine": 50,
+        "endChar": 73
+      },
       "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
