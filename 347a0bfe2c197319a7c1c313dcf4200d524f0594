@@ -16,6 +16,24 @@
       "message": "Could we instead extend custom_partition_path to support multiple entries?",
       "revId": "347a0bfe2c197319a7c1c313dcf4200d524f0594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b75ed20_09333243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-10-03T20:24:11Z",
+      "side": 1,
+      "message": "I prefer not to for compliance required Android partitions. This is a single vertical requirement for now, but it isn\u0027t the only example we\u0027ve ever had, so I\u0027m find for this to be an official but conditional partition.",
+      "parentUuid": "cba5554f_5a2d1b7d",
+      "revId": "347a0bfe2c197319a7c1c313dcf4200d524f0594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
