@@ -16,6 +16,24 @@
       "message": "If you use arm64, why not use existing vsoc_arm64 target?",
       "revId": "a89f4f34482c1d126e6f10613429618c12c52635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fee8e8_4b1c345e",
+        "filename": "vsoc_arm/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-10-03T18:17:11Z",
+      "side": 1,
+      "message": "Wei\u0027s approach will be cleaner and much easier to maintain.\n\nIf you go the route Wei has suggested - all you have to do is override the TARGET_CPU_ABI from a BoardConfig.mk that includes the arm64 BoardConfig.mk so that the resulting device has a 32 bit userspace.",
+      "parentUuid": "5e565cec_485c05d2",
+      "revId": "a89f4f34482c1d126e6f10613429618c12c52635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
