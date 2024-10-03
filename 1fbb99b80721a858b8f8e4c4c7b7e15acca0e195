@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe8ac2e_64871ca4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-03T21:11:11Z",
+      "side": 1,
+      "message": "Could you please provide a more complete description",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b469056f_81436ff3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-03T21:11:11Z",
+      "side": 1,
+      "message": "I think, we need to run audio VTS and CTS at least.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e65d73_5d6a3bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-03T21:11:11Z",
+      "side": 1,
+      "message": "Thank you for doing this hard job Francois!",
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bba5f1_dd8ea0d9",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-03T21:11:11Z",
+      "side": 1,
+      "message": "I think we need to use a `soong_namespace` here because there already exist `audio_policy_configuration.xml` other prebuilts, in their own namespace. We don\u0027t want the modules from CF Auto to become the \"global\" definition.",
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a913c0a9_e58cf3b2",
+        "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-03T21:11:11Z",
+      "side": 1,
+      "message": "Is it a fix or the comment has to be logically inverted?",
+      "range": {
+        "startLine": 32,
+        "startChar": 39,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0097d069_aa583253",
+        "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-03T21:11:11Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
