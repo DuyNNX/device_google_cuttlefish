@@ -34,6 +34,24 @@
       "parentUuid": "5e565cec_485c05d2",
       "revId": "a89f4f34482c1d126e6f10613429618c12c52635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429ccc9a_d529f56b",
+        "filename": "vsoc_arm/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-10-03T18:17:12Z",
+      "side": 1,
+      "message": "Kernel is 64bit, but Wear requires 32bit user space, hence the TARGET_* configs from line 21-\u003e26. With this, this will boot into userspace in 32bit mode.",
+      "parentUuid": "5e565cec_485c05d2",
+      "revId": "a89f4f34482c1d126e6f10613429618c12c52635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
