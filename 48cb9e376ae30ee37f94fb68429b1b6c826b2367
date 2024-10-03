@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db265f4_0537c33a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-10-03T17:45:27Z",
+      "side": 1,
+      "message": "Not sure if vsoc_arm account is created by default. If not, we have to add this acount either in host image or in EngProd account setup side.",
+      "revId": "48cb9e376ae30ee37f94fb68429b1b6c826b2367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
