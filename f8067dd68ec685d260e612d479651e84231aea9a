@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f822a41c_9d5c83d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-03T07:51:43Z",
+      "side": 1,
+      "message": "PTAL thanks! We\u0027re moving to \"desktop\" instead of reusing \"pc\".",
+      "revId": "f8067dd68ec685d260e612d479651e84231aea9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
