@@ -26,6 +26,7 @@
 #include <android-base/format.h>  // IWYU pragma: export
 #include <android-base/logging.h>
 #include <android-base/result.h>  // IWYU pragma: export
+#include <fmt/ranges.h>
 
 #if FMT_VERSION < 80000
 namespace fmt {
