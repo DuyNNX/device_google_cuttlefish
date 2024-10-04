@@ -91,6 +91,30 @@
       },
       "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccc105d_b1806aa1",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-04T18:28:10Z",
+      "side": 1,
+      "message": "Why would you need to overwrite this one? If the vendor has their own implementation, the service can have arbitrary exec file name, and the vendor can add a rule for it. Auto already extends some SELinux policies: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/auto/device_vendor.mk;l\u003d33;drc\u003dacf4873e54bbb00c86c2c071b89626290222e025",
+      "parentUuid": "f0221c4b_a5d84f09",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 153
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
