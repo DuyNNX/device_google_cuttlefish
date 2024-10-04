@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cdab0c6_3e2955ef",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2024-10-04T04:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e094888f_40fd415d",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78fdb50_7c0d6b2e",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c008add_a1c49aae",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2024-10-04T04:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78fdb50_7c0d6b2e",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 9
+      },
       "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

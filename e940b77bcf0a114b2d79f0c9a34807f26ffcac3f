@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084630a5_94000e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2024-10-04T04:52:01Z",
+      "side": 1,
+      "message": "Thanks for comments. Fixed patch uploaded.",
+      "revId": "e940b77bcf0a114b2d79f0c9a34807f26ffcac3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
