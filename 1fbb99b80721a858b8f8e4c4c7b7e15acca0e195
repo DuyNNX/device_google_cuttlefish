@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9995192_0d7af11f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe8ac2e_64871ca4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b469056f_81436ff3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T21:11:11Z",
       "side": 1,
       "message": "I think, we need to run audio VTS and CTS at least.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d68b04_dff75e34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b469056f_81436ff3",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8448e642_95ebd481",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Exactly: it is already there!\n\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/3287156/8/shared/auto/audio/Android.bp",
+      "parentUuid": "23bba5f1_dd8ea0d9",
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad20a632_ef63d404",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-10-03T22:43:30Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae854f9c_73f84b1c",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad20a632_ef63d404",
       "range": {
         "startLine": 2,
         "startChar": 19,
@@ -127,6 +217,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63e4c7f_06171949",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_default_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd81be8_5dea997d",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132c5bb9_094b98fa",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_default_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd81be8_5dea997d",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61f930b_cdc16c9e",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_default_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd81be8_5dea997d",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a497805d_65405857",
@@ -150,6 +312,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a13ed31_7c042455",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "I cannot hide ;-) or I used the wrong copy paste when I added google copyright",
+      "parentUuid": "a497805d_65405857",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6602f2_9aa46944",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a497805d_65405857",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25fe69a6_cabe1610",
@@ -163,6 +373,54 @@
       "writtenOn": "2024-10-03T22:43:30Z",
       "side": 1,
       "message": "Can we make this more generic instead of mentioning such an specific third party?",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ad1e50_e511a9be",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25fe69a6_cabe1610",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fda980_024592d5",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "sure, it was a little bit abusing to put a concurrent name :-)",
+      "parentUuid": "25fe69a6_cabe1610",
       "range": {
         "startLine": 18,
         "startChar": 27,
@@ -198,6 +456,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c21dba_e987d6d1",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "yes, still in the cas AudioPolicyManager, never have time to tackle it.",
+      "parentUuid": "e289d8d0_4317306b",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b5c1035_d4813daf",
         "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
         "patchSetId": 8
@@ -209,6 +491,30 @@
       "writtenOn": "2024-10-03T22:43:30Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274bb426_a8829212",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5c1035_d4813daf",
       "range": {
         "startLine": 2,
         "startChar": 19,
@@ -278,6 +584,30 @@
       "writtenOn": "2024-10-03T22:43:30Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6b5e4e_842386d3",
+        "filename": "shared/auto/audio_vendor.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583c2e09_815d99b7",
       "range": {
         "startLine": 2,
         "startChar": 19,
