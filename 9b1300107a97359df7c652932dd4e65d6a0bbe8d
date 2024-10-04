@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7935a6_1bf9b484",
+        "filename": "guest/hals/vehicle/VehicleService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-10-04T21:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5d00543_e7066c0c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccaca643_2392c58d",
@@ -149,6 +173,30 @@
           ]
         }
       ],
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d394c0e_23253860",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-10-04T21:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccaca643_2392c58d",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 54
+      },
       "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -204,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc6317f_76ec570c",
+        "filename": "host/commands/run_cvd/launch/vhal_proxy_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-10-04T21:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c993f1c8_cf17ff23",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11016254_d0683e4b",
@@ -227,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbf1453_ecaff1b3",
+        "filename": "host/commands/vhal_proxy_server/debug/VhalProxyServerCmd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-10-04T21:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11016254_d0683e4b",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "084d2cc7_d270534d",
@@ -240,6 +336,30 @@
       "writtenOn": "2024-09-23T23:18:29Z",
       "side": 1,
       "message": "nit: `This sets up`",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "9b1300107a97359df7c652932dd4e65d6a0bbe8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71500507_1e61037d",
+        "filename": "shared/auto/auto_ethernet/ethernet.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-10-04T21:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084d2cc7_d270534d",
       "range": {
         "startLine": 23,
         "startChar": 2,
