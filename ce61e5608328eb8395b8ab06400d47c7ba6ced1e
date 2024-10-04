@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9b9a55_3b501ad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f2993b_187538fd",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "ce61e5608328eb8395b8ab06400d47c7ba6ced1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "530d1abd_3d616caa",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5cf92a5_6b35275c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530d1abd_3d616caa",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "ce61e5608328eb8395b8ab06400d47c7ba6ced1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b527c5_22a70de4",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-03T17:53:22Z",
       "side": 1,
       "message": "The name of the variable is a bit confusing because \"emulator\" usually refers to the Android Studio Emulator (http://go/android-dev/studio/run/emulator), while this change is more common. Since we are in the context of \"cuttlefish\", I think we can just drop the \"emulator\" part.\n\nAlso, instead of \"OEM Sound\" I would prefer using \"vendor audio configuration\". So, I would suggest naming this variable `USE_VENDOR_AUDIO_CONFIGURATION`.",
+      "range": {
+        "startLine": 256,
+        "startChar": 9,
+        "endLine": 256,
+        "endChar": 27
+      },
+      "revId": "ce61e5608328eb8395b8ab06400d47c7ba6ced1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c342db1a_519c30b3",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T11:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64b527c5_22a70de4",
       "range": {
         "startLine": 256,
         "startChar": 9,
