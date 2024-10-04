@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "699ca645_1468061c",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-10-04T14:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482d2d25_a4a169f5",
+      "range": {
+        "startLine": 491,
+        "startChar": 5,
+        "endLine": 491,
+        "endChar": 56
+      },
+      "revId": "82cf7d9fe0c2cde4109d2ebf0809521f66dca86f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8285b795_14c508cd",
