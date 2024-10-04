@@ -548,6 +548,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a28de91_0b0a1124",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T12:08:23Z",
+      "side": 1,
+      "message": "Comment copy pasted for a while... this is not the case anymore",
+      "parentUuid": "16c51cd8_99709e95",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccfafd45_0c7c8613",
@@ -561,6 +585,30 @@
       "writtenOn": "2024-10-03T22:43:30Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2615a91e_99048160",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T12:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccfafd45_0c7c8613",
       "range": {
         "startLine": 2,
         "startChar": 19,
@@ -641,6 +689,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39e4010_7a3638a4",
+        "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T12:08:23Z",
+      "side": 1,
+      "message": "comment outdated",
+      "parentUuid": "a913c0a9_e58cf3b2",
+      "range": {
+        "startLine": 32,
+        "startChar": 39,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0097d069_aa583253",
@@ -654,6 +726,24 @@
       "writtenOn": "2024-10-03T21:11:11Z",
       "side": 1,
       "message": "Please add a comment.",
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cebd8b5_1eb56267",
+        "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T12:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0097d069_aa583253",
       "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -681,6 +771,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee77ad11_1ce1319b",
+        "filename": "shared/auto/rro_overlay/CarServiceOverlay/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T12:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0a7521_e4f04b54",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eae9c7f_e2c63cb1",
@@ -694,6 +808,30 @@
       "writtenOn": "2024-10-03T22:43:30Z",
       "side": 1,
       "message": "can we rename this audio_policy_engine.mk?",
+      "range": {
+        "startLine": 50,
+        "startChar": 61,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed3a737_d7fa1459",
+        "filename": "vsoc_x86_64_only/auto/aosp_cf.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T12:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eae9c7f_e2c63cb1",
       "range": {
         "startLine": 50,
         "startChar": 61,
