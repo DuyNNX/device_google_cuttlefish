@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0221c4b_a5d84f09",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-04T15:02:32Z",
+      "side": 1,
+      "message": "@mikhail: if vendor wants to have their own impl on cuttlfish, I cannot overwritte cf sepolicy rules. it will fail at build and/or runtime.\nAs a quick WA: I propose to be flexible on the name to allow override with this name",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 153
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
