@@ -16,6 +16,29 @@
       "message": "We should land https://r.android.com/3272140 before this.",
       "revId": "7538229783a51cd5140e31afa00697fb80d75645",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48266579_6c6a4216",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2018217
+      },
+      "writtenOn": "2024-10-06T13:38:18Z",
+      "side": 1,
+      "message": "What is the difference between `SYSTEM_DLKM_SRC` vs `KERNEL_MODULES_PATH`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "7538229783a51cd5140e31afa00697fb80d75645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
