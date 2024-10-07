@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df29bf64_f7ee640c",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-10-07T18:39:23Z",
+      "side": 1,
+      "message": "nit: maybe `prefer_drm_virgl_when_supported`? `drm_virgl` by itself isn\u0027t enough information to tell what it does (could just be \"does the guest have the libraries installed?\") and given\n\n```\nTest: no GPU,    drm_virgl\u003dtrue: angle, pastel\n```\n\nfrom your commit message, it isn\u0027t strictly \"forcing\" the mode.",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "435979e20385feb25341b2a09f10ee207fdf093b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
