@@ -22,6 +22,30 @@
       },
       "revId": "435979e20385feb25341b2a09f10ee207fdf093b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ec0128_bf5b9a87",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-10-07T18:56:15Z",
+      "side": 1,
+      "message": "Good point! Updated the name and re-tested, just to be sure.",
+      "parentUuid": "df29bf64_f7ee640c",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "435979e20385feb25341b2a09f10ee207fdf093b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
