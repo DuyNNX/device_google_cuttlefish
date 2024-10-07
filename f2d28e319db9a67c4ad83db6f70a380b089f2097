@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c09b79_58df4df8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-10-07T12:28:29Z",
+      "side": 1,
+      "message": "cc\u0027ing @adelva@google.com: we want to replace aosp_cf_x86_phone\u0027s system image with soong-defined system image. The current difference is defined and tracked in https://cs.android.com/android/platform/superproject/main/+/main:build/make/tools/filelistdiff/allowlist",
+      "revId": "f2d28e319db9a67c4ad83db6f70a380b089f2097",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
