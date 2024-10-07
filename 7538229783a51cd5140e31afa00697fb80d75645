@@ -39,6 +39,30 @@
       },
       "revId": "7538229783a51cd5140e31afa00697fb80d75645",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b786982b_ac720799",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-10-07T17:42:35Z",
+      "side": 1,
+      "message": "If I understand correctly, both are internal variables used only in the context of this Makefile, i.e. not referenced by the core Android Makefile.\n\n`SYSTEM_DLKM_SRC` is expected to contain the kernel binary (named as `kernel-6.6` or similar) and all the system DLKM modules. Additionally, a few specific modules (`libarc4.ko rfkill.ko cfg80211.ko mac80211.ko`) are pulled from `SYSTEM_DLKM_SRC` into `BOARD_VENDOR_RAMDISK_KERNEL_MODULES` if they are present in `SYSTEM_DLKM_SRC`, but it\u0027s OK if they\u0027re not. I don\u0027t know why.\n\n`KERNEL_MODULES_PATH` is expected to contain all vendor DLKM modules.\n\nIn my opinion these names are unclear and should be updated. I\u0027m guessing the current state is due to historical reasons.",
+      "parentUuid": "48266579_6c6a4216",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "7538229783a51cd5140e31afa00697fb80d75645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
