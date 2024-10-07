@@ -37,16 +37,16 @@ struct GuestConfig {
   bool gfxstream_gl_program_binary_link_status_supported = false;
   bool vhost_user_vsock = false;
   bool supports_bgra_framebuffers = false;
+  bool drm_virgl = false;
 };
 
 Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults();
 // Must be called after ParseCommandLineFlags.
 Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
-    const std::string& root_dir,
-    const std::vector<GuestConfig>& guest_configs,
+    const std::string& root_dir, const std::vector<GuestConfig>& guest_configs,
     fruit::Injector<>& injector, const FetcherConfig& fetcher_config);
 
 std::string GetConfigFilePath(const CuttlefishConfig& config);
 std::string GetSeccompPolicyDir();
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

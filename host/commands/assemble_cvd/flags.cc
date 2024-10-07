@@ -707,6 +707,10 @@ Result<std::vector<GuestConfig>> ReadGuestConfig() {
         GetAndroidInfoConfig(instance_android_info_txt, "vhost_user_vsock");
     guest_config.vhost_user_vsock = res_vhost_user_vsock.value_or("") == "true";
 
+    auto res_drm_virgl =
+        GetAndroidInfoConfig(instance_android_info_txt, "drm_virgl");
+    guest_config.drm_virgl = res_drm_virgl.value_or("") == "true";
+
     guest_configs.push_back(guest_config);
   }
   return guest_configs;
