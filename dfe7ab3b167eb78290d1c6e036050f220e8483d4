@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b14377_f940318e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-10-07T14:38:14Z",
+      "side": 1,
+      "message": "We don\u0027t need TF_JAVA_HOME in the environment variable, but just to set the PATH to include JAVA_HOME in /etc/environment.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "dfe7ab3b167eb78290d1c6e036050f220e8483d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9180b248_0055a12f",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-10-07T14:38:14Z",
+      "side": 1,
+      "message": "This is not needed. TF_JAVA_HOME is to be set by some test configuration, or script. As long as JAVA_HOME is defined and the PATH is OK, that is fine.",
+      "revId": "dfe7ab3b167eb78290d1c6e036050f220e8483d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67f7a33_e5c92245",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-10-07T14:38:14Z",
+      "side": 1,
+      "message": "This is not needed. TF_JAVA_HOME is to be set by some test configuration, or script. As long as JAVA_HOME is defined and the PATH is OK, that is fine. You do need to set the PAT in `/etc/environment`, though.\n\n```suggestion\necho \u0027PATH\u003d$JAVA_HOME/bin:$PATH\u0027 | sudo chroot /mnt/image /usr/bin/tee -a /etc/environment \u003e/dev/null\n```",
+      "revId": "dfe7ab3b167eb78290d1c6e036050f220e8483d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
