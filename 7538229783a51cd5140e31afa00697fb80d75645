@@ -98,6 +98,30 @@
       },
       "revId": "7538229783a51cd5140e31afa00697fb80d75645",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cc3a7b_435d4f25",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-10-08T20:40:58Z",
+      "side": 1,
+      "message": "The modules are conditionally included in the ramdisk because Cuttlefish has to support various different kernel versions simultaneously for different vertical configurations and some kernels didn\u0027t have these modules. This is controlled by TARGET_KERNEL_USE.\n\nKERNEL_MODULES_PATH probably should be updated to VENDOR_DLKM_SRC, sure. The reason it wasn\u0027t is because it\u0027s only recently that any modules were required to be in vendor_dlkm, before they could be in vendor and would never be in the system image or the ramdisk.",
+      "parentUuid": "b786982b_ac720799",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "7538229783a51cd5140e31afa00697fb80d75645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

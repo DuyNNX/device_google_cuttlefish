@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33574c4d_43b79c39",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-10-08T20:40:58Z",
+      "side": 1,
+      "message": "If this isn\u0027t going to be fixed soon, perhaps you can move this workaround into vsoc_x86_64_only/BoardConfig.mk?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "33539c4a30319c819e8c87f1320c97a5ab168602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b0d405_cb8f1f1c",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-10-08T20:40:58Z",
+      "side": 1,
+      "message": "No indentation for conditional make sections in this file please.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "33539c4a30319c819e8c87f1320c97a5ab168602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
