@@ -93,6 +93,30 @@
       },
       "revId": "33539c4a30319c819e8c87f1320c97a5ab168602",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bed08c_b328cf23",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-10-08T20:45:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be988345_07fd110b",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "33539c4a30319c819e8c87f1320c97a5ab168602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
