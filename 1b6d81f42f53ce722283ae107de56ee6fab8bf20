@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d503373_63f70a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-08T22:07:57Z",
+      "side": 1,
+      "message": "@francois.gaffie@ampere.cars Hi Francois! Did you have a chance to look at our comments to your CLs?",
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d8cf6b_96e38647",
