@@ -85,6 +85,7 @@ public class SnapshotTest extends BaseHostJUnit4Test {
         if (file != null) {
             Assert.fail("Restore snapshot failed: pre-existing file still exists.");
         }
+        new DeviceSnapshotHandler().deleteSnapshot(getDevice(), snapshotId);
     }
 
     // Make sure reboots work correctly after a restore.
@@ -105,6 +106,7 @@ public class SnapshotTest extends BaseHostJUnit4Test {
         getDevice().reboot();
         // Verify that the device is back online.
         getDevice().executeShellCommand("echo test");
+        new DeviceSnapshotHandler().deleteSnapshot(getDevice(), snapshotId);
     }
 
     // Test powerwash after restoring
@@ -126,6 +128,7 @@ public class SnapshotTest extends BaseHostJUnit4Test {
         CLog.d("Powerwash took %dms to finish", duration);
         // Verify that the device is back online.
         getDevice().executeShellCommand("echo test");
+        new DeviceSnapshotHandler().deleteSnapshot(getDevice(), snapshotId);
     }
 
     // Test powerwash the device, then snapshot and restore
@@ -147,5 +150,6 @@ public class SnapshotTest extends BaseHostJUnit4Test {
         new DeviceSnapshotHandler().restoreSnapshotDevice(getDevice(), snapshotId);
         // Verify that the device is back online.
         getDevice().executeShellCommand("echo test");
+        new DeviceSnapshotHandler().deleteSnapshot(getDevice(), snapshotId);
     }
 }
