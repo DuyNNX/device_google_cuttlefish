@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a6d17a_62cbf62d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-10-10T16:44:46Z",
+      "side": 1,
+      "message": "nit: \"enable\" instead of \"create\"",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03db132f_f7db108d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "      enableMouseButton(this.#deviceConnection,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd64da4fd5f0c165110a1cafcb90a0ccf4dbcf52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
