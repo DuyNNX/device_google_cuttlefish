@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "351b896f_cb8120fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-10-11T11:49:39Z",
+      "side": 1,
+      "message": "Resolved with r.android.com/3304342",
+      "parentUuid": "67b14377_f940318e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "dfe7ab3b167eb78290d1c6e036050f220e8483d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9180b248_0055a12f",
         "filename": "tools/create_base_image_gce.sh",
         "patchSetId": 1
