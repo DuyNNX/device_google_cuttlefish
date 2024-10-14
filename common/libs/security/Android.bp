@@ -25,7 +25,10 @@ cc_library {
     ],
     srcs: [
         "keymaster_channel.cpp",
-    ],
+    ] + select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+        true: ["jcardsim_channel.cpp"],
+        false: [],
+    }),
     header_libs: [
         "libhardware_headers",
     ],
@@ -44,7 +47,10 @@ cc_library {
                 "confui_sign.cpp",
                 "gatekeeper_channel_sharedfd.cpp",
                 "keymaster_channel_sharedfd.cpp",
-            ],
+            ] + select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+                true: ["jcardsim_channel_sharedfd.cpp"],
+                false: [],
+            }),
         },
         darwin: {
             enabled: true,
@@ -55,7 +61,10 @@ cc_library {
                 "confui_sign.cpp",
                 "gatekeeper_channel_sharedfd.cpp",
                 "keymaster_channel_sharedfd.cpp",
-            ],
+            ] + select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+                true: ["jcardsim_channel_sharedfd.cpp"],
+                false: [],
+            }),
         },
         windows: {
             enabled: true,
