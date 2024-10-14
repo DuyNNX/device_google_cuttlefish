@@ -64,7 +64,12 @@ class VmManager {
   // - /dev/hvc14 = MCU control
   // - /dev/hvc15 = MCU UART
   // - /dev/hvc16 = Ti50 TPM FIFO
+#ifdef RELEASE_ENABLE_JCARDSIM
+  // - /dev/hvc17 = jcardsimulator
+  static const int kDefaultNumHvcs = 18;
+#else
   static const int kDefaultNumHvcs = 17;
+#endif
 
   // This is the number of virtual disks (block devices) that should be
   // configured by the VmManager. Related to the description above regarding

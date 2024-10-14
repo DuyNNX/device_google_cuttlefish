@@ -1,0 +1,5 @@
+se_flags {
+    name: "cf_cvdhost_jcardsim_flags",
+    flags: ["RELEASE_ENABLE_JCARDSIM"],
+    export_to: ["all_selinux_flags"],
+}
