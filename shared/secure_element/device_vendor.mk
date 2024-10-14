@@ -14,5 +14,7 @@
 # limitations under the License.
 #
 
+ifeq (, $(RELEASE_ENABLE_JCARDSIM))
 PRODUCT_PACKAGES += \
     com.android.hardware.secure_element
+endif
