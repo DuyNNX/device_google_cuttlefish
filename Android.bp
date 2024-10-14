@@ -184,3 +184,27 @@ java_test_host {
 
     test_suites: ["general-tests"],
 }
+
+soong_config_module_type {
+    name: "jcardsim_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "hardware_backed_security",
+    bool_variables: ["release_enable_jcardsim"],
+    properties: ["cflags"],
+}
+
+soong_config_bool_variable {
+    name: "release_enable_jcardsim",
+}
+
+jcardsim_cc_defaults {
+    name: "jcardsim_defaults",
+    soong_config_variables: {
+        release_enable_jcardsim: {
+            cflags: ["-DRELEASE_ENABLE_JCARDSIM"],
+            conditions_default: {
+                cflags: ["-DRELEASE_ENABLE_JCARDSIM_DEFAULT"],
+            },
+        },
+    },
+}

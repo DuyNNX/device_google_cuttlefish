@@ -854,6 +854,15 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.AddHvcSink();
   }
 
+#ifdef RELEASE_ENABLE_JCARDSIM
+  // /dev/hvc17 = JCardSimulator
+  crosvm_cmd.AddHvcReadWrite(
+      instance.PerInstanceInternalPath("jcardsim_fifo_vm.out"),
+      instance.PerInstanceInternalPath("jcardsim_fifo_vm.in"));
+#else
+  crosvm_cmd.AddHvcSink();
+#endif
+
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
     crosvm_cmd.AddHvcSink();
   }

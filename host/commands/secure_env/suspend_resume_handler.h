@@ -59,6 +59,9 @@ class SnapshotCommandHandler {
     SharedFD keymaster;
     SharedFD gatekeeper;
     SharedFD oemlock;
+#ifdef RELEASE_ENABLE_JCARDSIM
+    SharedFD jcardsim;
+#endif
   };
 
   ~SnapshotCommandHandler();

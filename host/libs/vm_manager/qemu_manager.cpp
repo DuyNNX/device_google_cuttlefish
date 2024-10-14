@@ -622,6 +622,13 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
     add_hvc_sink();
   }
 
+#ifdef RELEASE_ENABLE_JCARDSIM
+  // /dev/hvc17 = keymint (jcardsim implementation)
+  add_hvc(instance.PerInstanceInternalPath("jcardsim_fifo_vm"));
+#else
+  add_hvc_sink();
+#endif
+
   auto disk_num = instance.virtual_disk_paths().size();
 
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {

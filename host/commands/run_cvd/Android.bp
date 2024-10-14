@@ -117,6 +117,7 @@ cc_binary_host {
     defaults: [
         "cuttlefish_host",
         "cvd_cc_defaults",
+        "jcardsim_defaults",
     ],
     use_version_lib: true,
 }
