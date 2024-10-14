@@ -215,6 +215,12 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
               ? "com.android.hardware.graphics.composer.drm_hwcomposer"
               : "com.android.hardware.graphics.composer.ranchu";
 
+  bootconfig_args
+      ["androidboot.vendor.apex.com.android.hardware.secure_element"] =
+          secure_hals.count(SecureHal::kGuestSecureElementSecure)
+              ? "com.android.hardware.secure_element_jcardsim"
+              : "com.android.hardware.secure_element";
+
   if (config.vhal_proxy_server_port()) {
     bootconfig_args["androidboot.vhal_proxy_server_port"] =
         std::to_string(config.vhal_proxy_server_port());

@@ -85,6 +85,7 @@ cc_binary_host {
     ],
     required: [
         "console_forwarder",
+        "jcardsim",
         "kernel_log_monitor",
         "log_tee",
         "logcat_receiver",
