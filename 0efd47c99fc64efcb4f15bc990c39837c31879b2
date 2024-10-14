@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923febce_682fd1b6",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-14T21:11:10Z",
+      "side": 1,
+      "message": "Is this not already provided by `apt install`-ing our `.deb` files on line 108? `libarchive-tools | bsdtar` is a [dependency of `cuttlefish-base`](https://github.com/google/android-cuttlefish/blob/c22ea981e7daf54e2320ff84463c20f71972673c/base/debian/control#L41).\n\nIf I understand correctly, `apt install` on a `.deb` will [pull in dependencies](https://unix.stackexchange.com/a/159114).",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 107
+      },
+      "revId": "0efd47c99fc64efcb4f15bc990c39837c31879b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
