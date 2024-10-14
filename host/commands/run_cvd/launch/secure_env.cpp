@@ -49,6 +49,10 @@ Result<MonitorCommand> SecureEnv(
       instance.PerInstanceInternalPath("oemlock_fifo_vm.out"),
       instance.PerInstanceInternalPath("keymint_fifo_vm.in"),
       instance.PerInstanceInternalPath("keymint_fifo_vm.out"),
+#ifdef RELEASE_ENABLE_JCARDSIM
+      instance.PerInstanceInternalPath("jcardsim_fifo_vm.in"),
+      instance.PerInstanceInternalPath("jcardsim_fifo_vm.out"),
+#endif
   };
   std::vector<SharedFD> fifos;
   for (const auto& path : fifo_paths) {
@@ -62,6 +66,10 @@ Result<MonitorCommand> SecureEnv(
   command.AddParameter("-oemlock_fd_in=", fifos[5]);
   command.AddParameter("-keymint_fd_out=", fifos[6]);
   command.AddParameter("-keymint_fd_in=", fifos[7]);
+#ifdef RELEASE_ENABLE_JCARDSIM
+  command.AddParameter("-jcardsim_fd_out=", fifos[8]);
+  command.AddParameter("-jcardsim_fd_in=", fifos[9]);
+#endif
 
   const auto& secure_hals = CF_EXPECT(config.secure_hals());
   bool secure_keymint = secure_hals.count(SecureHal::kHostKeymintSecure) > 0;
