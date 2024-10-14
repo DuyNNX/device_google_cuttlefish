@@ -15,4 +15,5 @@
 #
 
 PRODUCT_PACKAGES += \
+    com.android.hardware.secure_element_jcardsim \
     com.android.hardware.secure_element
