@@ -14,5 +14,7 @@
 # limitations under the License.
 #
 
+ifneq ($(ENABLE_GUEST_SE_HAL_JCARDSIM), true)
 PRODUCT_PACKAGES += \
     com.android.hardware.secure_element
+endif
