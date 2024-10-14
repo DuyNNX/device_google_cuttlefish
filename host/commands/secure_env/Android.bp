@@ -113,6 +113,10 @@ cc_library {
         "libcuttlefish_run_cvd_proto",
         "libprotobuf-cpp-full",
     ],
+    header_libs: select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+        true: ["jni_headers"],
+        false: [],
+    }),
     srcs: common_libsecure_srcs + [
         "confui_sign_server.cpp",
         "device_tpm.cpp",
@@ -121,7 +125,13 @@ cc_library {
         "storage/insecure_json_storage.cpp",
         "suspend_resume_handler.cpp",
         "worker_thread_loop_body.cpp",
-    ],
+    ] + select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+        true: [
+            "jcardsim_interface.cpp",
+            "jcardsim_responder.cpp",
+        ],
+        false: [],
+    }),
     target: {
         darwin: {
             enabled: true,
@@ -129,6 +139,7 @@ cc_library {
     },
     defaults: [
         "cuttlefish_buildhost_only",
+        "jcardsim_defaults",
         "secure_env_defaults",
     ],
 }
@@ -154,6 +165,10 @@ cc_binary_host {
     static_libs: [
         "libgflags_cuttlefish",
     ],
+    header_libs: select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+        true: ["jni_headers"],
+        false: [],
+    }),
     target: {
         windows: {
             enabled: true,
@@ -187,6 +202,7 @@ cc_binary_host {
     },
     defaults: [
         "cuttlefish_buildhost_only",
+        "jcardsim_defaults",
         "secure_env_defaults",
     ],
 }
@@ -198,7 +214,10 @@ cc_library {
     ],
     header_libs: [
         "cuttlefish_common_headers",
-    ],
+    ] + select(release_flag("RELEASE_ENABLE_JCARDSIM"), {
+        true: ["jni_headers"],
+        false: [],
+    }),
     target: {
         windows: {
             enabled: true,
