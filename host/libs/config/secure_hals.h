@@ -32,6 +32,8 @@ enum class SecureHal {
   kHostGatekeeperSecure,
   kHostOemlockInsecure,
   kHostOemlockSecure,
+  kGuestSecureElementInsecure,
+  kGuestSecureElementSecure,
 };
 
 Result<SecureHal> ParseSecureHal(std::string);

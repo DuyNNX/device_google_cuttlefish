@@ -77,7 +77,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.adb.tcp.port=5555 \
     ro.com.google.locationfeatures=1 \
     persist.sys.fuse.passthrough.enable=true \
-    remote_provisioning.tee.rkp_only=1
+    remote_provisioning.tee.rkp_only=1 \
+    remote_provisioning.strongbox.rkp_only=1
 
 # Until we support adb keys on user builds, and fix logcat over serial,
 # spawn adbd by default without authorization for "adb logcat"
@@ -438,6 +439,9 @@ PRODUCT_PACKAGES += \
 	com.android.hardware.keymint.rust_cf_remote \
 	com.android.hardware.keymint.rust_nonsecure \
 	com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure \
+
+
+$(call inherit-product, device/google/cuttlefish/shared/omapi/device_secure_element_service.mk)
 
 # Indicate that KeyMint includes support for the ATTEST_KEY key purpose.
 PRODUCT_COPY_FILES += \

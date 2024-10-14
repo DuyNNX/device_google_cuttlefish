@@ -1058,7 +1058,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   } else {
     static constexpr char kDefaultSecure[] =
-        "oemlock,guest_keymint_insecure,guest_gatekeeper_insecure";
+        "oemlock,guest_keymint_insecure,guest_gatekeeper_insecure,guest_se_"
+        "secure";
     SetCommandLineOptionWithMode("secure_hals", kDefaultSecure,
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }

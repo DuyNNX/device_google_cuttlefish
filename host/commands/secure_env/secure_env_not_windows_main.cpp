@@ -31,6 +31,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/security/confui_sign.h"
 #include "common/libs/security/gatekeeper_channel_sharedfd.h"
+#include "common/libs/security/jcardsim_channel_sharedfd.h"
 #include "common/libs/security/keymaster_channel_sharedfd.h"
 #include "common/libs/transport/channel_sharedfd.h"
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
@@ -39,6 +40,7 @@
 #include "host/commands/secure_env/device_tpm.h"
 #include "host/commands/secure_env/gatekeeper_responder.h"
 #include "host/commands/secure_env/in_process_tpm.h"
+#include "host/commands/secure_env/jcardsim_responder.h"
 #include "host/commands/secure_env/keymaster_responder.h"
 #include "host/commands/secure_env/oemlock/oemlock.h"
 #include "host/commands/secure_env/oemlock/oemlock_responder.h"
@@ -56,6 +58,7 @@
 #include "host/commands/secure_env/worker_thread_loop_body.h"
 #include "host/libs/config/known_paths.h"
 #include "host/libs/config/logging.h"
+#include "jcardsim_interface.h"
 
 DEFINE_int32(confui_server_fd, -1, "A named socket to serve confirmation UI");
 DEFINE_int32(snapshot_control_fd, -1,
@@ -86,6 +89,8 @@ DEFINE_string(gatekeeper_impl, "tpm",
 
 DEFINE_string(oemlock_impl, "tpm",
               "The oemlock implementation. \"tpm\" or \"software\"");
+DEFINE_int32(jcardsim_fd_in, -1, "A pipe for jcardsim communication");
+DEFINE_int32(jcardsim_fd_out, -1, "A pipe for jcardsim communication");
 
 namespace cuttlefish {
 namespace {
@@ -176,6 +181,16 @@ ChooseGatekeeperComponent() {
   }
 }
 
+fruit::Component<fruit::Required<TpmResourceManager>, JCardSimInterface>
+ChooseJCardSimInterfaceComponent() {
+  return fruit::createComponent().registerProvider(
+      [](TpmResourceManager& resource_manager) -> JCardSimInterface* {
+        LOG(ERROR)
+            << "ChooseJCardSimInterfaceComponent inside registerProvider";
+        return new JCardSimInterface(resource_manager);
+      });
+}
+
 fruit::Component<fruit::Required<TpmResourceManager>, oemlock::OemLock>
 ChooseOemlockComponent() {
   return fruit::createComponent()
@@ -199,7 +214,7 @@ ChooseOemlockComponent() {
 }
 
 fruit::Component<TpmResourceManager, gatekeeper::GateKeeper, oemlock::OemLock,
-                 keymaster::KeymasterEnforcement>
+                 keymaster::KeymasterEnforcement, JCardSimInterface>
 SecureEnvComponent() {
   return fruit::createComponent()
       .registerProvider([]() -> Tpm* {  // fruit will take ownership
@@ -247,7 +262,8 @@ SecureEnvComponent() {
       })
       .registerProvider([]() { return new gatekeeper::SoftGateKeeper(); })
       .install(ChooseGatekeeperComponent)
-      .install(ChooseOemlockComponent);
+      .install(ChooseOemlockComponent)
+      .install(ChooseJCardSimInterfaceComponent);
 }
 
 }  // namespace
@@ -258,13 +274,14 @@ Result<void> SecureEnvMain(int argc, char** argv) {
   keymaster::SoftKeymasterLogger km_logger;
 
   fruit::Injector<TpmResourceManager, gatekeeper::GateKeeper, oemlock::OemLock,
-                  keymaster::KeymasterEnforcement>
+                  keymaster::KeymasterEnforcement, JCardSimInterface>
       injector(SecureEnvComponent);
   TpmResourceManager* resource_manager = injector.get<TpmResourceManager*>();
   gatekeeper::GateKeeper* gatekeeper = injector.get<gatekeeper::GateKeeper*>();
   oemlock::OemLock* oemlock = injector.get<oemlock::OemLock*>();
   keymaster::KeymasterEnforcement* keymaster_enforcement =
       injector.get<keymaster::KeymasterEnforcement*>();
+  JCardSimInterface* jcsinterface = injector.get<JCardSimInterface*>();
   std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
   std::unique_ptr<keymaster::AndroidKeymaster> keymaster;
   std::timed_mutex oemlock_lock;
@@ -288,6 +305,8 @@ Result<void> SecureEnvMain(int argc, char** argv) {
       CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
   auto [oemlock_snapshot_socket1, oemlock_snapshot_socket2] =
       CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
+  auto [jcardsim_snapshot_socket1, jcardsim_snapshot_socket2] =
+      CF_EXPECT(SharedFD::SocketPair(AF_UNIX, SOCK_STREAM, 0));
   SharedFD channel_to_run_cvd = DupFdFlag(FLAGS_snapshot_control_fd);
 
   SnapshotCommandHandler suspend_resume_handler(
@@ -297,6 +316,7 @@ Result<void> SecureEnvMain(int argc, char** argv) {
           .keymaster = std::move(keymaster_snapshot_socket1),
           .gatekeeper = std::move(gatekeeper_snapshot_socket1),
           .oemlock = std::move(oemlock_snapshot_socket1),
+          .jcardsim = std::move(jcardsim_snapshot_socket1),
       });
 
   // The guest image may have either the C++ implementation of
@@ -410,6 +430,28 @@ Result<void> SecureEnvMain(int argc, char** argv) {
               oemlock_process_cb, oemlock_in, oemlock_snapshot_socket2);
           if (!result.ok()) {
             LOG(FATAL) << "oemlock worker failed: " << result.error().Trace();
+          }
+        }
+      });
+  auto jcardsim_in = DupFdFlag(FLAGS_jcardsim_fd_in);
+  auto jcardsim_out = DupFdFlag(FLAGS_jcardsim_fd_out);
+  threads.emplace_back(
+      [jcardsim_in, jcardsim_out, &jcsinterface,
+       jcardsim_snapshot_socket2 = std::move(jcardsim_snapshot_socket2)]() {
+        while (true) {
+          SharedFdJcardsimChannel jcardsim_channel(jcardsim_in, jcardsim_out);
+
+          JcardsimResponder jcardsim_responder(jcardsim_channel, *jcsinterface);
+
+          std::function<bool()> jcardsim_process_cb = [&jcardsim_responder]() {
+            return jcardsim_responder.ProcessMessage();
+          };
+
+          // infinite loop that returns if resetting responder is needed
+          auto result = secure_env_impl::WorkerInnerLoop(
+              jcardsim_process_cb, jcardsim_in, jcardsim_snapshot_socket2);
+          if (!result.ok()) {
+            LOG(FATAL) << "jcardsim worker failed: " << result.error().Trace();
           }
         }
       });
