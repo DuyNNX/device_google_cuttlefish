@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743b29ba_b734f87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-10-14T18:16:29Z",
+      "side": 1,
+      "message": "(per zhangkelvin@ overriding the -1 presubmit vote due to infra issue on OTA tests)",
+      "revId": "306965e4f6b339502bcee3c8ecd6e52f97f7e252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
