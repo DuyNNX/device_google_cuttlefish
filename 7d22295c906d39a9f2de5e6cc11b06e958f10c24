@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c90477c_5c3ef653",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-14T21:21:19Z",
+      "side": 1,
+      "message": "I see there is some [wonkiness](https://superuser.com/a/664237) in whether variables are evaluated for `/etc/environment`, but can this file at least use variable expansion so that `/usr/java/jdk-21.0.2` isn\u0027t copy-pasted three times?\n\nMaybe something like\n```bash\nENV_JAVA_HOME\u003d\u0027/usr/java/jdk-21.0.2\u0027\necho \"JAVA_HOME\u003d$ENV_JAVA_HOME\" | sudo chroot /mnt/image /usr/bin/tee -a /etc/environment \u003e/dev/null\necho \"JAVA_HOME\u003d$ENV_JAVA_HOME\" | sudo chroot /mnt/image /usr/bin/tee -a /etc/profile \u003e/dev/null\necho \u0027PATH\u003d$JAVA_HOME/bin:$PATH\u0027 | sudo chroot /mnt/image /usr/bin/tee -a /etc/profile \u003e/dev/null\necho \"PATH\u003d$ENV_JAVA_HOME:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games\" | sudo chroot /mnt/image /usr/bin/tee -a /etc/environment \u003e/dev/null\n...\n```\n\nI could see this being confusing though with the different variable expansion semantics between single quotes and double quotes on lines close together.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 162
+      },
+      "revId": "7d22295c906d39a9f2de5e6cc11b06e958f10c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
