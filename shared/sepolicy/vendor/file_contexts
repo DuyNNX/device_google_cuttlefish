@@ -49,6 +49,9 @@
 # hvc16 for Ti50 emulator
 /dev/hvc16  u:object_r:ti50_char_device:s0
 
+# hvc17 jcardsimulator
+/dev/hvc17 u:object_r:secure_element_jcardsim_device:s0
+
 # ARM serial console device
 /dev/ttyAMA[0-9]*  u:object_r:serial_device:s0
 
@@ -108,6 +111,10 @@
 /vendor/bin/hw/android\.hardware\.security\.keymint-service\.remote  u:object_r:hal_keymint_remote_exec:s0
 /vendor/bin/hw/android\.hardware\.security\.keymint-service\.rust  u:object_r:hal_keymint_rust_exec:s0
 /vendor/bin/hw/android\.hardware\.security\.keymint-service\.nonsecure  u:object_r:hal_keymint_rust_exec:s0
+is_flag_enabled(RELEASE_ENABLE_JCARDSIM, `
+    /vendor/bin/hw/android\.hardware\.security\.keymint3-service\.strongbox  u:object_r:hal_keymint_strongbox_exec:s0
+    /vendor/bin/hw/android\.hardware\.secure_element-service\.jcardsim  u:object_r:hal_secure_element_jcardsim_exec:s0
+')
 /vendor/bin/hw/android\.hardware\.keymaster@4\.1-service.remote  u:object_r:hal_keymaster_remote_exec:s0
 /vendor/bin/hw/android\.hardware\.gatekeeper-service.remote  u:object_r:hal_gatekeeper_remote_exec:s0
 /vendor/bin/hw/android\.hardware\.confirmationui-service.cuttlefish  u:object_r:hal_confirmationui_cuttlefish_exec:s0
