@@ -139,6 +139,30 @@
       },
       "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72e077d_bd4d0ff6",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-15T00:41:12Z",
+      "side": 1,
+      "message": "Iterator invalidation would be an issue for future iterations of the loop in either order, but it doesn\u0027t matter here because the iterator is over `data` while `buffer` is mutated, so the iterator is never invalidated.",
+      "parentUuid": "0c008add_a1c49aae",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "96386e203b76e817cb82c3ac0fdb257111ab8919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

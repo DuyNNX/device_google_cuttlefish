@@ -16,6 +16,29 @@
       "message": "Thanks for comments. Fixed patch uploaded.",
       "revId": "e940b77bcf0a114b2d79f0c9a34807f26ffcac3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af9d098_db229cac",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-15T00:41:12Z",
+      "side": 1,
+      "message": "If a caller passes an invalid base64 string like `\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d` this will result in undefined behavior as `pop_back()` is called more often than the size of the `std::vector` which is resized to match `EncodedLength`.\n\nIt sounds like we [should be using](https://github.com/openssl/openssl/issues/17197#issuecomment-986788391) `EVP_DecodeInit`/`EVP_DecodeUpdate`/`EVP_DecodeFinal` which will correctly handle padding internally and [return the un-padded length](https://cs.android.com/android/platform/superproject/main/+/main:external/boringssl/src/include/openssl/base64.h;l\u003d161;drc\u003d3d9f2ea3aae3d50cccd8ba9ce625b6d2498686e5). That would also allow removing the `EncodedLength` implementation here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "e940b77bcf0a114b2d79f0c9a34807f26ffcac3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
