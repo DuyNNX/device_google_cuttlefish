@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbff5f6e_2135f2fb",
+        "filename": "common/libs/utils/base64.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-15T21:29:52Z",
+      "side": 1,
+      "message": "It\u0027s probably safe to resize `buffer` to `data.size()` as \"close enough\" then we can drop `EncodedLength`, since `buffer` is resized later anyway to the true size.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6738d00a_b836d055",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/base64.cpp",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "common/libs/utils/base64.cpp",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  out-\u003eresize(size);\n"
+            },
+            {
+              "path": "common/libs/utils/base64.cpp",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  buffer-\u003eresize(data.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "053302f28e4138edc18d9dd8f42561a1de0f1fcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
