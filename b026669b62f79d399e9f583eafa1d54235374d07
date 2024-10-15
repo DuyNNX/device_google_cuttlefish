@@ -16,6 +16,24 @@
       "message": "if something fails, then we leak the snapshot. i don\u0027t think it can be perfect, but maybe something like this is better\n\n```\nnew DeviceSnapshotHandler().snapshotDevice(getDevice(), snapshotId);\ntry {\n    ...\n} finally {\n    new DeviceSnapshotHandler().deleteSnapshot(getDevice(), snapshotId);\n}\n```",
       "revId": "b026669b62f79d399e9f583eafa1d54235374d07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd234d2b_7ca7e5f0",
+        "filename": "tests/snapshot/src/com/android/cuttlefish/tests/SnapshotTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-10-15T20:54:01Z",
+      "side": 1,
+      "message": "That\u0027s definitely better - I forget Java\u0027s `finally`. Thanks!",
+      "parentUuid": "bea88a4b_1c97aaed",
+      "revId": "b026669b62f79d399e9f583eafa1d54235374d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
