@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f56e1738_27bfb4ae",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-10-16T23:05:25Z",
+      "side": 1,
+      "message": "When I cherry pick this CL and its parent into internal `main` branch, there is a build error: ```FAILED: out/soong/build.cf_x86_64_auto.ninja\ncd \"$(dirname \"out/host/linux-x86/bin/soong_build\")\" \u0026\u0026 BUILDER\u003d\"$PWD/$(basename \"out/host/linux-\nx86/bin/soong_build\")\" \u0026\u0026 cd / \u0026\u0026 env -i  \"$BUILDER\"     --top \"$TOP\"     --soong_out \"out/soong\"\n     --out \"out\"     --soong_variables out/soong/soong.cf_x86_64_auto.variables -o out/soong/buil\nd.cf_x86_64_auto.ninja -l out/.module_paths/Android.bp.list --available_env out/soong/soong.envir\nonment.available --used_env out/soong/soong.environment.used.cf_x86_64_auto.build Android.bp\nc2 Defaults sdkVersion: 35\nc2 Defaults sdkVersion: 35\nadd C2_USE_AIDL\nWarning: Module \u0027Photos\u0027 depends on non-existing optional_uses_libs \u0027com.google.android.chromeos\u0027\nWarning: Module \u0027PrebuiltBugle\u0027 depends on non-existing optional_uses_libs \u0027android.telephony.sat\nellite\u0027\nWarning: Module \u0027car-ui-lib-proxyplugin\u0027 depends on non-existing optional_uses_libs \u0027com.android.\noem.tokens\u0027\nerror: device/google/cuttlefish/shared/auto/audio/policy/Android.bp:73:1: \"bluetooth_audio_policy\n_configuration.xml\" depends on undefined module \"bluetooth_audio_policy_configuration\".\nModule \"bluetooth_audio_policy_configuration.xml\" is defined in namespace \"device/google/cuttlefi\nsh/shared/auto/audio\" which can read these 4 namespaces: [\"device/google/cuttlefish/shared/auto/a\nudio\" \"frameworks/av/services/audiopolicy/config\" \"frameworks/av/services/audiopolicy/engineconfi\ngurable/parameter-framework/examples/Car\" \".\"]\nModule \"bluetooth_audio_policy_configuration\" can be found in these namespaces: [\"device/mediatek\n/mt9687/default/audio_policy\"]\nOr did you mean [\"bluetooth_audio_policy_configuration_7_0\"]?\n```\n\nCould you check if you need to add a new group here (https://cs.android.com/android/platform/superproject/main/+/main:frameworks/av/services/audiopolicy/config/Android.bp;l\u003d135;bpv\u003d1) or need to use 7.0 here?",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f958902e_e7e7d900",
         "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
         "patchSetId": 9
