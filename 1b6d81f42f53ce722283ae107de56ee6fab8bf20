@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "108c0492_4932a630",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-10-16T22:07:49Z",
+      "side": 1,
+      "message": "In car audio service, we do not allow multiple volume groups to use the same device. Please fix this for `BUS03_PHONE` and `BUS00_MEDIA`",
+      "range": {
+        "startLine": 156,
+        "startChar": 45,
+        "endLine": 156,
+        "endChar": 56
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f958902e_e7e7d900",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-10-16T22:07:49Z",
+      "side": 1,
+      "message": "As far as I know, cuttlefish host does not support multiple bus output devices since the number of output devices is hardcoded to 1 (https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/audio_handler.cpp;l\u003d51?q\u003dhost%2Ffrontend%2Fwebrtc%2Faudio_handler.cpp). Out of curiosity, ow do you test multiple bus devices here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 60,
+        "endLine": 85,
+        "endChar": 80
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0d8cf6b_96e38647",
         "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
         "patchSetId": 9
