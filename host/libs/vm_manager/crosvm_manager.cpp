@@ -846,6 +846,13 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.AddHvcSink();
   }
 
+  // /dev/hvc16 = Ti50 TPM FIFO
+  if (!instance.ti50_emulator().empty()) {
+    crosvm_cmd.AddHvcSocket(instance.PerInstancePath("direct_tpm_fifo"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
+
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
     crosvm_cmd.AddHvcSink();
   }
@@ -855,6 +862,8 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
                           << disk_num << ") is not the expected total of "
                           << VmManager::kMaxDisks + VmManager::kDefaultNumHvcs
                           << " devices");
+
+  LOG(ERROR) << "keiichiw: finishe setting up hvc devices";
 
   if (instance.enable_audio()) {
     crosvm_cmd.Cmd().AddParameter("--sound=", instance.audio_server_path());
