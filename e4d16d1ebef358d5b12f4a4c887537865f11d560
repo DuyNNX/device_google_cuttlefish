@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd19a178_fabb4df4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-18T00:24:02Z",
+      "side": 1,
+      "message": "This runs the risk in CI of not detecting unclean shutdowns, meaning that we might not notice until some time after the breaking code is submitted. Is it more valuable to keep CI running than it is to reliably detect this class of issues?\n\nThough I see that ship has sailed already with aosp/2449902 introducing the following line.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "e4d16d1ebef358d5b12f4a4c887537865f11d560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
