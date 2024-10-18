@@ -22,6 +22,30 @@
       },
       "revId": "e4d16d1ebef358d5b12f4a4c887537865f11d560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5be665_7fc80935",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-10-18T02:22:39Z",
+      "side": 1,
+      "message": "That\u0027s a good point, but I think we really ought to track that at the source. If some process, like crosvm, dies unexpectedly (an abort in this case), we could record that as some kind of metric and then the CI can track that metric and file bugs / send emails / etc so that we know something bad is happening even if it technically doesn\u0027t break the CI workflows.\n\nI\u0027ll start a thread about this in chat. Submitting this in the meantime to fix the test failures",
+      "parentUuid": "cd19a178_fabb4df4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "e4d16d1ebef358d5b12f4a4c887537865f11d560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
