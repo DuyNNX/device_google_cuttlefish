@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be2633e_f52db3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-10-18T21:24:58Z",
+      "side": 1,
+      "message": "Actually it looks like CF already defaults to 6.1 kernels when it sees that it\u0027s a CLOCKWORK_EMULATOR_PRODUCT product: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/BoardConfig.mk;l\u003d23?q\u003dCLOCKWORK_EMULATOR_PRODUCT",
+      "revId": "c482cd3cf84e87cd8fb92359ad17aa5c3f798d77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
