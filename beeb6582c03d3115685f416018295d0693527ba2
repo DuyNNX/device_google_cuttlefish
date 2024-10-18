@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f5e198_0329c258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2024-10-18T21:45:22Z",
+      "side": 1,
+      "message": "(random cleanup. i\u0027m OK dropping this if you don\u0027t like it)",
+      "revId": "beeb6582c03d3115685f416018295d0693527ba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
