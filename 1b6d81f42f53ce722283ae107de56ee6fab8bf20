@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f797ff45_f4885e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-21T21:44:38Z",
+      "side": 1,
+      "message": "Francois, I\u0027m glad you are back! 😊",
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108c0492_4932a630",
@@ -235,6 +252,30 @@
       "side": 1,
       "message": "If i remember well, was able to do but it was crashing at runtime. I activated kernel logs of cf to identify the issue.\n\nThe service context could not be overloaded\nandroid.media.audio.IHalAdapterVendorExtension/default u:object_r:audio_vendor_parameter_parser_service:s0",
       "parentUuid": "5ccc105d_b1806aa1",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 153
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379c941d_658c5a08",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-10-21T21:44:38Z",
+      "side": 1,
+      "message": "I\u0027m actually still not sure what kind of CF customization is this. Is it about vendor taking a pre-built CF and replacing something on it? In that case—in which partitions? Or do they build from source? Can they modify the source in that case?",
+      "parentUuid": "2a03fcc4_79b08b64",
       "range": {
         "startLine": 2,
         "startChar": 0,
