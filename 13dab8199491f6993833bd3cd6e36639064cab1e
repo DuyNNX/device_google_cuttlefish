@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcb048e_ace0720a",
+        "filename": "shared/sepolicy/system_ext/private/trusty_security_vm_launcher.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-10-21T13:43:08Z",
+      "side": 1,
+      "message": "Should we just move this file out of cuttlefish since arm64 will also need this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "13dab8199491f6993833bd3cd6e36639064cab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
