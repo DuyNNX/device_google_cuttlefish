@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b62fdf_7a367607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-21T14:30:03Z",
+      "side": 1,
+      "message": "Hi Mikhail, sorry was OoO the last 2 weeks, will do it this week!",
+      "parentUuid": "9d503373_63f70a17",
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108c0492_4932a630",
@@ -193,6 +211,30 @@
       "side": 1,
       "message": "Why would you need to overwrite this one? If the vendor has their own implementation, the service can have arbitrary exec file name, and the vendor can add a rule for it. Auto already extends some SELinux policies: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/auto/device_vendor.mk;l\u003d33;drc\u003dacf4873e54bbb00c86c2c071b89626290222e025",
       "parentUuid": "f0221c4b_a5d84f09",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 153
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a03fcc4_79b08b64",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-21T14:30:03Z",
+      "side": 1,
+      "message": "If i remember well, was able to do but it was crashing at runtime. I activated kernel logs of cf to identify the issue.\n\nThe service context could not be overloaded\nandroid.media.audio.IHalAdapterVendorExtension/default u:object_r:audio_vendor_parameter_parser_service:s0",
+      "parentUuid": "5ccc105d_b1806aa1",
       "range": {
         "startLine": 2,
         "startChar": 0,
