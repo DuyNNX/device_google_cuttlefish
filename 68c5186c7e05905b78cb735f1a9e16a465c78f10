@@ -16,6 +16,24 @@
       "message": "The presubmit failure seems to be b/364058922. I guess we can submit now",
       "revId": "68c5186c7e05905b78cb735f1a9e16a465c78f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68eced3e_d9e228c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-10-21T05:39:36Z",
+      "side": 1,
+      "message": "I believe you can see my comments in the bug you mentioned. But it\u0027s actually tracked by b/373671108 now. And since it\u0027s passing I\u0027m going to submit it.",
+      "parentUuid": "4bad3ccd_b1361736",
+      "revId": "68c5186c7e05905b78cb735f1a9e16a465c78f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
