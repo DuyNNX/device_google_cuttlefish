@@ -13,3 +13,8 @@ set_prop(vendor_init, vendor_wifi_impl)
 set_prop(vendor_init, vendor_uwb_prop)
 
 set_prop(vendor_init, vendor_boot_security_patch_level_prop)
+
+is_flag_enabled(RELEASE_AVF_ENABLE_WIDEVINE_PVM, `
+    vendor_restricted_prop(widevine_system_prop)
+    set_prop(vendor_init, widevine_system_prop)
+')
