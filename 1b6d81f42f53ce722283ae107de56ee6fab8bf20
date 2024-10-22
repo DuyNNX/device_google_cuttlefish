@@ -284,6 +284,30 @@
       },
       "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b5d219_efb0f3dc",
+        "filename": "shared/sepolicy/system_ext/private/file_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-22T12:20:28Z",
+      "side": 1,
+      "message": "In the end, while trying to reproduce the crash, I have just overwritten the file context for my service and it worked. Reverting this change",
+      "parentUuid": "379c941d_658c5a08",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 153
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
