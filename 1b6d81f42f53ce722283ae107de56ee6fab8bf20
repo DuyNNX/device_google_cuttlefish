@@ -53,6 +53,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b62b1d5_fda05bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-22T13:53:18Z",
+      "side": 1,
+      "message": "ke",
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108c0492_4932a630",
@@ -160,6 +177,30 @@
       "writtenOn": "2024-10-16T22:07:49Z",
       "side": 1,
       "message": "As far as I know, cuttlefish host does not support multiple bus output devices since the number of output devices is hardcoded to 1 (https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/audio_handler.cpp;l\u003d51?q\u003dhost%2Ffrontend%2Fwebrtc%2Faudio_handler.cpp). Out of curiosity, ow do you test multiple bus devices here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 60,
+        "endLine": 85,
+        "endChar": 80
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1baa655_e21a65f1",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-22T13:53:18Z",
+      "side": 1,
+      "message": "I know, I am waiting for multi device bus on CF support from Google :-)\nToday: kSimulateOutput allows to play and data are trashed.\nI unfortunately only rely on dumpsys to check data.\n\nHowever, if I comment guilty code in useStubStream, and I use multiple devices, sound is mixed using AIDL core default AudioHAL.",
+      "parentUuid": "f958902e_e7e7d900",
       "range": {
         "startLine": 85,
         "startChar": 60,
