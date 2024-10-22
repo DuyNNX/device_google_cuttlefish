@@ -234,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "618e85a1_9a77ec57",
+        "filename": "shared/auto/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-22T13:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d8cf6b_96e38647",
+      "range": {
+        "startLine": 51,
+        "startChar": 63,
+        "endLine": 51,
+        "endChar": 74
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa7db052_88dfd408",
