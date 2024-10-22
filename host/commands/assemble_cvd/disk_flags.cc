@@ -472,11 +472,15 @@ std::vector<ImagePartition> android_composite_disk_config(
 
   const auto custom_partition_path = instance.custom_partition_path();
   if (!custom_partition_path.empty()) {
-    partitions.push_back(ImagePartition{
-        .label = "custom",
-        .image_file_path = AbsolutePath(custom_partition_path),
-        .read_only = FLAGS_use_overlay,
-    });
+    auto custom_partition_paths =
+        android::base::Split(custom_partition_path, ";");
+    for (int i = 0; i < custom_partition_paths.size(); i++) {
+      partitions.push_back(ImagePartition{
+          .label = i > 0 ? "custom_" + std::to_string(i) : "custom",
+          .image_file_path = AbsolutePath(custom_partition_paths[i]),
+          .read_only = FLAGS_use_overlay,
+      });
+    }
   }
 
   return partitions;
