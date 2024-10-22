@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bdaafe9_727ead89",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-22T13:34:09Z",
+      "side": 1,
+      "message": "this is the specificity of the version of CarAudioService using coreRouting / coreVolume since the policy will update the gain on the port according to the active group. So, this limitation is not there with coreR/V.\nBTW: runtime checkers were skipped for useCoreR/V in CarAudioService",
+      "parentUuid": "108c0492_4932a630",
+      "range": {
+        "startLine": 156,
+        "startChar": 45,
+        "endLine": 156,
+        "endChar": 56
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f56e1738_27bfb4ae",
         "filename": "shared/auto/audio/policy/Android.bp",
         "patchSetId": 9
