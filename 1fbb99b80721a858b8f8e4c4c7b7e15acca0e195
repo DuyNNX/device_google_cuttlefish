@@ -843,6 +843,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe144a3a_3fe9ebf4",
+        "filename": "shared/auto/rro_overlay/CarServiceOverlay/res/values/config.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-22T15:53:05Z",
+      "side": 1,
+      "message": "nope, I have only added comment here, forgot to update car_audio_configuration.xml",
+      "parentUuid": "94b3e3c8_9ebb5dd6",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eae9c7f_e2c63cb1",
