@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0022f715_822bc983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978605
+      },
+      "writtenOn": "2024-10-22T15:50:15Z",
+      "side": 1,
+      "message": "With example CL using multiple custom partitions: ag/30024208",
+      "revId": "647cf6ad5345c4cf5cabac3230807acd47467a6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
