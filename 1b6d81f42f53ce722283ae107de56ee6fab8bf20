@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81299ac4_5695026e",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-10-22T16:52:56Z",
+      "side": 1,
+      "message": "Francois, I think it may be better to only use the device once per volume as we will use this for testing when making changes to non-core.\n\nLet me know if we can resolve a good policy for both cases. This way we can minimize the changes when testing.",
+      "parentUuid": "6eb7e8e5_80fe2eb9",
+      "range": {
+        "startLine": 156,
+        "startChar": 45,
+        "endLine": 156,
+        "endChar": 56
+      },
+      "revId": "1b6d81f42f53ce722283ae107de56ee6fab8bf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f56e1738_27bfb4ae",
         "filename": "shared/auto/audio/policy/Android.bp",
         "patchSetId": 9
