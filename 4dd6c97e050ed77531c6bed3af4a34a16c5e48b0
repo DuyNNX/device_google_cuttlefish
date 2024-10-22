@@ -16,6 +16,23 @@
       "message": "Thanks for reviewing!",
       "revId": "4dd6c97e050ed77531c6bed3af4a34a16c5e48b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc7fc6c_0842dd73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-10-22T20:34:09Z",
+      "side": 1,
+      "message": "FYI v2/android-ota/cf_incremental_from_but errors are from b/373671108",
+      "revId": "4dd6c97e050ed77531c6bed3af4a34a16c5e48b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
