@@ -1,0 +1,20 @@
+is_flag_enabled(RELEASE_AVF_ENABLE_WIDEVINE_PVM, `
+    type wv_vm_launcher, domain, coredomain;
+    type wv_vm_launcher_exec, system_file_type, exec_type, file_type;
+    type wv_vm_launcher_tmpfs, file_type;
+
+    init_daemon_domain(wv_vm_launcher)
+    domain_auto_trans(init, wv_vm_launcher_exec, wv_vm_launcher)
+
+    early_virtmgr_use(wv_vm_launcher)
+    binder_use(wv_vm_launcher)
+
+    allow wv_vm_launcher kmsg_debug_device:chr_file rw_file_perms;
+    use_bootstrap_libs(wv_vm_launcher)
+
+    allow wv_vm_launcher self:global_capability_class_set { net_bind_service ipc_lock sys_resource };
+
+    tmpfs_domain(wv_vm_launcher)
+
+    set_prop(vendor_init, wv_wv_system_prop)
+')
