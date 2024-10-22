@@ -16,6 +16,41 @@
       "message": "With example CL using multiple custom partitions: ag/30024208",
       "revId": "647cf6ad5345c4cf5cabac3230807acd47467a6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54814f6_8f31c77b",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-22T22:09:02Z",
+      "side": 1,
+      "message": "Please update the doc",
+      "fixSuggestions": [
+        {
+          "fixId": "4fc42114_ece02a41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/disk_flags.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "              \"Location of custom image that will be passed as a \\\"custom\\\" \"\n              \"partition to rootfs and can be used by \"\n              \"/dev/block/by-name/custom\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "647cf6ad5345c4cf5cabac3230807acd47467a6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
