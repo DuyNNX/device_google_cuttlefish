@@ -7,3 +7,7 @@ persist.vendor.radio.videopause.mode            u:object_r:vendor_radio_prop:s0
 persist.vendor.radio.smlog_switch               u:object_r:vendor_radio_prop:s0
 ro.vendor.radio.log_loc                         u:object_r:vendor_radio_prop:s0
 ro.vendor.radio.log_prefix                      u:object_r:vendor_radio_prop:s0
+is_flag_enabled(RELEASE_AVF_ENABLE_WIDEVINE_PVM, `
+    ro.hardware.security.trusty.widevine_vm.system  u:object_r:wv_wv_system_prop:s0
+    trusty.widevine_vm.liboemcrypto.path            u:object_r:wv_wv_system_prop:s0
+')
