@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90067a26_7593d61b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-22T09:42:28Z",
+      "side": 1,
+      "message": "Should we move the handling logic here (into mouse.js) instead? At least `this.#onWheelEvent(evt)` looks no longer correct due to function signature change.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 72
+      },
+      "revId": "17de852ef32208f2932673c545826ddcc86739de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
