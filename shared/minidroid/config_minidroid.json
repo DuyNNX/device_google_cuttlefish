@@ -1,6 +1,7 @@
 {
 	"crosvm_use_balloon": false,
 	"crosvm_use_rng": false,
+	"crosvm_use_media": false,
 	"enable_audio": false,
 	"enable_wifi": true,
 	"enable_host_bluetooth": false,

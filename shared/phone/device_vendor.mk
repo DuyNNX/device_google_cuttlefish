@@ -42,7 +42,7 @@ $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
 # Loads the camera HAL and which set of cameras is required.
 $(call inherit-product, device/google/cuttlefish/shared/camera/device_vendor.mk)
-$(call inherit-product, device/google/cuttlefish/shared/camera/config/standard.mk)
+$(call inherit-product, device/google/cuttlefish/shared/camera/config/external.mk)
 
 # Support mixing CF system onto previous versions of vendor
 PRODUCT_EXTRA_VNDK_VERSIONS := 30 31 32 33 34
