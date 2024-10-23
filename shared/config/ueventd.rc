@@ -57,3 +57,6 @@
 
 # Factory Reset Protection
 /dev/block/by-name/frp 0660 system system
+
+# virtio-media
+/dev/video1 0660 system camera
