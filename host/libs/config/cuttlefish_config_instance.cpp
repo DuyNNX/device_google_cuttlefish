@@ -1848,6 +1848,15 @@ bool CuttlefishConfig::InstanceSpecific::crosvm_use_rng() const {
   return (*Dictionary())[kCrosvmUseRng].asBool();
 }
 
+static constexpr char kCrosvmUseMedia[] = "crosvm_use_media";
+void CuttlefishConfig::MutableInstanceSpecific::set_crosvm_use_media(
+    const bool use_media) {
+  (*Dictionary())[kCrosvmUseMedia] = use_media;
+}
+bool CuttlefishConfig::InstanceSpecific::crosvm_use_media() const {
+  return (*Dictionary())[kCrosvmUseMedia].asBool();
+}
+
 static constexpr char kCrosvmUsePmem[] = "use_pmem";
 void CuttlefishConfig::MutableInstanceSpecific::set_use_pmem(
     const bool use_pmem) {

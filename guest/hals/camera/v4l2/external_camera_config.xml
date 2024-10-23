@@ -1,0 +1,13 @@
+<ExternalCamera>
+    <Provider>
+        <!--<ignore>
+            <id>0</id>
+            <id>1</id>
+        </ignore>-->
+    </Provider>
+    <Device>
+        <FpsList>
+            <Limit width="640" height="480" fpsBound="30.0"/>
+        </FpsList>
+    </Device>
+</ExternalCamera>

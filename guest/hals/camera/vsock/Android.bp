@@ -35,7 +35,7 @@ cc_binary {
 }
 
 cc_library_shared {
-    name: "android.hardware.camera.provider@2.7-impl-cuttlefish",
+    name: "android.hardware.camera.provider@2.7-impl-vsock",
     defaults: ["hidl_defaults"],
     proprietary: true,
     relative_install_path: "hw",

@@ -12,6 +12,10 @@ hal_client_domain(hal_camera_default, hal_thermal)
 # Vsocket camera
 allow hal_camera_default self:vsock_socket { accept bind create getopt listen read write };
 
+# v4l2 camera
+#allow hal_camera_default video_device:dir r_dir_perms;
+#allow hal_camera_default video_device:chr_file rw_file_perms;
+
 set_prop(hal_camera_default, vendor_camera_prop)
 
 # For observing apex file changes

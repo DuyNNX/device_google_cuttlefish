@@ -47,9 +47,16 @@ $(call soong_config_set,google3a_config,target_device,cuttlefish)
 ifeq ($(TARGET_USE_VSOCK_CAMERA_HAL_IMPL),true)
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.7-external-vsock-service \
-    android.hardware.camera.provider@2.7-impl-cuttlefish
+    android.hardware.camera.provider@2.7-impl-vsock
 DEVICE_MANIFEST_FILE += \
-    device/google/cuttlefish/guest/hals/camera/manifest.xml
+    device/google/cuttlefish/guest/hals/camera/vsock/manifest.xml
+else ifeq ($(TARGET_USE_V4L2_CAMERA_HAL_IMPL),true)
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider-V1-external-service
+DEVICE_MANIFEST_FILE += \
+    device/google/cuttlefish/guest/hals/camera/v4l2/manifest.xml
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/guest/hals/camera/v4l2/external_camera_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/external_camera_config.xml
 else
 PRODUCT_PACKAGES += com.google.emulated.camera.provider.hal
 PRODUCT_PACKAGES += com.google.emulated.camera.provider.hal.fastscenecycle
