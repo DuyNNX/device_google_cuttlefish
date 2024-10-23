@@ -20,11 +20,12 @@ package {
 
 cc_library {
     name: "librecovery_ui_cuttlefish",
+    recovery_available: true,
     owner: "google",
     cflags: [
         "-Wall",
-        "-Wextra",
         "-Werror",
+        "-Wextra",
         "-pedantic",
     ],
     srcs: [
