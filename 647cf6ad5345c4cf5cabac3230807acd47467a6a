@@ -51,6 +51,24 @@
       ],
       "revId": "647cf6ad5345c4cf5cabac3230807acd47467a6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bef5a3_00b08617",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1978605
+      },
+      "writtenOn": "2024-10-23T07:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54814f6_8f31c77b",
+      "revId": "647cf6ad5345c4cf5cabac3230807acd47467a6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
