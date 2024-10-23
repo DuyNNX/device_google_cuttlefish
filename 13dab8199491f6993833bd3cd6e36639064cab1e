@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eceb1aa_b954c370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-10-23T09:27:45Z",
+      "side": 1,
+      "message": "Sorry I\u0027m traveling these days and busy preparing preparation with others.",
+      "revId": "13dab8199491f6993833bd3cd6e36639064cab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bcb048e_ace0720a",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "If we\u0027re installing it to `/system`, then it makes sense to put SEPolicy to `system/sepolicy`. But as `trusty_security_vm_launcher` is installed outside `/system`, each device should extend their SEPolicy if they want to use `trusty_security_vm_launcher`.",
       "parentUuid": "5bcb048e_ace0720a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "13dab8199491f6993833bd3cd6e36639064cab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67b355b_3804254c",
+        "filename": "shared/sepolicy/system_ext/private/trusty_security_vm_launcher.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-10-23T09:27:45Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Actually I\u0027m thinking about whether it would be possible to put the declaration in system/sepolicy and just let each platform define its own rules. This way, we would at least have some consistency for the name across different platforms. wdyt?",
+      "parentUuid": "3ccbdea9_69ef5473",
       "range": {
         "startLine": 18,
         "startChar": 0,
