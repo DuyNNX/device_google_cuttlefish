@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f570f6ca_d674b594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2024-10-24T20:57:56Z",
+      "side": 1,
+      "message": "ABTD pass (except for unrelated test failure) with this change: https://android-build.corp.google.com/builds/abtd/run/L29000030007347556",
+      "revId": "b774f8f81cc718c604e940259173f0b26c09ddd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
