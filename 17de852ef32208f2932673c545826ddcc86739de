@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857ec580_7b69fbad",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-24T08:35:38Z",
+      "side": 1,
+      "message": "I guess instead of \"separating\" it\u0027s better to frame this as:\n- **renaming** the existing one to SendRotatyWheelEvent (because that\u0027s what it does); keep the logic untouched\n- **adding** a new one called SendMouseWheelEvent, in parallel to rotary",
+      "parentUuid": "778dae6f_3eba770b",
+      "range": {
+        "startLine": 313,
+        "startChar": 25,
+        "endLine": 313,
+        "endChar": 34
+      },
+      "revId": "17de852ef32208f2932673c545826ddcc86739de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dee97126_94135adf",
@@ -209,6 +233,30 @@
       "side": 1,
       "message": "The difference is, in the original OnWheelEvent, it sends wheel event to Rotary device; and in this added OnMouseWheelEvent, it sends wheel event to Mouse device. And I\u0027ve tried merging them together and send wheel event to the original OnWheelEvent (with Rotary device), the wheel is *NOT* working. I believe there\u0027s some issue with the Rotary device wheel handling.",
       "parentUuid": "0aa4e800_f3cf63ab",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 55
+      },
+      "revId": "17de852ef32208f2932673c545826ddcc86739de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58419894_450d552d",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-24T08:35:38Z",
+      "side": 1,
+      "message": "I suppose the problem is we don\u0027t have a way to distinguish whether a `wheel` event is meant for mouse or rotary?",
+      "parentUuid": "d07772e4_5ec01ae5",
       "range": {
         "startLine": 117,
         "startChar": 6,
