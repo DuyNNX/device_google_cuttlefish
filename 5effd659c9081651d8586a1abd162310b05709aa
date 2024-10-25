@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "722e93a0_36d397fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-10-25T00:08:45Z",
+      "side": 1,
+      "message": "So far the most urgent need is Alt-Tab, but possibly we want other key combos in the future. Therefore while we only add Alt-Tab now, the solution has to be easily extendable.\n\nAlt-W references the debug key used in ChromeOS shell [1]. In the list I can see quite a few other key combos, we may review with end users which are applicable to Cuttlefish.\n\n[1] https://chromium.googlesource.com/chromium/src/+/main/ash/accelerators/accelerator_table.cc#157",
+      "parentUuid": "c9ffdc92_c9f1765f",
+      "revId": "5effd659c9081651d8586a1abd162310b05709aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa001129_5e9ecded",
         "filename": "host/frontend/webrtc/html_client/js/app.js",
         "patchSetId": 1
