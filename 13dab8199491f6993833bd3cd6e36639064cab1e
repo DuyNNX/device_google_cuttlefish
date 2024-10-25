@@ -104,6 +104,30 @@
       },
       "revId": "13dab8199491f6993833bd3cd6e36639064cab1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67071476_93a14eaf",
+        "filename": "shared/sepolicy/system_ext/private/trusty_security_vm_launcher.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-10-25T01:22:12Z",
+      "side": 1,
+      "message": "Umm, I don\u0027t think we must do that.\n\n* Unless `trusty_security_vm_launcher` is universal to all Android devices, I\u0027d like to keep `system/sepolicy` as minimal as possible.\n* If you see vendor\u0027s SEPolicy (e.g. Pixel and QCOM), for example, they normally copy SEPolicy rules. This is the same story.",
+      "parentUuid": "c67b355b_3804254c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "13dab8199491f6993833bd3cd6e36639064cab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
