@@ -33,15 +33,3 @@ kmodver=$(dpkg -s linux-image-cloud-${arch} | grep ^Depends: | \
           cut -d: -f2 | cut -d" " -f2 | sed 's/linux-image-//')
 
 apt-get install -y wget
-# Install headers from backports, to match the linux-image
-apt-get install -y -t bookworm $(echo linux-headers-${kmodver})
-# Dependencies for nvidia-installer
-apt-get install -y dkms libglvnd-dev libc6-dev pkg-config
-
-nvidia_version=525.85.12
-
-wget -q https://us.download.nvidia.com/tesla/${nvidia_version}/NVIDIA-Linux-${nvidia_arch}-${nvidia_version}.run
-chmod a+x NVIDIA-Linux-${nvidia_arch}-${nvidia_version}.run
-./NVIDIA-Linux-${nvidia_arch}-${nvidia_version}.run -x
-NVIDIA-Linux-${nvidia_arch}-${nvidia_version}/nvidia-installer --silent --no-install-compat32-libs --no-backup --no-wine-files --install-libglvnd --dkms -k "${kmodver}"
-
