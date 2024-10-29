@@ -139,14 +139,6 @@ sudo chroot /mnt/image /usr/bin/apt install -y --only-upgrade qemu-system-x86 -t
 sudo chroot /mnt/image /usr/bin/apt install -y --only-upgrade qemu-system-arm -t bookworm
 sudo chroot /mnt/image /usr/bin/apt install -y --only-upgrade qemu-system-misc -t bookworm
 
-# Install GPU driver dependencies
-sudo cp install_nvidia.sh /mnt/image/
-sudo chroot /mnt/image /usr/bin/bash install_nvidia.sh
-sudo rm /mnt/image/install_nvidia.sh
-
-# Vulkan loader
-sudo chroot /mnt/image /usr/bin/apt install -y libvulkan1 -t bookworm
-
 # Wayland-server needed to have Nvidia driver fail gracefully when attempting to
 # use the EGL API on GCE instances without a GPU.
 sudo chroot /mnt/image /usr/bin/apt install -y libwayland-server0 -t bookworm
