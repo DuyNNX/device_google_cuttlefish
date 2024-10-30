@@ -67,8 +67,10 @@ ifneq ($(filter aosp_cf_x86_64_phone aosp_cf_x86_64_phone_soong_system aosp_cf_x
 # TODO(b/350000347) Enable Soong defined system image from coverage build
 ifneq ($(CLANG_COVERAGE),true)
 ifneq ($(NATIVE_COVERAGE),true)
+ifneq ($(filter aosp_cf_x86_64_phone_soong_system,$(TARGET_PRODUCT)),)
 USE_SOONG_DEFINED_SYSTEM_IMAGE := true
+endif # aosp_cf_x86_64_phone_soong_system
 PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE := generic_system_image
 endif # NATIVE_COVERAGE
 endif # CLANG_COVERAGE
-endif # aosp_cf_x86_64_phone
+endif # aosp_cf_x86_64_phone aosp_cf_x86_64_foldable
