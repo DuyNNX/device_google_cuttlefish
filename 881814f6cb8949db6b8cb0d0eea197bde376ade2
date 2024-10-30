@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3306e53_cc89847f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-30T14:34:28Z",
+      "side": 1,
+      "message": "I guess I need more info on your trial on seahawk",
+      "parentUuid": "381051a9_0421403e",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "881814f6cb8949db6b8cb0d0eea197bde376ade2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "288d1f1e_8ff0f4b1",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c27a2c1_896e588c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-30T14:34:28Z",
+      "side": 1,
+      "message": "Almost, waiting from Car team in term of configuation, waiting also Oscar feedback, seems trying to port on seahawk",
+      "parentUuid": "288d1f1e_8ff0f4b1",
+      "revId": "881814f6cb8949db6b8cb0d0eea197bde376ade2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33964a94_75387f4f",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-10-30T00:01:51Z",
       "side": 1,
       "message": "Please fix this ERROR reported by Common Typos: Common typo found: \"asssitant\" -- should it be \"assistant\"?\n\nAnalyzer Description: Linter for catching common typos motivated by go/todo-fail and go/lol-codesearch. Shared with google3 common typos library go/common-typos.\nOwner: ayeaye-team@google.com\n\nCommon typo found: \"asssitant\" -- should it be \"assistant\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 114,
+        "startChar": 66,
+        "endLine": 114,
+        "endChar": 75
+      },
+      "revId": "881814f6cb8949db6b8cb0d0eea197bde376ade2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aeb458_6f1fff1e",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-10-30T14:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33964a94_75387f4f",
       "range": {
         "startLine": 114,
         "startChar": 66,
