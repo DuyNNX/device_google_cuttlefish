@@ -61,7 +61,7 @@ type dependencyTag struct {
 var cvdHostPackageDependencyTag = dependencyTag{}
 
 func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
-	c.AddDeps(ctx, cvdHostPackageDependencyTag)
+	c.AddDeps(ctx, false)
 
 	variations := []blueprint.Variation{
 		{Mutator: "os", Variation: ctx.Target().Os.String()},
