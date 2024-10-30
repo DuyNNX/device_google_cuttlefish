@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b56329b_1612744f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2024-10-30T00:10:21Z",
+      "side": 1,
+      "message": "Please also prefix the USE_ variable with LOCAL_",
+      "revId": "7a73d4a21d83f989f8379a0e048a654fb0fdd6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
