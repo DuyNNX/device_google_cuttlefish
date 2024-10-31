@@ -20,7 +20,7 @@
 
 #include <map>
 
-static const std::map<std::string, uint16_t> kDomToLinuxMapping = {
+static std::map<std::string, uint16_t> kDefaultDomToLinuxMapping = {
     {"Backquote", KEY_GRAVE},
     {"Backslash", KEY_BACKSLASH},
     {"Backspace", KEY_BACKSPACE},
@@ -150,9 +150,14 @@ static const std::map<std::string, uint16_t> kDomToLinuxMapping = {
     {"ScrollLock", KEY_SCROLLLOCK},
     {"Pause", KEY_PAUSE}};
 
+void SetRewriteDomToLinuxMapping() {
+  kDefaultDomToLinuxMapping["F9"] = KEY_VOLUMEDOWN;
+  kDefaultDomToLinuxMapping["F10"] = KEY_VOLUMEUP;
+}
+
 uint16_t DomKeyCodeToLinux(const std::string& dom_KEY_code) {
-  const auto it = kDomToLinuxMapping.find(dom_KEY_code);
-  if (it == kDomToLinuxMapping.end()) {
+  const auto it = kDefaultDomToLinuxMapping.find(dom_KEY_code);
+  if (it == kDefaultDomToLinuxMapping.end()) {
     return 0;
   }
   return it->second;

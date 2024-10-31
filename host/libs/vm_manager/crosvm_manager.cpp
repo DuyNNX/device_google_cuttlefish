@@ -671,8 +671,9 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     }
     crosvm_cmd.Cmd().AddParameter("--input=rotary[path=",
                                   instance.rotary_socket_path(), "]");
-    crosvm_cmd.Cmd().AddParameter("--input=keyboard[path=",
-                                  instance.keyboard_socket_path(), "]");
+    crosvm_cmd.Cmd().AddParameter(
+        "--input=custom[path=", instance.keyboard_socket_path(),
+        ",config-path=", instance.custom_keyboard_general(), "]");
     crosvm_cmd.Cmd().AddParameter("--input=switches[path=",
                                   instance.switches_socket_path(), "]");
   }
