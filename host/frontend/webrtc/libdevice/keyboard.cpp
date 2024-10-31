@@ -20,7 +20,7 @@
 
 #include <map>
 
-static const std::map<std::string, uint16_t> kDomToLinuxMapping = {
+static std::map<std::string, uint16_t> kDefaultDomToLinuxMapping = {
     {"Backquote", KEY_GRAVE},
     {"Backslash", KEY_BACKSLASH},
     {"Backspace", KEY_BACKSPACE},
@@ -150,9 +150,20 @@ static const std::map<std::string, uint16_t> kDomToLinuxMapping = {
     {"ScrollLock", KEY_SCROLLLOCK},
     {"Pause", KEY_PAUSE}};
 
+void UseChromeOsKeyMapping() {
+  kDefaultDomToLinuxMapping["F1"] = KEY_BACK;
+  kDefaultDomToLinuxMapping["F2"] = KEY_FORWARD;
+  kDefaultDomToLinuxMapping["F3"] = KEY_REFRESH;
+  kDefaultDomToLinuxMapping["F4"] = KEY_FULL_SCREEN;
+  kDefaultDomToLinuxMapping["F5"] = KEY_SCALE;
+  kDefaultDomToLinuxMapping["F6"] = KEY_BRIGHTNESSDOWN;
+  kDefaultDomToLinuxMapping["F7"] = KEY_BRIGHTNESSUP;
+  kDefaultDomToLinuxMapping["F8"] = KEY_MUTE;
+}
+
 uint16_t DomKeyCodeToLinux(const std::string& dom_KEY_code) {
-  const auto it = kDomToLinuxMapping.find(dom_KEY_code);
-  if (it == kDomToLinuxMapping.end()) {
+  const auto it = kDefaultDomToLinuxMapping.find(dom_KEY_code);
+  if (it == kDefaultDomToLinuxMapping.end()) {
     return 0;
   }
   return it->second;

@@ -40,6 +40,7 @@ struct GuestConfig {
   bool prefer_drm_virgl_when_supported = false;
   bool mouse_supported = false;
   std::string ti50_emulator;
+  std::optional<std::string> custom_keyboard_general;
 };
 
 Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults();
