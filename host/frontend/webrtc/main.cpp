@@ -287,6 +287,8 @@ int CuttlefishMain() {
         ServerConfig::Security::kInsecure;
   }
   streamer_config.enable_mouse = instance.enable_mouse();
+  streamer_config.enable_cros_specific_keys =
+      !instance.custom_keyboard_config()->empty();
 
   KernelLogEventsHandler kernel_logs_event_handler(kernel_log_events_client);
 
