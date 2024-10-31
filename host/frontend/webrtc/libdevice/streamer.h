@@ -63,6 +63,8 @@ struct StreamerConfig {
   std::string control_env_proxy_server_path;
   // Whether mouse is enabled.
   bool enable_mouse;
+  // Whether enable CrOS specific keys re-write.
+  bool enable_cros_specific_keys;
 };
 
 class OperatorObserver {
