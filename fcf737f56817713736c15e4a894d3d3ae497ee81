@@ -22,6 +22,30 @@
       },
       "revId": "fcf737f56817713736c15e4a894d3d3ae497ee81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7641f28d_f8488ec5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-10-31T18:28:10Z",
+      "side": 1,
+      "message": "Just learned it\u0027s still thrown even if a `finally` block exists but no `catch` block. A bit of lacking experience in Java, I assumed it wasn\u0027t because I couldn\u0027t directly find snapshot errors, and only errors related to `delete` due to the snapshot files missing.\n\nRemoved",
+      "parentUuid": "fa766d87_db370145",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "fcf737f56817713736c15e4a894d3d3ae497ee81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
