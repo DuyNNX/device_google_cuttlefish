@@ -245,6 +245,8 @@ int main(int argc, char** argv) {
         ServerConfig::Security::kInsecure;
   }
   streamer_config.enable_mouse = instance.enable_mouse();
+  streamer_config.enable_cros_specific_keys =
+      !instance.custom_keyboard_general()->empty();
 
   KernelLogEventsHandler kernel_logs_event_handler(kernel_log_events_client);
 

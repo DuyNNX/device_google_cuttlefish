@@ -41,6 +41,7 @@
 #include "host/frontend/webrtc/libdevice/audio_track_source_impl.h"
 #include "host/frontend/webrtc/libdevice/camera_streamer.h"
 #include "host/frontend/webrtc/libdevice/client_handler.h"
+#include "host/frontend/webrtc/libdevice/keyboard.h"
 #include "host/frontend/webrtc/libdevice/video_track_source_impl.h"
 #include "host/frontend/webrtc_operator/constants/signaling_constants.h"
 
@@ -204,6 +205,10 @@ std::unique_ptr<Streamer> Streamer::Create(
   impl->config_ = cfg;
   impl->recording_manager_ = &recording_manager;
   impl->connection_observer_factory_ = connection_observer_factory;
+
+  if (impl->config_.enable_cros_specific_keys) {
+    UseChromeOsKeyMapping();
+  }
 
   auto network_thread_result = CreateAndStartThread("network-thread");
   if (!network_thread_result.ok()) {

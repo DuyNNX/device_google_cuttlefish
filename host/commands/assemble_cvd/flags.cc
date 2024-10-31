@@ -703,6 +703,11 @@ Result<std::vector<GuestConfig>> ReadGuestConfig() {
     guest_config.mouse_supported =
         res_mouse_support.ok() && res_mouse_support.value() == "supported";
 
+    auto res_custom_keyboard_general = GetAndroidInfoConfig(
+        instance_android_info_txt, "custom_keyboard_general");
+    guest_config.custom_keyboard_general =
+        DefaultHostArtifactsPath(res_custom_keyboard_general.value());
+
     auto res_bgra_support = GetAndroidInfoConfig(instance_android_info_txt,
                                                  "supports_bgra_framebuffers");
     guest_config.supports_bgra_framebuffers =
@@ -1419,6 +1424,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_use_pmem(use_pmem_vec[instance_index]);
     instance.set_bootconfig_supported(guest_configs[instance_index].bootconfig_supported);
     instance.set_enable_mouse(guest_configs[instance_index].mouse_supported);
+    instance.set_custom_keyboard_general(
+        guest_configs[instance_index].custom_keyboard_general);
     instance.set_filename_encryption_mode(
       guest_configs[instance_index].hctr2_supported ? "hctr2" : "cts");
     instance.set_use_allocd(use_allocd_vec[instance_index]);
