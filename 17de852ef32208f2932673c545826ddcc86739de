@@ -361,6 +361,30 @@
       },
       "revId": "17de852ef32208f2932673c545826ddcc86739de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dc8e95_44dc65b5",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-01T19:16:12Z",
+      "side": 1,
+      "message": "I didn\u0027t notice one is `MouseWheel` and the other one is just `Wheel`, sorry for the confusion, please disregard this comment and the one on the client side about merging both code paths.\n\nTo make it clearer what wheel is being talked about you could rename `OnWheelEvent` to `OnRotaryWheelEvent`, but that\u0027s optional.",
+      "parentUuid": "46f9051d_2cbdfee0",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 55
+      },
+      "revId": "17de852ef32208f2932673c545826ddcc86739de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
