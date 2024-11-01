@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4138afdf_268962d3",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-01T23:42:12Z",
+      "side": 1,
+      "message": "nit: this does not need to return a `Result`, as it never fails. It can return a `std::string` instead.",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 450,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e943219_4cbb47c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 450,
+                "startChar": 0,
+                "endLine": 451,
+                "endChar": 0
+              },
+              "replacement": "std::string ParseFreqDomains(\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 632,
+                "startChar": 0,
+                "endLine": 633,
+                "endChar": 0
+              },
+              "replacement": "      freq_domain_arg \u003d ParseFreqDomains(freq_domains);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e71850aee8fecedc07788437df2574082ee734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7b413d_d646a27a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-01T23:42:12Z",
+      "side": 1,
+      "message": "nit: `Parse` implies creating structured data out of a string, but this is the reverse. Maybe `Serialize` or `Format`?",
+      "range": {
+        "startLine": 450,
+        "startChar": 20,
+        "endLine": 450,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "37489c50_c2117210",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 450,
+                "startChar": 0,
+                "endLine": 451,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cstd::string\u003e SerializeFreqDomains(\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 632,
+                "startChar": 0,
+                "endLine": 633,
+                "endChar": 0
+              },
+              "replacement": "      freq_domain_arg \u003d CF_EXPECT(SerializeFreqDomains(freq_domains));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e71850aee8fecedc07788437df2574082ee734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbb9112_6a8627fd",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-01T23:42:12Z",
+      "side": 1,
+      "message": "nit: the [style guide](https://google.github.io/styleguide/cppguide.html#Variable_Names) mandates `lower_snake_case` for local variables:",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ce5b2a7_51fabbc7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 452,
+                "startChar": 0,
+                "endLine": 454,
+                "endChar": 0
+              },
+              "replacement": "  std::stringstream freq_domain_arg;\n  bool first_vector \u003d true;\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 456,
+                "startChar": 0,
+                "endLine": 458,
+                "endChar": 0
+              },
+              "replacement": "    if (!first_vector) {\n      freq_domain_arg \u003c\u003c \"],[\";\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 460,
+                "endChar": 0
+              },
+              "replacement": "    first_vector \u003d false;\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 461,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": "    freq_domain_arg \u003c\u003c \"[\";\n    bool first_int \u003d true;\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": "      if (!first_int) {\n        freq_domain_arg \u003c\u003c \",\";\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 469,
+                "endChar": 0
+              },
+              "replacement": "      first_int \u003d false;\n      freq_domain_arg \u003c\u003c num;\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 470,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "    freq_domain_arg \u003c\u003c \"]\";\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "  return {freq_domain_arg.str()};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e71850aee8fecedc07788437df2574082ee734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d162bc9_59578e49",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-01T23:42:12Z",
+      "side": 1,
+      "message": "As written this produces output like `[[1,2,3]],[[4,5,6]]`. Is that intended, or should it instead produce `[[1,2,3],[4,5,6]]`?\n\n[Demo](https://godbolt.org/z/n53K8xdda) using Compiler Explorer.",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 455,
+        "endChar": 40
+      },
+      "revId": "4e71850aee8fecedc07788437df2574082ee734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192f4c2e_ba4e6313",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-01T23:42:12Z",
+      "side": 1,
+      "message": "Printing the inner vector can use a join operation, either\n\n```c++\nfreq_domain_arg \u003c\u003c \"[\" \u003c\u003c android::base::Join(pair.second, \",\") \u003c\u003c \"]\";\n```\nor\n```c++\nfmt::print(freq_domain_arg, \"[{}]\", fmt::join(pair.second, \",\"));\n```",
+      "range": {
+        "startLine": 461,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8715dc8f_033e9437",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 461,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "    freqDomainArg \u003c\u003c \"[\" \u003c\u003c android::base::Join(pair.second, \",\") \u003c\u003c \"]\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e71850aee8fecedc07788437df2574082ee734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f72bb4_1f1ac96b",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-01T23:42:12Z",
+      "side": 1,
+      "message": "It\u0027s a bit unintuitive that `ParseFreqDomains` produces a string with unbalanced brackets while this caller balances them itself. Can `ParseFreqDomains` produce one with balanced brackets?",
+      "range": {
+        "startLine": 648,
+        "startChar": 35,
+        "endLine": 648,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11635670_6ffe2c15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 415,
+                "startChar": 0,
+                "endLine": 417,
+                "endChar": 0
+              },
+              "replacement": "    gpu_displays_string \u003d \"displays\u003d[[\" +\n                          android::base::Join(gpu_displays_strings, \"],[\") +\n                          \"]],\";\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "  return {\"[\" + freqDomainArg.str() + \"]\"};\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 646,
+                "startChar": 0,
+                "endLine": 649,
+                "endChar": 0
+              },
+              "replacement": "    crosvm_cmd.Cmd().AddParameter(\"--cpus\u003d\", instance.cpus(),\n                                  \",freq-domains\u003d\", freq_domain_arg);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e71850aee8fecedc07788437df2574082ee734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
