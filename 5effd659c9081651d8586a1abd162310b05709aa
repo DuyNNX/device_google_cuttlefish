@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53bf74eb_6e5c7ec5",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-01T19:14:47Z",
+      "side": 1,
+      "message": "My main concern is that this change makes it impossible to deliver an `alt+w` combination to the device, as that will always be converted to alt+tab. alt+w is a rare key combination, but it\u0027s still used sometimes (it\u0027s the \"Copy\" action on emacs, for example).\n\nIt is possible to differentiate between leftalt and rightalt, but you can\u0027t do it with just the event for `keyW`, you need to capture the `keydown` event for `AltRight`, save that that key is down in this class and check that on the event for `keyW`, finally you need to capture `keyup` for `AltRight` too to change the state back in this class.",
+      "parentUuid": "a228df77_acc751fc",
+      "range": {
+        "startLine": 997,
+        "startChar": 29,
+        "endLine": 997,
+        "endChar": 35
+      },
+      "revId": "5effd659c9081651d8586a1abd162310b05709aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93036166_21fab77d",
         "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
         "patchSetId": 1

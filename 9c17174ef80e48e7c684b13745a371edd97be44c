@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d156a2_b7c1ad31",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-01T19:14:47Z",
+      "side": 1,
+      "message": "By just checking the alt key it\u0027s not only replacing alt+w with alt+tab, it\u0027s also replacing ctrl+alt+w with ctrl+alt+tab, shift+alt+w, etc. I\u0027m not saying this is wrong, I just want to make sure this is intended and not an undesired consequence.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 8,
+        "endLine": 1007,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ff54357_26857ec9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 1007,
+                "startChar": 0,
+                "endLine": 1008,
+                "endChar": 0
+              },
+              "replacement": "    if (e.altKey \u0026\u0026 e.code \u003d\u003d \"KeyW\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c17174ef80e48e7c684b13745a371edd97be44c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8ae4ce_ede98936",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-01T19:14:47Z",
+      "side": 1,
+      "message": "This code could get complicated if we start capturing other combos, like CTRL-W. I\u0027d prefer this to just be a one line:\n```\nthis.#deviceConnection.sendKeyEvent(this.#convertSpecificKey(e), e.type);\n```\n\nand then `#convertSpecificKey` could look like this:\n```\n#convertSpecificKey(event) {\n  const altKeyMap \u003d new Map([[\"KeyW\", \"Tab\"]]);\n  if (event.altKey \u0026\u0026 altKeyMap.has(event.code) {\n  \treturn altKeyMap[event.code];\n  }\n  return event.code;\n}\n```",
+      "range": {
+        "startLine": 1006,
+        "startChar": 4,
+        "endLine": 1011,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "046ab304_4f903549",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 1006,
+                "startChar": 0,
+                "endLine": 1012,
+                "endChar": 0
+              },
+              "replacement": "    this.#deviceConnection.sendKeyEvent(this.#convertSpecificKey(e.code), e.type);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c17174ef80e48e7c684b13745a371edd97be44c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
