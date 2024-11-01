@@ -136,6 +136,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8306cc_ae41b107",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-11-01T08:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa001129_5e9ecded",
+      "range": {
+        "startLine": 997,
+        "startChar": 4,
+        "endLine": 997,
+        "endChar": 37
+      },
+      "revId": "5effd659c9081651d8586a1abd162310b05709aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a228df77_acc751fc",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-11-01T08:07:36Z",
+      "side": 1,
+      "message": "I think we can only check key_code. And it\u0027s ok to allow both LeftAlt and RightAlt?",
+      "parentUuid": "9de9634a_d195f56b",
+      "range": {
+        "startLine": 997,
+        "startChar": 29,
+        "endLine": 997,
+        "endChar": 35
+      },
+      "revId": "5effd659c9081651d8586a1abd162310b05709aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93036166_21fab77d",
@@ -196,6 +244,54 @@
           ]
         }
       ],
+      "revId": "5effd659c9081651d8586a1abd162310b05709aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ef2086_b92a9e86",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-11-01T08:07:36Z",
+      "side": 1,
+      "message": "Added separate function in app.js.",
+      "parentUuid": "93036166_21fab77d",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 7
+      },
+      "revId": "5effd659c9081651d8586a1abd162310b05709aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509e27ad_bba2a30e",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-11-01T08:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb5bee7_d47ae51b",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 7
+      },
       "revId": "5effd659c9081651d8586a1abd162310b05709aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
