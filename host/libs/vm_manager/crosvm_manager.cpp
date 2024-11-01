@@ -22,6 +22,7 @@
 #include <sys/types.h>
 
 #include <cassert>
+#include <map>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -446,6 +447,32 @@ Result<void> ConfigureGpu(const CuttlefishConfig& config, Command* crosvm_cmd) {
   return {};
 }
 
+Result<std::string> ParseFreqDomains(
+    const std::map<std::string, std::vector<int>>& freqDomains) {
+  std::stringstream freqDomainArg;
+  bool firstVector = true;
+
+  for (const auto& pair : freqDomains) {
+    if (!firstVector) {
+      freqDomainArg << "],[";
+    }
+    firstVector = false;
+
+    freqDomainArg << "[";
+    bool firstInt = true;
+    for (int num : pair.second) {
+      if (!firstInt) {
+        freqDomainArg << ",";
+      }
+      firstInt = false;
+      freqDomainArg << num;
+    }
+    freqDomainArg << "]";
+  }
+
+  return {freqDomainArg.str()};
+}
+
 Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     const CuttlefishConfig& config,
     std::vector<VmmDependencyCommand*>& dependencyCommands) {
@@ -553,17 +580,23 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
 
   // crosvm_cmd.Cmd().AddParameter("--null-audio");
   crosvm_cmd.Cmd().AddParameter("--mem=", instance.memory_mb());
-  crosvm_cmd.Cmd().AddParameter("--cpus=", instance.cpus());
   if (instance.mte()) {
     crosvm_cmd.Cmd().AddParameter("--mte");
   }
 
   if (!instance.vcpu_config_path().empty()) {
+    std::map<std::string, std::vector<int>> freq_domains;
     auto vcpu_config_json =
         CF_EXPECT(LoadFromFile(instance.vcpu_config_path()));
     std::string affinity_arg = "--cpu-affinity=";
     std::string capacity_arg = "--cpu-capacity=";
     std::string frequencies_arg = "--cpu-frequencies-khz=";
+    std::string cgroup_path_arg = "--vcpu-cgroup-path=";
+    std::string freq_domain_arg;
+
+    const auto parent_cgroup_path =
+        CF_EXPECT(GetValue<std::string>(vcpu_config_json, {"cgroup_path"}));
+    cgroup_path_arg += parent_cgroup_path;
 
     for (int i = 0; i < instance.cpus(); i++) {
       if (i != 0) {
@@ -591,6 +624,13 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
           CF_EXPECT(GetValue<std::string>(cpu_json, {"capacity"}));
       auto cap_arg = fmt::format("{}={}", i, capacity);
 
+      const auto domain =
+          CF_EXPECT(GetValue<std::string>(cpu_json, {"freq_domain"}));
+
+      freq_domains[domain].push_back(i);
+
+      freq_domain_arg = CF_EXPECT(ParseFreqDomains(freq_domains));
+
       capacity_arg += cap_arg;
       affinity_arg += affine_arg;
       frequencies_arg += freq_arg;
@@ -601,7 +641,13 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter(affinity_arg);
     crosvm_cmd.Cmd().AddParameter(capacity_arg);
     crosvm_cmd.Cmd().AddParameter(frequencies_arg);
-    crosvm_cmd.Cmd().AddParameter("--virt-cpufreq");
+    crosvm_cmd.Cmd().AddParameter(cgroup_path_arg);
+    crosvm_cmd.Cmd().AddParameter("--virt-cpufreq-upstream");
+    crosvm_cmd.Cmd().AddParameter(
+        "--cpus=", instance.cpus(),
+        fmt::format(",freq-domains=[{}]", freq_domain_arg));
+  } else {
+    crosvm_cmd.Cmd().AddParameter("--cpus=", instance.cpus());
   }
 
   auto disk_num = instance.virtual_disk_paths().size();
