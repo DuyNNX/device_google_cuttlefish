@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3716774_26ef1c03",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2024-11-01T22:21:52Z",
+      "side": 0,
+      "message": "Why do you remove this line? We use this flags frequently.",
+      "fixSuggestions": [
+        {
+          "fixId": "e72dd3fe_07d3ce65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 581,
+                "startChar": 0,
+                "endLine": 582,
+                "endChar": 0
+              },
+              "replacement": "  crosvm_cmd.Cmd().AddParameter(\"--null-audio\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab12a1279023db5d90a6114ecb97b295b3c21dc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
