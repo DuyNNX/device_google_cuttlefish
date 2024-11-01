@@ -34,6 +34,24 @@
       ],
       "revId": "ab12a1279023db5d90a6114ecb97b295b3c21dc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f444d126_5bde4549",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-01T22:31:23Z",
+      "side": 0,
+      "message": "It\u0027s moved to #650 on the bottom, the freq_domain args are added as part of the \"CpuOptions\" in crosvm and must be placed with the cpu args. See: https://chromium-review.googlesource.com/c/crosvm/crosvm/+/5967454/7/src/crosvm/cmdline.rs",
+      "parentUuid": "a3716774_26ef1c03",
+      "revId": "ab12a1279023db5d90a6114ecb97b295b3c21dc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
