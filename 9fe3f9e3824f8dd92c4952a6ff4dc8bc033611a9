@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdf16b7_98fe0a24",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-02T00:57:53Z",
+      "side": 1,
+      "message": "`freqDomains` and `firstVector` should also be `lower_snake_case`.",
+      "range": {
+        "startLine": 451,
+        "startChar": 51,
+        "endLine": 451,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf35b14d_10c85984",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "    const std::map\u003cstd::string, std::vector\u003cint\u003e\u003e\u0026 freq_domains) {\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 453,
+                "startChar": 0,
+                "endLine": 454,
+                "endChar": 0
+              },
+              "replacement": "  bool first_vector \u003d true;\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 457,
+                "endChar": 0
+              },
+              "replacement": "  for (const auto\u0026 pair : freq_domains) {\n    if (!first_vector) {\n"
+            },
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 460,
+                "endChar": 0
+              },
+              "replacement": "    first_vector \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9fe3f9e3824f8dd92c4952a6ff4dc8bc033611a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
