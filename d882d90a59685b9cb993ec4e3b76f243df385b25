@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9019b33c_03a545fc",
+        "filename": "guest/services/trusty_security_vm_launcher/trusty_security_vm_launcher.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2024-11-04T14:10:59Z",
+      "side": 0,
+      "message": "We need to temporarily use regular VMs for development until PVMs are ready for us.\n\nIt might be ok to leave this here anyway.",
+      "parentUuid": "e637ec86_3b2b64ca",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d882d90a59685b9cb993ec4e3b76f243df385b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4d3e305_b8953233",
         "filename": "shared/sepolicy/system_ext/private/trusty_security_vm_launcher.te",
         "patchSetId": 4
