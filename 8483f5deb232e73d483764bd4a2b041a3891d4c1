@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a916b2d_b1cf398b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954750
+      },
+      "writtenOn": "2024-11-04T19:17:17Z",
+      "side": 1,
+      "message": "Presubmit is failing because of two changes outside this topic that need to be cherry-picked (those changes are waiting to be +2ed).",
+      "revId": "8483f5deb232e73d483764bd4a2b041a3891d4c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
