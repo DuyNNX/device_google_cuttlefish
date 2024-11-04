@@ -31,10 +31,7 @@ $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
 # Extend cuttlefish common sepolicy with auto-specific functionality
 BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy \
-                       device/google/cuttlefish/shared/auto/sepolicy/vendor \
-
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy/system_ext/private
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy/system_ext/public
+                       device/google/cuttlefish/shared/auto/sepolicy/vendor
 
 ################################################
 # Begin general Android Auto Embedded configurations
@@ -88,10 +85,6 @@ ifeq ($(LOCAL_VHAL_PRODUCT_PACKAGE),)
     BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy/vhal
 endif
 PRODUCT_PACKAGES += $(LOCAL_VHAL_PRODUCT_PACKAGE)
-
-# Ethernet setup script for vehicle HAL
-PRODUCT_PACKAGES += auto_ethernet_setup_script
-PRODUCT_PACKAGES += auto_ethernet_config_script
 
 # Remote access HAL
 PRODUCT_PACKAGES += android.hardware.automotive.remoteaccess@V2-default-service

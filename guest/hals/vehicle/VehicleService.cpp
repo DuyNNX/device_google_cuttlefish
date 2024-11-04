@@ -34,30 +34,11 @@ using ::android::hardware::automotive::vehicle::DefaultVehicleHal;
 using ::android::hardware::automotive::vehicle::virtualization::
     GRPCVehicleHardware;
 
-const char* kServiceName =
+const char* SERVICE_NAME =
     "android.hardware.automotive.vehicle.IVehicle/default";
-const char* kBootConfigPort = "ro.boot.vhal_proxy_server_port";
-const char* kAutoEthNamespaceSetupProp =
-    "android.car.auto_eth_namespace_setup_complete";
-const char* kVsockServiceName = "vendor.vehicle-cf-vsock";
-const char* kEthServerAddr = "192.168.98.1";
+const char* BOOTCONFIG_PORT = "ro.boot.vhal_proxy_server_port";
 
-int main(int argc, char* argv[]) {
-  bool useVsock = false;
-
-  if (argc > 1 && strcmp(argv[1], "vsock") == 0) {
-    if (property_get_bool(kAutoEthNamespaceSetupProp, false)) {
-      LOG(INFO) << "Skip starting VHAL in vsock mode since ethernet is enabled";
-      return 0;
-    }
-
-    // If we are not exiting intentionally, we need to turn off oneshot so that
-    // VHAL will be restarted in case it exits. vendor.vehicle-cf-eth does not
-    // have oneshot in the rc file so nothing to do here.
-    property_set("ctl.oneshot_off", kVsockServiceName);
-    useVsock = true;
-  }
-
+int main(int /* argc */, char* /* argv */[]) {
   LOG(INFO) << "Starting thread pool...";
   if (!ABinderProcess_setThreadPoolMaxThreadCount(4)) {
     LOG(ERROR) << "Failed to set thread pool max thread count.";
@@ -65,30 +46,24 @@ int main(int argc, char* argv[]) {
   }
   ABinderProcess_startThreadPool();
 
-  unsigned int port =
-      static_cast<unsigned int>(property_get_int32(kBootConfigPort, -1));
-  CHECK(port >= 0) << "Failed to read port number from: " << kBootConfigPort;
+  VsockConnectionInfo vsock = {
+      .cid = VMADDR_CID_HOST,
+      .port =
+          static_cast<unsigned int>(property_get_int32(BOOTCONFIG_PORT, -1)),
+  };
+  CHECK(vsock.port >= 0) << "Failed to read port number from: "
+                         << BOOTCONFIG_PORT;
+  std::string vsockStr = vsock.str();
 
-  std::string serverAddr;
-  if (useVsock) {
-    VsockConnectionInfo vsock = {
-        .cid = VMADDR_CID_HOST,
-        .port = port,
-    };
-    serverAddr = vsock.str();
-    LOG(INFO) << "Connecting to vsock server at " << serverAddr;
-  } else {
-    serverAddr = fmt::format("{}:{}", kEthServerAddr, port);
-    LOG(INFO) << "Connecting to ethernet server at " << serverAddr;
-  }
+  LOG(INFO) << "Connecting to vsock server at " << vsockStr;
 
   constexpr auto maxConnectWaitTime = std::chrono::seconds(5);
-  auto hardware = std::make_unique<GRPCVehicleHardware>(serverAddr);
+  auto hardware = std::make_unique<GRPCVehicleHardware>(vsockStr);
   if (const auto connected = hardware->waitForConnected(maxConnectWaitTime)) {
-    LOG(INFO) << "Connected to GRPC server at " << serverAddr;
+    LOG(INFO) << "Connected to vsock server at " << vsockStr;
   } else {
     LOG(INFO)
-        << "Failed to connect to GRPC server at " << serverAddr
+        << "Failed to connect to vsock server at " << vsockStr
         << ", check if it is working, or maybe the server is coming up late.";
     return 1;
   }
@@ -97,15 +72,15 @@ int main(int argc, char* argv[]) {
       ::ndk::SharedRefBase::make<DefaultVehicleHal>(std::move(hardware));
   LOG(INFO) << "Registering as service...";
   binder_exception_t err =
-      AServiceManager_addService(vhal->asBinder().get(), kServiceName);
-  CHECK(err == EX_NONE) << "Failed to register " << kServiceName
+      AServiceManager_addService(vhal->asBinder().get(), SERVICE_NAME);
+  CHECK(err == EX_NONE) << "Failed to register " << SERVICE_NAME
                         << " service, exception: " << err << ".";
 
   LOG(INFO) << "Vehicle Service Ready.";
 
   ABinderProcess_joinThreadPool();
 
-  LOG(INFO) << "Vehicle Service Exiting, must not happen!.";
+  LOG(INFO) << "Vehicle Service Exiting.";
 
   return 0;
 }
