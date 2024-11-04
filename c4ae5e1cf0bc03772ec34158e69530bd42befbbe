@@ -16,6 +16,23 @@
       "message": "We have a fix-forward at https://android-review.git.corp.google.com/c/platform/packages/services/Car/+/3332293",
       "revId": "c4ae5e1cf0bc03772ec34158e69530bd42befbbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcfa0bd_70b19a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2024-11-04T23:17:45Z",
+      "side": 1,
+      "message": "The fix was landed in a separate CL. We don\u0027t need this any more.",
+      "revId": "c4ae5e1cf0bc03772ec34158e69530bd42befbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
