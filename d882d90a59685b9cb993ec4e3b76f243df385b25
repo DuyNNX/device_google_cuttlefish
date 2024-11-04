@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e637ec86_3b2b64ca",
+        "filename": "guest/services/trusty_security_vm_launcher/trusty_security_vm_launcher.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-04T08:15:13Z",
+      "side": 0,
+      "message": "This file probably needs to stay here as discussed in https://android-review.git.corp.google.com/c/platform/system/core/+/3329579/comment/5586cea4_902735c8/",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d882d90a59685b9cb993ec4e3b76f243df385b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d3e305_b8953233",
+        "filename": "shared/sepolicy/system_ext/private/trusty_security_vm_launcher.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-04T08:15:13Z",
+      "side": 0,
+      "message": "There is also the labeling [1] that needs to go along with this \n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/sepolicy/system_ext/private/file_contexts;l\u003d5;drc\u003d13dab8199491f6993833bd3cd6e36639064cab1e",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 36
+      },
+      "revId": "d882d90a59685b9cb993ec4e3b76f243df385b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
