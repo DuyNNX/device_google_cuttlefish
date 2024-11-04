@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f67187_e8067dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2024-11-04T21:09:07Z",
+      "side": 1,
+      "message": "We have a fix-forward at https://android-review.git.corp.google.com/c/platform/packages/services/Car/+/3332293",
+      "revId": "c4ae5e1cf0bc03772ec34158e69530bd42befbbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
