@@ -11,3 +11,4 @@ on init && property:ro.hardware.trusty.security_vm.enabled=1
     setprop trusty.security_vm.nonsecure_vm_ready 1
     setprop trusty.security_vm.vm_cid 200
     start trusty_security_vm_launcher
+
