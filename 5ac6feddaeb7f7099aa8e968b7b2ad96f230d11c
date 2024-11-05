@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0acc045_4c8ced59",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-05T18:57:10Z",
+      "side": 1,
+      "message": "This should be defined as `NAV_GUIDANCE_CARD_0_DEV_1` to specific the ALSA card and device to use in default audio HAL implementation (https://cs.android.com/android/platform/superproject/main/+/main:hardware/interfaces/audio/aidl/default/primary/StreamPrimary.cpp;l\u003d186?q\u003dcard\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain:hardware%2Finterfaces%2Faudio%2Faidl%2F)",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "5ac6feddaeb7f7099aa8e968b7b2ad96f230d11c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
