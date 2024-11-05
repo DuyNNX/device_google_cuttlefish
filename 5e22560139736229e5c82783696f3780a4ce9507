@@ -16,6 +16,23 @@
       "message": "Are you sure the failure is related to this? From the bugganizer I can\u0027t seem to find any indication that this is due to the generation of a hibernation image.",
       "revId": "5e22560139736229e5c82783696f3780a4ce9507",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30f24e7_214ea37d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2062222
+      },
+      "writtenOn": "2024-11-05T17:07:19Z",
+      "side": 1,
+      "message": "Causing Build breakage to this bug b/377408458.",
+      "revId": "5e22560139736229e5c82783696f3780a4ce9507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
