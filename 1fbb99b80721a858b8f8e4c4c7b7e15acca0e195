@@ -478,6 +478,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a2cc13_92adb2d3",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-11-05T21:33:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37c21dba_e987d6d1",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "1fbb99b80721a858b8f8e4c4c7b7e15acca0e195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b5c1035_d4813daf",

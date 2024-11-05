@@ -22,6 +22,30 @@
       },
       "revId": "5ac6feddaeb7f7099aa8e968b7b2ad96f230d11c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc979afd_99307efa",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-11-05T21:33:13Z",
+      "side": 1,
+      "message": "Francois can we follow this convention on the other devices too: `PREFIX_CARD_%d_DEV_%d\"`\n\nIn the case MEDIA would be MEDIA_CARD_0_DEV_0, BUS02_NOTIFICATION -\u003e NOTIFCATION_CARD_0_DEV_2, and so on.",
+      "parentUuid": "b0acc045_4c8ced59",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "5ac6feddaeb7f7099aa8e968b7b2ad96f230d11c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
