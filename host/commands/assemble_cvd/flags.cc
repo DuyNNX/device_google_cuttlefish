@@ -1680,7 +1680,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       } else if (gpu_mode == kGpuModeNone) {
         instance.set_hwcomposer(kHwComposerNone);
       } else {
-        instance.set_hwcomposer(kHwComposerRanchu);
+        instance.set_hwcomposer(kHwComposerDrm);
       }
     }
 
