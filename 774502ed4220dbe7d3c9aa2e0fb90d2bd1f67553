@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb70ef6_9064f8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2024-11-05T17:56:24Z",
+      "side": 1,
+      "message": "Not to block the team, bypassing the presubmit.",
+      "revId": "774502ed4220dbe7d3c9aa2e0fb90d2bd1f67553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
