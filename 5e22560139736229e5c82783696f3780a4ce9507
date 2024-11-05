@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8824d7bf_9439c821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1998840
+      },
+      "writtenOn": "2024-11-05T05:21:58Z",
+      "side": 1,
+      "message": "Are you sure the failure is related to this? From the bugganizer I can\u0027t seem to find any indication that this is due to the generation of a hibernation image.",
+      "revId": "5e22560139736229e5c82783696f3780a4ce9507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
