@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea1b3e6_9524bc37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2024-11-06T16:55:06Z",
+      "side": 1,
+      "message": "hwcomposer",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "d7f45eceef74fb323df67feef8439a2618e48c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2791b9_e426632b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2024-11-06T16:55:06Z",
+      "side": 1,
+      "message": "signifies",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "d7f45eceef74fb323df67feef8439a2618e48c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7440106b_5702ccdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2024-11-06T16:55:06Z",
+      "side": 1,
+      "message": "hardware",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "d7f45eceef74fb323df67feef8439a2618e48c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58f6dfa_2b8dce6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2024-11-06T16:55:06Z",
+      "side": 1,
+      "message": "nit: some typos in the commit message.",
+      "revId": "d7f45eceef74fb323df67feef8439a2618e48c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
