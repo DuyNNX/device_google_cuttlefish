@@ -16,6 +16,24 @@
       "message": "TBH, I don\u0027t think duplicating the KM config data in another file is a good way to overwrite this file. Could we consider the approach suggested in [1] for easier maintenance?\n\n[1] https://googleplex-android-review.git.corp.google.com/c/platform/vendor/google/products/+/29890718/comment/fe5b562e_8da71f88/",
       "revId": "e05797cfa80083ca5b24b5bc0c2ec53388139169",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61053b9d_fea8bd79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1942645
+      },
+      "writtenOn": "2024-11-06T22:51:38Z",
+      "side": 1,
+      "message": "Keeping the duplicated XML as per our meeting until b/377293351 is implemented.",
+      "parentUuid": "233b87d2_8d9e59f8",
+      "revId": "e05797cfa80083ca5b24b5bc0c2ec53388139169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
