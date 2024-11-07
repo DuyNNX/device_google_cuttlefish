@@ -19,7 +19,7 @@
 #include <vector>
 
 #include "common/libs/utils/result.h"
-#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/kernel_log_monitor/event.h"
 #include "host/libs/config/command_source.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"

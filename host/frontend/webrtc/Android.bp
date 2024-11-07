@@ -88,7 +88,7 @@ cc_binary_host {
         "libbase",
         "libcrypto",
         "libcuttlefish_fs",
-        "libcuttlefish_kernel_log_monitor_utils",
+        "libcuttlefish_kernel_log_monitor_event",
         "libfruit",
         "libgrpc++_unsecure",
         "libjsoncpp",

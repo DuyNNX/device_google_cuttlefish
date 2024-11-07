@@ -28,7 +28,7 @@
 
 #include "common/libs/confui/confui.h"
 #include "common/libs/utils/contains.h"
-#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/kernel_log_monitor/event.h"
 #include "host/libs/config/logging.h"
 
 namespace cuttlefish {

@@ -15,14 +15,35 @@
  */
 #pragma once
 
-#include <json/json.h>
+#include <stdint.h>
+
 #include <optional>
+
+#include <json/json.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
-#include "host/commands/kernel_log_monitor/kernel_log_server.h"
 
 namespace cuttlefish::monitor {
+
+enum Event : int32_t {
+  BootStarted = 0,
+  BootCompleted = 1,
+  BootFailed = 2,
+  WifiNetworkConnected = 3,
+  MobileNetworkConnected = 4,
+  AdbdStarted = 5,
+  ScreenChanged = 6,
+  EthernetNetworkConnected = 7,
+  KernelLoaded = 8,     // BootStarted actually comes quite late in the boot.
+  BootloaderLoaded = 9, /* BootloaderLoaded is the earliest possible indicator
+                         * that we're booting a device.
+                         */
+  DisplayPowerModeChanged = 10,
+  FastbootStarted = 11,
+  BootPending = 12,
+  HibernationExited = 13,
+};
 
 struct ReadEventResult {
   Event event;

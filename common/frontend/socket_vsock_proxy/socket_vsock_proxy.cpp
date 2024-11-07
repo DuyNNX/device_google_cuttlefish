@@ -28,7 +28,7 @@
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/socket2socket_proxy.h"
 #include "common/libs/utils/tee_logging.h"
-#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/kernel_log_monitor/event.h"
 
 #ifdef CUTTLEFISH_HOST
 #include "host/libs/config/cuttlefish_config.h"
@@ -59,10 +59,12 @@ DEFINE_int32(server_fd, -1, "A file descriptor. If set the passed file descripto
 DEFINE_uint32(events_fd, -1, "A file descriptor. If set it will listen for the events "
                              "to start / stop proxying. This option can be used only "
                              "if start_event_id is provided (stop_event_id is optional)");
-DEFINE_uint32(start_event_id, -1, "Kernel event id (cuttlefish::monitor::Event from "
-                                  "kernel_log_server.h) that we will listen to start proxy");
-DEFINE_uint32(stop_event_id, -1, "Kernel event id (cuttlefish::monitor::Event from "
-                                  "kernel_log_server.h) that we will listen to stop proxy");
+DEFINE_uint32(start_event_id, -1,
+              "Kernel event id (cuttlefish::monitor::Event from "
+              "event.h) that we will listen to start proxy");
+DEFINE_uint32(stop_event_id, -1,
+              "Kernel event id (cuttlefish::monitor::Event from "
+              "event.h) that we will listen to stop proxy");
 #ifdef CUTTLEFISH_HOST
 DEFINE_bool(restore, false,
             "Wait on the restore_adbd_pipe instead of the initial start event");

@@ -26,7 +26,7 @@
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/security/confui_sign.h"
-#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/kernel_log_monitor/event.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/confui/sign_utils.h"
 

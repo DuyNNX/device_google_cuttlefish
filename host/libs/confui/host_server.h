@@ -33,7 +33,7 @@
 #include "common/libs/concurrency/semaphore.h"
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_fd.h"
-#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/kernel_log_monitor/event.h"
 #include "host/libs/config/logging.h"
 #include "host/libs/confui/host_mode_ctrl.h"
 #include "host/libs/confui/host_renderer.h"

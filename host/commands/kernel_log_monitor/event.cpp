@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/kernel_log_monitor/event.h"
 
 #include <android-base/logging.h>
 

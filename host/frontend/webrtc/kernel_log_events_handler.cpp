@@ -18,10 +18,9 @@
 
 #include <android-base/logging.h>
 
-#include <common/libs/fs/shared_select.h>
-#include <host/commands/kernel_log_monitor/kernel_log_server.h>
-#include <host/commands/kernel_log_monitor/utils.h>
-#include <host/libs/config/cuttlefish_config.h>
+#include "common/libs/fs/shared_select.h"
+#include "host/commands/kernel_log_monitor/event.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 using namespace android;
 

@@ -16,14 +16,17 @@
 
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 
+#include <netinet/in.h>
+
 #include <string>
 #include <tuple>
 #include <utility>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
-#include <netinet/in.h>
+
 #include "common/libs/fs/shared_select.h"
+#include "host/commands/kernel_log_monitor/event.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish::monitor {
