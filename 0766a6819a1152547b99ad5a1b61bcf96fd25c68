@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b73cd4c2_eba58341",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-07T23:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba97501e_15d2b8fe",
+      "revId": "0766a6819a1152547b99ad5a1b61bcf96fd25c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ed05a1f1_4ebe3e7c",
         "filename": "host/commands/run_cvd/boot_state_machine.cc",
         "patchSetId": 1
