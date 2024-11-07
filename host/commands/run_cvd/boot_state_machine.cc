@@ -33,6 +33,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/json.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
@@ -54,6 +55,43 @@ DEFINE_int32(reboot_notification_fd, CF_DEFAULTS_REBOOT_NOTIFICATION_FD,
 
 namespace cuttlefish {
 namespace {
+
+void ExecuteSingleAdbCommand(
+    const std::string cmd, const CuttlefishConfig::InstanceSpecific& instance) {
+  auto SubtoolPath = [](const std::string& subtool_name) {
+    auto my_own_dir = android::base::GetExecutableDirectory();
+    std::stringstream subtool_path_stream;
+    subtool_path_stream << my_own_dir << "/" << subtool_name;
+    auto subtool_path = subtool_path_stream.str();
+    if (my_own_dir.empty() || !FileExists(subtool_path)) {
+      return HostBinaryPath(subtool_name);
+    }
+    return subtool_path;
+  };
+  // Run the in-guest post-restore script.
+  Command adb_command(SubtoolPath("adb"));
+  // Avoid the adb server being started in the runtime directory and
+  // looking like a process that is still using the directory.
+  adb_command.SetWorkingDirectory("/");
+  adb_command.AddParameter("-s").AddParameter(instance.adb_ip_and_port());
+  adb_command.AddParameter("wait-for-device");
+  adb_command.AddParameter("shell");
+  adb_command.AddParameter(cmd);
+  CHECK_EQ(adb_command.Start().Wait(), 0) << "Failed to run " << cmd;
+}
+
+Result<void> WattsonSetGuestSoC(
+    const CuttlefishConfig::InstanceSpecific& instance) {
+  auto vcpu_config_json = CF_EXPECT(LoadFromFile(instance.vcpu_config_path()));
+
+  const auto guest_soc =
+      CF_EXPECT(GetValue<std::string>(vcpu_config_json, {"guest_soc"}));
+
+  ExecuteSingleAdbCommand(
+      std::format("setprop ro.guest_soc.model {}", guest_soc), instance);
+
+  return {};
+}
 
 Result<void> MoveThreadsToCgroup(const std::string& from_path,
                                  const std::string& to_path) {
@@ -137,6 +175,7 @@ Result<SharedFD> DaemonizeLauncher(const CuttlefishConfig& config) {
         LOG(INFO) << "Virtual device booted successfully";
         if (!instance.vcpu_config_path().empty()) {
           WattsonRebalanceThreads(instance.id());
+          WattsonSetGuestSoC(instance);
         }
       }
     } else if (exit_code == RunnerExitCodes::kVirtualDeviceBootFailed) {
@@ -340,28 +379,9 @@ class CvdBootStateMachine : public SetupFeature, public KernelLogPipeConsumer {
             LOG(DEBUG) << "OpenWRT `service network restart` response: "
                        << response.result();
 
-            auto SubtoolPath = [](const std::string& subtool_name) {
-              auto my_own_dir = android::base::GetExecutableDirectory();
-              std::stringstream subtool_path_stream;
-              subtool_path_stream << my_own_dir << "/" << subtool_name;
-              auto subtool_path = subtool_path_stream.str();
-              if (my_own_dir.empty() || !FileExists(subtool_path)) {
-                return HostBinaryPath(subtool_name);
-              }
-              return subtool_path;
-            };
-            // Run the in-guest post-restore script.
-            Command adb_command(SubtoolPath("adb"));
-            // Avoid the adb server being started in the runtime directory and
-            // looking like a process that is still using the directory.
-            adb_command.SetWorkingDirectory("/");
-            adb_command.AddParameter("-s").AddParameter(
-                instance_.adb_ip_and_port());
-            adb_command.AddParameter("wait-for-device");
-            adb_command.AddParameter("shell");
-            adb_command.AddParameter("/vendor/bin/snapshot_hook_post_resume");
-            CHECK_EQ(adb_command.Start().Wait(), 0)
-                << "Failed to run /vendor/bin/snapshot_hook_post_resume";
+            ExecuteSingleAdbCommand("/vendor/bin/snapshot_hook_post_resume",
+                                    instance_);
+
             // Done last so that adb is more likely to be ready.
             CHECK(cuttlefish::WriteAll(restore_complete_pipe_write, "1") == 1)
                 << "Error writing to restore complete pipe: "
@@ -477,6 +497,7 @@ class CvdBootStateMachine : public SetupFeature, public KernelLogPipeConsumer {
       state_ |= kGuestBootCompleted;
       if (!instance_.vcpu_config_path().empty()) {
         WattsonRebalanceThreads(instance_.id());
+        WattsonSetGuestSoC(instance_);
       }
     } else if ((*read_result)->event == monitor::Event::BootFailed) {
       LOG(ERROR) << "Virtual device failed to boot";
