@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a9497e_6763bfc5",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-07T11:55:03Z",
+      "side": 1,
+      "message": "Do we need both properties here? The condition above already specified that it\u0027s the non-secure VM in use here, could we drop `trusty.widevine_vm.nonsecure.enabled` to avoid this duplicationi?\n\n```\nro.boot.vendor.apex.com.android.services.widevine\u003d\\\ncom.android.services.widevine.cf_guest_trusty_nonsecure\n```\n\nSince all the system properties defined here are supposed to be part of the system/vendor API, I think we could keep it simple here if possible.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "9ed87c58c8184d43a8be245df460cc566e62e889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
