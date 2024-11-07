@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a0a421f0_5d3c98af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-07T20:17:46Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "dbf38117d462f4a633a5b5891916adbfb2088a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8cd62eca_8aef49cc",
         "filename": "host/libs/vm_manager/crosvm_cpu.cpp",
         "patchSetId": 1
@@ -32,6 +49,24 @@
           ]
         }
       ],
+      "revId": "dbf38117d462f4a633a5b5891916adbfb2088a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a89591_619e5065",
+        "filename": "host/libs/vm_manager/crosvm_cpu.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-07T20:17:46Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "8cd62eca_8aef49cc",
       "revId": "dbf38117d462f4a633a5b5891916adbfb2088a10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
