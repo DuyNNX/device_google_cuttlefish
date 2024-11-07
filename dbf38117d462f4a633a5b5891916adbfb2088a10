@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd62eca_8aef49cc",
+        "filename": "host/libs/vm_manager/crosvm_cpu.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-07T19:12:56Z",
+      "side": 1,
+      "message": "I was planning to rework this such that the cpus will be derived from the json file, but can do that in a subsequent patch.",
+      "fixSuggestions": [
+        {
+          "fixId": "deac8775_e1015291",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_cpu.cpp",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/280321111): Derive the number of cpus from the json file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dbf38117d462f4a633a5b5891916adbfb2088a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
