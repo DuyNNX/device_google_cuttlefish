@@ -62,6 +62,20 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
     ro.soc.model=$(PRODUCT_DEVICE)
 
+# Ignore all Android.mk files
+PRODUCT_IGNORE_ALL_ANDROIDMK := true
+# Allow the following Android.mk files
+PRODUCT_ALLOWED_ANDROIDMK_FILES := \
+    bootable/recovery/Android.mk \
+    vendor/google/tests/MessagingTest/Android.mk \
+    vendor/google/tests/testinfo/Android.mk \
+    vendor/google/tools/Android.mk \
+    vendor/unbundled_google/packages/GmsCorePrebuilt/build/Android.mk \
+    vendor/unbundled_google/packages/PrebuiltGoogleCamera/Android.mk \
+    vendor/unbundled_google/packages/StorageManagerGoogle/tests/Android.mk \
+    vendor/unbundled_google/packages/StorageManagerGoogle/tests/unit/Android.mk
+
+
 # Compare target product name directly to avoid this from any product inherits aosp_cf.mk
 ifneq ($(filter aosp_cf_x86_64_phone aosp_cf_x86_64_phone_soong_system aosp_cf_x86_64_foldable,$(TARGET_PRODUCT)),)
 # TODO(b/350000347) Enable Soong defined system image from coverage build
