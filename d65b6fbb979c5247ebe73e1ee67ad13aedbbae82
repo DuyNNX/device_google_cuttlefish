@@ -16,6 +16,24 @@
       "message": "Support for multiple early VM configurations is coming in https://r.android.com/3341459. \n\nWe have two options: 1/ we can either merge the cl first and revert it once the support is available, or 2/ we can land Inseob\u0027s cl tomorrow (without duplication check), in which case we won\u0027t need this one.\n\nI think 2/ would be simpler. wdyt?",
       "revId": "d65b6fbb979c5247ebe73e1ee67ad13aedbbae82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daecd737_2a2228d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1942645
+      },
+      "writtenOn": "2024-11-07T19:20:12Z",
+      "side": 1,
+      "message": "Thanks Alice, if the change is going to be committed tomorrow, I agree; I can wait and then use it directly.",
+      "parentUuid": "162efbb6_fe0fb9a9",
+      "revId": "d65b6fbb979c5247ebe73e1ee67ad13aedbbae82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
