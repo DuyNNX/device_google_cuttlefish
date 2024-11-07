@@ -16,6 +16,40 @@
       "message": "Cherrypick to aosp per comment on googleplex-android.",
       "revId": "a8368f3f4bef994fd250728210e62a34dd079527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a5906a_bcba3ab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2024-11-07T18:55:49Z",
+      "side": 1,
+      "message": "cf_x86_64_auto failure might be b/377809857. Trying again.",
+      "revId": "a8368f3f4bef994fd250728210e62a34dd079527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4428b4aa_f99087be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2024-11-07T18:55:49Z",
+      "side": 1,
+      "message": "\u003cinternal-target\u003e",
+      "revId": "a8368f3f4bef994fd250728210e62a34dd079527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
