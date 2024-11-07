@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb88d30f_60099198",
+        "filename": "shared/auto/audio/policy/audio_policy_configuration.xml",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-11-07T17:24:50Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Common Typos: Common typo found: \" e.g \" -- should it be \" e.g. \"?\n\nAnalyzer Description: Linter for catching common typos motivated by go/todo-fail and go/lol-codesearch. Shared with google3 common typos library go/common-typos.\nOwner: ayeaye-team@google.com\n\nCommon typo found: \" e.g \" -- should it be \" e.g. \"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 18,
+        "startChar": 83,
+        "endLine": 18,
+        "endChar": 88
+      },
+      "revId": "55c9b9e749c6ba00ac95c00a9eb75c2eecb0f161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a573f771_e9eb3a62",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-11-07T17:24:50Z",
+      "side": 1,
+      "message": "Sorry to go back and forth on this, since the current issue we are facing is not related to BUS device can we switch back to buses so that we can more accurately test a car setup?",
+      "range": {
+        "startLine": 93,
+        "startChar": 60,
+        "endLine": 93,
+        "endChar": 84
+      },
+      "revId": "55c9b9e749c6ba00ac95c00a9eb75c2eecb0f161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
