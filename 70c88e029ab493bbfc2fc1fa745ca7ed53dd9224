@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfca537_d1995e22",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-08T23:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4667f9_116c039b",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "revId": "70c88e029ab493bbfc2fc1fa745ca7ed53dd9224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c09d5af5_67497f3c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "296e947e_d3ae4d7e",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-08T23:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c09d5af5_67497f3c",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "70c88e029ab493bbfc2fc1fa745ca7ed53dd9224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07148be_e1aa6420",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-08T21:53:36Z",
       "side": 1,
       "message": "Also have a discussion in chat, but based on the design this looks like a one-shot fixup for an ongoing issue through the device runtime. More threads could be created later. Seems like a more guaranteed fix would be to set these properties in `crosvm` at thread creation time.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 1
+      },
+      "revId": "70c88e029ab493bbfc2fc1fa745ca7ed53dd9224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30597c9a_01797fde",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-08T23:11:25Z",
+      "side": 1,
+      "message": "As discussed on chat, will leave a comment to the doc discussing the various short/long term solution to this.",
+      "parentUuid": "e07148be_e1aa6420",
       "range": {
         "startLine": 98,
         "startChar": 0,
