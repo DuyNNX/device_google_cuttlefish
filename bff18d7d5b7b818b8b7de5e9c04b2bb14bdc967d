@@ -16,6 +16,29 @@
       "message": "Hi Cody, PTAL",
       "revId": "bff18d7d5b7b818b8b7de5e9c04b2bb14bdc967d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0481ff53_43d53944",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-11-08T15:05:39Z",
+      "side": 1,
+      "message": "Q: What happens if `ro.hardware.trusty.security_vm.enabled` is `0` but `ro.hardware.trusty.security_vm.keymint.enabled` is `1`? Can I assume that it wouldn\u0027t happen? (and keymint is disabled)?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "bff18d7d5b7b818b8b7de5e9c04b2bb14bdc967d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
