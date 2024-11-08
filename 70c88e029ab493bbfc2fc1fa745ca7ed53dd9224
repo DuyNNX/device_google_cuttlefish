@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4667f9_116c039b",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-08T21:53:36Z",
+      "side": 1,
+      "message": "Acknowledging that a lot of existing code was followed before we started this ourselves, but FYI abseil.io/tips/232 recommends only using `auto` in some specific situations.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "revId": "70c88e029ab493bbfc2fc1fa745ca7ed53dd9224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09d5af5_67497f3c",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-08T21:53:36Z",
+      "side": 1,
+      "message": "This can fail to write to `fd`, this should check `WriteAll(fd, each_id) \u003d\u003d each_id.size()` to see if the write succeeded.",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "70c88e029ab493bbfc2fc1fa745ca7ed53dd9224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07148be_e1aa6420",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-08T21:53:36Z",
+      "side": 1,
+      "message": "Also have a discussion in chat, but based on the design this looks like a one-shot fixup for an ongoing issue through the device runtime. More threads could be created later. Seems like a more guaranteed fix would be to set these properties in `crosvm` at thread creation time.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 1
+      },
+      "revId": "70c88e029ab493bbfc2fc1fa745ca7ed53dd9224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
