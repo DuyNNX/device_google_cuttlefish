@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e894594_8ab1c583",
+        "filename": "shared/auto/audio/policy/audio_policy_configuration.xml",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-11-08T12:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb88d30f_60099198",
+      "range": {
+        "startLine": 18,
+        "startChar": 83,
+        "endLine": 18,
+        "endChar": 88
+      },
+      "revId": "55c9b9e749c6ba00ac95c00a9eb75c2eecb0f161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a573f771_e9eb3a62",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-07T17:24:50Z",
       "side": 1,
       "message": "Sorry to go back and forth on this, since the current issue we are facing is not related to BUS device can we switch back to buses so that we can more accurately test a car setup?",
+      "range": {
+        "startLine": 93,
+        "startChar": 60,
+        "endLine": 93,
+        "endChar": 84
+      },
+      "revId": "55c9b9e749c6ba00ac95c00a9eb75c2eecb0f161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c678a2_730b8d02",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2024-11-08T12:35:54Z",
+      "side": 1,
+      "message": "Sure, now I rebased, I have Weilin multidevice contribution!",
+      "parentUuid": "a573f771_e9eb3a62",
       "range": {
         "startLine": 93,
         "startChar": 60,
