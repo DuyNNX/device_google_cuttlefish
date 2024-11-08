@@ -39,6 +39,30 @@
       },
       "revId": "bff18d7d5b7b818b8b7de5e9c04b2bb14bdc967d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b58561_45be0432",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-08T15:19:15Z",
+      "side": 1,
+      "message": "\u003e What happens if ro.hardware.trusty.security_vm.enabled is 0 but ro.hardware.trusty.security_vm.keymint.enabled is 1?\n\nThat shouldn\u0027t happen. However, since the GateKeeper HALs will also depend on security_vm later and be enabled via a property `ro.hardware.trusty.security_vm.gatekeeper.enabled`, we could encounter a configuration where vendors enable security_vm solely for GateKeeper (with KeyMint disabled), resulting in the following property settings:\n\n- ro.hardware.trusty.security_vm.enabled 1\n- ro.hardware.trusty.security_vm.keymint.enabled 0\n- ro.hardware.trusty.security_vm.gatekeeper.enabled 1",
+      "parentUuid": "0481ff53_43d53944",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "bff18d7d5b7b818b8b7de5e9c04b2bb14bdc967d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
