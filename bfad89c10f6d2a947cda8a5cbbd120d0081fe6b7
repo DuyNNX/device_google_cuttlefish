@@ -16,6 +16,29 @@
       "message": "Device is launching and I can hear playback on audio. Starting presubmit to run tests.",
       "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926bf378_9b778e2b",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-11-08T21:11:35Z",
+      "side": 1,
+      "message": "Doesn\u0027t this have an ALSA address conflict with:\n\n```\n        \u003cdevicePort tagName\u003d\"bus0_usage_main\" type\u003d\"AUDIO_DEVICE_OUT_BUS\" role\u003d\"sink\" address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n```\n\nI don\u0027t think it\u0027s not possible to open the same ALSA device two times. The only way how this can work is if routing rules ensure that these two devices are not opened by the framework at the same time.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 113
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
