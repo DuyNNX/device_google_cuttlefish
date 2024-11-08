@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "974acef3_9cae764f",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-08T20:49:55Z",
+      "side": 1,
+      "message": "This problem will go away with the bootconfig arg.",
+      "parentUuid": "fd123ef0_fb41f810",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "93a1c4f2933ca93b18baf8b385ee7b9ca189df88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36cfdf43_c05b2e31",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-08T02:19:49Z",
       "side": 1,
       "message": "Rather than `setprop` after the device has launched, can this go through [bootconfig](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/assemble_cvd/bootconfig_args.cpp;l\u003d75;drc\u003dd98edea10900bd0149e7463dcfab0942714d5b40) and a vendor boot property?\n\nThat also avoids any races with the properties being provided too late.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 79
+      },
+      "revId": "93a1c4f2933ca93b18baf8b385ee7b9ca189df88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04bf3c6_3a8cdbed",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-11-08T20:49:55Z",
+      "side": 1,
+      "message": "I just gave this a try and seems to work on any arbitrary property we add. I guess init translates the equivalent androidboot into some ro.boot prop. I need to make a slight change on the Perfetto Wattson side, but that should be trivial.\n\n\u003eThat also avoids any races with the properties being provided too late.\n\nThis isn\u0027t much of an issue since there are a number of other things that are require boot completed for HiFi CF to function correctly anyways, so the user needs to wait for boot up. That being said, I do think using the bootconfig is more maintainable/cleaner rather than doing some adb cmds here. I\u0027ll subit a change to add it as a boot config instead.",
+      "parentUuid": "36cfdf43_c05b2e31",
       "range": {
         "startLine": 108,
         "startChar": 2,
