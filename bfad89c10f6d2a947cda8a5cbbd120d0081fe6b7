@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bbbe8b_ad2d8148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2024-11-08T18:09:42Z",
+      "side": 1,
+      "message": "Device is launching and I can hear playback on audio. Starting presubmit to run tests.",
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
