@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60ad7f6_57dcd0ae",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-09T00:20:22Z",
+      "side": 1,
+      "message": "Since the `notify_one` call is removed in `AddDisplayClient`, is it guaranteed this will wake up when a new client appears?",
+      "range": {
+        "startLine": 220,
+        "startChar": 17,
+        "endLine": 220,
+        "endChar": 41
+      },
+      "revId": "30f463585d577d74d20820c221a26135d479d12d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
