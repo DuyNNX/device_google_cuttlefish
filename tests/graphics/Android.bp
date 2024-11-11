@@ -62,3 +62,19 @@ java_test_host {
         "tradefed",
     ],
 }
+
+java_test_host {
+    name: "CuttlefishVulkanSnapshotTests",
+    srcs: [
+        "src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+    ],
+    test_suites: [
+        "device-tests",
+    ],
+    libs: [
+        "tradefed",
+    ],
+    device_common_data: [
+        ":CuttlefishVulkanSamplesApp",
+    ],
+}
