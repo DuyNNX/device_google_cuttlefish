@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44af405b_43009ee1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-12T22:19:33Z",
+      "side": 1,
+      "message": "It cannot fit.",
+      "parentUuid": "6e35b9bc_196ff76e",
+      "range": {
+        "startLine": 727,
+        "startChar": 10,
+        "endLine": 727,
+        "endChar": 49
+      },
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1241b70_255f5052",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05d09a9_4dd866ea",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-12T22:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1241b70_255f5052",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 48
+      },
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94f3bfd_797b2d38",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-12T22:19:33Z",
+      "side": 1,
+      "message": "Added local variable according to the comment above",
+      "parentUuid": "719be612_5dbce355",
+      "range": {
+        "startLine": 269,
+        "startChar": 17,
+        "endLine": 269,
+        "endChar": 18
+      },
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76e5bd5_f9df1719",
@@ -143,6 +215,30 @@
           ]
         }
       ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2414e37_2a9933e9",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-12T22:19:33Z",
+      "side": 1,
+      "message": "In original hardcoded `STREAMS`, the same `.hda_fn_nid` 0 is used for both input and output streams. In this week, the output devices can be indexed from 0 (i.e. `pcmC0D0p` below):\n```\n$ adb shell ls /dev/snd/\ncontrolC0\npcmC0D0c\npcmC0D0p\npcmC0D1p\npcmC0D2p\npcmC0D3p\npcmC0D4p\npcmC0D5p\ntimer\n``` \n\nWhat is your recommendation?",
+      "parentUuid": "e76e5bd5_f9df1719",
+      "range": {
+        "startLine": 270,
+        "startChar": 70,
+        "endLine": 270,
+        "endChar": 72
+      },
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -198,6 +294,24 @@
           ]
         }
       ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da78170e_40cdeddc",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-12T22:19:33Z",
+      "side": 1,
+      "message": "I did see related mixer stuff in webrtc library (https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/webrtc/api/audio/audio_mixer.h;l\u003d24?q\u003daudiomixer\u0026sq\u003dgit:googleplex-android%2Fplatform%2Fsuperproject%2Fmain@main). Could I do this in next CL? I remove the `shared/auto/android-info.txt` change in this CL so it will not cause sound issue for now on auto targets.",
+      "parentUuid": "bad164b4_bbba8a9d",
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
