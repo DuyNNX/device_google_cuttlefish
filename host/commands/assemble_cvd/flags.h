@@ -39,6 +39,7 @@ struct GuestConfig {
   bool supports_bgra_framebuffers = false;
   bool prefer_drm_virgl_when_supported = false;
   bool mouse_supported = false;
+  int output_audio_streams_count = 1;
 };
 
 Result<std::vector<GuestConfig>> GetGuestConfigAndSetDefaults();
