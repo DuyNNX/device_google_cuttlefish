@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c4da34_665e2cac",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1954750
+      },
+      "writtenOn": "2024-11-12T07:02:38Z",
+      "side": 1,
+      "message": "nit: Log the specific tag instead of including this text?",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cecaed8_d1afafb4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/tpm_key_blob_maker.cpp",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "        LOG(DEBUG) \u003c\u003c \"Tag \" \u003c\u003c entry.tag \u003c\u003c \" may not be specified\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "efee2d689bc7c35816893ca98086829a8636dd21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
