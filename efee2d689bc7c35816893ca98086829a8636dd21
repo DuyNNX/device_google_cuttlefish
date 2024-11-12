@@ -40,6 +40,30 @@
       ],
       "revId": "efee2d689bc7c35816893ca98086829a8636dd21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339dc314_2cb26517",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-11-12T10:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c4da34_665e2cac",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "efee2d689bc7c35816893ca98086829a8636dd21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
