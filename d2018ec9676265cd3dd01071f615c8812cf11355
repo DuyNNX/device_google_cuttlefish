@@ -22,6 +22,184 @@
       },
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1241b70_255f5052",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-12T19:53:56Z",
+      "side": 1,
+      "message": "nit: This loop would be more clear and less error prone if you define a variable like this inside it: `int stream_id \u003d NUM_INPUT_STREAMS + i` and use that instead of `i+1` everywhere.",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "09f38012_f0e7ee58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "  for (int stream_id \u003d NUM_INPUT_STREAMS;\n       stream_id \u003c NUM_INPUT_STREAMS + output_streams_count; stream_id++) {\n    streams_[stream_id] \u003d GetVirtioSndPcmInfo(\n        AudioStreamDirection::VIRTIO_SND_D_OUTPUT, stream_id - NUM_INPUT_STREAMS);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719be612_5dbce355",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-12T19:53:56Z",
+      "side": 1,
+      "message": "use `NUM_INPUT_STREAMS` here too",
+      "range": {
+        "startLine": 269,
+        "startChar": 17,
+        "endLine": 269,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6f24f2a_61e7cebd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "  for (int i \u003d 0; i \u003c output_streams_count; ++i) {\n    streams_[i + NUM_INPUT_STREAMS] \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76e5bd5_f9df1719",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-12T19:53:56Z",
+      "side": 1,
+      "message": "Should this be `i+1`?",
+      "range": {
+        "startLine": 270,
+        "startChar": 70,
+        "endLine": 270,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1033085d_960ae925",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 270,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "        GetVirtioSndPcmInfo(AudioStreamDirection::VIRTIO_SND_D_OUTPUT, i + 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad164b4_bbba8a9d",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-12T19:53:56Z",
+      "side": 1,
+      "message": "You need to either mix all audio streams here into one before injecting to the `audio_sink_` or extend the `audio_sink_` interface to receive frames for multiple streams. If you choose the latter you\u0027ll still have to implement the mixing somewhere, maybe the webrtc library (external/webrtc) has some support for it.",
+      "fixSuggestions": [
+        {
+          "fixId": "de1ab206_d883d82a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "        webrtc_streaming::AudioFrameBuffer audio_frame_buffer(\n"
+            },
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 442,
+                "endChar": 0
+              },
+              "replacement": "          webrtc_streaming::AudioFrameBuffer audio_frame_buffer(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
