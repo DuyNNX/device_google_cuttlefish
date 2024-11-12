@@ -245,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bd01d95_e90d4670",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-12T23:51:10Z",
+      "side": 1,
+      "message": "I see, in that case the parameter name needs to be renamed to `hda_fn_nid`.\n\nAlso, I\u0027m not sure whether all output streams should have a different value for this parameter or not (I\u0027m leaning towards different, but not sure). You can lookup the meaning for it [here](https://docs.oasis-open.org/virtio/virtio/v1.2/csd01/virtio-v1.2-csd01.html#x1-52900014) and in the HDA reference (there is a link for it in the virtio spec).",
+      "parentUuid": "e2414e37_2a9933e9",
+      "range": {
+        "startLine": 270,
+        "startChar": 70,
+        "endLine": 270,
+        "endChar": 72
+      },
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad164b4_bbba8a9d",
         "filename": "host/frontend/webrtc/audio_handler.cpp",
         "patchSetId": 3
@@ -312,6 +336,24 @@
       "side": 1,
       "message": "I did see related mixer stuff in webrtc library (https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/webrtc/api/audio/audio_mixer.h;l\u003d24?q\u003daudiomixer\u0026sq\u003dgit:googleplex-android%2Fplatform%2Fsuperproject%2Fmain@main). Could I do this in next CL? I remove the `shared/auto/android-info.txt` change in this CL so it will not cause sound issue for now on auto targets.",
       "parentUuid": "bad164b4_bbba8a9d",
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e13f676_077438b2",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-12T23:51:10Z",
+      "side": 1,
+      "message": "You can do it in a different cl, but I\u0027d prefer to submit both together as part of a gerrit topic then. My concern is that without mixing the support for multiple output streams is technically incomplete, and using a topic also makes things easier to do reverts if something goes wrong down the line.",
+      "parentUuid": "da78170e_40cdeddc",
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
