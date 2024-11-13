@@ -269,6 +269,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3936594d_92ae34d1",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2024-11-13T00:42:29Z",
+      "side": 1,
+      "message": "Since the original output stream uses `0` as `hda_fn_nid`. I recommend still defining output streams with index starting from `0` to avoid break OEMs\u0027 existing cuttlefish audio HAL implementation (which may assume the only audio output of card 0 and device 0, which is currently used in `hardware/interfaces/audio/aidl/default`: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:hardware/interfaces/audio/aidl/default/primary/PrimaryMixer.h;l\u003d28?q\u003dcard\u0026ss\u003dh%2Fgoogleplex-android%2Fplatform%2Fsuperproject%2Fmain%2F%2B%2Frefs%2Fheads%2Fmain:hardware%2Finterfaces%2Faudio%2Faidl%2Fdefault%2F).",
+      "parentUuid": "9bd01d95_e90d4670",
+      "range": {
+        "startLine": 270,
+        "startChar": 70,
+        "endLine": 270,
+        "endChar": 72
+      },
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad164b4_bbba8a9d",
         "filename": "host/frontend/webrtc/audio_handler.cpp",
         "patchSetId": 3
