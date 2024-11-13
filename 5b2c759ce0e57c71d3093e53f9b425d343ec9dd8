@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc77f8c9_39b87beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-11-13T13:11:21Z",
+      "side": 1,
+      "message": "You\u0027ll want to update the blocklist in source in kernel/common-modules/virtual-device/ in 15-6.6 and 16-6.12 and mainline to include dummy-cpufreq.ko assuming that module is present alongside virtual-cpufreq.ko.",
+      "revId": "5b2c759ce0e57c71d3093e53f9b425d343ec9dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
