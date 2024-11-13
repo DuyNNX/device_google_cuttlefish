@@ -26,6 +26,14 @@
     <item>fm_tuner</item>
     <item>telephony_tx</item>
     <item>telephony_rx</item>
+    <item>bus100_rear_seat</item>
+    <item>bus101_rear_seat</item>
+    <item>bus110_rear_seat</item>
+    <item>bus111_rear_seat</item>
+    <item>bus200_rear_seat</item>
+    <item>bus201_rear_seat</item>
+    <item>bus210_rear_seat</item>
+    <item>bus211_rear_seat</item>
   </attachedDevices>
 
     <defaultOutputDevice>BUS00_MEDIA_CARD_0_DEV_0</defaultOutputDevice>
@@ -60,6 +68,30 @@
         </mixPort>
         <mixPort name="hfp_rx_mix" role="sink" flags="AUDIO_INPUT_FLAG_PRIMARY">
             <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_IN_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus100_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus101_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus110_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus111_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus200_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus201_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus210_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+        </mixPort>
+        <mixPort name="mixport_bus211_rear_seat_output" role="source">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
         </mixPort>
     </mixPorts>
 
@@ -114,6 +146,55 @@
                 <gain useForVolume="true" name="volume_bus5_usage_system" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
             </gains>
         </devicePort>
+        <devicePort tagName="bus100_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS100_CARD_0_DEV_6">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus101_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS101_CARD_0_DEV_7">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus110_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS110_CARD_1_DEV_6">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus111_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS111_CARD_1_DEV_7">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus200_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS200_CARD_0_DEV_8">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus201_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS201_CARD_0_DEV_9">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus210_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS210_CARD_1_DEV_8">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+        <devicePort tagName="bus211_rear_seat" type="AUDIO_DEVICE_OUT_BUS" role="sink" address="BUS211_CARD_1_DEV_9">
+            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+            <gains>
+                <gain useForVolume="true" name="volume_bus0_usage_main" mode="AUDIO_GAIN_MODE_JOINT" minValueMB="-8800" maxValueMB="1200" defaultValueMB="-4550" stepValueMB="250" />
+            </gains>
+        </devicePort>
+
         <devicePort tagName="telephony_tx" type="AUDIO_DEVICE_OUT_TELEPHONY_TX" role="sink" address="hfp_client_out">
             <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
             <gains>
@@ -139,5 +220,14 @@
         <route type="mix" sink="BUS05_SYSTEM_CARD_0_DEV_5" sources="mixport_bus5_usage_system_output"/>
         <route type="mix" sink="telephony_tx" sources="builtin_mic,hfp_tx_mix" />
         <route type="mix" sink="hfp_rx_mix" sources="telephony_rx" />
+
+        <route type="mix" sink="bus100_rear_seat" sources="mixport_bus100_rear_seat_output" />
+        <route type="mix" sink="bus101_rear_seat" sources="mixport_bus101_rear_seat_output" />
+        <route type="mix" sink="bus110_rear_seat" sources="mixport_bus110_rear_seat_output" />
+        <route type="mix" sink="bus111_rear_seat" sources="mixport_bus111_rear_seat_output" />
+        <route type="mix" sink="bus200_rear_seat" sources="mixport_bus200_rear_seat_output" />
+        <route type="mix" sink="bus201_rear_seat" sources="mixport_bus201_rear_seat_output" />
+        <route type="mix" sink="bus210_rear_seat" sources="mixport_bus210_rear_seat_output" />
+        <route type="mix" sink="bus211_rear_seat" sources="mixport_bus211_rear_seat_output" />
     </routes>
     </module>
