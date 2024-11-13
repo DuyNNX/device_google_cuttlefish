@@ -30,8 +30,9 @@ using namespace casimir::rf;
 
 class CasimirController {
  public:
-  Result<void> Init(int casimir_rf_port);
-  Result<void> Close();
+  Result<void> Mute();
+  Result<void> Unmute(int casimir_rf_port);
+  Result<void> SetPowerLevel(uint32_t power_level);
 
   /*
    * Poll for NFC-A + ISO-DEP

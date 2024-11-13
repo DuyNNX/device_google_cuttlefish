@@ -29,6 +29,8 @@
 #include "utils.h"
 
 using casimircontrolserver::CasimirControlService;
+using casimircontrolserver::PowerLevel;
+using casimircontrolserver::RadioState;
 using casimircontrolserver::SendApduReply;
 using casimircontrolserver::SendApduRequest;
 using casimircontrolserver::SenderId;
@@ -51,14 +53,43 @@ DEFINE_int32(casimir_rf_port, -1, "RF port to control Casimir");
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
   CasimirController device;
   bool isInitialized = false;
-  Status Close(ServerContext* context, const Void*, Void* senderId) override {
+
+  Status SetPowerLevel(ServerContext* context, const PowerLevel* power_level,
+                       Void*) override {
     if (!isInitialized) {
       return Status::OK;
     }
-    isInitialized = false;
-    if (!device.Close().ok()) {
+    if (!device.SetPowerLevel(power_level->power_level())) {
       return Status(StatusCode::FAILED_PRECONDITION,
-                    "Failed to connect with casimir");
+                    "Failed to set power level");
+    }
+    return Status::OK;
+  }
+
+  Status SetRadioState(ServerContext* context, const RadioState* radio_state,
+                       Void*) override {
+    if (radio_state->radio_on()) {
+      if (isInitialized) {
+        return Status::OK;
+      }
+      // Step 1: Initialize connection with casimir
+      auto init_res = device.Unmute(FLAGS_casimir_rf_port);
+      if (!init_res.ok()) {
+        LOG(ERROR) << "Failed to initialize connection to casimir: "
+                   << init_res.error().FormatForEnv();
+        return Status(StatusCode::FAILED_PRECONDITION,
+                      "Failed to connect with casimir");
+      }
+      isInitialized = true;
+    } else {
+      if (!isInitialized) {
+        return Status::OK;
+      }
+      if (!device.Mute().ok()) {
+        return Status(StatusCode::FAILED_PRECONDITION,
+                      "Failed to mute casimir");
+      }
+      isInitialized = false;
     }
     return Status::OK;
   }
@@ -67,7 +98,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
                SenderId* senderId) override {
     if (!isInitialized) {
       // Step 1: Initialize connection with casimir
-      auto init_res = device.Init(FLAGS_casimir_rf_port);
+      auto init_res = device.Unmute(FLAGS_casimir_rf_port);
       if (!init_res.ok()) {
         LOG(ERROR) << "Failed to initialize connection to casimir: "
                    << init_res.error().FormatForEnv();
@@ -83,8 +114,8 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
       return Status(StatusCode::FAILED_PRECONDITION,
                     "Failed to poll and select NFC-A and ISO-DEP");
     }
-    uint16_t id = poll_res.value();
-
+    uint32_t id = static_cast<uint32_t>(poll_res.value());
+    LOG(INFO) << "got sender id: " << id;
     senderId->set_sender_id(id);
     return Status::OK;
   }
@@ -106,7 +137,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     }
     if (!isInitialized) {
       // Step 1: Initialize connection with casimir
-      auto init_res = device.Init(FLAGS_casimir_rf_port);
+      auto init_res = device.Unmute(FLAGS_casimir_rf_port);
       if (!init_res.ok()) {
         LOG(ERROR) << "Failed to initialize connection to casimir: "
                    << init_res.error().FormatForEnv();

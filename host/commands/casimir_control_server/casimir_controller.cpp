@@ -16,6 +16,7 @@
 
 #include <fcntl.h>
 #include <chrono>
+#include <cstdint>
 
 #include "casimir_controller.h"
 
@@ -25,15 +26,18 @@ using namespace casimir::rf;
 using namespace std::literals::chrono_literals;
 using pdl::packet::slice;
 
-Result<void> CasimirController::Close() {
+Result<void> CasimirController::Mute() {
   if (!sock_->IsOpen()) {
     return {};
   }
+  FieldBoundryBuilder rf_off;
+  rf_off.field_status_ = FieldStatus::FieldOff;
+  CF_EXPECT(Write(rf_off));
   sock_->Close();
   return {};
 }
 
-Result<void> CasimirController::Init(int casimir_rf_port) {
+Result<void> CasimirController::Unmute(int casimir_rf_port) {
   CF_EXPECT(!sock_->IsOpen());
 
   sock_ = cuttlefish::SharedFD::SocketLocalClient(casimir_rf_port, SOCK_STREAM);
@@ -44,6 +48,16 @@ Result<void> CasimirController::Init(int casimir_rf_port) {
   CF_EXPECT_GE(flags, 0, "Failed to get FD flags of casimir socket");
   CF_EXPECT_EQ(sock_->Fcntl(F_SETFL, flags | O_NONBLOCK), 0,
                "Failed to set casimir socket nonblocking");
+  FieldBoundryBuilder rf_on;
+  rf_on.field_status_ = FieldStatus::FieldOn;
+  CF_EXPECT(Write(rf_on));
+  return {};
+}
+
+Result<void> CasimirController::SetPowerLevel(uint32_t power_level) {
+  PowerLevelBuilder power_level_command;
+  power_level_command.power_level_ = power_level;
+  CF_EXPECT(Write(power_level_command), "Failed to set power level");
   return {};
 }
 
