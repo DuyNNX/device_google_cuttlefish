@@ -28,6 +28,8 @@
 #include "casimir_controller.h"
 #include "utils.h"
 
+#include "common/libs/utils/result.h"
+
 using casimircontrolserver::CasimirControlService;
 using casimircontrolserver::SendApduReply;
 using casimircontrolserver::SendApduRequest;
@@ -47,6 +49,7 @@ using std::vector;
 
 DEFINE_string(grpc_uds_path, "", "grpc_uds_path");
 DEFINE_int32(casimir_rf_port, -1, "RF port to control Casimir");
+DEFINE_string(casimir_rf_path, "", "RF unix server path to control Casimir");
 
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
   CasimirController device;
@@ -67,7 +70,17 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
                SenderId* senderId) override {
     if (!isInitialized) {
       // Step 1: Initialize connection with casimir
-      auto init_res = device.Init(FLAGS_casimir_rf_port);
+      cuttlefish::Result<void> init_res;
+      if (FLAGS_casimir_rf_port >= 0) {
+        init_res = device.Init(FLAGS_casimir_rf_port);
+      } else if (!FLAGS_casimir_rf_path.empty()) {
+        init_res = device.Init(FLAGS_casimir_rf_path);
+      } else {
+        std::string message =
+            "`--casimir_rf_port` or `--casimir_rf_path` must be set";
+        LOG(ERROR) << message;
+        return Status(StatusCode::FAILED_PRECONDITION, message);
+      }
       if (!init_res.ok()) {
         LOG(ERROR) << "Failed to initialize connection to casimir: "
                    << init_res.error().FormatForEnv();
@@ -104,9 +117,20 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
       }
       apdu_bytes.push_back(apdu_bytes_res.value());
     }
+
     if (!isInitialized) {
       // Step 1: Initialize connection with casimir
-      auto init_res = device.Init(FLAGS_casimir_rf_port);
+      cuttlefish::Result<void> init_res;
+      if (FLAGS_casimir_rf_port >= 0) {
+        init_res = device.Init(FLAGS_casimir_rf_port);
+      } else if (!FLAGS_casimir_rf_path.empty()) {
+        init_res = device.Init(FLAGS_casimir_rf_path);
+      } else {
+        std::string message =
+            "`--casimir_rf_port` or `--casimir_rf_path` must be set";
+        LOG(ERROR) << message;
+        return Status(StatusCode::FAILED_PRECONDITION, message);
+      }
       if (!init_res.ok()) {
         LOG(ERROR) << "Failed to initialize connection to casimir: "
                    << init_res.error().FormatForEnv();
