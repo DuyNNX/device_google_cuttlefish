@@ -16,6 +16,24 @@
       "message": "If you\u0027re going to add more than a couple of these, I think you should probably refactor it into another mk file that you add with `$(call inherit-product, ...)`",
       "revId": "182f60ad9e6a9883a024873fa39c8ec382a825b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b399be4_c3ccf00e",
+        "filename": "vsoc_x86_64_only/phone/aosp_cf.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2024-11-13T17:58:12Z",
+      "side": 1,
+      "message": "Yes, I thought of it when making this change. So far we still have some Android.mk files in the allowlist, which can be product/device specific. After we converted the Android.mk files in the allowlist, we will review this and clean it up so finally in each product configuration it will have line \"PRODUCT_IGNORE_ALL_ANDROIDMK :\u003d true\" only or we can place it in another file and inherit-product the file. I will monitor this later for the products have no Android.mk remaining and change their configuration as described above.",
+      "parentUuid": "fb6cd46b_194e464a",
+      "revId": "182f60ad9e6a9883a024873fa39c8ec382a825b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
