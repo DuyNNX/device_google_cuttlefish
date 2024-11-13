@@ -274,3 +274,71 @@ supDomain: DeviceForProductStrategies
 			conf: Default
 				component: /Policy/policy/product_strategies/vx_1014/selected_output_devices/mask
 					bus = 0
+
+	supDomain: RearSeatMusicZone1
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1015/device_address = BUS100_CARD_0_DEV_6
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS100_CARD_0_DEV_6
+
+				component: /Policy/policy/product_strategies/vx_1015/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1015/selected_output_devices/mask
+					bus = 0
+
+	supDomain: RearSeatOthersZone1
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1016/device_address = BUS101_CARD_0_DEV_7
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS101_CARD_0_DEV_7
+
+				component: /Policy/policy/product_strategies/vx_1016/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1016/selected_output_devices/mask
+					bus = 0
+
+	supDomain: RearSeatMusicZone2
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1017/device_address = BUS200_CARD_0_DEV_8
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS200_CARD_0_DEV_8
+
+				component: /Policy/policy/product_strategies/vx_1017/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1017/selected_output_devices/mask
+					bus = 0
+
+	supDomain: RearSeatOthersZone2
+		domain: Calibration
+			conf: calibration
+				/Policy/policy/product_strategies/vx_1018/device_address = BUS201_CARD_0_DEV_9
+
+		domain: SelectedDevice
+			conf: Bus
+				AvailableOutputDevices Includes BUS
+				AvailableOutputDevicesAddresses Includes BUS201_CARD_0_DEV_9
+
+				component: /Policy/policy/product_strategies/vx_1018/selected_output_devices/mask
+					bus = 1
+
+			conf: Default
+				component: /Policy/policy/product_strategies/vx_1018/selected_output_devices/mask
+					bus = 0
