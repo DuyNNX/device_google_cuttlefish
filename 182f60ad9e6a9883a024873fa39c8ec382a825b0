@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6cd46b_194e464a",
+        "filename": "vsoc_x86_64_only/phone/aosp_cf.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2024-11-13T17:40:26Z",
+      "side": 1,
+      "message": "If you\u0027re going to add more than a couple of these, I think you should probably refactor it into another mk file that you add with `$(call inherit-product, ...)`",
+      "revId": "182f60ad9e6a9883a024873fa39c8ec382a825b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
