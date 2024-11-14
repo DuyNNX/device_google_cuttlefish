@@ -54,35 +54,41 @@ DEFINE_string(casimir_rf_path, "", "RF unix server path to control Casimir");
 namespace cuttlefish {
 namespace {
 
+Result<CasimirController> ConnectToCasimir() {
+  if (FLAGS_casimir_rf_port >= 0) {
+    return CF_EXPECT(
+        CasimirController::ConnectToTcpPort(FLAGS_casimir_rf_port));
+  } else if (!FLAGS_casimir_rf_path.empty()) {
+    return CF_EXPECT(
+        CasimirController::ConnectToUnixSocket(FLAGS_casimir_rf_path));
+  } else {
+    return CF_ERR("`--casimir_rf_port` or `--casimir_rf_path` must be set");
+  }
+}
+
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
  private:
   Status Close(ServerContext* context, const Void*, Void* senderId) override {
-    if (!isInitialized) {
-      return Status::OK;
-    }
-    isInitialized = false;
-    if (!device.Close().ok()) {
-      return Status(StatusCode::FAILED_PRECONDITION,
-                    "Failed to connect with casimir");
-    }
+    device_ = std::nullopt;
     return Status::OK;
   }
 
   Status PollA(ServerContext* context, const Void*,
                SenderId* senderId) override {
-    if (!isInitialized) {
-      // Step 1: Initialize connection with casimir
-      auto init_res = device.Init(FLAGS_casimir_rf_port);
-      if (!init_res.ok()) {
+    // Step 1: Initialize connection with casimir
+    if (!device_.has_value()) {
+      Result<CasimirController> init_res = ConnectToCasimir();
+      if (init_res.ok()) {
+        device_ = std::move(*init_res);
+      } else {
         LOG(ERROR) << "Failed to initialize connection to casimir: "
                    << init_res.error().FormatForEnv();
         return Status(StatusCode::FAILED_PRECONDITION,
                       "Failed to connect with casimir");
       }
-      isInitialized = true;
     }
     // Step 2: Poll
-    auto poll_res = device.Poll();
+    auto poll_res = device_->Poll();
     if (!poll_res.ok()) {
       LOG(ERROR) << "Failed to poll(): " << poll_res.error().FormatForEnv();
       return Status(StatusCode::FAILED_PRECONDITION,
@@ -108,23 +114,12 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
       }
       apdu_bytes.emplace_back(std::move(*apdu_bytes_res));
     }
-
-    if (!isInitialized) {
-      isInitialized = true;
-
-      // Step 1: Initialize connection with casimir
-      Result<void> init_res;
-      if (FLAGS_casimir_rf_port >= 0) {
-        init_res = device.Init(FLAGS_casimir_rf_port);
-      } else if (!FLAGS_casimir_rf_path.empty()) {
-        init_res = device.Init(FLAGS_casimir_rf_path);
+    // Step 1: Initialize connection with casimir
+    if (!device_.has_value()) {
+      Result<CasimirController> init_res = ConnectToCasimir();
+      if (init_res.ok()) {
+        device_ = std::move(*init_res);
       } else {
-        std::string message =
-            "`--casimir_rf_port` or `--casimir_rf_path` must be set";
-        LOG(ERROR) << message;
-        return Status(StatusCode::FAILED_PRECONDITION, message);
-      }
-      if (!init_res.ok()) {
         LOG(ERROR) << "Failed to initialize connection to casimir: "
                    << init_res.error().FormatForEnv();
         return Status(StatusCode::FAILED_PRECONDITION,
@@ -147,7 +142,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     response->clear_response_hex_strings();
     for (int i = 0; i < apdu_bytes.size(); i++) {
       Result<std::vector<uint8_t>> send_res =
-          device.SendApdu(id, std::move(apdu_bytes[i]));
+          device_->SendApdu(id, std::move(apdu_bytes[i]));
       if (!send_res.ok()) {
         LOG(ERROR) << "Failed to send APDU bytes: "
                    << send_res.error().FormatForEnv();
@@ -163,8 +158,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     return Status::OK;
   }
 
-  CasimirController device;
-  bool isInitialized = false;
+  std::optional<CasimirController> device_;
 };
 
 void RunServer(int argc, char** argv) {
