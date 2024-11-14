@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f78f6e_66b9f36b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-14T23:57:48Z",
+      "side": 1,
+      "message": "Mostly just the code in `CuttlefishVulkanSnapshotTests.java` since I based this change off of `SnapshotTest.java`. Feel free to skip all the VK stuff.",
+      "parentUuid": "b176f881_4c8033b0",
+      "revId": "feb28ea274eece595aba5b4ca434082a78d41b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e71adf55_892c46a2",
