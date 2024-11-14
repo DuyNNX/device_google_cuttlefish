@@ -57,6 +57,30 @@
       ],
       "revId": "feb28ea274eece595aba5b4ca434082a78d41b6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d10ea4_03c538a6",
+        "filename": "tests/graphics/vulkan/expected.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-14T23:56:23Z",
+      "side": 1,
+      "message": "Switched to the android-base impl. I think I originally just made a copy of Gfxstream\u0027s standalone impl because I was seeing build errors due to not using the `_ndk` build target.",
+      "parentUuid": "e71adf55_892c46a2",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "feb28ea274eece595aba5b4ca434082a78d41b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
