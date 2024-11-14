@@ -55,8 +55,7 @@ namespace cuttlefish {
 namespace {
 
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
-  CasimirController device;
-  bool isInitialized = false;
+ private:
   Status Close(ServerContext* context, const Void*, Void* senderId) override {
     if (!isInitialized) {
       return Status::OK;
@@ -171,6 +170,9 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     // Returns OK although returned bytes is valids if ends with [0x90, 0x00].
     return Status::OK;
   }
+
+  CasimirController device;
+  bool isInitialized = false;
 };
 
 void RunServer(int argc, char** argv) {

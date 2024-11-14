@@ -60,7 +60,6 @@ class CasimirController {
   Result<std::shared_ptr<std::vector<uint8_t>>> ReadRfPacket(
       std::chrono::milliseconds timeout);
 
- private:
   SharedFD sock_;
 };
 
