@@ -283,6 +283,7 @@ std::string TargetFilesZip(const FetcherConfig& fetcher_config,
 
 Result<void> RebuildSuperImage(const FetcherConfig& fetcher_config,
                                const CuttlefishConfig& config,
+                               const std::string& combined_target_path,
                                const std::string& super_image_output,
                                const std::string& vbmeta_image_output) {
   auto instance = config.ForDefaultInstance();
@@ -302,8 +303,6 @@ Result<void> RebuildSuperImage(const FetcherConfig& fetcher_config,
     CF_EXPECT(system_target_zip != "", "Unable to find system target zip file.");
   }
 
-  // TODO(schuffelen): Use cuttlefish_assembly
-  std::string combined_target_path = instance.PerInstanceInternalPath("target_combined");
   // TODO(schuffelen): Use otatools/bin/merge_target_files
   CF_EXPECT(CombineTargetZipFiles(default_target_zip, system_target_zip,
                                   combined_target_path, vbmeta_image_output),
@@ -329,9 +328,18 @@ class SuperImageRebuilderImpl : public SuperImageRebuilder {
     if (CF_EXPECT(SuperImageNeedsRebuilding(fetcher_config_,
                                             instance_.default_target_zip(),
                                             instance_.system_target_zip()))) {
-      CF_EXPECT(RebuildSuperImage(fetcher_config_, config_,
-                                  instance_.new_super_image(),
-                                  instance_.new_vbmeta_image()));
+      LOG(INFO) << "super.img is being rebuilt from provided vendor and system "
+                   "target files";
+      // TODO(schuffelen): Use cuttlefish_assembly
+      std::string combined_target_path =
+          instance_.PerInstanceInternalPath("target_combined");
+      CF_EXPECT(RebuildSuperImage(
+          fetcher_config_, config_, combined_target_path,
+          instance_.new_super_image(), instance_.new_vbmeta_image()));
+      LOG(INFO) << "Rebuild complete.";
+      LOG(INFO) << "Combined target files: " << combined_target_path;
+      LOG(INFO) << "New super image: " << instance_.new_super_image();
+      LOG(INFO) << "New vbmeta image: " << instance_.new_vbmeta_image();
     }
     return {};
   }
