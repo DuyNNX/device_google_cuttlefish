@@ -36,7 +36,7 @@ Result<void> CasimirController::Close() {
 Result<void> CasimirController::Init(int casimir_rf_port) {
   CF_EXPECT(!sock_->IsOpen());
 
-  sock_ = cuttlefish::SharedFD::SocketLocalClient(casimir_rf_port, SOCK_STREAM);
+  sock_ = SharedFD::SocketLocalClient(casimir_rf_port, SOCK_STREAM);
   CF_EXPECT(sock_->IsOpen(),
             "Failed to connect to casimir with RF port" << casimir_rf_port);
 
@@ -50,8 +50,7 @@ Result<void> CasimirController::Init(int casimir_rf_port) {
 Result<void> CasimirController::Init(const std::string& casimir_rf_path) {
   CF_EXPECT(!sock_->IsOpen());
 
-  sock_ = cuttlefish::SharedFD::SocketLocalClient(casimir_rf_path, false,
-                                                  SOCK_STREAM);
+  sock_ = SharedFD::SocketLocalClient(casimir_rf_path, false, SOCK_STREAM);
   CF_EXPECT(sock_->IsOpen(),
             "Failed to connect to casimir with RF path" << casimir_rf_path);
 
