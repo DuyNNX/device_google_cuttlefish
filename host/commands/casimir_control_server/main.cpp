@@ -51,6 +51,9 @@ DEFINE_string(grpc_uds_path, "", "grpc_uds_path");
 DEFINE_int32(casimir_rf_port, -1, "RF port to control Casimir");
 DEFINE_string(casimir_rf_path, "", "RF unix server path to control Casimir");
 
+namespace cuttlefish {
+namespace {
+
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
   CasimirController device;
   bool isInitialized = false;
@@ -97,8 +100,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     // Step 0: Parse input
     std::vector<std::shared_ptr<std::vector<uint8_t>>> apdu_bytes;
     for (int i = 0; i < request->apdu_hex_strings_size(); i++) {
-      auto apdu_bytes_res =
-          cuttlefish::BytesArray(request->apdu_hex_strings(i));
+      auto apdu_bytes_res = BytesArray(request->apdu_hex_strings(i));
       if (!apdu_bytes_res.ok()) {
         LOG(ERROR) << "Failed to parse input " << request->apdu_hex_strings(i)
                    << ", " << apdu_bytes_res.error().FormatForEnv();
@@ -112,7 +114,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
       isInitialized = true;
 
       // Step 1: Initialize connection with casimir
-      cuttlefish::Result<void> init_res;
+      Result<void> init_res;
       if (FLAGS_casimir_rf_port >= 0) {
         init_res = device.Init(FLAGS_casimir_rf_port);
       } else if (!FLAGS_casimir_rf_path.empty()) {
@@ -162,7 +164,8 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
   }
 };
 
-void RunServer() {
+void RunServer(int argc, char** argv) {
+  ::gflags::ParseCommandLineFlags(&argc, &argv, true);
   std::string server_address("unix:" + FLAGS_grpc_uds_path);
   CasimirControlServiceImpl service;
 
@@ -183,9 +186,11 @@ void RunServer() {
   server->Wait();
 }
 
+}  // namespace
+}  // namespace cuttlefish
+
 int main(int argc, char** argv) {
-  ::gflags::ParseCommandLineFlags(&argc, &argv, true);
-  RunServer();
+  cuttlefish::RunServer(argc, argv);
 
   return 0;
 }
