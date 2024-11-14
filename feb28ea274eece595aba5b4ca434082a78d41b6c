@@ -16,6 +16,47 @@
       "message": "let me know if there is anything specific you want me to look at. i don\u0027t have much expertise here, so Bo\u0027s review is probably enough\n\nthanks for the thorough testing!",
       "revId": "feb28ea274eece595aba5b4ca434082a78d41b6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e71adf55_892c46a2",
+        "filename": "tests/graphics/vulkan/expected.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-11-14T23:35:30Z",
+      "side": 1,
+      "message": "nit: 4 ?",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b577fc7d_fc770515",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/graphics/vulkan/expected.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "feb28ea274eece595aba5b4ca434082a78d41b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
