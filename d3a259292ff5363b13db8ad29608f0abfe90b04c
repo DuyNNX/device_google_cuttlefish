@@ -46,6 +46,29 @@
       },
       "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52805f8e_745f82da",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-11-14T19:31:02Z",
+      "side": 0,
+      "message": "Can you keep these lines in as well?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
