@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74570040_4686d552",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-11-14T19:02:28Z",
+      "side": 0,
+      "message": "Can you also keep the KERNEL_MODULES_PATH lines? Both are needed for differing targets which may either have the module as protected or unprotected?",
+      "range": {
+        "startLine": 79,
+        "startChar": 52,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
