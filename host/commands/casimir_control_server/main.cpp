@@ -66,6 +66,16 @@ Result<CasimirController> ConnectToCasimir() {
   }
 }
 
+Status ResultToStatus(Result<void> res) {
+  if (res.ok()) {
+    return Status::OK;
+  } else {
+    LOG(ERROR) << "RPC failed: " << res.error().FormatForEnv();
+    return Status(StatusCode::INTERNAL,
+                  res.error().FormatForEnv(/* color = */ false));
+  }
+}
+
 class CasimirControlServiceImpl final : public CasimirControlService::Service {
  private:
   Status Close(ServerContext* context, const Void*, Void* senderId) override {
@@ -73,59 +83,33 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     return Status::OK;
   }
 
-  Status PollA(ServerContext* context, const Void*,
-               SenderId* senderId) override {
+  Result<void> PollAResult(SenderId* sender_id) {
     // Step 1: Initialize connection with casimir
     if (!device_.has_value()) {
-      Result<CasimirController> init_res = ConnectToCasimir();
-      if (init_res.ok()) {
-        device_ = std::move(*init_res);
-      } else {
-        LOG(ERROR) << "Failed to initialize connection to casimir: "
-                   << init_res.error().FormatForEnv();
-        return Status(StatusCode::FAILED_PRECONDITION,
-                      "Failed to connect with casimir");
-      }
+      device_ = CF_EXPECT(ConnectToCasimir(), "Failed to connect with casimir");
     }
     // Step 2: Poll
-    auto poll_res = device_->Poll();
-    if (!poll_res.ok()) {
-      LOG(ERROR) << "Failed to poll(): " << poll_res.error().FormatForEnv();
-      return Status(StatusCode::FAILED_PRECONDITION,
-                    "Failed to poll and select NFC-A and ISO-DEP");
-    }
-    uint16_t id = poll_res.value();
-
-    senderId->set_sender_id(id);
-    return Status::OK;
+    sender_id->set_sender_id(CF_EXPECT(device_->Poll()));
+    return {};
   }
 
-  Status SendApdu(ServerContext* context, const SendApduRequest* request,
-                  SendApduReply* response) override {
+  Status PollA(ServerContext*, const Void*, SenderId* sender_id) override {
+    return ResultToStatus(PollAResult(sender_id));
+  }
+
+  Result<void> SendApduResult(const SendApduRequest* request,
+                              SendApduReply* response) {
     // Step 0: Parse input
     std::vector<std::vector<uint8_t>> apdu_bytes;
     for (const std::string& apdu_hex_string : request->apdu_hex_strings()) {
-      Result<std::vector<uint8_t>> apdu_bytes_res = HexToBytes(apdu_hex_string);
-      if (!apdu_bytes_res.ok()) {
-        LOG(ERROR) << "Failed to parse input '" << apdu_hex_string << "', "
-                   << apdu_bytes_res.error().FormatForEnv();
-        return Status(StatusCode::INVALID_ARGUMENT,
-                      "Failed to parse input. Must only contain [0-9a-fA-F]");
-      }
-      apdu_bytes.emplace_back(std::move(*apdu_bytes_res));
+      apdu_bytes.emplace_back(
+          CF_EXPECT(HexToBytes(apdu_hex_string),
+                    "Failed to parse input. Must only contain [0-9a-fA-F]"));
     }
 
     // Step 1: Initialize connection with casimir
     if (!device_.has_value()) {
-      Result<CasimirController> init_res = ConnectToCasimir();
-      if (init_res.ok()) {
-        device_ = std::move(*init_res);
-      } else {
-        LOG(ERROR) << "Failed to initialize connection to casimir: "
-                   << init_res.error().FormatForEnv();
-        return Status(StatusCode::FAILED_PRECONDITION,
-                      "Failed to connect with casimir");
-      }
+      device_ = CF_EXPECT(ConnectToCasimir(), "Failed to connect with casimir");
     }
 
     int16_t id;
@@ -133,30 +117,28 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
       id = request->sender_id();
     } else {
       // Step 2: Poll
-      Void voidArg;
-      SenderId senderId;
-      PollA(context, &voidArg, &senderId);
-      id = senderId.sender_id();
+      SenderId sender_id;
+      CF_EXPECT(PollAResult(&sender_id));
+      id = sender_id.sender_id();
     }
 
     // Step 3: Send APDU bytes
     response->clear_response_hex_strings();
     for (int i = 0; i < apdu_bytes.size(); i++) {
-      Result<std::vector<uint8_t>> send_res =
-          device_->SendApdu(id, std::move(apdu_bytes[i]));
-      if (!send_res.ok()) {
-        LOG(ERROR) << "Failed to send APDU bytes: "
-                   << send_res.error().FormatForEnv();
-        return Status(StatusCode::UNKNOWN, "Failed to send APDU bytes");
-      }
-      std::vector<uint8_t> bytes = std::move(*send_res);
+      std::vector<uint8_t> bytes =
+          CF_EXPECT(device_->SendApdu(id, std::move(apdu_bytes[i])));
       std::string resp = android::base::HexString(
           reinterpret_cast<void*>(bytes.data()), bytes.size());
-      response->add_response_hex_strings(resp);
+      response->add_response_hex_strings(std::move(resp));
     }
 
     // Returns OK although returned bytes is valids if ends with [0x90, 0x00].
-    return Status::OK;
+    return {};
+  }
+
+  Status SendApdu(ServerContext*, const SendApduRequest* request,
+                  SendApduReply* response) override {
+    return ResultToStatus(SendApduResult(request, response));
   }
 
   std::optional<CasimirController> device_;
