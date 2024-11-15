@@ -69,6 +69,30 @@
       },
       "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b201ad2_af293669",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-11-15T12:24:56Z",
+      "side": 0,
+      "message": "Leaving those lines in here gives \"overriding definitions\" build errors. I left the original paths wrpaped in `$(wildcard)` below, in a similar way to how the wifi drivers do it.",
+      "parentUuid": "52805f8e_745f82da",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
