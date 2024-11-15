@@ -69,6 +69,24 @@
       "message": "I think we don\u0027t need this anymore? 😊",
       "revId": "d65b6fbb979c5247ebe73e1ee67ad13aedbbae82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a35229_1920073f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1942645
+      },
+      "writtenOn": "2024-11-15T17:46:07Z",
+      "side": 1,
+      "message": "Yes, that is correct; thanks! I\u0027ll abandon this CL after rebasing the 2 above it.",
+      "parentUuid": "001795bc_bae3950a",
+      "revId": "d65b6fbb979c5247ebe73e1ee67ad13aedbbae82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
