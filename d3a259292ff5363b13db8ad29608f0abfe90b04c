@@ -93,6 +93,30 @@
       },
       "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fcd7f3_8d808a9f",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-11-15T12:28:26Z",
+      "side": 0,
+      "message": "The build needs to pull from both system DLKM and vendor ramdisk for the older kernel targets that have virtio-block and the other 4 in the virtual device kernel modules path.",
+      "parentUuid": "52805f8e_745f82da",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "d3a259292ff5363b13db8ad29608f0abfe90b04c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
