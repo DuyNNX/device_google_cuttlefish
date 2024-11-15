@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0bf5fb_838e8e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-11-15T00:08:47Z",
+      "side": 1,
+      "message": "Test LGTM",
+      "revId": "f6b30b83c18b421524e794f52fa94dabe0fb40a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f6512b_e87c55cc",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1944405
+      },
+      "writtenOn": "2024-11-15T00:08:47Z",
+      "side": 1,
+      "message": "Is 16 arbitrary? Can we add a comment as to why a diff less than 16 is fine but not more?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12e4b666_8b432dcf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "    // This is a threshold for the difference between the expected and actual colors.\n    //\n    // The value is arbitrary, but it should be small enough to avoid false positives, and\n    // large enough to avoid false negatives.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6b30b83c18b421524e794f52fa94dabe0fb40a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
