@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623f3f39_6663f44e",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-11-16T02:35:31Z",
+      "side": 1,
+      "message": ", \"Failed to poll and select NFC-A and ISO-DEP\"",
+      "range": {
+        "startLine": 92,
+        "startChar": 53,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3473cf8e_8a70f913",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/casimir_control_server/main.cpp",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "    sender_id-\u003eset_sender_id(CF_EXPECT(device_-\u003ePoll(),\n                                       \"Failed to poll and select NFC-A and \"\n                                       \"ISO-DEP\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "045a34e02006d6578b5a88de58c364310adb49b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51387c44_f7e14ac1",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-11-16T02:35:31Z",
+      "side": 1,
+      "message": ", \"Failed to send APDU bytes\"",
+      "range": {
+        "startLine": 128,
+        "startChar": 66,
+        "endLine": 128,
+        "endChar": 67
+      },
+      "revId": "045a34e02006d6578b5a88de58c364310adb49b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
