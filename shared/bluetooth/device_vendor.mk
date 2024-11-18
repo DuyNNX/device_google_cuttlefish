@@ -30,7 +30,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
 
-PRODUCT_PACKAGES += com.google.cf.bt
+PRODUCT_PACKAGES += com.google.cf.bluetooth
 
 else # BOARD_HAVE_BLUETOOTH == true
 
