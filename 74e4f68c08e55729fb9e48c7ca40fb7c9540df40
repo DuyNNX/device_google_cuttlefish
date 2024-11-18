@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05b1361_4d961960",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-18T23:21:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be done in line 71 too?",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "daa301de_e1776830",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/casimir_control_server/main.cpp",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "      cuttlefish::Result\u003cvoid\u003e init_res;\n      if (FLAGS_casimir_rf_port \u003e\u003d 0) {\n        init_res \u003d device.Init(FLAGS_casimir_rf_port);\n      } else if (!FLAGS_casimir_rf_path.empty()) {\n        init_res \u003d device.Init(FLAGS_casimir_rf_path);\n      } else {\n        std::string message \u003d\n            \"`--casimir_rf_port` or `--casimir_rf_path` must be set\";\n        LOG(ERROR) \u003c\u003c message;\n        return Status(StatusCode::FAILED_PRECONDITION, message);\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74e4f68c08e55729fb9e48c7ca40fb7c9540df40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
