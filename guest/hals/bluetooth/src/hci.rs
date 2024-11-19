@@ -19,11 +19,9 @@ use android_hardware_bluetooth::aidl::android::hardware::bluetooth::{
 };
 
 use binder::{DeathRecipient, IBinder, Interface, Strong};
-use log::{error, info, trace, warn};
+use log::{debug, error, info, warn};
 use std::fs;
 use std::io::{Read, Write};
-use std::os::fd::AsRawFd;
-use std::os::unix::fs::OpenOptionsExt;
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 
@@ -63,43 +61,11 @@ pub struct BluetoothHci {
 }
 
 /// Configure a file descriptor as raw fd.
-fn make_raw(file: fs::File) -> std::io::Result<fs::File> {
+fn makeraw(file: fs::File) -> std::io::Result<fs::File> {
     use nix::sys::termios::*;
     let mut attrs = tcgetattr(&file)?;
     cfmakeraw(&mut attrs);
     tcsetattr(&file, SetArg::TCSANOW, &attrs)?;
-    Ok(file)
-}
-
-/// Clear all data that might be left in the virtio-console
-/// device from a previous session.
-fn clear(mut file: fs::File) -> std::io::Result<fs::File> {
-    use nix::fcntl::*;
-    let mut flags = OFlag::from_bits_truncate(fcntl(file.as_raw_fd(), FcntlArg::F_GETFL)?);
-
-    // Make the input file nonblocking when checking if any data
-    // is available to read().
-    flags.insert(OFlag::O_NONBLOCK);
-    fcntl(file.as_raw_fd(), FcntlArg::F_SETFL(flags))?;
-
-    // Drain bytes present in the file.
-    let mut data = [0; 4096];
-    loop {
-        match file.read(&mut data) {
-            // The return value 0 indicates that the file was
-            // closed remotely.
-            Ok(0) => panic!("failed to clear the serial device"),
-            Ok(size) if size == data.len() => (),
-            Ok(_) => break,
-            Err(err) if err.kind() == std::io::ErrorKind::WouldBlock => break,
-            Err(err) => return Err(err),
-        }
-    }
-
-    // Restore the input file to blocking.
-    flags.remove(OFlag::O_NONBLOCK);
-    fcntl(file.as_raw_fd(), FcntlArg::F_SETFL(flags))?;
-
     Ok(file)
 }
 
@@ -112,8 +78,7 @@ impl BluetoothHci {
             .write(true)
             .create(false)
             .open(path)
-            .and_then(make_raw)
-            .and_then(clear)
+            .and_then(makeraw)
             .expect("failed to open the serial device");
         let writer = reader.try_clone().expect("failed to clone serial for writing");
 
@@ -156,7 +121,7 @@ impl BluetoothHci {
                 // Read the packet payload bytes.
                 reader.read_exact(&mut data[header_size..packet_size]).unwrap();
 
-                trace!("read packet: {:?}", &data[..packet_size]);
+                debug!("read packet: {:?}", &data[..packet_size]);
 
                 // Forward the packet to the host stack.
                 {

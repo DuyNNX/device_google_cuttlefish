@@ -1,0 +1,4 @@
+service bluetooth_hal_service /apex/com.google.cf.bluetooth/bin/hw/android.hardware.bluetooth-service.cuttlefish
+    class hal
+    user bluetooth
+    group bluetooth

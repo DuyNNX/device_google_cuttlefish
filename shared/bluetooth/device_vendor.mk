@@ -32,7 +32,7 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/bluetooth_with_le_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml
 endif
 
-PRODUCT_PACKAGES += com.google.cf.bt
+PRODUCT_PACKAGES += com.google.cf.bluetooth
 
 else # BOARD_HAVE_BLUETOOTH == true
 

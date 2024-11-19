@@ -22,19 +22,26 @@ rust_binary {
     vendor: true,
     prefer_rlib: true,
     rustlibs: [
-        "android.hardware.bluetooth-V1-rust",
         "libandroid_logger",
-        "libanyhow",
-        "libargh",
+        "liblog_rust",
         "libbinder_rs",
         "libbinder_tokio_rs",
-        "libbytes",
-        "liblibc",
-        "liblog_rust",
-        "libnix",
-        "libpdl_runtime",
-        "libthiserror",
         "libtokio",
+        "liblibc",
+        "libnix",
+        "libclap",
+        "libanyhow",
+        "libthiserror",
+        "libbytes",
+        "libpdl_runtime",
+        "android.hardware.bluetooth-V1-rust",
+        "android.hardware.bluetooth.audio-V4-rust",
+        "android.hardware.audio.effect-V2-rust",
+        "android.hardware.audio.core.sounddose-V2-rust",
+        "android.hardware.audio.common-V3-rust",
+        "android.hardware.audio.core-V2-rust",
+        "android.hardware.common.fmq-V1-rust",
+        "android.media.audio.common.types-V3-rust",
     ],
     proc_macros: [
         "libasync_trait",
@@ -46,8 +53,31 @@ rust_binary {
 }
 
 prebuilt_etc {
-    name: "android.hardware.bluetooth-service.cuttlefish.xml",
-    src: "bluetooth-service.cuttlefish.xml",
+    name: "bluetooth-service-cuttlefish.rc",
+    src: "bluetooth-service-cuttlefish.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "bluetooth-service-cuttlefish.xml",
+    src: "bluetooth-service-cuttlefish.xml",
     sub_dir: "vintf",
     installable: false,
+}
+
+apex {
+    name: "com.google.cf.bluetooth",
+    manifest: "apex_manifest.json",
+    file_contexts: "file_contexts",
+    key: "com.google.cf.apex.key",
+    certificate: ":com.google.cf.apex.certificate",
+    updatable: false,
+    vendor: true,
+
+    binaries: ["android.hardware.bluetooth-service.cuttlefish"],
+    prebuilts: [
+        "bluetooth-service-cuttlefish.rc",
+        "bluetooth-service-cuttlefish.xml",
+        "android.hardware.bluetooth.prebuilt.xml",
+    ],
 }
