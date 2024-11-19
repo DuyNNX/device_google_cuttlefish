@@ -22,6 +22,30 @@
       },
       "revId": "9964cf10bb433065db2134e90ce751b069eaa290",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb643a5f_20783bd1",
+        "filename": "shared/sepolicy/system_ext/private/property_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2024-11-19T09:10:49Z",
+      "side": 1,
+      "message": "`ro.hardware.` and `ro.vendor.` are not for system-side properties so I think yes it\u0027s better to remove the prefix.",
+      "parentUuid": "d13de4f3_a34775eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "9964cf10bb433065db2134e90ce751b069eaa290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
