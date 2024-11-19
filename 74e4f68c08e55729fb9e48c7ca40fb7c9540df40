@@ -1,6 +1,74 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94be0cc4_78fee97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-11-19T07:28:11Z",
+      "side": 1,
+      "message": "LGTM, but please address comments from me and Jorge",
+      "revId": "74e4f68c08e55729fb9e48c7ca40fb7c9540df40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf8dc1b_1116b008",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2024-11-19T07:28:11Z",
+      "side": 1,
+      "message": "I think that L132 is still the better place for this because:\n\n - Reason 1) `init_res` may return false at L117, L119\n - Reason 2) L124 returns error but `isInitialized` isn\u0027t reset.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d32cb144_42964461",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/casimir_control_server/main.cpp",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/casimir_control_server/main.cpp",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "      isInitialized \u003d true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74e4f68c08e55729fb9e48c7ca40fb7c9540df40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d05b1361_4d961960",
