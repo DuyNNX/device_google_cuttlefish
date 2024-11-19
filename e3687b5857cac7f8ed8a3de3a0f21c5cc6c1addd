@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf328716_803ad7c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2024-11-19T23:08:36Z",
+      "side": 1,
+      "message": "Shunkai, please review. This should fix the issues on UDC mixed image testing related to AIDL.",
+      "revId": "e3687b5857cac7f8ed8a3de3a0f21c5cc6c1addd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
