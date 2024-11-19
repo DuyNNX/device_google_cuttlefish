@@ -270,7 +270,6 @@ static const std::vector<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.automotive.computepipe.registry.", 2, 273549907},
     {"android.automotive.computepipe.runner.", 2, 273549907},
     {"android.hardware.automotive.evs.", 2, 274162534},
-    {"android.hardware.security.secretkeeper.", 2, 372223451},
 };
 
 // android.hardware.foo.IFoo -> android.hardware.foo.
