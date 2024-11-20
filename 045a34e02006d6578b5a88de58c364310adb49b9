@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6c4155_553015c9",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-20T03:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "623f3f39_6663f44e",
+      "range": {
+        "startLine": 92,
+        "startChar": 53,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "045a34e02006d6578b5a88de58c364310adb49b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51387c44_f7e14ac1",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-11-16T02:35:31Z",
       "side": 1,
       "message": ", \"Failed to send APDU bytes\"",
+      "range": {
+        "startLine": 128,
+        "startChar": 66,
+        "endLine": 128,
+        "endChar": 67
+      },
+      "revId": "045a34e02006d6578b5a88de58c364310adb49b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab183a1f_440a7210",
+        "filename": "host/commands/casimir_control_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-20T03:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51387c44_f7e14ac1",
       "range": {
         "startLine": 128,
         "startChar": 66,
