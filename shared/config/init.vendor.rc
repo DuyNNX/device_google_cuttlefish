@@ -15,6 +15,7 @@ com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure
     # Enable Trusty VM and KeyMint VM
     setprop ro.hardware.security.trusty_vm.system 1
     setprop ro.hardware.security.keymint.trusty.system 1
+    setprop ro.hardware.security.trusty_vm.test 1
 
 on init
     # ZRAM setup
