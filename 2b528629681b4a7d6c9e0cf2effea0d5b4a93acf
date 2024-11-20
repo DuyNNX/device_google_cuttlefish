@@ -16,6 +16,24 @@
       "message": "relying on getName seems like a hack.\nIf Bluetooth was never started (yet), the name could be null.",
       "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50ca857_e33dd235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-20T23:30:06Z",
+      "side": 1,
+      "message": "It is a hack, but it seems to work for now in the case of disabling bluetooth and rebooting. `getName()` in that case still produces `\"Cuttlefish x86_64 phone\"`.",
+      "parentUuid": "92d8e60c_6595f4b3",
+      "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
