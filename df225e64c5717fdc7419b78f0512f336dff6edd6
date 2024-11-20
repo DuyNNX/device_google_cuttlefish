@@ -56,6 +56,30 @@
       },
       "revId": "df225e64c5717fdc7419b78f0512f336dff6edd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fd89c6_3e5112ff",
+        "filename": "guest/services/trusty_security_vm_launcher/trusty_security_vm_launcher.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-20T10:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e9a7dd_0e097c8a",
+      "range": {
+        "startLine": 2,
+        "startChar": 49,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "df225e64c5717fdc7419b78f0512f336dff6edd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
