@@ -16,6 +16,24 @@
       "message": "I\u0027m sorry but I have no idea why we need to decrease the security VM memory. Over armelle for +2",
       "revId": "3255f14201a0553a8015f9ccc20759fdde5592eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5da9b6_b83e0b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-20T11:04:49Z",
+      "side": 1,
+      "message": "I tested the previous config. Let me confirm that the new config tomorrow first then Armelle can review after it",
+      "parentUuid": "8e0264f9_72634c3f",
+      "revId": "3255f14201a0553a8015f9ccc20759fdde5592eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
