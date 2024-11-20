@@ -52,6 +52,24 @@
       "parentUuid": "f50ca857_e33dd235",
       "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32582160_439959dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-20T23:45:53Z",
+      "side": 1,
+      "message": "This checker always runs on every boot, but I don\u0027t think \"flash \u0026 wipe\" is common in Cuttlefish. In practice for CI we almost always delete the old images and download new images for a true \"first power on\" scenario. In some situations we also can reset already downloaded disk files to the \"first power on\" state, other than the factory reset partition, which I assume doesn\u0027t hold bluetooth state. Fastboot or however flashing works is not involved.\n\nAs far as I know test runners don\u0027t explicitly turn on bluetooth. The only code in Cuttlefish to enable it is [setting `vendor.ser.bt-uart`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/bluetooth/device_vendor.mk;l\u003d25;drc\u003d5f26f6de8d078f05f3b563fa956a771dea773ca0), and Bluetooth seems to be enabled already whenever I launch a fresh device.",
+      "parentUuid": "5f1658e7_561b9782",
+      "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
