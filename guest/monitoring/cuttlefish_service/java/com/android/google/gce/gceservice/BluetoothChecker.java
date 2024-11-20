@@ -55,12 +55,16 @@ public class BluetoothChecker extends JobBase {
             Log.e(LOG_TAG, "No bluetooth adapter found");
             mEnabled.set(new Exception("No bluetooth adapter found"));
         } else {
+            Log.i(LOG_TAG, "Bluetooth state: " + bluetoothAdapter.getState());
             if (bluetoothAdapter.isEnabled()) {
                 Log.i(LOG_TAG, "Bluetooth enabled with name: " + bluetoothAdapter.getName());
                 mEnabled.set(true);
                 return 0;
+            } else if (bluetoothAdapter.getName() == null) {
+                Log.i(LOG_TAG, "Bluetooth adapter is in an error state");
             } else {
                 Log.i(LOG_TAG, "Bluetooth disabled with name: " + bluetoothAdapter.getName());
+                mEnabled.set(false);
             }
         }
         return BLUETOOTH_RETRY_TIMEOUT_SECONDS;
