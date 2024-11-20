@@ -16,6 +16,23 @@
       "message": "Hi Armelle, PTAL",
       "revId": "df225e64c5717fdc7419b78f0512f336dff6edd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205c38c8_5637fa96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-20T10:26:25Z",
+      "side": 1,
+      "message": "Hi Jaewan, could you please also take a look?",
+      "revId": "df225e64c5717fdc7419b78f0512f336dff6edd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
