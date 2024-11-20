@@ -34,6 +34,24 @@
       "parentUuid": "92d8e60c_6595f4b3",
       "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1658e7_561b9782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2024-11-20T23:34:14Z",
+      "side": 1,
+      "message": "Can this checker be run on a first boot after flash \u0026 wipe ?\n\nIf yes, you have a race condition that can happen.\n\nBut if the flow is always to first turn on bluetooth, then reboot, you will be fine (for now)",
+      "parentUuid": "f50ca857_e33dd235",
+      "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
