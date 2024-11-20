@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d8e60c_6595f4b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2024-11-20T23:27:32Z",
+      "side": 1,
+      "message": "relying on getName seems like a hack.\nIf Bluetooth was never started (yet), the name could be null.",
+      "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
