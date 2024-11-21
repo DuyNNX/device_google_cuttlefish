@@ -52,6 +52,24 @@
       "parentUuid": "bc5da9b6_b83e0b46",
       "revId": "3255f14201a0553a8015f9ccc20759fdde5592eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c92caa_7d716a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-21T09:28:41Z",
+      "side": 1,
+      "message": "Let\u0027s set it to 16 MiB. With 16 MiB, the VM can be booted up and run test stably. Below this value, sometimes the VM cannot get booted up.\n\n@armellel@google.com",
+      "parentUuid": "475361b2_7bc1b148",
+      "revId": "3255f14201a0553a8015f9ccc20759fdde5592eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
