@@ -33,6 +33,24 @@
       "message": "I don\u0027t think I can submit it myself, because it is literally my very first patch as an independent open source contributor.",
       "revId": "b18a0e44c45a53dd0bf1e75d23498c302cf8f3bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bea3c8_7dd4ff84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2024-11-21T16:10:39Z",
+      "side": 1,
+      "message": "Thanks for the contribution. \n\nThe change is now submittable after running the presubmit tests. Let me know if the `SUBMIT` button is now enabled to you as well, otherwise I\u0027ll submit the change.",
+      "parentUuid": "f25c1e86_a5167d1b",
+      "revId": "b18a0e44c45a53dd0bf1e75d23498c302cf8f3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
