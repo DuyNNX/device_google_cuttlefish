@@ -51,6 +51,24 @@
       "parentUuid": "f25c1e86_a5167d1b",
       "revId": "b18a0e44c45a53dd0bf1e75d23498c302cf8f3bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2a195a_09f1728f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3609909
+      },
+      "writtenOn": "2024-11-21T17:36:26Z",
+      "side": 1,
+      "message": "I do have the button now, but it\u0027s grayed out with \"Insufficient permission […]\" tooltip hint. So I\u0027d be glad if you could help me submit it.",
+      "parentUuid": "53bea3c8_7dd4ff84",
+      "revId": "b18a0e44c45a53dd0bf1e75d23498c302cf8f3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
