@@ -70,6 +70,24 @@
       "parentUuid": "5f1658e7_561b9782",
       "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333163d8_bda5064e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2024-11-21T00:28:55Z",
+      "side": 1,
+      "message": "You are right the test runner doesn\u0027t need to ask to turn on bluetooth in order for it to be turned on because having bt off need to be explicitly specified.\nFYI this can be done because for boot:\n* Bluetooth is disallowed for the user (a corp account that specify this rule)\n* if the packageManager indicate we are in \"safemode\". \n* if the config has been explicitly set to OFF.\n\n\"flash \u0026 wipe\" is the same to me as a true \"first power on\".\nAnd that make me a bit afraid of a race condition as we need Bluetooth to finish booting (not entire ON, but at least after bound to the bluetooth service an attempting to reach BLE_ON state) before knowing the name. Until then, getName will return null. (This end up being the ro.product.model property when this was never set, so it technically don\u0027t need bluetooth to be on for that, but this optimization is not planned)\n\nI don\u0027t know the timing between the device boot and this checker being run. And since you tested it and you indicate it works that\u0027s already a very good point, but I think you should check the timing to see if both event are happening too close to each other and if this detection can be flaky. (I don\u0027t know what other event this will wait on prior to check the name).\n\nLogs for the name are tagged with `BluetoothSystemServer` and either `storeNameAndAddress` or `storeName` depending of the set of flag you are testing.\n\nFYI `getNameAndAddressAsCallback` | `removeOneTimeGetNameAndAddress` are two bluetooth flags that may impact this workflow and that are in process of being released (25Q1, already in nextfood, but not in Bluetooth prebuilt yet)",
+      "parentUuid": "32582160_439959dd",
+      "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
