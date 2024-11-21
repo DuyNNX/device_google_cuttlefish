@@ -16,6 +16,23 @@
       "message": "Adding some of the suggested code owners",
       "revId": "b18a0e44c45a53dd0bf1e75d23498c302cf8f3bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25c1e86_a5167d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3609909
+      },
+      "writtenOn": "2024-11-21T12:38:38Z",
+      "side": 1,
+      "message": "I don\u0027t think I can submit it myself, because it is literally my very first patch as an independent open source contributor.",
+      "revId": "b18a0e44c45a53dd0bf1e75d23498c302cf8f3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
