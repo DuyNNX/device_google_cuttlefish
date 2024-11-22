@@ -249,6 +249,8 @@ static const std::set<std::string> kAlwaysMissingAidl = {
      * Context: (b/130076572, g/android-idl-discuss/c/0SaiY0p-vJw/)
      */
     "android.hardware.usb.gadget",
+    // Not accessible from host
+    "android.hardware.security.see.storage",
 };
 
 /*
