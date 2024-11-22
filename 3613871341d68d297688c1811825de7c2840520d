@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720beff6_fce258a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-22T23:30:20Z",
+      "side": 1,
+      "message": "Thank you for the catch! Misunderstood that the statement was the thing actually running the test suite/method. Moved after the unlock.",
+      "parentUuid": "4444cfa5_e65ddf0e",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "3613871341d68d297688c1811825de7c2840520d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653c2db2_6880f3f0",
@@ -91,6 +115,30 @@
           ]
         }
       ],
+      "revId": "3613871341d68d297688c1811825de7c2840520d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2a493c_712c018a",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-22T23:30:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "653c2db2_6880f3f0",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 79
+      },
       "revId": "3613871341d68d297688c1811825de7c2840520d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
