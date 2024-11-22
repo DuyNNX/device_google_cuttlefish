@@ -90,6 +90,30 @@
       ],
       "revId": "fc4797debbfd3eb51785cb3fec5068eb18a31c75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cce454_ca9dbe6c",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-22T00:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c712a7_5c0af8b0",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "revId": "fc4797debbfd3eb51785cb3fec5068eb18a31c75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
