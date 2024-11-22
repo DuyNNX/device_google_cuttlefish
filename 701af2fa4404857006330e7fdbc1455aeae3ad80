@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40640c98_196bbfdc",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-22T12:40:48Z",
+      "side": 1,
+      "message": "We probably should also drop this to be consistent with the recommended selinux naming convention like aosp/3364956. Otherwise, we might need to rename them again when adding sepolicies for them",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "701af2fa4404857006330e7fdbc1455aeae3ad80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
