@@ -111,6 +111,30 @@
       },
       "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d670eb_e9cf2088",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/BluetoothChecker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-22T01:13:35Z",
+      "side": 1,
+      "message": "Good point, could produce a `NullPointerException` otherwise. Fixed.",
+      "parentUuid": "22ff885a_47abaa12",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 74
+      },
+      "revId": "2b528629681b4a7d6c9e0cf2effea0d5b4a93acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
