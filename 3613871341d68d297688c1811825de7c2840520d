@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653c2db2_6880f3f0",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-22T20:55:18Z",
+      "side": 1,
+      "message": "If it\u0027s only ever going to be in this test an `@After` method would be equivalent and shorter, but a `@Rule` makes sense if it\u0027s shared between multiple test files.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c254357_257ad324",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\n    @After\n    public void tearDown() throws Exception {\n        getDevice().unlockDevice();\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3613871341d68d297688c1811825de7c2840520d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
