@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c712a7_5c0af8b0",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-22T00:15:23Z",
+      "side": 1,
+      "message": "Could this be implemented as\n\n```\nboolean succeeded() { return failureImage \u003d\u003d null; }\n```\n\nIt looks like every caller of `create` passes either `(true, null)` or `(false, non-null)`.",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "053c1309_306e3c30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "        static WaitForColorsResult create(@Nullable BufferedImage image) {\n            return new AutoValue_CuttlefishVulkanSnapshotTests_WaitForColorsResult(image);\n"
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "        boolean succeeded() { return failureImage() \u003d\u003d null; }\n"
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "                return WaitForColorsResult.create(null);\n"
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "        return WaitForColorsResult.create(screenshot);\n"
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "            saveScreenshotToTestResults(\"before_snapshot_restore_screenshot\",\n                beforeSnapshotResult.failureImage());\n"
+            },
+            {
+              "path": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "            saveScreenshotToTestResults(\"after_snapshot_restore_screenshot\",\n                afterSnapshotRestoreResult.failureImage());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fc4797debbfd3eb51785cb3fec5068eb18a31c75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
