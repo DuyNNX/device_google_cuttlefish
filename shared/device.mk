@@ -600,3 +600,8 @@ PRODUCT_CHECK_VENDOR_SEAPP_VIOLATIONS := true
 PRODUCT_CHECK_DEV_TYPE_VIOLATIONS := true
 
 TARGET_BOARD_FASTBOOT_INFO_FILE = device/google/cuttlefish/shared/fastboot-info.txt
+
+# drm_hwcomposer configuration
+# The virtio gpu module sends frames to the host as fast as possible and
+# does not emulate "real display timing".
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.hwc.drm.present_fence_not_reliable=true
