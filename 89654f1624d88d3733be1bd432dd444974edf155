@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3859b130_7cd6e93e",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-25T23:35:01Z",
+      "side": 1,
+      "message": "If `*\u003d 16` is the more readable version, can this whole line just be `log_at *\u003d 16`? I would hope an optimizing compiler can figure out the left shift by now at this point.",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dffc8e95_468afbfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/server.cpp",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "    log_at *\u003d 16;\n"
+            },
+            {
+              "path": "host/libs/audio_connector/server.cpp",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "    log_at *\u003d 16;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89654f1624d88d3733be1bd432dd444974edf155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0148c895_b93d9a2f",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-25T23:35:01Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 354,
+        "endChar": 26
+      },
+      "revId": "89654f1624d88d3733be1bd432dd444974edf155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
