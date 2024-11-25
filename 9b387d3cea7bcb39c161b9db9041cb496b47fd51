@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f0eba0_93f4f6b9",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-11-25T20:34:36Z",
+      "side": 1,
+      "message": "Can you move this into kKnownMissingAidl with the bug number `379940224` like:\n\n```\n{\"android.hardware.security.see.storage.\", 1, 379940224},\n```\n\n(don\u0027t forget the `.` at the end of the string!).\n\nYou\u0027ll have to rebase because of https://r.android.com/3366074 if you add it to the end of the vector.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "9b387d3cea7bcb39c161b9db9041cb496b47fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
