@@ -115,7 +115,10 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.sys.zram_enabled=1 \
     ro.hardware.keystore_desede=true \
     ro.incremental.enable=1 \
-    debug.c2.use_dmabufheaps=1
+    debug.c2.use_dmabufheaps=1 \
+    mmd.zram.enabled=true \
+    mmd.zram.writeback.enabled=true \
+    mmd.zram.recompression.enabled=true
 
 # Below is a list of properties we probably should get rid of.
 PRODUCT_VENDOR_PROPERTIES += \
