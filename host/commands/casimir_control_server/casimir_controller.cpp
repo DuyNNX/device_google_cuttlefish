@@ -181,7 +181,7 @@ Result<std::shared_ptr<std::vector<uint8_t>>> CasimirController::ReadExact(
         .events = EPOLLIN,
         .revents = 0,
     };
-    int res = sock_.Poll(&poll_fd, 1, timeout.count());
+    int res = sock_.Poll(&poll_fd, 10, timeout.count());
     CF_EXPECT_GE(res, 0, "Failed to poll on the casimir socket");
     CF_EXPECT_EQ(poll_fd.revents, EPOLLIN,
                  "Unexpected poll result for reading");
