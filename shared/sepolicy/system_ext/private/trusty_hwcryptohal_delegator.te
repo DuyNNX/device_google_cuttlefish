@@ -1,0 +1,16 @@
+is_flag_enabled(RELEASE_AVF_ENABLE_EARLY_VM, `
+    type trusty_hwcryptohal_service, domain, coredomain;
+    type trusty_hwcryptohal_service_exec, system_file_type, exec_type, file_type;
+
+    init_daemon_domain(trusty_hwcryptohal_service)
+    domain_auto_trans(init, trusty_hwcryptohal_service_exec, trusty_hwcryptohal_service)
+
+    binder_use(trusty_hwcryptohal_service)
+
+    starting_at_board_api(202504, `
+    typeattribute trusty_hwcryptohal_service unconstrained_vsock_violators;
+    ')
+
+    allow trusty_hwcryptohal_service self:vsock_socket { connect create read setopt write };
+    add_service(trusty_hwcryptohal_service, hwcryptohal_service)
+')
