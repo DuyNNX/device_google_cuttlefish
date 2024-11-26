@@ -188,6 +188,7 @@ cvd_host_tools = [
     "unpack_bootimg",
     "vhal_proxy_server",
     "vhost_device_vsock",
+    "cf_vhost_user_input",
     "vulkan.pastel",
     "webRTC",
     "webrtc_operator",

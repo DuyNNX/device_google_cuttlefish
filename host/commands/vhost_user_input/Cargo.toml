@@ -1,0 +1,19 @@
+[package]
+name = "vhost_user_input"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4.5.21", features = ["derive"] }
+env_logger = "0.11.5"
+log = "0.4.22"
+serde = { version = "1.0.195", features = ["serde_derive"] }
+serde_json = "1.0.94"
+thiserror = "2.0.6"
+vhost = "0.13.0"
+vhost-user-backend = "0.17.0"
+virtio-bindings = "0.2.4"
+virtio-queue = "0.14.0"
+vm-memory = "0.16.1"
+vmm-sys-util = "0.12.1"
+zerocopy = { version = "0.8.13", features = ["derive"] }
