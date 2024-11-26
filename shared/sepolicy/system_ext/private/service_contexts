@@ -1,1 +1,2 @@
 android.media.audio.IHalAdapterVendorExtension/default u:object_r:audio_vendor_parameter_parser_service:s0
+android.hardware.security.see.hwcrypto.IHwCryptoKey/default u:object_r:hwcryptohal_service:s0
