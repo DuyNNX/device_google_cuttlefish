@@ -16,6 +16,24 @@
       "message": "Note to self: verify that this passes both presubmits here and [in combination with the `update-kernel-prebuilts-20241118\n` topic](https://android-build.corp.google.com/abtd/run/L48800030008002915/)",
       "revId": "5b0dd41ff4afd539e40d620e25d1cab25d8f8969",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bafcf62_777d60d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-11-26T14:14:13Z",
+      "side": 1,
+      "message": "Build and boot test pass with the topic patched in. Now, just the presubmits...",
+      "parentUuid": "78c66394_0ef7f8bc",
+      "revId": "5b0dd41ff4afd539e40d620e25d1cab25d8f8969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
