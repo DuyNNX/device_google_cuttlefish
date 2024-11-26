@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a449b85_c93a2b2b",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-26T00:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3859b130_7cd6e93e",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "revId": "89654f1624d88d3733be1bd432dd444974edf155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0148c895_b93d9a2f",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-11-25T23:35:01Z",
       "side": 1,
       "message": "Same comment as above.",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 354,
+        "endChar": 26
+      },
+      "revId": "89654f1624d88d3733be1bd432dd444974edf155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324a2110_c5421bbc",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-26T00:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0148c895_b93d9a2f",
       "range": {
         "startLine": 354,
         "startChar": 4,
