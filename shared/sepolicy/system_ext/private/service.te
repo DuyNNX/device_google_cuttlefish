@@ -1,1 +1,2 @@
 type audio_vendor_parameter_parser_service, service_manager_type;
+type hwcryptohal_service, service_manager_type;
