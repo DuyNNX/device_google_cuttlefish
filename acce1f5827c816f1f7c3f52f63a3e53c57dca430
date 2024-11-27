@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce0f5b4_79dc9438",
+        "filename": "shared/sepolicy/system_ext/private/service_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-27T09:08:45Z",
+      "side": 1,
+      "message": "nit: leave a newline at the end of file?",
+      "range": {
+        "startLine": 2,
+        "startChar": 92,
+        "endLine": 2,
+        "endChar": 93
+      },
+      "revId": "acce1f5827c816f1f7c3f52f63a3e53c57dca430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da44385_5be48d05",
+        "filename": "shared/sepolicy/system_ext/private/trusty_hwcryptohal_delegator.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-11-27T09:08:45Z",
+      "side": 1,
+      "message": "Use add_service[1] here?\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/public/te_macros;l\u003d732;drc\u003d041b53e969cd3dd11aca96c3f0851fd988a59e1e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "acce1f5827c816f1f7c3f52f63a3e53c57dca430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
