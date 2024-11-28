@@ -1,0 +1,296 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd35e01_b54b23a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "nit: \"polymorphic\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5da6c7_add8cfb1",
+        "filename": "host/libs/input_connector/event_buffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "Maybe call this `typed_data`? Otherwise the only thing separating it from the superclass `data()` is whether the function is `const`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7a4f8b6_a2694d55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/event_buffer.cpp",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  T* typed_data() { return buffer_.data(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55167bb4_9ace91f4",
+        "filename": "host/libs/input_connector/event_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "nit: please `clang-format` new files",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59fa2af_2b681860",
+        "filename": "host/libs/input_connector/event_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "By the [style guide](https://google.github.io/styleguide/cppguide.html#Structs_vs._Classes), this should be a `class`.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34e0a070_9b1ee911",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/event_buffer.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "class EventBuffer {\n public:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52a3625_c517d10d",
+        "filename": "host/libs/input_connector/input_connector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "nit: by the [style guide](https://google.github.io/styleguide/cppguide.html#Implicit_Conversions), single-argument constructors should be `explicit`.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c9aec1a0_79d1b357",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/input_connector.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  explicit InputConnectorBuilder(InputEventType type);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcec458_6b1f7fbb",
+        "filename": "host/libs/input_connector/input_devices.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "`WriteEvents` returns a `Result`, but failing results are not handled here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22d45600_13f62ad4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/input_devices.cpp",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  CF_EXPECT(WriteEvents(std::move(buffer)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3647bb6e_1e6b6313",
+        "filename": "host/libs/input_connector/input_devices.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "nit:\n```\nCF_EXPECT(...);\nreturn {};\n```\nto make sure this function appears in the stack trace.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61b8fd6b_d25004f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/input_devices.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    CF_EXPECT(conn().WriteEvents(buffer-\u003edata(), buffer-\u003esize()));\n    return {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93341c21_b363a7ed",
+        "filename": "host/libs/input_connector/input_devices.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-11-28T00:47:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to consume `buffer`, so it could accept a `const EventBuffer\u0026`",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6c0eef0_74ef29fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/input_connector/input_devices.h",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  Result\u003cvoid\u003e WriteEvents(const EventBuffer\u0026 buffer) {\n    return conn().WriteEvents(buffer.data(), buffer.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
