@@ -22,6 +22,30 @@
       },
       "revId": "347933a89539aa5e6fd287eda5e89cb37477d383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38591e2d_abaa2b8d",
+        "filename": "guest/hals/nfc/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-11-28T04:52:08Z",
+      "side": 1,
+      "message": "Filed b/381337280 and added a comment to prevent the lines are wrongly sorted out.",
+      "parentUuid": "deaf0354_cb8dd84d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "347933a89539aa5e6fd287eda5e89cb37477d383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
