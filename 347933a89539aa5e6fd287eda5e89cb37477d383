@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaf0354_cb8dd84d",
+        "filename": "guest/hals/nfc/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-11-28T03:57:58Z",
+      "side": 1,
+      "message": "This part caused a failure \"main source file must be the first in srcs\". I think this is a bug in bpfmt.\nLet me revert this part manually.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "347933a89539aa5e6fd287eda5e89cb37477d383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
