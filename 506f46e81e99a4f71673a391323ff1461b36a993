@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87b8245_ca38e786",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd35e01_b54b23a2",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c5da6c7_add8cfb1",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1dca45d_175eaf57",
+        "filename": "host/libs/input_connector/event_buffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Deleted it since it\u0027s not used",
+      "parentUuid": "0c5da6c7_add8cfb1",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55167bb4_9ace91f4",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-11-28T00:47:12Z",
       "side": 1,
       "message": "nit: please `clang-format` new files",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf898a5_a82b38a4",
+        "filename": "host/libs/input_connector/event_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55167bb4_9ace91f4",
       "range": {
         "startLine": 0,
         "startChar": 0,
@@ -129,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ea829_ce887162",
+        "filename": "host/libs/input_connector/event_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e59fa2af_2b681860",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52a3625_c517d10d",
@@ -166,6 +262,30 @@
           ]
         }
       ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1510ba_53b96671",
+        "filename": "host/libs/input_connector/input_connector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52a3625_c517d10d",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 45
+      },
       "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -211,6 +331,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44da03d8_4a7bed2e",
+        "filename": "host/libs/input_connector/input_devices.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcec458_6b1f7fbb",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3647bb6e_1e6b6313",
@@ -252,6 +396,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40309d2b_da132620",
+        "filename": "host/libs/input_connector/input_devices.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3647bb6e_1e6b6313",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93341c21_b363a7ed",
@@ -289,6 +457,30 @@
           ]
         }
       ],
+      "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c347686_36076cf5",
+        "filename": "host/libs/input_connector/input_devices.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-11-29T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93341c21_b363a7ed",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
       "revId": "506f46e81e99a4f71673a391323ff1461b36a993",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
