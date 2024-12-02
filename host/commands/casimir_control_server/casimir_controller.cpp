@@ -27,6 +27,7 @@ using namespace std::literals::chrono_literals;
 using pdl::packet::slice;
 
 Result<void> CasimirController::Mute() {
+  LOG(INFO) >> "CasimirController::Mute()";
   if (!sock_->IsOpen()) {
     return {};
   }
