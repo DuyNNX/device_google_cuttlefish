@@ -159,7 +159,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     }
     // Step 2: Poll
     sender_id->set_sender_id(CF_EXPECT(
-        device_->Poll(), "Failed to poll and select NFC-A and ISO-DEP"));
+        device_->Poll(), "Failed to poll and select NFC-A and ISO-DEP") + 1);
     return {};
   }
 
@@ -181,7 +181,7 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
 
     int16_t id;
     if (request->has_sender_id()) {
-      id = request->sender_id();
+      id = request->sender_id() - 1;
     } else {
       // Step 2: Poll
       SenderId sender_id;
