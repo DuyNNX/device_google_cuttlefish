@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8808568_5647a04f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2024-12-02T18:02:14Z",
+      "side": 1,
+      "message": "Hi @adelva@google.com, can I get an owners approval for this change? Thanks!",
+      "revId": "43cb82bcaa5a7d61ec0ec05466975a7090b919f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
