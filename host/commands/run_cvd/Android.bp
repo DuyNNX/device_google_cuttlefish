@@ -52,6 +52,7 @@ cc_binary_host {
         "server_loop_impl.cpp",
         "server_loop_impl_record.cpp",
         "server_loop_impl_snapshot.cpp",
+        "server_loop_impl_snapshot_display.cpp",
         "validate.cpp",
     ],
     shared_libs: [
@@ -60,6 +61,8 @@ cc_binary_host {
         "libcuttlefish_kernel_log_monitor_utils",
         "libcuttlefish_run_cvd_proto",
         "libcuttlefish_utils",
+        "libcuttlefish_webrtc_command_channel",
+        "libcuttlefish_webrtc_commands_proto",
         "libext2_blkid",
         "libfruit",
         "libgrpc++_unsecure",

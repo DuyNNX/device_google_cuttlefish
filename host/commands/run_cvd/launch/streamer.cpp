@@ -258,8 +258,8 @@ class WebRtcServer : public virtual CommandSource,
       commands.emplace_back(std::move(sig_proxy));
     }
 
-    auto stopper = [webrtc_recorder = webrtc_recorder_]() {
-      webrtc_recorder.SendStopRecordingCommand();
+    auto stopper = [webrtc_recorder = webrtc_recorder_]() mutable {
+      (void)webrtc_recorder.SendStopRecordingCommand();
       return StopperResult::kStopFailure;
     };
 

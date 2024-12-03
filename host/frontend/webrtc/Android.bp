@@ -17,6 +17,53 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
+cc_library {
+    name: "libcuttlefish_webrtc_commands_proto",
+    host_supported: true,
+    proto: {
+        export_proto_headers: true,
+        type: "full",
+    },
+    srcs: [
+        "webrtc_commands.proto",
+    ],
+    target: {
+        darwin: {
+            enabled: true,
+        },
+    },
+    defaults: [
+        "cuttlefish_host",
+        "cvd_cc_defaults",
+    ],
+}
+
+cc_library {
+    name: "libcuttlefish_webrtc_command_channel",
+    srcs: [
+        "webrtc_command_channel.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libprotobuf-cpp-full",
+    ],
+    static_libs: [
+        "libcuttlefish_fs",
+        "libcuttlefish_transport",
+        "libcuttlefish_utils",
+        "libcuttlefish_webrtc_commands_proto",
+    ],
+    target: {
+        darwin: {
+            enabled: true,
+        },
+    },
+    defaults: [
+        "cuttlefish_host",
+        "cvd_cc_defaults",
+    ],
+}
+
 cc_binary_host {
     name: "webRTC",
     srcs: [
@@ -34,6 +81,7 @@ cc_binary_host {
         "main.cpp",
         "sensors_handler.cpp",
         "sensors_simulator.cpp",
+        "snapshot_handler.cpp",
     ],
     cflags: [
         // libwebrtc headers need this
@@ -62,6 +110,8 @@ cc_binary_host {
         "libcuttlefish_security",
         "libcuttlefish_utils",
         "libcuttlefish_wayland_server",
+        "libcuttlefish_webrtc_command_channel",
+        "libcuttlefish_webrtc_commands_proto",
         "libcuttlefish_webrtc_common",
         "libcuttlefish_webrtc_device",
         "libcvd_gnss_grpc_proxy",
@@ -79,6 +129,8 @@ cc_binary_host {
         "libwayland_crosvm_gpu_display_extension_server_protocols",
         "libwayland_extension_server_protocols",
         "libwayland_server",
+        "libwebp-decode",
+        "libwebp-encode",
         "libwebrtc",
         "libwebsockets",
         "libyuv",
