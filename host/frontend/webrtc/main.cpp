@@ -35,6 +35,7 @@
 #include "host/frontend/webrtc/libdevice/local_recorder.h"
 #include "host/frontend/webrtc/libdevice/streamer.h"
 #include "host/frontend/webrtc/libdevice/video_sink.h"
+#include "host/frontend/webrtc/snapshot_handler.h"
 #include "host/libs/audio_connector/server.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/logging.h"
@@ -43,6 +44,7 @@
 #include "host/libs/confui/host_server.h"
 #include "host/libs/input_connector/socket_input_connector.h"
 #include "host/libs/screen_connector/screen_connector.h"
+#include "webrtc_commands.pb.h"
 
 DEFINE_bool(multitouch, true,
             "Whether to send multi-touch or single-touch events");
@@ -262,12 +264,14 @@ int main(int argc, char** argv) {
 
   RecordingManager recording_manager;
 
+  auto snapshot_handler = std::make_shared<cuttlefish::SnapshotHandler>();
+
   auto streamer =
       Streamer::Create(streamer_config, recording_manager, observer_factory);
   CHECK(streamer) << "Could not create streamer";
 
-  auto display_handler =
-      std::make_shared<DisplayHandler>(*streamer, screen_connector);
+  auto display_handler = std::make_shared<DisplayHandler>(
+      *streamer, snapshot_handler, screen_connector);
 
   if (instance.camera_server_port()) {
     auto camera_controller = streamer->AddCamera(instance.camera_server_port(),
@@ -391,23 +395,77 @@ int main(int argc, char** argv) {
       new CfOperatorObserver());
   streamer->Register(operator_observer);
 
-  std::thread control_thread([control_socket, &recording_manager]() {
-    std::string message = "_";
-    int read_ret;
-    while ((read_ret = cuttlefish::ReadExact(control_socket, &message)) > 0) {
-      LOG(VERBOSE) << "received control message: " << message;
-      if (message[0] == 'T') {
+  std::thread control_thread([control_socket, &recording_manager,
+                              snapshot_handler]() {
+    while (control_socket->IsOpen()) {
+      auto request_result = RecvSizedMessage(control_socket);
+      if (!request_result.ok()) {
+        LOG(ERROR) << "Failed to recv webrtc command request.";
+        break;
+      }
+      auto request_opt = std::move(request_result.value());
+      if (!request_opt) {
+        LOG(ERROR) << "Webrtc control socket closed?";
+        continue;
+      }
+      const std::string request_str = std::move(request_opt.value());
+
+      cuttlefish::webrtc::WebrtcCommandRequest request;
+      if (!request.ParseFromString(request_str)) {
+        LOG(FATAL) << "Failed to deserialize webrtc command request.";
+      }
+
+      cuttlefish::webrtc::WebrtcCommandResponse response;
+      if (request.has_start_recording_request()) {
         LOG(INFO) << "Received command to start recording in main.cpp.";
         recording_manager.Start();
-      } else if (message[0] == 'C') {
+        response.mutable_start_recording_response();
+      } else if (request.has_stop_recording_request()) {
         LOG(INFO) << "Received command to stop recording in main.cpp.";
         recording_manager.Stop();
+        response.mutable_stop_recording_response();
+      } else if (request.has_snapshot_display_request()) {
+        const auto& snapshot_request = request.snapshot_display_request();
+        LOG(INFO) << "Received command to snapshot display "
+                  << snapshot_request.display_number() << "in main.cpp.";
+
+        auto snapshot_result =
+            snapshot_handler->Snapshot(snapshot_request.display_number(),
+                                       snapshot_request.snapshot_path());
+
+        auto* snapshot_response = response.mutable_snapshot_display_response();
+        if (snapshot_result.ok()) {
+          LOG(INFO) << "Succesful snapshot for display "
+                    << snapshot_request.display_number() << " to "
+                    << snapshot_request.snapshot_path();
+          snapshot_response->set_success(true);
+        } else {
+          LOG(ERROR) << "Failed to snapshot display "
+                     << snapshot_request.display_number() << " to "
+                     << snapshot_request.snapshot_path() << ":"
+                     << snapshot_result.error().Message();
+          snapshot_response->set_success(false);
+          snapshot_response->set_error(snapshot_result.error().Message());
+        }
+      } else {
+        LOG(FATAL) << "Unhandled request: " << request.DebugString();
       }
-      // Send feedback an indication of command received.
-      CHECK(cuttlefish::WriteAll(control_socket, "Y") == 1) << "Failed to send response: "
-                                                            << control_socket->StrError();
+
+      std::string response_str;
+      if (!response.SerializeToString(&response_str)) {
+        LOG(FATAL) << "Failed to serialize webrtc command response.";
+      }
+
+      auto send_response_result =
+          SendSizedMessage(control_socket, response_str);
+      if (!send_response_result.ok()) {
+        LOG(ERROR) << "Failed to send webrtc command response.";
+        break;
+      }
+
+      LOG(ERROR) << "jasonjason sent response sucessfully?";
     }
-    LOG(DEBUG) << "control socket closed";
+    LOG(DEBUG) << "Webrtc control thread exiting.";
   });
 
   if (audio_handler) {

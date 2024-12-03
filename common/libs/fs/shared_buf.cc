@@ -128,4 +128,36 @@ std::string RecvAll(SharedFD sock, const size_t count) {
   return {data.get(), count};
 }
 
+Result<void> SendSizedMessage(SharedFD fd, std::string_view msg) {
+  const size_t msg_length = msg.length();
+
+  ssize_t bytes_written = WriteAllBinary(fd, &msg_length);
+  CF_EXPECT_GT(bytes_written, 0, "Failed to send sized message length.");
+
+  bytes_written = WriteAll(fd, msg);
+  CF_EXPECT_GT(bytes_written, 0, "Failed to send sized message.");
+  return {};
+}
+
+Result<std::optional<std::string>> RecvSizedMessage(SharedFD fd) {
+  size_t msg_length = 0;
+  ssize_t bytes_read = ReadExactBinary(fd, &msg_length);
+  CF_EXPECTF(bytes_read >= 0, "Failed to recv sized message length: '{}'",
+             fd->StrError());
+  if (bytes_read == 0) {
+    return std::nullopt;
+  }
+
+  std::string msg(msg_length, ' ');
+  bytes_read = ReadExact(fd, &msg);
+  CF_EXPECTF(bytes_read >= 0, "Failed to recv sized message: '{}'",
+             fd->StrError());
+  if (bytes_read == 0) {
+    return std::nullopt;
+  }
+  CF_EXPECT_EQ(bytes_read, msg_length,
+               "Bytes read does not match sized message length.");
+  return msg;
+}
+
 } // namespace cuttlefish

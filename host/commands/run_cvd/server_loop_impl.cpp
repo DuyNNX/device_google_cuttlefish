@@ -188,6 +188,12 @@ Result<void> ServerLoopImpl::HandleExtended(
       CF_EXPECT(HandleStopScreenRecording());
       return {};
     }
+    case ActionsCase::kSnapshotDisplay: {
+      LOG(DEBUG) << "Run_cvd received snapshot display request.";
+      const auto& request = action_info.extended_action.snapshot_display();
+      CF_EXPECT(HandleSnapshotDisplay(request));
+      return {};
+    }
     default:
       return CF_ERR("Unsupported ExtendedLauncherAction");
   }
