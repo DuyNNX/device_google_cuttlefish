@@ -249,6 +249,9 @@ static const std::set<std::string> kAlwaysMissingAidl = {
      * Context: (b/130076572, g/android-idl-discuss/c/0SaiY0p-vJw/)
      */
     "android.hardware.usb.gadget",
+    // Currently this HAL only implements a feature for protected VMs, and the
+    // reference implementation of this HAL only works with pKVM hypervisor.
+    "android.virtualization.vm_vendor_exts.vendor_capabilities_service",
 };
 
 /*
