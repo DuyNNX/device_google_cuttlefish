@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/result.h"
 
 namespace cuttlefish {
 
@@ -177,5 +178,25 @@ bool SendAll(SharedFD sock, std::string_view msg);
  * If a Recv error is encountered, returns the empty string
  */
 std::string RecvAll(SharedFD sock, const size_t count);
+
+/**
+ * Sends the size and then contents of msg through sock.
+ *
+ * On successful Send, returns an ok Result
+ *
+ * If a Send error is encountered, returns an unexpected Result. Some data may
+ * have already been written to 'sock' at that point.
+ */
+Result<void> SendSizedMessage(SharedFD sock, std::string_view msg);
+
+/**
+ * Receives a std::string sent via SendSizedMessage() from sock, checking for
+ * socket error conditions
+ *
+ * On successful Recv, returns a string containing the received data
+ *
+ * If a Recv error is encountered, returns an unexpected Result
+ */
+Result<std::optional<std::string>> RecvSizedMessage(SharedFD sock);
 
 } // namespace cuttlefish
