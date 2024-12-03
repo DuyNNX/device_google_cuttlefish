@@ -75,6 +75,7 @@ class ServerLoopImpl : public ServerLoop,
   Result<void> HandleSnapshotTake(const run_cvd::SnapshotTake& snapshot_take);
   Result<void> HandleStartScreenRecording();
   Result<void> HandleStopScreenRecording();
+  Result<void> HandleSnapshotDisplay(const run_cvd::SnapshotDisplay& request);
 
   void HandleActionWithNoData(const LauncherAction action,
                               const SharedFD& client,

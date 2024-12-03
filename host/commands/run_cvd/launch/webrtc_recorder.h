@@ -21,6 +21,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/config/feature.h"
+#include "webrtc_commands.pb.h"
 
 namespace cuttlefish {
 
@@ -33,6 +34,8 @@ class WebRtcRecorder : public SetupFeature {
   SharedFD GetClientSocket() const;
   Result<void> SendStartRecordingCommand() const;
   Result<void> SendStopRecordingCommand() const;
+  Result<void> SendSnapshotDisplayCommand(
+      int display_number, const std::string& snapshot_path) const;
 
  protected:
   SharedFD client_socket_;
@@ -41,7 +44,8 @@ class WebRtcRecorder : public SetupFeature {
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
 
-  Result<void> SendCommandAndVerifyResponse(std::string message) const;
+  Result<webrtc::WebrtcCommandResponse> SendCommandAndGetResponse(
+      const webrtc::WebrtcCommandRequest& request) const;
 };
 
 fruit::Component<WebRtcRecorder> WebRtcRecorderComponent();
