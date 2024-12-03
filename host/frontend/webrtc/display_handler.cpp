@@ -27,8 +27,10 @@
 namespace cuttlefish {
 
 DisplayHandler::DisplayHandler(webrtc_streaming::Streamer& streamer,
+                               ScreenshotHandler& screenshot_handler,
                                ScreenConnector& screen_connector)
     : streamer_(streamer),
+      screenshot_handler_(screenshot_handler),
       screen_connector_(screen_connector),
       frame_repeater_([this]() { RepeatFramesPeriodically(); }) {
   screen_connector_.SetCallback(GetScreenConnectorCallback());
@@ -84,10 +86,14 @@ DisplayHandler::GetScreenConnectorCallback() {
   // only to tell the producer how to create a ProcessedFrame to cache into the
   // queue
   DisplayHandler::GenerateProcessedFrameCallback callback =
-      [](std::uint32_t display_number, std::uint32_t frame_width,
-         std::uint32_t frame_height, std::uint32_t frame_fourcc_format,
-         std::uint32_t frame_stride_bytes, std::uint8_t* frame_pixels,
-         WebRtcScProcessedFrame& processed_frame) {
+      [this](std::uint32_t display_number, std::uint32_t frame_width,
+             std::uint32_t frame_height, std::uint32_t frame_fourcc_format,
+             std::uint32_t frame_stride_bytes, std::uint8_t* frame_pixels,
+             WebRtcScProcessedFrame& processed_frame) {
+        screenshot_handler_.OnFrame(display_number, frame_width, frame_height,
+                                    frame_fourcc_format, frame_stride_bytes,
+                                    frame_pixels);
+
         processed_frame.display_number_ = display_number;
         processed_frame.buf_ =
             std::make_unique<CvdVideoFrameBuffer>(frame_width, frame_height);
