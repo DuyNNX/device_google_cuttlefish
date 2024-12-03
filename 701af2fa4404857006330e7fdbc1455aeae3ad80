@@ -46,6 +46,30 @@
       },
       "revId": "701af2fa4404857006330e7fdbc1455aeae3ad80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c5803c_43b00ec2",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-12-03T09:24:28Z",
+      "side": 1,
+      "message": "Actually I meant we could drop the whole string `ro.hardware.security.` to make it consistent with the KM properties naming discussed with Inseob and Jiyong, see [1]. Otherwise you might need to rename this again at the selinux review later when adding permissions for the props.\n\nbtw, the current file is not up-to-date.\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/config/init.vendor.rc;l\u003d16;drc\u003dc2b5678ac0fddbd2ad189fb029ff3e14b6046408",
+      "parentUuid": "680bd376_58886865",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "701af2fa4404857006330e7fdbc1455aeae3ad80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
