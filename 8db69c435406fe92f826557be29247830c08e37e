@@ -16,6 +16,23 @@
       "message": "When converting HEX strings to vector of bytes, lack of size when allocating a vector meant that it reported invalid size in .size(), which caused Casimir to recognize provided APDU sizes improperly",
       "revId": "8db69c435406fe92f826557be29247830c08e37e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0eb33f_f4d02e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-03T23:01:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8db69c435406fe92f826557be29247830c08e37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
