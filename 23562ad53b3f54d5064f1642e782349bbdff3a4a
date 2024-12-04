@@ -152,6 +152,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba5d9a3e_8c8772fc",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T22:20:21Z",
+      "side": 1,
+      "message": "Disagree on this, this detail of the wire protocol is what distinguishes it from `WriteAll`.",
+      "parentUuid": "e6f81e8d_c80dab49",
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0e387a_c30a69b8",
         "filename": "common/libs/fs/shared_buf.h",
         "patchSetId": 4
