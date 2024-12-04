@@ -107,6 +107,51 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6f81e8d_c80dab49",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "nit: The fact that it sends the size (as opposed to an ending `\\0`) is an implementation detail. Consider renaming as `SendString` or `SendMessage`. I prefer the latter because it could later be extended to arbitrary binary messages with `uint8_t*` and a size.",
+      "fixSuggestions": [
+        {
+          "fixId": "a9b9b9a9_e71b34c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/fs/shared_buf.h",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cvoid\u003e SendMessage(SharedFD sock, std::string_view msg);\n"
+            },
+            {
+              "path": "common/libs/fs/shared_buf.h",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cstd::optional\u003cstd::string\u003e\u003e RecvMessage(SharedFD sock);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0e387a_c30a69b8",
         "filename": "common/libs/fs/shared_buf.h",
         "patchSetId": 4
@@ -148,6 +193,139 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe1bacb9_86021283",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "nit: It could default to the unique one if there is only one display.",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7186f06_72b0f626",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/display/main.cpp",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "  int display_number \u003d 0;\n"
+            },
+            {
+              "path": "host/commands/display/main.cpp",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5fa9839_e094a214",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "delete this",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ad04893_b077cba4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f114050b_fab63bc2",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "nit: `const std::string response_str \u003d CF_EXPECT(std::move(response_opt), \"Recv empty webrtc command response\");`",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2bc880df_40d76e1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  const std::string response_str \u003d CF_EXPECT(\n      RecvSizedMessage(host_socket_), \"Failed to recv webrtc command response.\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bff59c7c_1e079b5f",
         "filename": "host/frontend/webrtc/main.cpp",
         "patchSetId": 4
@@ -171,6 +349,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ee74fd0_c35e4c51",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "nit: Move this entire lambda to a function (`ControlLoop`?) that returns `Result\u003cvoid\u003e` and then have it called from this lambda with the check for `.ok()` only done once. That allows to use `CF_EXPECT` inside the function and may improve readability a little.",
+      "range": {
+        "startLine": 402,
+        "startChar": 10,
+        "endLine": 402,
+        "endChar": 31
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35c1e8d_b68a57cd",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "Won\u0027t a `continue` here cause an infinite busy loop? `break` seems more appropriate.",
+      "range": {
+        "startLine": 409,
+        "startChar": 8,
+        "endLine": 409,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86d07a5f_fca60153",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/main.cpp",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "        break;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fc8c867_a339117c",
         "filename": "host/frontend/webrtc/snapshot_handler.cpp",
         "patchSetId": 4
@@ -187,6 +429,29 @@
         "startChar": 0,
         "endLine": 36,
         "endChar": 0
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc0423f_e50042f0",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-04T20:13:32Z",
+      "side": 1,
+      "message": "nit: `CF_EXPECTF(inserted, \"... {}\", display_number);`",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
       },
       "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
