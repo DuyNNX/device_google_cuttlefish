@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc54bd5_bfb331bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fdc103f_89d86e29",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ed2141_182bd8ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-04T00:39:36Z",
       "side": 1,
       "message": "Another attempt to put this in a standardized location is the [`common/libs/transport`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel.h;l\u003d27;drc\u003de4786867ed3f937ff6b34b85b94e019e609618f7) implementation, which includes a type as well for a generic [type-length-value](https://en.wikipedia.org/wiki/Type%E2%80%93length%E2%80%93value) implementation.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1427cae5_87cd5cce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ed2141_182bd8ca",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecdadc14_ca78e357",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Obsolete, switched to using the transport lib.",
+      "parentUuid": "585bb02e_1dc739b0",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 3
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f81e8d_c80dab49",
@@ -168,6 +240,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "795f4595_1351d713",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Obsolete, switched to using the transport lib.",
+      "parentUuid": "e6f81e8d_c80dab49",
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f0e387a_c30a69b8",
@@ -205,6 +295,30 @@
           ]
         }
       ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48076cce_70c7deed",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Obsolete, switched to using the transport lib.",
+      "parentUuid": "9f0e387a_c30a69b8",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 63
+      },
       "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -260,6 +374,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c7e995_da666743",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1bacb9_86021283",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 64
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5fa9839_e094a214",
@@ -297,6 +435,30 @@
           ]
         }
       ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264055f3_d2ca5258",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5fa9839_e094a214",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 43
+      },
       "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -342,6 +504,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "914031e6_b72ed98a",
+        "filename": "host/commands/run_cvd/launch/webrtc_recorder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Obsolete, switched to using a channel based on the transport lib which handles this.",
+      "parentUuid": "f114050b_fab63bc2",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff59c7c_1e079b5f",
@@ -365,6 +551,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a8b001_4c7680fe",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff59c7c_1e079b5f",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 74
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee74fd0_c35e4c51",
@@ -378,6 +588,30 @@
       "writtenOn": "2024-12-04T20:13:32Z",
       "side": 1,
       "message": "nit: Move this entire lambda to a function (`ControlLoop`?) that returns `Result\u003cvoid\u003e` and then have it called from this lambda with the check for `.ok()` only done once. That allows to use `CF_EXPECT` inside the function and may improve readability a little.",
+      "range": {
+        "startLine": 402,
+        "startChar": 10,
+        "endLine": 402,
+        "endChar": 31
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d66efb_8492ea2b",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee74fd0_c35e4c51",
       "range": {
         "startLine": 402,
         "startChar": 10,
@@ -429,6 +663,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0cd94d_5c378404",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Obsolete after switching to `ControlLoop()` which will return on error.",
+      "parentUuid": "e35c1e8d_b68a57cd",
+      "range": {
+        "startLine": 409,
+        "startChar": 8,
+        "endLine": 409,
+        "endChar": 17
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc8c867_a339117c",
@@ -442,6 +700,30 @@
       "writtenOn": "2024-12-04T00:39:36Z",
       "side": 1,
       "message": "nit: [`android::base::WriteStringToFile`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/file.h;l\u003d85;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)? Unfortunately takes a `std::string` for the data which means a copy.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4468e65_8b648a47",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc8c867_a339117c",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -475,6 +757,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afeed08_185d5e76",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "The macros seem to dislike tuple returned here: http://gpaste/6352362965565440 . Switched to `CF_ERRF`.",
+      "parentUuid": "3dc0423f_e50042f0",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9964632_aad5e4f7",
@@ -488,6 +794,30 @@
       "writtenOn": "2024-12-04T00:39:36Z",
       "side": 1,
       "message": "Since `SaveToFile` has blocking IO to a file, should this be on the `Snapshot` thread rather than the `OnFrame` thread? Not sure how sensitive these threads are to blocking work.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e32f7b_6485e04e",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "I think having a separate snapshot thread would be a future improvement but, given that snapshots are not expected to be taken frequently, I think this should be okay as first step just to flesh out the feature. Please let me know if you disagree.",
+      "parentUuid": "b9964632_aad5e4f7",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -545,6 +875,30 @@
           ]
         }
       ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e475c6d_85ba021f",
+        "filename": "host/frontend/webrtc/webrtc_commands.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-04T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880c62e7_86775635",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 19
+      },
       "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
