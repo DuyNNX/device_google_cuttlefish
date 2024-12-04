@@ -830,6 +830,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b1302eb_b84a2604",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T23:26:19Z",
+      "side": 1,
+      "message": "Would it be viable here to make `snapshot_finished_promise` into a `std::promise\u003cResult\u003cstd::unique_ptr\u003cuint8_t, decltype(WebPFree)\u003e\u003e\u003e`? The only thing being sent back now is a completion signal / error message. Then the `SaveToFile` call can be moved into `SnapshotHandler::Snapshot` which is already off the frame thread and doesn\u0027t require spawning any more threads.\n\nNot sure if I\u0027m missing something that makes this more complex.",
+      "parentUuid": "02e32f7b_6485e04e",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "880c62e7_86775635",
         "filename": "host/frontend/webrtc/webrtc_commands.proto",
         "patchSetId": 4
