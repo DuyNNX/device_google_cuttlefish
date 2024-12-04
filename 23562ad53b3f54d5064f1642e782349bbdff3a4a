@@ -1,0 +1,269 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdc103f_89d86e29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "nit: maybe \"screenshot\" to distinguish it from the VM snapshot?",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ed2141_182bd8ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "Another attempt to put this in a standardized location is the [`common/libs/transport`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel.h;l\u003d27;drc\u003de4786867ed3f937ff6b34b85b94e019e609618f7) implementation, which includes a type as well for a generic [type-length-value](https://en.wikipedia.org/wiki/Type%E2%80%93length%E2%80%93value) implementation.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db104bfc_97512cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "Haven\u0027t read everything, but leaving some initial comments.",
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585bb02e_1dc739b0",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "In practice everywhere we run this will be 64-bit little-endian, but maybe worth mentioning here what the format of the size is.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a2b0ffc_43937b52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/fs/shared_buf.h",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": " * Sends the size (64-bit little-endian) and then contents of msg through sock.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0e387a_c30a69b8",
+        "filename": "common/libs/fs/shared_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "Please mention that an empty `std::optional` means end-of-file.",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f89fa6fb_5abd004d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/fs/shared_buf.h",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": " * On successful Recv, returns a string containing the received data.\n * If the received data is empty, returns an empty optional.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff59c7c_1e079b5f",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "Does this need to be a `std::shared_ptr`? It looks like the lifetime of this instance is the remainder of `main`, so this could be created as a stack variable and other locations could accept a reference to it.\n\ngo/cpp-primer#shared_ptr writes \"`shared_ptr`: use only in rare circumstances\"",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 74
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc8c867_a339117c",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "nit: [`android::base::WriteStringToFile`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/file.h;l\u003d85;drc\u003d2902e107c0f16ab23ab2779deaf79417f23e028d)? Unfortunately takes a `std::string` for the data which means a copy.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9964632_aad5e4f7",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "Since `SaveToFile` has blocking IO to a file, should this be on the `Snapshot` thread rather than the `OnFrame` thread? Not sure how sensitive these threads are to blocking work.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880c62e7_86775635",
+        "filename": "host/frontend/webrtc/webrtc_commands.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-04T00:39:36Z",
+      "side": 1,
+      "message": "Can this use the [`Status`](https://cs.android.com/android/platform/superproject/main/+/main:external/googleapis/google/rpc/status.proto;l\u003d35;drc\u003df36c65081b19e0758ef5696feca27c7dcee5475e) proto, or is that too inconvenient for build dependencies?\n\nIf that enum is available, may be helpful to put it in the common `WebrtcCommandResponse` type.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "84c07ad3_eca6cab1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/webrtc_commands.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "import \"google/rpc/status.proto\";\n\n"
+            },
+            {
+              "path": "host/frontend/webrtc/webrtc_commands.proto",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  google.rpc.Status status \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
