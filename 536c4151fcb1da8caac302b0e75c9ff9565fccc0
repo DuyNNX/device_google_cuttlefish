@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941bb07e_e07c1778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-05T23:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34c23c9f_673a4736",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "536c4151fcb1da8caac302b0e75c9ff9565fccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb8a0fd7_28d09288",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea46885a_001eb5cd",
+        "filename": "host/frontend/webrtc/screenshot_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-05T23:30:14Z",
+      "side": 1,
+      "message": "Err, it looks like it sets `picture-\u003eerror_code` to `VP8_ENC_OK` but the function itself returns `1`.",
+      "parentUuid": "cb8a0fd7_28d09288",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "revId": "536c4151fcb1da8caac302b0e75c9ff9565fccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82be9559_b73d2861",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-05T23:15:16Z",
       "side": 1,
       "message": "Does there need to be a call to [`WebPPictureAlloc`](https://cs.android.com/android/platform/superproject/main/+/main:external/webp/src/webp/encode.h;l\u003d387;drc\u003d13d9c30b2b4b42a4444463621dd89b186969c765) in here somewhere? The [WebP documentation for the advanced encoding API](https://developers.google.com/speed/webp/docs/api#advanced_encoding_api) puts one in before `WebPEncode`.\n\nThe [WebP sample usage](https://cs.android.com/android/platform/superproject/main/+/main:external/webp/examples/cwebp.c;l\u003d67;drc\u003d433c7dca11bb5b001ce5ad36ac1afd2906a2f13e) linked from that page also has some entirely different YUV stuff going on I don\u0027t totally follow.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "536c4151fcb1da8caac302b0e75c9ff9565fccc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12625e1_cfacbe5f",
+        "filename": "host/frontend/webrtc/screenshot_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-05T23:30:14Z",
+      "side": 1,
+      "message": "I was interpreting \n\n```\n// Once WebPPictureInit() has been called, it\u0027s ok to make all the INPUT fields\n// (use_argb, y/u/v, argb, ...) point to user-owned data, even if\n// WebPPictureAlloc() has been called.\n```\nfrom https://cs.android.com/android/platform/superproject/main/+/main:external/webp/src/webp/encode.h;drc\u003d13d9c30b2b4b42a4444463621dd89b186969c765;l\u003d301\n\nas `WebPPictureAlloc()` might just be used if you are not providing your own buffers.",
+      "parentUuid": "82be9559_b73d2861",
       "range": {
         "startLine": 84,
         "startChar": 2,
