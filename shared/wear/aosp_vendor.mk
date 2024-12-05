@@ -27,6 +27,7 @@ PRODUCT_PACKAGES += \
     CellBroadcastAppPlatform \
     CellBroadcastServiceModulePlatform \
     com.android.tethering \
+    fsck.f2fs_recovery \
     InProcessNetworkStack \
 
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
