@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c60b6f7_20175fc2",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-05T22:04:10Z",
+      "side": 1,
+      "message": "This might not be needed, the volume buttons in the control panel already map to these keys, see https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:device/google/cuttlefish/host/frontend/webrtc/connection_observer.cpp;l\u003d185-192?q\u003dconnection_observer.cpp\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20branch:main.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d999b39_78468cdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "    {\"F10\", KEY_VOLUMEUP},\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29678510_6c2c7dbf",
         "filename": "host/frontend/webrtc/libdevice/keyboard.h",
         "patchSetId": 1
