@@ -3,6 +3,111 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29678510_6c2c7dbf",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-05T21:52:30Z",
+      "side": 1,
+      "message": "Rename as `UseChromeOsKeyMapping`.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d82ece7_216b880b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "void UseChromeOsKeyMapping();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1b7628_55e02519",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-05T21:52:30Z",
+      "side": 1,
+      "message": "This is saying \"when a custom keyboard is used, use a chromeos key mapping\", which is wrong if a custom keyboard is used for something else.\n\nI see two options for handling this:\n1. Include the mapping in the custom keyboard json file, so that webRTC can read it.\n1. Make the option explicit about using chromeos (not just custom keyboard) everywhere (all the way from the assemble_cvd flags).",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5539d7e_0cc6e5ec",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-05T21:52:30Z",
+      "side": 1,
+      "message": "Consider making this return `std::option\u003cstd::string\u003e`. That would make it explicit that the value could not be present (as opposed as expecting callers to check the string isn\u0027t empty).",
+      "range": {
+        "startLine": 569,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3a66cfe_e09d54ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/config/cuttlefish_config.h",
+              "range": {
+                "startLine": 569,
+                "startChar": 0,
+                "endLine": 570,
+                "endChar": 0
+              },
+              "replacement": "    std::optional\u003cstd::string\u003e custom_keyboard_general() const;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54c8c1da_1899287d",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 1
