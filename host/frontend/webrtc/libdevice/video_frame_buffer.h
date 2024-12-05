@@ -27,6 +27,12 @@ class VideoFrameBuffer {
 
   virtual int width() const = 0;
   virtual int height() const = 0;
+  virtual int WidthY() const = 0;
+  virtual int WidthU() const = 0;
+  virtual int WidthV() const = 0;
+  virtual int HeightY() const = 0;
+  virtual int HeightU() const = 0;
+  virtual int HeightV() const = 0;
   virtual int StrideY() const = 0;
   virtual int StrideU() const = 0;
   virtual int StrideV() const = 0;
