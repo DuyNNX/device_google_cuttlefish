@@ -17,6 +17,7 @@ package com.android.cuttlefish.tests;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.android.cuttlefish.tests.utils.CuttlefishHostTest;
 import com.android.tradefed.config.Option;
 import com.android.tradefed.device.internal.DeviceResetHandler;
 import com.android.tradefed.device.internal.DeviceSnapshotHandler;
@@ -57,7 +58,7 @@ import org.junit.runners.model.Statement;
  * setup.
  */
 @RunWith(DeviceJUnit4ClassRunner.class)
-public class CuttlefishVulkanSnapshotTests extends BaseHostJUnit4Test {
+public class CuttlefishVulkanSnapshotTests extends CuttlefishHostTest {
     private static final String VK_SAMPLES_MAIN_ACTIVITY = "android.app.NativeActivity";
 
     private static final String VK_SAMPLES_FULLSCREEN_COLOR_APK =
@@ -125,100 +126,6 @@ public class CuttlefishVulkanSnapshotTests extends BaseHostJUnit4Test {
         byte[] bytes = bytesOutputStream.toByteArray();
         ByteArrayInputStreamSource bytesInputStream = new ByteArrayInputStreamSource(bytes);
         mLogs.addTestLog(name, LogDataType.PNG, bytesInputStream);
-    }
-
-    private BufferedImage getScreenshot() throws Exception {
-        InputStreamSource screenshotStream = getDevice().getScreenshot();
-
-        assertThat(screenshotStream).isNotNull();
-
-        return ImageIO.read(screenshotStream.createInputStream());
-    }
-
-    // Vulkan implementations can support different levels of precision which can
-    // result in slight pixel differences. This threshold should be small but was
-    // otherwise chosen arbitrarily to allow for small differences.
-    private static final int PIXEL_DIFFERENCE_THRESHOLD = 16;
-
-    private boolean isApproximatelyEqual(Color actual, Color expected) {
-        int diff = Math.abs(actual.getRed() - expected.getRed())
-            + Math.abs(actual.getGreen() - expected.getGreen())
-            + Math.abs(actual.getBlue() - expected.getBlue());
-        return diff <= PIXEL_DIFFERENCE_THRESHOLD;
-    }
-
-    @AutoValue
-    public static abstract class ExpectedColor {
-        static ExpectedColor create(float u, float v, Color color) {
-            return new AutoValue_CuttlefishVulkanSnapshotTests_ExpectedColor(u, v, color);
-        }
-
-        abstract float u();
-        abstract float v();
-        abstract Color color();
-    }
-
-    @AutoValue
-    public static abstract class WaitForColorsResult {
-        static WaitForColorsResult create(@Nullable BufferedImage image) {
-            return new AutoValue_CuttlefishVulkanSnapshotTests_WaitForColorsResult(image);
-        }
-
-        @Nullable abstract BufferedImage failureImage();
-
-        boolean succeeded() { return failureImage() == null; }
-    }
-
-
-    private WaitForColorsResult waitForColors(List<ExpectedColor> expectedColors) throws Exception {
-        assertThat(expectedColors).isNotEmpty();
-
-        BufferedImage screenshot = null;
-
-        for (int attempt = 0; attempt < SCREENSHOT_CHECK_ATTEMPTS; attempt++) {
-            CLog.i("Grabbing screenshot (attempt %d of %d)", attempt, SCREENSHOT_CHECK_ATTEMPTS);
-
-            screenshot = getScreenshot();
-
-            final int screenshotW = screenshot.getWidth();
-            final int screenshotH = screenshot.getHeight();
-
-            boolean foundAllExpectedColors = true;
-            for (ExpectedColor expected : expectedColors) {
-                final float sampleU = expected.u();
-
-                // Images from `getDevice().getScreenshot()` seem to use the top left as the
-                // the origin. Flip-y here for what is (subjectively) the more natural origin.
-                final float sampleV = 1.0f - expected.v();
-
-                final int sampleX = (int) (sampleU * (float) screenshotW);
-                final int sampleY = (int) (sampleV * (float) screenshotH);
-
-                final Color sampledColor = new Color(screenshot.getRGB(sampleX, sampleY));
-                final Color expectedColor = expected.color();
-
-                if (!isApproximatelyEqual(sampledColor, expectedColor)) {
-                    CLog.i("Screenshot check %d failed at u:%f v:%f (x:%d y:%d with w:%d h:%d) "
-                            + "expected:%s actual:%s",
-                        attempt, sampleU, sampleV, sampleX, sampleY, screenshotW, screenshotH,
-                        expectedColor, sampledColor);
-                    foundAllExpectedColors = false;
-                }
-            }
-
-            if (foundAllExpectedColors) {
-                CLog.i("Screenshot attempt %d found all expected colors.", attempt);
-                return WaitForColorsResult.create(null);
-            }
-
-            CLog.i("Screenshot attempt %d did not find all expected colors. Sleeping for %d ms and "
-                    + "trying again.",
-                attempt, SCREENSHOT_CHECK_TIMEOUT_MILLISECONDS);
-
-            Thread.sleep(SCREENSHOT_CHECK_TIMEOUT_MILLISECONDS);
-        }
-
-        return WaitForColorsResult.create(screenshot);
     }
 
     private void runOneSnapshotTest(String pkg, List<ExpectedColor> expectedColors)
