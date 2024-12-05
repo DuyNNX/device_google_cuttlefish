@@ -71,6 +71,18 @@ CvdVideoFrameBuffer::~CvdVideoFrameBuffer() {
 int CvdVideoFrameBuffer::width() const { return width_; }
 int CvdVideoFrameBuffer::height() const { return height_; }
 
+int CvdVideoFrameBuffer::WidthY() const { return width_; }
+
+int CvdVideoFrameBuffer::WidthU() const { return (width_ + 1) / 2; }
+
+int CvdVideoFrameBuffer::WidthV() const { return (width_ + 1) / 2; }
+
+int CvdVideoFrameBuffer::HeightY() const { return height_; }
+
+int CvdVideoFrameBuffer::HeightU() const { return (height_ + 1) / 2; }
+
+int CvdVideoFrameBuffer::HeightV() const { return (height_ + 1) / 2; }
+
 int CvdVideoFrameBuffer::StrideY() const { return AlignStride(width_); }
 int CvdVideoFrameBuffer::StrideU() const {
   return AlignStride((width_ + 1) / 2);

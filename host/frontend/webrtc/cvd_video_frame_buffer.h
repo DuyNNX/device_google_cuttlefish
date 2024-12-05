@@ -37,6 +37,13 @@ class CvdVideoFrameBuffer : public webrtc_streaming::VideoFrameBuffer {
   int width() const override;
   int height() const override;
 
+  int WidthY() const override;
+  int WidthU() const override;
+  int WidthV() const override;
+  int HeightY() const override;
+  int HeightU() const override;
+  int HeightV() const override;
+
   int StrideY() const override;
   int StrideU() const override;
   int StrideV() const override;
