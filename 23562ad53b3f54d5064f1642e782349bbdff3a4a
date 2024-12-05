@@ -852,6 +852,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cda213_396c22b6",
+        "filename": "host/frontend/webrtc/snapshot_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-05T01:27:24Z",
+      "side": 1,
+      "message": "Ahh good idea. Done.\n\nWhile following this, realized we can just use the existing `std::shared_ptr\u003cwebrtc_streaming::VideoFrameBuffer\u003e buffer;` that is shared between the \"screen connector thread\" and the encoder threads as well. This benefits being able to move the `OnFrame` into `SendBuffers` so that we can still screenshot the latest buffer even if the guest is in a steady-state and not producing frames.",
+      "parentUuid": "8b1302eb_b84a2604",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "23562ad53b3f54d5064f1642e782349bbdff3a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880c62e7_86775635",

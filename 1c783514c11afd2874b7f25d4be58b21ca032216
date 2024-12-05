@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928e5224_bcecb34a",
+        "filename": "host/frontend/webrtc/screenshot_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-05T01:27:24Z",
+      "side": 1,
+      "message": "FIX THIS: It looks like webp doesn\u0027t modify the pointers but I guess that\u0027s not guaranteed.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 51
+      },
+      "revId": "1c783514c11afd2874b7f25d4be58b21ca032216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
