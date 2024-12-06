@@ -16,6 +16,24 @@
       "message": "How was the `.recovery` module previously getting installed?",
       "revId": "4399ab8fb8f5e84dbdbce0ff7059ec0fe5b13b2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300c55bb_5d8074c5",
+        "filename": "shared/wear/aosp_vendor.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2024-12-06T00:37:48Z",
+      "side": 1,
+      "message": "Ah, I think they were being installed via [`recovery_deps`](https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/Android.bp;l\u003d278;drc\u003dfacf3f6cd4a5b4b45de6883812ac98cb6da00c8e) however this phony target is not setting `recovery: true`. Created aosp/3395019 to address this.",
+      "parentUuid": "dc41542d_49eb1394",
+      "revId": "4399ab8fb8f5e84dbdbce0ff7059ec0fe5b13b2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
