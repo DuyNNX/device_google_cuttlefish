@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc41542d_49eb1394",
+        "filename": "shared/wear/aosp_vendor.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-12-06T00:23:09Z",
+      "side": 1,
+      "message": "How was the `.recovery` module previously getting installed?",
+      "revId": "4399ab8fb8f5e84dbdbce0ff7059ec0fe5b13b2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
