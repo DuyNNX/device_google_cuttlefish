@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "066a16c8_980aaa92",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-12-06T03:10:38Z",
+      "side": 1,
+      "message": "@ruki@google.com Would you provide the full list of keys to remap here as per design doc https://docs.google.com/document/d/1BTLb-fdNqmLH6HV8Wf3Zi9abn2c1Ddp86T3i8g9Xjng/edit?tab\u003dt.0#heading\u003dh.1q9zpdsh65zl",
+      "parentUuid": "0c60b6f7_20175fc2",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 50
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29678510_6c2c7dbf",
         "filename": "host/frontend/webrtc/libdevice/keyboard.h",
         "patchSetId": 1
