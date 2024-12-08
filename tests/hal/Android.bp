@@ -45,4 +45,7 @@ cc_test {
         "automotive-tests",
         "device-tests",
     ],
+    defaults: [
+        "jcardsim_defaults",
+    ],
 }

@@ -267,8 +267,10 @@ static const std::vector<VersionedAidlPackage> kKnownMissingAidl = {
     // updated soon.
     {"android.hardware.identity.", 4, 266869317},
     {"android.hardware.identity.", 5, 266869317},
-
+#ifndef RELEASE_ENABLE_JCARDSIM
+    // OMAPI Vendor Stable AIDL is enabled in Cuttlefish for SE Simulation
     {"android.se.omapi.", 1, 266870904},
+#endif
     {"android.hardware.soundtrigger3.", 3, 266941225},
     {"android.media.soundtrigger.", 3, 266941225},
     {"android.hardware.weaver.", 2, 262418065},
