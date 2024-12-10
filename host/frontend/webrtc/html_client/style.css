@@ -267,6 +267,46 @@ body {
 .location-button {
   text-align: center;
 }
+#shift-button {
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+#shift-button.active {
+  background-color: #007bff;
+  color: pink;
+}
+#ctrl-button {
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+#ctrl-button.active {
+  background-color: #007bff;
+  color: pink;
+}
+#alt-button {
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+#alt-button.active {
+  background-color: #007bff;
+  color: pink;
+}
+#tab-button {
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+#tab-button.active {
+  background-color: #007bff;
+  color: pink;
+}
 .sensors{
   position: sticky;
   right: 0;
