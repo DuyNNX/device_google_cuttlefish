@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874d25e5_0b453683",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-11T01:52:08Z",
+      "side": 0,
+      "message": "This comment still seems valuable.",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 464,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "558478d4_00679463",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/subprocess.cpp",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 464,
+                "endChar": 0
+              },
+              "replacement": "    // execvpe/execve returns the new process\u0027s pid, or -1 on error.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25aa8f5ef3decb5ea208376404fa449279a54cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
