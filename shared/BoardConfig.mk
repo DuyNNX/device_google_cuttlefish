@@ -392,6 +392,9 @@ BOARD_BOOTCONFIG += \
 BOARD_BOOTCONFIG += \
     androidboot.vendor.apex.com.google.emulated.camera.provider.hal=com.google.emulated.camera.provider.hal \
 
+BOARD_BOOTCONFIG += \
+    com.android.services.widevine=com.android.services.widevine.empty
+
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 ifndef BOARD_BOOT_HEADER_VERSION
 BOARD_BOOT_HEADER_VERSION := 4
