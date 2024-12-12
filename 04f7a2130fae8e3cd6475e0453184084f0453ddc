@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05b4cc3_4fa4f530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-12T19:30:47Z",
+      "side": 1,
+      "message": "Needs cl/705572552 first, leaving this comment unresolved.",
+      "revId": "04f7a2130fae8e3cd6475e0453184084f0453ddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
