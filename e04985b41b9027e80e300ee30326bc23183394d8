@@ -1,0 +1,254 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2d21b4_20bb5883",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-12T09:08:17Z",
+      "side": 1,
+      "message": "nit: could use the [`Accept` method with less arguments](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d141;drc\u003d495bb5f36ab16ceaec3387fd732b71295a07ffb6)",
+      "range": {
+        "startLine": 76,
+        "startChar": 48,
+        "endLine": 76,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "960a2545_80f82f66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "    SharedFD sock \u003d SharedFD::Accept(*ctrl_sock_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e04985b41b9027e80e300ee30326bc23183394d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22af70e_b6f03012",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-12T09:08:17Z",
+      "side": 1,
+      "message": "nit: `ready`",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "e04985b41b9027e80e300ee30326bc23183394d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a499d3_b5dd513b",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-12T09:08:17Z",
+      "side": 1,
+      "message": "nit: redundant since this is already in a `namespace cuttlefish` block. Same issue occurs twice below.",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "248ab257_471ffd44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    ctrl_sock_ \u003d SharedFD::SocketLocalServer(\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "        SharedFD::SocketLocalClient(gpio_sock, false, SOCK_STREAM);\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "        SharedFD::SocketLocalClient(fifo_sock, false, SOCK_STREAM);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e04985b41b9027e80e300ee30326bc23183394d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5319ece9_3adc9864",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-12T09:08:17Z",
+      "side": 1,
+      "message": "`CF_ERR` evaluates to a failed `Result` instance, but doesn\u0027t directly return from the function like `CF_EXPECT*` does. This should be `return CF_ERR(...);`",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4f9593b_c5ec3b8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "      return CF_ERR(\"Failed to connect to gpioPltRst\");\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "      return CF_ERR(\"Failed to connect to gpioPltRst\");\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "    return CF_ERR(\"Failed to initialize Ti50 emulator\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e04985b41b9027e80e300ee30326bc23183394d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bde7fda_6469e9a8",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-12T09:08:17Z",
+      "side": 1,
+      "message": "May want to use the [`WriteAll`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d141;drc\u003d88ca6e53d2c4acb6a45afb1912e40aafe098ecb1) and [`ReadExact`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d80;drc\u003d88ca6e53d2c4acb6a45afb1912e40aafe098ecb1) family of functions throughout to rule out partial reads / writes.",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd3db834_531924eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "    CF_EXPECT_EQ(cl-\u003eWriteAll(\"1\", 1), 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e04985b41b9027e80e300ee30326bc23183394d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09bd5e4_41824b44",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-12T09:08:17Z",
+      "side": 1,
+      "message": "Left over from debugging?",
+      "range": {
+        "startLine": 866,
+        "startChar": 2,
+        "endLine": 866,
+        "endChar": 59
+      },
+      "revId": "e04985b41b9027e80e300ee30326bc23183394d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
