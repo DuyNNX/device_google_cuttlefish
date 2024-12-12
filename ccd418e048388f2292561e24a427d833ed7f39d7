@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c900c6_d5ea9008",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-12-12T02:16:56Z",
+      "side": 0,
+      "message": "We could consider removing all the other usages and getting rid of this variable entirely: https://source.corp.google.com/search?q\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main%20TARGET_RECOVERY_FSTAB_GENRULE",
+      "revId": "ccd418e048388f2292561e24a427d833ed7f39d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
