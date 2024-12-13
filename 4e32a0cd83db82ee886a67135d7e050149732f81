@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2126bc14_8efd93b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-13T07:25:08Z",
+      "side": 1,
+      "message": "Thanks for the review. In addition to addressing review comments, I also updated `InitializeTpm` to validate command responses more so we can use `ReadExact` instead of `Read`.",
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
