@@ -50,13 +50,6 @@ prebuilt_etc {
     installable: false,
 }
 
-prebuilt_etc {
-    name: "android.hardware.bluetooth.socket-service.default.xml",
-    src: ":manifest_android.hardware.bluetooth.socket-service.default.xml",
-    sub_dir: "vintf",
-    installable: false,
-}
-
 apex {
     name: "com.google.cf.bt",
     manifest: "manifest.json",
@@ -71,7 +64,6 @@ apex {
         "android.hardware.bluetooth.finder-service.default",
         "android.hardware.bluetooth.lmp_event-service.default",
         "android.hardware.bluetooth.ranging-service.default",
-        "android.hardware.bluetooth.socket-service.default",
         "bt_vhci_forwarder",
     ],
     prebuilts: [
@@ -83,7 +75,6 @@ apex {
         "android.hardware.bluetooth.finder-service.default.xml",
         "android.hardware.bluetooth.lmp_event-service.default.xml",
         "android.hardware.bluetooth.ranging-service.default.xml",
-        "android.hardware.bluetooth.socket-service.default.xml",
         // init rc
         "com.google.cf.bt.rc",
     ],
