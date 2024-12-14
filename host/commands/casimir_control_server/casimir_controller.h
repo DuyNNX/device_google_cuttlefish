@@ -28,6 +28,7 @@ namespace cuttlefish {
 
 using namespace casimir::rf;
 
+
 class CasimirController {
  public:
   static Result<CasimirController> ConnectToTcpPort(int rf_port);
@@ -37,6 +38,21 @@ class CasimirController {
   Result<void> Unmute();
 
   Result<void> SetPowerLevel(uint32_t power_level);
+
+  Result<std::tuple<
+    std::vector<uint8_t>,  
+    std::string, bool, 
+    uint8_t, uint32_t, 
+    double, double
+  >> SendBroadcast(
+    std::vector<uint8_t> data,
+    std::string type, 
+    bool crc, 
+    uint8_t bits, 
+    uint32_t bitrate, 
+    double timeout, 
+    double power
+  );
 
   /*
    * Poll for NFC-A + ISO-DEP
