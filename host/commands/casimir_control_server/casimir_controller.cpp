@@ -18,7 +18,10 @@
 #include <chrono>
 #include <cstdint>
 
+#include "host/commands/casimir_control_server/crc.h"
+
 #include "casimir_controller.h"
+#include "casimir_control.grpc.pb.h"
 
 namespace cuttlefish {
 
@@ -150,6 +153,63 @@ Result<std::vector<uint8_t>> CasimirController::SendApdu(
     }
   }
   return CF_ERR("Invalid APDU response");
+}
+
+Result<std::tuple<
+  std::vector<uint8_t>,
+  std::string, bool,
+  uint8_t, uint32_t,
+  double, double
+>> CasimirController::SendBroadcast(
+    std::vector<uint8_t> data,
+    std::string type,
+    bool crc,
+    uint8_t bits,
+    uint32_t bitrate,
+    double timeout,
+    double power
+  ) {
+
+  PollCommandBuilder poll_command;
+
+  if (type == "A") {
+    poll_command.technology_ = Technology::NFC_A;
+    if (crc) {
+      data = CF_EXPECT(WithCrc16A(data), "Could not append CRC16A");
+    }
+  } else if (type == "B") {
+    poll_command.technology_ = Technology::NFC_B;
+    if (crc) {
+      data = CF_EXPECT(WithCrc16B(data), "Could not append CRC16B");
+    }
+    if (bits != 8) {
+      return CF_ERR(
+        "Sending NFC-B data with != 8 bits in the last byte is unsupported");
+    }
+  } else if (type == "F") {
+    poll_command.technology_ = Technology::NFC_F;
+    if (!crc) {
+      // For NFC-F, CRC also assumes preamble
+      return CF_ERR("Sending NFC-F data without CRC is unsupported");
+    }
+    if (bits != 8) {
+      return CF_ERR(
+        "Sending NFC-F data with != 8 bits in the last byte is unsupported");
+    }
+  } else if (type == "V") {
+    poll_command.technology_ = Technology::NFC_V;
+  } else {
+    poll_command.technology_ = Technology::RAW;
+  }
+
+  poll_command.payload_ = std::move(data);
+  poll_command.bits_ = bits;
+  poll_command.bitrate_ = bitrate;
+  poll_command.power_level_ = static_cast<int>(std::round(power * 12 / 100));
+
+  CF_EXPECT(Write(poll_command), "Failed to send polling frame");
+
+  return std::make_tuple(data, type, crc, bits, bitrate, timeout, power);
 }
 
 Result<void> CasimirController::Write(const RfPacketBuilder& rf_packet) {
