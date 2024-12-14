@@ -16,6 +16,131 @@
       "message": "Thanks for the review. In addition to addressing review comments, I also updated `InitializeTpm` to validate command responses more so we can use `ReadExact` instead of `Read`.",
       "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f7f749_7cc57b80",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-14T02:06:40Z",
+      "side": 1,
+      "message": "nit: the [style guide](https://google.github.io/styleguide/cppguide.html#Constant_Names) recommends constants are named in `kCamelCase` format.",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51983645_daa7b6e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "    const uint32_t kMaxRetryCount \u003d 5;\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "    for (int i \u003d 0; i \u003c kMaxRetryCount; i++) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4162428b_216d836e",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-14T02:06:40Z",
+      "side": 1,
+      "message": "As below this is technically a variable-length array, but it would not be if `HEADER_SIZE` was made `constexpr` rather than `const`.",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6fddf0_6b61aeea",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-14T02:06:40Z",
+      "side": 1,
+      "message": "This is a variable-length array as `body_size` is not known at compile time. Variable-length arrays are a c++ compiler extension, which is [recommended against by the style guide](https://google.github.io/styleguide/cppguide.html#Nonstandard_Extensions).\n\nUsing a `std::vector\u003cchar\u003e` here should be comparable without requiring compiler extensions, and can either use `.data()` or the [`std::vector\u003cchar\u003e`-specific overloads of `ReadExact`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d65;drc\u003d88ca6e53d2c4acb6a45afb1912e40aafe098ecb1) instead.\n\n(please excuse my hypocrisy as `CF_EXPECT` is only possible to implement with compiler extensions).",
+      "range": {
+        "startLine": 164,
+        "startChar": 23,
+        "endLine": 164,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c3d6206_9b0e15d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "      std::vector\u003cuint8_t\u003e resp_body(body_size);\n      CF_EXPECT_EQ(ReadExact(cl, resp_body.data(), body_size), body_size,\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "        ok \u0026\u003d (resp_body.at(i) \u003d\u003d expected_response[HEADER_SIZE + i]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
