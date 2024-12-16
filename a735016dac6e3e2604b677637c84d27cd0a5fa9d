@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d07da2_1fb9a08d",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-16T11:32:11Z",
+      "side": 1,
+      "message": "Added F1-F8 mapping.",
+      "parentUuid": "066a16c8_980aaa92",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 50
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29678510_6c2c7dbf",
@@ -117,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17b0a8c_48ad433f",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-16T11:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29678510_6c2c7dbf",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1b7628_55e02519",
@@ -130,6 +178,30 @@
       "writtenOn": "2024-12-05T21:52:30Z",
       "side": 1,
       "message": "This is saying \"when a custom keyboard is used, use a chromeos key mapping\", which is wrong if a custom keyboard is used for something else.\n\nI see two options for handling this:\n1. Include the mapping in the custom keyboard json file, so that webRTC can read it.\n1. Make the option explicit about using chromeos (not just custom keyboard) everywhere (all the way from the assemble_cvd flags).",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0571ad4_ae21a96f",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-16T11:32:11Z",
+      "side": 1,
+      "message": "So can I just add another flag in android_info.txt ?",
+      "parentUuid": "8d1b7628_55e02519",
       "range": {
         "startLine": 248,
         "startChar": 2,
@@ -181,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c380d862_e500fef9",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-16T11:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5539d7e_0cc6e5ec",
+      "range": {
+        "startLine": 569,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 48
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c8c1da_1899287d",
@@ -194,6 +290,30 @@
       "writtenOn": "2024-12-05T09:27:37Z",
       "side": 1,
       "message": "This should be L678-L681",
+      "range": {
+        "startLine": 674,
+        "startChar": 22,
+        "endLine": 675,
+        "endChar": 33
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17853eed_33b86acd",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-16T11:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c8c1da_1899287d",
       "range": {
         "startLine": 674,
         "startChar": 22,
