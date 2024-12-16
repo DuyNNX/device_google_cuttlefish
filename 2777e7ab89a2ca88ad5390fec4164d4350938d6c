@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5959dc8_f7daa74b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2024-12-16T14:11:33Z",
+      "side": 1,
+      "message": "This CL adds \"SendBroadcast\" method to Cuttlefish Casimir, which allows running CTS-V polling loop annotation tests properly.",
+      "revId": "2777e7ab89a2ca88ad5390fec4164d4350938d6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
