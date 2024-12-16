@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bddf8fd_6f1f8349",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-16T06:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f7f749_7cc57b80",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4162428b_216d836e",
@@ -82,6 +106,30 @@
       "writtenOn": "2024-12-14T02:06:40Z",
       "side": 1,
       "message": "As below this is technically a variable-length array, but it would not be if `HEADER_SIZE` was made `constexpr` rather than `const`.",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ea5fad_2fe4ed12",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-16T06:14:46Z",
+      "side": 1,
+      "message": "Oh, good to know. Done.",
+      "parentUuid": "4162428b_216d836e",
       "range": {
         "startLine": 155,
         "startChar": 25,
@@ -139,6 +187,30 @@
           ]
         }
       ],
+      "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7b22e4_e8ceb0a4",
+        "filename": "host/commands/run_cvd/launch/ti50_emulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-16T06:14:46Z",
+      "side": 1,
+      "message": "Thank you  for the explanation! Done.",
+      "parentUuid": "db6fddf0_6b61aeea",
+      "range": {
+        "startLine": 164,
+        "startChar": 23,
+        "endLine": 164,
+        "endChar": 34
+      },
       "revId": "4e32a0cd83db82ee886a67135d7e050149732f81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
