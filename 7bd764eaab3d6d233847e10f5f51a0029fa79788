@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c37e74_37d73369",
+        "filename": "build/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-17T12:50:34Z",
+      "side": 1,
+      "message": "the word \"ika\" still exists here",
+      "revId": "7bd764eaab3d6d233847e10f5f51a0029fa79788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

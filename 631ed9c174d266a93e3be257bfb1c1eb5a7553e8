@@ -291,6 +291,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b76d507_1a5bafb1",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-17T12:50:34Z",
+      "side": 1,
+      "message": "okay, let\u0027s have a discussion in the doc.",
+      "parentUuid": "fcf54b14_17333ec5",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6c785fe_b5e15636",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 3
