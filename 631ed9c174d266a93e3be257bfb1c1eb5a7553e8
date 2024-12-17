@@ -66,6 +66,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bee7b7db_bb8f7e5e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 3364509
+      },
+      "writtenOn": "2024-12-17T06:28:38Z",
+      "side": 1,
+      "message": "We should check whether it has value or not.",
+      "fixSuggestions": [
+        {
+          "fixId": "3a06a476_30ba90d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 708,
+                "startChar": 0,
+                "endLine": 710,
+                "endChar": 0
+              },
+              "replacement": "    if (res_custom_keyboard_general.ok()) {\n      guest_config.custom_keyboard_general \u003d\n          DefaultHostArtifactsPath(res_custom_keyboard_general.value());\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "109c667a_f060492d",
         "filename": "host/commands/assemble_cvd/flags.h",
         "patchSetId": 3
@@ -95,6 +130,58 @@
           ]
         }
       ],
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929d7006_40fffe68",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3364509
+      },
+      "writtenOn": "2024-12-17T06:28:38Z",
+      "side": 1,
+      "message": "Should we me make it to std::optional\u003cstd::string\u003e, or Result\u003cstd::string\u003e, so that if cvd failed to read the file, we can use the default keyboard input device ass fallback.",
+      "fixSuggestions": [
+        {
+          "fixId": "236f83a2_e69fac52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cstd::string\u003e custom_keyboard_general;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c785fe_b5e15636",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 3364509
+      },
+      "writtenOn": "2024-12-17T06:28:38Z",
+      "side": 1,
+      "message": "Can we add logic to fallback to the --input\u003dkeyboard when failed to get the config file path.",
       "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
