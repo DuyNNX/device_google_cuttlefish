@@ -91,3 +91,19 @@ cc_test {
         unit_test: true,
     },
 }
+
+// JCardsim flag
+aconfig_declarations {
+    name: "cf_jcardsim_flags",
+    package: "cuttlefish.host",
+    container: "vendor",
+    srcs: ["cf_jcardsim_flags.aconfig"],
+}
+
+cc_aconfig_library {
+    name: "cf_jcardsim_flags_cpp-host",
+    aconfig_declarations: "cf_jcardsim_flags",
+    defaults: [
+        "cuttlefish_host",
+    ],
+}

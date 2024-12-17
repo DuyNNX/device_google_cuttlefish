@@ -1,0 +1,11 @@
+package: "cuttlefish.host"
+container: "vendor"
+
+flag {
+    name: "enable_jcardsim"
+    is_exported: true
+    namespace: "cuttlefish"
+    description: "This flag enables the jcardsimulator for SE Simulation"
+    bug: "363308661"
+    is_fixed_read_only: true
+}
