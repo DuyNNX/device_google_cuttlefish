@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafdfcd6_ab1bba86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-12-17T23:25:23Z",
+      "side": 1,
+      "message": "Technically it was a little more involved than that. As far as I know, `cf_x86_64_desktop` and `cf_arm64_desktop` only build in googleplex-android, not AOSP. So I actually created identical CLs in googleplex-android and used those as cherry-picks in my build/test.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "c40476f15ebca371d51e126d2e3c6b82d18c35a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33bb8399_d206f8bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2024-12-17T23:25:23Z",
+      "side": 1,
+      "message": "See tests on abtd:\n\n* Desktop targets: https://android-build.corp.google.com/builds/abtd/run/L78900030008446925 for the `cf_*_desktop` targets\n* AOSP target: https://android-build.corp.google.com/builds/abtd/run/L86300030008440973",
+      "revId": "c40476f15ebca371d51e126d2e3c6b82d18c35a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
