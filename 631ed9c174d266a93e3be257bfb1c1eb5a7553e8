@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215d62a7_67e76ff1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-17T06:26:59Z",
+      "side": 1,
+      "message": "Please start from a short descrption. See go/cl-descriptions",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f68590_9fd8550b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-17T06:26:59Z",
+      "side": 1,
+      "message": "Why? Even without android-info.txt change, the cuttlefish shouldn\u0027t be broken, should it?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 71
+      },
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1ccd37_8d184bd6",
+        "filename": "build/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-17T06:26:59Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be limited to any specific use cases. So, I\u0027d use more generic like `cvd_host_keyboard_config`.",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 21
+      },
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109c667a_f060492d",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1971194
+      },
+      "writtenOn": "2024-12-17T06:26:59Z",
+      "side": 1,
+      "message": "What does the suffix `_general` mean? I guess it\u0027s more like `_config` or `_config_path`?",
+      "fixSuggestions": [
+        {
+          "fixId": "85200234_16c420cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  std::string custom_keyboard_config_path;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
