@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba7ebe1_0a791eed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215d62a7_67e76ff1",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f68590_9fd8550b",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13776ed_f15c4f37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "41f68590_9fd8550b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 71
+      },
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b1ccd37_8d184bd6",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-12-17T06:26:59Z",
       "side": 1,
       "message": "This shouldn\u0027t be limited to any specific use cases. So, I\u0027d use more generic like `cvd_host_keyboard_config`.",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 21
+      },
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "265d17bb_1ef20062",
+        "filename": "build/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b1ccd37_8d184bd6",
       "range": {
         "startLine": 356,
         "startChar": 0,
@@ -95,6 +161,24 @@
           ]
         }
       ],
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd14597_ef86db17",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee7b7db_bb8f7e5e",
       "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -171,6 +255,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcf54b14_17333ec5",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "I got this name from this section in the design (https://docs.google.com/document/d/1BTLb-fdNqmLH6HV8Wf3Zi9abn2c1Ddp86T3i8g9Xjng/edit?pli\u003d1\u0026tab\u003dt.0#heading\u003dh.mmn9i5se425). So could we finalize the naming ? Since name changing will cause a series of code changes all the way down.",
+      "parentUuid": "109c667a_f060492d",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f054885_ad522a60",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929d7006_40fffe68",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6c785fe_b5e15636",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 3
@@ -182,6 +302,24 @@
       "writtenOn": "2024-12-17T06:28:38Z",
       "side": 1,
       "message": "Can we add logic to fallback to the --input\u003dkeyboard when failed to get the config file path.",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3895eee2_954a5d07",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-17T12:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c785fe_b5e15636",
       "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
