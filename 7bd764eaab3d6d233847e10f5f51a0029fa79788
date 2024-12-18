@@ -39,6 +39,87 @@
       "message": "the word \"ika\" still exists here",
       "revId": "7bd764eaab3d6d233847e10f5f51a0029fa79788",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e338917d_22b11d2b",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-18T23:34:13Z",
+      "side": 1,
+      "message": "This is now a non-const global variable, I\u0027d prefer to avoid that. I think it\u0027s best to have two functions:\n\n```\nstd::map\u003cstd::string, uint16_t\u003e  DefaultDomToLinuxKeyMapping() {\n  // returns the default one\n}\nstd::map\u003cstd::string, uint16_t\u003e  ChromeOsDomToLinuxKeyMapping() {\n  std::map\u003cstd::string, uin16_t\u003e mapping \u003d DefaultDomToLinuxKeyMapping();\n  mapping[\"F1\"] \u003d KEY_BACK;\n  ...\n  return mapping;\n}\n```\n\nThe map should then be passed to the `InputChannelHandler`\u0027s constructor.",
+      "range": {
+        "startLine": 23,
+        "startChar": 39,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76a5761e_5e5e3e2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "static std::map\u003cstd::string, uint16_t\u003e DefaultDomToLinuxKeyMapping() {\n  return {\n      {\"Backquote\", KEY_GRAVE},\n      {\"Backslash\", KEY_BACKSLASH},\n      {\"Backspace\", KEY_BACKSPACE},\n      {\"BracketLeft\", KEY_LEFTBRACE},\n      {\"BracketRight\", KEY_RIGHTBRACE},\n      {\"Comma\", KEY_COMMA},\n      {\"Digit0\", KEY_0},\n      {\"Digit1\", KEY_1},\n      {\"Digit2\", KEY_2},\n      {\"Digit3\", KEY_3},\n      {\"Digit4\", KEY_4},\n      {\"Digit5\", KEY_5},\n      {\"Digit6\", KEY_6},\n      {\"Digit7\", KEY_7},\n      {\"Digit8\", KEY_8},\n      {\"Digit9\", KEY_9},\n      {\"Equal\", KEY_EQUAL},\n      {\"IntlBackslash\", KEY_BACKSLASH},\n      {\"IntlRo\", KEY_RO},\n      {\"IntlYen\", KEY_BACKSLASH},\n      {\"KeyA\", KEY_A},\n      {\"KeyB\", KEY_B},\n      {\"KeyC\", KEY_C},\n      {\"KeyD\", KEY_D},\n      {\"KeyE\", KEY_E},\n      {\"KeyF\", KEY_F},\n      {\"KeyG\", KEY_G},\n      {\"KeyH\", KEY_H},\n      {\"KeyI\", KEY_I},\n      {\"KeyJ\", KEY_J},\n      {\"KeyK\", KEY_K},\n      {\"KeyL\", KEY_L},\n      {\"KeyM\", KEY_M},\n      {\"KeyN\", KEY_N},\n      {\"KeyO\", KEY_O},\n      {\"KeyP\", KEY_P},\n      {\"KeyQ\", KEY_Q},\n      {\"KeyR\", KEY_R},\n      {\"KeyS\", KEY_S},\n      {\"KeyT\", KEY_T},\n      {\"KeyU\", KEY_U},\n      {\"KeyV\", KEY_V},\n      {\"KeyW\", KEY_W},\n      {\"KeyX\", KEY_X},\n      {\"KeyY\", KEY_Y},\n      {\"KeyZ\", KEY_Z},\n      {\"Minus\", KEY_MINUS},\n      {\"Period\", KEY_DOT},\n      {\"Quote\", KEY_APOSTROPHE},\n      {\"Semicolon\", KEY_SEMICOLON},\n      {\"Slash\", KEY_SLASH},\n      {\"AltLeft\", KEY_LEFTALT},\n      {\"AltRight\", KEY_RIGHTALT},\n      {\"CapsLock\", KEY_CAPSLOCK},\n      {\"ContextMenu\", KEY_CONTEXT_MENU},\n      {\"ControlLeft\", KEY_LEFTCTRL},\n      {\"ControlRight\", KEY_RIGHTCTRL},\n      {\"Enter\", KEY_ENTER},\n      {\"MetaLeft\", KEY_LEFTMETA},\n      {\"MetaRight\", KEY_RIGHTMETA},\n      {\"ShiftLeft\", KEY_LEFTSHIFT},\n      {\"ShiftRight\", KEY_RIGHTSHIFT},\n      {\"Space\", KEY_SPACE},\n      {\"Tab\", KEY_TAB},\n      {\"Delete\", KEY_DELETE},\n      {\"End\", KEY_END},\n      {\"Help\", KEY_HELP},\n      {\"Home\", KEY_HOME},\n      {\"Insert\", KEY_INSERT},\n      {\"PageDown\", KEY_PAGEDOWN},\n      {\"PageUp\", KEY_PAGEUP},\n      {\"ArrowDown\", KEY_DOWN},\n      {\"ArrowLeft\", KEY_LEFT},\n      {\"ArrowRight\", KEY_RIGHT},\n      {\"ArrowUp\", KEY_UP},\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "      {\"NumLock\", KEY_NUMLOCK},\n      {\"Numpad0\", KEY_KP0},\n      {\"Numpad1\", KEY_KP1},\n      {\"Numpad2\", KEY_KP2},\n      {\"Numpad3\", KEY_KP3},\n      {\"Numpad4\", KEY_KP4},\n      {\"Numpad5\", KEY_KP5},\n      {\"Numpad6\", KEY_KP6},\n      {\"Numpad7\", KEY_KP7},\n      {\"Numpad8\", KEY_KP8},\n      {\"Numpad9\", KEY_KP9},\n      {\"NumpadAdd\", KEY_KPPLUS},\n      {\"NumpadBackspace\", KEY_BACKSPACE},\n      {\"NumpadClear\", KEY_CLEAR},\n      {\"NumpadComma\", KEY_KPCOMMA},\n      {\"NumpadDecimal\", KEY_KPDOT},\n      {\"NumpadDivide\", KEY_KPSLASH},\n      {\"NumpadEnter\", KEY_KPENTER},\n      {\"NumpadEqual\", KEY_KPEQUAL},\n      /*\n      {\"NumpadClearEntry\", },\n      {\"NumpadHash\", },\n      {\"NumpadMemoryAdd\", },\n      {\"NumpadMemoryClear\", },\n      {\"NumpadMemoryRecall\", },\n      {\"NumpadMemoryStore\", },\n      {\"NumpadMemorySubtract\", },\n      */\n      {\"NumpadMultiply\", KEY_KPASTERISK},\n      {\"NumpadParenLeft\", KEY_KPLEFTPAREN},\n      {\"NumpadParenRight\", KEY_KPRIGHTPAREN},\n      {\"NumpadStar\", KEY_KPASTERISK},\n      {\"NumpadSubtract\", KEY_KPMINUS},\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "      {\"Escape\", KEY_ESC},\n      {\"F1\", KEY_F1},\n      {\"F2\", KEY_F2},\n      {\"F3\", KEY_F3},\n      {\"F4\", KEY_F4},\n      {\"F5\", KEY_F5},\n      {\"F6\", KEY_F6},\n      {\"F7\", KEY_F7},\n      {\"F8\", KEY_F8},\n      {\"F9\", KEY_F9},\n      {\"F10\", KEY_F10},\n      {\"F11\", KEY_F11},\n      {\"F12\", KEY_F12},\n      {\"Fn\", KEY_FN},\n      /*{\"FnLock\", },*/\n      {\"PrintScreen\", KEY_SYSRQ},\n      {\"ScrollLock\", KEY_SCROLLLOCK},\n      {\"Pause\", KEY_PAUSE}};\n}\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "  auto mapping \u003d DefaultDomToLinuxKeyMapping();\n  mapping[\"F1\"] \u003d KEY_BACK;\n  mapping[\"F2\"] \u003d KEY_FORWARD;\n  mapping[\"F3\"] \u003d KEY_REFRESH;\n  mapping[\"F4\"] \u003d KEY_FULL_SCREEN;\n  mapping[\"F5\"] \u003d KEY_SCALE;\n  mapping[\"F6\"] \u003d KEY_BRIGHTNESSDOWN;\n  mapping[\"F7\"] \u003d KEY_BRIGHTNESSUP;\n  mapping[\"F8\"] \u003d KEY_MUTE;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "  const auto it \u003d DefaultDomToLinuxKeyMapping().find(dom_KEY_code);\n  if (it \u003d\u003d DefaultDomToLinuxKeyMapping().end()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bd764eaab3d6d233847e10f5f51a0029fa79788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
