@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78850c3_3a6f4e7a",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-18T19:33:10Z",
+      "side": 1,
+      "message": "I mentioned these on the doc, but I\u0027ll repeat here:\n\nThe [tab] button should not be a toggle like the other 3 because the [tab] key is rarely held down, it\u0027s almost always pushed and released. It\u0027s almost certainly never held down first while other keys are pressed later.\n\nI think you can avoid having to put the [tab] key by changing the handler for the [tab] key: https://stackoverflow.com/questions/3682812/disabling-tab-focus-on-form-elements",
+      "range": {
+        "startLine": 222,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 95
+      },
+      "revId": "f62ddea78696c822b4eaabf3f2d23469938f1586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6dae98_70c0eb12",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-18T19:33:10Z",
+      "side": 1,
+      "message": "Did you test how these colors look with a light theme? The light theme is enabled by passing `theme\u003dlight` in the url parameters to the device page, something like https://localhost:1443/devices/cvd_1-1-1/files/client.html?theme\u003dlight.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 1
+      },
+      "revId": "f62ddea78696c822b4eaabf3f2d23469938f1586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
