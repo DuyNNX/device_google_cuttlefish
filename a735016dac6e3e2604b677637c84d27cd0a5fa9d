@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1acf86c_7263f923",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-18T23:16:34Z",
+      "side": 1,
+      "message": "Yes, another property in android_info.txt pointing to a file with the mappings sounds good.",
+      "parentUuid": "a0571ad4_ae21a96f",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5539d7e_0cc6e5ec",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 1
