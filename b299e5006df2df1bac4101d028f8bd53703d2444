@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6e2362_161315b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-12-18T16:49:01Z",
+      "side": 1,
+      "message": "I believe this will cause `hal_implementation_test` to fail on devices built on this branch alone. If you always steal the system_ext contents from another branch and pick up the virtual HALs, then it should work. But if a Cuttlefish device has no default biometrics hal installed, `hal_implementation_test` will fail.",
+      "revId": "b299e5006df2df1bac4101d028f8bd53703d2444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
