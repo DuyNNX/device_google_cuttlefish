@@ -22,6 +22,7 @@
 #include <vector>
 
 #include <android-base/logging.h>
+#include <fmt/ranges.h>
 #include <fruit/fruit.h>
 
 #include "common/libs/fs/shared_buf.h"
@@ -124,6 +125,15 @@ class StreamerSockets : public virtual SetupFeature {
     cmd.AddParameter("--confui_out_fd=", confui_out_fd_);
     cmd.AddParameter("--sensors_in_fd=", sensors_host_to_guest_fd_);
     cmd.AddParameter("--sensors_out_fd=", sensors_guest_to_host_fd_);
+
+    std::vector<std::string> overlay_join;
+
+    for (const auto& i : instance_.display_configs()) {
+      overlay_join.push_back(i.overlays);
+    }
+
+    cmd.AddParameter("-overlays=",
+                     fmt::format("{}", fmt::join(overlay_join, "|")));
   }
 
   // SetupFeature

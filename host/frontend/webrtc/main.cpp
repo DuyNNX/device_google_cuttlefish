@@ -28,6 +28,7 @@
 #include "google/rpc/code.pb.h"
 #include "host/frontend/webrtc/audio_handler.h"
 #include "host/frontend/webrtc/client_server.h"
+#include "host/frontend/webrtc/composition_manager.h"
 #include "host/frontend/webrtc/connection_observer.h"
 #include "host/frontend/webrtc/display_handler.h"
 #include "host/frontend/webrtc/kernel_log_events_handler.h"
@@ -75,6 +76,7 @@ DEFINE_int32(audio_server_fd, -1, "An fd to listen on for audio frames");
 DEFINE_int32(camera_streamer_fd, -1, "An fd to send client camera frames");
 DEFINE_string(client_dir, "webrtc", "Location of the client files");
 DEFINE_string(group_id, "", "The group id of device");
+DEFINE_string(overlays, "", "Displays to be overlaid");
 
 namespace cuttlefish {
 
@@ -309,8 +311,39 @@ int CuttlefishMain() {
       Streamer::Create(streamer_config, recording_manager, observer_factory);
   CHECK(streamer) << "Could not create streamer";
 
+  // Determine whether to enable Display Composition feature.
+  // It's enabled via the multi-vd config file entry 'overlays'
+  bool composition = false;
+  for (const auto& curinstance : cvd_config->Instances()) {
+    for (const auto& display_config : curinstance.display_configs()) {
+      if (display_config.overlays.length() > 0) {
+        composition = true;
+      }
+    }
+  }
+
+  // Calculate the instance's position within cluster
+  // For display overlay config calculations
+  int instance_index = 0;
+  for (const auto& i : cvd_config->Instances()) {
+    if (i.serial_number() == instance.serial_number()) {
+      break;
+    }
+    instance_index++;
+  }
+  std::string cluster_uuid =
+      fmt::format("{}", cvd_config->ForDefaultEnvironment().cluster_uuid());
+
+  std::unique_ptr<CompositionManager> composition_manager;
+
+  if (composition) {
+    composition_manager = CompositionManager::Create(
+        instance_index + 1, cluster_uuid, FLAGS_overlays, screen_connector);
+  }
+
   auto display_handler = std::make_shared<DisplayHandler>(
-      *streamer, screenshot_handler, screen_connector);
+      *streamer, screenshot_handler, screen_connector,
+      std::move(composition_manager));
 
   if (instance.camera_server_port()) {
     auto camera_controller = streamer->AddCamera(instance.camera_server_port(),

@@ -150,4 +150,13 @@ int CuttlefishConfig::EnvironmentSpecific::wmediumd_mac_prefix() const {
   return (*Dictionary())[kWmediumdMacPrefix].asInt();
 }
 
+static constexpr char kClusterUuid[] = "cluster_uuid";
+void CuttlefishConfig::MutableEnvironmentSpecific::set_cluster_uuid(
+    int cluster_uuid) {
+  (*Dictionary())[kClusterUuid] = cluster_uuid;
+}
+int CuttlefishConfig::EnvironmentSpecific::cluster_uuid() const {
+  return (*Dictionary())[kClusterUuid].asInt();
+}
+
 }  // namespace cuttlefish

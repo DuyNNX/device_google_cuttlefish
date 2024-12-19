@@ -22,14 +22,17 @@
 #include <drm/drm_fourcc.h>
 #include <libyuv.h>
 
+#include "host/frontend/webrtc/composition_manager.h"
 #include "host/frontend/webrtc/libdevice/streamer.h"
 
 namespace cuttlefish {
 
-DisplayHandler::DisplayHandler(webrtc_streaming::Streamer& streamer,
-                               ScreenshotHandler& screenshot_handler,
-                               ScreenConnector& screen_connector)
-    : streamer_(streamer),
+DisplayHandler::DisplayHandler(
+    webrtc_streaming::Streamer& streamer, ScreenshotHandler& screenshot_handler,
+    ScreenConnector& screen_connector,
+    std::unique_ptr<CompositionManager> composition_manager)
+    : composition_manager_(std::move(composition_manager)),
+      streamer_(streamer),
       screenshot_handler_(screenshot_handler),
       screen_connector_(screen_connector),
       frame_repeater_([this]() { RepeatFramesPeriodically(); }) {
@@ -55,6 +58,9 @@ DisplayHandler::DisplayHandler(webrtc_streaming::Streamer& streamer,
 
             std::lock_guard<std::mutex> lock(send_mutex_);
             display_sinks_[display_number] = display;
+            if (composition_manager_) {
+              composition_manager_->OnDisplayCreated(e);
+            }
           } else if constexpr (std::is_same_v<DisplayDestroyedEvent, T>) {
             LOG(VERBOSE) << "Display:" << e.display_number << " destroyed.";
 
@@ -86,13 +92,18 @@ DisplayHandler::GetScreenConnectorCallback() {
   // only to tell the producer how to create a ProcessedFrame to cache into the
   // queue
   DisplayHandler::GenerateProcessedFrameCallback callback =
-      [](std::uint32_t display_number, std::uint32_t frame_width,
-         std::uint32_t frame_height, std::uint32_t frame_fourcc_format,
-         std::uint32_t frame_stride_bytes, std::uint8_t* frame_pixels,
-         WebRtcScProcessedFrame& processed_frame) {
+      [this](std::uint32_t display_number, std::uint32_t frame_width,
+             std::uint32_t frame_height, std::uint32_t frame_fourcc_format,
+             std::uint32_t frame_stride_bytes, std::uint8_t* frame_pixels,
+             WebRtcScProcessedFrame& processed_frame) {
         processed_frame.display_number_ = display_number;
         processed_frame.buf_ =
             std::make_unique<CvdVideoFrameBuffer>(frame_width, frame_height);
+        if (composition_manager_) {
+          composition_manager_->OnFrame(display_number, frame_width,
+                                        frame_height, frame_fourcc_format,
+                                        frame_stride_bytes, frame_pixels);
+        }
         if (frame_fourcc_format == DRM_FORMAT_ARGB8888 ||
             frame_fourcc_format == DRM_FORMAT_XRGB8888) {
           libyuv::ARGBToI420(
@@ -118,6 +129,9 @@ DisplayHandler::GetScreenConnectorCallback() {
 
 [[noreturn]] void DisplayHandler::Loop() {
   for (;;) {
+    if (composition_manager_) {
+      composition_manager_->OnDisplayLoop();
+    }
     auto processed_frame = screen_connector_.OnNextFrame();
 
     std::shared_ptr<CvdVideoFrameBuffer> buffer =

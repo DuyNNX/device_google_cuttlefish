@@ -25,9 +25,11 @@
 #include "host/frontend/webrtc/cvd_video_frame_buffer.h"
 #include "host/frontend/webrtc/libdevice/video_sink.h"
 #include "host/frontend/webrtc/screenshot_handler.h"
+#include "host/frontend/webrtc/shmem.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
 namespace cuttlefish {
+class CompositionManager;
 /**
  * ScreenConnectorImpl will generate this, and enqueue
  *
@@ -62,16 +64,18 @@ class DisplayHandler {
 
   DisplayHandler(webrtc_streaming::Streamer& streamer,
                  ScreenshotHandler& screenshot_handler,
-                 ScreenConnector& screen_connector);
+                 ScreenConnector& screen_connector,
+                 std::unique_ptr<CompositionManager> composition_manager);
   ~DisplayHandler();
 
   [[noreturn]] void Loop();
-
   // If std::nullopt, send last frame for all displays.
   void SendLastFrame(std::optional<uint32_t> display_number);
 
   void AddDisplayClient();
   void RemoveDisplayClient();
+
+  ScreenConnector& GetScreenConnector() { return screen_connector_; }
 
  private:
   struct BufferInfo {
@@ -82,11 +86,11 @@ class DisplayHandler {
     RUNNING,
     STOPPED,
   };
-
   GenerateProcessedFrameCallback GetScreenConnectorCallback();
   void SendBuffers(std::map<uint32_t, std::shared_ptr<BufferInfo>> buffers);
   void RepeatFramesPeriodically();
 
+  std::unique_ptr<CompositionManager> composition_manager_;
   std::map<uint32_t, std::shared_ptr<webrtc_streaming::VideoSink>>
       display_sinks_;
   webrtc_streaming::Streamer& streamer_;
