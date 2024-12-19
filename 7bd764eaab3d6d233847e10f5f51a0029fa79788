@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f2f2be_bd6263a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-19T12:46:30Z",
+      "side": 1,
+      "message": "Forgot to change this, since we used to do this before.",
+      "parentUuid": "4e31dfa7_ca5af3cb",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "7bd764eaab3d6d233847e10f5f51a0029fa79788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c37e74_37d73369",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-17T12:50:34Z",
       "side": 1,
       "message": "the word \"ika\" still exists here",
+      "revId": "7bd764eaab3d6d233847e10f5f51a0029fa79788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa934aeb_e40e7026",
+        "filename": "build/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-19T12:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c37e74_37d73369",
       "revId": "7bd764eaab3d6d233847e10f5f51a0029fa79788",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

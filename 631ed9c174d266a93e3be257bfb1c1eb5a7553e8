@@ -307,6 +307,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0da36e_b41463e8",
+        "filename": "host/commands/assemble_cvd/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-19T12:46:30Z",
+      "side": 1,
+      "message": "Renamed to custom_keyboard_config according to design.",
+      "parentUuid": "3b76d507_1a5bafb1",
+      "revId": "631ed9c174d266a93e3be257bfb1c1eb5a7553e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c785fe_b5e15636",
