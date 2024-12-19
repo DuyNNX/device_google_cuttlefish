@@ -416,6 +416,10 @@ SharedFD SharedFD::MemfdCreate(const std::string& name, unsigned int flags) {
   return std::shared_ptr<FileInstance>(new FileInstance(fd, error_num));
 }
 
+SharedFD SharedFD::WrapFd(int fd, int error_num) {
+  return std::shared_ptr<FileInstance>(new FileInstance(fd, error_num));
+}
+
 SharedFD SharedFD::MemfdCreateWithData(const std::string& name, const std::string& data, unsigned int flags) {
   auto memfd = MemfdCreate(name, flags);
   if (WriteAll(memfd, data) != data.size()) {

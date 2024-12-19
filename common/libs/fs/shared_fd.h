@@ -153,6 +153,7 @@ class SharedFD {
   static SharedFD Event(int initval = 0, int flags = 0);
 #endif
   static SharedFD MemfdCreate(const std::string& name, unsigned int flags = 0);
+  static SharedFD WrapFd(int fd, int error_num);
   static SharedFD MemfdCreateWithData(const std::string& name, const std::string& data, unsigned int flags = 0);
   static SharedFD Mkstemp(std::string* path);
   static int Poll(PollSharedFd* fds, size_t num_fds, int timeout);
