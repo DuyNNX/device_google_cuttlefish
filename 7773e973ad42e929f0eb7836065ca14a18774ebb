@@ -34,6 +34,24 @@
       ],
       "revId": "7773e973ad42e929f0eb7836065ca14a18774ebb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c36457b_1186284c",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-19T22:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8246058_088a3935",
+      "revId": "7773e973ad42e929f0eb7836065ca14a18774ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
