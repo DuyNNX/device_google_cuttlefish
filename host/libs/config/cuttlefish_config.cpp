@@ -212,6 +212,29 @@ bool CuttlefishConfig::sig_server_strict() const {
   return (*dictionary_)[kSigServerStrict].asBool();
 }
 
+bool CuttlefishConfig::OverlaysEnabled() const {
+  LOG(INFO) << "CuttlefishConfig::OverlaysEnabled begin";
+  int index = 0;
+  for (const auto& curinstance : Instances()) {
+    LOG(INFO) << "CuttlefishConfig::OverlaysEnabled iterate instance: "
+              << index++;
+    if (curinstance.display_configs().size() > 0) {
+      LOG(INFO) << "CuttlefishConfig::display_configs().size()="
+                << curinstance.display_configs().size();
+      for (const auto& curdisplay : curinstance.display_configs()) {
+        LOG(INFO) << "curdisplay overlays =" << curdisplay.overlays;
+        if (curdisplay.overlays.length() > 0) {
+          return true;
+        }
+      }
+      LOG(INFO) << "CuttlefishConfig::display_configs().size()="
+                << curinstance.display_configs().size();
+    }
+  }
+  LOG(INFO) << "CuttlefishConfig::OverlaysEnabled end";
+  return false;
+}
+
 static constexpr char kHostToolsVersion[] = "host_tools_version";
 void CuttlefishConfig::set_host_tools_version(
     const std::map<std::string, uint32_t>& versions) {
