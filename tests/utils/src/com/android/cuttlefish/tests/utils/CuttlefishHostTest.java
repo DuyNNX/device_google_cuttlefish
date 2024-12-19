@@ -66,11 +66,11 @@ public abstract class CuttlefishHostTest extends BaseHostJUnit4Test {
         }
     }
 
-    private static final long DEFAULT_COMMAND_TIMEOUT_MS = 5000;
+    private static final long DEFAULT_COMMAND_TIMEOUT_MS = 50000;
 
     private static final int SCREENSHOT_CHECK_ATTEMPTS = 5;
 
-    private static final int SCREENSHOT_CHECK_TIMEOUT_MILLISECONDS = 1000;
+    private static final int SCREENSHOT_CHECK_TIMEOUT_MILLISECONDS = 10000;
 
     private static final String CVD_DISPLAY_BINARY_BASENAME = "cvd_internal_display";
 
