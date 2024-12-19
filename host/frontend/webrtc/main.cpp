@@ -28,6 +28,7 @@
 #include "google/rpc/code.pb.h"
 #include "host/frontend/webrtc/audio_handler.h"
 #include "host/frontend/webrtc/client_server.h"
+#include "host/frontend/webrtc/composition_manager.h"
 #include "host/frontend/webrtc/connection_observer.h"
 #include "host/frontend/webrtc/display_handler.h"
 #include "host/frontend/webrtc/kernel_log_events_handler.h"
@@ -309,8 +310,75 @@ int CuttlefishMain() {
       Streamer::Create(streamer_config, recording_manager, observer_factory);
   CHECK(streamer) << "Could not create streamer";
 
+  // Determine whether to enable Display Composition feature.
+  // It's enabled via the multi-vd config file entry 'overlays'
+  bool composition = false;
+  for (const auto& curinstance : cvd_config->Instances()) {
+    for (const auto& display_config : curinstance.display_configs()) {
+      if (display_config.overlays.length() > 0) {
+        composition = true;
+      }
+    }
+  }
+
+  // Aggregate all the display overlays into a single list per config
+  std::vector<std::string> overlays;
+  for (const auto& display : instance.display_configs()) {
+    overlays.push_back(display.overlays);
+  }
+
+  std::map<int, std::vector<CompositionManager::DisplayOverlay>> domap =
+      CompositionManager::ParseOverlays(overlays);
+  for (auto const& [display_index, display_overlays] : domap) {
+    for (auto const& display_overlay : display_overlays) {
+      if (display_overlay.src_vm_index >= cvd_config->Instances().size()) {
+        LOG(FATAL) << "In valid source overlay VM index: "
+                   << display_overlay.src_vm_index;
+      }
+      const cuttlefish::CuttlefishConfig::InstanceSpecific src_instance =
+          cvd_config->Instances()[display_overlay.src_vm_index];
+
+      if (display_overlay.src_display_index >=
+          src_instance.display_configs().size()) {
+        LOG(FATAL) << "Invalid source overlay display index: "
+                   << display_overlay.src_vm_index;
+      }
+      const cuttlefish::CuttlefishConfig::DisplayConfig src_display =
+          src_instance.display_configs()[display_overlay.src_display_index];
+
+      const cuttlefish::CuttlefishConfig::DisplayConfig dest_display =
+          instance.display_configs()[display_index];
+
+      if (src_display.width != dest_display.width ||
+          src_display.height != dest_display.height) {
+        LOG(FATAL)
+            << "Source and target overlay display must be of identical size.";
+      }
+    }
+  }
+
+  // Calculate the instance's position within cluster
+  // For display overlay config calculations
+  int instance_index = 0;
+  for (const auto& i : cvd_config->Instances()) {
+    if (i.serial_number() == instance.serial_number()) {
+      break;
+    }
+    instance_index++;
+  }
+  std::string group_uuid =
+      fmt::format("{}", cvd_config->ForDefaultEnvironment().group_uuid());
+
+  std::optional<std::unique_ptr<CompositionManager>> composition_manager;
+
+  if (composition) {
+    composition_manager =
+        CompositionManager::Create(instance_index + 1, group_uuid, overlays);
+  }
+
   auto display_handler = std::make_shared<DisplayHandler>(
-      *streamer, screenshot_handler, screen_connector);
+      *streamer, screenshot_handler, screen_connector,
+      std::move(composition_manager));
 
   if (instance.camera_server_port()) {
     auto camera_controller = streamer->AddCamera(instance.camera_server_port(),
