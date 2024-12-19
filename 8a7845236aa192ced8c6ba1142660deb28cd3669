@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0915692_734a621b",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-19T19:37:58Z",
+      "side": 1,
+      "message": "This is no longer used.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 69
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
