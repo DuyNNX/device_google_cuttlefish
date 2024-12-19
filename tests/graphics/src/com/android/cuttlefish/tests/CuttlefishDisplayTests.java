@@ -69,6 +69,7 @@ public class CuttlefishDisplayTests extends CuttlefishHostTest {
 
     @Test
     public void testBasicDisplayOutput() throws Exception {
+        CLog.i("CuttlefishDisplayTests::testBasicDisplayOutput begin");
         getDevice().executeShellCommand(
             String.format("am start -n %s/%s", FULLSCREEN_COLOR_PKG,
                           FULLSCREEN_COLOR_PKG_MAIN_ACTIVITY));
@@ -79,6 +80,7 @@ public class CuttlefishDisplayTests extends CuttlefishHostTest {
             saveScreenshotToTestResults("screenshot", result.failureImage(), mLogs);
         }
         assertThat(result.succeeded()).isTrue();
+        CLog.i("CuttlefishDisplayTests::testBasicDisplayOutput end");
     }
 
 }
