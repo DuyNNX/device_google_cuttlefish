@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8246058_088a3935",
+        "filename": "host/commands/process_sandboxer/sandbox_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-12-19T01:28:51Z",
+      "side": 1,
+      "message": "Extraneous",
+      "fixSuggestions": [
+        {
+          "fixId": "88478cdd_e9c31bc6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/process_sandboxer/sandbox_manager.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7773e973ad42e929f0eb7836065ca14a18774ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
