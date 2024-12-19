@@ -41,6 +41,8 @@ class Semaphore {
     resoure_cv_.notify_one();
   }
 
+  int Count() { return count_; }
+
  private:
   std::mutex mtx_;
   std::condition_variable resoure_cv_;

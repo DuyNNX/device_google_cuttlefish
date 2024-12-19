@@ -76,6 +76,8 @@ class Multiplexer {
 
   void SemWait() { sem_items_.SemWait(); }
 
+  int SemCount() { return sem_items_.Count(); }
+
  private:
   void CheckIdx(const int idx) {
     CHECK(idx >= 0 && idx < queues_.size()) << "queues_ array out of bound";
