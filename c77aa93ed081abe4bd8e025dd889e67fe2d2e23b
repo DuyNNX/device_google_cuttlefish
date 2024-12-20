@@ -34,6 +34,81 @@
       "parentUuid": "4c772923_1b5ab9e3",
       "revId": "c77aa93ed081abe4bd8e025dd889e67fe2d2e23b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7c6be3_b1caee5d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 3364509
+      },
+      "writtenOn": "2024-12-20T04:32:28Z",
+      "side": 1,
+      "message": "This function return `Result\u003c\u003e`, is it safe to cast `Result\u003c\u003e` to `std::optional` here?",
+      "fixSuggestions": [
+        {
+          "fixId": "57db933d_d81cce28",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 711,
+                "startChar": 0,
+                "endLine": 712,
+                "endChar": 0
+              },
+              "replacement": "    if (res_custom_keyboard_config.ok()) {\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 718,
+                "startChar": 0,
+                "endLine": 720,
+                "endChar": 0
+              },
+              "replacement": "    if (res_bgra_support.ok()) {\n      guest_config.supports_bgra_framebuffers \u003d\n          res_bgra_support.value() \u003d\u003d \"true\";\n    }\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 723,
+                "startChar": 0,
+                "endLine": 724,
+                "endChar": 0
+              },
+              "replacement": "    if (res_vhost_user_vsock.ok()) {\n      guest_config.vhost_user_vsock \u003d res_vhost_user_vsock.value() \u003d\u003d \"true\";\n    }\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 727,
+                "startChar": 0,
+                "endLine": 729,
+                "endChar": 0
+              },
+              "replacement": "    if (res_prefer_drm_virgl_when_supported.ok()) {\n      guest_config.prefer_drm_virgl_when_supported \u003d\n          res_prefer_drm_virgl_when_supported.value() \u003d\u003d \"true\";\n    }\n"
+            },
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 732,
+                "startChar": 0,
+                "endLine": 733,
+                "endChar": 0
+              },
+              "replacement": "    if (res_ti50_emulator.ok()) {\n      guest_config.ti50_emulator \u003d res_ti50_emulator.value();\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c77aa93ed081abe4bd8e025dd889e67fe2d2e23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
