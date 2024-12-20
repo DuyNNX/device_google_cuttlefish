@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c840cd48_d71ab569",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2024-12-20T18:54:59Z",
+      "side": 1,
+      "message": "My guess (with no particular backing) is the warning is being proactive.  In the event the provided path argument becomes non-absolute somewhere else in the codebase, there is nothing to indicate to the updater they should start hunting for `link` calls that just changed behavior.  Until they see a `EBADF` in an `errno`.\n\nIf you always use an intended (valid) FD or `AT_FDCWD` for the potential relative root, then nothing surprising happens?\n\nAll speculation on my part.",
+      "revId": "37d925000babb4f41b23515429fcd96f317bfb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
