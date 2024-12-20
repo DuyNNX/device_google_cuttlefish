@@ -53,6 +53,50 @@ void RemoteKeymaster::ForwardCommand(AndroidKeymasterCommand command,
   }
 }
 
+std::string get_attestation_id(const char* prop) {
+  // The frameworks code (in AndroidKeyStoreKeyPairGeneratorSpi.java) populates
+  // device ID values from one of 3 places, so the same logic needs to be
+  // reproduced here.
+  //
+  // In order of preference, the properties checked are:
+  //
+  // 1) `ro.product.<device-id>_for_attestation`: This should only be set in
+  // special cases; in
+  //     particular, AOSP builds for reference devices use a different value
+  //     than the normal builds for the same device (e.g. model of "aosp_raven"
+  //     instead of "raven").
+  ::android::String8 prop_name =
+      ::android::String8::format("ro.product.%s_for_attestation", prop);
+  std::string prop_value =
+      ::android::base::GetProperty(prop_name.c_str(), /* default= */ "");
+  if (!prop_value.empty()) {
+    return prop_value;
+  }
+
+  // 2) `ro.product.vendor.<device-id>`: This property refers to the vendor
+  // code, and so is
+  //    retained even in a GSI environment.
+  prop_name = ::android::String8::format("ro.product.vendor.%s", prop);
+  prop_value =
+      ::android::base::GetProperty(prop_name.c_str(), /* default= */ "");
+  if (!prop_value.empty()) {
+    return prop_value;
+  }
+
+  // 3) `ro.product.<device-id>`: Note that this property is replaced by a
+  // default value when
+  //    running a GSI environment, and so will *not* match the value
+  //    expected/used by the vendor code on the device.
+  prop_name = ::android::String8::format("ro.product.%s", prop);
+  prop_value =
+      ::android::base::GetProperty(prop_name.c_str(), /* default= */ "");
+  if (!prop_value.empty()) {
+    return prop_value;
+  }
+
+  return "";
+}
+
 bool RemoteKeymaster::Initialize() {
   // We don't need to bother with GetVersion, because CF HAL and remote sides
   // are always compiled together, so will never disagree about message
@@ -115,25 +159,15 @@ bool RemoteKeymaster::Initialize() {
   // Skip MEID as it is not present on emulators.
   SetAttestationIdsKM3Request requestKM3(message_version());
 
-  static constexpr char brand_prop_name[] = "ro.product.brand";
-  static constexpr char device_prop_name[] = "ro.product.device";
-  static constexpr char product_prop_name[] = "ro.product.name";
   static constexpr char serial_prop_name[] = "ro.serialno";
-  static constexpr char manufacturer_prop_name[] = "ro.product.manufacturer";
-  static constexpr char model_prop_name[] = "ro.product.model";
 
-  std::string brand_prop_value =
-      android::base::GetProperty(brand_prop_name, "");
-  std::string device_prop_value =
-      android::base::GetProperty(device_prop_name, "");
-  std::string product_prop_value =
-      android::base::GetProperty(product_prop_name, "");
+  std::string brand_prop_value = get_attestation_id("brand");
+  std::string device_prop_value = get_attestation_id("device");
+  std::string product_prop_value = get_attestation_id("name");
+  std::string manufacturer_prop_value = get_attestation_id("manufacturer");
+  std::string model_prop_value = get_attestation_id("model");
   std::string serial_prop_value =
       android::base::GetProperty(serial_prop_name, "");
-  std::string manufacturer_prop_value =
-      android::base::GetProperty(manufacturer_prop_name, "");
-  std::string model_prop_value =
-      android::base::GetProperty(model_prop_name, "");
 
   // Currently modem_simulator always returns one fixed value. See
   // `handleGetIMEI` in
