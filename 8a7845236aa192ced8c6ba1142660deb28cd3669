@@ -3,6 +3,987 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17b41477_d64e43e7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "nit: This looks like it has the same result as\n```\nstd::string overlays \u003d display.overlays();\n```\n\nAny reason why you don\u0027t just call `display.overlays()` at line 794?",
+      "range": {
+        "startLine": 784,
+        "startChar": 6,
+        "endLine": 787,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b6979f5_13ecd2d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 783,
+                "startChar": 0,
+                "endLine": 788,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 794,
+                "startChar": 0,
+                "endLine": 795,
+                "endChar": 0
+              },
+              "replacement": "          .overlays \u003d display.overlays(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ef4fba_6c9b6262",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "We use the term \"group\" instead of \"cluster\".",
+      "range": {
+        "startLine": 1384,
+        "startChar": 21,
+        "endLine": 1384,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa91321b_8903750b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 1384,
+                "startChar": 0,
+                "endLine": 1385,
+                "endChar": 0
+              },
+              "replacement": "  mutable_env_config.set_group_uuid(std::time(0));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5adb1d_0f5edcea",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "The instance config is available in the webRTC main, no need to pass this parameter.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dca0de5f_76dd5a59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/streamer.cpp",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd1c9d9_40243c90",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Avoid the extra copy by making `overlay_item` a reference, a `const` reference if possible.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e52246b_e4383377",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  for (const auto\u0026 overlay_item : overlay_items) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "    for (const auto\u0026 overlay_tuple_str : overlay_list) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5032ddba_c2b53707",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "nit: This line shouldn\u0027t be needed, `overlays[display_index]` calls the default constructor if there is no value mapped to the key.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95d1b607_efcc417f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f00af8_6cac6aa6",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Consider calling `trim` on the `overlay_item` for this check.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bba6539f_f9a11e7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    if (overlay_item.empty() || overlay_item \u003d\u003d \"_\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a700587_e225ac65",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Should this be a fatal error instead?",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "785adc60_7f82c02e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "          LOG(FATAL) \u003c\u003c \"Failed to parse display overlay directive: \"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94b1cad_a29ec527",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "What happens if the tuple size is not 2? Shouldn\u0027t there be an error message?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8721f349_ccf745ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "      } else {\n        LOG(ERROR) \u003c\u003c \"Failed to parse display overlay directive: \"\n                   \u003c\u003c overlay_tuple_str;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28618cc8_85ef3f05",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "nit: Incrementing the `display_index` in two different places can be avoided by looping over the indices:\n```\nfor (int display_index \u003d 0; display_index \u003c overlay_items.size(); ++display_index) {\n  auto overlay_item \u003d overlay_items[display_index];\n}\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab261647_6c62e25c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  for (int display_index \u003d 0; display_index \u003c overlay_items.size();\n       display_index++) {\n    auto overlay_item \u003d overlay_items[display_index];\n"
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2964d979_6e1f9bcd",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "nit: `return std::make_unique\u003cCompositionManager\u003e(cluster_index, cluster_uuid, overlays, screen_connector);`",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "baa3d096_1fc516c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  return std::make_unique\u003cCompositionManager\u003e(cluster_index, cluster_uuid,\n                                              overlays, screen_connector);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e05dd7_94008c21",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Are the `frame_pixels` and `overlay` always the same size?",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e2b879_413a5b67",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "`nullptr`",
+      "range": {
+        "startLine": 133,
+        "startChar": 60,
+        "endLine": 133,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7124ce52_9323f73f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "                local_display_buffers_[e.display_number] !\u003d nullptr;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "      local_display_buffers_.resize(e.display_number + 1, nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579753ab_86a08353",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Simplify the code by using this pattern:\n\n```\nif (local_display_buffers_.size() \u003c\u003d e.display_number) {\n  // resize and fill with nullptr\n}\nif (!local_display_buffers_[e.display_number]) {\n  // Create the buffer\n}\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc534aaf_03a1089e",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "`nullptr`",
+      "range": {
+        "startLine": 137,
+        "startChar": 58,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf2797a2_dfbe05c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "      local_display_buffers_.resize(e.display_number + 1, nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c602a0e1_62e3640b",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "IIUC `overlays_[display_number]`\u0027s elements have a 1:1 relation to `cfg_overlays_[display_number]`. With that in mind:\n\nThere should be a single `map` of `vector` of overlays, those overlays should be of a type that includes both the `DisplayOverlay` config object and the shared memory. Most of the code in this function should move to a `GetOverlayMem` function in that class instead and the code in line 199 should just iterate over the `cfg_overlays_[display_number]` vector calling `GetOverlayMem` on each.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 41
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bcdd0d_e700c7ee",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Isn\u0027t this a fatal error? If this is null, then the returned vector will have an element which is null, which in turn will cause a segmentation fault later.\n\nYou can check for fatal conditions with `CHECK`.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "35cce47f_7190cc95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "#include \"host/frontend/webrtc/utils.h\"\n"
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "    CHECK(tmp_overlay !\u003d nullptr);\n    overlays[i] \u003d tmp_overlay;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc76a2c_3462867f",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "nit: `overlays[i] \u003d ShmemGet(...);`",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3237444_c6867a84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "    overlays[i] \u003d ShmemGet(shmem_name.c_str(), frame_width * frame_height * 4);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d561d8_be6967a4",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "This function is doing two things: copying the frame_pixels to the local shared memory region and composing the overlays into the final frame. I\u0027m guessing all instances are doing only one of these things, the \"secondary\" instances are copying to shared memory, while the \"primary\" is composing with the overlays (let me know if that\u0027s not the case).\n\nTo follow the single responsability principle `CompositionManager` needs to be an abstract class with two subclasses (names here are suggestions only, feel free to change them):\n- `PrimaryCompositionManager` which has the overlays and does the composition on new frame\n- `SecondaryCompositionManager` which has the local memory and only copies on new frame",
+      "range": {
+        "startLine": 181,
+        "startChar": 25,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d7662b_c40b596b",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "You\u0027re reading and writing to this memory without any synchronization, which could cause tearing. You could easily solve this for the majority of cases using 2 or 3 buffers and one atomic integer to mark the buffer to read from.",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 78
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d296328e_3e7bc821",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "This could be null according to the check in line 189, won\u0027t that cause a segfault later?",
+      "range": {
+        "startLine": 195,
+        "startChar": 26,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773ce5ee_307d6c24",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is doing, can you add comments explaining what the function is trying to do and what the static variable is for?",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 3
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c2029c_05b42134",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Looks like this method can be private. If you leave it public then `vm_index` should be an `std::optional\u003cint\u003e`. That avoids forcing code outside this class to know -1 is a special value.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e81dc9f8_714b39e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  std::string MakeLayerName(int display_index, std::optional\u003cint\u003e vm_index);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838becb2_e71c07ca",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "use snake_case",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b628e3b4_51d01afe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.h",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  std::map\u003cint, LastFrameInfo\u003e last_frame_info_map_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a5b3d1_907eb6dc",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "`composition_manager_` should be of type `std::optional` if it might not be present.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "faf52a05_6b687a22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/display_handler.cpp",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "            composition_manager_-\u003eOnDisplayCreated(e);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/display_handler.cpp",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "        composition_manager_-\u003eOnFrame(display_number, frame_width,\n                                      frame_height, frame_fourcc_format,\n                                      frame_stride_bytes, frame_pixels);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/display_handler.cpp",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    composition_manager_-\u003eOnDisplayLoop();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b2f7ca_e11c6c9a",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "nit: consider only capturing `composition_manager_` by reference.",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0915692_734a621b",
         "filename": "host/frontend/webrtc/display_handler.h",
         "patchSetId": 1
@@ -20,6 +1001,162 @@
         "endLine": 78,
         "endChar": 69
       },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a8d9d0_958ee2ff",
+        "filename": "host/frontend/webrtc/shmem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Don\u0027t use numeric file descriptors use the libcuttlefish_fs library. You may have to add the `ShmOpen` static function to it, but truncate and mmap should already be there.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f631ba_c77c4017",
+        "filename": "host/frontend/webrtc/shmem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "This should be unnecessary, except on very specific circumstances that would cause an error anyways. You can just pass `O_TRUNC` to `shm_open` and then `ftruncate` is guaranteed to leave the memory with only zeros.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd867a70_801aaa76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/shmem.cpp",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  int fd \u003d shm_open(name.c_str(), O_RDWR | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/shmem.cpp",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b521a5_d5dc0c9e",
+        "filename": "host/frontend/webrtc/shmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "Returning a raw pointer like this is never a good idea. You should return an instance of an object that implements RAII instead.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "947d7fee_16b4fb2c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/shmem.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "class Shmem {\n public:\n  Shmem(const std::string\u0026 name, int size);\n  ~Shmem();\n  void* Get();\n\n private:\n  void* addr_;\n};"
+            }
+          ]
+        }
+      ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abab652_477a63eb",
+        "filename": "host/frontend/webrtc/shmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-20T03:01:41Z",
+      "side": 1,
+      "message": "This function is never called, that\u0027s most likely an indication of a memory leak.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "743d963d_1574ff48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/shmem.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
