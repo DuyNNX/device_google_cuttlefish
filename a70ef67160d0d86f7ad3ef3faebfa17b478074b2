@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c8986e_1c578255",
+        "filename": "guest/hals/bluetooth/src/hci.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2024-12-20T05:28:54Z",
+      "side": 1,
+      "message": "Since you are running with only 1 thread, is there a way to not have a mutex at all ?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "a70ef67160d0d86f7ad3ef3faebfa17b478074b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b819b471_f52dc920",
+        "filename": "guest/hals/bluetooth/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2024-12-20T05:28:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t panic exit with a error code that is non zero ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "a70ef67160d0d86f7ad3ef3faebfa17b478074b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
