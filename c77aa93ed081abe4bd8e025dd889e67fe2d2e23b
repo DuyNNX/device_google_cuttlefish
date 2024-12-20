@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c372b49_989b8654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2024-12-20T05:33:02Z",
+      "side": 1,
+      "message": "I tried cherry-picking this CL but not the other one under my local checkout, built Ika, and ran `cvd create`. I see the following in launcher.log:\n\n```\ncrosvm E 12-20 05:18:50 3407671 3407671 log_tee.cpp:155] [2024-12-20T05:18:50.383779339+00:00 ERROR crosvm] arg parsing failed: Error parsing option \u0027--input\u0027 with value \u0027custom[path\u003d/tmp/cf_avd_324876/cvd-1/internal/keyboard.sock,config-path\u003d]\u0027: expected a string at position 72\ncrosvm I 12-20 05:18:50 3407671 3407671 log_tee.cpp:164] [2024-12-20T05:18:50.383846396+00:00 INFO  crosvm] invalid argument\n```\n\nThis suggests at some point in the `GetAndroidInfoConfig() -\u003e GuestConfig.custom_keyboard_config -\u003e CuttlefishConfig.custom_keyboard_config` flow, the field is set to an empty string instead of being absent (`!has_value()`). I\u0027ll also take a look locally to see what\u0027s wrong.",
+      "parentUuid": "e788302e_a1bd3bd8",
+      "revId": "c77aa93ed081abe4bd8e025dd889e67fe2d2e23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb7c6be3_b1caee5d",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 5
