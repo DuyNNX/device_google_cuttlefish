@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7449d673_45e0bbc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-12-20T14:06:03Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:device/generic/goldfish/product/generic.mk;l\u003d166?q\u003dbt_vhci_forwarder\u0026sq\u003d\n\nit looks like goldfish still relies on that, should we change that to use HAL impl for cuttlefish instead of default one?",
+      "revId": "320aa82a4031ccb9c8312823b5550ac8fec5dd80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18861058_1aba4cb1",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2024-12-20T14:06:03Z",
+      "side": 1,
+      "message": "out of curiocity, doesn\u0027t new HAL impl need net_admin or net_bt_admin?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 129
+      },
+      "revId": "320aa82a4031ccb9c8312823b5550ac8fec5dd80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
