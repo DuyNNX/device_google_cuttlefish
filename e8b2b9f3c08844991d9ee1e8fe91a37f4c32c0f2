@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3ffeb3_b4f30f63",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2024-12-21T00:49:24Z",
+      "side": 1,
+      "message": "These were fixed once before in aosp/2856404 but it caused b/316226342 so it was reverted.",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "e8b2b9f3c08844991d9ee1e8fe91a37f4c32c0f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
