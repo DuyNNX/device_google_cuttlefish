@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd190b7_e86820c2",
+        "filename": "guest/hals/bluetooth/src/hci.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2024-12-21T00:33:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9ee6d4b_b29a5412",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "a70ef67160d0d86f7ad3ef3faebfa17b478074b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b819b471_f52dc920",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Maybe 😄",
       "parentUuid": "b819b471_f52dc920",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "a70ef67160d0d86f7ad3ef3faebfa17b478074b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8ee128_69171620",
+        "filename": "guest/hals/bluetooth/src/main.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2024-12-21T00:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b95f8b7f_f67dec86",
       "range": {
         "startLine": 36,
         "startChar": 27,
