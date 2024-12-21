@@ -40,6 +40,30 @@
       ],
       "revId": "14e71634959f8cdedeb0d5cccf5419e939ef8942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a397471_3b52d84a",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-12-21T21:41:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f6d025e_c24a8af0",
+      "range": {
+        "startLine": 199,
+        "startChar": 25,
+        "endLine": 199,
+        "endChar": 64
+      },
+      "revId": "14e71634959f8cdedeb0d5cccf5419e939ef8942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
