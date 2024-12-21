@@ -22,6 +22,30 @@
       },
       "revId": "e8b2b9f3c08844991d9ee1e8fe91a37f4c32c0f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb19bfd4_006f8922",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-12-21T21:45:25Z",
+      "side": 1,
+      "message": "Acknowledged - will abandon.",
+      "parentUuid": "3f3ffeb3_b4f30f63",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "e8b2b9f3c08844991d9ee1e8fe91a37f4c32c0f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
