@@ -4,4 +4,9 @@
     <version>1</version>
     <fqname>IBluetoothHci/default</fqname>
   </hal>
+  <hal format="aidl">
+    <name>android.hardware.bluetooth.socket</name>
+    <version>1</version>
+    <fqname>IBluetoothSocket/default</fqname>
+  </hal>
 </manifest>
