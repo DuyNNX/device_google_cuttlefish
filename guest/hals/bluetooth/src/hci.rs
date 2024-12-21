@@ -17,6 +17,11 @@
 use android_hardware_bluetooth::aidl::android::hardware::bluetooth::{
     IBluetoothHci::IBluetoothHci, IBluetoothHciCallbacks::IBluetoothHciCallbacks, Status::Status,
 };
+use android_hardware_bluetooth_socket::aidl::android::hardware::bluetooth::socket::{
+    IBluetoothSocket::IBluetoothSocket, IBluetoothSocketCallback::IBluetoothSocketCallback,
+    LeCocCapabilities::LeCocCapabilities, RfcommCapabilities::RfcommCapabilities,
+    SocketCapabilities::SocketCapabilities, SocketContext::SocketContext,
+};
 
 use binder::{DeathRecipient, IBinder, Interface, Strong};
 use log::{error, info, trace, warn};
@@ -54,11 +59,12 @@ enum ClientState {
 
 struct ServiceState {
     writer: fs::File,
+    socket_callback: Option<Strong<dyn IBluetoothSocketCallback>>,
     client_state: ClientState,
 }
 
+#[derive(Clone)]
 pub struct BluetoothHci {
-    _handle: std::thread::JoinHandle<()>,
     service_state: Arc<Mutex<ServiceState>>,
 }
 
@@ -119,10 +125,11 @@ impl BluetoothHci {
 
         // Create the chip
         let service_state =
-            Arc::new(Mutex::new(ServiceState { writer, client_state: ClientState::Closed }));
+            Arc::new(Mutex::new(ServiceState { writer, socket_callback: None, client_state: ClientState::Closed }));
 
-        // Spawn the thread that will run the polling loop.
-        let handle = {
+        // Spawn and detach the thread that will run the polling loop.
+        // The thread exists for as long as the HAL lives and does not need to be joined.
+        let _ = {
             let service_state = service_state.clone();
             std::thread::spawn(move || loop {
                 let mut data = [0; 4096];
@@ -191,7 +198,7 @@ impl BluetoothHci {
             })
         };
 
-        BluetoothHci { _handle: handle, service_state }
+        BluetoothHci { service_state }
     }
 
     fn send(&self, idc: Idc, data: &[u8]) -> binder::Result<()> {
@@ -281,5 +288,40 @@ impl IBluetoothHci for BluetoothHci {
         info!("IBluetoothHci::sendScoData");
 
         self.send(Idc::ScoData, data)
+    }
+}
+
+impl IBluetoothSocket for BluetoothHci {
+    fn registerCallback(&self, callback: &Strong<dyn IBluetoothSocketCallback>) -> binder::Result<()> {
+        info!("IBluetoothSocket::registerCallback");
+
+        let mut service_state = self.service_state.lock().unwrap();
+        service_state.socket_callback = Some(callback.clone());
+
+        Ok(())
+    }
+
+    fn getSocketCapabilities(&self) -> binder::Result<SocketCapabilities> {
+        info!("IBluetoothSocket::getSocketCapabilities");
+
+        Ok(SocketCapabilities {
+            leCocCapabilities: LeCocCapabilities { numberOfSupportedSockets: 0, mtu: 23 },
+            rfcommCapabilities: RfcommCapabilities {
+                numberOfSupportedSockets: 0,
+                maxFrameSize: 23,
+            },
+        })
+    }
+
+    fn opened(&self, socket: &SocketContext) -> binder::Result<()> {
+        info!("IBluetoothSocket::opened({})", socket.socketId);
+
+        todo!()
+    }
+
+    fn closed(&self, socket_id: i64) -> binder::Result<()> {
+        info!("IBluetoothSocket::closed({})", socket_id);
+
+        todo!()
     }
 }

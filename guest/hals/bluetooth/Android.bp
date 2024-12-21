@@ -23,6 +23,7 @@ rust_binary {
     prefer_rlib: true,
     rustlibs: [
         "android.hardware.bluetooth-V1-rust",
+        "android.hardware.bluetooth.socket-V1-rust",
         "libandroid_logger",
         "libanyhow",
         "libargh",

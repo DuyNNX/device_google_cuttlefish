@@ -18,6 +18,7 @@
 #![allow(unused_imports)]
 
 use android_hardware_bluetooth::aidl::android::hardware::bluetooth::IBluetoothHci::BnBluetoothHci;
+use android_hardware_bluetooth_socket::aidl::android::hardware::bluetooth::socket::IBluetoothSocket::BnBluetoothSocket;
 use binder::{self, BinderFeatures, ProcessState};
 use log::{error, info};
 
@@ -51,12 +52,22 @@ fn main() {
     ProcessState::set_thread_pool_max_thread_count(0);
     ProcessState::start_thread_pool();
 
-    let hci_binder =
-        BnBluetoothHci::new_binder(hci::BluetoothHci::new(&opt.serial), BinderFeatures::default());
+    let service = hci::BluetoothHci::new(&opt.serial);
+
+    let hci_binder = BnBluetoothHci::new_binder(service.clone(), BinderFeatures::default());
 
     info!("Starting ..IBluetoothHci/default");
     binder::add_service("android.hardware.bluetooth.IBluetoothHci/default", hci_binder.as_binder())
         .expect("Failed to register IBluetoothHci/default service");
+
+    let socket_binder = BnBluetoothSocket::new_binder(service.clone(), BinderFeatures::default());
+
+    info!("Starting ..IBluetoothSocket/default");
+    binder::add_service(
+        "android.hardware.bluetooth.socket.IBluetoothSocket/default",
+        socket_binder.as_binder(),
+    )
+    .expect("Failed to register IBluetoothSocket/default service");
 
     ProcessState::join_thread_pool();
     info!("The Bluetooth HAL is shutting down");
