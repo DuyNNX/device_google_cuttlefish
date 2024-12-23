@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe7f11d_6ad55485",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-23T17:34:42Z",
+      "side": 1,
+      "message": "Changed the [Tab] button to normal(non-toggle) button.",
+      "parentUuid": "c78850c3_3a6f4e7a",
+      "range": {
+        "startLine": 222,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 95
+      },
+      "revId": "f62ddea78696c822b4eaabf3f2d23469938f1586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b6dae98_70c0eb12",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-18T19:33:10Z",
       "side": 1,
       "message": "Did you test how these colors look with a light theme? The light theme is enabled by passing `theme\u003dlight` in the url parameters to the device page, something like https://localhost:1443/devices/cvd_1-1-1/files/client.html?theme\u003dlight.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 1
+      },
+      "revId": "f62ddea78696c822b4eaabf3f2d23469938f1586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce30cb1f_2635c44b",
+        "filename": "host/frontend/webrtc/html_client/style.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-23T17:34:42Z",
+      "side": 1,
+      "message": "Changed the color a bit. But I can not paste the screenshot in this comment, so will ping you in chat.",
+      "parentUuid": "7b6dae98_70c0eb12",
       "range": {
         "startLine": 270,
         "startChar": 0,
