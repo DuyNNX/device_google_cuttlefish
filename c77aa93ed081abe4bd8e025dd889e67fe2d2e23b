@@ -147,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebe69b8_a8de961c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-24T07:25:23Z",
+      "side": 1,
+      "message": "Nice catch. Changed to \".ok()\".",
+      "parentUuid": "fb7c6be3_b1caee5d",
+      "revId": "c77aa93ed081abe4bd8e025dd889e67fe2d2e23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d05b9d_78d1f295",
@@ -160,6 +178,24 @@
       "writtenOn": "2024-12-20T05:56:20Z",
       "side": 1,
       "message": "We should return `std::nullopt` if the `kCustomKeyboardConfig` key doesn\u0027t exist. However:\n\n- `Dictionary()` returns a pointer to a [`Json::Value`][1] object.\n- When the key is nonexistent, `operator[]` of `Value` [returns a sentinel null object][2].\n- When `asString()` is called on a null `Value`, [it returns an empty string][3].\n\nThe correct thing to do here is to first check if the key exists, or check if the resulting object is null.\n\n```suggestion\n  auto value \u003d (*Dictionary())[kCustomKeyboardConfig];\n  if (value.isNull()) {\n    return std::nullopt;\n  }\n  return value.asString();\n```\n\nI can confirm `cvd create` works after applying this patch.\n\n[1]: https://android.googlesource.com/platform/external/jsoncpp/+/main/include/json/value.h#193\n[2]: https://android.googlesource.com/platform/external/jsoncpp/+/main/src/lib_json/json_value.cpp#1104\n[3]: https://android.googlesource.com/platform/external/jsoncpp/+/main/src/lib_json/json_value.cpp#631",
+      "revId": "c77aa93ed081abe4bd8e025dd889e67fe2d2e23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958cab5a_cf677254",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2024-12-24T07:25:23Z",
+      "side": 1,
+      "message": "Thanks for catching this !!",
+      "parentUuid": "c9d05b9d_78d1f295",
       "revId": "c77aa93ed081abe4bd8e025dd889e67fe2d2e23b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
