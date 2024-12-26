@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9234139b_a81a750c",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2024-12-26T18:17:36Z",
+      "side": 1,
+      "message": "This isn\u0027t a constant, it\u0027s a pointer to a constant, so it should be named as a regular variable with snake_case.",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 153,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e2707dc_b41d42dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "static const std::map\u003cstd::string, uint16_t\u003e* dom_to_linux_mapping \u003d\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "  dom_to_linux_mapping \u003d \u0026kRewriteDomToLinuxMapping;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/libdevice/keyboard.cpp",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "  const auto it \u003d dom_to_linux_mapping-\u003efind(dom_KEY_code);\n  if (it \u003d\u003d dom_to_linux_mapping-\u003eend()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b1d4101db5c5d7cae35d4a7e39491d08b7aa5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
