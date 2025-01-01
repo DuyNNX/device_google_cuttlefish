@@ -60,6 +60,30 @@
       ],
       "revId": "2b1d4101db5c5d7cae35d4a7e39491d08b7aa5f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d315d5b_c56dd9d9",
+        "filename": "host/frontend/webrtc/libdevice/keyboard.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2025-01-01T22:42:51Z",
+      "side": 1,
+      "message": "Not using this pointer any more.",
+      "parentUuid": "9234139b_a81a750c",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 153,
+        "endChar": 64
+      },
+      "revId": "2b1d4101db5c5d7cae35d4a7e39491d08b7aa5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

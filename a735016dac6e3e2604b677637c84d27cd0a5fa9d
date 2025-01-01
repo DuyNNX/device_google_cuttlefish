@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6650447_c79fd71e",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2025-01-01T22:42:51Z",
+      "side": 1,
+      "message": "Per offline discussions, now adding the mapping in json config and load it to Cuttlefish Config.",
+      "parentUuid": "222a007d_762b35fe",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "a735016dac6e3e2604b677637c84d27cd0a5fa9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5539d7e_0cc6e5ec",
