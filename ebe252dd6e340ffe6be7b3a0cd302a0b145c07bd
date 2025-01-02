@@ -33,6 +33,23 @@
       "message": "Please verify on arm64 CI.",
       "revId": "ebe252dd6e340ffe6be7b3a0cd302a0b145c07bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458dce03_b298725f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-02T07:48:41Z",
+      "side": 1,
+      "message": "Please verify kernel presubmits continue to work as intended with this change?",
+      "revId": "ebe252dd6e340ffe6be7b3a0cd302a0b145c07bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
