@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8464315_d6661a29",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-02T22:44:56Z",
+      "side": 1,
+      "message": "IIRC you can do `auto cvd_config \u003d CF_EXPECT(cuttlefishConfig::Get(), \"Error message here\");` and it will fail if `Get` returns `nullptr`.",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "43258e3bbab1a489910dea892464d2d203ec0aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70a668c_2d9b39e8",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-02T22:44:56Z",
+      "side": 1,
+      "message": "This will force you to put all possible keycodes in the mapping, it would be better to only include those that need changing and write this like\n```\nif (domkey_mapping_config_json[\"mappings\"].isMember(keycode)) {\n    code \u003d domkey_mapping_config_json[\"mappings\"][keycode].asUInt();\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 71
+      },
+      "revId": "43258e3bbab1a489910dea892464d2d203ec0aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
