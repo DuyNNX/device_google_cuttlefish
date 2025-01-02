@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4457df35_3dad469b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-02T07:47:17Z",
+      "side": 1,
+      "message": "Please verify on arm64 CI before we can submit this",
+      "revId": "ebe252dd6e340ffe6be7b3a0cd302a0b145c07bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2022e9bd_608eb64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-02T07:47:17Z",
+      "side": 1,
+      "message": "Please verify on arm64 CI.",
+      "revId": "ebe252dd6e340ffe6be7b3a0cd302a0b145c07bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
