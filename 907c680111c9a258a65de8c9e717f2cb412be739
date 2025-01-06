@@ -33,6 +33,23 @@
       "message": "Please rewrite the first line of the commit message as \"Use textContent instead of innerHTML\"",
       "revId": "907c680111c9a258a65de8c9e717f2cb412be739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e90ee9c_aef385c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-06T22:29:59Z",
+      "side": 1,
+      "message": "you also need to submit this on `main`, not `master`",
+      "revId": "907c680111c9a258a65de8c9e717f2cb412be739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
