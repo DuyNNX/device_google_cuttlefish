@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f36d81_e2e5d3f3",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1123518
+      },
+      "writtenOn": "2025-01-06T18:46:35Z",
+      "side": 1,
+      "message": "Should 6.6 in line 36 \u0026 37 be 6.12?",
+      "range": {
+        "startLine": 36,
+        "startChar": 61,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "390a64a476047f0e543fdf6a4200fe5ed5435d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
