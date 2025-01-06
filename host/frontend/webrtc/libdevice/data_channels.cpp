@@ -279,7 +279,9 @@ class CameraChannelHandler : public DataChannelHandler {
 // TODO(b/297361564)
 class SensorsChannelHandler : public DataChannelHandler {
  public:
-  void OnFirstMessage() override { observer()->OnSensorsChannelOpen(GetBinarySender()); }
+  void OnFirstMessage() override {
+    observer()->OnSensorsChannelOpen(GetJSONSender());
+  }
   Result<void> OnMessageInner(const webrtc::DataBuffer &msg) override {
     if (!first_msg_received_) {
       first_msg_received_ = true;

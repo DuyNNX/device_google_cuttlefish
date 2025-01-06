@@ -82,7 +82,7 @@ class ConnectionObserver {
       std::function<bool(const uint8_t*, size_t)> bluetooth_message_sender) = 0;
   virtual void OnBluetoothMessage(const uint8_t* msg, size_t size) = 0;
   virtual void OnSensorsChannelOpen(
-      std::function<bool(const uint8_t*, size_t)> sensors_message_sender) = 0;
+      std::function<bool(const Json::Value&)> sensors_message_sender) = 0;
   virtual void OnSensorsMessage(const uint8_t* msg, size_t size) = 0;
   virtual void OnSensorsChannelClosed() = 0;
   virtual void OnLightsChannelOpen(

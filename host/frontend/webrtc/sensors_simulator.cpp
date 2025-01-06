@@ -70,38 +70,88 @@ static Eigen::Vector3d calculateGyroscope(std::chrono::duration<double> duration
   return gyro;
 }
 
-std::string SerializeVector(const Eigen::Vector3d& v) {
-  std::stringstream s;
-  s << v(0) << " " << v(1) << " " << v(2);
-  return s.str();
+static bool is_uncalib_sensor(const int id) {
+  return (id == kUncalibMagneticId) || (id == kUncalibGyroscopeId) ||
+         (id == kUncalibAccelerationId);
+}
+
+static int get_calib_sensor_source(const int id) {
+  if (id == kUncalibMagneticId) {
+    return kMagneticId;
+  } else if (id == kUncalibGyroscopeId) {
+    return kGyroscopeId;
+  } else if (id == kUncalibAccelerationId) {
+    return kAccelerationId;
+  } else {
+    return -1;
+  }
 }
 
 }  // namespace
 
 SensorsSimulator::SensorsSimulator()
-    : current_rotation_matrix_(getRotationMatrix(0, 0, 0)),
-      last_event_timestamp_(std::chrono::high_resolution_clock::now()) {}
+    : rot_xyz_(Eigen::Vector3d::Zero()),
+      current_rotation_matrix_(getRotationMatrix(0, 0, 0)),
+      last_event_timestamp_(std::chrono::high_resolution_clock::now()) {
+  for (const auto& p : sensors_lookup) {
+    auto id = p.first;
+    // For now, we keep uncalibrated and calibrated sensor data the same.
+    // So we don't need to store uncalibrated sensor data.
+    if (!is_uncalib_sensor(id)) {
+      sensors_data_[id] = Eigen::Vector3d::Zero();
+    }
+    // Initialize sensors_data based on xyz = (0, 0, 0)
+    RefreshSensors(0, 0, 0);
+  }
+}
 
 // Update sensor values based on new rotation status.
 void SensorsSimulator::RefreshSensors(double x, double y, double z) {
-  xyz_ << x, y, z;
   prior_rotation_matrix_ = current_rotation_matrix_;
   current_rotation_matrix_ = getRotationMatrix(x, y, z);
-  acc_xyz_ = calculateAcceleration(current_rotation_matrix_);
-  mgn_xyz_ = calculateMagnetometer(current_rotation_matrix_);
+  rot_xyz_ << x, y, z;
+  std::lock_guard<std::mutex> lock(sensors_data_mtx_);
+
+  sensors_data_[kAccelerationId] =
+      calculateAcceleration(current_rotation_matrix_);
+
   auto current_time = std::chrono::high_resolution_clock::now();
   std::chrono::duration<double> duration = current_time - last_event_timestamp_;
-  gyro_xyz_ = calculateGyroscope(duration, prior_rotation_matrix_,
-                                 current_rotation_matrix_);
   last_event_timestamp_ = current_time;
+  sensors_data_[kGyroscopeId] = calculateGyroscope(
+      duration, prior_rotation_matrix_, current_rotation_matrix_);
+
+  sensors_data_[kMagneticId] = calculateMagnetometer(current_rotation_matrix_);
 }
 
-// Get sensors' data in string format to be passed as a message.
-std::string SensorsSimulator::GetSensorsData() {
-  std::stringstream sensors_data;
-  sensors_data << SerializeVector(xyz_) << " " << SerializeVector(acc_xyz_) << " "
-               << SerializeVector(mgn_xyz_) << " " << SerializeVector(gyro_xyz_);
-  return sensors_data.str();
+// Get sensors data in JSON format to be passed as a message.
+Json::Value SensorsSimulator::GetSensorsData() {
+  Json::Value sensors_data_obj;
+  {
+    std::lock_guard<std::mutex> lock(sensors_data_mtx_);
+    for (const auto& p : sensors_lookup) {
+      auto id = p.first;
+      auto sensor_name = p.second;
+      // Copy the calibrated sensor data for uncalibrated sensor support
+      if (is_uncalib_sensor(id)) {
+        id = get_calib_sensor_source(id);
+      }
+
+      auto v = sensors_data_[id];
+      Json::Value s(Json::arrayValue);
+      for (int j = 0; j < 3; j++) {
+        s.append(v(j));
+      }
+      sensors_data_obj[sensor_name] = s;
+    }
+  }
+  // Also pack the rotation xyz into the message
+  Json::Value s(Json::arrayValue);
+  for (int j = 0; j < 3; j++) {
+    s.append(rot_xyz_(j));
+  }
+  sensors_data_obj["xyz"] = s;
+  return sensors_data_obj;
 }
 
 }  // namespace webrtc_streaming
