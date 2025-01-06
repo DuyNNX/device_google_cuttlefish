@@ -16,10 +16,28 @@
 
 #pragma once
 
-#include <Eigen/Dense>
-
 #include <chrono>
 #include <string>
+
+#include <Eigen/Dense>
+
+/*
+  These must align with Goldfish sensor IDs as we reuse Goldfish
+  sensor HAL library for Cuttlefish sensor HAL.
+*/
+inline constexpr int kAccelerationId = 0;
+inline constexpr int kGyroscopeId = 1;
+inline constexpr int kMagneticId = 2;
+inline constexpr int kUncalibMagneticId = 9;
+inline constexpr int kUncalibGyroscopeId = 10;
+inline constexpr int kUncalibAccelerationId = 17;
+/*
+  This is a Cuttlefish-specific sensor ID, used to identify the device
+  orientation relative to the East-North-Up coordinates frame. In Cuttlefish,
+  this is not really a sensor but rather input from web UI for us to calculate
+  IMU readings.
+*/
+inline constexpr int kRotationVecId = 31;
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -29,11 +47,14 @@ class SensorsSimulator {
   SensorsSimulator();
   // Update sensor values based on new rotation status.
   void RefreshSensors(double x, double y, double z);
-  // Get sensors data in string format to be passed as a message.
-  std::string GetSensorsData();
+  // Get sensor data for specific sensor id.
+  Eigen::Vector3d GetSensorData(const int);
+  // Loop up the sensor name from the specific sensor id.
+  const std::string& SensorIdToName(const int);
 
  private:
-  Eigen::Vector3d xyz_ {0, 0, 0}, acc_xyz_{0, 0, 0}, mgn_xyz_{0, 0, 0}, gyro_xyz_{0, 0, 0};
+  std::mutex sensors_data_mtx_;
+  std::unordered_map<int, Eigen::Vector3d> sensors_data_;
   Eigen::Matrix3d prior_rotation_matrix_, current_rotation_matrix_;
   std::chrono::time_point<std::chrono::high_resolution_clock> last_event_timestamp_;
 };
