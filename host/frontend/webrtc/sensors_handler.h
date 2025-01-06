@@ -30,13 +30,14 @@ struct SensorsHandler {
   SensorsHandler();
   ~SensorsHandler();
   void HandleMessage(const double x, const double y, const double z);
-  int Subscribe(std::function<void(const uint8_t*, size_t)> send_to_client);
+  int Subscribe(std::function<void(const Json::Value&)> send_to_client);
   void UnSubscribe(int subscriber_id);
 
  private:
   void UpdateSensors();
   SensorsSimulator* sensors_simulator_ = new SensorsSimulator();
-  std::unordered_map<int, std::function<void(const uint8_t*, size_t)>> client_channels_;
+  std::unordered_map<int, std::function<void(const Json::Value&)>>
+      client_channels_;
   int last_client_channel_id_ = -1;
   std::mutex subscribers_mtx_;
 };

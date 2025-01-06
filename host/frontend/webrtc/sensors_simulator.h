@@ -21,19 +21,44 @@
 #include <chrono>
 #include <string>
 
+#include <json/json.h>
+
 namespace cuttlefish {
 namespace webrtc_streaming {
+
+/*
+  It must align with Goldfish sensor IDs as we reuse Goldfish
+  sensor HAL library for Cuttlefish sensor HAL.
+*/
+namespace {
+const int kAccelerationId = 0;
+const int kGyroscopeId = 1;
+const int kMagneticId = 2;
+const int kUncalibMagneticId = 9;
+const int kUncalibGyroscopeId = 10;
+const int kUncalibAccelerationId = 17;
+
+const std::vector<std::pair<const int, const std::string>> sensors_lookup = {
+    {kAccelerationId, "acceleration"},
+    {kGyroscopeId, "gyroscope"},
+    {kMagneticId, "magnetic"},
+    {kUncalibMagneticId, "magnetic-uncalibrated"},
+    {kUncalibGyroscopeId, "gyroscope-uncalibrated"},
+    {kUncalibAccelerationId, "acceleration-uncalibrated"}};
+}  // namespace
 
 class SensorsSimulator {
  public:
   SensorsSimulator();
   // Update sensor values based on new rotation status.
   void RefreshSensors(double x, double y, double z);
-  // Get sensors data in string format to be passed as a message.
-  std::string GetSensorsData();
+  // Get sensors data in JSON format to be passed as a message.
+  Json::Value GetSensorsData();
 
  private:
-  Eigen::Vector3d xyz_ {0, 0, 0}, acc_xyz_{0, 0, 0}, mgn_xyz_{0, 0, 0}, gyro_xyz_{0, 0, 0};
+  std::mutex sensors_data_mtx_;
+  std::unordered_map<int, Eigen::Vector3d> sensors_data_;
+  Eigen::Vector3d rot_xyz_;
   Eigen::Matrix3d prior_rotation_matrix_, current_rotation_matrix_;
   std::chrono::time_point<std::chrono::high_resolution_clock> last_event_timestamp_;
 };
