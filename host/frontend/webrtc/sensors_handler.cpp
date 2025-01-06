@@ -34,7 +34,8 @@ void SensorsHandler::HandleMessage(const double x, const double y, const double 
   UpdateSensors();
 }
 
-int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_to_client) {
+int SensorsHandler::Subscribe(
+    std::function<void(const Json::Value&)> send_to_client) {
   int subscriber_id = ++last_client_channel_id_;
   {
     std::lock_guard<std::mutex> lock(subscribers_mtx_);
@@ -42,10 +43,8 @@ int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_t
   }
 
   // Send device's initial state to the new client.
-  std::string new_sensors_data = sensors_simulator_->GetSensorsData();
-  const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
-  send_to_client(message, new_sensors_data.size());
+  auto new_sensors_data = BuildSensorsMessage();
+  send_to_client(new_sensors_data);
 
   return subscriber_id;
 }
@@ -56,14 +55,29 @@ void SensorsHandler::UnSubscribe(int subscriber_id) {
 }
 
 void SensorsHandler::UpdateSensors() {
-  std::string new_sensors_data = sensors_simulator_->GetSensorsData();
-  const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
+  auto new_sensors_data = BuildSensorsMessage();
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
   for (auto itr = client_channels_.begin(); itr != client_channels_.end();
        itr++) {
-    itr->second(message, new_sensors_data.size());
+    itr->second(new_sensors_data);
   }
+}
+
+Json::Value SensorsHandler::BuildSensorsMessage() {
+  Json::Value sensors_data_obj;
+  int mask_copy = kUiSupportedSensorsMask;
+  for (int id = 0; id < 32; id++) {
+    if (kUiSupportedSensorsMask & (1 << id)) {
+      auto sensor_name = sensors_simulator_->SensorIdToName(id);
+      auto v = sensors_simulator_->GetSensorData(id);
+      Json::Value s(Json::arrayValue);
+      for (int j = 0; j < 3; j++) {
+        s.append(v(j));
+      }
+      sensors_data_obj[sensor_name] = s;
+    }
+  }
+  return sensors_data_obj;
 }
 
 }  // namespace webrtc_streaming

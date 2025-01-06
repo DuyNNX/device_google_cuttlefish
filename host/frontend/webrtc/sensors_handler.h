@@ -16,12 +16,14 @@
 
 #pragma once
 
-#include "host/frontend/webrtc/sensors_simulator.h"
-
 #include <chrono>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
+
+#include <json/json.h>
+
+#include "host/frontend/webrtc/sensors_simulator.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -30,15 +32,20 @@ struct SensorsHandler {
   SensorsHandler();
   ~SensorsHandler();
   void HandleMessage(const double x, const double y, const double z);
-  int Subscribe(std::function<void(const uint8_t*, size_t)> send_to_client);
+  int Subscribe(std::function<void(const Json::Value&)> send_to_client);
   void UnSubscribe(int subscriber_id);
 
  private:
   void UpdateSensors();
+  Json::Value BuildSensorsMessage();
   SensorsSimulator* sensors_simulator_ = new SensorsSimulator();
-  std::unordered_map<int, std::function<void(const uint8_t*, size_t)>> client_channels_;
+  std::unordered_map<int, std::function<void(const Json::Value&)>>
+      client_channels_;
   int last_client_channel_id_ = -1;
   std::mutex subscribers_mtx_;
+  static constexpr int kUiSupportedSensorsMask =
+      (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId) |
+      (1 << kRotationVecId);
 };
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish

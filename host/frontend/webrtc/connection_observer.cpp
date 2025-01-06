@@ -220,7 +220,7 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
     bluetooth_handler_->handleMessage(msg, size);
   }
 
-  void OnSensorsChannelOpen(std::function<bool(const uint8_t *, size_t)>
+  void OnSensorsChannelOpen(std::function<bool(const Json::Value &)>
                                 sensors_message_sender) override {
     sensors_subscription_id = sensors_handler_->Subscribe(sensors_message_sender);
     LOG(VERBOSE) << "Sensors channel open";
