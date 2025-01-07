@@ -22,6 +22,30 @@
       },
       "revId": "390a64a476047f0e543fdf6a4200fe5ed5435d9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5ea014_27a96cfc",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1959117
+      },
+      "writtenOn": "2025-01-07T00:14:15Z",
+      "side": 1,
+      "message": "The issue turned out to be elsewhere",
+      "parentUuid": "c2f36d81_e2e5d3f3",
+      "range": {
+        "startLine": 36,
+        "startChar": 61,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "390a64a476047f0e543fdf6a4200fe5ed5435d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
