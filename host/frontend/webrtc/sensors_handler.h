@@ -16,30 +16,57 @@
 
 #pragma once
 
-#include "host/frontend/webrtc/sensors_simulator.h"
-
 #include <chrono>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
 
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/fs/shared_select.h"
+#include "host/frontend/webrtc/sensors_simulator.h"
+#include "host/libs/config/config_constants.h"
+
 namespace cuttlefish {
 namespace webrtc_streaming {
 
+struct SensorsHalBackend {
+  SensorsHalBackend(SharedFD from_guest_fd, SharedFD to_guest_fd,
+                    std::shared_ptr<SensorsSimulator> sensors_simulator);
+  ~SensorsHalBackend();
+
+ private:
+  void processHalRequest();
+  void UpdateSensorHal(Json::Value& sensors_data);
+  std::shared_ptr<SensorsSimulator> sensors_simulator_;
+  std::atomic<bool> hal_activated_ = false;
+  SharedFD read_;
+  SharedFD write_;
+  std::thread req_responder_thread_;
+  std::thread data_reporter_thread_;
+  int interval_ms_ = 1000;
+  int enabled_mask_ =
+      (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId);
+  const int kRxBufSize = 64;
+};
+
 struct SensorsHandler {
-  SensorsHandler();
-  ~SensorsHandler();
+  SensorsHandler(SharedFD from_guest_fd, SharedFD to_guest_fd);
+  ~SensorsHandler() = default;
   void HandleMessage(const double x, const double y, const double z);
   int Subscribe(std::function<void(const Json::Value&)> send_to_client);
   void UnSubscribe(int subscriber_id);
 
  private:
-  void UpdateSensors();
-  SensorsSimulator* sensors_simulator_ = new SensorsSimulator();
+  void UpdateSensorUI(Json::Value& sensors_data);
+  std::shared_ptr<SensorsSimulator> sensors_simulator_ =
+      std::make_shared<SensorsSimulator>();
+  std::shared_ptr<SensorsHalBackend> sensors_hal_backend_;
   std::unordered_map<int, std::function<void(const Json::Value&)>>
       client_channels_;
   int last_client_channel_id_ = -1;
   std::mutex subscribers_mtx_;
 };
+
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish
