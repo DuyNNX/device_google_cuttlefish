@@ -46,8 +46,9 @@ struct SensorsHalBackend {
   std::thread req_responder_thread_;
   std::thread data_reporter_thread_;
   int interval_ms_ = 1000;
-  int enabled_mask_ =
-      (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId);
+  int enabled_mask_ = (1 << kAccelerationId) | (1 << kGyroscopeId) |
+                      (1 << kMagneticId) | (1 << kUncalibGyroscopeId) |
+                      (1 << kUncalibAccelerationId);
   const int kRxBufSize = 64;
 };
 
