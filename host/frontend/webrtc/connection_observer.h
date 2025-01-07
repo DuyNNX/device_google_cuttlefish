@@ -37,6 +37,7 @@ class CfConnectionObserverFactory
   CfConnectionObserverFactory(
       InputConnector& input_connector,
       KernelLogEventsHandler* kernel_log_events_handler,
+      std::shared_ptr<webrtc_streaming::SensorsHandler> sensors_handler,
       std::shared_ptr<webrtc_streaming::LightsObserver> lights_observer);
   ~CfConnectionObserverFactory() override = default;
 
