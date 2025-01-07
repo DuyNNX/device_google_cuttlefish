@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a75933_a51005fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2025-01-07T19:22:46Z",
+      "side": 1,
+      "message": "Can we move Go? We have owned the kernel under test for a long time for this target. Also, the xTS coverage is the same. Thanks.",
+      "revId": "34643c27450efc30c2e0f76f8f92cfbc57e3635c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99138d79_0ad7fd05",
         "filename": "shared/BoardConfig.mk",
         "patchSetId": 7
