@@ -22,6 +22,30 @@
       },
       "revId": "34643c27450efc30c2e0f76f8f92cfbc57e3635c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c019a2f_4b17f014",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1959117
+      },
+      "writtenOn": "2025-01-07T16:58:08Z",
+      "side": 1,
+      "message": "This is devins proposal to get around the build-issue found in https://android-build.corp.google.com/build_explorer/artifact_viewer/P87713966/cf_x86_64_only_phone-next-userdebug/logs/build_error.log?attemptId\u003dlatest",
+      "parentUuid": "99138d79_0ad7fd05",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "34643c27450efc30c2e0f76f8f92cfbc57e3635c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
