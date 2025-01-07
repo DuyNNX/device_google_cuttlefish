@@ -24,14 +24,82 @@
 namespace cuttlefish {
 namespace webrtc_streaming {
 
-SensorsHandler::SensorsHandler() {}
+SensorsHalBackend::SensorsHalBackend(SharedFD from_guest, SharedFD to_guest,
+                                     SensorsSimulator* sensors_simulator) {
+  read_ = std::move(from_guest);
+  write_ = std::move(to_guest);
+  sensors_simulator_ = sensors_simulator;
 
-SensorsHandler::~SensorsHandler() {}
+  respond_hal_thread_ = std::thread([this] {
+    SharedFDSet read_set_;
+    while (true) {
+      read_set_.Set(read_);
+      Select(&read_set_, nullptr, nullptr, nullptr);
+      std::vector<char> rx_buf(kRxBufSize);
+      auto bytes_read = read_->Read(rx_buf.data(), rx_buf.size());
+      CHECK(bytes_read >= 0)
+          << "Error in reading from the sensor HAL: " << bytes_read;
+      std::string s(rx_buf.data(), bytes_read);
+      if (s == "list-sensors") {
+        auto message = std::to_string(this->enabled_mask_) + "\n";
+        WriteAll(write_, message.data(), message.size());
+        hal_activated_.notify_all();
+      }
+    }
+  });
+
+  update_hal_thread_ = std::thread([this] {
+    std::unique_lock lock(hal_activated_mtx_);
+    hal_activated_.wait(lock);
+    while (true) {
+      auto sensors_data = sensors_simulator_->GetSensorsData();
+      UpdateSensorHal(sensors_data);
+      std::this_thread::sleep_for(std::chrono::milliseconds(interval_ms_));
+    }
+  });
+}
+
+SensorsHalBackend::~SensorsHalBackend() {
+  if (respond_hal_thread_.joinable()) {
+    respond_hal_thread_.join();
+  }
+  if (update_hal_thread_.joinable()) {
+    update_hal_thread_.join();
+  }
+}
+
+void SensorsHalBackend::UpdateSensorHal(Json::Value& sensors_data) {
+  for (int i = 0; i < sensors_lookup.size(); i++) {
+    auto sensor_id = sensors_lookup[i].first;
+    if (!(enabled_mask_ & (1 << sensor_id))) {
+      continue;
+    }
+    auto sensor_name = sensors_lookup[i].second;
+    if (!sensors_data.isMember(sensor_name)) {
+      continue;
+    }
+    // Assemble the message to align with Goldfish's 3d sensor
+    // data report format: <sensor_name>:<x>:<y>:<z>
+    auto v = sensors_data[sensor_name];
+    auto message = std::string(sensor_name) + ":";
+    for (int j = 0; j < 3; j++) {
+      message = message + v[0].asString() + ":";
+    }
+    message = message + "\n";
+    WriteAll(write_, message.data(), message.size());
+  }
+}
+
+SensorsHandler::SensorsHandler(SharedFD from_guest, SharedFD to_guest) {
+  sensors_hal_backend_ =
+      new SensorsHalBackend(from_guest, to_guest, sensors_simulator_);
+}
 
 // Get new sensor values and send them to client.
 void SensorsHandler::HandleMessage(const double x, const double y, const double z) {
   sensors_simulator_->RefreshSensors(x, y, z);
-  UpdateSensors();
+  auto sensors_data = sensors_simulator_->GetSensorsData();
+  UpdateSensorUI(sensors_data);
 }
 
 int SensorsHandler::Subscribe(
@@ -43,8 +111,8 @@ int SensorsHandler::Subscribe(
   }
 
   // Send device's initial state to the new client.
-  auto new_sensors_data = sensors_simulator_->GetSensorsData();
-  send_to_client(new_sensors_data);
+  auto sensors_data = sensors_simulator_->GetSensorsData();
+  send_to_client(sensors_data);
 
   return subscriber_id;
 }
@@ -54,12 +122,11 @@ void SensorsHandler::UnSubscribe(int subscriber_id) {
   client_channels_.erase(subscriber_id);
 }
 
-void SensorsHandler::UpdateSensors() {
-  auto new_sensors_data = sensors_simulator_->GetSensorsData();
+void SensorsHandler::UpdateSensorUI(Json::Value& sensors_data) {
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
   for (auto itr = client_channels_.begin(); itr != client_channels_.end();
        itr++) {
-    itr->second(new_sensors_data);
+    itr->second(sensors_data);
   }
 }
 
