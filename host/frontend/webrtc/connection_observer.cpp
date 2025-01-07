@@ -388,9 +388,11 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
 CfConnectionObserverFactory::CfConnectionObserverFactory(
     InputConnector &input_connector,
     KernelLogEventsHandler *kernel_log_events_handler,
+    std::shared_ptr<webrtc_streaming::SensorsHandler> sensors_handler,
     std::shared_ptr<webrtc_streaming::LightsObserver> lights_observer)
     : input_connector_(input_connector),
       kernel_log_events_handler_(kernel_log_events_handler),
+      shared_sensors_handler_(sensors_handler),
       lights_observer_(lights_observer) {}
 
 std::shared_ptr<webrtc_streaming::ConnectionObserver>

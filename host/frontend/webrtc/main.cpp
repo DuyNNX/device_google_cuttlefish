@@ -236,6 +236,11 @@ int CuttlefishMain() {
   auto kernel_log_events_client = SharedFD::Dup(FLAGS_kernel_log_events_fd);
   close(FLAGS_kernel_log_events_fd);
 
+  auto sensors_from_guest_fd = cuttlefish::SharedFD::Dup(FLAGS_sensors_out_fd);
+  close(FLAGS_sensors_out_fd);
+  auto sensors_to_guest_fd = cuttlefish::SharedFD::Dup(FLAGS_sensors_in_fd);
+  close(FLAGS_sensors_in_fd);
+
   confui::PipeConnectionPair conf_ui_comm_fd_pair{
       .from_guest_ = SharedFD::Dup(FLAGS_confui_out_fd),
       .to_guest_ = SharedFD::Dup(FLAGS_confui_in_fd)};
@@ -298,8 +303,14 @@ int CuttlefishMain() {
     lights_observer->Start();
   }
 
+  std::shared_ptr<cuttlefish::webrtc_streaming::SensorsHandler>
+      sensors_handler =
+          std::make_shared<cuttlefish::webrtc_streaming::SensorsHandler>(
+              sensors_from_guest_fd, sensors_to_guest_fd);
+
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
-      confui_virtual_input, &kernel_logs_event_handler, lights_observer);
+      confui_virtual_input, &kernel_logs_event_handler, sensors_handler,
+      lights_observer);
 
   RecordingManager recording_manager;
 

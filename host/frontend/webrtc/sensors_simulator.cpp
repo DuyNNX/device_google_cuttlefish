@@ -100,7 +100,7 @@ SensorsSimulator::SensorsSimulator()
     if (!is_uncalib_sensor(id)) {
       sensors_data_[id] = Eigen::Vector3d::Zero();
     }
-    // Initialize sensors_data based on xyz = (0, 0, 0)
+    // Initialize sensors_data_ based on xyz = (0, 0, 0)
     RefreshSensors(0, 0, 0);
   }
 }
