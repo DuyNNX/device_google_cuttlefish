@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "896c0709_f43e1fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-08T02:22:12Z",
+      "side": 1,
+      "message": "Let\u0027s do Go in a follow up change. I suspect this change will unearth some downstream virtual device issues regardless so it will be better for Viktor\u0027s team if the kernels get bumped now and we get that information back as soon as possible.",
+      "parentUuid": "d3a75933_a51005fb",
+      "revId": "34643c27450efc30c2e0f76f8f92cfbc57e3635c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99138d79_0ad7fd05",
