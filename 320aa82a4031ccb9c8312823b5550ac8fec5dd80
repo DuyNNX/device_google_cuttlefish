@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fff83bc6_8d969a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2025-01-08T10:09:47Z",
+      "side": 1,
+      "message": "I split off the deletion of bt_vhci_forwarder to another change.\nAfter discussion with Erwin goldfish will also be updated to use the new HAL.",
+      "parentUuid": "3b571759_c63ed019",
+      "revId": "320aa82a4031ccb9c8312823b5550ac8fec5dd80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18861058_1aba4cb1",
         "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
         "patchSetId": 2
