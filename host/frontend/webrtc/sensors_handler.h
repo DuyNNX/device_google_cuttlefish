@@ -34,7 +34,7 @@ struct SensorsHalBackend {
   SensorsHalBackend(SharedFD from_guest_fd, SharedFD to_guest_fd,
                     std::shared_ptr<SensorsSimulator> sensors_simulator);
   ~SensorsHalBackend();
-  std::function<bool(const Json::Value &)> GetRebootNotifier();
+  std::function<bool(const Json::Value&)> GetRebootNotifier();
 
  private:
   void processHalRequest();

@@ -24,9 +24,9 @@
 namespace cuttlefish {
 namespace webrtc_streaming {
 
-SensorsHalBackend::SensorsHalBackend(SharedFD from_guest_fd,
-                                     SharedFD to_guest_fd,
-                                     std::shared_ptr<SensorsSimulator> sensors_simulator) {
+SensorsHalBackend::SensorsHalBackend(
+    SharedFD from_guest_fd, SharedFD to_guest_fd,
+    std::shared_ptr<SensorsSimulator> sensors_simulator) {
   read_ = std::move(from_guest_fd);
   write_ = std::move(to_guest_fd);
   sensors_simulator_ = sensors_simulator;
@@ -65,8 +65,8 @@ SensorsHalBackend::~SensorsHalBackend() {
 void SensorsHalBackend::processHalRequest() {
   std::vector<char> rx_buf(kRxBufSize);
   auto bytes_read = read_->Read(rx_buf.data(), rx_buf.size());
-  CHECK(bytes_read >= 0)
-      << "Error in reading from the sensor HAL: " << bytes_read;
+  CHECK(bytes_read >= 0) << "Error in reading from the sensor HAL: "
+                         << bytes_read;
   std::string s(rx_buf.data(), bytes_read);
   if (s == "list-sensors") {
     auto message = std::to_string(this->enabled_mask_) + "\n";
@@ -97,20 +97,18 @@ void SensorsHalBackend::UpdateSensorHal(Json::Value& sensors_data) {
   }
 }
 
-std::function<bool(const Json::Value &)> SensorsHalBackend::GetRebootNotifier() {
-  return [this](const Json::Value &msg) {
-      if (msg["event"] == kBootloaderLoadedMessage && hal_activated_) {
-        hal_activated_ = false;
-      }
-      return 0;
+std::function<bool(const Json::Value&)> SensorsHalBackend::GetRebootNotifier() {
+  return [this](const Json::Value& msg) {
+    if (msg["event"] == kBootloaderLoadedMessage && hal_activated_) {
+      hal_activated_ = false;
+    }
+    return 0;
   };
 }
 
-SensorsHandler::SensorsHandler(SharedFD from_guest_fd,
-                               SharedFD to_guest_fd) {
-  sensors_hal_backend_ =
-      std::make_shared<SensorsHalBackend>(from_guest_fd,
-          to_guest_fd, sensors_simulator_);
+SensorsHandler::SensorsHandler(SharedFD from_guest_fd, SharedFD to_guest_fd) {
+  sensors_hal_backend_ = std::make_shared<SensorsHalBackend>(
+      from_guest_fd, to_guest_fd, sensors_simulator_);
 }
 
 // Get new sensor values and send them to client.
@@ -146,6 +144,10 @@ void SensorsHandler::UpdateSensorUI(Json::Value& sensors_data) {
        itr++) {
     itr->second(sensors_data);
   }
+}
+
+std::shared_ptr<SensorsHalBackend> SensorsHandler::getSensorsHalBackend() {
+  return sensors_hal_backend_;
 }
 
 }  // namespace webrtc_streaming
