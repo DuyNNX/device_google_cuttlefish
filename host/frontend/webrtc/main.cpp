@@ -331,6 +331,8 @@ int CuttlefishMain() {
     streamer->SetHardwareSpec("camera_passthrough", true);
   }
 
+  observer_factory->SetRebootNotifierForSensors();
+
   observer_factory->SetDisplayHandler(display_handler);
 
   const auto touchpad_configs = instance.touchpad_configs();

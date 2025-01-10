@@ -95,6 +95,12 @@ void KernelLogEventsHandler::ReadLoop() {
         message["metadata"] = (*read_result)->metadata;
         DeliverEvent(message);
       }
+      if ((*read_result)->event == monitor::Event::BootloaderLoaded) {
+        Json::Value message;
+        message["event"] = kBootloaderLoadedMessage;
+        message["metadata"] = (*read_result)->metadata;
+        DeliverEvent(message);
+      }
     }
   }
 }

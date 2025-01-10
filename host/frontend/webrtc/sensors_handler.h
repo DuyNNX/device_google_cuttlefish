@@ -34,6 +34,7 @@ struct SensorsHalBackend {
   SensorsHalBackend(SharedFD from_guest_fd, SharedFD to_guest_fd,
                     std::shared_ptr<SensorsSimulator> sensors_simulator);
   ~SensorsHalBackend();
+  std::function<void(const Json::Value&)> GetRebootListner();
 
  private:
   void processHalRequest();
@@ -56,6 +57,7 @@ struct SensorsHandler {
   void HandleMessage(const double x, const double y, const double z);
   int Subscribe(std::function<void(const Json::Value&)> send_to_client);
   void UnSubscribe(int subscriber_id);
+  std::shared_ptr<SensorsHalBackend> getSensorsHalBackend();
 
  private:
   void UpdateSensorUI(Json::Value& sensors_data);
