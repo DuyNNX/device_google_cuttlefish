@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcd6fdb_6a59d3cc",
+        "filename": "host/frontend/webrtc_operator/assets/js/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-10T19:02:00Z",
+      "side": 1,
+      "message": "This one has to be `innerHTML` because it\u0027s deleting the entire DOM subtree, not just the text content of the element.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "68724f0d_148f22c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc_operator/assets/js/index.js",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "    ul.innerHTML \u003d \u0027\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c3885de01875ebda47d180efb4080ecc7a37566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
