@@ -97,6 +97,14 @@ void SensorsHalBackend::UpdateSensorHal(Json::Value& sensors_data) {
   }
 }
 
+std::function<void(const Json::Value&)> SensorsHalBackend::GetRebootListener() {
+  return [this](const Json::Value& msg) {
+    if (msg["event"] == kBootloaderLoadedMessage && hal_activated_) {
+      hal_activated_ = false;
+    }
+  };
+}
+
 SensorsHandler::SensorsHandler(SharedFD from_guest_fd, SharedFD to_guest_fd) {
   sensors_hal_backend_ = std::make_shared<SensorsHalBackend>(
       from_guest_fd, to_guest_fd, sensors_simulator_);
@@ -135,6 +143,10 @@ void SensorsHandler::UpdateSensorUI(Json::Value& sensors_data) {
        itr++) {
     itr->second(sensors_data);
   }
+}
+
+std::shared_ptr<SensorsHalBackend> SensorsHandler::getSensorsHalBackend() {
+  return sensors_hal_backend_;
 }
 
 }  // namespace webrtc_streaming
