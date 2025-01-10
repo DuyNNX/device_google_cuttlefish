@@ -51,6 +51,8 @@ class CfConnectionObserverFactory
 
   void SetCameraHandler(CameraController* controller);
 
+  void SetRebootNotifierForSensors();
+
  private:
   InputConnector& input_connector_;
   KernelLogEventsHandler* kernel_log_events_handler_;
