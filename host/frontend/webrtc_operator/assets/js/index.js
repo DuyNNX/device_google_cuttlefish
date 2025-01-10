@@ -49,7 +49,7 @@ class DeviceListApp {
 
   #ShowNewDeviceList(device_ids) {
     let ul = document.getElementById('device-list');
-    ul.innerHTML = '';
+    ul.textContent = '';
     let count = 1;
     let device_to_button_map = {};
     for (const devId of device_ids) {
