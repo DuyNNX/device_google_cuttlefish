@@ -69,6 +69,24 @@
       "parentUuid": "83ba71be_c6c2a238",
       "revId": "5dc6b14b61192de53df74974286f1b735f52af0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60232f8a_87bc9788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-10T18:50:52Z",
+      "side": 1,
+      "message": "Actually, I know what happened: Two Google reviewers must approve a change from an external contributor. I\u0027ve added someone else to review it.",
+      "parentUuid": "bd410071_e76606d0",
+      "revId": "5dc6b14b61192de53df74974286f1b735f52af0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
