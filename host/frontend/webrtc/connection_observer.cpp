@@ -422,4 +422,10 @@ void CfConnectionObserverFactory::SetCameraHandler(
     CameraController *controller) {
   camera_controller_ = controller;
 }
+
+void CfConnectionObserverFactory::SetRebootNotifierForSensors() {
+  auto sb = shared_sensors_handler_->getSensorsHalBackend();
+  auto sensors_reboot_notifier = sb->GetRebootNotifier();
+  kernel_log_events_handler_->AddSubscriber(sensors_reboot_notifier);
+}
 }  // namespace cuttlefish
