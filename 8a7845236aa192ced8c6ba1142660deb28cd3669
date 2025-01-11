@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf91cb12_ee664891",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17b41477_d64e43e7",
+      "range": {
+        "startLine": 784,
+        "startChar": 6,
+        "endLine": 787,
+        "endChar": 7
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ef4fba_6c9b6262",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77469123_a85a0971",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ef4fba_6c9b6262",
+      "range": {
+        "startLine": 1384,
+        "startChar": 21,
+        "endLine": 1384,
+        "endChar": 37
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a5adb1d_0f5edcea",
@@ -130,6 +178,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24065b05_23bcdbec",
+        "filename": "host/commands/run_cvd/launch/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5adb1d_0f5edcea",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 70
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -185,6 +257,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cf660f_ef68175d",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd1c9d9_40243c90",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5032ddba_c2b53707",
@@ -222,6 +318,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df781c3a_9d770731",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5032ddba_c2b53707",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 60
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -267,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eaaa886_112ea880",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f00af8_6cac6aa6",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a700587_e225ac65",
@@ -308,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1542a24b_ec115123",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a700587_e225ac65",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94b1cad_a29ec527",
@@ -345,6 +513,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b73954_97d0654d",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94b1cad_a29ec527",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 7
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -420,6 +612,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a6106b_ab199d37",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28618cc8_85ef3f05",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2964d979_6e1f9bcd",
@@ -461,6 +677,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d3c7bb_b4926b56",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "I did try this but it fails with error since Constructor is private.  Basically the same issue documented here [1].  If you know a cleaner way I\u0027m happy to try!!\n\n1: https://stackoverflow.com/questions/65286678/make-unique-cannot-access-private-constructor-in-static-member",
+      "parentUuid": "2964d979_6e1f9bcd",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e05dd7_94008c21",
@@ -474,6 +714,30 @@
       "writtenOn": "2024-12-20T03:01:41Z",
       "side": 1,
       "message": "Are the `frame_pixels` and `overlay` always the same size?",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daefd771_c12fc105",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Yes it\u0027s required in this implementation. I also just added some validation to main() to enforce this more strictly as well. LMK thoughts.",
+      "parentUuid": "45e05dd7_94008c21",
       "range": {
         "startLine": 110,
         "startChar": 13,
@@ -535,6 +799,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "450b396a_89246a8d",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e2b879_413a5b67",
+      "range": {
+        "startLine": 133,
+        "startChar": 60,
+        "endLine": 133,
+        "endChar": 61
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579753ab_86a08353",
@@ -548,6 +836,30 @@
       "writtenOn": "2024-12-20T03:01:41Z",
       "side": 1,
       "message": "Simplify the code by using this pattern:\n\n```\nif (local_display_buffers_.size() \u003c\u003d e.display_number) {\n  // resize and fill with nullptr\n}\nif (!local_display_buffers_[e.display_number]) {\n  // Create the buffer\n}\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cb93c2_57f30c8e",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579753ab_86a08353",
       "range": {
         "startLine": 135,
         "startChar": 2,
@@ -595,6 +907,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f1d714_7e002f73",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc534aaf_03a1089e",
+      "range": {
+        "startLine": 137,
+        "startChar": 58,
+        "endLine": 137,
+        "endChar": 59
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -673,6 +1009,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6fdd7ed_deb7ee3d",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Currently it\u0027s not a fatal error in the sense - it\u0027s possible to refer to a display overlay that has not been initialized yet. Since the IPC buffers are not guaranteed to be there there is a check each dereference, and the overlay is only rendered if its valid (non-null).  Let me know thoughts on this approach, I\u0027m happy to tweak it, thanks!",
+      "parentUuid": "99bcdd0d_e700c7ee",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dc76a2c_3462867f",
@@ -710,6 +1070,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d28844_70e21545",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc76a2c_3462867f",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 5
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -783,6 +1167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "638a5c97_8f922a8d",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "I\u0027ve tried to build all the logic assuming that IPC buffers might not yet exist - just to handle the case of a delayed startup.  I have seen it take significant time for some displays to get created, so I\u0027ve tried to allow for overlays that \u0027dont yet exist\u0027 hence the null checks - and allow LastFrameInfo to contain a null poitner  - once the buffer exists it will overwrite the null.  Let me know if you have any ideas to approach this better as I\u0027m happy to improve it!",
+      "parentUuid": "d296328e_3e7bc821",
+      "range": {
+        "startLine": 195,
+        "startChar": 26,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "773ce5ee_307d6c24",
@@ -796,6 +1204,30 @@
       "writtenOn": "2024-12-20T03:01:41Z",
       "side": 1,
       "message": "I don\u0027t understand what this is doing, can you add comments explaining what the function is trying to do and what the static variable is for?",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 3
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b76604e_ddbabe78",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "I\u0027ve removed the method completely in favor of a new Force-refresh approach. See the calls to \u0027ComposeFrame\u0027 now from the DisplayHandler class.  This old algorithm looks to send frames too fast causing some issues, so instead I\u0027ve hooked into some logic that is frame limited. I believe you\u0027re familair with that code as well so I\u0027d love to hear your opinion on the new approach.\n\nIn essence, overlays need to be force-refreshed. Since when they update the \u0027underlay\u0027 VM does not get notified, and display doesn\u0027t update. Now this logic is forcing every display to recompose all of its layers. Let me know thoughts.",
+      "parentUuid": "773ce5ee_307d6c24",
       "range": {
         "startLine": 216,
         "startChar": 2,
@@ -857,6 +1289,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baa210c_4abb6d07",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c2029c_05b42134",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838becb2_e71c07ca",
@@ -894,6 +1350,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe4a2b1_5f4b247b",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838becb2_e71c07ca",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 48
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -959,6 +1439,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71a8522_395027b1",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a5b3d1_907eb6dc",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1b2f7ca_e11c6c9a",
@@ -982,6 +1486,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f086781_11b503a4",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b2f7ca_e11c6c9a",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0915692_734a621b",
@@ -995,6 +1523,30 @@
       "writtenOn": "2024-12-19T19:37:58Z",
       "side": 1,
       "message": "This is no longer used.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 69
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea29645_711438f9",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0915692_734a621b",
       "range": {
         "startLine": 78,
         "startChar": 2,
@@ -1079,6 +1631,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344f0219_7b2b8061",
+        "filename": "host/frontend/webrtc/shmem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f631ba_c77c4017",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1b521a5_d5dc0c9e",
@@ -1120,6 +1696,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51bc2cf_c7e3c89f",
+        "filename": "host/frontend/webrtc/shmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "I\u0027ve logged b/384995790 to add this as a follow up CL. Agreed and it\u0027s a great idea.  We\u0027re actively tracking these follow up CLs as well.",
+      "parentUuid": "f1b521a5_d5dc0c9e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1abab652_477a63eb",
@@ -1157,6 +1757,30 @@
           ]
         }
       ],
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ff6761_c1204524",
+        "filename": "host/frontend/webrtc/shmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-11T00:46:44Z",
+      "side": 1,
+      "message": "Great catch. I did a couple things here - 1) added a destructor to CompositionManager which explicitly closes out the buffers 2) also logged b/384995790 which will implement RAII for all buffer references as follow up CL that will also add a layer of reliable cleanup here. LMK thoughts.",
+      "parentUuid": "1abab652_477a63eb",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 63
+      },
       "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
