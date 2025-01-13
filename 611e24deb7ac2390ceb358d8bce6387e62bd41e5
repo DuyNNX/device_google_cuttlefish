@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b814bb_342e876c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2025-01-13T06:42:21Z",
+      "side": 1,
+      "message": "`virtio_pci_modern_dev.ko` is removed from `kernel/prebuilts/common-modules/virtual-device/6.6/x86-64` in aosp/3441999\nso we need to get it from `kernel/prebuilts/6.6/x86-64` now.",
+      "revId": "611e24deb7ac2390ceb358d8bce6387e62bd41e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
