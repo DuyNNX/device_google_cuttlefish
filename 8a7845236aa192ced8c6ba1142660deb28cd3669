@@ -1512,6 +1512,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ce86244_247b49cf",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-13T22:34:55Z",
+      "side": 1,
+      "message": "not done yet. my suggestion was to put `[\u0026composition_manager_]` instead  of `[this]`, but is\u0027t only a suggestion, you can leave it as is if you expect to use more of the class\u0027 members in the closure later.",
+      "parentUuid": "1f086781_11b503a4",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0915692_734a621b",
         "filename": "host/frontend/webrtc/display_handler.h",
         "patchSetId": 1
@@ -1710,6 +1734,30 @@
       "side": 1,
       "message": "I\u0027ve logged b/384995790 to add this as a follow up CL. Agreed and it\u0027s a great idea.  We\u0027re actively tracking these follow up CLs as well.",
       "parentUuid": "f1b521a5_d5dc0c9e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797c02ae_0e6867a1",
+        "filename": "host/frontend/webrtc/shmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-13T22:34:55Z",
+      "side": 1,
+      "message": "The implementation of a RAII wrapper for these pointers should be quite simple and add lots of value. For example, you wouldn\u0027t need the custom destructor to ensure `ShmemClose` is always called. Please add it in this cl.\nIt could be as simple as a class like this:\n\n```\nclass Shmem {\npublic:\nstatic Result\u003cShmem\u003e Create(std::string name, int size) {\n  // Calls ShmemCreate(name, size) and returns the new object, check for errors with CF_EXPECT\n  // Note that the string is not passed as reference to this function and it needs to be moved to the Shmem constructor instead of copied. Look at go/totw/117 for details.\n}\n\n~Shmem() {\nShmemClose(addr_, name_, size_);\n}\n\n// Other functions, probably just getters for the members\n\nprivate:\nShmem(void* shmem, std::string name, int size) : shmem_(shmem), name_(std::move(name)), size_(size) {}\n\nvoid* shmem_;\nstd::string name_;\nint size_;\n};\n```",
+      "parentUuid": "b51bc2cf_c7e3c89f",
       "range": {
         "startLine": 19,
         "startChar": 0,

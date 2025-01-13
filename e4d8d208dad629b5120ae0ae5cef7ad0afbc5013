@@ -16,6 +16,57 @@
       "message": "I implemented one bugfix which aims to fix a framerate freeze, and also made one pass of general code review updates (thanks @jemoreira@google.com for the great review.)\n\nOptimizations still pending for this CL are:\n- Ringbuffer\n- Config schema usability upgrade\n\nI push another patch to this CL soon with the above.",
       "revId": "e4d8d208dad629b5120ae0ae5cef7ad0afbc5013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855ace18_de8ffef9",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-13T22:34:55Z",
+      "side": 1,
+      "message": "nit:\n```\nauto overlay_item \u003d android::base::Trime(overlay_items[display_index]);\n```\nreplaces the 3 different copies of the string with only one and ensures `Trim` is only called once. It also make the following code less likely to encounter issues when splitting by spaces by using the trimmed string instead of the original.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "583bb127_0dc21195",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    auto overlay_item \u003d android::base::Trim(overlay_items[display_index]);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/composition_manager.cpp",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    if (overlay_item \u003d\u003d \"\" || overlay_item \u003d\u003d \"_\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4d8d208dad629b5120ae0ae5cef7ad0afbc5013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
