@@ -16,6 +16,24 @@
       "message": "Do you know why it breaks the windows build?",
       "revId": "93bf238db920ff6f0cc47bf2bd704f7d97e76940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3acfc5_b77c9667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-01-13T18:35:09Z",
+      "side": 1,
+      "message": "See logs here: https://android-build.corp.google.com/build_explorer/artifact_viewer/12902410/emulator-windows_x64_gfxstream/logs/build.log?from\u003dbranchRoute \n\n```\n00:57:15(13:53.84) bld | FAILED: android/third_party/modem-simulator/CMakeFiles/modem_simulator_lib.dir/C_/buildbot/src/android/emu-master-dev/device/google/cuttlefish/host/commands/modem_simulator/nvram_config.cpp.obj\n00:57:15(13:53.49) bld | C:\\buildbot\\src\\android\\emu-master-dev\\prebuilts\\clang\\host\\windows-x86\\clang-r530567\\bin\\clang-cl.exe  /nologo -TP @android\\third_party\\modem-simulator\\CMakeFiles\\modem_simulator_lib.dir\\C_\\buildbot\\src\\android\\emu-master-dev\\device\\google\\cuttlefish\\host\\commands\\modem_simulator\\nvram_config.cpp.obj.rsp /showIncludes /Foandroid/third_party/modem-simulator/CMakeFiles/modem_simulator_lib.dir/C_/buildbot/src/android/emu-master-dev/device/google/cuttlefish/host/commands/modem_simulator/nvram_config.cpp.obj /Fdandroid\\third_party\\modem-simulator\\CMakeFiles\\modem_simulator_lib.dir\\modem_simulator_lib.pdb -c -- C:/buildbot/src/android/emu-master-dev/device/google/cuttlefish/host/commands/modem_simulator/nvram_config.cpp\n00:57:15(13:53.49) bld | C:/buildbot/src/android/emu-master-dev/device/google/cuttlefish/host/commands/modem_simulator/nvram_config.cpp(111,5): error: use of undeclared identifier \u0027EMULATOR_LOG_0\u0027; did you mean \u0027EMULATOR_LOG_INFO\u0027?\n00:57:15(13:53.49) bld | 111 |     LOG(ERROR) \u003c\u003c \"Could not get real path for file \" \u003c\u003c file;\n00:57:15(13:53.15) bld | |     ^\n00:57:15(13:53.15) bld | C:/buildbot/src/android/emu-master-dev/hardware/google/aemu/base/include/aemu/base/logging/Log.h(139,37): note: expanded from macro \u0027LOG\u0027\n00:57:15(13:53.15) bld | 139 | #define LOG(severity) LOG_LAZY_EVAL(LOG_IS_ON(severity), LOG_MESSAGE_STREAM_COMPACT(severity))```",
+      "parentUuid": "065bc0ee_c834bd1e",
+      "revId": "93bf238db920ff6f0cc47bf2bd704f7d97e76940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
