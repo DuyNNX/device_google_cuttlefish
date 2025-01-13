@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7e3b14_73e7f41f",
+        "filename": "host/commands/run_cvd/launch/secure_env.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2025-01-13T21:53:39Z",
+      "side": 1,
+      "message": "Don\u0027t we need to guard these and L67, 68 with the flag?  Possibly also secure_env_not_windows_main.cpp?",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 63
+      },
+      "revId": "ac79249f0e0dbdadf0b2b9748073c58268ffd82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
