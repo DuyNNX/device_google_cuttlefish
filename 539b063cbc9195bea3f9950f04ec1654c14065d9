@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a67bbc_1118d786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1971940
+      },
+      "writtenOn": "2025-01-13T17:16:31Z",
+      "side": 1,
+      "message": "Also causing breakages in b/389187552.",
+      "revId": "539b063cbc9195bea3f9950f04ec1654c14065d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
