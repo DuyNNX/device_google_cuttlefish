@@ -201,10 +201,9 @@ void InputConnectorBuilder::WithSwitches(SharedFD server) {
                                         event_type_);
 }
 
-void InputConnectorBuilder::WithRotary(SharedFD server) {
+void InputConnectorBuilder::WithRotary(SharedFD conn) {
   CHECK(!connector_->devices_.rotary) << "Rotary already specified";
-  connector_->devices_.rotary.emplace(NewServerInputConnection(server),
-                                      event_type_);
+  connector_->devices_.rotary.emplace(NewFullDuplexFdInputConnection(conn));
 }
 
 void InputConnectorBuilder::WithMouse(SharedFD server) {
