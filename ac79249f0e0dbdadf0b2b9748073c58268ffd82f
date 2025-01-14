@@ -22,6 +22,30 @@
       },
       "revId": "ac79249f0e0dbdadf0b2b9748073c58268ffd82f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0915fca8_4e303b20",
+        "filename": "host/commands/run_cvd/launch/secure_env.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-14T20:10:10Z",
+      "side": 1,
+      "message": "Yes. I moved the latest changes from internal repo.",
+      "parentUuid": "ec7e3b14_73e7f41f",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 63
+      },
+      "revId": "ac79249f0e0dbdadf0b2b9748073c58268ffd82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
