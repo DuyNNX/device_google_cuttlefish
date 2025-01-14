@@ -19,6 +19,8 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 
+#include "host/libs/input_connector/full_duplex_fd_input_connection.h"
+
 namespace cuttlefish {
 namespace {
 class ServerInputConnection : public InputConnection {
@@ -29,7 +31,7 @@ class ServerInputConnection : public InputConnection {
 
  private:
   SharedFD server_;
-  SharedFD client_;
+  std::unique_ptr<InputConnection> client_;
   std::mutex client_mtx_;
   std::thread monitor_;
 
@@ -41,34 +43,39 @@ ServerInputConnection::ServerInputConnection(SharedFD server)
 
 void ServerInputConnection::MonitorLoop() {
   for (;;) {
-    client_ = SharedFD::Accept(*server_);
-    if (!client_->IsOpen()) {
-      LOG(ERROR) << "Failed to accept on input socket: " << client_->StrError();
+    SharedFD client = SharedFD::Accept(*server_);
+    if (!client->IsOpen()) {
+      LOG(ERROR) << "Failed to accept on input socket: " << client->StrError();
       continue;
     }
+    {
+      std::lock_guard lock(client_mtx_);
+      client_ = NewFullDuplexFdInputConnection(client);
+    }
     do {
-      // Keep reading from the fd to detect when it closes.
+      // Keep reading from the client fd to detect when it closes.
       char buf[128];
-      auto res = client_->Read(buf, sizeof(buf));
+      auto res = client->Read(buf, sizeof(buf));
       if (res < 0) {
         LOG(ERROR) << "Failed to read from input client: "
-                   << client_->StrError();
+                   << client->StrError();
       } else if (res > 0) {
         LOG(VERBOSE) << "Received " << res << " bytes on input socket";
       } else {
+        // The other side of the connection was closed.
         std::lock_guard<std::mutex> lock(client_mtx_);
-        client_->Close();
+        client_.reset();
       }
-    } while (client_->IsOpen());
+      // No need to lock the mutex here, we're only reading the value of the
+      // pointer which is only ever set in this thread.
+    } while (client_);
   }
 }
 
 Result<void> ServerInputConnection::WriteEvents(const void* data, size_t len) {
   std::lock_guard<std::mutex> lock(client_mtx_);
-  CF_EXPECT(client_->IsOpen(), "No input client connected");
-  auto res = WriteAll(client_, reinterpret_cast<const char*>(data), len);
-  CF_EXPECT(res == len, "Failed to write entire event buffer: wrote "
-                            << res << " of " << len << "bytes");
+  CF_EXPECT(client_ != nullptr, "No input client connected");
+  CF_EXPECT(client_->WriteEvents(data, len));
   return {};
 }
 

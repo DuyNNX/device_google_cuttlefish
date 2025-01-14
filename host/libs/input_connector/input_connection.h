@@ -22,6 +22,8 @@
 
 namespace cuttlefish {
 
+// A connection to an input device implementation, allowing to inject events to
+// the device.
 class InputConnection {
  public:
   virtual ~InputConnection() = default;
@@ -29,8 +31,12 @@ class InputConnection {
   virtual Result<void> WriteEvents(const void* data, size_t len) = 0;
 };
 
-// Create an input device that accepts connection on a socket (TCP or UNIX) and
-// writes input events to its client (typically crosvm).
+// Create an connection to an input device that accepts connections on a socket
+// (TCP or UNIX) and writes input events to its client (typically crosvm).
 std::unique_ptr<InputConnection> NewServerInputConnection(SharedFD server_fd);
+
+// Create a connection to an input device over a full duplex file descriptor
+// (socket pair, connection accepted on a socket, etc).
+std::unique_ptr<InputConnection> NewFullDuplexFdInputConnection(SharedFD fd);
 
 }  // namespace cuttlefish
