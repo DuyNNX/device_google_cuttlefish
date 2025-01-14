@@ -1,0 +1,283 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ab350c_e38b0163",
+        "filename": "common/libs/security/jcardsim_channel.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "Please follow Google C++ style.  That means the first include should be jcardsim_channel.h (as it is), followed by a block of standard C++ includes (\u003ciostream\u003e in this case), followed by a block of Android includes (keymaster/mem.h here) followed by a block of local includes (none here).  Blocks are separated by blank lines.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a54419b3_0abf4b6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/security/jcardsim_channel.cpp",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cc03db_276f96bc",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74fad003_dfd49512",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/security/jcardsim_channel_sharedfd.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692786e3_2b2be23a",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "Should this be char?  I think uint8_t makes more sense (so does the Gerrit AI).",
+      "range": {
+        "startLine": 75,
+        "startChar": 40,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83b15ca9_866739b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/security/jcardsim_channel_sharedfd.cpp",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  auto message_bytes \u003d reinterpret_cast\u003cuint8_t*\u003e(message-\u003epayload);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980debc3_548a8546",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "Add a blank line between includes and beginning of code.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1c6024d_1d5b7f83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/security/jcardsim_channel_sharedfd.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6486b5d_f9c3c065",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "There are two",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c546797b_dc8905c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/security/jcardsim_channel_sharedfd.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": " * IPC/RPC calls. Sends messages over two file descriptors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5de67f6_0d4dab28",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "Apply style rules.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bfb1bb_39e612e1",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:00:28Z",
+      "side": 1,
+      "message": "Why static?  This is already in an anonymous namespace.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee8739ac_e1e6d930",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "std::string JVMLibrary() {\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "std::string JcardSimLib() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
