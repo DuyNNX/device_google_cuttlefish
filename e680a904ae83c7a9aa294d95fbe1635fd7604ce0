@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fd770a_421591b0",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-01-14T22:18:26Z",
+      "side": 1,
+      "message": "Why multiple copyright headers?",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77b2f8af_d7aceca2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e680a904ae83c7a9aa294d95fbe1635fd7604ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
