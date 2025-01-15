@@ -285,6 +285,30 @@
       ],
       "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afd7bfb_e4346c15",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:26:37Z",
+      "side": 1,
+      "message": "Also if it remains a constant, it should be [named like a constant](https://google.github.io/styleguide/cppguide.html#Constant_Names), e.g. `kConstantName`.",
+      "parentUuid": "91a9cd17_ffc0f8a4",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 77
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
