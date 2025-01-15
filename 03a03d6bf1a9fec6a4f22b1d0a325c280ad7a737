@@ -1,0 +1,290 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2801bcbc_4fc1d879",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "The [style guide](https://google.github.io/styleguide/cppguide.html#Function_Names) recommendation is to name functions in the `UpperCamelCase` format.\n\nHowever since this file is already inconsistent `lowerCamelCase` would be acceptable if you insist.",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a112b8_95756696",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "Should `rot_xyz_` also be protected by `sensors_data_mtx_`?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "faf9d578_187f474a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "  rot_xyz_ \u003d Eigen::Vector3d(x, y, z);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90d4ad8_ba31d88a",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "If `sensors_data_` doens\u0027t have a member at index `id` this returns a default-constructed instance of `Eigen::Vector3d`. `Eigen::Vector3d` is a `typedef` named version of `Eigen::Matrix`, which may or may not initialize its members [dependent on compiler options](https://cs.android.com/android/platform/superproject/main/+/main:external/eigen/Eigen/src/Core/Matrix.h;l\u003d262;drc\u003d4a310f9979056ad8a6465c707b433eddd2fda464), possibly leading to access of invalid memory. `get_calib_sensor_source` can return `-1` which may not be set in the map.\n\nCan this explicitly handle the case where there is no member at `id`?",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 32
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46107a2d_1a058003",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "Should `rot_xyz_` also be protected by `sensors_data_mtx_`?",
+      "range": {
+        "startLine": 151,
+        "startChar": 13,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cb79b0_64d7c760",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "nit: should be in a block after the other includes.\n\nTechnically following the [Names and Order of Includes section of the style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes) these should be\n\n```\n#include \u003cchrono\u003e\n#include \u003cstring\u003e\n\n#include \u003cEigen/Dense\u003e\n#include \u003cjson/json.h\u003e\n```\n(groups #5 and #7 from the style guide)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbf6a63_6e384427",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "Using unnamed `namespace`s in header files is [against the style guide](https://google.github.io/styleguide/cppguide.html#Internal_Linkage).\n\n\u003e Do not use internal linkage in `.h` files.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a70b78f_700870e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6d882a_c4229e2e",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "nit: `inline constexpr` is better for headers.\n\nSee https://abseil.io/tips/168, with more detail in https://abseil.io/tips/140 if you\u0027re interested.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47d77c0f_1d338d6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "inline constexpr int kAccelerationId \u003d 0;\ninline constexpr int kGyroscopeId \u003d 1;\ninline constexpr int kMagneticId \u003d 2;\ninline constexpr int kUncalibMagneticId \u003d 9;\ninline constexpr int kUncalibGyroscopeId \u003d 10;\ninline constexpr int kUncalibAccelerationId \u003d 17;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a9cd17_ffc0f8a4",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:01:33Z",
+      "side": 1,
+      "message": "Please define a function that returns this instance, using the [`NoDestructor`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/no_destructor.h;l\u003d34;drc\u003d916ea5e6f9a51d2d9358df21d4d215fce58967a0) type.\n\nThis satisfies the [style guide policy](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) to deliberately leak any globals that include dynamic allocations.\n\nPlease put the implementation of this function in the `.cpp` file.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "523cbcdd_9fefc9db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \u003candroid-base/no_destructor.h\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "const std::vector\u003cstd::pair\u003cconst int, const std::string\u003e\u003e\u0026 GetSensorsLookup() {\n  static const android::base::NoDestructor\u003cstd::vector\u003cstd::pair\u003cconst int, const std::string\u003e\u003e\u003e sensors_lookup({\n      {kAccelerationId, \"acceleration\"},\n      {kGyroscopeId, \"gyroscope\"},\n      {kMagneticId, \"magnetic\"},\n      {kUncalibMagneticId, \"magnetic-uncalibrated\"},\n      {kUncalibGyroscopeId, \"gyroscope-uncalibrated\"},\n      {kUncalibAccelerationId, \"acceleration-uncalibrated\"}});\n  return *sensors_lookup;\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
