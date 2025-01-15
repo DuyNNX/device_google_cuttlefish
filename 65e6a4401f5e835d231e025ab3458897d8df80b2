@@ -1,0 +1,309 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4239fb83_bbf39e28",
+        "filename": "host/frontend/webrtc/connection_observer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Rather than a `std::shared_ptr`, can this be an ordinary reference? By the definition in `main`, it looks like the `sensors_handler` variable is going to live for the rest of the program lifetime anyway.\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34b41af_6cef8b67",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Can this be a regular reference? Is the `SesnrosHalBackend` expected to outlive the `SensorsSimulator` argument it receives as an input otherwise?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d08330_3a06b3b5",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Unless `read_` references a `O_NONBLOCK` socket, this loop doesn\u0027t contribute anything. `Select` can block on `O_NONBLOCK` sockets and multiple file descriptors at once or use a timeout, but this is only using a single socket with no timeout.\n\nCan this be reduced to\n```c++\nwhile (true) {\n  processHalRequest();\n}\n```\n?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6222ed27_776f0548",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "nit: `UpperCamelCase`\n\nSee the [style guide](https://google.github.io/styleguide/cppguide.html#Function_Names)",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86e25768_e6050f57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "        ProcessHalRequest();\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHalBackend::ProcessHalRequest() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4207c0b_5484ea55",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Can this use a structured binding and a for-each loop over `sensors_lookup`?\n\nSee https://en.cppreference.com/w/cpp/language/structured_binding",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4abf95b4_3e9c35f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  for (const auto\u0026 [sensor_id, sensor_name] : sensors_lookup) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d941f8_f782a357",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Can this check for an error?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63cbd59_5eaa9475",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Both types here should probably be `class`es rather than `struct`s by this point.\n\nSee [Structs vs Classes](https://google.github.io/styleguide/cppguide.html#Structs_vs._Classes) and [Declaration Order](https://google.github.io/styleguide/cppguide.html#Declaration_Order) in the style guide.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46d6a692_a8fc4644",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "class SensorsHalBackend {\n public:\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  void UpdateSensorHal(const Json::Value\u0026 sensors_data);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "class SensorsHandler {\n public:\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  void UpdateSensorUI(const Json::Value\u0026 sensors_data);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bb8707_a63a44ba",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "Can these be regular members rather than `std::shared_ptr`s? Are these expected to outlive the `SensorsHandler` instance?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1235cf59_81864e95",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-15T22:27:23Z",
+      "side": 1,
+      "message": "It looks like some [callers](https://cs.android.com/android/platform/superproject/main/+/main:device/generic/goldfish/hals/sensors/multihal_sensors_qemu.cpp;l\u003d117;drc\u003d4a310f9979056ad8a6465c707b433eddd2fda464) of the `goldfish::SensorsTransport` interface assumes that messages can be sent and received atomically, that they aren\u0027t fragmented in transport.\n\nI\u0027m not sure if this guarantee holds across all the intermediate stages that implement virtio-console. It may be safer to impose an additional encoding here of [message length][message body] messages to avoid fragments.",
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
