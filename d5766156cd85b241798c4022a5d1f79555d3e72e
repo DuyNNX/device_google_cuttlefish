@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371359c6_da95ed35",
+        "filename": "host/frontend/webrtc/html_client/js/keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-15T01:47:32Z",
+      "side": 1,
+      "message": "please avoid this parameter and just create two functions: `processButton` and `processToggleButton`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e97cd6b_04a9ab4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/keyboard.js",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "function processButton(buttonName, keyCode, dc) {\n  function onMouseDown(evt) {\n    dc.sendKeyEvent(keyCode, \"keydown\");\n  }\n\n  function onMouseUp(evt) {\n    dc.sendKeyEvent(keyCode, \"keyup\");\n  }\n  let button \u003d document.getElementById(buttonName);\n  button.style.display \u003d \"\";\n  button.disabled \u003d false;\n  button.addEventListener(\u0027mousedown\u0027, onMouseDown);\n  button.addEventListener(\u0027mouseup\u0027, onMouseUp);\n}\n\nfunction processToggleButton(buttonName, keyCode, dc) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/keyboard.js",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    toggle \u003d !toggle;\n    if (toggle) dc.sendKeyEvent(keyCode, \"keydown\");\n    else dc.sendKeyEvent(keyCode, \"keyup\");\n    this.classList.toggle(\u0027active\u0027);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/keyboard.js",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    dc.sendKeyEvent(keyCode, \"keyup\");\n"
+            },
+            {
+              "path": "host/frontend/webrtc/html_client/js/keyboard.js",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  processToggleButton(\"shift-button\", \"ShiftLeft\", dc);\n  processToggleButton(\"ctrl-button\", \"CtrlLeft\", dc);\n  processToggleButton(\"alt-button\", \"AltLeft\", dc);\n  processButton(\"tab-button\", \"Tab\", dc);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d5766156cd85b241798c4022a5d1f79555d3e72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
