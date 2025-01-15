@@ -70,6 +70,30 @@
       ],
       "revId": "d5766156cd85b241798c4022a5d1f79555d3e72e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87390eb9_79d99176",
+        "filename": "host/frontend/webrtc/html_client/js/keyboard.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2025-01-15T03:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371359c6_da95ed35",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "d5766156cd85b241798c4022a5d1f79555d3e72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
