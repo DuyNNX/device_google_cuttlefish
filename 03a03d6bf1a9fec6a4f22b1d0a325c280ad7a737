@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe8a7be5_68379e29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T20:34:47Z",
+      "side": 1,
+      "message": "Sensors data is getting sent to the frontend at high frequency, so we may want to minimize packet sizes for better performance. JSON seems not ideal choice from packet size perspective.\n\nWhat do you think about using some simple binary format instead?",
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2801bcbc_4fc1d879",
         "filename": "host/frontend/webrtc/sensors_simulator.cpp",
         "patchSetId": 3
@@ -307,6 +324,71 @@
         "endLine": 40,
         "endChar": 77
       },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c40c734_bbd80782",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T20:34:47Z",
+      "side": 1,
+      "message": "Can we return list of objects (data class instance or may be [tuple](https://en.cppreference.com/w/cpp/utility/tuple) to keep it simple)?\n\nIf we want to send json to the front-end, we can convert it on that layer. It\u0027s better to keep other clients of this API (including potential tests) unaware of the transport formats.",
+      "fixSuggestions": [
+        {
+          "fixId": "d101e2bc_9787d8ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cvector\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "struct SensorData {\n  int sensor_id;\n  double x, y, z;\n};\n\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  // Get sensors data to be passed as a message.\n  std::vector\u003cSensorData\u003e GetSensorsData();\n"
+            }
+          ]
+        }
+      ],
       "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
