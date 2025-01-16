@@ -49,6 +49,151 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b531460_8e9ad9f7",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T21:05:24Z",
+      "side": 1,
+      "message": "We can simplify it by getting rid of `read_`, `write_` as fields in this class. Can pass them as arguments to `processHalRequest`, so constructor scope is enough. What do you think?",
+      "fixSuggestions": [
+        {
+          "fixId": "0e96dfbd_51e42765",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "      read_set.Set(read_fd_);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "      if (read_set.IsSet(read_fd_)) {\n        processHalRequest(read_fd_, write_fd_);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHalBackend::processHalRequest(SharedFD read_fd, SharedFD write_fd) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  auto bytes_read \u003d read_fd.Read(rx_buf.data(), rx_buf.size());\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    WriteAll(write_fd, message.data(), message.size());\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHalBackend::UpdateSensorHal(const Json::Value\u0026 sensors_data, SharedFD write_fd) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "    WriteAll(write_fd, message.data(), message.size());\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "SensorsHandler::SensorsHandler(SharedFD from_guest_fd, SharedFD to_guest_fd) :\n  sensors_hal_backend_(std::make_shared\u003cSensorsHalBackend\u003e(sensors_simulator_)),\n  read_fd_(std::move(from_guest_fd)),\n  write_fd_(std::move(to_guest_fd)) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  UpdateSensorUI(sensors_data, write_fd_);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHandler::UpdateSensorUI(const Json::Value\u0026 sensors_data, SharedFD write_fd) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92d08330_3a06b3b5",
         "filename": "host/frontend/webrtc/sensors_handler.cpp",
         "patchSetId": 7
@@ -66,6 +211,146 @@
         "endLine": 42,
         "endChar": 5
       },
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321ab802_3717f1c9",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T21:05:24Z",
+      "side": 1,
+      "message": "Does HAL require us to report the data all the time even if it hasn\u0027t been changed? Is there any chance we can avoid that?",
+      "fixSuggestions": [
+        {
+          "fixId": "cb16c40f_e99aa0cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003calgorithm\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        UpdateSensorHal();\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHalBackend::UpdateSensorHal() {\n  auto sensors_data \u003d sensors_simulator_-\u003eGetSensorsData();\n  if (sensors_data \u003d\u003d last_sensors_data_) {\n    return;\n  }\n  last_sensors_data_ \u003d sensors_data;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  UpdateSensorUI();\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "  send_to_client(sensors_simulator_-\u003eGetSensorsData());\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHandler::UpdateSensorUI() {\n  auto sensors_data \u003d sensors_simulator_-\u003eGetSensorsData();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d54a786_7f2e6e65",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T21:05:24Z",
+      "side": 1,
+      "message": "This will stuck forever because of `while (true)` inside the threads. What do you think about introducing atomic bools to actually stop the threads here?",
+      "fixSuggestions": [
+        {
+          "fixId": "1bec8d8e_e2e3fe6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    while (!stop_req_responder_thread_) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    while (!stop_data_reporter_thread_) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  stop_req_responder_thread_ \u003d true;\n  stop_data_reporter_thread_ \u003d true;\n"
+            }
+          ]
+        }
+      ],
       "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -174,6 +459,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e5cd5bf_10485e85",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T21:05:24Z",
+      "side": 1,
+      "message": "This loop can be simplified to:\n\n```\nauto message \u003d std::format(\"{}:{}:{}:{}\\n\", sensor_name,\n                           v[0].asString(), v[1].asString(),\n                           v[2].asString());\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "8c2838fb_a7174fae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    auto message \u003d std::format(\"{}:{}:{}:{}\\n\", sensor_name,\n                               v[0].asString(), v[1].asString(),\n                               v[2].asString());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d941f8_f782a357",
         "filename": "host/frontend/webrtc/sensors_handler.cpp",
         "patchSetId": 7
@@ -268,6 +588,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "140b0bad_12b9003e",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T21:05:24Z",
+      "side": 1,
+      "message": "Let\u0027s get rid of this declaration and make it local for `sensors_handler.cpp`?",
+      "fixSuggestions": [
+        {
+          "fixId": "49926c3b_ecafe221",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0bb8707_a63a44ba",
         "filename": "host/frontend/webrtc/sensors_handler.h",
         "patchSetId": 7
@@ -302,6 +657,24 @@
       "writtenOn": "2025-01-15T22:27:23Z",
       "side": 1,
       "message": "It looks like some [callers](https://cs.android.com/android/platform/superproject/main/+/main:device/generic/goldfish/hals/sensors/multihal_sensors_qemu.cpp;l\u003d117;drc\u003d4a310f9979056ad8a6465c707b433eddd2fda464) of the `goldfish::SensorsTransport` interface assumes that messages can be sent and received atomically, that they aren\u0027t fragmented in transport.\n\nI\u0027m not sure if this guarantee holds across all the intermediate stages that implement virtio-console. It may be safer to impose an additional encoding here of [message length][message body] messages to avoid fragments.",
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfc3e3b_65c53606",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T21:05:24Z",
+      "side": 1,
+      "message": "`cuttlefish::transport::SharedFdChannel` should take care of it. Any problems with this approach?",
+      "parentUuid": "1235cf59_81864e95",
       "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
