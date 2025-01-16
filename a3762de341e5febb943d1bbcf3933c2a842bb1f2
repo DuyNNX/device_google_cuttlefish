@@ -52,6 +52,24 @@
       "parentUuid": "1c9d1ac0_d81ae46e",
       "revId": "a3762de341e5febb943d1bbcf3933c2a842bb1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e694a3_baf5575c",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-16T19:31:56Z",
+      "side": 1,
+      "message": "discussed offline, should be ok to change behavior.",
+      "parentUuid": "a2ba105f_65692489",
+      "revId": "a3762de341e5febb943d1bbcf3933c2a842bb1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
