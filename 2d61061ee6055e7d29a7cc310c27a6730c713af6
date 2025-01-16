@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4c3fe8_83bb8d18",
+        "filename": "guest/hals/secure_element/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63dfed1c_336dbc6d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "2d61061ee6055e7d29a7cc310c27a6730c713af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40363ded_dd890555",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "2d61061ee6055e7d29a7cc310c27a6730c713af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1eee9d_ce3bf279",
+        "filename": "guest/hals/secure_element/SecureElement.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40363ded_dd890555",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 7
+      },
       "revId": "2d61061ee6055e7d29a7cc310c27a6730c713af6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0f9273_d6f530e5",
+        "filename": "guest/hals/secure_element/SecureElement.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a6a4fd3_ca64d06f",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "2d61061ee6055e7d29a7cc310c27a6730c713af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "944d75a5_f58323c1",
@@ -119,6 +191,30 @@
       "writtenOn": "2025-01-14T22:09:20Z",
       "side": 1,
       "message": "LOG_TAG should be immediately before the logging.h inclusion.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "2d61061ee6055e7d29a7cc310c27a6730c713af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f93beb0_6f1340c9",
+        "filename": "guest/hals/secure_element/Service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944d75a5_f58323c1",
       "range": {
         "startLine": 1,
         "startChar": 0,
