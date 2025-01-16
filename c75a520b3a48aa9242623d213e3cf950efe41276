@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a49bfc_d22f20f3",
+        "filename": "common/libs/security/jcardsim_channel.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9467926c_5975c2bd",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70cc03db_276f96bc",
@@ -121,6 +145,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "70cc03db_276f96bc",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b136241f_a520f6f8",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307d7b26_6dff6066",
       "range": {
         "startLine": 49,
         "startChar": 2,
@@ -261,6 +309,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c3c6cc_5a7ddd4d",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae8761c_ccb3298d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6486b5d_f9c3c065",
@@ -326,6 +398,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1d981b_becdf2d9",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f7a2b8_40f7b715",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5de67f6_0d4dab28",
@@ -363,6 +459,30 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "d5de67f6_0d4dab28",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb86278_a975f882",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd6e055_59a64789",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -438,6 +558,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "84bfb1bb_39e612e1",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d68169_cada142c",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6290ddff_b135d087",
       "range": {
         "startLine": 40,
         "startChar": 0,
