@@ -677,6 +677,24 @@
       "parentUuid": "1235cf59_81864e95",
       "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b385ad_96315f06",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-16T23:26:49Z",
+      "side": 1,
+      "message": "I tried to add header to the message payload (i.e. using APIs from cuttlefish::transport::SharedFdChannel), but I couldn\u0027t read the header correctly due to the noise echoed from the write pipe (b/388047015).\n\nSo I can only read/write the payload without headers to work around b/388047015.",
+      "parentUuid": "3bfc3e3b_65c53606",
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
