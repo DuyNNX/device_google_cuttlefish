@@ -40,6 +40,30 @@
       ],
       "revId": "e680a904ae83c7a9aa294d95fbe1635fd7604ce0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a87e67_a57c2294",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-01-16T01:44:57Z",
+      "side": 1,
+      "message": "Actual source: packages/apps/SecureElement/src/com/android/se/internal/ByteArrayConverter.java. I retained the same copyright header.",
+      "parentUuid": "48fd770a_421591b0",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "e680a904ae83c7a9aa294d95fbe1635fd7604ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
