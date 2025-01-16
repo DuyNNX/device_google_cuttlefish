@@ -34,6 +34,24 @@
       ],
       "revId": "a3762de341e5febb943d1bbcf3933c2a842bb1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ba105f_65692489",
+        "filename": "host/commands/host_bugreport/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2025-01-16T19:07:57Z",
+      "side": 1,
+      "message": "Good point. Adding the adb bugreport by default initially was the mistake, the team requesting this feature didn\u0027t need it by default, cause it\u0027s a lengthy operation, they just needed the adb bugreport in special cirucumstatnces.\n\nThe team, that requested this feature is already aware of this change, however I don\u0027t know every user of `cvd bugreport` that\u0027s expecting an adb bugreport.\n\nThis is quite a recent feature, at this point, do you think can we revert the default behavior, or we should fix it forward by adding a new `bugreport2` command, whose default behavior won\u0027t include the adb bugreport?",
+      "parentUuid": "1c9d1ac0_d81ae46e",
+      "revId": "a3762de341e5febb943d1bbcf3933c2a842bb1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
