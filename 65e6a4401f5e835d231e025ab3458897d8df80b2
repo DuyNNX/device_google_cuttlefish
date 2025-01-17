@@ -695,6 +695,24 @@
       "parentUuid": "3bfc3e3b_65c53606",
       "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5a1763_bd32a37b",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-17T20:58:55Z",
+      "side": 1,
+      "message": "I checked it and as for https://b.corp.google.com/issues/388047015#comment2 I cannot see this echoying effect reproduced. We also use virtio-console for other cases which rely on two ways communication and we never experienced something like this (for example, oemlock).\n\nCould you please share the source code with this problem, I can try to help with that.",
+      "parentUuid": "55b385ad_96315f06",
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
