@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4286959f_5ae71626",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-17T19:50:40Z",
+      "side": 1,
+      "message": "Can we use only one output device for now and we can update this once we have multi-device in cuttlefish host.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "926bf378_9b778e2b",
         "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
         "patchSetId": 18
