@@ -16,6 +16,29 @@
       "message": "Alistair, could you please review.",
       "revId": "5a8221ea21d0947619928a526c730056dbb234b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122a90d9_dfb802f6",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2025-01-17T20:19:01Z",
+      "side": 1,
+      "message": "virtual device",
+      "range": {
+        "startLine": 101,
+        "startChar": 43,
+        "endLine": 101,
+        "endChar": 51
+      },
+      "revId": "5a8221ea21d0947619928a526c730056dbb234b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
