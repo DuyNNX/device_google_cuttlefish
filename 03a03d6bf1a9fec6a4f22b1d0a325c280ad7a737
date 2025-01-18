@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "634e2dfe_5b17d939",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "Yeah, I can definately see the tradeoff here.\n\nAlthough packing the sensor data in JSON bloats the packet size a bit, it is easy to parse and extend for more sensors in the future.\n\nI see both GetBinarySender() \u0026 GetJSONSender() are used for different data channels in webrtc - does CF team have a consensus about which one is perferred in general?\n\nFor sensor data, I slightly prefer JSON simply because sensor data traffic only occurs when there is actual user input on xyz slider. But I\u0027m open to continue using the existing packet format for sensor data exchange: \"\u003cxyz.x\u003e \u003cxyz.y\u003e \u003cxyz.z\u003e \u003cacc.x\u003e \u003cacc.y\u003e \u003cacc.z\u003e \u003cmgn.x\u003e \u003cmgn.y\u003e \u003cmgn.z\u003e \u003cgyro.x\u003e \u003cgyro.y\u003e \u003cgyro.z\u003e\".",
+      "parentUuid": "fe8a7be5_68379e29",
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2801bcbc_4fc1d879",
         "filename": "host/frontend/webrtc/sensors_simulator.cpp",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-15T22:01:33Z",
       "side": 1,
       "message": "The [style guide](https://google.github.io/styleguide/cppguide.html#Function_Names) recommendation is to name functions in the `UpperCamelCase` format.\n\nHowever since this file is already inconsistent `lowerCamelCase` would be acceptable if you insist.",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ba1b50_90ec0e28",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "I\u0027ll fix this one and the other `lowerCamelCase` usage in this file. Thx!",
+      "parentUuid": "2801bcbc_4fc1d879",
       "range": {
         "startLine": 73,
         "startChar": 12,
@@ -161,6 +203,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15508dde_b965d7c1",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "I decided not to do JSON here.",
+      "parentUuid": "d9cb79b0_64d7c760",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcbf6a63_6e384427",
@@ -212,6 +278,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bce4c83_76ac2402",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbf6a63_6e384427",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d6d882a_c4229e2e",
@@ -249,6 +339,30 @@
           ]
         }
       ],
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5bbe8e_964a7ef2",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6d882a_c4229e2e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
       "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -328,6 +442,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9877d6_7e15ac49",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "Done. But I changed to use `unordered_map` instead. PTAL.",
+      "parentUuid": "4afd7bfb_e4346c15",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 77
+      },
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c40c734_bbd80782",
@@ -389,6 +527,24 @@
           ]
         }
       ],
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a97277_412b12aa",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T06:31:20Z",
+      "side": 1,
+      "message": "I moved the whole data formatting from SensorSimulator to SensorsHandler. SensorSimulator only provides an API for users to retrieve sensor data (as a 3d vec) for a specific id. PTAL.",
+      "parentUuid": "7c40c734_bbd80782",
       "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
