@@ -302,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7098b353_7bda8e6b",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-01-18T23:58:52Z",
+      "side": 1,
+      "message": "Yes, sensor HAL expects sensor report at a pre-set rate. There is a command (`set-delay \u003cms\u003e`) to set the rate, but I haven\u0027t supported this command yet.\n\nOne thing I think we can optimize is that SensorsHalBackend doesn\u0027t have to get sensor data everytime because the data doesn\u0027t change unless there is an UI event. SensorsHalBackend should cache the sensor data locally.",
+      "parentUuid": "321ab802_3717f1c9",
+      "revId": "65e6a4401f5e835d231e025ab3458897d8df80b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d54a786_7f2e6e65",
         "filename": "host/frontend/webrtc/sensors_handler.cpp",
         "patchSetId": 7
