@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20825ec0_6659f045",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-20T12:57:42Z",
+      "side": 1,
+      "message": "Alternatively - you can update host/libs/config/config_flag.cpp to have the param search look for an exact match of  \"config\u003d\"?\n\nIt\u0027s currently matching \".*config\u003d+*\" and should instead be matching \"^config\u003d+*\"",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 74
+      },
+      "revId": "3bdd20ea1c53ab4b4d4904e31f47f056a6939312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
