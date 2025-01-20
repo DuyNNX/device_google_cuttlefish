@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb7cd6c_8755e1df",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-20T19:19:55Z",
+      "side": 1,
+      "message": "Do we have any issues if PFW rules are different from this? Do we do any device checking in car for verification?",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1d78f5_6c326b28",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-20T19:19:55Z",
+      "side": 1,
+      "message": "Don\u0027t we need similar rules for notification, alarm, ring, system, etc.\n\nAlso we can add a todo to remove this once we have CF host enabled.\n// TODO: b/377752500 - Remove once we have multi-device in CF host enabled",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 0
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6c64d4_ce9bcb52",
+        "filename": "vsoc_x86_64_only/auto/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-20T19:19:55Z",
+      "side": 1,
+      "message": "Cuttlefish",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
