@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d239f28d_45a47070",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2025-01-20T10:30:49Z",
+      "side": 1,
+      "message": "removing, will reintroduce while multi backend supported on cf",
+      "parentUuid": "926bf378_9b778e2b",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 113
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f2f281_5860cadd",
@@ -101,6 +125,30 @@
       "writtenOn": "2025-01-17T20:19:54Z",
       "side": 1,
       "message": "cuttlefish",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1e298d_569964cf",
+        "filename": "vsoc_x86_64_only/auto/aosp_cf.mk",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2025-01-20T10:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f2f281_5860cadd",
       "range": {
         "startLine": 53,
         "startChar": 41,
