@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "029fb64f_1806739e",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-20T19:20:16Z",
+      "side": 1,
+      "message": "I guess it is fine to comment them out but maybe add a todo to enable them.\nUse this bug in the todo: b/377752500, note this bug is internal for now but we can enable vis once we are ready.",
+      "parentUuid": "b383f712_6801051b",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "926bf378_9b778e2b",
         "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
         "patchSetId": 18
