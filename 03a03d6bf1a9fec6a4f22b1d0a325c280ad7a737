@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9680b9_ec7c6c03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-20T15:30:57Z",
+      "side": 1,
+      "message": "I see, let\u0027s follow the JSON for now then. Thank you for clarifications.",
+      "parentUuid": "634e2dfe_5b17d939",
+      "revId": "03a03d6bf1a9fec6a4f22b1d0a325c280ad7a737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2801bcbc_4fc1d879",

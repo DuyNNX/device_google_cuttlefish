@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ed7fa2_cea0bed1",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-20T15:30:57Z",
+      "side": 1,
+      "message": "nit: We can keep this declaration inside `sensors_handler.cpp` which will improve readability of this header.",
+      "fixSuggestions": [
+        {
+          "fixId": "53686d1a_b2d19d24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "81558a18416d6b1e5a70703c43684c9cea369940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0ad3d0_27643add",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-20T15:30:57Z",
+      "side": 1,
+      "message": "nit: let\u0027s also make it `sensors_handler.cpp` private constant? I see the value on keeping `SensorsHandler` declaration as simple as possible.",
+      "fixSuggestions": [
+        {
+          "fixId": "88b7c9cf_efdc0d1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "81558a18416d6b1e5a70703c43684c9cea369940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bc72bf_9d60dd85",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-20T15:30:57Z",
+      "side": 1,
+      "message": "What do you think about simplifying it to something like:\n\n```\nswitch (id) {\n    case kAccelerationId:\n    \treturn \"acceleration\":\n    case kGyroscopeId:\n        return \"gyroscope\";\n    ...\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "12569101_114e599d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  switch (id) {\n    case kAccelerationId:\n      return \"acceleration\";\n    case kGyroscopeId:\n      return \"gyroscope\";\n    case kMagneticId:\n      return \"magnetic\";\n    case kUncalibMagneticId:\n      return \"magnetic-uncalibrated\";\n    case kUncalibGyroscopeId:\n      return \"gyroscope-uncalibrated\";\n    case kUncalibAccelerationId:\n      return \"acceleration-uncalibrated\";\n    case kRotationVecId:\n      return \"rotation\";\n    default:\n      CHECK(false) \u003c\u003c \"Sensor name not found for sensor id: \" \u003c\u003c id;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81558a18416d6b1e5a70703c43684c9cea369940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945f0357_b8da85d9",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-20T15:30:57Z",
+      "side": 1,
+      "message": "nit: what do you think about moving `SensorIdToName` to be a separate public function rather then `SensorsSimulator` member? Seems like it\u0027s not directly related to sensors simulation.",
+      "revId": "81558a18416d6b1e5a70703c43684c9cea369940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
