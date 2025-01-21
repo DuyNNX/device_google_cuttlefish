@@ -20,6 +20,535 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f035d6a_1105cf99",
+        "filename": "shared/auto/audio/audio.mk",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc770928_7203068f",
+        "filename": "shared/auto/audio/carservice/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Kind of odd that it has the same name as the file, can we change it so that it to?\n`car_audio_configuration_xml`",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd7c663_6ad44e17",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cb02e6_8e01c611",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Nit: since this is part of nav, can we use `third_party_auxiliary_nav` instead?",
+      "range": {
+        "startLine": 153,
+        "startChar": 50,
+        "endLine": 153,
+        "endChar": 71
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8cfb2f_9a193174",
+        "filename": "shared/auto/audio/effects/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Similar comment here, how about `audio_effects_config_xml`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093915a3_281ecd1a",
+        "filename": "shared/auto/audio/offending_gsi_system.mk",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7e3d03_338f5d5e",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729f50d6_6a93ee20",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "One more time, `audio_policy_configuration_xml`",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c485a32b_8b7f8e1c",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Here too, `primary_audio_policy_configuration_xml`",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6370776_c18cdd96",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "`r_submix_audio_policy_configuration_xml`",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098a1c72_73b23e5e",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "`audio_policy_volumes_xml`, if you have another convention that is fine too. We just need to differentiate between the name and possible source file.",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c5ef26_2465a62d",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "`default_volume_tables_xml`",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3962fd_b3b37b45",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "surround_sound_configuration_5_0_xml",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e69d49e_a3105863",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "bluetooth_audio_policy_configuration_7_0_xml",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 55
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa511b2c_c83c933b",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "`audio_policy_engine_criterion_types_xml`",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e033d945_5d0fa269",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "`audio_policy_engine_configuration_xml`, alternatively we could use `_prebuild_etc` instead of `_xml`",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 48
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21c8920_aafb3fa0",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "`audio_policy_engine_product_strategies_xml`",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 53
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3de0fe_a6e964ed",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "audio_policy_engine_volumes_xml",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a455422b_427b516b",
+        "filename": "shared/auto/audio/policy/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "audio_policy_engine_default_volumes_xml",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 50
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e13fa7_bc5af2b8",
+        "filename": "shared/auto/audio/policy/audio_policy_configuration.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3091c8_af886f2f",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "IPA?",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e304a7_39be5ef0",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Similar comments as below, can we give more descriptive names?",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b158c4_92434253",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Can we manage this as part of `voice_command` above?",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 50
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4286959f_5ae71626",
         "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
         "patchSetId": 18
@@ -131,6 +660,29 @@
         "startChar": 0,
         "endLine": 141,
         "endChar": 113
+      },
+      "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732db82d_f6c95bc9",
+        "filename": "shared/auto/audio_policy_engine.mk",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Nit 2024, same for other files.",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
       },
       "revId": "bfad89c10f6d2a947cda8a5cbbd120d0081fe6b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf7dcd5_c320ba77",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b3bf3c_a87d3173",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Given that this is an example file, can you documentation to this file.\n\n`This is used to defined the configurable audio policy engine including;\naudio_policy_engine_product_strategies.xml - defined the grouping of audio attributes and volume group assignment for each...\n...etc`",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed03aaf_e0f3cb27",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e06201b_21c3b481",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff1e0ee_8dfa87ce",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "Improvement: you include BT devices, we could add a configuration for BT a2dp or BLE if you are OK with that.",
+      "range": {
+        "startLine": 132,
+        "startChar": 9,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1063d08_e6f3da18",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1278e781_f02f7e48",
+        "filename": "shared/auto/rro_overlay/CarServiceOverlay/res/values/config.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-21T21:59:55Z",
+      "side": 1,
+      "message": "This should not be neede if it is already included in car audio configuration xml file. Did you ran into issue using this if so?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
