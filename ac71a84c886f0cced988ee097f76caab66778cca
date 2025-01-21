@@ -16,6 +16,41 @@
       "message": "https://github.com/google/android-cuttlefish/pull/853/commits/fa756bb849002b9252347da26ad3dd681e517043\n\nYou removed a number of XML-related testing logic in the corresponding PR.  Should that also happen here?\n\nOr was that just to spare the Github code the `libxml` dependency?",
       "revId": "ac71a84c886f0cced988ee097f76caab66778cca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e4b4b2_82270ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-21T21:44:50Z",
+      "side": 1,
+      "message": "The test was ignored before to avoid the libxml2 dependency, so I removed the assertions introducing that dependency to reinstate it.\n\nI\u0027ll look at adding libxml2 as a dependency to reintroduce those assertions on the other repository.",
+      "parentUuid": "ebf3bbe0_0a4555ee",
+      "revId": "ac71a84c886f0cced988ee097f76caab66778cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92880ab4_d1c8ce9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-21T21:44:50Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "ac71a84c886f0cced988ee097f76caab66778cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
