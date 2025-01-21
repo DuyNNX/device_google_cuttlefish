@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf3bbe0_0a4555ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-01-21T21:32:31Z",
+      "side": 1,
+      "message": "https://github.com/google/android-cuttlefish/pull/853/commits/fa756bb849002b9252347da26ad3dd681e517043\n\nYou removed a number of XML-related testing logic in the corresponding PR.  Should that also happen here?\n\nOr was that just to spare the Github code the `libxml` dependency?",
+      "revId": "ac71a84c886f0cced988ee097f76caab66778cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
