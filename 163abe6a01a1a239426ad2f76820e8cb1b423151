@@ -46,6 +46,30 @@
       },
       "revId": "163abe6a01a1a239426ad2f76820e8cb1b423151",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14eff539_d34672c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-01-21T23:16:50Z",
+      "side": 1,
+      "message": "I\u0027d expect it to be filed with a bug component associated with the failing target as the issue is not observed in any other critical targets.",
+      "parentUuid": "3a6d0a7c_9c5a2249",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 143
+      },
+      "revId": "163abe6a01a1a239426ad2f76820e8cb1b423151",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
