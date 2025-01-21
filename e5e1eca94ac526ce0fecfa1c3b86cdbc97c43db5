@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16862e54_6cdde403",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2025-01-21T14:17:32Z",
+      "side": 1,
+      "message": "We wont have at least for volume control. We wont have also for dynamic mix since we do not use as well.\nWhere we may have \"trouble\", is for the gain callback. It is also one more reason to migrate the IAudioGainCallback parameters to report group id rather than addresses.",
+      "parentUuid": "9bb7cd6c_8755e1df",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc1d78f5_6c326b28",
         "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8406882_49b7c577",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2025-01-21T14:17:32Z",
+      "side": 1,
+      "message": "this configuration is more to demonstrate what can be achieved, so no need to propagate to others.\nAlso, this CL is to be merged only once : b/377752500  is fixed",
+      "parentUuid": "fc1d78f5_6c326b28",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 0
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f6c64d4_ce9bcb52",
         "filename": "vsoc_x86_64_only/auto/aosp_cf.mk",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-20T19:19:55Z",
       "side": 1,
       "message": "Cuttlefish",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15aefcd7_49f44e8e",
+        "filename": "vsoc_x86_64_only/auto/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1491204
+      },
+      "writtenOn": "2025-01-21T14:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f6c64d4_ce9bcb52",
       "range": {
         "startLine": 53,
         "startChar": 41,
