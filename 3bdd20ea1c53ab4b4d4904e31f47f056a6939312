@@ -46,6 +46,30 @@
       },
       "revId": "3bdd20ea1c53ab4b4d4904e31f47f056a6939312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff458b2e_d2cd37a1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2025-01-21T02:51:21Z",
+      "side": 1,
+      "message": "Sure, b/391228534 is for tracking the long term fix.",
+      "parentUuid": "b24bfae1_4abc3984",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 74
+      },
+      "revId": "3bdd20ea1c53ab4b4d4904e31f47f056a6939312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
