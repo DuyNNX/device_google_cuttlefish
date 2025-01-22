@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e91f24e_005021bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2025-01-22T06:20:18Z",
+      "side": 1,
+      "message": "(deferring review to @rammuthiah@google.com who owns the code)",
+      "revId": "0aed416066e9b9ca11deea53059e1d0467026b77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
