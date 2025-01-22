@@ -1,0 +1,594 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b66264_a912a59d",
+        "filename": "Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Can this be a runtime switch rather than a compile-time switch?\n\nMost of our features are enabled or disabled based on flags in `assemble_cvd/flags.cc` that set config fields in the `CuttlefishConfig::InstanceSpecific` state.\n\nIf this absolutely has to check some build system state, an option is to set the default value of a flag in `assemble_cvd/flags.cc` based on this setting. Anything else that can\u0027t be part of a runtime check like SEpolicy should be unconditional.\n\nCompile-time switches make it harder to test and predict the behavior of the program across different builds.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b176cc1_4e4f39cb",
+        "filename": "common/libs/security/jcardsim_channel.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Can this file use the generic transport types like [`RawMessage`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel.h;drc\u003de4786867ed3f937ff6b34b85b94e019e609618f7), [`Channel`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel.h;l\u003d67;drc\u003de4786867ed3f937ff6b34b85b94e019e609618f7), and [`SharedFdChannel`](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel_sharedfd.h;l\u003d25;drc\u003de4786867ed3f937ff6b34b85b94e019e609618f7) rather than introducing another implementation?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73df8874_19bdecdd",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "nit: `\"host/commands/secure_env/jcardsim_interface.h\"`",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "820ea556_7071c533",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "#include \"host/commands/secure_env/jcardsim_interface.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce900ad_0977ca3c",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "nit: `\"host/commands/secure_env/tpm_ffi.h\"`",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca9a5753_acfc7074",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "#include \"host/commands/secure_env/tpm_ffi.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f903f7a_370b93d0",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Instance variables should be in the `lower_snake_case` format.\n\nSee https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4fc0b5da_bdeb3312",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  options[0].optionString \u003d\n      (std::string(\"-Djava.class.path\u003d\") + JcardSimLib()).c_str();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7d0a9a_e60cd1d0",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Rather than an `initialize()` method, please define a factory function instead, like\n```c++\nclass JCardSimInterface {\n public:\n  static std::unique_ptr\u003cJCardSimInterface\u003e Create();\n  ...\n private:\n  ...\n}\n```\nthat produces fully-initialized instances, or returns a `nullptr` instance of `std::unique_ptr` if initialization fails.\n\nSee https://abseil.io/tips/42",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 1
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27170858_81cd5e09",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "`std::cerr` output is not guaranteed to make it to log files.\n\nPlease use `LOG(ERROR)` from `\u003candroid-base/logging.h\u003e`.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73f8c46f_987b4e1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "    LOG(ERROR) \u003c\u003c \"ERROR: class not found !\";\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    LOG(ERROR) \u003c\u003c \"ERROR: constructor method not found !\";\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "    LOG(ERROR) \u003c\u003c \"ERROR: jcProxyMainObj not created !\";\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    LOG(ERROR) \u003c\u003c \"ERROR: initialize method not found !\";\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.cpp",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "    LOG(ERROR) \u003c\u003c \"ERROR: transmitMethod method not found !\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba14017_8584a0f1",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "This can be simplified a bit with an initializer list.\n\n```c++\nstd::vector\u003cuint8_t\u003e select_cmd \u003d {\n    cla,\n    0xA4, /* Instruction code */\n    0x04, /* Instruction parameter 1 */\n    ...\n};\n```",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 74
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d724dc7_5bedfadd",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "This can be simplified a bit with an initializer list.\n\n```c++\nstd::vector\u003cuint8_t\u003e shared_secret_apdu \u003d {\n    0x80 | channel_number, // CLS\n    0x0F, // INS\n    0x60, // P1\n    ...\n    0x20, // length of the bytestring(32)\n};\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290cf0c6_1643e9e3",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "This function might as well accept a uint8_t* and a length, since it only passes it through to `NewByteArray` and `SetByteArrayRegion`. That would make this function more flexible for different callers. If a caller has a `std::vector\u003cuint8_t\u003e` it can pass `.size()` and `.data()`, but a caller like `JcardsimResponder::ProcessMessage` is now forced to go through an intermediate `std::vector` when it\u0027s only being unwrapped here anyway.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 36
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d5b223_3e8183b0",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "This is leaked in the `transmit_method \u003d\u003d nullptr` case when the function returns early.",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 50
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b38d0ea_43ea97d9",
+        "filename": "host/commands/secure_env/jcardsim_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Function names should be in the `UpperCamelCase` format.\n\nSee https://google.github.io/styleguide/cppguide.html#Function_Names",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3e84b6c_956feebb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  void Initialize();\n  std::vector\u003cuint8_t\u003e Transmit(const std::vector\u003cuint8_t\u003e\u0026 apdu);\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  bool CreateVM();\n  void PersonalizeKeymintApplet();\n  void ProvisionPresharedSecret();\n  std::vector\u003cuint8_t\u003e OpenChannel();\n  std::vector\u003cuint8_t\u003e SelectKeymintApplet(uint8_t cla);\n  std::vector\u003cuint8_t\u003e CloseChannel(uint8_t channelNumber);\n  std::vector\u003cuint8_t\u003e PreSharedKey();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c942238_fd501b51",
+        "filename": "host/commands/secure_env/jcardsim_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Variables should be in the `lower_snake_case_with_trailing_undescore_` format.\n\nSee https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bca2421a_313cdfab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_interface.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  bool create_vm();\n  void personalize_keymint_applet();\n  void provision_preshared_secret();\n  std::vector\u003cuint8_t\u003e open_channel();\n  std::vector\u003cuint8_t\u003e select_keymint_applet(uint8_t cla);\n  std::vector\u003cuint8_t\u003e close_channel(uint8_t channel_number);\n  std::vector\u003cuint8_t\u003e pre_shared_key();\n  jobject jc_proxy_main_obj_;\n  jclass jc_proxy_main_class_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0783cb_b8c80916",
+        "filename": "host/commands/secure_env/jcardsim_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Do these variables need to be freed in a destructor? It looks like the objects they point to are leaked.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f951a777_91135668",
+        "filename": "host/commands/secure_env/jcardsim_responder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "`JCardSimInterface::transmit` assumes that initialization was successful as it accesses `env_` internally, but there\u0027s no feedback from `initialize()` for whether it was successful. If initialization fails, this can crash as `env_` inside `JCardSimInterface` may not have been set to anything.",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132f43f6_798dd4a5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Similar to the other consoles, there should be a `AddHvcSink` call when the console is not bound to a FIFO file. Conditionally enabling this console becomes a hassle not only for this console but any future consoles that are added afterwards.\n\nAlways adding one keeps the numbers assigned to the consoles stable.",
+      "range": {
+        "startLine": 857,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61dd8b2e_1cf4a343",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/vm_manager/crosvm_manager.cpp",
+              "range": {
+                "startLine": 862,
+                "startChar": 0,
+                "endLine": 862,
+                "endChar": 0
+              },
+              "replacement": "  } else {\n    crosvm_cmd.AddHvcSink();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a4ea18_764d047f",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "Similar to the other consoles, there should be a `add_hvc_sink()` call when the console is not bound to a FIFO file. Conditionally enabling this console becomes a hassle not only for this console but any future consoles that are added afterwards.\n\nAlways adding one keeps the numbers assigned to the consoles stable.",
+      "range": {
+        "startLine": 625,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 6
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9558ee45_a7d33b2e",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T23:33:06Z",
+      "side": 1,
+      "message": "This policy should be applied unconditionally.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
