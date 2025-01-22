@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "546d55fb_f57b9c05",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T02:40:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "16862e54_6cdde403",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc1d78f5_6c326b28",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "this configuration is more to demonstrate what can be achieved, so no need to propagate to others.\nAlso, this CL is to be merged only once : b/377752500  is fixed",
       "parentUuid": "fc1d78f5_6c326b28",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 0
+      },
+      "revId": "e5e1eca94ac526ce0fecfa1c3b86cdbc97c43db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1916709d_4eefa9f6",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T02:40:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8406882_49b7c577",
       "range": {
         "startLine": 209,
         "startChar": 0,
