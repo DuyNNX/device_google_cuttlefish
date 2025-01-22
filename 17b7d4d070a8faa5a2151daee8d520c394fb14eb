@@ -3,6 +3,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f49adba_c6d1d987",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T05:20:54Z",
+      "side": 1,
+      "message": "I\u0027m getting these test failures when running this test:\n```\nx86_64 VtsHalAudioCoreTargetTest:VtsHalAudioCoreTargetTest: Passed: 246, Failed: 11, Ignored: 258, Assumption Failed: 0  \n\n11 tests failed\n---------------\nAudioCoreConfigTest/AudioCoreConfig#GetEngineConfigIsValid/0_android_hardware_audio_core_IConfig_default\nAudioStreamIoInTest/AudioStreamIoIn#Run/10_android_hardware_audio_core_IModule_default_Read_SetupSeq1\nAudioStreamIoInTest/AudioStreamIoIn#Run/11_android_hardware_audio_core_IModule_default_Read_SetupSeq2\nAudioStreamIoInTest/AudioStreamIoIn#Run/12_android_hardware_audio_core_IModule_default_Drain_SetupSeq1\nAudioStreamIoInTest/AudioStreamIoIn#Run/13_android_hardware_audio_core_IModule_default_Drain_SetupSeq2\nAudioStreamIoInTest/AudioStreamIoIn#Run/14_android_hardware_audio_core_IModule_default_Standby_SetupSeq1\nAudioStreamIoInTest/AudioStreamIoIn#Run/15_android_hardware_audio_core_IModule_default_Standby_SetupSeq2\nAudioStreamIoInTest/AudioStreamIoIn#Run/16_android_hardware_audio_core_IModule_default_Pause_SetupSeq1\nAudioStreamIoInTest/AudioStreamIoIn#Run/17_android_hardware_audio_core_IModule_default_Pause_SetupSeq2\nAudioStreamIoInTest/AudioStreamIoIn#Run/18_android_hardware_audio_core_IModule_default_Flush_SetupSeq1\nAudioStreamIoInTest/AudioStreamIoIn#Run/19_android_hardware_audio_core_IModule_default_Flush_SetupSeq2\n```",
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d8a54a_a55147e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T05:20:54Z",
+      "side": 1,
+      "message": "Few more failures here too:\n```\n7 tests failed\n--------------\nAudioRoutingTest#ConcurrentDynamicRoutingTest\nAudioTrackParameterizedTest/AudioTrackTest#DefaultRoutingTest/0\nAudioTrackParameterizedTest/AudioTrackTest#DefaultRoutingTest/1\nAudioSystemTest#CheckServerSideValues\nAudioSystemTest#VolumeIndexForAttributes\nAudioSystemTest#UidDeviceAffinities\nAudioSystemTest#UserIdDeviceAffinities\n\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040f1ee1_ca784e64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T05:20:54Z",
+      "side": 1,
+      "message": "Last one:\n```\nAtestTradefedTestRunner Crashed. No results to report.\n\n2 tests failed\n--------------\nandroid.media.audio.cts.AudioNativeTest#testAppendixBRecording\n\nTest logs: /tmp/atest_result_oscarazu/20250121_211431_0t90pxau/log\n\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8009814_3eb05d9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T05:20:54Z",
+      "side": 1,
+      "message": "There are the changes in my CF repo, let me know if I\u0027m missing something.\n```\ngit log --pretty\u003dformat:\"%h%x09%an%x09%ad%x09%s\"\n2e5228018       François Gaffie Wed Oct 2 17:50:37 2024 +0200   switch auto cuttlefish target to use Configurable Audio Policy Engine\n53f747240       François Gaffie Thu Aug 22 14:47:55 2024 +0200  audio: allow to use vendor audio configuration for cf derived targets\n56d3bc7ba       A. Cody Schuffelen      Tue Jan 21 16:28:43 2025 -0800  Add `ConsumeFlagsConstrained` to `flag_parser.cpp` am: ac71a84c88 am: 0118646522\n```",
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d9a041_072fa91f",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-01-22T05:20:54Z",
+      "side": 1,
+      "message": "I thought we were going to do multiple volume groups:\n\n\n```suggestion\n                    \u003cvolumeGroups\u003e\n                        \u003cgroup name\u003d\"entertainment\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"music\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"navvol\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"nav_guidance\"/\u003e\n                                \u003ccontext context\u003d\"oem_traffic_anouncement\"/\u003e\n                                \u003ccontext context\u003d\"oem_ipa\"/\u003e\n                                \u003ccontext context\u003d\"third_party_alternate\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"sdsvol\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"voice_command\"/\u003e\n                                \u003ccontext context\u003d\"third_party_auxiliary\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"system\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"system\"/\u003e\n                                \u003ccontext context\u003d\"notification\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"telringvol\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"voice_call\"/\u003e\n                                \u003ccontext context\u003d\"oem_xcall\"/\u003e\n                                \u003ccontext context\u003d\"third_party_alert\"/\u003e\n                                \u003ccontext context\u003d\"alarm\"/\u003e\n                                \u003ccontext context\u003d\"ring\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                    \u003c/volumeGroups\u003e\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 37
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcf7dcd5_c320ba77",
         "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
         "patchSetId": 20
