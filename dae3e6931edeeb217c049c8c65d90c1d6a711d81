@@ -22,6 +22,30 @@
       },
       "revId": "dae3e6931edeeb217c049c8c65d90c1d6a711d81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cfbfdf_e751ec69",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-22T22:05:31Z",
+      "side": 0,
+      "message": "\"grab the last value\" is on longer accurate as it will now take the first matching line and return. The `TODO` comment should stay though.",
+      "parentUuid": "e2a1e980_d0e25336",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 61
+      },
+      "revId": "dae3e6931edeeb217c049c8c65d90c1d6a711d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
