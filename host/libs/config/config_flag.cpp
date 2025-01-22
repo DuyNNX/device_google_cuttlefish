@@ -195,26 +195,28 @@ class ConfigFlagImpl : public ConfigFlag {
     // from host/commands/assemble_cvd/misc_info.h
     // Currently blocked on linking error for misc_info which is part of
     // assemble_cvd and this bit of code which is in run_cvd.
-    size_t config_idx = android_info.rfind("config=");
-    if (config_idx == std::string::npos) {
-      return {};
-    }
-    std::string config_value = android_info.substr(config_idx);
-    std::string_view local_config_value(config_value);
-    if (!android::base::ConsumePrefix(&local_config_value, "config=")) {
-      return {};
-    }
-    auto split_config = Split(std::string{local_config_value},"\n");
+    auto split_config = Split(android_info, "\n");
     if (split_config.empty()) {
       return {};
     }
-    config_value = split_config[0];
-    if (!config_reader_.HasConfig(config_value)) {
-      LOG(WARNING) << info_path << " contains invalid config preset: '"
-                   << config_value << "'.";
-      return {};
+
+    for (std::string config_line : split_config) {
+      if (config_line.starts_with("config=")) {
+        std::string_view local_config_value(config_line);
+        if (!android::base::ConsumePrefix(&local_config_value, "config=")) {
+          return {};
+        }
+
+        if (!config_reader_.HasConfig(std::string{local_config_value})) {
+          LOG(WARNING) << info_path << " contains invalid config preset: '"
+                       << local_config_value << "'.";
+          return {};
+        }
+        return std::string{local_config_value};
+      }
     }
-    return config_value;
+
+    return {};
   }
 
   ConfigReader& config_reader_;
