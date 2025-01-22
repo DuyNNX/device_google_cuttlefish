@@ -70,6 +70,30 @@
       },
       "revId": "163abe6a01a1a239426ad2f76820e8cb1b423151",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33eeb61_53a61c53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-01-22T01:03:40Z",
+      "side": 1,
+      "message": "@zhengdaniel@google.com would you be able to verify if https://r.android.com/3461419 fixes the issue?",
+      "parentUuid": "14eff539_d34672c3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 143
+      },
+      "revId": "163abe6a01a1a239426ad2f76820e8cb1b423151",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
