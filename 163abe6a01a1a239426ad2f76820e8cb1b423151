@@ -94,6 +94,30 @@
       },
       "revId": "163abe6a01a1a239426ad2f76820e8cb1b423151",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50977a6_38254813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1964171
+      },
+      "writtenOn": "2025-01-22T16:26:10Z",
+      "side": 1,
+      "message": "yes that fixes it! Thank you : ), closing this change now",
+      "parentUuid": "f33eeb61_53a61c53",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 143
+      },
+      "revId": "163abe6a01a1a239426ad2f76820e8cb1b423151",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
