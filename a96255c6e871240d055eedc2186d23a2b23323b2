@@ -1,0 +1,443 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6d811d_afa929e5",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "don\u0027t use `#define`, use a `constexpr` variable inside an anonymous namespace instead and rename following the style guide:\n```\nnamespace cuttlefish {\nnamespace {\nconstexpr int kNumberOfRingBufferFrames \u003d 3;\n}\n...\n}\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5336caec_769a065b",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "Don\u0027t use macros, use an inline function inside the anonymous namespace, named according to the style guide:\n```\ninline int RingBufferMemorySize(int w, int h) {\n  return sizeof(DisplayRingBufferInfo) + ((w * h * 4) * kNumberOfRingBufferFrames);\n}\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56f28b7_c1989138",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "nit: Is this really necessary? I think passing `O_CREAT | O_TRUNC` to `shm_open` makes this unlink redundant.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52482293_bc74f439",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.cpp",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a053bd22_00fbc3d3",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "nit: No need to add `\\n` at end of log lines, those are added automatically.",
+      "range": {
+        "startLine": 51,
+        "startChar": 69,
+        "endLine": 51,
+        "endChar": 73
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e90cff8_62a81672",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "`LOG` involves writing to a file descriptor, which could overwrite `errno`. This can be avoided by copying `errno` to a local variable before printing anything.",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88bf44a_56f5fc0f",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "This function returns a `Result` so the appropriate way to handle errors is something like this:\n```\nCF_EXPECTF(fd \u003e\u003d 0, \"shmem_create :: shm_open failed with {}, strerror: {}\", fd, strerror(errno));\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf7ff5_b1690149",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "Same comment about error handling with `Result` and `CF_EXPECTF`.\n\nIIUC there is no returned error or abort here because you want to close the file descriptor in line 70 (this wouldn\u0027t be an issue if you used `SharedFD` as I suggested btw). You can still use `CF_EXPECTF` in this case if you put the closing of the fd in a [`ScopedGuard`](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/scopeguard.h;l\u003d27) right after it has been successfully opened:\n```\nauto fd_closer \u003d android::base::make_scope_guard([fd](){close(fd);});\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57379b7_83327bd3",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "Is it ok to return without unlinking?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc22280_8dfb06e6",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "nit: this is not very readable, consider this instead:\n```\nif (owned) {\n  shm_unlink(name.c_str());\n}\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfc0fca_dc1a0fca",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "Why is the size passed here? Doesn\u0027t the buffer already have its own size that you should mmap completely?",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81fc80a_49eed060",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "`nullptr`",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66deb5ec_1f742896",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.cpp",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    void* addr \u003d nullptr;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "        addr \u003d nullptr;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.cpp",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "    void* addr \u003d nullptr;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.cpp",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "      addr \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf928440_2d5100df",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "IIUC `fd` can\u0027t be `-1` here, in any case you should use ScopeGuard instead.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1a3e66_37613888",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "Dont use a global variable. I think the best approach here is to store the `ShmBuffer`s in the `display_buffer_cache_` map.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 58
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9395cdc9_a1b87b36",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "There is some duplication between this code and that of `WriteFrame`. You could avoid this by putting it as member functions of `DisplayRingBufferInfo`. Ideally, this code would be in private functions and the only public ones would be\n```\nstruct DisplayRingBufferInfo {\n// fields\n\nvoid WriteNextFrame(std::uint8_t* data);\nstd::uint8_t* CurrentFrame();\n\n// other private functions\n};\n```",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 32
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c66994_e2065b0d",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "This needs to be `std::atomic\u003cint\u003e`",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9837a31b_63342662",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "#include \u003catomic\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/ring_buffer_manager.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    std::atomic\u003cint\u003e last_valid_frame_index_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

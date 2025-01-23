@@ -16,6 +16,29 @@
       "message": "This push implements the ringbuffer and several great suggestions from Jorge.  Another update pending here as well.",
       "revId": "a82a4ca9f9dfbbb69ca0abd89253166422329ed2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8503e0e_dfde73d0",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:31:39Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Build Warnings: ignoring return value of function declared with \u0027nodiscard\u0027 attribute [-Wunused-result]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    ignoring return value of function declared with \u0027nodiscard\u0027 attribute [-Wunused-result]\n      130 |   display_ring_buffer_manager_.CreateLocalDisplayBuffer(\n          |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      131 |       cluster_index_, e.display_number, e.display_width, e.display_height);\n          |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P88829316/targets/aosp_cf_x86_64_phone-trunk_staging-userdebug, but may also be present on other builds.\n\nThis is a different branch than your cl originated on (it was automerged), and thus might better reflect the state of the code in the aosp-main branch.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 56
+      },
+      "revId": "a82a4ca9f9dfbbb69ca0abd89253166422329ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
