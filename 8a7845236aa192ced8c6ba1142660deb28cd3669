@@ -1171,6 +1171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5100419_c7fd8b4b",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T18:29:36Z",
+      "side": 1,
+      "message": "Yes, I think it makes sense to separate it, even if both behaviors are present in the same VM. The main reason is readability, I find that code extremely hard to follow.",
+      "parentUuid": "77b8a909_98a74e41",
+      "range": {
+        "startLine": 181,
+        "startChar": 25,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08d7662b_c40b596b",
         "filename": "host/frontend/webrtc/composition_manager.cpp",
         "patchSetId": 1
