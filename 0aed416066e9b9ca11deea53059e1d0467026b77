@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4aa5885_5ad810c4",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2025-01-23T05:47:25Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "1fb7c0de_1d95acc5",
+      "range": {
+        "startLine": 203,
+        "startChar": 9,
+        "endLine": 203,
+        "endChar": 20
+      },
+      "revId": "0aed416066e9b9ca11deea53059e1d0467026b77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86fd74cd_445c6f9a",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-22T22:05:31Z",
       "side": 1,
       "message": "This conditional is redundant with the `ConsumePrefix` code. `ConsumePrefix` will return `false` if the string did not start with the given prefix. This conditional can be removed and the code can remove one level of nesting.\n\n```c++\nfor (std::string_view config_line : split_config) {\n  if (!android::base::ConsumePrefix(\u0026config_line, \"config\u003d\")) {\n    continue;\n  }\n  ...\n}\n```",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 47
+      },
+      "revId": "0aed416066e9b9ca11deea53059e1d0467026b77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e5bd33_4b7bffc2",
+        "filename": "host/libs/config/config_flag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2068724
+      },
+      "writtenOn": "2025-01-23T05:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86fd74cd_445c6f9a",
       "range": {
         "startLine": 204,
         "startChar": 6,
