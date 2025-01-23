@@ -1702,6 +1702,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d14f2dea_56b1a43a",
+        "filename": "host/frontend/webrtc/shmem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:25:22Z",
+      "side": 1,
+      "message": "This is still in progress, note the new ShmBuffers RAII wrapper will get refactored to use that lib. I noticed it also uses some RAII logic for mmap/unmap so I\u0027ll likely need to add few more members to the class, and the ShmemGet() will also need a refactor here.",
+      "parentUuid": "02a8d9d0_958ee2ff",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f631ba_c77c4017",
         "filename": "host/frontend/webrtc/shmem.cpp",
         "patchSetId": 1
