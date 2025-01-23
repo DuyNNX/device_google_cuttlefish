@@ -16,10 +16,13 @@
 
 #include "host/frontend/webrtc/sensors_handler.h"
 
-#include <android-base/logging.h>
-
 #include <sstream>
 #include <string>
+
+#include <android-base/logging.h>
+
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -28,9 +31,26 @@ SensorsHandler::SensorsHandler() {}
 
 SensorsHandler::~SensorsHandler() {}
 
+bool SensorsHandler::RefreshSensors(const double x, const double y,
+                                    const double z) {
+  std::string socket_name = "sensors_simulator";
+  auto client_socket = cuttlefish::SharedFD::SocketLocalClient(
+      socket_name.c_str(), /* abstract */ true, SOCK_STREAM);
+  std::stringstream message;
+  message << kUiSupportedSensorsMask << ":" << x << ":" << y << ":" << z;
+  if (!SendAll(client_socket, message.str())) {
+    return false;
+  }
+  std::string rx_buf;
+  ReadAll(client_socket, &rx_buf);
+  std::lock_guard<std::mutex> lock(sensors_data_mtx_);
+  cached_sensors_data_ = rx_buf;
+  return true;
+}
+
 // Get new sensor values and send them to client.
 void SensorsHandler::HandleMessage(const double x, const double y, const double z) {
-  sensors_simulator_->RefreshSensors(x, y, z);
+  RefreshSensors(x, y, z);
   UpdateSensors();
 }
 
@@ -42,10 +62,9 @@ int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_t
   }
 
   // Send device's initial state to the new client.
-  std::string new_sensors_data = sensors_simulator_->GetSensorsData();
   const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
-  send_to_client(message, new_sensors_data.size());
+      reinterpret_cast<const uint8_t*>(cached_sensors_data_.c_str());
+  send_to_client(message, cached_sensors_data_.size());
 
   return subscriber_id;
 }
@@ -56,13 +75,12 @@ void SensorsHandler::UnSubscribe(int subscriber_id) {
 }
 
 void SensorsHandler::UpdateSensors() {
-  std::string new_sensors_data = sensors_simulator_->GetSensorsData();
   const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
+      reinterpret_cast<const uint8_t*>(cached_sensors_data_.c_str());
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
   for (auto itr = client_channels_.begin(); itr != client_channels_.end();
        itr++) {
-    itr->second(message, new_sensors_data.size());
+    itr->second(message, cached_sensors_data_.size());
   }
 }
 
