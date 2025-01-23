@@ -16,10 +16,12 @@
 
 #pragma once
 
-#include <Eigen/Dense>
-
 #include <chrono>
 #include <string>
+
+#include <Eigen/Dense>
+
+#include "host/libs/sensors/sensors.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -29,13 +31,16 @@ class SensorsSimulator {
   SensorsSimulator();
   // Update sensor values based on new rotation status.
   void RefreshSensors(double x, double y, double z);
-  // Get sensors data in string format to be passed as a message.
-  std::string GetSensorsData();
+  // Fill in sensors data in the order of sensor ids
+  void GetSensorsData(const int mask,
+                      std::vector<SensorDataEntry>& sensors_data);
 
  private:
-  Eigen::Vector3d xyz_ {0, 0, 0}, acc_xyz_{0, 0, 0}, mgn_xyz_{0, 0, 0}, gyro_xyz_{0, 0, 0};
+  std::mutex sensors_data_mtx_;
+  std::unordered_map<int, Eigen::Vector3d> sensors_data_;
   Eigen::Matrix3d prior_rotation_matrix_, current_rotation_matrix_;
-  std::chrono::time_point<std::chrono::high_resolution_clock> last_event_timestamp_;
+  std::chrono::time_point<std::chrono::high_resolution_clock>
+      last_event_timestamp_;
 };
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish
