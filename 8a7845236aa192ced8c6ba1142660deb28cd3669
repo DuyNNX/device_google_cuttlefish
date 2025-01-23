@@ -958,6 +958,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ff71e0_fb34623c",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:12:15Z",
+      "side": 1,
+      "message": "I ended up removing the overlays_ member completely, it was intended to be a cache of pointers as optimization, but with the new ringbuffer refactor we\u0027re caching elsewhere so it shouldn\u0027t be needed any longer. PTAL and LMK any thoughts! Thanks.",
+      "parentUuid": "c602a0e1_62e3640b",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 41
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99bcdd0d_e700c7ee",
@@ -1123,6 +1147,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77b8a909_98a74e41",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:12:15Z",
+      "side": 1,
+      "message": "Note in the current implementation it is possible for any VM to be both a compositor and a composition source depending on the config specified, in this case the VM would need to have both composition manager instances active.  Do you feel this still makes sense in this case? I\u0027m willing to consider a more logical hierarchy but it feel like it might make things more complicated - as I\u0027ll need some logic to choose which version to use, based on some analysis of the config metadata etc.  \n\nOr if still necessary are you ok to do this in a follow up CL? As it\u0027ll give more time to think through the design there.",
+      "parentUuid": "82d561d8_be6967a4",
+      "range": {
+        "startLine": 181,
+        "startChar": 25,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08d7662b_c40b596b",
         "filename": "host/frontend/webrtc/composition_manager.cpp",
         "patchSetId": 1
@@ -1134,6 +1182,30 @@
       "writtenOn": "2024-12-20T03:01:41Z",
       "side": 1,
       "message": "You\u0027re reading and writing to this memory without any synchronization, which could cause tearing. You could easily solve this for the majority of cases using 2 or 3 buffers and one atomic integer to mark the buffer to read from.",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 78
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200532b9_71a96930",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:12:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d7662b_c40b596b",
       "range": {
         "startLine": 190,
         "startChar": 4,
@@ -1534,6 +1606,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c8ddb6_b0dcce1a",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:12:15Z",
+      "side": 1,
+      "message": "My mistake. Done correctly this time 😊",
+      "parentUuid": "6ce86244_247b49cf",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0915692_734a621b",
@@ -1758,6 +1854,30 @@
       "side": 1,
       "message": "The implementation of a RAII wrapper for these pointers should be quite simple and add lots of value. For example, you wouldn\u0027t need the custom destructor to ensure `ShmemClose` is always called. Please add it in this cl.\nIt could be as simple as a class like this:\n\n```\nclass Shmem {\npublic:\nstatic Result\u003cShmem\u003e Create(std::string name, int size) {\n  // Calls ShmemCreate(name, size) and returns the new object, check for errors with CF_EXPECT\n  // Note that the string is not passed as reference to this function and it needs to be moved to the Shmem constructor instead of copied. Look at go/totw/117 for details.\n}\n\n~Shmem() {\nShmemClose(addr_, name_, size_);\n}\n\n// Other functions, probably just getters for the members\n\nprivate:\nShmem(void* shmem, std::string name, int size) : shmem_(shmem), name_(std::move(name)), size_(size) {}\n\nvoid* shmem_;\nstd::string name_;\nint size_;\n};\n```",
       "parentUuid": "b51bc2cf_c7e3c89f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cd36cd_7e89e346",
+        "filename": "host/frontend/webrtc/shmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:12:15Z",
+      "side": 1,
+      "message": "There was some pretty significant refactoring but I was able to get a RAII wrapper in. LMK thoughts on this version! thanks.",
+      "parentUuid": "797c02ae_0e6867a1",
       "range": {
         "startLine": 19,
         "startChar": 0,

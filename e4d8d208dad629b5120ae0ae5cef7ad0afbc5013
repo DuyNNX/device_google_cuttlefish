@@ -67,6 +67,30 @@
       ],
       "revId": "e4d8d208dad629b5120ae0ae5cef7ad0afbc5013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcc80d2_af0dd190",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-23T15:12:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855ace18_de8ffef9",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "e4d8d208dad629b5120ae0ae5cef7ad0afbc5013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
