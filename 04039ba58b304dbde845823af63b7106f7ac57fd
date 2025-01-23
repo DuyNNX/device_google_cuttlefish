@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43912a06_79bd6443",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-23T20:35:19Z",
+      "side": 1,
+      "message": "Don\u0027t do this. It breaks the encapsulation that this class guarantees. The correct way to achieve this is like this:\n```\nSharedFD shared_fd \u003d SharedFD::Dup(fd);\nif (!shared_fd-\u003eIsOpen()) {\n  // do something with the error in shared_fd-\u003eStrError()\n}\nclose(fd);\n```\n\nWhat you really want is `SharedFD::ShmOpen(...)` to avoid the `Dup` call.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 48
+      },
+      "revId": "04039ba58b304dbde845823af63b7106f7ac57fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
