@@ -46,6 +46,30 @@
       },
       "revId": "4188d3c5d8ec8fd5265343ec5647a203e24f1d7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacb6d2e_141e1edc",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2025-01-24T19:27:46Z",
+      "side": 1,
+      "message": "yes, this won\u0027t hurt anything.\n\nI think https://r.android.com/3463392 is the CL that Viktor is planning to submit BTW. Added you as a reviewer.",
+      "parentUuid": "98d4a5d7_76bc4748",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "4188d3c5d8ec8fd5265343ec5647a203e24f1d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
