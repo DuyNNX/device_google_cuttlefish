@@ -384,6 +384,11 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
 
   qemu_cmd.AddParameter("-overcommit");
   qemu_cmd.AddParameter("mem-lock=off");
+  // Memory must be backed by a file for vhost-user to work correctly, otherwise
+  // qemu doesn't send the memory mappings necessary for the backend to access
+  // the virtqueues.
+  qemu_cmd.AddParameter("-mem-path");
+  qemu_cmd.AddParameter(instance.PerInstanceInternalPath("qemu.mem"));
 
   // Assume SMT is always 2 threads per core, which is how most hardware
   // today is configured, and the way crosvm does it
@@ -728,6 +733,11 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   // device padding for unsupported "switches" input
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-keyboard-pci,disable-legacy=on");
+
+  qemu_cmd.AddParameter("-chardev");
+  qemu_cmd.AddParameter("socket,path=", instance.rotary_socket_path(), ",id=rotary0");
+  qemu_cmd.AddParameter("-device");
+  qemu_cmd.AddParameter("vhost-user-input-pci,chardev=rotary0");
 
   auto vhost_net = instance.vhost_net() ? ",vhost=on" : "";
 
