@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc7e779_34f38f73",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2025-01-24T01:28:37Z",
+      "side": 1,
+      "message": "I think we can remove this conditional now since ther are no more release configs of Cuttlefish with SHIPPING_API_LEVEL less than 36.\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/device.mk;drc\u003d647366acff728255cd6a62b67daf78bdbea7b155;l\u003d224",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "4188d3c5d8ec8fd5265343ec5647a203e24f1d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
