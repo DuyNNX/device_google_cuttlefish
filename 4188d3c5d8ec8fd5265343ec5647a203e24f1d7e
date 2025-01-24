@@ -22,6 +22,30 @@
       },
       "revId": "4188d3c5d8ec8fd5265343ec5647a203e24f1d7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d4a5d7_76bc4748",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2025-01-24T19:22:41Z",
+      "side": 1,
+      "message": "Agree, but fine to submit this and do a follow-up.\nBUT, let\u0027s not bump the kernel over the weekend. Thanks!",
+      "parentUuid": "ddc7e779_34f38f73",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "4188d3c5d8ec8fd5265343ec5647a203e24f1d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
