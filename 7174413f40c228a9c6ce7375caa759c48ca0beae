@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f37a40_c3692417",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-24T18:46:06Z",
+      "side": 1,
+      "message": "Nit - Should Auto be removed here? Its now getting 6.12 per the logic I\u0027m seeing.",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "7174413f40c228a9c6ce7375caa759c48ca0beae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
