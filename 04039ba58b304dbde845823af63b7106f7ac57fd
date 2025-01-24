@@ -22,6 +22,52 @@
       },
       "revId": "04039ba58b304dbde845823af63b7106f7ac57fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bf6280_f6d933ae",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-24T01:13:25Z",
+      "side": 1,
+      "message": "nit: `ShmBuffer::Create` takes a `std::string` already.",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "04039ba58b304dbde845823af63b7106f7ac57fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc53744b_e50578de",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-24T01:13:25Z",
+      "side": 1,
+      "message": "The value of having multiple buffers is that the producer and the consumer can coordinate on accessing different buffers at different times.\n\nMy understanding of the coordination scheme present in this CL is:\n\n- `DisplayRingBufferManager::ReadFrame` accesses `last_valid_frame_index_` once and then reads from that frame.\n- `DisplayRingBufferManager::WriteFrame` writes to `(last_valid_frame_index_ + 1) % ring_buffer_size)`, and then increments `last_valid_frame_index_`.\n\nThe failure mode here is that if `ReadFrame` stalls and `WriteFrame` produces more than `ring_buffer_size` frames during one call to `ReadFrame`, it can wrap around and end up accessing the same frame that `ReadFrame` has been accessing.\n\nAn alternative is to use a lock-free triple-buffering algorithm.\n\n```c++\nclass FrameAccess {\n public:\n  FrameAccess() {\n    frame_access_.store(1 \u003c\u003c 2);\n    for (int i \u003d 0; i \u003c 3; i++) {\n      frame_ready_[i].store(false);\n    }\n  }\n\n  int ConsumerFrame() const { return frame_access_.load() \u0026 3; }\n  int ProducerFrame() const { return (frame_access_.load() \u003e\u003e 2) \u0026 3; }\n\n  void SwitchConsumer() {\n    while (true) {\n      int last_value \u003d frame_access_.load();\n      int last_consumer \u003d last_value \u0026 3;\n      int last_producer \u003d (last_value \u003e\u003e 2) \u0026 3;\n      int next_consumer \u003d SwapFirst(last_consumer, last_producer);\n      int next_value \u003d next_consumer | (last_provider \u003c\u003c 2);\n      if (frame_access_.compare_exchange_weak(last_value, next_value)) {\n        return;\n      }\n    }\n  }\n\n  void SwitchProvider() {\n    while (true) {\n      int last_value \u003d frame_access_.load();\n      int last_consumer \u003d last_value \u0026 3;\n      int last_producer \u003d (last_value \u003e\u003e 2) \u0026 3;\n      int next_provider \u003d SwapFirst(last_producer, last_consumer);\n      int next_value \u003d last_consumer | (next_provider \u003c\u003c 2);\n      if (frame_access_.compare_exchange_weak(last_value, next_value)) {\n        return;\n      }\n    }\n  }\n\n  bool ConsumerFrameReady() { return frame_ready_[ConsumerFrame()].load(); }\n  void MarkConsumed() { frame_ready_[ConsumerFrame()].store(false); }\n  void MarkProvided() { frame_ready_[ProviderFrame()].store(true); }\n\n private:\n  Result\u003cint\u003e FrameAccess(int consumer, int producer) {\n    return consumer | (producer \u003c\u003c 2);\n  }\n  \n  int SwapFirst(int to_swap, int to_preserve) {\n    if (to_preserve \u003d\u003d 0 \u0026\u0026 to_swap \u003d\u003d 1) { return 2; }\n    if (to_preserve \u003d\u003d 0 \u0026\u0026 to_swap \u003d\u003d 2) { return 1; }\n    if (to_preserve \u003d\u003d 1 \u0026\u0026 to_swap \u003d\u003d 0) { return 3; }\n    if (to_preserve \u003d\u003d 1 \u0026\u0026 to_swap \u003d\u003d 3) { return 0; }\n    if (to_preserve \u003d\u003d 2 \u0026\u0026 to_swap \u003d\u003d 0) { return 1; }\n    if (to_preserve \u003d\u003d 2 \u0026\u0026 to_swap \u003d\u003d 1) { return 0; }\n    LOG(FATAL) \u003c\u003c \"Invalid combination: \" \u003c\u003c to_swap \u003c\u003c \", \" \u003c\u003c to_preserve;\n  }\n\n  std::atomic_int frame_access_; // Consumer in bits 0,1 and Producer in bits 2,3\n  std::atomic_bool frame_ready_[3];\n};\n\nstruct DisplayRingBufferInfo {\n  FrameAccess frame_access_;\n  ...\n};\n\nstd::uint8_t* DisplayRingBufferManager::ReadFrame(...) {\n  ...\n  dbi-\u003eframe_access.SwitchConsumer();\n  if (!dbi-\u003eframe_access.ConsumerFrameReady()) {\n    return nullptr;\n  }\n  int frame \u003d dbi-\u003eframe_access_.ConsumerFrame();\n  ... // read frame\n  dbi-\u003eframe_access.MarkConsumed();\n}\n\nstd::uint8_t* DisplayRingBufferManager::WriteFrame(...) {\n  ...\n  int new_frame_index \u003d dbi-\u003eframe_access_.ProviderFrame();\n  ... // write frame\n  dbi-\u003eframe_access_.MarkProvided();\n  dbi-\u003eframe_access_.SwitchProvider();\n  ...\n}\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "04039ba58b304dbde845823af63b7106f7ac57fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
