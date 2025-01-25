@@ -15,6 +15,9 @@
 # Initialize network configuration before init so that routes are configured
 # before services are started
 
+on init
+    setprop persist.vendor.otsim.local_interface 127.0.0.1
+
 on post-fs
     exec_start auto-ethernet-setup
     exec_start auto-ethernet-namespace-setup
