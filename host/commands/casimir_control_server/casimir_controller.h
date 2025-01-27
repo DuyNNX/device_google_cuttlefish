@@ -46,7 +46,7 @@ class CasimirController {
   /*
    * Poll for NFC-A + ISO-DEP
    */
-  Result<uint16_t> Poll();
+  Result<uint16_t> PollA(bool wupa);
 
   Result<std::vector<uint8_t>> SendApdu(uint16_t receiver_id,
                                         std::vector<uint8_t> apdu);
@@ -56,7 +56,7 @@ class CasimirController {
   /*
    * Select NFC-A, and returns sender id.
    */
-  Result<uint16_t> SelectNfcA();
+  Result<uint16_t> SelectNfcA(bool wupa);
 
   /*
    * Select T4AT by choosing NFC-A listener using ISO-DEP protocol (Type-4A Tag
@@ -72,6 +72,9 @@ class CasimirController {
 
   SharedFD sock_;
   uint8_t power_level;
+  // Last used RF Technology
+  Technology last_technology;
+  Protocol last_protocol;
 };
 
 }  // namespace cuttlefish
