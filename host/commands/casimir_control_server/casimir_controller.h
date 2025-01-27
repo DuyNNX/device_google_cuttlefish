@@ -48,6 +48,13 @@ class CasimirController {
    */
   Result<uint16_t> PollA(bool wupa);
 
+  /*
+   * Poll for NFC-F
+   */
+  Result<std::tuple<std::vector<uint8_t>, std::vector<uint8_t>,
+                    std::vector<uint8_t>, uint16_t>>
+  PollF(uint32_t system_code, uint8_t request_code, uint8_t time_slot_number);
+
   Result<std::vector<uint8_t>> SendApdu(uint16_t receiver_id,
                                         std::vector<uint8_t> apdu);
 
@@ -57,6 +64,14 @@ class CasimirController {
    * Select NFC-A, and returns sender id.
    */
   Result<uint16_t> SelectNfcA(bool wupa);
+
+  /*
+   * Select NFC-F, and returns sender id.
+   */
+  Result<std::tuple<std::vector<uint8_t>, std::vector<uint8_t>,
+                    std::vector<uint8_t>, uint16_t>>
+  SelectNfcF(uint32_t system_code, uint8_t request_code,
+             uint8_t time_slot_number);
 
   /*
    * Select T4AT by choosing NFC-A listener using ISO-DEP protocol (Type-4A Tag
