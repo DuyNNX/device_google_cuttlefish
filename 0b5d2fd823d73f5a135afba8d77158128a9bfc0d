@@ -112,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c156b6a1_82512207",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T21:13:54Z",
+      "side": 1,
+      "message": "Should this be `required \u003d true` rather than having a default value? The default value is considered an error anyway.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb407601_2455e3d5",
         "filename": "host/commands/vhost_user_input/src/main.rs",
         "patchSetId": 1
@@ -174,6 +197,29 @@
         "startChar": 12,
         "endLine": 92,
         "endChar": 65
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b58f4fc_12673abb",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T21:13:54Z",
+      "side": 1,
+      "message": "Can this print the `Debug` value with `{:?}` rather than the `Display` value that comes from `{}`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 29
       },
       "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -289,6 +335,29 @@
         "startChar": 20,
         "endLine": 185,
         "endChar": 39
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157ea245_258a6ea4",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T21:13:54Z",
+      "side": 1,
+      "message": "Can this use [deref coercion](https://doc.rust-lang.org/std/ops/trait.Deref.html#deref-coercion)?",
+      "range": {
+        "startLine": 193,
+        "startChar": 51,
+        "endLine": 193,
+        "endChar": 59
       },
       "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -519,6 +588,52 @@
         "startChar": 8,
         "endLine": 154,
         "endChar": 9
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153c2767_321ac301",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T21:13:54Z",
+      "side": 1,
+      "message": "nit: could reduce one layer of nesting here with\n\n```\nif let Some(events) \u003d self.supported_events.get(\u0026u16::from(config.subsel)) {\n  ...\n} else {\n  ...\n}\n```\n\n[Rust playground](https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d18c8501a7886ea36ab861d66741cc70f)",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb1a550_11813955",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T21:13:54Z",
+      "side": 1,
+      "message": "nit: could reduce one layer of nesting here with\n\n```\nif let Some(absinfo) \u003d self.axis_info.get(\u0026axis_code) {\n  ...\n} else {\n  ...\n}\n```\n\n[Rust playground](https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d18c8501a7886ea36ab861d66741cc70f)",
+      "range": {
+        "startLine": 225,
+        "startChar": 16,
+        "endLine": 234,
+        "endChar": 17
       },
       "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
