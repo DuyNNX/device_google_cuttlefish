@@ -438,6 +438,30 @@
       ],
       "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231d119b_e0bcea4a",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T16:48:23Z",
+      "side": 1,
+      "message": "Just to clarify this - we\u0027ll need to use placement new and address other risks if we put C++ STL objects into shared memory correct?  Also this carries some risk of IPC access processes being C++ ABI sensitive, compiled similairly and using same versions of STL due to C++ ABI restrictions.\n\nCurrently it\u0027s hypothetically possible for say a Python test script to use a CFFI lib to access the IPC buffer and pull frames. Not that I condone this, but just a future-proofing consideration.\n\nLet me know thoughts here, should I push forward with this now or are we OK to do this as a follow up refactor with more caution?  Currently the risk we have, is it might be possible to access a frame being written, but the likelihood should be low if the read from int \u0026 buffer is intentionally done in subsequent operations.\n\nMore info on the risks here:\nhttps://here-be-braces.com/hands-off-shared-memory/",
+      "parentUuid": "d8c66994_e2065b0d",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
