@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5b6000_26cb49ec",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6d811d_afa929e5",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5336caec_769a065b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-23T20:31:39Z",
       "side": 1,
       "message": "Don\u0027t use macros, use an inline function inside the anonymous namespace, named according to the style guide:\n```\ninline int RingBufferMemorySize(int w, int h) {\n  return sizeof(DisplayRingBufferInfo) + ((w * h * 4) * kNumberOfRingBufferFrames);\n}\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f48b7d_7e13bd61",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5336caec_769a065b",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "763d067c_473ad8e3",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c56f28b7_c1989138",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a053bd22_00fbc3d3",
@@ -101,6 +173,30 @@
       "writtenOn": "2025-01-23T20:31:39Z",
       "side": 1,
       "message": "nit: No need to add `\\n` at end of log lines, those are added automatically.",
+      "range": {
+        "startLine": 51,
+        "startChar": 69,
+        "endLine": 51,
+        "endChar": 73
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705fd5a0_7c52762b",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Resolved via the other refactoring here. Thanks!",
+      "parentUuid": "a053bd22_00fbc3d3",
       "range": {
         "startLine": 51,
         "startChar": 69,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace51dc0_df771ecd",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e90cff8_62a81672",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88bf44a_56f5fc0f",
@@ -147,6 +267,30 @@
       "writtenOn": "2025-01-23T20:31:39Z",
       "side": 1,
       "message": "This function returns a `Result` so the appropriate way to handle errors is something like this:\n```\nCF_EXPECTF(fd \u003e\u003d 0, \"shmem_create :: shm_open failed with {}, strerror: {}\", fd, strerror(errno));\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f45b238_26a4209f",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88bf44a_56f5fc0f",
       "range": {
         "startLine": 50,
         "startChar": 4,
@@ -180,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f336ae58_0bc086a8",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acf7ff5_b1690149",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c57379b7_83327bd3",
@@ -193,6 +361,30 @@
       "writtenOn": "2025-01-23T20:31:39Z",
       "side": 1,
       "message": "Is it ok to return without unlinking?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3824c6_18019b6f",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c57379b7_83327bd3",
       "range": {
         "startLine": 78,
         "startChar": 6,
@@ -226,6 +418,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f852b5_3413d207",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc22280_8dfb06e6",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bfc0fca_dc1a0fca",
@@ -239,6 +455,30 @@
       "writtenOn": "2025-01-23T20:31:39Z",
       "side": 1,
       "message": "Why is the size passed here? Doesn\u0027t the buffer already have its own size that you should mmap completely?",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e96a828_2b6bd22e",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Thats correct yes, the region is fully mapped. This function is more of a factory function so it actually creates / mmaps the region requested to local memory.  Size is passed as it\u0027s needed for mmap as you mentioned.  LMK if that clarifies! Thanks.",
+      "parentUuid": "5bfc0fca_dc1a0fca",
       "range": {
         "startLine": 89,
         "startChar": 31,
@@ -320,6 +560,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea75277_b85ea5b6",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81fc80a_49eed060",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf928440_2d5100df",
@@ -343,6 +607,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0da391_a30f171e",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Looks like the libcf_fs refactors solves this as well. thanks!",
+      "parentUuid": "bf928440_2d5100df",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c1a3e66_37613888",
@@ -356,6 +644,30 @@
       "writtenOn": "2025-01-23T20:31:39Z",
       "side": 1,
       "message": "Dont use a global variable. I think the best approach here is to store the `ShmBuffer`s in the `display_buffer_cache_` map.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 58
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7396f698_5c0da9b8",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1a3e66_37613888",
       "range": {
         "startLine": 121,
         "startChar": 0,

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ee0e0d_6a02922d",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43912a06_79bd6443",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 48
+      },
+      "revId": "04039ba58b304dbde845823af63b7106f7ac57fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08bf6280_f6d933ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-24T01:13:25Z",
       "side": 1,
       "message": "nit: `ShmBuffer::Create` takes a `std::string` already.",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "04039ba58b304dbde845823af63b7106f7ac57fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248c190a_b10b1082",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-27T20:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08bf6280_f6d933ae",
       "range": {
         "startLine": 113,
         "startChar": 8,
