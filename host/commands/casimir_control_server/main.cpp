@@ -31,8 +31,10 @@
 #include "host/commands/casimir_control_server/hex.h"
 
 using casimircontrolserver::CasimirControlService;
+using casimircontrolserver::PollARequest;
 using casimircontrolserver::PowerLevel;
 using casimircontrolserver::RadioState;
+using casimircontrolserver::PollARequest;
 using casimircontrolserver::SendApduReply;
 using casimircontrolserver::SendApduRequest;
 using casimircontrolserver::SendBroadcastRequest;
@@ -154,7 +156,10 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     }
   }
 
-  Result<void> PollAResult(SenderId* sender_id) {
+  Result<void> PollAResult(const PollARequest* request, SenderId* sender_id) {
+    // Step 0: Parse input
+    bool wupa = request->has_wupa() ? request->wupa() : true;
+
     // Step 1: Initialize connection with casimir
     if (!device_.has_value()) {
       device_ = CF_EXPECT(ConnectToCasimir(), "Failed to connect with casimir");
@@ -165,15 +170,15 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
       This works around that issue by translating the 0-based sender IDs to
       be 1-based.*/
     sender_id->set_sender_id(
-
-        CF_EXPECT(device_->Poll(),
+        CF_EXPECT(device_->PollA(wupa),
                   "Failed to poll and select NFC-A and ISO-DEP") +
         1);
     return {};
   }
 
-  Status PollA(ServerContext*, const Void*, SenderId* sender_id) override {
-    return ResultToStatus(PollAResult(sender_id));
+  Status PollA(ServerContext*, const PollARequest* request,
+               SenderId* sender_id) override {
+    return ResultToStatus(PollAResult(request, sender_id));
   }
 
   Result<void> SendApduResult(const SendApduRequest* request,
@@ -197,7 +202,8 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
     } else {
       // Step 2: Poll
       SenderId sender_id;
-      CF_EXPECT(PollAResult(&sender_id));
+      const PollARequest poll_a_request;
+      CF_EXPECT(PollAResult(&poll_a_request, &sender_id));
       id = sender_id.sender_id() - 1;
     }
 
