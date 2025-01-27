@@ -72,6 +72,7 @@ apex {
 
     binaries: ["android.hardware.nfc-service.cuttlefish"],
     prebuilts: [
+        "android.hardware.nfc.hcef.prebuilt.xml", // permission
         "android.hardware.nfc.hce.prebuilt.xml", // permission
         "android.hardware.nfc.prebuilt.xml", // permission
         "libnfc-hal-cf.conf-default", // conf
