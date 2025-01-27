@@ -41,7 +41,10 @@ Result<void> CasimirController::Mute() {
 }
 
 CasimirController::CasimirController(SharedFD sock)
-    : sock_(sock), power_level(10) {}
+    : sock_(sock),
+      power_level(10),
+      last_technology(Technology::RAW),
+      last_protocol(Protocol::UNDETERMINED) {}
 
 /* static */
 Result<CasimirController> CasimirController::ConnectToTcpPort(int rf_port) {
@@ -87,14 +90,15 @@ Result<void> CasimirController::SetPowerLevel(uint32_t power_level) {
   return {};
 }
 
-Result<uint16_t> CasimirController::SelectNfcA() {
+Result<uint16_t> CasimirController::SelectNfcA(bool wupa) {
   PollCommandBuilder poll_command;
   poll_command.technology_ = Technology::NFC_A;
   poll_command.format_ = PollingFrameFormat::SHORT;
   poll_command.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
   poll_command.power_level_ = power_level;
-  // WUPA
-  poll_command.payload_ = std::vector<uint8_t>{0x52};
+  std::vector<uint8_t> sensa_req =
+      std::vector<uint8_t>{static_cast<uint8_t>(wupa ? 0x52 : 0x26)};
+  poll_command.payload_ = std::move(sensa_req);
   CF_EXPECT(Write(poll_command), "Failed to send NFC-A poll command");
 
   auto res = CF_EXPECT(ReadRfPacket(10s), "Failed to get NFC-A poll response");
@@ -129,11 +133,14 @@ Result<void> CasimirController::SelectT4AT(uint16_t sender_id) {
   return CF_ERR("Invalid T4AT response");
 }
 
-Result<uint16_t> CasimirController::Poll() {
+Result<uint16_t> CasimirController::PollA(bool wupa) {
   CF_EXPECT(sock_->IsOpen());
 
-  uint16_t sender_id = CF_EXPECT(SelectNfcA(), "Failed to select NFC-A");
+  uint16_t sender_id = CF_EXPECT(SelectNfcA(wupa), "Failed to select NFC-A");
   CF_EXPECT(SelectT4AT(sender_id), "Failed to select T4AT");
+  this->last_technology = Technology::NFC_A;
+  this->last_protocol = Protocol::ISO_DEP;
+
   return sender_id;
 }
 
@@ -144,8 +151,8 @@ Result<std::vector<uint8_t>> CasimirController::SendApdu(
   DataBuilder data_builder;
   data_builder.data_ = std::move(apdu);
   data_builder.receiver_ = receiver_id;
-  data_builder.technology_ = Technology::NFC_A;
-  data_builder.protocol_ = Protocol::ISO_DEP;
+  data_builder.technology_ = this->last_technology;
+  data_builder.protocol_ = this->last_protocol;
   data_builder.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
 
   CF_EXPECT(Write(data_builder), "Failed to send APDU bytes");
