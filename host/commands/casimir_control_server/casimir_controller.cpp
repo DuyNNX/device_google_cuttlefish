@@ -93,10 +93,9 @@ Result<uint16_t> CasimirController::SelectNfcA(bool wupa) {
   poll_command.format_ = PollingFrameFormat::SHORT;
   poll_command.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
   poll_command.power_level_ = power_level;
-  std::vector<uint8_t> sensa_req = std::vector<uint8_t>{
+  poll_command.payload_ = std::vector<uint8_t> sensa_req = std::vector<uint8_t>{
     static_cast<uint8_t>(wupa ? 0x52 : 0x26)
   };
-  poll_command.payload_ = std::move(sensa_req);
   CF_EXPECT(Write(poll_command), "Failed to send NFC-A poll command");
 
   auto res = CF_EXPECT(ReadRfPacket(10s), "Failed to get NFC-A poll response");
@@ -131,10 +130,10 @@ Result<void> CasimirController::SelectT4AT(uint16_t sender_id) {
   return CF_ERR("Invalid T4AT response");
 }
 
-Result<uint16_t> CasimirController::PollA(bool wupa) {
+Result<uint16_t> CasimirController::PollA() {
   CF_EXPECT(sock_->IsOpen());
 
-  uint16_t sender_id = CF_EXPECT(SelectNfcA(wupa), "Failed to select NFC-A");
+  uint16_t sender_id = CF_EXPECT(SelectNfcA(), "Failed to select NFC-A");
   CF_EXPECT(SelectT4AT(sender_id), "Failed to select T4AT");
   this->last_technology = Technology::NFC_A;
   this->last_protocol = Protocol::ISO_DEP;
