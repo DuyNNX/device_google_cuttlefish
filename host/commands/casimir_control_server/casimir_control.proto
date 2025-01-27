@@ -20,7 +20,7 @@ import "google/protobuf/empty.proto";
 
 service CasimirControlService {
   rpc SendApdu (SendApduRequest) returns (SendApduReply) {}
-  rpc PollA (Void) returns (SenderId) {}
+  rpc PollA (PollARequest) returns (SenderId) {}
   rpc SetRadioState(RadioState) returns (Void) {}
   rpc SetPowerLevel(PowerLevel) returns (Void) {}
   rpc SendBroadcast (SendBroadcastRequest) returns (SendBroadcastResponse) {}
@@ -31,6 +31,10 @@ service CasimirControlService {
 message SendApduRequest {
   repeated string apdu_hex_strings = 1;
   optional uint32 sender_id = 2;
+}
+
+message PollARequest {
+  optional bool wupa = 1;
 }
 
 message SendApduReply {
