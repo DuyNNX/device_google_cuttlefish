@@ -774,6 +774,30 @@
       },
       "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6276e6_d38f722c",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T20:33:31Z",
+      "side": 1,
+      "message": "In the clang + glibc implementation, `std::atomic_int` has a [trivial default constructor](https://en.cppreference.com/w/cpp/language/default_constructor#Trivial_default_constructor), a [standard layout](https://en.cppreference.com/w/cpp/named_req/StandardLayoutType), and satisfies [is_always_lock_free](https://en.cppreference.com/w/cpp/atomic/atomic/is_always_lock_free) . ([compiler explorer](https://godbolt.org/z/3eG5Yodb3))\n\nFrom the linked post:\n\n\u003e Allowing only certain kinds of types in the shared memory can go a long way to mitigate many of the pitfalls. The more the shared objects are “dumb C-style structs” the better. More formally, go for standard layout types without any pointers. Obvious downside: A large part of the type system’s power and flexibility becomes unusable.\n\nThe standard [guarantees some of these properties](https://en.cppreference.com/w/cpp/atomic/atomic):\n\n\u003e Additionally, the resulting `std::atomic\u003cIntegral\u003e` specialization has standard layout, `a trivial default constructor,(until C++20)` and a trivial destructor.\n\nFor the ones it doesn\u0027t guarantee, these properties are possible to validate at compile time:\n```\nstatic_assert(std::is_trivially_destructible_v\u003cstd::atomic_int\u003e);\nstatic_assert(std::atomic_int::is_always_lock_free);\n```\n([compiler explorer](https://godbolt.org/z/ad5r3sxjT))\n\nFrom the [c++20 standard latest draft](https://timsong-cpp.github.io/cppwp/n4861/atomics#lockfree):\n\n\u003e [ _Note_: Operations that are lock-free should also be address-free. That is, atomic operations on the same memory location via two different addresses will communicate atomically. The implementation should not depend on any per-process state. This restriction enables communication by memory that is mapped into a process more than once and by memory that is shared between two processes. — _end note_ ]",
+      "parentUuid": "231d119b_e0bcea4a",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "a96255c6e871240d055eedc2186d23a2b23323b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
