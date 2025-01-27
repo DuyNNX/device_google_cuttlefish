@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cdb5e71_32e591e9",
+        "filename": "host/frontend/webrtc/ring_buffer_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-27T20:41:26Z",
+      "side": 1,
+      "message": "Any member of the shared memory `struct` that is not a `std::atomic` should be `volatile`. From the [latest c++20 standard draft, `dcl.type`](https://timsong-cpp.github.io/cppwp/n4861/dcl.type#cv)\n\n\u003e [ _Note_: `volatile` is a hint to the implementation to avoid aggressive optimization involving the object because the value of the object might be changed by means undetectable by an implementation. Furthermore, for some implementations, volatile might indicate that special hardware instructions are required to access the object. See [[intro.execution]](https://timsong-cpp.github.io/cppwp/n4861/intro.execution) for detailed semantics. In general, the semantics of volatile are intended to be the same in C++ as they are in C. — _end note_ ]",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "ee6ed3ecceef7bfd1ce260d00b3a7968a9696df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
