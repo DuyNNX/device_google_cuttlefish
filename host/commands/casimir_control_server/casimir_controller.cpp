@@ -144,6 +144,60 @@ Result<uint16_t> CasimirController::PollA(bool wupa) {
   return sender_id;
 }
 
+Result<std::tuple<std::vector<uint8_t>, std::vector<uint8_t>,
+                  std::vector<uint8_t>, uint16_t>>
+CasimirController::SelectNfcF(uint32_t system_code, uint8_t request_code,
+                              uint8_t time_slot_number) {
+  PollCommandBuilder poll_command;
+  poll_command.technology_ = Technology::NFC_F;
+  poll_command.format_ = PollingFrameFormat::LONG;
+  poll_command.bitrate_ = BitRate::BIT_RATE_212_KBIT_S;
+  poll_command.power_level_ = power_level;
+  std::vector<uint8_t> sensf_req = std::vector<uint8_t>{
+      0x00, static_cast<uint8_t>(system_code >> 8),
+      static_cast<uint8_t>(system_code & 0xff), request_code, time_slot_number};
+  poll_command.payload_ = std::move(sensf_req);
+  CF_EXPECT(Write(poll_command), "Failed to send NFC-F poll command");
+
+  auto res = CF_EXPECT(ReadRfPacket(10s), "Failed to get NFC-F poll response");
+
+  auto rf_packet = RfPacketView::Create(slice(res));
+  if (rf_packet.IsValid()) {
+    auto poll_response = NfcFPollResponseView::Create(rf_packet);
+    if (poll_response.IsValid()) {
+      auto nfcid2 = poll_response.GetNfcid2();
+      std::vector<uint8_t> idm(nfcid2.begin(), nfcid2.end());
+      std::vector<uint8_t> pmm;
+      auto pad0 = poll_response.GetPad0();
+      auto pad1 = poll_response.GetPad1();
+      pmm.insert(pmm.end(), pad0.begin(), pad0.end());
+      pmm.insert(pmm.end(), pad1.begin(), pad1.end());
+      pmm.push_back(poll_response.GetMrtiCheck());
+      pmm.push_back(poll_response.GetMrtiUpdate());
+      pmm.push_back(poll_response.GetPad2());
+      return std::make_tuple(idm, pmm, poll_response.GetRd(),
+                             poll_response.GetSender());
+    }
+  }
+  return CF_ERR("Invalid Poll-F response");
+}
+
+Result<std::tuple<std::vector<uint8_t>, std::vector<uint8_t>,
+                  std::vector<uint8_t>, uint16_t>>
+CasimirController::PollF(uint32_t system_code, uint8_t request_code,
+                         uint8_t time_slot_number) {
+  CF_EXPECT(sock_->IsOpen());
+
+  auto [idm, pmm, rd, sender_id] =
+      CF_EXPECT(SelectNfcF(system_code, request_code, time_slot_number),
+                "Failed to select NFC-F");
+
+  this->last_technology = Technology::NFC_F;
+  this->last_protocol = Protocol::T3T;
+
+  return std::make_tuple(idm, pmm, rd, sender_id);
+}
+
 Result<std::vector<uint8_t>> CasimirController::SendApdu(
     uint16_t receiver_id, std::vector<uint8_t> apdu) {
   CF_EXPECT(sock_->IsOpen());
