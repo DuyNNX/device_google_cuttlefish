@@ -32,6 +32,8 @@
 
 using casimircontrolserver::CasimirControlService;
 using casimircontrolserver::PollARequest;
+using casimircontrolserver::PollFRequest;
+using casimircontrolserver::PollFResponse;
 using casimircontrolserver::PowerLevel;
 using casimircontrolserver::RadioState;
 using casimircontrolserver::SendApduReply;
@@ -178,6 +180,50 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
   Status PollA(ServerContext*, const PollARequest* request,
                SenderId* sender_id) override {
     return ResultToStatus(PollAResult(request, sender_id));
+  }
+
+  Result<void> PollFResult(const PollFRequest* request,
+                           PollFResponse* response) {
+    // Step 0: Parse input
+
+    uint32_t system_code =
+        request->has_system_code() ? request->system_code() : 0xFFFF;
+
+    uint8_t request_code = 0x00;
+    if (request->has_request_code()) {
+      CF_EXPECT(request->has_request_code() <= 2,
+                "Request code can be 0x00, 0x01, 0x02");
+      request_code = request->request_code();
+    }
+
+    uint8_t time_slot_number = 0x00;  // 1
+    if (request->has_time_slot_number()) {
+      uint8_t tsn = request->has_request_code();
+      CF_EXPECT(tsn == 0x00 || tsn == 0x01 || tsn == 0x03 || tsn == 0x07 ||
+                    tsn == 0x0f,
+                "Time slot number can be 0x00, 0x01, 0x03, 0x07, 0x0f");
+      time_slot_number = tsn;
+    }
+
+    // Step 1: Initialize connection with casimir
+    if (!device_.has_value()) {
+      device_ = CF_EXPECT(ConnectToCasimir(), "Failed to connect with casimir");
+      CF_EXPECT(Unmute(), "failed to unmute the device");
+    }
+    // Step 2: Poll
+    /* Casimir control server seems to be dropping integer values of zero.
+      This works around that issue by translating the 0-based sender IDs to
+      be 1-based.*/
+    response->set_sender_id(
+        CF_EXPECT(device_->PollF(system_code, request_code, time_slot_number),
+                  "Failed to poll and select NFC-F") +
+        1);
+    return {};
+  }
+
+  Status PollF(ServerContext*, const PollFRequest* request,
+               PollFResponse* response) override {
+    return ResultToStatus(PollFResult(request, response));
   }
 
   Result<void> SendApduResult(const SendApduRequest* request,
