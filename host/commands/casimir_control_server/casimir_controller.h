@@ -46,7 +46,12 @@ class CasimirController {
   /*
    * Poll for NFC-A + ISO-DEP
    */
-  Result<uint16_t> Poll();
+  Result<uint16_t> PollA();
+
+  /*
+   * Poll for NFC-B + ISO-DEP
+   */
+  Result<uint16_t> PollB(uint8_t afi, bool wupb, uint8_t timeslots);
 
   Result<std::vector<uint8_t>> SendApdu(uint16_t receiver_id,
                                         std::vector<uint8_t> apdu);
@@ -64,6 +69,17 @@ class CasimirController {
    */
   Result<void> SelectT4AT(uint16_t sender_id);
 
+  /*
+   * Select NFC-B, and returns sender id.
+   */
+  Result<uint16_t> SelectNfcB(uint8_t afi, bool wupb, uint8_t timeslots);
+
+  /*
+   * Select T4BT by choosing NFC-B listener using ISO-DEP protocol (Type-4B Tag
+   * platform).
+   */
+  Result<void> SelectT4BT(uint16_t sender_id);
+
   Result<void> Write(const RfPacketBuilder& rf_packet);
   Result<std::shared_ptr<std::vector<uint8_t>>> ReadExact(
       size_t size, std::chrono::microseconds timeout);
@@ -72,6 +88,8 @@ class CasimirController {
 
   SharedFD sock_;
   uint8_t power_level;
+  // Last used RF Technology
+  Technology technology;
 };
 
 }  // namespace cuttlefish

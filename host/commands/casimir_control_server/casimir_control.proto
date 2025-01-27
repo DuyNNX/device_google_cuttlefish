@@ -21,6 +21,7 @@ import "google/protobuf/empty.proto";
 service CasimirControlService {
   rpc SendApdu (SendApduRequest) returns (SendApduReply) {}
   rpc PollA (Void) returns (SenderId) {}
+  rpc PollB (PollBRequest) returns (SenderId) {}
   rpc SetRadioState(RadioState) returns (Void) {}
   rpc SetPowerLevel(PowerLevel) returns (Void) {}
   rpc SendBroadcast (SendBroadcastRequest) returns (SendBroadcastResponse) {}
@@ -35,6 +36,12 @@ message SendApduRequest {
 
 message SendApduReply {
   repeated string response_hex_strings = 1;
+}
+
+message PollBRequest {
+  optional uint32 afi = 1;
+  optional bool wupb = 2;
+  optional uint32 timeslots = 3;
 }
 
 message SenderId {

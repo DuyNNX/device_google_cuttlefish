@@ -41,7 +41,7 @@ Result<void> CasimirController::Mute() {
 }
 
 CasimirController::CasimirController(SharedFD sock)
-    : sock_(sock), power_level(10) {}
+    : sock_(sock), power_level(10), technology(Technology::RAW) {}
 
 /* static */
 Result<CasimirController> CasimirController::ConnectToTcpPort(int rf_port) {
@@ -93,8 +93,11 @@ Result<uint16_t> CasimirController::SelectNfcA() {
   poll_command.format_ = PollingFrameFormat::SHORT;
   poll_command.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
   poll_command.power_level_ = power_level;
-  // WUPA
-  poll_command.payload_ = std::vector<uint8_t>{0x52};
+  // TODO ADD handling for WUPA/REQA
+  std::vector<uint8_t> sensa_req = std::vector<uint8_t>{
+    static_cast<uint8_t>(0x52)
+  };
+  poll_command.payload_ = std::move(sensa_req);
   CF_EXPECT(Write(poll_command), "Failed to send NFC-A poll command");
 
   auto res = CF_EXPECT(ReadRfPacket(10s), "Failed to get NFC-A poll response");
@@ -107,6 +110,41 @@ Result<uint16_t> CasimirController::SelectNfcA() {
     }
   }
   return CF_ERR("Invalid Poll-A response");
+}
+
+Result<uint16_t> CasimirController::SelectNfcB(uint8_t afi, bool wupb, uint8_t timeslots) {
+  PollCommandBuilder poll_command;
+  poll_command.technology_ = Technology::NFC_B;
+  poll_command.format_ = PollingFrameFormat::LONG;
+  poll_command.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
+  poll_command.power_level_ = power_level;
+  // SENSB_REQ
+  // 05xxxx
+  std::vector<uint8_t> sensb_req = CF_EXPECT(
+    WithCrc16B(
+      std::vector<uint8_t>{
+        0x05, afi,
+        static_cast<uint8_t>((static_cast<uint8_t>(wupb) << 3) + timeslots)
+      }
+    ),
+    "Could not append CRC16B"
+  );
+  poll_command.payload_ = std::move(sensb_req);
+  CF_EXPECT(Write(poll_command), "Failed to send NFC-B poll command");
+
+  auto res = CF_EXPECT(ReadRfPacket(10s), "Failed to get NFC-B poll response");
+
+  auto rf_packet = RfPacketView::Create(slice(res));
+  if (rf_packet.IsValid()) {
+    auto poll_response = NfcBPollResponseView::Create(rf_packet);
+    if (poll_response.IsValid()) {
+      if ((poll_response.GetProtocolInfo()[1] & 0b00000001) != 1) {
+        return CF_ERR("Type B Target does not support ISO-DEP");
+      }
+      return poll_response.GetSender();
+    }
+  }
+  return CF_ERR("Invalid Poll-B response");
 }
 
 Result<void> CasimirController::SelectT4AT(uint16_t sender_id) {
@@ -129,11 +167,42 @@ Result<void> CasimirController::SelectT4AT(uint16_t sender_id) {
   return CF_ERR("Invalid T4AT response");
 }
 
-Result<uint16_t> CasimirController::Poll() {
+Result<void> CasimirController::SelectT4BT(uint16_t sender_id) {
+  T4BTSelectCommandBuilder t4bt_select_command;
+  t4bt_select_command.sender_ = sender_id;
+  t4bt_select_command.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
+  CF_EXPECT(Write(t4bt_select_command), "Failed to send T4BT select command");
+
+  auto res = CF_EXPECT(ReadRfPacket(1s), "Failed to get T4BT response");
+
+  // Note: T4BT select response implies NFC_B and ISO_DEP
+  auto rf_packet = RfPacketView::Create(slice(res));
+  if (rf_packet.IsValid()) {
+    auto select_response = T4BTSelectResponseView::Create(rf_packet);
+    if (select_response.IsValid() && select_response.GetSender() == sender_id) {
+      return {};
+    }
+  }
+  return CF_ERR("Invalid T4BT response");
+}
+
+Result<uint16_t> CasimirController::PollA() {
   CF_EXPECT(sock_->IsOpen());
 
   uint16_t sender_id = CF_EXPECT(SelectNfcA(), "Failed to select NFC-A");
   CF_EXPECT(SelectT4AT(sender_id), "Failed to select T4AT");
+  this->technology = Technology::NFC_A;
+
+  return sender_id;
+}
+
+Result<uint16_t> CasimirController::PollB(uint8_t afi, bool wupb, uint8_t timeslots) {
+  CF_EXPECT(sock_->IsOpen());
+
+  uint16_t sender_id = CF_EXPECT(SelectNfcB(afi, wupb, timeslots), "Failed to select NFC-B");
+  CF_EXPECT(SelectT4BT(sender_id), "Failed to select T4BT");
+  this->technology = Technology::NFC_B;
+
   return sender_id;
 }
 
@@ -144,7 +213,7 @@ Result<std::vector<uint8_t>> CasimirController::SendApdu(
   DataBuilder data_builder;
   data_builder.data_ = std::move(apdu);
   data_builder.receiver_ = receiver_id;
-  data_builder.technology_ = Technology::NFC_A;
+  data_builder.technology_ = this->technology;
   data_builder.protocol_ = Protocol::ISO_DEP;
   data_builder.bitrate_ = BitRate::BIT_RATE_106_KBIT_S;
 
@@ -158,7 +227,7 @@ Result<std::vector<uint8_t>> CasimirController::SendApdu(
       return data.GetData();
     }
   }
-  return CF_ERR("Invalid APDU response");
+  return CF_ERR("No APDU response");
 }
 
 Result<std::tuple<std::vector<uint8_t>, std::string, bool, uint32_t, uint32_t,
