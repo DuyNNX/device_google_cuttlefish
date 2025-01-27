@@ -292,6 +292,8 @@ impl INfcAsyncServer for NfcService {
             offHostRouteUicc: vec![0x81],
             offHostRouteEse: vec![0x81],
             defaultIsoDepRoute: 0x81_u8 as i8,
+            // TODO: figure out how to add defaultListenTechMask
+            // defaultListenTechMask: 0x07,
             ..Default::default()
         })
     }
