@@ -32,6 +32,7 @@
 
 using casimircontrolserver::CasimirControlService;
 using casimircontrolserver::PollARequest;
+using casimircontrolserver::PollBRequest;
 using casimircontrolserver::PowerLevel;
 using casimircontrolserver::RadioState;
 using casimircontrolserver::SendApduReply;
@@ -178,6 +179,48 @@ class CasimirControlServiceImpl final : public CasimirControlService::Service {
   Status PollA(ServerContext*, const PollARequest* request,
                SenderId* sender_id) override {
     return ResultToStatus(PollAResult(request, sender_id));
+  }
+
+  Result<void> PollBResult(const PollBRequest* request, SenderId* sender_id) {
+    // Step 1: Validate command parameters
+    uint8_t afi = 0x00;
+    if (request->has_afi()) {
+      CF_EXPECT(request->afi() <= 255,
+                "AFI value is limited to 1 byte (0<=255)");
+      afi = request->afi();
+    }
+
+    uint8_t wupb = true;
+    if (request->has_afi()) {
+      wupb = request->wupb();
+    }
+
+    uint8_t timeslots = 1;
+    if (request->has_timeslots()) {
+      CF_EXPECT(request->timeslots() <= 4,
+                "Timeslot value cannot exceed 0b100 (N=16)");
+      wupb = request->timeslots();
+    }
+
+    // Step 2: Initialize connection with casimir
+    if (!device_.has_value()) {
+      device_ = CF_EXPECT(ConnectToCasimir(), "Failed to connect with casimir");
+      CF_EXPECT(Unmute(), "failed to unmute the device");
+    }
+    // Step 3: Poll
+    /* Casimir control server seems to be dropping integer values of zero.
+      This works around that issue by translating the 0-based sender IDs to
+      be 1-based.*/
+    sender_id->set_sender_id(
+        CF_EXPECT(device_->PollB(afi, wupb, timeslots),
+                  "Failed to poll and select NFC-B and ISO-DEP") +
+        1);
+    return {};
+  }
+
+  Status PollB(ServerContext*, const PollBRequest* request,
+               SenderId* sender_id) override {
+    return ResultToStatus(PollBResult(request, sender_id));
   }
 
   Result<void> SendApduResult(const SendApduRequest* request,
