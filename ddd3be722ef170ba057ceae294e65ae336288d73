@@ -33,6 +33,47 @@
       "message": "R+ shaochuan@ for desktop cuttlefish",
       "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57425708_956f1828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2025-01-28T07:51:23Z",
+      "side": 1,
+      "message": "\\+ @gredelston@google.com for kernel",
+      "parentUuid": "4bb5655f_905ab9bb",
+      "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e127905_b8337354",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1077006
+      },
+      "writtenOn": "2025-01-28T07:51:23Z",
+      "side": 1,
+      "message": "- probably better to use `findstring _desktop`, to include variants like `cf_x86_64_desktop_telephony`\n- cf_*_al targets no longer exist, we can skip them",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
