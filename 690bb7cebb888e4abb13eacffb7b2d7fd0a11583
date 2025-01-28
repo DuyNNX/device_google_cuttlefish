@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b745798_bb7cabc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-28T18:18:25Z",
+      "side": 1,
+      "message": "This CL makes the following changes to prepare for the addition of Type B/F listen modes to Casimir:\n\n* Methods without specified NFC technology were renamed to clearly indicate it;\n* Last activation protocol and technology is saved so that SendApdu method could be used with Type B targets in the future;\n* Configurable SENSA_REQ payload (WUPA/REQA) is now sent alongside PollCommand, which allows `PollA` to trigger Polling Loop notifications with proper data if observe mode was enabled for type A.",
+      "revId": "690bb7cebb888e4abb13eacffb7b2d7fd0a11583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
