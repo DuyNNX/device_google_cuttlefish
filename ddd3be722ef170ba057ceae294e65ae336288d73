@@ -74,6 +74,30 @@
       },
       "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d8cb9f_384491e3",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1959117
+      },
+      "writtenOn": "2025-01-28T17:12:14Z",
+      "side": 1,
+      "message": "But findstring works on exact matches does it not? Instead, the \"filter\" function in this case could be re-done to something like $(filter, $(PRODUCT_NAME),_desktop) and that should cover all the cases if _al is no longer a thing yes?",
+      "parentUuid": "8e127905_b8337354",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
