@@ -146,6 +146,30 @@
       },
       "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57ac757_9815871b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2025-01-28T20:47:04Z",
+      "side": 1,
+      "message": "whoops, didn\u0027t notice the new patch set when I left my +1!",
+      "parentUuid": "fb062820_09da3ba2",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "ddd3be722ef170ba057ceae294e65ae336288d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
