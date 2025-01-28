@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30310e6_4a4c58c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2025-01-28T23:14:46Z",
+      "side": 1,
+      "message": "Jeff, Joe, do we have plans to remove this extension interface from the fingerprint service on Cuttlefish? We should be able to remove it now that we have the virtual interface, right?",
+      "revId": "b0855a490db59afc3c713364fffb28f502039e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
