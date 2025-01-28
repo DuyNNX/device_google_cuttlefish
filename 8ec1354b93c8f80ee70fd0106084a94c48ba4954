@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b229cc_6e9cd0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550296
+      },
+      "writtenOn": "2025-01-28T03:27:04Z",
+      "side": 1,
+      "message": "Verified locally that reverting this patch could fix the build issue in cf_arm64_desktop.\n\nWould like to leave it to the author on how to fix it properly. Thanks!",
+      "revId": "8ec1354b93c8f80ee70fd0106084a94c48ba4954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
