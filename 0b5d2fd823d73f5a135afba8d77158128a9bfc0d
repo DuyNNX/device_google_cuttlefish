@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1c5f57_f4715161",
+        "filename": "build/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f700540d_b5b04dc2",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfacc154_c15569b6",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5ec254_670267d5",
+        "filename": "host/commands/vhost_user_input/Cargo.toml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Dropped.\n\nI initially created this with cargo because some of the dependencies weren\u0027t up to date and then forgot to delete it once the updates landed.",
+      "parentUuid": "bfacc154_c15569b6",
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d624fe8_edbf1f5e",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "Not sure I follow this. It looks like there\u0027s a direct mapping from methods of this type to methods in `std::io::BufReader`.\n\n- `new` -\u003e [`new`](https://doc.rust-lang.org/std/io/struct.BufReader.html#method.new)\n- `read_ahead` -\u003e [`fill_buf`](https://doc.rust-lang.org/std/io/struct.BufReader.html#method.fill_buf)\n- `buffer` -\u003e [`buffer`](https://doc.rust-lang.org/std/io/struct.BufReader.html#method.buffer)\n- `consume` -\u003e [`consume`](https://doc.rust-lang.org/std/io/struct.BufReader.html#method.consume)\n\nIs there a notable difference between `read_ahead` and `fill_buf` that makes `fill_buf` not viable?",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e711db_1b6e6d84",
+        "filename": "host/commands/vhost_user_input/src/buf_reader.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "My understanding of `fill_buf` is that it only reads if the buffer is empty, otherwise it returns the currently available contents of the buffer. `read_ahead` always read from the underlying reader.\n\nIf a partial event is ever read, `fill_buff` will always return the partial event only and not read the rest until that partial event is consumed, but where this is used only full events can be consumed.",
+      "parentUuid": "5d624fe8_edbf1f5e",
       "range": {
         "startLine": 5,
         "startChar": 4,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a466d9ed_8c6e18f4",
+        "filename": "host/commands/vhost_user_input/src/buf_reader.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd87890_f55ad066",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bfed002_edd3381f",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "nit: should this be grouped with other third-party libraries like `vhost`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08885721_737b2236",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Yes, done",
+      "parentUuid": "1bfed002_edd3381f",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ef498b_c4fd7cfe",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c156b6a1_82512207",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb407601_2455e3d5",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "From a [previous review](https://android-review.git.corp.google.com/c/platform/system/nfc/+/3346386/comment/9ca5537e_6802cb59/) I learned that Android has a utility named [`inherited_fds`](https://cs.android.com/android/platform/superproject/main/+/main:system/librustutils/inherited_fd.rs;drc\u003df9f3b0b1d43c6de7c7067750b761e2a183d66e92) to handle this.\n\nIt\u0027s `unsafe`, but the only thing you have to prove is that it is called at the beginning of `main`.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 68
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfaa7f0b_37234d25",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb407601_2455e3d5",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -179,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d229c3f_0eb4faef",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c785ad40_e27a1305",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5497f604_c96f37d3",
@@ -192,6 +378,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "Can this return a `Result::Err` rather than panicking?",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcb57e3_571253eb",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5497f604_c96f37d3",
       "range": {
         "startLine": 92,
         "startChar": 12,
@@ -225,6 +435,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99019683_7ab6cdef",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b58f4fc_12673abb",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622161b7_a37d9de6",
@@ -238,6 +472,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "It\u0027s possible to have `main` return a `Result\u003c()\u003e`, which has comparable behavior to this implementation:\n\nhttps://doc.rust-lang.org/rust-by-example/error/result.html#using-result-in-main",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e73bce_6f6731f0",
+        "filename": "host/commands/vhost_user_input/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622161b7_a37d9de6",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -271,6 +529,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27b2410_dd50e950",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "not needed",
+      "parentUuid": "15ca19aa_24c97460",
+      "range": {
+        "startLine": 125,
+        "startChar": 65,
+        "endLine": 125,
+        "endChar": 78
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5094ff1b_fa30d027",
@@ -284,6 +566,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "It looks like `VhostUserInput::[send_pending_events,write_status_updates,read_input_events]` return an `IoResult` for the benefit of this function. However, since they almost entirely return \"other\" IO errors anyway, it would be more concise to have the other `VhostUserInput` methods return error types that are more convenient to construct (like `anyhow`) and do the conversion to `IoError::other` in this function to convert all the errors at once.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 73
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb46df8_aa977e43",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "They don\u0027t \"almost entirely retuer other IO errors\". All those functions eventually call read/write on some std::io::Read/Write object and that error propagates. Still, there is value in adding context to those io errors.\n\nDone.",
+      "parentUuid": "5094ff1b_fa30d027",
       "range": {
         "startLine": 134,
         "startChar": 0,
@@ -319,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "030c569a_4968da96",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "I only forsee this happening if a new version of vhost-user-daemon introduces a new event that this code doesn\u0027t handle. If handling the event is optional and this device can work without it returning an error would break it. On the other hand, if handling the event is not optional and the device fails later having the log line about the unknown event should help in debugging.\nI can change the message or make it warning if you prefer.",
+      "parentUuid": "0e7ea934_6a3bcad1",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 65
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a1a30a_651d4c98",
         "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
         "patchSetId": 1
@@ -330,6 +660,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "nit: [`IoError::other(...)`](https://doc.rust-lang.org/std/io/struct.Error.html#method.other)",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073e5da6_209d52b2",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a1a30a_651d4c98",
       "range": {
         "startLine": 185,
         "startChar": 20,
@@ -363,6 +717,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a433b1_5039341b",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "157ea245_258a6ea4",
+      "range": {
+        "startLine": 193,
+        "startChar": 51,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da8c407_299e25aa",
@@ -376,6 +754,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "nit: [`IoError::other(...)`](https://doc.rust-lang.org/std/io/struct.Error.html#method.other)",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 47
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea553380_0d1923b9",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da8c407_299e25aa",
       "range": {
         "startLine": 194,
         "startChar": 16,
@@ -409,6 +811,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95ce3b6_927c5d4a",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21587f8f_fcc060e8",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5139e7b_3b14a03a",
@@ -422,6 +848,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "nit: [`IoError::other(...)`](https://doc.rust-lang.org/std/io/struct.Error.html#method.other)",
+      "range": {
+        "startLine": 242,
+        "startChar": 16,
+        "endLine": 245,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f14152_b43ccbdb",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5139e7b_3b14a03a",
       "range": {
         "startLine": 242,
         "startChar": 16,
@@ -455,6 +905,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4fa658_00bfae4d",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659158dc_7527fd96",
+      "range": {
+        "startLine": 251,
+        "startChar": 47,
+        "endLine": 251,
+        "endChar": 58
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31be1691_dc089560",
@@ -468,6 +942,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "nit: [`IoError::other(...)`](https://doc.rust-lang.org/std/io/struct.Error.html#method.other)",
+      "range": {
+        "startLine": 252,
+        "startChar": 16,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39efb105_e1805654",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31be1691_dc089560",
       "range": {
         "startLine": 252,
         "startChar": 16,
@@ -501,6 +999,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68958681_ee53604b",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8471b2af_533f3ef4",
+      "range": {
+        "startLine": 263,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a3f0d6_31d260af",
@@ -514,6 +1036,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "Since all current callers pass through the errors without handling the variants differently, this could use [`anyhow`](https://docs.rs/anyhow/latest/anyhow/). Is there an expectation that future callers will make decisions based on this information?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461b00ea_411733d6",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a3f0d6_31d260af",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -547,6 +1093,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28b116e_922baad2",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399ec77c_11a70560",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 71
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11bb7768_e5ebecc6",
@@ -560,6 +1130,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "Since `zerocopy` is already being used elsewhere, can `virtio_input_absinfo` use the `zerocopy` specific endianness types instead of `vm_memory::Le2`? There is [`zerocopy::byteorder::little_endian::U32`](https://docs.rs/zerocopy/latest/zerocopy/byteorder/little_endian/type.U32.html). As far as I can tell the only usage of `ByteValued` on this type is to call `absinfo.as_slice()`, which should have a `zerocopy` equivalent.",
+      "range": {
+        "startLine": 71,
+        "startChar": 70,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bc15ab_5b321440",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bb7768_e5ebecc6",
       "range": {
         "startLine": 71,
         "startChar": 70,
@@ -593,6 +1187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabfdfba_ca44a4de",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2dd917_95577220",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 9
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "153c2767_321ac301",
@@ -606,6 +1224,30 @@
       "writtenOn": "2025-01-27T21:13:54Z",
       "side": 1,
       "message": "nit: could reduce one layer of nesting here with\n\n```\nif let Some(events) \u003d self.supported_events.get(\u0026u16::from(config.subsel)) {\n  ...\n} else {\n  ...\n}\n```\n\n[Rust playground](https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d18c8501a7886ea36ab861d66741cc70f)",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605e524c_26ffa2aa",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "153c2767_321ac301",
       "range": {
         "startLine": 211,
         "startChar": 16,
@@ -639,6 +1281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afafe85_a2dd7a5b",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb1a550_11813955",
+      "range": {
+        "startLine": 225,
+        "startChar": 16,
+        "endLine": 234,
+        "endChar": 17
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c294a75d_b857cac2",
@@ -662,6 +1328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3686a018_b78e9a21",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c294a75d_b857cac2",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 32
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7405de3b_f8af0b50",
@@ -675,6 +1365,30 @@
       "writtenOn": "2025-01-25T01:48:46Z",
       "side": 1,
       "message": "Can `properties` and `axis_info` use `#[serde(default)]` to get the `Default` implementations of `BTreeMap` and `Vec` which are empty collections? In the `VirtioInputConfig::from_json` implementation there isn\u0027t a practical difference between an empty collection versus a missing entry.\n\nSee [serde-derive\u0027s documentation on default values](https://serde.rs/attr-default.html).",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a205b787_a7f1d941",
+        "filename": "host/commands/vhost_user_input/src/vio_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-28T23:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7405de3b_f8af0b50",
       "range": {
         "startLine": 248,
         "startChar": 4,
