@@ -14,3 +14,7 @@ on early-init
     setprop ro.opengles.version ${ro.boot.opengles.version}
     setprop debug.angle.feature_overrides_enabled ${ro.boot.hardware.angle_feature_overrides_enabled}
     setprop debug.angle.feature_overrides_disabled ${ro.boot.hardware.angle_feature_overrides_disabled}
+
+on init && property:ro.boot.vendor.hwc.drm.device=vkms
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -d /vendor/lib/modules vkms.ko
+    setprop vendor.hwc.drm.device /dev/dri/card1
