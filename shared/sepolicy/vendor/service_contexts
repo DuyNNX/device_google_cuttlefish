@@ -15,3 +15,5 @@ vendor.google.google_battery.IGoogleBattery/default                          u:o
 # shared secret implementation for on-device gatekeeper
 android.hardware.security.sharedsecret.ISharedSecret/gatekeeper u:object_r:hal_gatekeeper_service:s0
 
+# fingerprint debug
+com.google.hardware.biometrics.fingerprint.debug.IFingerprintDebug/default   u:object_r:hal_fingerprint_debug_service:s0
