@@ -206,7 +206,7 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
   // Preemptive for when we set up the HAL to be runtime selectable
   bootconfig_args["androidboot.vendor.apex.com.android.hardware.gatekeeper"] =
       secure_hals.count(SecureHal::kGuestGatekeeperInsecure)
-          ? "com.android.hardware.gatekeeper.nonsecure"
+          ? "com.android.hardware.gatekeeper.rust.nonsecure"
           : "com.android.hardware.gatekeeper.cf_remote";
 
   bootconfig_args
