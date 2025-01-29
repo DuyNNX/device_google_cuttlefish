@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "205ee197_938310a7",
+        "filename": "host/commands/run_cvd/launch/input_connections_provider.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebdf678_51137cc0",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d4c9743_c58eb801",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-25T03:24:47Z",
       "side": 1,
       "message": "Disagree with using `CHECK` for calls that \"shouldn\u0027t return errors\" for two reasons:\n\n- If the calls do return errors, `abort`ing here denies any other orderly cleanup operations elsewhere in the program.\n- Unless every case of `CF_EXPECT` versus `CHECK` is documented, the nuance of which to use will get lost, and someone will end up copy-pasting the wrong one somewhere and we\u0027ll get a mixture of the two. An misplaced `CF_EXPECT` is generally  less damaging than a misplaced `CHECK`.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8803a8a1_50aa33ba",
+        "filename": "host/commands/run_cvd/launch/vhost_input_devices.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4c9743_c58eb801",
       "range": {
         "startLine": 55,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6900a0_6f72e1f2",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660f354a_ffdffd1c",
+      "range": {
+        "startLine": 72,
+        "startChar": 65,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01513aac_490fd3b6",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-25T03:24:47Z",
       "side": 1,
       "message": "nit: please alphabetize",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ebc84e_da51fa64",
+        "filename": "host/libs/input_connector/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01513aac_490fd3b6",
       "range": {
         "startLine": 27,
         "startChar": 8,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea3c875_c5ede6a0",
+        "filename": "host/libs/input_connector/full_duplex_fd_input_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b28aefd_d2b6d5fd",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 79
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a71a11a_2d6db3fc",
@@ -147,6 +267,30 @@
       "writtenOn": "2025-01-25T03:24:47Z",
       "side": 1,
       "message": "nit: \"a connection\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1969356b_648bf020",
+        "filename": "host/libs/input_connector/input_connection.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a71a11a_2d6db3fc",
       "range": {
         "startLine": 34,
         "startChar": 10,
@@ -180,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897202bd_7a2c92e2",
+        "filename": "host/libs/input_connector/input_connection.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "Created a header for each connection type and used make_unique directly instead of these factories that just call them.",
+      "parentUuid": "95f9686c_4b5c14d1",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 77
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "437c4856_dcc9436e",
@@ -203,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ed6f27_483ac8e4",
+        "filename": "host/libs/input_connector/server_input_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "\u003e ... is not guaranteed by the standard.\n\nI\u0027d rather not depend on that",
+      "parentUuid": "437c4856_dcc9436e",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfa8a52e_b922f632",
@@ -216,6 +408,30 @@
       "writtenOn": "2025-01-25T03:24:47Z",
       "side": 1,
       "message": "Now that `NewFullDuplexFdInputConnection` exists, the main contribution of `ServerInputConnection` is the auto-reconnection logic. Is this auto-reconnection used in practice? Without it the whole implementation could be:\n\n```c++\nstd::unique_ptr\u003cInputConnection\u003e NewServerInputConnection(SharedFD server_fd) {\n  SharedFD client \u003d SharedFD::Accept(*server_);\n  if (client-\u003eIsOpen()) {\n    return NewFullDuplexFdInputConnection(client);\n  } else {\n    return nullptr;\n  }\n}\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "7c55cb8100b3506ed506879132509e15a614deb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097a5bfe_7050e74c",
+        "filename": "host/libs/input_connector/server_input_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-01-29T00:11:05Z",
+      "side": 1,
+      "message": "IIRC crosvm exits on restarts, so the connection is dropped and a new one established shortly after.\n\nThe good news is that when all input devices use vhost-user-input the ServerInputConnection will be deleted and the other one renamed as just InputConnection without the base class.",
+      "parentUuid": "dfa8a52e_b922f632",
       "range": {
         "startLine": 84,
         "startChar": 0,
