@@ -215,6 +215,10 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
               ? "com.android.hardware.graphics.composer.drm_hwcomposer"
               : "com.android.hardware.graphics.composer.ranchu";
 
+  if (instance.enable_vkms()) {
+    bootconfig_args["androidboot.vendor.hwc.drm.device"] = "vkms";
+  }
+
   if (config.vhal_proxy_server_port()) {
     bootconfig_args["androidboot.vhal_proxy_server_port"] =
         std::to_string(config.vhal_proxy_server_port());
