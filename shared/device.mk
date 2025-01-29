@@ -369,7 +369,7 @@ PRODUCT_PACKAGES += $(LOCAL_DUMPSTATE_PRODUCT_PACKAGE)
 #
 PRODUCT_PACKAGES += \
   com.android.hardware.gatekeeper.cf_remote \
-  com.android.hardware.gatekeeper.nonsecure \
+  com.android.hardware.gatekeeper.rust.nonsecure \
 
 #
 # Oemlock
@@ -416,7 +416,7 @@ PRODUCT_PACKAGES += \
 endif
 
 #
-# Trusty VM for Keymint and Gatekeeper HAL
+# Trusty VM for KeyMint and Gatekeeper HAL
 #
 ifeq ($(RELEASE_AVF_ENABLE_EARLY_VM),true)
   TRUSTY_KEYMINT_IMPL ?= rust
