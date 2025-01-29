@@ -154,6 +154,8 @@ DEFINE_vec(gpu_vhost_user_mode,
            "process using vhost-user-gpu. One of {auto, on, off}.");
 DEFINE_vec(hwcomposer, CF_DEFAULTS_HWCOMPOSER,
            "What hardware composer to use, one of {auto, drm, ranchu} ");
+DEFINE_vec(enable_vkms, fmt::format("{}", CF_DEFAULTS_ENABLE_VKMS),
+           "Enable VKMS and set as the DRM Display Driver");
 DEFINE_vec(gpu_capture_binary, CF_DEFAULTS_GPU_CAPTURE_BINARY,
            "Path to the GPU capture binary to use when capturing GPU traces"
            "(ngfx, renderdoc, etc)");
@@ -1290,6 +1292,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       CF_EXPECT(GET_FLAG_BOOL_VALUE(restart_subprocesses));
   std::vector<std::string> hwcomposer_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(hwcomposer));
+  std::vector<bool> enable_vkms_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_vkms));
   std::vector<bool> enable_gpu_udmabuf_vec =
       CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_gpu_udmabuf));
   std::vector<bool> smt_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(smt));
@@ -1752,6 +1756,13 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       } else {
         instance.set_hwcomposer(kHwComposerRanchu);
       }
+    }
+
+    instance.set_enable_vkms(enable_vkms_vec[instance_index]);
+    if (enable_vkms_vec[instance_index]) {
+      CF_EXPECT((hwcomposer_vec[instance_index] == kHwComposerDrm) ||
+                    (hwcomposer_vec[instance_index] == kHwComposerAuto),
+                "VKMS is supported only with drm-hwcomposer");
     }
 
     instance.set_enable_gpu_udmabuf(enable_gpu_udmabuf_vec[instance_index]);

@@ -867,6 +867,15 @@ void CuttlefishConfig::MutableInstanceSpecific::set_hwcomposer(
   (*Dictionary())[kHWComposer] = name;
 }
 
+static constexpr char kEnableKMS[] = "enable_vkms";
+bool CuttlefishConfig::InstanceSpecific::enable_vkms() const {
+  return (*Dictionary())[kEnableKMS].asBool();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_vkms(
+    bool enable_vkms) {
+  (*Dictionary())[kEnableKMS] = enable_vkms;
+}
+
 static constexpr char kEnableGpuUdmabuf[] = "enable_gpu_udmabuf";
 void CuttlefishConfig::MutableInstanceSpecific::set_enable_gpu_udmabuf(
     const bool enable_gpu_udmabuf) {

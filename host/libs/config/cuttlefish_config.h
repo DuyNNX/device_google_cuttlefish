@@ -637,6 +637,7 @@ class CuttlefishConfig {
     bool enable_gpu_system_blob() const;
 
     std::string hwcomposer() const;
+    bool enable_vkms() const;
 
     bool restart_subprocesses() const;
 
@@ -867,6 +868,7 @@ class CuttlefishConfig {
     void set_enable_gpu_system_blob(const bool enable_gpu_system_blob);
 
     void set_hwcomposer(const std::string&);
+    void set_enable_vkms(const bool enable_vkms);
 
     void set_restart_subprocesses(bool restart_subprocesses);
 
