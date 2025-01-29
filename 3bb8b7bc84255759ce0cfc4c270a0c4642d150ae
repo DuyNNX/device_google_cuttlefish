@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abadc8e_af60e2ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3218193
+      },
+      "writtenOn": "2025-01-29T19:25:18Z",
+      "side": 1,
+      "message": "Seems like a regression because of a race condition between `virtio-gpu.ko` and `vkms.ko`. \n\nVKMS could load first, creating /dev/dri/card0, and being set as the default display driver. Let\u0027s revert the blocklist until I resolve that race condition.",
+      "revId": "3bb8b7bc84255759ce0cfc4c270a0c4642d150ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
