@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb297a2_8e88d609",
+        "filename": "host/commands/vhost_user_input/src/buf_reader.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-29T00:27:35Z",
+      "side": 1,
+      "message": "Good point. It looks like this issue [repeatedly surfaces on the rust issue tracker](https://github.com/rust-lang/libs-team/issues/422) but the library team has declined to support this behavior.",
+      "parentUuid": "f7e711db_1b6e6d84",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd87890_f55ad066",
@@ -637,6 +661,30 @@
       "side": 1,
       "message": "I only forsee this happening if a new version of vhost-user-daemon introduces a new event that this code doesn\u0027t handle. If handling the event is optional and this device can work without it returning an error would break it. On the other hand, if handling the event is not optional and the device fails later having the log line about the unknown event should help in debugging.\nI can change the message or make it warning if you prefer.",
       "parentUuid": "0e7ea934_6a3bcad1",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 65
+      },
+      "revId": "0b5d2fd823d73f5a135afba8d77158128a9bfc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6555d3_8760399d",
+        "filename": "host/commands/vhost_user_input/src/vhu_input.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-01-29T00:27:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "030c569a_4968da96",
       "range": {
         "startLine": 153,
         "startChar": 16,
