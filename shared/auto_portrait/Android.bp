@@ -19,6 +19,12 @@ package {
 
 prebuilt_etc_host {
     name: "cvd_config_auto_portrait.json",
+<<<<<<< HEAD
     src: "config_auto_portrait.json",
     sub_dir: "cvd_config",
 }
+=======
+    src: "config_auto_portrait.json",
+    sub_dir: "cvd_config",
+}
+>>>>>>> PATCH
