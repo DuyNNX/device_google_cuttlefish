@@ -172,8 +172,8 @@ class CuttlefishConfig {
   // Flags for the set of radios that are connected to netsim
   enum NetsimRadio {
     Bluetooth = 0b00000001,
-    Wifi      = 0b00000010,
-    Uwb       = 0b00000100,
+    Wifi = 0b00000010,
+    Uwb = 0b00000100,
   };
 
   void netsim_radio_enable(NetsimRadio flag);
@@ -303,7 +303,8 @@ class CuttlefishConfig {
 
     Json::Value* Dictionary();
     const Json::Value* Dictionary() const;
-  public:
+
+   public:
     std::string serial_number() const;
     // If any of the following port numbers is 0, the relevant service is not
     // running on the guest.
@@ -494,10 +495,13 @@ class CuttlefishConfig {
       // Using legacy way to boot AP in case we cannot generate ESP image.
       // Currently we have only one case when we cannot do it. When users
       // have ubuntu bionic which doesn't have monolith binaris in the
-      // grub-efi-arm64-bin (for arm64) and grub-efi-ia32-bin (x86) deb packages.
-      // TODO(b/260337906): check is it possible to add grub binaries into the AOSP
+      // grub-efi-arm64-bin (for arm64) and grub-efi-ia32-bin (x86) deb
+      // packages.
+      // TODO(b/260337906): check is it possible to add grub binaries into the
+      // AOSP
       // to deliver the proper grub environment
-      // TODO(b/260338443): use grub-mkimage from grub-common in case we cannot overcome
+      // TODO(b/260338443): use grub-mkimage from grub-common in case we cannot
+      // overcome
       // legal issues
       LegacyDirect
     };
@@ -706,7 +710,8 @@ class CuttlefishConfig {
     MutableInstanceSpecific(CuttlefishConfig* config, const std::string& id);
 
     Json::Value* Dictionary();
-  public:
+
+   public:
     void set_serial_number(const std::string& serial_number);
     void set_qemu_vnc_server_port(int qemu_vnc_server_port);
     void set_tombstone_receiver_port(int tombstone_receiver_port);
@@ -753,7 +758,7 @@ class CuttlefishConfig {
     void set_start_netsim(bool start);
     // TODO(b/288987294) Remove this when separating environment is done
     void set_start_wmediumd_instance(bool start);
-    void set_mcu(const Json::Value &v);
+    void set_mcu(const Json::Value& v);
     void set_ap_boot_flow(InstanceSpecific::APBootFlow flow);
     void set_crosvm_use_balloon(const bool use_balloon);
     void set_crosvm_use_rng(const bool use_rng);
@@ -763,7 +768,7 @@ class CuttlefishConfig {
     // Gnss grpc proxy server port inside the host
     void set_gnss_grpc_proxy_server_port(int gnss_grpc_proxy_server_port);
     // Gnss grpc proxy local file path
-    void set_gnss_file_path(const std::string &gnss_file_path);
+    void set_gnss_file_path(const std::string& gnss_file_path);
     void set_fixed_location_file_path(
         const std::string& fixed_location_file_path);
     void set_gem5_binary_dir(const std::string& gem5_binary_dir);
@@ -899,7 +904,8 @@ class CuttlefishConfig {
     void set_linux_initramfs_path(const std::string& linux_initramfs_path);
     void set_linux_root_image(const std::string& linux_root_image);
     void set_fuchsia_zedboot_path(const std::string& fuchsia_zedboot_path);
-    void set_fuchsia_multiboot_bin_path(const std::string& fuchsia_multiboot_bin_path);
+    void set_fuchsia_multiboot_bin_path(
+        const std::string& fuchsia_multiboot_bin_path);
     void set_fuchsia_root_image(const std::string& fuchsia_root_image);
     void set_custom_partition_path(const std::string& custom_partition_path);
     void set_blank_metadata_image_mb(int blank_metadata_image_mb);

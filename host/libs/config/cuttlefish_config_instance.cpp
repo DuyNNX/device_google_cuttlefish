@@ -355,7 +355,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_fuchsia_multiboot_bin_path(
     const std::string& fuchsia_multiboot_bin_path) {
   (*Dictionary())[kFuchsiaMultibootBinPath] = fuchsia_multiboot_bin_path;
 }
-std::string CuttlefishConfig::InstanceSpecific::fuchsia_multiboot_bin_path() const {
+std::string CuttlefishConfig::InstanceSpecific::fuchsia_multiboot_bin_path()
+    const {
   return (*Dictionary())[kFuchsiaMultibootBinPath].asString();
 }
 static constexpr char kFuchsiaRootImage[] = "fuchsia_root_image";
@@ -461,7 +462,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_serial_number(
 }
 
 static constexpr char kVirtualDiskPaths[] = "virtual_disk_paths";
-std::vector<std::string> CuttlefishConfig::InstanceSpecific::virtual_disk_paths() const {
+std::vector<std::string>
+CuttlefishConfig::InstanceSpecific::virtual_disk_paths() const {
   std::vector<std::string> virtual_disks;
   auto virtual_disks_json_obj = (*Dictionary())[kVirtualDiskPaths];
   for (const auto& disk : virtual_disks_json_obj) {
@@ -497,7 +499,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_bootconfig_supported(
 }
 
 static constexpr char kFilenameEncryptionMode[] = "filename_encryption_mode";
-std::string CuttlefishConfig::InstanceSpecific::filename_encryption_mode() const {
+std::string CuttlefishConfig::InstanceSpecific::filename_encryption_mode()
+    const {
   return (*Dictionary())[kFilenameEncryptionMode].asString();
 }
 void CuttlefishConfig::MutableInstanceSpecific::set_filename_encryption_mode(
@@ -561,7 +564,7 @@ std::string CuttlefishConfig::InstanceSpecific::gnss_file_path() const {
   return (*Dictionary())[kGnssFilePath].asString();
 }
 void CuttlefishConfig::MutableInstanceSpecific::set_gnss_file_path(
-  const std::string& gnss_file_path) {
+    const std::string& gnss_file_path) {
   (*Dictionary())[kGnssFilePath] = gnss_file_path;
 }
 
@@ -602,8 +605,12 @@ bool CuttlefishConfig::InstanceSpecific::kgdb() const {
 }
 
 static constexpr char kCpus[] = "cpus";
-void CuttlefishConfig::MutableInstanceSpecific::set_cpus(int cpus) { (*Dictionary())[kCpus] = cpus; }
-int CuttlefishConfig::InstanceSpecific::cpus() const { return (*Dictionary())[kCpus].asInt(); }
+void CuttlefishConfig::MutableInstanceSpecific::set_cpus(int cpus) {
+  (*Dictionary())[kCpus] = cpus;
+}
+int CuttlefishConfig::InstanceSpecific::cpus() const {
+  return (*Dictionary())[kCpus].asInt();
+}
 
 static constexpr char kVcpuInfo[] = "vcpu_config_path";
 void CuttlefishConfig::MutableInstanceSpecific::set_vcpu_config_path(
@@ -672,14 +679,16 @@ static constexpr char kUserdataFormat[] = "userdata_format";
 std::string CuttlefishConfig::InstanceSpecific::userdata_format() const {
   return (*Dictionary())[kUserdataFormat].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_userdata_format(const std::string& userdata_format) {
+void CuttlefishConfig::MutableInstanceSpecific::set_userdata_format(
+    const std::string& userdata_format) {
   auto fmt = userdata_format;
   std::transform(fmt.begin(), fmt.end(), fmt.begin(), ::tolower);
   (*Dictionary())[kUserdataFormat] = fmt;
 }
 
 static constexpr char kGuestEnforceSecurity[] = "guest_enforce_security";
-void CuttlefishConfig::MutableInstanceSpecific::set_guest_enforce_security(bool guest_enforce_security) {
+void CuttlefishConfig::MutableInstanceSpecific::set_guest_enforce_security(
+    bool guest_enforce_security) {
   (*Dictionary())[kGuestEnforceSecurity] = guest_enforce_security;
 }
 bool CuttlefishConfig::InstanceSpecific::guest_enforce_security() const {
@@ -687,7 +696,8 @@ bool CuttlefishConfig::InstanceSpecific::guest_enforce_security() const {
 }
 
 static constexpr char kUseSdcard[] = "use_sdcard";
-void CuttlefishConfig::MutableInstanceSpecific::set_use_sdcard(bool use_sdcard) {
+void CuttlefishConfig::MutableInstanceSpecific::set_use_sdcard(
+    bool use_sdcard) {
   (*Dictionary())[kUseSdcard] = use_sdcard;
 }
 bool CuttlefishConfig::InstanceSpecific::use_sdcard() const {
@@ -695,7 +705,8 @@ bool CuttlefishConfig::InstanceSpecific::use_sdcard() const {
 }
 
 static constexpr char kPauseInBootloader[] = "pause_in_bootloader";
-void CuttlefishConfig::MutableInstanceSpecific::set_pause_in_bootloader(bool pause_in_bootloader) {
+void CuttlefishConfig::MutableInstanceSpecific::set_pause_in_bootloader(
+    bool pause_in_bootloader) {
   (*Dictionary())[kPauseInBootloader] = pause_in_bootloader;
 }
 bool CuttlefishConfig::InstanceSpecific::pause_in_bootloader() const {
@@ -706,7 +717,8 @@ static constexpr char kRunAsDaemon[] = "run_as_daemon";
 bool CuttlefishConfig::InstanceSpecific::run_as_daemon() const {
   return (*Dictionary())[kRunAsDaemon].asBool();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_run_as_daemon(bool run_as_daemon) {
+void CuttlefishConfig::MutableInstanceSpecific::set_run_as_daemon(
+    bool run_as_daemon) {
   (*Dictionary())[kRunAsDaemon] = run_as_daemon;
 }
 
@@ -752,7 +764,8 @@ static constexpr char kGpuMode[] = "gpu_mode";
 std::string CuttlefishConfig::InstanceSpecific::gpu_mode() const {
   return (*Dictionary())[kGpuMode].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gpu_mode(const std::string& name) {
+void CuttlefishConfig::MutableInstanceSpecific::set_gpu_mode(
+    const std::string& name) {
   (*Dictionary())[kGpuMode] = name;
 }
 
@@ -784,7 +797,8 @@ static constexpr char kGpuCaptureBinary[] = "gpu_capture_binary";
 std::string CuttlefishConfig::InstanceSpecific::gpu_capture_binary() const {
   return (*Dictionary())[kGpuCaptureBinary].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gpu_capture_binary(const std::string& name) {
+void CuttlefishConfig::MutableInstanceSpecific::set_gpu_capture_binary(
+    const std::string& name) {
   (*Dictionary())[kGpuCaptureBinary] = name;
 }
 
@@ -839,7 +853,8 @@ static constexpr char kRestartSubprocesses[] = "restart_subprocesses";
 bool CuttlefishConfig::InstanceSpecific::restart_subprocesses() const {
   return (*Dictionary())[kRestartSubprocesses].asBool();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_restart_subprocesses(bool restart_subprocesses) {
+void CuttlefishConfig::MutableInstanceSpecific::set_restart_subprocesses(
+    bool restart_subprocesses) {
   (*Dictionary())[kRestartSubprocesses] = restart_subprocesses;
 }
 
@@ -847,12 +862,14 @@ static constexpr char kHWComposer[] = "hwcomposer";
 std::string CuttlefishConfig::InstanceSpecific::hwcomposer() const {
   return (*Dictionary())[kHWComposer].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_hwcomposer(const std::string& name) {
+void CuttlefishConfig::MutableInstanceSpecific::set_hwcomposer(
+    const std::string& name) {
   (*Dictionary())[kHWComposer] = name;
 }
 
 static constexpr char kEnableGpuUdmabuf[] = "enable_gpu_udmabuf";
-void CuttlefishConfig::MutableInstanceSpecific::set_enable_gpu_udmabuf(const bool enable_gpu_udmabuf) {
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_gpu_udmabuf(
+    const bool enable_gpu_udmabuf) {
   (*Dictionary())[kEnableGpuUdmabuf] = enable_gpu_udmabuf;
 }
 bool CuttlefishConfig::InstanceSpecific::enable_gpu_udmabuf() const {
@@ -936,7 +953,8 @@ const Json::Value& CuttlefishConfig::InstanceSpecific::domkey_mapping_config()
 }
 
 static constexpr char kEnableGnssGrpcProxy[] = "enable_gnss_grpc_proxy";
-void CuttlefishConfig::MutableInstanceSpecific::set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy) {
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_gnss_grpc_proxy(
+    const bool enable_gnss_grpc_proxy) {
   (*Dictionary())[kEnableGnssGrpcProxy] = enable_gnss_grpc_proxy;
 }
 bool CuttlefishConfig::InstanceSpecific::enable_gnss_grpc_proxy() const {
@@ -993,12 +1011,14 @@ static constexpr char kGem5DebugFile[] = "gem5_debug_file";
 std::string CuttlefishConfig::InstanceSpecific::gem5_debug_file() const {
   return (*Dictionary())[kGem5DebugFile].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gem5_debug_file(const std::string& gem5_debug_file) {
+void CuttlefishConfig::MutableInstanceSpecific::set_gem5_debug_file(
+    const std::string& gem5_debug_file) {
   (*Dictionary())[kGem5DebugFile] = gem5_debug_file;
 }
 
 static constexpr char kProtectedVm[] = "protected_vm";
-void CuttlefishConfig::MutableInstanceSpecific::set_protected_vm(bool protected_vm) {
+void CuttlefishConfig::MutableInstanceSpecific::set_protected_vm(
+    bool protected_vm) {
   (*Dictionary())[kProtectedVm] = protected_vm;
 }
 bool CuttlefishConfig::InstanceSpecific::protected_vm() const {
@@ -1014,7 +1034,8 @@ bool CuttlefishConfig::InstanceSpecific::mte() const {
 }
 
 static constexpr char kEnableKernelLog[] = "enable_kernel_log";
-void CuttlefishConfig::MutableInstanceSpecific::set_enable_kernel_log(bool enable_kernel_log) {
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_kernel_log(
+    bool enable_kernel_log) {
   (*Dictionary())[kEnableKernelLog] = enable_kernel_log;
 }
 bool CuttlefishConfig::InstanceSpecific::enable_kernel_log() const {
@@ -1022,7 +1043,8 @@ bool CuttlefishConfig::InstanceSpecific::enable_kernel_log() const {
 }
 
 static constexpr char kBootSlot[] = "boot_slot";
-void CuttlefishConfig::MutableInstanceSpecific::set_boot_slot(const std::string& boot_slot) {
+void CuttlefishConfig::MutableInstanceSpecific::set_boot_slot(
+    const std::string& boot_slot) {
   (*Dictionary())[kBootSlot] = boot_slot;
 }
 std::string CuttlefishConfig::InstanceSpecific::boot_slot() const {
@@ -1056,7 +1078,8 @@ std::string CuttlefishConfig::InstanceSpecific::ti50_emulator() const {
 }
 
 static constexpr char kEnableWebRTC[] = "enable_webrtc";
-void CuttlefishConfig::MutableInstanceSpecific::set_enable_webrtc(bool enable_webrtc) {
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_webrtc(
+    bool enable_webrtc) {
   (*Dictionary())[kEnableWebRTC] = enable_webrtc;
 }
 bool CuttlefishConfig::InstanceSpecific::enable_webrtc() const {
@@ -1064,7 +1087,8 @@ bool CuttlefishConfig::InstanceSpecific::enable_webrtc() const {
 }
 
 static constexpr char kWebRTCAssetsDir[] = "webrtc_assets_dir";
-void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_assets_dir(const std::string& webrtc_assets_dir) {
+void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_assets_dir(
+    const std::string& webrtc_assets_dir) {
   (*Dictionary())[kWebRTCAssetsDir] = webrtc_assets_dir;
 }
 std::string CuttlefishConfig::InstanceSpecific::webrtc_assets_dir() const {
@@ -1079,7 +1103,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_tcp_port_range(
   arr[1] = range.second;
   (*Dictionary())[kWebrtcTcpPortRange] = arr;
 }
-std::pair<uint16_t, uint16_t> CuttlefishConfig::InstanceSpecific::webrtc_tcp_port_range() const {
+std::pair<uint16_t, uint16_t>
+CuttlefishConfig::InstanceSpecific::webrtc_tcp_port_range() const {
   std::pair<uint16_t, uint16_t> ret;
   ret.first = (*Dictionary())[kWebrtcTcpPortRange][0].asInt();
   ret.second = (*Dictionary())[kWebrtcTcpPortRange][1].asInt();
@@ -1094,7 +1119,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_udp_port_range(
   arr[1] = range.second;
   (*Dictionary())[kWebrtcUdpPortRange] = arr;
 }
-std::pair<uint16_t, uint16_t> CuttlefishConfig::InstanceSpecific::webrtc_udp_port_range() const {
+std::pair<uint16_t, uint16_t>
+CuttlefishConfig::InstanceSpecific::webrtc_udp_port_range() const {
   std::pair<uint16_t, uint16_t> ret;
   ret.first = (*Dictionary())[kWebrtcUdpPortRange][0].asInt();
   ret.second = (*Dictionary())[kWebrtcUdpPortRange][1].asInt();
@@ -1166,7 +1192,8 @@ bool CuttlefishConfig::InstanceSpecific::vhost_net() const {
 }
 
 static constexpr char kOpenThreadNodeId[] = "openthread_node_id";
-void CuttlefishConfig::MutableInstanceSpecific::set_openthread_node_id(int node_id) {
+void CuttlefishConfig::MutableInstanceSpecific::set_openthread_node_id(
+    int node_id) {
   (*Dictionary())[kOpenThreadNodeId] = node_id;
 }
 int CuttlefishConfig::InstanceSpecific::openthread_node_id() const {
@@ -1183,7 +1210,8 @@ bool CuttlefishConfig::InstanceSpecific::vhost_user_vsock() const {
 }
 
 static constexpr char kRilDns[] = "ril_dns";
-void CuttlefishConfig::MutableInstanceSpecific::set_ril_dns(const std::string& ril_dns) {
+void CuttlefishConfig::MutableInstanceSpecific::set_ril_dns(
+    const std::string& ril_dns) {
   (*Dictionary())[kRilDns] = ril_dns;
 }
 std::string CuttlefishConfig::InstanceSpecific::ril_dns() const {
@@ -1311,7 +1339,8 @@ Arch CuttlefishConfig::InstanceSpecific::target_arch() const {
 }
 
 static constexpr char kEnableSandbox[] = "enable_sandbox";
-void CuttlefishConfig::MutableInstanceSpecific::set_enable_sandbox(const bool enable_sandbox) {
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_sandbox(
+    const bool enable_sandbox) {
   (*Dictionary())[kEnableSandbox] = enable_sandbox;
 }
 bool CuttlefishConfig::InstanceSpecific::enable_sandbox() const {
@@ -1430,8 +1459,8 @@ CuttlefishConfig::InstanceSpecific::persistent_composite_overlay_path() const {
   return AbsolutePath(PerInstancePath("persistent_composite_overlay.img"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::persistent_ap_composite_disk_path()
-    const {
+std::string
+CuttlefishConfig::InstanceSpecific::persistent_ap_composite_disk_path() const {
   return AbsolutePath(PerInstancePath("ap_persistent_composite.img"));
 }
 
@@ -1441,13 +1470,11 @@ CuttlefishConfig::InstanceSpecific::persistent_ap_composite_overlay_path()
   return AbsolutePath(PerInstancePath("ap_persistent_composite_overlay.img"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::os_composite_disk_path()
-    const {
+std::string CuttlefishConfig::InstanceSpecific::os_composite_disk_path() const {
   return AbsolutePath(PerInstancePath("os_composite.img"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::ap_composite_disk_path()
-    const {
+std::string CuttlefishConfig::InstanceSpecific::ap_composite_disk_path() const {
   return AbsolutePath(PerInstancePath("ap_composite.img"));
 }
 
@@ -1463,7 +1490,8 @@ std::string CuttlefishConfig::InstanceSpecific::uboot_env_image_path() const {
   return AbsolutePath(PerInstancePath("uboot_env.img"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::ap_uboot_env_image_path() const {
+std::string CuttlefishConfig::InstanceSpecific::ap_uboot_env_image_path()
+    const {
   return AbsolutePath(PerInstancePath("ap_uboot_env.img"));
 }
 
@@ -1479,7 +1507,8 @@ std::string CuttlefishConfig::InstanceSpecific::ap_esp_image_path() const {
   return AbsolutePath(PerInstancePath("ap_esp.img"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::otheros_esp_grub_config() const {
+std::string CuttlefishConfig::InstanceSpecific::otheros_esp_grub_config()
+    const {
   return AbsolutePath(PerInstancePath("grub.cfg"));
 }
 
@@ -1493,7 +1522,8 @@ std::string CuttlefishConfig::InstanceSpecific::audio_server_path() const {
   return AbsolutePath(PerInstanceInternalUdsPath("audio_server.sock"));
 }
 
-CuttlefishConfig::InstanceSpecific::BootFlow CuttlefishConfig::InstanceSpecific::boot_flow() const {
+CuttlefishConfig::InstanceSpecific::BootFlow
+CuttlefishConfig::InstanceSpecific::boot_flow() const {
   const bool android_efi_loader_flow_used = !android_efi_loader().empty();
 
   const bool chromeos_disk_flow_used = !chromeos_disk().empty();
@@ -1501,13 +1531,13 @@ CuttlefishConfig::InstanceSpecific::BootFlow CuttlefishConfig::InstanceSpecific:
   const bool chromeos_flow_used =
       !chromeos_kernel_path().empty() || !chromeos_root_image().empty();
 
-  const bool linux_flow_used = !linux_kernel_path().empty()
-    || !linux_initramfs_path().empty()
-    || !linux_root_image().empty();
+  const bool linux_flow_used = !linux_kernel_path().empty() ||
+                               !linux_initramfs_path().empty() ||
+                               !linux_root_image().empty();
 
-  const bool fuchsia_flow_used = !fuchsia_zedboot_path().empty()
-    || !fuchsia_root_image().empty()
-    || !fuchsia_multiboot_bin_path().empty();
+  const bool fuchsia_flow_used = !fuchsia_zedboot_path().empty() ||
+                                 !fuchsia_root_image().empty() ||
+                                 !fuchsia_multiboot_bin_path().empty();
 
   if (android_efi_loader_flow_used) {
     return BootFlow::AndroidEfiLoader;
@@ -1522,7 +1552,7 @@ CuttlefishConfig::InstanceSpecific::BootFlow CuttlefishConfig::InstanceSpecific:
   } else {
     return BootFlow::Android;
   }
- }
+}
 
 std::string CuttlefishConfig::InstanceSpecific::mobile_bridge_name() const {
   return (*Dictionary())[kMobileBridgeName].asString();
@@ -1664,7 +1694,8 @@ static constexpr char kUuid[] = "uuid";
 std::string CuttlefishConfig::InstanceSpecific::uuid() const {
   return (*Dictionary())[kUuid].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_uuid(const std::string& uuid) {
+void CuttlefishConfig::MutableInstanceSpecific::set_uuid(
+    const std::string& uuid) {
   (*Dictionary())[kUuid] = uuid;
 }
 
@@ -1698,7 +1729,8 @@ static constexpr char kFastbootHostPort[] = "fastboot_host_port";
 int CuttlefishConfig::InstanceSpecific::fastboot_host_port() const {
   return (*Dictionary())[kFastbootHostPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_fastboot_host_port(int port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_fastboot_host_port(
+    int port) {
   (*Dictionary())[kFastbootHostPort] = port;
 }
 
@@ -1741,7 +1773,8 @@ static constexpr char kTombstoneReceiverPort[] = "tombstone_receiver_port";
 int CuttlefishConfig::InstanceSpecific::tombstone_receiver_port() const {
   return (*Dictionary())[kTombstoneReceiverPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_tombstone_receiver_port(int tombstone_receiver_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_tombstone_receiver_port(
+    int tombstone_receiver_port) {
   (*Dictionary())[kTombstoneReceiverPort] = tombstone_receiver_port;
 }
 
@@ -1749,7 +1782,8 @@ static constexpr char kAudioControlServerPort[] = "audiocontrol_server_port";
 int CuttlefishConfig::InstanceSpecific::audiocontrol_server_port() const {
   return (*Dictionary())[kAudioControlServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_audiocontrol_server_port(int audiocontrol_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_audiocontrol_server_port(
+    int audiocontrol_server_port) {
   (*Dictionary())[kAudioControlServerPort] = audiocontrol_server_port;
 }
 
@@ -1757,7 +1791,8 @@ static constexpr char kConfigServerPort[] = "config_server_port";
 int CuttlefishConfig::InstanceSpecific::config_server_port() const {
   return (*Dictionary())[kConfigServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(int config_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(
+    int config_server_port) {
   (*Dictionary())[kConfigServerPort] = config_server_port;
 }
 
@@ -1765,7 +1800,8 @@ static constexpr char kLightsServerPort[] = "lights_server_port";
 int CuttlefishConfig::InstanceSpecific::lights_server_port() const {
   return (*Dictionary())[kLightsServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_lights_server_port(int lights_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_lights_server_port(
+    int lights_server_port) {
   (*Dictionary())[kLightsServerPort] = lights_server_port;
 }
 
@@ -1797,7 +1833,8 @@ std::string CuttlefishConfig::InstanceSpecific::group_id() const {
 }
 
 static constexpr char kStartSigServer[] = "webrtc_start_sig_server";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_webrtc_signaling_server(bool start) {
+void CuttlefishConfig::MutableInstanceSpecific::
+    set_start_webrtc_signaling_server(bool start) {
   (*Dictionary())[kStartSigServer] = start;
 }
 bool CuttlefishConfig::InstanceSpecific::start_webrtc_sig_server() const {
@@ -1831,8 +1868,7 @@ bool CuttlefishConfig::InstanceSpecific::start_casimir() const {
 }
 
 static constexpr char kStartPica[] = "start_pica";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_pica(
-    bool start) {
+void CuttlefishConfig::MutableInstanceSpecific::set_start_pica(bool start) {
   (*Dictionary())[kStartPica] = start;
 }
 bool CuttlefishConfig::InstanceSpecific::start_pica() const {
@@ -1858,7 +1894,8 @@ bool CuttlefishConfig::InstanceSpecific::start_wmediumd_instance() const {
 }
 
 static constexpr char kMcu[] = "mcu";
-void CuttlefishConfig::MutableInstanceSpecific::set_mcu(const Json::Value& cfg) {
+void CuttlefishConfig::MutableInstanceSpecific::set_mcu(
+    const Json::Value& cfg) {
   (*Dictionary())[kMcu] = cfg;
 }
 const Json::Value& CuttlefishConfig::InstanceSpecific::mcu() const {
@@ -1866,7 +1903,8 @@ const Json::Value& CuttlefishConfig::InstanceSpecific::mcu() const {
 }
 
 static constexpr char kApBootFlow[] = "ap_boot_flow";
-void CuttlefishConfig::MutableInstanceSpecific::set_ap_boot_flow(APBootFlow flow) {
+void CuttlefishConfig::MutableInstanceSpecific::set_ap_boot_flow(
+    APBootFlow flow) {
   (*Dictionary())[kApBootFlow] = static_cast<int>(flow);
 }
 APBootFlow CuttlefishConfig::InstanceSpecific::ap_boot_flow() const {
@@ -1950,7 +1988,8 @@ bool CuttlefishConfig::InstanceSpecific::start_vhal_proxy_server() const {
   return (*Dictionary())[kStartVhalProxyServer].asBool();
 }
 
-std::string CuttlefishConfig::InstanceSpecific::factory_reset_protected_path() const {
+std::string CuttlefishConfig::InstanceSpecific::factory_reset_protected_path()
+    const {
   return PerInstanceInternalPath("factory_reset_protected.img");
 }
 
