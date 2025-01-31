@@ -16,6 +16,23 @@
       "message": "Jeff, Joe, do we have plans to remove this extension interface from the fingerprint service on Cuttlefish? We should be able to remove it now that we have the virtual interface, right?",
       "revId": "b0855a490db59afc3c713364fffb28f502039e99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d081a7_4a61f9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951990
+      },
+      "writtenOn": "2025-01-31T15:17:48Z",
+      "side": 1,
+      "message": "Thanks for notice, Devin, We can make easy fix to IFingerprint/default on CF to pass the test and take it off the exception list soon. Tracking bug here: b/393556678",
+      "revId": "b0855a490db59afc3c713364fffb28f502039e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
