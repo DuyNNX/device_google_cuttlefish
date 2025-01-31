@@ -1193,6 +1193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f8cd7b_2b4b70c2",
+        "filename": "host/frontend/webrtc/composition_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-01-31T02:36:48Z",
+      "side": 1,
+      "message": "So I did a few things here to help with clarity:\n\n- Large refactoring of the DisplayRingBufferManager class and its supporting classes.  More logic is encapsulated in the right places (ie under the \u0027DisplayRingBuffer\u0027 class rather than via pointers.\n\n- I modified CompositionManager class to call the new RingBuffer support classes - to help clear up the readability there.\n\n- I added two new classes, FrameProvider and FrameComposer as support under CompositionManager. No logic changes at all, just namespace composition of all related logic.   FrameProvider writes frame to the IPC region and FrameComposer handles all the actual composition logic.  CompositionManager now just does some inter-frame upkeep and orchestrates.\n\nLet me know if this sufficiently improves the readability here! Thanks.",
+      "parentUuid": "c5100419_c7fd8b4b",
+      "range": {
+        "startLine": 181,
+        "startChar": 25,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "8a7845236aa192ced8c6ba1142660deb28cd3669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d7662b_c40b596b",
