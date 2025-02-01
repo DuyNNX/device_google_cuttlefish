@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008887e1_3dbc1877",
+        "filename": "host/libs/process_monitor/process_monitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-01T00:31:00Z",
+      "side": 1,
+      "message": "IIRC suspend is part of the vhost-user protocol, so it\u0027s already receiving the notification to suspend. Maybe worth mentioning that here?\n\nIt\u0027s also true for `wmediumd` .",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4cccbe1_05ce6f56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "      // guest snapshot logic. It will receive the suspend signal from the VMM.\n"
+            },
+            {
+              "path": "host/libs/process_monitor/process_monitor.cc",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "      // vhost user processes need to continue handling requests from the VMM. They\n      // will receive the suspend signal from the VMM.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89d2e65a118720c72202f593321c356b6169644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
