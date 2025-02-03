@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65683fe_e6af30a2",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce900ad_0977ca3c",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f903f7a_370b93d0",
@@ -487,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f9d534_d32c06a0",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:22:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "290cf0c6_1643e9e3",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 36
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d5b223_3e8183b0",
@@ -690,6 +738,30 @@
       "range": {
         "startLine": 39,
         "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f50b3c_a5dfbcb9",
+        "filename": "host/commands/secure_env/jcardsim_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:22:52Z",
+      "side": 1,
+      "message": "Renamed the  variables in lower_snake_case_with_trailing_undescore_",
+      "parentUuid": "8c942238_fd501b51",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
         "endLine": 42,
         "endChar": 15
       },
