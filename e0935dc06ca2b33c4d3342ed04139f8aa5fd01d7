@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d58497b_c4bba74b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-02-03T20:49:18Z",
+      "side": 1,
+      "message": "I ran the test that originally failed in b/392963678 with this change:\n\nhttps://android-build.corp.google.com/test_investigate/invocation/I99700010361951939/test/TR77829613033089048/\n\nIt looks to pass now.  Relanding looks to be safe.",
+      "revId": "e0935dc06ca2b33c4d3342ed04139f8aa5fd01d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
