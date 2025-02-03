@@ -825,6 +825,15 @@ void CuttlefishConfig::MutableInstanceSpecific::set_guest_vulkan_driver(
   (*Dictionary())[kVulkanDriver] = driver;
 }
 
+static constexpr char kGpuCgroup[] = "gpu_cgroup_path";
+void CuttlefishConfig::MutableInstanceSpecific::set_gpu_cgroup_path(
+    const std::string& gpu_cgroup_path) {
+  (*Dictionary())[kGpuCgroup] = gpu_cgroup_path;
+}
+std::string CuttlefishConfig::InstanceSpecific::gpu_cgroup_path() const {
+  return (*Dictionary())[kGpuCgroup].asString();
+}
+
 static constexpr char kGuestUsesBgraFramebuffers[] =
     "guest_uses_bgra_framebuffers";
 bool CuttlefishConfig::InstanceSpecific::guest_uses_bgra_framebuffers() const {

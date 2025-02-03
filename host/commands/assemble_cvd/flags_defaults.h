@@ -256,3 +256,6 @@
 
 // Virtual Cpufreq default configuration path
 #define CF_DEFAULTS_VCPU_CONFIG_PATH ""
+
+// GPU cgroup default configuration path
+#define CF_DEFAULTS_GPU_CGROUP_PATH ""

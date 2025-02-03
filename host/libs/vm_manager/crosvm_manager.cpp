@@ -341,6 +341,11 @@ Result<VhostUserDeviceCommands> BuildVhostUserGpu(
                                       instance.frames_socket_path());
   }
 
+  if (!instance.gpu_cgroup_path().empty()) {
+    gpu_device_cmd.Cmd().AddParameter("--cgroup-path=",
+                                      instance.gpu_cgroup_path());
+  }
+
   // Connect device to main crosvm:
   gpu_device_cmd.Cmd().AddParameter("--socket=", gpu_device_socket_path);
 

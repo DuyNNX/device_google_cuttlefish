@@ -624,6 +624,7 @@ class CuttlefishConfig {
     std::string frames_socket_path() const;
 
     std::string gpu_vhost_user_mode() const;
+    std::string gpu_cgroup_path() const;
 
     bool enable_gpu_udmabuf() const;
     bool enable_gpu_vhost_user() const;
@@ -849,6 +850,7 @@ class CuttlefishConfig {
     void set_guest_vulkan_driver(const std::string& driver);
     void set_guest_uses_bgra_framebuffers(bool uses_bgra);
     void set_frames_socket_path(const std::string& driver);
+    void set_gpu_cgroup_path(const std::string& gpu_cgroup_path);
 
     void set_enable_gpu_udmabuf(const bool enable_gpu_udmabuf);
     void set_enable_gpu_vhost_user(const bool enable_gpu_vhost_user);

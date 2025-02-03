@@ -536,6 +536,9 @@ DECLARE_string(snapshot_path);
 DEFINE_vec(vcpu_config_path, CF_DEFAULTS_VCPU_CONFIG_PATH,
            "configuration file for Virtual Cpufreq");
 
+DEFINE_vec(gpu_cgroup_path, CF_DEFAULTS_GPU_CGROUP_PATH,
+           "cgroup path to migrate GPU processes to");
+
 namespace cuttlefish {
 using vm_manager::QemuManager;
 using vm_manager::Gem5Manager;
@@ -1291,6 +1294,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<std::string> vcpu_config_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(vcpu_config_path));
 
+  std::vector<std::string> gpu_cgroup_vec =
+      CF_EXPECT(GET_FLAG_STR_VALUE(gpu_cgroup_path));
+
   std::string default_enable_sandbox = "";
   std::string default_enable_virtiofs = "";
   std::string comma_str = "";
@@ -1731,6 +1737,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     comma_str = ",";
 
     CF_EXPECT(vmm->ConfigureGraphics(const_instance));
+
+    if (!gpu_cgroup_vec[instance_index].empty()) {
+      auto gpu_cgroup_path = gpu_cgroup_vec[instance_index];
+      CF_EXPECT(FileExists(gpu_cgroup_path), "gpu cgroup path does not exist");
+      instance.set_gpu_cgroup_path(AbsolutePath(gpu_cgroup_path));
+    }
 
     // end of gpu related settings
 
