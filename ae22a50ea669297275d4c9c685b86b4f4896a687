@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee60e01_67afa100",
+        "filename": "common/libs/security/jcardsim_channel.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Removed jcardsim_channel.* and jcardsim_channel_sharedFd.* and used existing Channel and SharedFd classes.",
+      "parentUuid": "8b176cc1_4e4f39cb",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73df8874_19bdecdd",
@@ -84,6 +108,30 @@
           ]
         }
       ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd73f93_4b035218",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73df8874_19bdecdd",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 31
+      },
       "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -166,6 +214,30 @@
           ]
         }
       ],
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5eeb880_0f77eade",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f903f7a_370b93d0",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 23
+      },
       "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -274,6 +346,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2dc911_88ee6ab5",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27170858_81cd5e09",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba14017_8584a0f1",
@@ -297,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a7e720_20cf2fb9",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba14017_8584a0f1",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 74
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d724dc7_5bedfadd",
@@ -310,6 +430,30 @@
       "writtenOn": "2025-01-22T23:33:06Z",
       "side": 1,
       "message": "This can be simplified a bit with an initializer list.\n\n```c++\nstd::vector\u003cuint8_t\u003e shared_secret_apdu \u003d {\n    0x80 | channel_number, // CLS\n    0x0F, // INS\n    0x60, // P1\n    ...\n    0x20, // length of the bytestring(32)\n};\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d884d5e_dc9c620d",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d724dc7_5bedfadd",
       "range": {
         "startLine": 198,
         "startChar": 2,
@@ -356,6 +500,30 @@
       "writtenOn": "2025-01-22T23:33:06Z",
       "side": 1,
       "message": "This is leaked in the `transmit_method \u003d\u003d nullptr` case when the function returns early.",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 50
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77e80be_d04a35ed",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d5b223_3e8183b0",
       "range": {
         "startLine": 236,
         "startChar": 2,
@@ -417,6 +585,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01081a2b_8230b610",
+        "filename": "host/commands/secure_env/jcardsim_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Renamed all symbols using UpperCamelCase.",
+      "parentUuid": "2b38d0ea_43ea97d9",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c942238_fd501b51",
@@ -471,6 +663,30 @@
       "writtenOn": "2025-01-22T23:33:06Z",
       "side": 1,
       "message": "Do these variables need to be freed in a destructor? It looks like the objects they point to are leaked.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae53bcd2_64e1c429",
+        "filename": "host/commands/secure_env/jcardsim_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Freed jobject and jclass variables. JNIEnv* and JavaVM* should not be freed manually because JVM manages them automatically.",
+      "parentUuid": "4d0783cb_b8c80916",
       "range": {
         "startLine": 39,
         "startChar": 2,

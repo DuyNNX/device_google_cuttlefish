@@ -244,6 +244,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d328820_14a0e327",
+        "filename": "common/libs/security/jcardsim_channel_sharedfd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2250300_de3f313b",
+      "range": {
+        "startLine": 75,
+        "startChar": 40,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "c75a520b3a48aa9242623d213e3cf950efe41276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "980debc3_548a8546",
