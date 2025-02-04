@@ -1,0 +1,235 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed5b1eb_27a8c74d",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "set `errno` to `0` before calling `shm_open` or assign `errno` to `error_num` **only if** `fd \u003c 0`. `errno` is not guarantee to be `0` when the function succeeds.",
+      "fixSuggestions": [
+        {
+          "fixId": "49754baa_e0a6e2e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/fs/shared_fd.cpp",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": "  errno \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b59d1d_7ee627c9",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "Can this be strongly typed? Unlike the flag the proto could have something like\n```\nrepeated DisplayOverlay overlays \u003d 5;\n...\n\nmessage DisplayOverlay {\n  int32 vm_index \u003d 1;\n  int32 display_index \u003d 2;\n}\n```\n\nProto or not, note that this format needs to be supported going forward with backward compatibility. IOW: it can only be extended with new features but not removed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f776d6fb_3a666d7c",
+        "filename": "host/frontend/webrtc/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "`composition_manager.*` and `ring_buffer_manager.*` shouldn\u0027t be in the webrtc module, but in a supporting library. Probably `screen_connector` or a brand new one.",
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc07c53b_895bf16a",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "nit: This class isn\u0027t adding a lot of value, it would be simpler to have `ProvideFrame` just be a member of `DisplayRingBufferManager`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6d229f_efd1351c",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "Same with this class: `AlphaBlendLayers` and `ComposeFrame` could be members of `CompositionManager`.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a469145a_6c22b482",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "encapsulate this in a member function of the config object, maybe `cvd_config-\u003eOverlaysEnabled()`;",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 3
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea88e2b7_6b57f34c",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "nit: Invalid",
+      "range": {
+        "startLine": 335,
+        "startChar": 23,
+        "endLine": 335,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8327984_abe2e795",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/main.cpp",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "        LOG(FATAL) \u003c\u003c \"Invalid source overlay VM index: \"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae5fd1f_bd8e7da3",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "This code parsing and validating overlays doesn\u0027t belong here. I think it\u0027s more related to the composition manager. Consider moving all this to the function that creates the composition manager, so that it only accepts the config object, then this file should only do something like this:\n```\nstd::optional\u003cstd::unique_ptr\u003cCompositionManager\u003e\u003e composition_manager;\nif (cvd_config-\u003eOverlaysEnabled()) {\n    composition_manager \u003d CF_EXPECT(CompositionManager::Create(cvd_config), \"some error message\");\n}\n```",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 3
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f8325e_9dcc6909",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-04T02:02:29Z",
+      "side": 1,
+      "message": "Make this a function of the config object, maybe `instance.index()`. It could even be a value set on the instance config object at creation time so that the loop is avoided on every call.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
