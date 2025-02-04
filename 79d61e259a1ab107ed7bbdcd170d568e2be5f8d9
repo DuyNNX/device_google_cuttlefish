@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8325e115_b7fa7be0",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed5b1eb_27a8c74d",
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b59d1d_7ee627c9",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-02-04T02:02:29Z",
       "side": 1,
       "message": "Can this be strongly typed? Unlike the flag the proto could have something like\n```\nrepeated DisplayOverlay overlays \u003d 5;\n...\n\nmessage DisplayOverlay {\n  int32 vm_index \u003d 1;\n  int32 display_index \u003d 2;\n}\n```\n\nProto or not, note that this format needs to be supported going forward with backward compatibility. IOW: it can only be extended with new features but not removed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d01635_9ae6bb4a",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "So I tried to get this in quickly but discovered - to do properly we\u0027ll need to remove the string value from the root and replace with objects. This looks to be a more major refactor as the current internal display object are all key/value pairs throughout the code.\n\nAs an alterantive, I renamed the current field to `string overlays_str \u003d 5;` and also added the new field you recommended. But I\u0027ll actually need a follow up CL to deprecate the \u0027str\u0027 field in lieu of the new object based structures.\n\nAre we OK to follow this approach? The main driver here is timing for deploying this feature, but the refactor can be a fast follow.",
+      "parentUuid": "b6b59d1d_7ee627c9",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -76,6 +118,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eaf7806_d1c830a7",
+        "filename": "host/frontend/webrtc/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f776d6fb_3a666d7c",
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc07c53b_895bf16a",
@@ -89,6 +149,30 @@
       "writtenOn": "2025-02-04T02:02:29Z",
       "side": 1,
       "message": "nit: This class isn\u0027t adding a lot of value, it would be simpler to have `ProvideFrame` just be a member of `DisplayRingBufferManager`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74208d22_90917a35",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc07c53b_895bf16a",
       "range": {
         "startLine": 54,
         "startChar": 1,
@@ -122,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0be4e9_050a5ec3",
+        "filename": "host/frontend/webrtc/composition_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6d229f_efd1351c",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a469145a_6c22b482",
@@ -135,6 +243,30 @@
       "writtenOn": "2025-02-04T02:02:29Z",
       "side": 1,
       "message": "encapsulate this in a member function of the config object, maybe `cvd_config-\u003eOverlaysEnabled()`;",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 3
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f04ea09_485004c2",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a469145a_6c22b482",
       "range": {
         "startLine": 313,
         "startChar": 2,
@@ -186,6 +318,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7add9f0_50991de9",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea88e2b7_6b57f34c",
+      "range": {
+        "startLine": 335,
+        "startChar": 23,
+        "endLine": 335,
+        "endChar": 31
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ae5fd1f_bd8e7da3",
@@ -209,6 +365,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1eb151_9e42aa4e",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae5fd1f_bd8e7da3",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 3
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f8325e_9dcc6909",
@@ -222,6 +402,30 @@
       "writtenOn": "2025-02-04T02:02:29Z",
       "side": 1,
       "message": "Make this a function of the config object, maybe `instance.index()`. It could even be a value set on the instance config object at creation time so that the loop is avoided on every call.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977a8eba_dc5488e5",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-04T23:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f8325e_9dcc6909",
       "range": {
         "startLine": 359,
         "startChar": 0,
