@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fb3effb_e74d6340",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-05T00:13:23Z",
+      "side": 1,
+      "message": "To fix `AudioStreamIoInTest` failures we need to change the primary audio config a bit. I\u0027ve posted comments on the `primary_audio_policy_configuration.xml` file",
+      "parentUuid": "0f49adba_c6d1d987",
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99d8a54a_a55147e5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 20
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-22T05:20:54Z",
       "side": 1,
       "message": "Few more failures here too:\n```\n7 tests failed\n--------------\nAudioRoutingTest#ConcurrentDynamicRoutingTest\nAudioTrackParameterizedTest/AudioTrackTest#DefaultRoutingTest/0\nAudioTrackParameterizedTest/AudioTrackTest#DefaultRoutingTest/1\nAudioSystemTest#CheckServerSideValues\nAudioSystemTest#VolumeIndexForAttributes\nAudioSystemTest#UidDeviceAffinities\nAudioSystemTest#UserIdDeviceAffinities\n\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60feff4_939a5a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-05T00:13:23Z",
+      "side": 1,
+      "message": "These got worked around in the tests themselves.",
+      "parentUuid": "99d8a54a_a55147e5",
       "range": {
         "startLine": 18,
         "startChar": 12,
@@ -237,6 +279,52 @@
         "startChar": 19,
         "endLine": 2,
         "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a4a824_d504986f",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-05T00:13:23Z",
+      "side": 1,
+      "message": "`24000` must be removed, it is not supported by CVD.",
+      "range": {
+        "startLine": 37,
+        "startChar": 94,
+        "endLine": 37,
+        "endChar": 99
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f455c94_53e570e8",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-05T00:13:23Z",
+      "side": 1,
+      "message": "Please remove `24000` and change commas to spaces.",
+      "range": {
+        "startLine": 56,
+        "startChar": 77,
+        "endLine": 56,
+        "endChar": 94
       },
       "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
