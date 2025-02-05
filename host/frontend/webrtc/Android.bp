@@ -91,7 +91,6 @@ cc_binary_host {
         "main.cpp",
         "screenshot_handler.cpp",
         "sensors_handler.cpp",
-        "sensors_simulator.cpp",
     ],
     cflags: [
         // libwebrtc headers need this
@@ -157,6 +156,7 @@ cc_binary_host {
         "libjsoncpp",
         "libopus",
         "libprotobuf-cpp-full",
+        "libsensors",
         "libssl",
         "libvpx",
         "libwebm_mkvmuxer",

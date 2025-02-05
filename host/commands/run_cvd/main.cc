@@ -152,6 +152,7 @@ fruit::Component<> runCvdComponent(
       .install(CustomActionsComponent)
       .install(LaunchAdbComponent)
       .install(LaunchFastbootComponent)
+      .install(SensorsSimulatorComponent)
       .install(AutoCmd<BluetoothConnector>::Component)
       .install(AutoCmd<NfcConnector>::Component)
       .install(AutoCmd<UwbConnector>::Component)

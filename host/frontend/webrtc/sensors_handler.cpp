@@ -16,22 +16,43 @@
 
 #include "host/frontend/webrtc/sensors_handler.h"
 
-#include <android-base/logging.h>
-
 #include <sstream>
 #include <string>
+
+#include <android-base/logging.h>
 
 namespace cuttlefish {
 namespace webrtc_streaming {
 
-SensorsHandler::SensorsHandler() {}
+SensorsHandler::SensorsHandler(SharedFD sensors_fd) {
+  if (!sensors_fd->IsOpen()) {
+    LOG(ERROR) << "Unable to connect sensors_simulator: "
+               << sensors_fd->StrError();
+  }
+  sensors_channel_ = new SensorsChannel(sensors_fd, sensors_fd);
+  RefreshSensors(0, 0, 0);
+}
 
 SensorsHandler::~SensorsHandler() {}
 
+bool SensorsHandler::RefreshSensors(const double x, const double y,
+                                    const double z) {
+  std::stringstream ss;
+  ss << kUiSupportedSensorsMask << INNER_DELIM << x << INNER_DELIM << y
+     << INNER_DELIM << z;
+  auto message = ss.str();
+  sensors_channel_->Send(message.data(), message.size());
+  std::vector<char> rx_buf(128);
+  sensors_channel_->Receive(rx_buf.data(), rx_buf.size());
+  std::lock_guard<std::mutex> lock(sensors_data_mtx_);
+  cached_sensors_data_ = rx_buf.data();
+  return true;
+}
+
 // Get new sensor values and send them to client.
 void SensorsHandler::HandleMessage(const double x, const double y, const double z) {
-  sensors_simulator_->RefreshSensors(x, y, z);
-  UpdateSensors();
+  RefreshSensors(x, y, z);
+  UpdateSensorsUi();
 }
 
 int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_to_client) {
@@ -42,10 +63,9 @@ int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_t
   }
 
   // Send device's initial state to the new client.
-  std::string new_sensors_data = sensors_simulator_->GetSensorsData();
   const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
-  send_to_client(message, new_sensors_data.size());
+      reinterpret_cast<const uint8_t*>(cached_sensors_data_.c_str());
+  send_to_client(message, cached_sensors_data_.size());
 
   return subscriber_id;
 }
@@ -55,14 +75,13 @@ void SensorsHandler::UnSubscribe(int subscriber_id) {
   client_channels_.erase(subscriber_id);
 }
 
-void SensorsHandler::UpdateSensors() {
-  std::string new_sensors_data = sensors_simulator_->GetSensorsData();
+void SensorsHandler::UpdateSensorsUi() {
   const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
+      reinterpret_cast<const uint8_t*>(cached_sensors_data_.c_str());
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
   for (auto itr = client_channels_.begin(); itr != client_channels_.end();
        itr++) {
-    itr->second(message, new_sensors_data.size());
+    itr->second(message, cached_sensors_data_.size());
   }
 }
 
