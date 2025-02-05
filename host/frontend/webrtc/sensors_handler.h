@@ -23,8 +23,16 @@
 #include <thread>
 #include <unordered_map>
 
+#include "common/libs/sensors/sensors.h"
+
 namespace cuttlefish {
 namespace webrtc_streaming {
+
+namespace {
+static constexpr int kUiSupportedSensorsMask =
+    (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId) |
+    (1 << kRotationVecId);
+}
 
 struct SensorsHandler {
   SensorsHandler();
@@ -34,7 +42,7 @@ struct SensorsHandler {
   void UnSubscribe(int subscriber_id);
 
  private:
-  void UpdateSensors();
+  void UpdateSensorsUi();
   SensorsSimulator* sensors_simulator_ = new SensorsSimulator();
   std::unordered_map<int, std::function<void(const uint8_t*, size_t)>> client_channels_;
   int last_client_channel_id_ = -1;
