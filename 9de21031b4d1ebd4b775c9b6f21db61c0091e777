@@ -16,6 +16,24 @@
       "message": "Hi @spickl@google.com\n\nI create a revert as a suspect to this issue b/394575353. Please check and confirm is this a right culprit? if not I will abaondon this. Thanks!",
       "revId": "9de21031b4d1ebd4b775c9b6f21db61c0091e777",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098fb61a_9ff4c6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2025-02-05T20:14:49Z",
+      "side": 1,
+      "message": "Yes, it was the culprit.\n\nI created a partial reapply here: https://r.android.com/3479130",
+      "parentUuid": "10ec9df9_2228cc1c",
+      "revId": "9de21031b4d1ebd4b775c9b6f21db61c0091e777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
