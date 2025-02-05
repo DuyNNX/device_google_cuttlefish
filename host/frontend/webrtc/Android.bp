@@ -133,6 +133,7 @@ cc_binary_host {
         "libgflags",
         "liblocation",
         "libopus",
+        "libsensors",
         "libskia",
         "libsrtp2",
         "libteeui",
