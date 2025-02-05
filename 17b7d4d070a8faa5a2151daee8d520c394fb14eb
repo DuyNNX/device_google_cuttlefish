@@ -240,6 +240,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b6651dc_fdb14ee7",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_input_source.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-05T18:59:25Z",
+      "side": 1,
+      "message": "BT SCO is not supported on CF, by the way Mikhail added this CL to help identify issues with validating the cap rules: https://android-review.git.corp.google.com/c/platform/hardware/interfaces/+/3474517",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b3bec3_864c1e22",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_input_source.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-05T18:59:25Z",
+      "side": 1,
+      "message": "Same here, BT SCO not supported.",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58de3b7b_daed280d",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_input_source.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-05T18:59:25Z",
+      "side": 1,
+      "message": "Did not cause issues but I wonder if we should remove since BT SCO is not supported.",
+      "range": {
+        "startLine": 341,
+        "startChar": 34,
+        "endLine": 341,
+        "endChar": 55
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ff1e0ee_8dfa87ce",
         "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
         "patchSetId": 20
