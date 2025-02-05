@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0252f2f4_a111d423",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-05T00:04:28Z",
+      "side": 1,
+      "message": "At the very least use only the `DisplayOverlay` field in this proto and parse it immediately to the key/value pairs used throughout the code. That way the interface remains clean. This `DisplayOverlay` message should match @natsu\u0027s proposal in the design doc to future proof it.",
+      "parentUuid": "42d01635_9ae6bb4a",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f776d6fb_3a666d7c",
         "filename": "host/frontend/webrtc/Android.bp",
         "patchSetId": 9

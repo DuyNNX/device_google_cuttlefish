@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549a0d94_78d4a96a",
+        "filename": "host/libs/screen_connector/composition_manager.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-05T00:04:28Z",
+      "side": 1,
+      "message": "return error instead of aborting here and the two other instances below",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 18
+      },
+      "revId": "c9c678cb10e777cd54de77e2473f4271c2039d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
