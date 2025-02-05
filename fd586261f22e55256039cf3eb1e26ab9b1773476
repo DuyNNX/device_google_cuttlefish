@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5fc400_bd6fefb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-05T20:19:00Z",
+      "side": 1,
+      "message": "While CL 3470688 added support for new observe mode command, Cuttlefish did not recognize that feature as being supported, because NCI_ANDROID_GET_CAPS wasn\u0027t sent, as `isProprietaryGetCapsSupported` branch in NativeNfcManager wasn\u0027t triggered.\n\nThis CL fixes this issue by adding `nfc_proprietary_getcaps_supported` so that it checks for support properly.",
+      "revId": "fd586261f22e55256039cf3eb1e26ab9b1773476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
