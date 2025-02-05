@@ -24,7 +24,6 @@
 #include "common/libs/sensors/sensors.h"
 
 namespace cuttlefish {
-namespace webrtc_streaming {
 
 class SensorsSimulator {
  public:
@@ -48,5 +47,4 @@ class SensorsSimulator {
       last_event_timestamp_;
 };
 
-}  // namespace webrtc_streaming
 }  // namespace cuttlefish

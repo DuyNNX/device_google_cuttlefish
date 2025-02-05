@@ -49,5 +49,15 @@ using SensorsMask = int;
 inline constexpr char INNER_DELIM = ':';
 inline constexpr char OUTER_DELIM = ' ';
 
+class SensorsChannel {
+ public:
+  SensorsChannel(SharedFD input, SharedFD output);
+  int Send(const void* msg, int size);
+  int Receive(void* msg, int max_size);
+
+ private:
+  transport::SharedFdChannel channel_;
+};
+
 }  // namespace sensors
 }  // namespace cuttlefish

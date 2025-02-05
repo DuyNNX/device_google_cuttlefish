@@ -28,15 +28,36 @@ namespace {
 static constexpr int kUiSupportedSensorsMask =
     (1 << sensors::kAccelerationId) | (1 << sensors::kGyroscopeId) |
     (1 << sensors::kMagneticId) | (1 << sensors::kRotationVecId);
-}
+}  // namespace
 
-SensorsHandler::SensorsHandler() {}
+SensorsHandler::SensorsHandler(SharedFD sensors_fd) {
+  if (!sensors_fd->IsOpen()) {
+    LOG(ERROR) << "Unable to connect sensors_simulator: "
+               << sensors_fd->StrError();
+  }
+  sensors_channel_ = new sensors::SensorsChannel(sensors_fd, sensors_fd);
+  RefreshSensors(0, 0, 0);
+}
 
 SensorsHandler::~SensorsHandler() {}
 
+void SensorsHandler::RefreshSensors(const double x, const double y,
+                                    const double z) {
+  std::stringstream ss;
+  ss << kUiSupportedSensorsMask << sensors::INNER_DELIM << x
+     << sensors::INNER_DELIM << y << sensors::INNER_DELIM << z;
+  auto message = ss.str();
+
+  sensors_channel_->Send(message.data(), message.size());
+  std::vector<char> rx_buf(128);
+  sensors_channel_->Receive(rx_buf.data(), rx_buf.size());
+  std::lock_guard<std::mutex> lock(cached_sensors_data_mtx_);
+  cached_sensors_data_ = rx_buf.data();
+}
+
 // Get new sensor values and send them to client.
 void SensorsHandler::HandleMessage(const double x, const double y, const double z) {
-  sensors_simulator_->RefreshSensors(x, y, z);
+  RefreshSensors(x, y, z);
   UpdateSensorsUi();
 }
 
@@ -48,11 +69,14 @@ int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_t
   }
 
   // Send device's initial state to the new client.
-  std::string new_sensors_data =
-      sensors_simulator_->GetSensorsData(kUiSupportedSensorsMask);
-  const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
-  send_to_client(message, new_sensors_data.size());
+  const uint8_t* message;
+  size_t message_size;
+  {
+    std::lock_guard<std::mutex> lock(cached_sensors_data_mtx_);
+    message = reinterpret_cast<const uint8_t*>(cached_sensors_data_.c_str());
+    message_size = cached_sensors_data_.size();
+  }
+  send_to_client(message, message_size);
 
   return subscriber_id;
 }
@@ -63,14 +87,18 @@ void SensorsHandler::UnSubscribe(int subscriber_id) {
 }
 
 void SensorsHandler::UpdateSensorsUi() {
-  std::string new_sensors_data =
-      sensors_simulator_->GetSensorsData(kUiSupportedSensorsMask);
-  const uint8_t* message =
-      reinterpret_cast<const uint8_t*>(new_sensors_data.c_str());
+  const uint8_t* message;
+  size_t message_size;
+  {
+    std::lock_guard<std::mutex> lock(cached_sensors_data_mtx_);
+    message = reinterpret_cast<const uint8_t*>(cached_sensors_data_.c_str());
+    message_size = cached_sensors_data_.size();
+  }
+
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
   for (auto itr = client_channels_.begin(); itr != client_channels_.end();
        itr++) {
-    itr->second(message, new_sensors_data.size());
+    itr->second(message, message_size);
   }
 }
 

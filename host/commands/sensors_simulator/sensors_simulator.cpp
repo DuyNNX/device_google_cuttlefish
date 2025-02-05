@@ -14,14 +14,13 @@
  * limitations under the License.
  */
 
-#include "host/frontend/webrtc/sensors_simulator.h"
+#include "host/commands/sensors_simulator/sensors_simulator.h"
 
 #include <cmath>
 
 #include <android-base/logging.h>
 
 namespace cuttlefish {
-namespace webrtc_streaming {
 
 namespace {
 
@@ -126,5 +125,4 @@ std::string SensorsSimulator::GetSensorsData(const sensors::SensorsMask mask) {
   return sensors_msg.str();
 }
 
-}  // namespace webrtc_streaming
 }  // namespace cuttlefish
