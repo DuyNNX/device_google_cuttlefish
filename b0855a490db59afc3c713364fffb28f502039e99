@@ -33,6 +33,24 @@
       "message": "Thanks for notice, Devin, We can make easy fix to IFingerprint/default on CF to pass the test and take it off the exception list soon. Tracking bug here: b/393556678",
       "revId": "b0855a490db59afc3c713364fffb28f502039e99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1236622_96686fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-02-05T01:46:11Z",
+      "side": 1,
+      "message": "(maybe file bug for this and submit)",
+      "parentUuid": "a30310e6_4a4c58c7",
+      "revId": "b0855a490db59afc3c713364fffb28f502039e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
