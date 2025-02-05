@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89993938_a8cf9fd6",
+        "filename": "vsoc_arm/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2025-02-05T19:08:17Z",
+      "side": 1,
+      "message": "I think you can just remove this code, then arm will align with arm64 moving forwards, which is probably what we want.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "efeeb20e44db37218da52135737b394dd0282e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
