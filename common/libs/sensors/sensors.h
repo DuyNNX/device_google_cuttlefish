@@ -49,5 +49,12 @@ using SensorsMask = int;
 inline constexpr char INNER_DELIM = ':';
 inline constexpr char OUTER_DELIM = ' ';
 
+/* Sensors Commands */
+inline constexpr int kUpdateRotationVec = 0;
+inline constexpr int kGetSensorsData = 1;
+inline constexpr int kRespondSensorsData = 2;
+
+using SensorsCmd = int;
+
 }  // namespace sensors
 }  // namespace cuttlefish
