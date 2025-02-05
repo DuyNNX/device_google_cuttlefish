@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2651c85e_855e5a1e",
+        "filename": "host/libs/vm_manager/crosvm_display.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-05T21:03:32Z",
+      "side": 1,
+      "message": "nit: newline between\n```suggestion\nnamespace vm_manager {\n\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "0cd34cce9d02d63a4e1d1ba4b70d9190048d502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a5a948_30c55362",
+        "filename": "host/libs/vm_manager/crosvm_display.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-05T21:03:32Z",
+      "side": 1,
+      "message": "nit: Can we rename to like \"CrosvmDisplayHelper\" or \"CrosvmDisplayController\" just to make it a little more clear that this object does not represent one specific display?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "0cd34cce9d02d63a4e1d1ba4b70d9190048d502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
