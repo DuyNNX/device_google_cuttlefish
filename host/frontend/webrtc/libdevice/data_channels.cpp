@@ -56,6 +56,7 @@ class DataChannelHandler : public webrtc::DataChannelObserver {
   std::function<bool(const Json::Value &)> GetJSONSender() {
     return [this](const Json::Value &msg) { return Send(msg); };
   }
+
  private:
   bool first_msg_received_ = false;
 };
@@ -213,6 +214,9 @@ class ControlChannelHandler : public DataChannelHandler {
     } else if (command == "display") {
       observer()->OnDisplayControlMsg(evt);
       return {};
+    } else if (command == "add-display") {
+      observer()->OnDisplayAddMsg(evt);
+      return {};
     }
 
     auto button_state = evt["button_state"].asString();
@@ -289,7 +293,9 @@ class CameraChannelHandler : public DataChannelHandler {
 // TODO(b/297361564)
 class SensorsChannelHandler : public DataChannelHandler {
  public:
-  void OnFirstMessage() override { observer()->OnSensorsChannelOpen(GetBinarySender()); }
+  void OnFirstMessage() override {
+    observer()->OnSensorsChannelOpen(GetBinarySender());
+  }
   Result<void> OnMessageInner(const webrtc::DataBuffer &msg) override {
     if (!first_msg_received_) {
       first_msg_received_ = true;
@@ -299,7 +305,8 @@ class SensorsChannelHandler : public DataChannelHandler {
     return {};
   }
 
-  void OnStateChangeInner(webrtc::DataChannelInterface::DataState state) override {
+  void OnStateChangeInner(
+      webrtc::DataChannelInterface::DataState state) override {
     if (state == webrtc::DataChannelInterface::kClosed) {
       observer()->OnSensorsChannelClosed();
     }
@@ -474,8 +481,8 @@ void DataChannelHandlers::OnDataChannelOpen(
     gpx_location_.reset(new DataChannelHandlerImpl<GpxLocationChannelHandler>(
         channel, observer_));
   } else if (label == kSensorsDataChannelLabel) {
-    sensors_.reset(new DataChannelHandlerImpl<SensorsChannelHandler>(
-        channel, observer_));
+    sensors_.reset(
+        new DataChannelHandlerImpl<SensorsChannelHandler>(channel, observer_));
   } else {
     unknown_channels_.emplace_back(
         new DataChannelHandlerImpl<UnknownChannelHandler>(channel, observer_));
