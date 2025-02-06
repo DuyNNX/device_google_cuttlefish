@@ -253,6 +253,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d404478_5d3f8f15",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3be9a8_1ca8d2a2",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d715f818_48e0ede9",
