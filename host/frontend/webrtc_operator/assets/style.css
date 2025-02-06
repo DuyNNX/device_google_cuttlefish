@@ -59,7 +59,7 @@ body {
   position: relative;
   margin-right: 6px;
 }
-#device-audio {
+.device-audio {
   height: 44px;
 }
 
