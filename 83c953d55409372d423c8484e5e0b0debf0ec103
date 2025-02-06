@@ -66,6 +66,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d641eee_d2a6a49d",
+        "filename": "common/libs/sensors/sensors.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "OK. Will use CF_EXPECT in my next CL, where `SensorsChannel` is re-introduced.",
+      "parentUuid": "d17684a4_6554e32b",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61dce681_af17e57e",
@@ -101,6 +119,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c72448_f8da8272",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61dce681_af17e57e",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b55398e_000be6b4",
@@ -132,6 +168,24 @@
           ]
         }
       ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade6e210_f73b2ac2",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "The client can directly use `SensorsChannel` for sure, but both ends of the channel will need to implement their own Send() \u0026 Receive(). My intent of creating SensorsChannel is to reduce the duplicate code for Send() \u0026 Receive().\n\nBut like you said, we can leave this to the next CL.",
+      "parentUuid": "4b55398e_000be6b4",
       "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -177,6 +231,24 @@
           ]
         }
       ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3be9a8_1ca8d2a2",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "Yes, I think you are right since the calculation of sensors_data_ depends on rotation matrix. Let me move the lock to the beginning of the block.",
+      "parentUuid": "66170c5f_1865f22a",
       "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -248,6 +320,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4761da1_395053cf",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "Let me try...please look at the latest patch set.",
+      "parentUuid": "d715f818_48e0ede9",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d34d5f_996499b2",
         "filename": "host/frontend/webrtc/sensors_simulator.h",
         "patchSetId": 3
@@ -277,6 +367,24 @@
           ]
         }
       ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51756e99_28905af9",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "Added some doc here and in libsensors. PTAL.",
+      "parentUuid": "87d34d5f_996499b2",
       "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -322,6 +430,24 @@
           ]
         }
       ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37414bed_f464140d",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T03:08:00Z",
+      "side": 1,
+      "message": "SGTM. Thanks for the advise. Will do.\n\nBut just to clarify, we still need to run `RefreshSensors(0, 0, 0)` otherwise sensors_data_ will be filled with wrong data until the first RefreshSensors() is called.",
+      "parentUuid": "e0d6d2e0_5e27b16e",
       "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
