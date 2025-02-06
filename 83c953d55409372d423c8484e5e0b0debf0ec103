@@ -1,0 +1,329 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17684a4_6554e32b",
+        "filename": "common/libs/sensors/sensors.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "Here and below you can get a message straight away using CF_EXPECT:\n\n```\nauto message \u003d CF_EXPECT(transport::CreateMessage(0, size)) \u003c\u003c \"Failed to allocate...\";\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "908fc8a3_5b00b11e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/sensors/sensors.cpp",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  auto message \u003d CF_EXPECT(transport::CreateMessage(0, size))\n      \u003c\u003c \"Failed to allocate message with size: \" \u003c\u003c size \u003c\u003c \" bytes.\";\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.cpp",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  CF_EXPECT(channel_.SendRequest(*message))\n      \u003c\u003c \"Failed to send message with size: \" \u003c\u003c size \u003c\u003c \" bytes.\";\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.cpp",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  auto message \u003d CF_EXPECT(channel_.ReceiveMessage())\n      \u003c\u003c \"Failed to receive message.\";\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.cpp",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  CF_EXPECT(message-\u003epayload_size \u003c\u003d max_size)\n      \u003c\u003c \"Received message size is \" \u003c\u003c message-\u003epayload_size\n      \u003c\u003c \", maximum supported size is \" \u003c\u003c max_size;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dce681_af17e57e",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "Could you please add a link to the declarations, so it will be easier to keep it sync?",
+      "fixSuggestions": [
+        {
+          "fixId": "12bc5f00_19b55ea0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  See:\n  https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/sensors/1.0/types.hal;l\u003d100\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b55398e_000be6b4",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "`SensorsChannel` currently doesn\u0027t introduce any sensors-specific logic and just wraps `transport::SharedFdChannel`. The clients may directly use it instead. If you want to keep it, it\u0027s better to add it along with the first usage, so more context for review and avoiding dead code.",
+      "fixSuggestions": [
+        {
+          "fixId": "e40ba360_1af91ca5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66170c5f_1865f22a",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "Aren\u0027t modification of `prior_rotation_matrix_` and `current_rotation_matrix_` must be also covered with lock?",
+      "fixSuggestions": [
+        {
+          "fixId": "5d75bcdc_d2b9041c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  std::lock_guard\u003cstd::mutex\u003e lock(sensors_data_mtx_);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d715f818_48e0ede9",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "Could we move calculations outside of the lock to minimize amount of time we\u0027re under it?",
+      "fixSuggestions": [
+        {
+          "fixId": "e037a07e_f5363ab0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  Eigen::Vector3d acceleration \u003d CalculateAcceleration(current_rotation_matrix_);\n  Eigen::Vector3d gyroscope;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  gyroscope \u003d CalculateGyroscope(duration, prior_rotation_matrix_,\n                                  current_rotation_matrix_);\n  Eigen::Vector3d magnetic \u003d CalculateMagnetometer(current_rotation_matrix_);\n\n  std::lock_guard\u003cstd::mutex\u003e lock(sensors_data_mtx_);\n  sensors_data_[kRotationVecId] \u003d Eigen::Vector3d(x, y, z);\n  sensors_data_[kAccelerationId] \u003d acceleration;\n  sensors_data_[kGyroscopeId] \u003d gyroscope;\n  sensors_data_[kMagneticId] \u003d magnetic;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "  sensors_data_[kUncalibAccelerationId] \u003d acceleration;\n  sensors_data_[kUncalibGyroscopeId] \u003d gyroscope;\n  sensors_data_[kUncalibMagneticId] \u003d magnetic;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d34d5f_996499b2",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "Please add some information about the mask here. What the bits are, etc. Introducing a type alias in `libsensors` like `using SensorsMask \u003d long;` with some doc may be even better.",
+      "fixSuggestions": [
+        {
+          "fixId": "8322b5be_4882b25b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  // sensor id. Format: \"\u003cs1.x\u003e:\u003cs1.y\u003e:\u003cs1.z\u003e \u003cs2.x\u003e:\u003cs2.y\u003e:\u003cs2.z\u003e\".\n  // mask: A bitmask that specifies which sensors to include in the data.\n  // Each bit corresponds to a sensor, and a set bit indicates that the\n  // corresponding sensor should be included in the data.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d6d2e0_5e27b16e",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T00:21:50Z",
+      "side": 1,
+      "message": "Since we already know the `kMaxSensorId` at compile time and seems like it\u0027s not gonna grow significantly, we could simplify it to something like this:\n\n```\nEigen::Vector3d sensors_data_[kMaxSensorId + 1];\n```\n\nIt will also help us to avoid `RefreshSensors(0, 0, 0);` in the constructor since all the data will be zeroed by default.\n\nWhat do you think?",
+      "fixSuggestions": [
+        {
+          "fixId": "6074b7b9_dba5d6a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cvector\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cEigen::Vector3d\u003e sensors_data_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
