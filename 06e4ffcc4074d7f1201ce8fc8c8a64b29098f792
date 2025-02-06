@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3be0cdd_4091b828",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1895602
+      },
+      "writtenOn": "2025-02-06T02:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6bb4466_e0752b0d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "06e4ffcc4074d7f1201ce8fc8c8a64b29098f792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab857314_5052b2e0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-05T22:54:01Z",
       "side": 1,
       "message": "Please add a link to the ABTD results that include this change in the bug.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "06e4ffcc4074d7f1201ce8fc8c8a64b29098f792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696a272f_66c3a5a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1895602
+      },
+      "writtenOn": "2025-02-06T02:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab857314_5052b2e0",
       "range": {
         "startLine": 10,
         "startChar": 0,
