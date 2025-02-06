@@ -201,6 +201,7 @@ class DeviceConnection {
     pc.addEventListener('track', e => {
       console.debug('Got remote stream: ', e);
       for (const stream of e.streams) {
+        console.error('Got remote stream: ', stream.id);
         this.#streams[stream.id] = stream;
         if (this.#streamPromiseResolvers[stream.id]) {
           for (let resolver of this.#streamPromiseResolvers[stream.id]) {

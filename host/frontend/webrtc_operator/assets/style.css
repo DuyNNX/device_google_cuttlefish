@@ -59,7 +59,22 @@ body {
   position: relative;
   margin-right: 6px;
 }
-#device-audio {
+#device-audio-0 {
+  height: 44px;
+}
+#device-audio-1 {
+  height: 44px;
+}
+#device-audio-2 {
+  height: 44px;
+}
+#device-audio-3 {
+  height: 44px;
+}
+#device-audio-4 {
+  height: 44px;
+}
+#device-audio-5 {
   height: 44px;
 }
 

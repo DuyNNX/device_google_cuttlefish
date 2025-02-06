@@ -255,17 +255,16 @@ int SampleRate(uint8_t virtio_rate) {
 
 AudioHandler::AudioHandler(
     std::unique_ptr<AudioServer> audio_server,
-    std::shared_ptr<webrtc_streaming::AudioSink> audio_sink,
-    std::shared_ptr<webrtc_streaming::AudioSource> audio_source,
-    int output_streams_count)
-    : audio_sink_(audio_sink),
+    std::vector<std::shared_ptr<webrtc_streaming::AudioSink>> audio_sinks,
+    std::shared_ptr<webrtc_streaming::AudioSource> audio_source)
+    : audio_sinks_(audio_sinks),
       audio_server_(std::move(audio_server)),
-      stream_descs_(output_streams_count + NUM_INPUT_STREAMS),
+      stream_descs_(audio_sinks_.size() + NUM_INPUT_STREAMS),
       audio_source_(audio_source) {
   streams_ = std::vector<virtio_snd_pcm_info>(stream_descs_.size());
   streams_[0] =
       GetVirtioSndPcmInfo(AudioStreamDirection::VIRTIO_SND_D_INPUT, 0);
-  for (int i = 0; i < output_streams_count; i++) {
+  for (int i = 0; i < audio_sinks_.size(); i++) {
     int stream_id = NUM_INPUT_STREAMS + i;
     streams_[stream_id] =
         GetVirtioSndPcmInfo(AudioStreamDirection::VIRTIO_SND_D_OUTPUT, i);
@@ -394,20 +393,35 @@ void AudioHandler::JacksInfo(JackInfoCommand& cmd) {
 
 void AudioHandler::OnPlaybackBuffer(TxBuffer buffer) {
   auto stream_id = buffer.stream_id();
+  LOG(ERROR) << "wowow on playback buffer " << stream_id;
+  if (stream_id >= audio_sinks_.size()) {
+    LOG(ERROR) << "Audio sink for stream id " << stream_id << " does not exist";
+    return;
+  }
+  auto audio_sink = audio_sinks_[stream_id];
+  if (!audio_sink) {
+    LOG(ERROR) << "wowow null sink for stream id " << stream_id;
+    return;
+  }
+  LOG(ERROR) << "wowow sink for stream id 0" << stream_id;
   auto& stream_desc = stream_descs_[stream_id];
   {
     std::lock_guard<std::mutex> lock(stream_desc.mtx);
+    LOG(ERROR) << "wowow sink for stream id 1" << stream_id;
     auto& holding_buffer = stream_descs_[stream_id].buffer;
     // Invalid or capture streams shouldn't send tx buffers
     if (stream_id >= streams_.size() || IsCapture(stream_id)) {
       buffer.SendStatus(AudioStatus::VIRTIO_SND_S_BAD_MSG, 0, 0);
+      LOG(ERROR) << "wowow sink for stream id 2" << stream_id;
       return;
     }
     // A buffer may be received for an inactive stream if we were slow to
     // process it and the other side stopped the stream. Quietly ignore it in
     // that case
+    LOG(ERROR) << "wowow sink for stream id 3" << stream_id;
     if (!stream_desc.active) {
       buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
+      LOG(ERROR) << "wowow sink for stream id inactive" << stream_id;
       return;
     }
     // Webrtc will silently ignore any buffer with a length different than 10ms,
@@ -421,6 +435,7 @@ void AudioHandler::OnPlaybackBuffer(TxBuffer buffer) {
     // number of frames in a 10 ms buffer
     const int frames = stream_desc.sample_rate / 100;
     size_t pos = 0;
+    LOG(ERROR) << "wowow sink for stream id 4" << stream_id;
     while (pos < buffer.len()) {
       if (holding_buffer.empty() &&
           buffer.len() - pos >= holding_buffer.buffer.size()) {
@@ -433,9 +448,10 @@ void AudioHandler::OnPlaybackBuffer(TxBuffer buffer) {
             const_cast<const uint8_t*>(&buffer.get()[pos]),
             stream_desc.bits_per_sample, stream_desc.sample_rate,
             stream_desc.channels, frames);
-        // TODO(b/377752500): implement mixer support for multiple output stream
         // support.
-        audio_sink_->OnFrame(audio_frame_buffer, base_time);
+        LOG(ERROR) << "wowow before on frame ";
+        audio_sink->OnFrame(audio_frame_buffer, base_time);
+        LOG(ERROR) << "wowow after on frame ";
         pos += holding_buffer.buffer.size();
       } else {
         pos += holding_buffer.Add(buffer.get() + pos, buffer.len() - pos);
@@ -444,7 +460,9 @@ void AudioHandler::OnPlaybackBuffer(TxBuffer buffer) {
           CvdAudioFrameBuffer audio_frame_buffer(
               buffer_ptr, stream_desc.bits_per_sample, stream_desc.sample_rate,
               stream_desc.channels, frames);
-          audio_sink_->OnFrame(audio_frame_buffer, base_time);
+          LOG(ERROR) << "wowow before on frame 1";
+          audio_sink->OnFrame(audio_frame_buffer, base_time);
+          LOG(ERROR) << "wowow after on frame ";
           holding_buffer.count = 0;
         }
       }

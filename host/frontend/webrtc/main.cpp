@@ -352,12 +352,16 @@ int CuttlefishMain() {
   std::shared_ptr<AudioHandler> audio_handler;
   if (instance.enable_audio()) {
     int output_streams_count = instance.audio_output_streams_count();
-    auto audio_stream = streamer->AddAudioStream("audio");
+    std::vector<std::shared_ptr<webrtc_streaming::AudioSink>> audio_streams;
+    for (int i = 0; i < output_streams_count; i++) {
+      audio_streams.push_back(
+          streamer->AddAudioStream("audio-" + std::to_string(i)));
+    }
+    // auto audio_stream = streamer->AddAudioStream("audio");
     auto audio_server = CreateAudioServer();
     auto audio_source = streamer->GetAudioSource();
-    audio_handler =
-        std::make_shared<AudioHandler>(std::move(audio_server), audio_stream,
-                                       audio_source, output_streams_count);
+    audio_handler = std::make_shared<AudioHandler>(std::move(audio_server),
+                                                   audio_streams, audio_source);
   }
 
   // Parse the -action_servers flag, storing a map of action server name -> fd

@@ -314,6 +314,7 @@ bool Streamer::AddTouchpad(const std::string& label, int width, int height) {
 
 std::shared_ptr<AudioSink> Streamer::AddAudioStream(const std::string& label) {
   // Usually called from an application thread
+  LOG(ERROR) << "wowow add audio stream for label " << label;
   return impl_->signal_thread_->BlockingCall(
       [this, &label]() -> std::shared_ptr<AudioSink> {
         if (impl_->audio_sources_.count(label)) {
@@ -323,6 +324,9 @@ std::shared_ptr<AudioSink> Streamer::AddAudioStream(const std::string& label) {
         }
         rtc::scoped_refptr<AudioTrackSourceImpl> source(
             new rtc::RefCountedObject<AudioTrackSourceImpl>());
+        if (!source) {
+          LOG(ERROR) << "wowow audio stream with same label fails: " << label;
+        }
         impl_->audio_sources_[label] = source;
         return std::shared_ptr<AudioSink>(
             new AudioTrackSourceImplSinkWrapper(source));

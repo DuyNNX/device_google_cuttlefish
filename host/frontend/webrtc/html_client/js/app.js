@@ -164,15 +164,21 @@ class DeviceControlApp {
     createToggleControl(
         document.getElementById('record_video_btn'),
         enabled => this.#onVideoCaptureToggle(enabled));
-    const audioElm = document.getElementById('device-audio');
-
-    let audioPlaybackCtrl = createToggleControl(
-        document.getElementById('volume_off_btn'),
-        enabled => this.#onAudioPlaybackToggle(enabled), !audioElm.paused);
-    // The audio element may start or stop playing at any time, this ensures the
-    // audio control always show the right state.
-    audioElm.onplay = () => audioPlaybackCtrl.Set(true);
-    audioElm.onpause = () => audioPlaybackCtrl.Set(false);
+    for (let i = 0; i <= 6; i++) {
+      const audioId = `device-audio-${i}`;
+      const audioElm = document.getElementById(audioId);
+      if (!audioElm) {
+          console.error(`Audio element with ID ${audioId} not found.`);
+          continue; // Skip to the next element if not found
+      }
+      let audioPlaybackCtrl = createToggleControl(
+              document.getElementById('volume_off_btn'),
+              enabled => this.#onAudioPlaybackToggle(enabled, i), !audioElm.paused);
+      // The audio element may start or stop playing at any time, this ensures the
+      // audio control always show the right state.
+      audioElm.onplay = () => audioPlaybackCtrl.Set(true);
+      audioElm.onpause = () => audioPlaybackCtrl.Set(false);
+    }
 
     // Enable non-ADB buttons, these buttons use data channels to communicate
     // with the host, so they're ready to go as soon as the webrtc connection is
@@ -350,13 +356,18 @@ class DeviceControlApp {
     this.#deviceConnection.onStreamChange(stream => this.#onStreamChange(stream));
 
     // Set up audio
-    const deviceAudio = document.getElementById('device-audio');
     for (const audio_desc of this.#deviceConnection.description.audio_streams) {
       let stream_id = audio_desc.stream_id;
       this.#deviceConnection.onStream(stream_id)
           .then(stream => {
-            deviceAudio.srcObject = stream;
-            deviceAudio.play();
+            console.error('onStream for id ', stream_id)
+            const deviceAudio = document.getElementById(`device-${stream_id}`);
+            if (deviceAudio) {
+                deviceAudio.srcObject = stream;
+                deviceAudio.play();
+            } else {
+              console.error(`2Element with ID device-${stream_id} is not an audio element.`);
+            }
           })
           .catch(e => console.error('Unable to get audio stream: ', e));
     }
@@ -1123,8 +1134,12 @@ class DeviceControlApp {
     return Promise.resolve(enabled);
   }
 
-  #onAudioPlaybackToggle(enabled) {
-    const audioElem = document.getElementById('device-audio');
+  #onAudioPlaybackToggle(enabled, deviceIdx) {
+    const audioElem = document.getElementById(`device-${deviceIdx}`);
+    if (!audioElem) {
+      console.error(`3Element with ID device-${deviceIdx} is not an audio element.`);
+      return;
+    }
     if (enabled) {
       audioElem.play();
     } else {
