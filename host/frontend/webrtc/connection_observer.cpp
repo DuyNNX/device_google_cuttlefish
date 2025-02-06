@@ -14,6 +14,11 @@
  * limitations under the License.
  */
 
+#include <string>
+#include "common/libs/utils/result.h"
+#include "host/libs/vm_manager/crosvm_display_controller.h"
+#include "json/value.h"
+#include "libcommon/utils.h"
 #define LOG_TAG "ConnectionObserver"
 
 #include "host/frontend/webrtc/connection_observer.h"
@@ -222,7 +227,8 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
 
   void OnSensorsChannelOpen(std::function<bool(const uint8_t *, size_t)>
                                 sensors_message_sender) override {
-    sensors_subscription_id = sensors_handler_->Subscribe(sensors_message_sender);
+    sensors_subscription_id =
+        sensors_handler_->Subscribe(sensors_message_sender);
     LOG(VERBOSE) << "Sensors channel open";
   }
 
@@ -235,7 +241,8 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
     std::vector<std::string> xyz = android::base::Split(msgstr, " ");
 
     if (xyz.size() != 3) {
-      LOG(WARNING) << "Invalid rotation angles: Expected 3, received " << xyz.size();
+      LOG(WARNING) << "Invalid rotation angles: Expected 3, received "
+                   << xyz.size();
       return;
     }
 
@@ -333,6 +340,47 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
         static_cast<uint32_t>(display_number_json.asInt());
     LOG(VERBOSE) << "Refresh display " << display_number;
     SendLastFrameAsync(display_number);
+  }
+
+  void OnDisplayAddMsg(const Json::Value &msg) override {
+    auto result = HandleDisplayAddMessage(msg);
+    if (!result.ok()) {
+      LOG(ERROR) << result.error().FormatForEnv();
+    }
+  }
+
+  Result<void> HandleDisplayAddMessage(const Json::Value &msg) {
+    static constexpr const char kDisplayWidth[] = "width";
+    static constexpr const char kDisplayHeight[] = "height";
+    static constexpr const char kDisplayDpi[] = "dpi";
+    static constexpr const char kDisplayRefreshRateHz[] = "refresh_rate_hz";
+
+    std::map<std::string, Json::ValueType> validationRule{
+        {kDisplayWidth, Json::ValueType::intValue},
+        {kDisplayHeight, Json::ValueType::intValue},
+        {kDisplayDpi, Json::ValueType::intValue},
+        {kDisplayRefreshRateHz, Json::ValueType::intValue},
+    };
+
+    CF_EXPECT(webrtc_streaming::ValidateJsonObject(msg, "", validationRule));
+
+    auto display_config = CuttlefishConfig::DisplayConfig{
+        .width = msg[kDisplayWidth].asInt(),
+        .height = msg[kDisplayHeight].asInt(),
+        .dpi = msg[kDisplayDpi].asInt(),
+        .refresh_rate_hz = msg[kDisplayRefreshRateHz].asInt(),
+    };
+
+    auto cvd_config = CF_EXPECT(cuttlefish::CuttlefishConfig::Get());
+    auto instance = cvd_config->ForDefaultInstance();
+    const std::string instance_id = instance.id();
+
+    auto crosvm_display_conroller =
+        CF_EXPECT(vm_manager::GetCrosvmDisplayController());
+    CF_EXPECT(
+        crosvm_display_conroller.Add(std::stoi(instance_id), {display_config}));
+
+    return {};
   }
 
   void OnCameraData(const std::vector<char> &data) override {

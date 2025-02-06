@@ -144,6 +144,19 @@ class DeviceControlApp {
   #micActive = false;
   #adbConnected = false;
 
+  // TODO: Move to appropriate position.
+  // TODO: Add other presets.
+  #displaySpecPresets = {
+    'display-spec-preset-phone': {
+      name: 'Phone (720x1280)',
+      width: 720,
+      height: 1280,
+      dpi: 320,
+      'refresh-rate-hz': 60
+    }
+  };
+
+
   constructor(deviceConnection, parentController) {
     this.#deviceConnection = deviceConnection;
     this.#parentController = parentController;
@@ -182,6 +195,8 @@ class DeviceControlApp {
         .forEach(b => b.disabled = false);
 
     this.#showDeviceUI();
+
+    this.#updateDisplaySpec();
   }
 
   #showDeviceUI() {
@@ -257,6 +272,7 @@ class DeviceControlApp {
         'location-set-modal');
     createModalButton('keyboard-modal-button', 'keyboard-prompt-modal',
         'keyboard-prompt-modal-close');
+    createModalButton('display-addition-modal-button', 'display-addition-modal', 'display-addition-modal-close');
     positionModal('rotation-modal-button', 'rotation-modal');
     positionModal('device-details-button', 'bluetooth-modal');
     positionModal('device-details-button', 'bluetooth-prompt');
@@ -301,6 +317,9 @@ class DeviceControlApp {
       () => this.#setOrientation(-180));
 
     createSliderListener('rotation-slider', () => this.#onMotionChanged(this.#deviceConnection));
+
+    createSelectListener('display-spec-preset-select', () => this.#updateDisplaySpec());
+    createButtonListener('display-addition-confirm', null, this.#deviceConnection, evt => this.#onDisplayAdditionConfirm(evt));
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
@@ -564,6 +583,56 @@ class DeviceControlApp {
       loadFile(onLoad_send_kml_data);
     }
 
+  }
+
+  #updateDisplaySpec() {
+    const presetSelector = document.getElementById('display-spec-preset-select');
+    const selectedPreset = presetSelector.value;
+
+    const parameters = ['width', 'height', 'dpi', 'refresh-rate-hz'];
+    const applyToParameterInputs = (fn) => {
+      for (const parameter of parameters) {
+        const inputElement = document.getElementById('display-spec-' + parameter);
+        fn(inputElement, parameter);
+      }
+    }
+
+    if (selectedPreset == 'display-spec-custom') {
+      applyToParameterInputs((inputElement, parameter) => inputElement.disabled = false);
+      return;
+    }
+
+    const preset = this.#displaySpecPresets[selectedPreset];
+    if (preset == undefined) {
+      console.error('Unknown preset is selected', selectedPreset);
+      return;
+    }
+
+    applyToParameterInputs((inputElement, parameter) => {
+      inputElement.value = preset[parameter];
+      inputElement.disabled = true;
+    });
+  }
+
+  #onDisplayAdditionConfirm(evt) {
+    if (evt.type != 'mousedown') {
+      return;
+    }
+
+    const getValue = (parameter) => {
+      const inputElement = document.getElementById('display-spec-' + parameter);
+      return inputElement.valueAsNumber;
+    }
+
+    const message = {
+      command: 'add-display',
+      width: getValue('width'),
+      height: getValue('height'),
+      dpi: getValue('dpi'),
+      refresh_rate_hz: getValue('refresh-rate-hz')
+    };
+    console.log('message: ', message);
+    this.#deviceConnection.sendControlMessage(JSON.stringify(message));
   }
 
   #showWebrtcError() {
