@@ -275,6 +275,29 @@ body {
 .location-button {
   text-align: center;
 }
+#display-addition-modal-button {
+  margin-top: 70px;
+  margin-right: 5px;
+  height: 50px;
+  font-size: 32px;
+  color: var(--button-fg);
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background-color: var(--button-bg);
+}
+.display-spec-form {
+  margin: 16px 0px;
+  display: flex;
+  gap: 8px;
+}
+.display-spec-label {
+  display: flex;
+  flex-direction: column;
+}
+.display-spec-label input {
+  width: 120px;
+}
 .sensors{
   position: sticky;
   right: 0;
