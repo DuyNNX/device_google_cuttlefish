@@ -46,6 +46,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634cab68_bf948419",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T23:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0edb92c8_15f9d4a6",
+      "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d08e0e6f_2e4fe845",
@@ -91,6 +109,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c391aa4_5402b086",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T23:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08e0e6f_2e4fe845",
+      "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88be8cf0_71deb936",
@@ -132,6 +168,24 @@
           ]
         }
       ],
+      "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc414f8_46f9e67c",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T23:27:13Z",
+      "side": 1,
+      "message": "Oh yeah, let\u0027s remove webrtc_streaming in the next CL, where sensors_simulator will be moved out of webrtc.",
+      "parentUuid": "88be8cf0_71deb936",
       "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

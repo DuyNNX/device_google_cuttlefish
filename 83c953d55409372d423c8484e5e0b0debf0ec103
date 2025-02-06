@@ -372,6 +372,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6442ff75_fef16d1b",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-06T23:27:13Z",
+      "side": 1,
+      "message": "I think this works well. Thanks! Let me update the patch.",
+      "parentUuid": "33618dd5_df0f6e61",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d34d5f_996499b2",
