@@ -356,6 +356,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33618dd5_df0f6e61",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T14:07:12Z",
+      "side": 1,
+      "message": "Thanks for checking it. Having 2 separate locks is also problematic since we may have race between them so ended up with something like this:\n\n```\nThread 1: Updated rotation matrixes, duration\nThread 2: Updated rotation matrixes, duration\nThread 2: Put new sensors data\nThread 1: Put new sensors data\n```\n\nOur sensors state will not be synchronized (rotation matrixes set by `Thread 2`, while sensors data is set by `Thread 1`).\n\nSeems like we have to keep `CalculateGyroscope` under the lock since it depends on protected data, but we can still move `CalculateMagnetometer` and `CalculateAcceleration` outside of it. Maybe something like this?\n\n```\nvoid SensorsSimulator::RefreshSensors(double x, double y, double z) {\n  auto rotation_matrix_update \u003d GetRotationMatrix(x, y, z);\n  auto acc_update \u003d CalculateAcceleration(rotation_matrix_update);\n  auto mgn_update \u003d CalculateMagnetometer(rotation_matrix_update);\n\n  std::lock_guard\u003cstd::mutex\u003e lock(sensors_data_mtx_);\n  auto current_time \u003d std::chrono::high_resolution_clock::now();\n  auto duration \u003d current_time - last_event_timestamp_;\n  last_event_timestamp_ \u003d current_time;\n\n  auto gyro_update \u003d CalculateGyroscope(duration, current_rotation_matrix_,\n                                        rotation_matrix_update);\n\n  current_rotation_matrix_ \u003d rotation_matrix_update;\n  sensors_data_[kRotationVecId] \u003c\u003c x, y, z;\n  sensors_data_[kAccelerationId] \u003d acc_update;\n  sensors_data_[kGyroscopeId] \u003d gyro_update;\n  sensors_data_[kMagneticId] \u003d mgn_update;\n  // Copy the calibrated sensor data over for uncalibrated sensor support\n  sensors_data_[kUncalibAccelerationId] \u003d acc_update;\n  sensors_data_[kUncalibGyroscopeId] \u003d gyro_update;\n  sensors_data_[kUncalibMagneticId] \u003d mgn_update;\n}\n```",
+      "parentUuid": "c4761da1_395053cf",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d34d5f_996499b2",
         "filename": "host/frontend/webrtc/sensors_simulator.h",
         "patchSetId": 3
@@ -403,6 +421,24 @@
       "side": 1,
       "message": "Added some doc here and in libsensors. PTAL.",
       "parentUuid": "87d34d5f_996499b2",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0b2f02_4219f1fb",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T14:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51756e99_28905af9",
       "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -466,6 +502,24 @@
       "side": 1,
       "message": "SGTM. Thanks for the advise. Will do.\n\nBut just to clarify, we still need to run `RefreshSensors(0, 0, 0)` otherwise sensors_data_ will be filled with wrong data until the first RefreshSensors() is called.",
       "parentUuid": "e0d6d2e0_5e27b16e",
+      "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38118751_a6b316fd",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T14:07:12Z",
+      "side": 1,
+      "message": "I see, thank you!",
+      "parentUuid": "37414bed_f464140d",
       "revId": "83c953d55409372d423c8484e5e0b0debf0ec103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

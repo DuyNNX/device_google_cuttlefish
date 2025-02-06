@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edb92c8_15f9d4a6",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T14:07:12Z",
+      "side": 1,
+      "message": "Let\u0027s also add `namespace sensors {` to avoid overcrowding the common `cuttlefish` namespace.",
+      "fixSuggestions": [
+        {
+          "fixId": "f42133e0_69c65f9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "namespace sensors {\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace sensors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08e0e6f_2e4fe845",
+        "filename": "host/frontend/webrtc/sensors_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T14:07:12Z",
+      "side": 1,
+      "message": "Let\u0027s move this constant to cpp file?",
+      "fixSuggestions": [
+        {
+          "fixId": "f151aa38_c960c2dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  void HandleMessage(const SensorsEvent\u0026 event);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88be8cf0_71deb936",
+        "filename": "host/frontend/webrtc/sensors_simulator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T14:07:12Z",
+      "side": 1,
+      "message": "Let\u0027s keep `namespace webrtc_streaming` as long it\u0027s part of webrtc to keep parity with other codebase.",
+      "fixSuggestions": [
+        {
+          "fixId": "568b27f9_de88876b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "namespace webrtc_streaming {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace webrtc_streaming\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6a2e156d4cae7959b54b0f7fcbc93b3cc4229a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
