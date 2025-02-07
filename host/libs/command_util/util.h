@@ -43,16 +43,20 @@ struct LauncherActionInfo {
 Result<std::optional<LauncherActionInfo>> ReadLauncherActionFromFd(
     SharedFD monitor_socket);
 
+Result<void> WriteExtendedLauncherResponse(
+    SharedFD monitor_socket, const run_cvd::ExtendedLauncherResponse&);
+
 Result<void> WaitForRead(SharedFD monitor_socket, const int timeout_seconds);
 
 // Writes the `action` request to `monitor_socket`, then waits for the response
 // and checks for errors.
-Result<void> RunLauncherAction(SharedFD monitor_socket, LauncherAction action,
-                               std::optional<int> timeout_seconds);
+Result<run_cvd::ExtendedLauncherResponse> RunLauncherAction(
+    SharedFD monitor_socket, LauncherAction action,
+    std::optional<int> timeout_seconds);
 
 // Writes the `action` request to `monitor_socket`, then waits for the response
 // and checks for errors.
-Result<void> RunLauncherAction(
+Result<run_cvd::ExtendedLauncherResponse> RunLauncherAction(
     SharedFD monitor_socket,
     const run_cvd::ExtendedLauncherAction& extended_action,
     std::optional<int> timeout_seconds);

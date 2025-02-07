@@ -32,6 +32,7 @@
 #include "host/libs/command_util/runner/defs.h"
 #include "host/libs/command_util/util.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "run_cvd.pb.h"
 
 namespace cuttlefish {
 namespace {
@@ -85,7 +86,8 @@ std::string CalcWebAccessUrl(const WebAccessUrlParam& web_access_url_param) {
 
 Json::Value PopulateDevicesInfoFromInstance(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance_config) {
+    const CuttlefishConfig::InstanceSpecific& instance_config,
+    std::optional<run_cvd::HealthCheckResponse> health_response) {
   Json::Value device_info;
   std::string webrtc_device_id = instance_config.webrtc_device_id();
   if (webrtc_device_id.empty()) {
@@ -106,7 +108,23 @@ Json::Value PopulateDevicesInfoFromInstance(
         std::to_string(instance_config.display_configs()[i].height) + " ( " +
         std::to_string(instance_config.display_configs()[i].dpi) + " )";
   }
-  device_info["status"] = "Running";
+  if (health_response) {
+    LOG(ERROR) << "has response";
+    LOG(ERROR) << health_response->device_status();
+    switch (health_response->device_status()) {
+      case run_cvd::DEVICE_STATUS_ACTIVE:
+        device_info["status"] = "Running";
+        break;
+      case run_cvd::DEVICE_STATUS_SUSPENDED:
+        device_info["status"] = "Suspended";
+        break;
+      default:
+        device_info["status"] = "Unknown";
+        break;
+    }
+  } else {
+    device_info["status"] = "Running";
+  }
   return device_info;
 }
 
@@ -129,11 +147,18 @@ Result<void> CvdStatusMain(const StatusFlags& flag_values) {
 
     LOG(INFO) << "Requesting status for instance "
               << instance_config.instance_name();
-    CF_EXPECT(RunLauncherAction(monitor_socket, LauncherAction::kStatus,
-                                flag_values.wait_for_launcher));
+    run_cvd::ExtendedLauncherResponse response =
+        CF_EXPECT(RunLauncherAction(monitor_socket, LauncherAction::kStatus,
+                                    flag_values.wait_for_launcher));
 
-    devices_info[index] =
-        PopulateDevicesInfoFromInstance(*config, instance_config);
+    std::optional<run_cvd::HealthCheckResponse> health_response;
+    LOG(ERROR) << response.has_health_check();
+    if (response.has_health_check()) {
+      health_response = response.health_check();
+    }
+
+    devices_info[index] = PopulateDevicesInfoFromInstance(
+        *config, instance_config, std::move(health_response));
     LOG(INFO) << "run_cvd is active for instance "
               << instance_config.instance_name();
   }
