@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9420740_43f47732",
+        "filename": "tests/ril/src/com/android/cuttlefish/ril/tests/RilE2eTests.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2025-02-07T20:07:52Z",
+      "side": 1,
+      "message": "Understood this was LTE only because cuttlefish used to be a controlled environment. But now if the underlying modem can return different RATs for voice, I think we should allow NETWORK_TYPE_GSM, NETWORK_TYPE_UMTS, NETWORK_TYPE_HSDPA, NETWORK_TYPE_HSUPA, NETWORK_TYPE_HSPA, NETWORK_TYPE_HSPAP, NETWORK_TYPE_LTE, and NETWORK_TYPE_NR.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d724bf9_40187c42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/ril/src/com/android/cuttlefish/ril/tests/RilE2eTests.java",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "        Assert.assertTrue(mTeleManager.getVoiceNetworkType() \u003d\u003d TelephonyManager.NETWORK_TYPE_LTE\n                || mTeleManager.getVoiceNetworkType() \u003d\u003d TelephonyManager.NETWORK_TYPE_GSM);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5afd4a6ebec5cf6cb60e8c23c830c3325009c73b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
