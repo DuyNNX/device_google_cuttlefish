@@ -34,6 +34,24 @@
       "parentUuid": "ee32558c_49c07bb7",
       "revId": "a76ae2ac7783f23bb70c9eaca5cd234046aa2c83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36676fdd_68f82fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2025-02-07T18:02:58Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure honestly. @adelva@google.com made the original change for the fstab configs in https://r.android.com/1842446 where `reserve_root` was used only for f2fs.\n\u003e \n\u003e @Alistair, do you see any issues with this change?\n\nShould be fine.",
+      "parentUuid": "926cdcee_3b112c2b",
+      "revId": "a76ae2ac7783f23bb70c9eaca5cd234046aa2c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
