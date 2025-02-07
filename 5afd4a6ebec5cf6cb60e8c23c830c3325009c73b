@@ -40,6 +40,30 @@
       ],
       "revId": "5afd4a6ebec5cf6cb60e8c23c830c3325009c73b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27739c31_b3da5462",
+        "filename": "tests/ril/src/com/android/cuttlefish/ril/tests/RilE2eTests.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2025-02-07T20:48:11Z",
+      "side": 1,
+      "message": "How about just \"not NETWORK_TYPE_UNKNOWN\"?",
+      "parentUuid": "b9420740_43f47732",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 9
+      },
+      "revId": "5afd4a6ebec5cf6cb60e8c23c830c3325009c73b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
