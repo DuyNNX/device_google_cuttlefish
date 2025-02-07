@@ -77,9 +77,9 @@ class ScreenRecordingServiceImpl final
 
     auto launcher_monitor_sockets = GetLauncherMonitorSockets();
     for (const SharedFD& socket : *launcher_monitor_sockets) {
-      Result<void> result =
-          RunLauncherAction(socket, extended_action, std::nullopt);
-      successes.push_back(result.ok());
+      bool result =
+          RunLauncherAction(socket, extended_action, std::nullopt).ok();
+      successes.push_back(result);
     }
 
     return successes;

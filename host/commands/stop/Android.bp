@@ -28,6 +28,7 @@ cc_binary {
         "libcuttlefish_allocd_utils",
         "libcuttlefish_command_util",
         "libcuttlefish_fs",
+        "libcuttlefish_run_cvd_proto",
         "libcuttlefish_utils",
         "libjsoncpp",
     ],

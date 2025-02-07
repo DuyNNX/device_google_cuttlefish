@@ -67,6 +67,7 @@ enum class LauncherResponse : char {
   kSuccess = 'S',
   kError = 'E',
   kUnknownAction = 'U',
+  kExtended = 'A',  ///< expect additional information to follow
 };
 
 }  // namespace cuttlefish

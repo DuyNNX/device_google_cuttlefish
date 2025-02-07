@@ -16,6 +16,7 @@
 
 #include "host/libs/command_util/util.h"
 
+#include "run_cvd.pb.h"
 #include "sys/time.h"
 #include "sys/types.h"
 
@@ -134,6 +135,28 @@ Result<std::optional<LauncherActionInfo>> ReadLauncherActionFromFd(SharedFD moni
   };
 }
 
+Result<void> WriteExtendedLauncherResponse(
+    SharedFD monitor_socket,
+    const run_cvd::ExtendedLauncherResponse& response) {
+  const std::string serialized_data = response.SerializeAsString();
+  CF_EXPECT(!serialized_data.empty(), "failed to serialize proto");
+
+  const LauncherResponse response_code = LauncherResponse::kExtended;
+  CF_EXPECT(WriteAllBinaryResult(monitor_socket, &response_code),
+            "Error writing LauncherAction");
+  const std::uint32_t length = serialized_data.size();
+  CF_EXPECT(WriteAllBinaryResult(monitor_socket, &length),
+            "Error writing proto length");
+  if (!serialized_data.empty()) {
+    ssize_t n = WriteAll(monitor_socket, serialized_data.data(),
+                         serialized_data.size());
+    CF_EXPECTF(n >= 0, "Write error: {}", monitor_socket->StrError());
+    CF_EXPECT(n == serialized_data.size(), "Unexpected EOF on write");
+  }
+
+  return {};
+}
+
 Result<void> WaitForRead(SharedFD monitor_socket, const int timeout_seconds) {
   // Perform a select with a timeout to guard against launcher hanging
   SharedFDSet read_set;
@@ -149,8 +172,48 @@ Result<void> WaitForRead(SharedFD monitor_socket, const int timeout_seconds) {
   return {};
 }
 
-Result<void> RunLauncherAction(SharedFD monitor_socket, LauncherAction action,
-                               std::optional<int> timeout_seconds) {
+static Result<run_cvd::ExtendedLauncherResponse> ReadResponse(
+    SharedFD monitor_socket) {
+  LauncherResponse response_code;
+  CF_EXPECT(ReadExactBinaryResult(monitor_socket, &response_code),
+            "Error reading LauncherResponse");
+
+  run_cvd::ExtendedLauncherResponse ret;
+  if (static_cast<LauncherResponse>(response_code) ==
+      LauncherResponse::kSuccess) {
+    ret.mutable_success();  // Make this field active in the oneof.
+    return ret;
+  } else if (static_cast<LauncherResponse>(response_code) ==
+             LauncherResponse::kError) {
+    ret.mutable_failure();  // Make this field active in the oneof.
+    return ret;
+  }
+  std::uint32_t length = 0;
+  CF_EXPECT(ReadExactBinaryResult(monitor_socket, &length),
+            "Error reading proto length");
+  if (length == 0) {
+    ret.mutable_failure();
+    return ret;
+  }
+
+  std::string serialized_data(length, 0);
+  ssize_t n =
+      ReadExact(monitor_socket, serialized_data.data(), serialized_data.size());
+  CF_EXPECTF(n >= 0, "Read error: {}", monitor_socket->StrError());
+  CF_EXPECT(n == serialized_data.size(), "Unexpected EOF on read");
+
+  CF_EXPECT(ret.ParseFromString(serialized_data),
+            "Failed to parse ExtendedLauncherAction proto");
+
+  CF_EXPECT_NE(ret.responses_case(),
+               run_cvd::ExtendedLauncherResponse::ResponsesCase::kFailure);
+
+  return ret;
+}
+
+Result<run_cvd::ExtendedLauncherResponse> RunLauncherAction(
+    SharedFD monitor_socket, LauncherAction action,
+    std::optional<int> timeout_seconds) {
   CF_EXPECTF(IsShortAction(action),
              "PerformActionRequest doesn't support extended action \"{}\"",
              static_cast<const char>(action));
@@ -160,14 +223,11 @@ Result<void> RunLauncherAction(SharedFD monitor_socket, LauncherAction action,
   if (timeout_seconds.has_value()) {
     CF_EXPECT(WaitForRead(monitor_socket, timeout_seconds.value()));
   }
-  LauncherResponse response;
-  CF_EXPECT(ReadExactBinaryResult(monitor_socket, &response),
-            "Error reading LauncherResponse");
-  CF_EXPECT_EQ((int)response, (int)LauncherResponse::kSuccess);
-  return {};
+
+  return CF_EXPECT(ReadResponse(monitor_socket));
 }
 
-Result<void> RunLauncherAction(
+Result<run_cvd::ExtendedLauncherResponse> RunLauncherAction(
     SharedFD monitor_socket,
     const run_cvd::ExtendedLauncherAction& extended_action,
     std::optional<int> timeout_seconds) {
@@ -190,11 +250,8 @@ Result<void> RunLauncherAction(
   if (timeout_seconds.has_value()) {
     CF_EXPECT(WaitForRead(monitor_socket, timeout_seconds.value()));
   }
-  LauncherResponse response;
-  CF_EXPECT(ReadExactBinaryResult(monitor_socket, &response),
-            "Error reading LauncherResponse");
-  CF_EXPECT_EQ((int)response, (int)LauncherResponse::kSuccess);
-  return {};
+
+  return CF_EXPECT(ReadResponse(monitor_socket));
 }
 
 }  // namespace cuttlefish
