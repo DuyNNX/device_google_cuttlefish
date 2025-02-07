@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "742218dc_0aff9e76",
+        "filename": "Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-07T17:53:48Z",
+      "side": 1,
+      "message": "As discussed offline. We will add the runtime flag in the long run and remove the ENABLE_JCARDSIM_RELEASE flag once the changes are stable.",
+      "parentUuid": "84b66264_a912a59d",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b176cc1_4e4f39cb",
         "filename": "common/libs/security/jcardsim_channel.h",
         "patchSetId": 7
@@ -929,6 +953,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d48a243_e8fc515d",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-07T17:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132f43f6_798dd4a5",
+      "range": {
+        "startLine": 857,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 6
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a4ea18_764d047f",
@@ -965,6 +1013,30 @@
       "writtenOn": "2025-01-22T23:33:06Z",
       "side": 1,
       "message": "This policy should be applied unconditionally.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "ae22a50ea669297275d4c9c685b86b4f4896a687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc30a9a0_62e6469e",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-07T17:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9558ee45_a7d33b2e",
       "range": {
         "startLine": 53,
         "startChar": 0,
