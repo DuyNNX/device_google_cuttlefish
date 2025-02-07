@@ -125,6 +125,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5da34d_51e70a08",
+        "filename": "host/commands/assemble_cvd/proto/launch_cvd.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-07T17:57:34Z",
+      "side": 1,
+      "message": "As discussed I implemented the new proto and marshall the values to/from strings currently.  The new proto should be extensible. Thanks!",
+      "parentUuid": "0252f2f4_a111d423",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "79d61e259a1ab107ed7bbdcd170d568e2be5f8d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f776d6fb_3a666d7c",

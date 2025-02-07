@@ -22,6 +22,30 @@
       },
       "revId": "c9c678cb10e777cd54de77e2473f4271c2039d4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8b5e20_10c131fc",
+        "filename": "host/libs/screen_connector/composition_manager.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-07T17:57:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "549a0d94_78d4a96a",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 18
+      },
+      "revId": "c9c678cb10e777cd54de77e2473f4271c2039d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
