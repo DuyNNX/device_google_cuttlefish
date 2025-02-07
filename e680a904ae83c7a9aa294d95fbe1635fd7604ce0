@@ -64,6 +64,30 @@
       },
       "revId": "e680a904ae83c7a9aa294d95fbe1635fd7604ce0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f20aa9f_61a06ac5",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-07T17:58:15Z",
+      "side": 1,
+      "message": "Removed multiple copyright headers.",
+      "parentUuid": "a3a87e67_a57c2294",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "e680a904ae83c7a9aa294d95fbe1635fd7604ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
