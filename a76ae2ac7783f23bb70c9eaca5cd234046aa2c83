@@ -16,6 +16,24 @@
       "message": "Hey - looks good, and matches other devices, though I am curious if this was done on purpose to save disk space in the cloud potentially???",
       "revId": "a76ae2ac7783f23bb70c9eaca5cd234046aa2c83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926cdcee_3b112c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2025-02-07T08:09:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure honestly. @adelva@google.com made the original change for the fstab configs in https://r.android.com/1842446 where `reserve_root` was used only for f2fs.\n\n@Alistair, do you see any issues with this change?",
+      "parentUuid": "ee32558c_49c07bb7",
+      "revId": "a76ae2ac7783f23bb70c9eaca5cd234046aa2c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
