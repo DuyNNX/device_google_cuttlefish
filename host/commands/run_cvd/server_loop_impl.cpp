@@ -38,6 +38,7 @@
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/inject.h"
 #include "host/libs/process_monitor/process_monitor.h"
+#include "run_cvd.pb.h"
 
 namespace cuttlefish {
 namespace run_cvd_impl {
@@ -232,9 +233,26 @@ void ServerLoopImpl::HandleActionWithNoData(const LauncherAction action,
       break;
     }
     case LauncherAction::kStatus: {
-      // TODO(schuffelen): Return more information on a side channel
-      auto response = LauncherResponse::kSuccess;
-      client->Write(&response, sizeof(response));
+      run_cvd::ExtendedLauncherResponse response;
+      run_cvd::HealthCheckResponse& health = *response.mutable_health_check();
+      switch (device_status_.load()) {
+        case DeviceStatus::kActive:
+          health.set_device_status(run_cvd::DEVICE_STATUS_ACTIVE);
+          break;
+        case DeviceStatus::kSuspended:
+          health.set_device_status(run_cvd::DEVICE_STATUS_SUSPENDED);
+          break;
+        default:
+          health.set_device_status(
+              run_cvd::DeviceStatus::DEVICE_STATUS_UNKNOWN);
+          break;
+      }
+
+      Result<void> write_res = WriteExtendedLauncherResponse(client, response);
+      if (!write_res.ok()) {
+        LOG(ERROR) << "Failed writing health response: "
+                   << write_res.error().FormatForEnv();
+      }
       break;
     }
     case LauncherAction::kPowerwash: {

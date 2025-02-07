@@ -26,6 +26,7 @@ message ExtendedLauncherAction {
     StopScreenRecording stop_screen_recording = 8;
     SnapshotTake snapshot_take = 9;
     ScreenshotDisplay screenshot_display = 10;
+    HealthCheckRequest health_check = 11;
   }
   string verbosity = 20;
 }
@@ -39,4 +40,26 @@ message SnapshotTake {
 message ScreenshotDisplay {
   int32 display_number = 1;
   string screenshot_path = 2;
+}
+message HealthCheckRequest {}
+
+message ExtendedLauncherResponse {
+  oneof responses {
+    GenericSuccessResponse success = 1;
+    GenericFailureResponse failure = 2;
+    HealthCheckResponse health_check = 3;
+  }
+}
+
+message GenericSuccessResponse {}
+message GenericFailureResponse {}
+
+enum DeviceStatus {
+  DEVICE_STATUS_UNKNOWN = 0;
+  DEVICE_STATUS_ACTIVE = 1;
+  DEVICE_STATUS_SUSPENDED = 2;
+}
+
+message HealthCheckResponse {
+  DeviceStatus device_status = 1;
 }
