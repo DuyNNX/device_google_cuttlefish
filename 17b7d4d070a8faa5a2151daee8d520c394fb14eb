@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1b576f_649bb161",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Passing now with all the fixes and current changes.",
+      "parentUuid": "8fb3effb_e74d6340",
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99d8a54a_a55147e5",
@@ -106,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4415d0e6_a24a2703",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040f1ee1_ca784e64",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8009814_3eb05d9a",
@@ -123,6 +165,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd41589_cafc52e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8009814_3eb05d9a",
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d9a041_072fa91f",
@@ -136,6 +196,30 @@
       "writtenOn": "2025-01-22T05:20:54Z",
       "side": 1,
       "message": "I thought we were going to do multiple volume groups:\n\n\n```suggestion\n                    \u003cvolumeGroups\u003e\n                        \u003cgroup name\u003d\"entertainment\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"music\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"navvol\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"nav_guidance\"/\u003e\n                                \u003ccontext context\u003d\"oem_traffic_anouncement\"/\u003e\n                                \u003ccontext context\u003d\"oem_ipa\"/\u003e\n                                \u003ccontext context\u003d\"third_party_alternate\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"sdsvol\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"voice_command\"/\u003e\n                                \u003ccontext context\u003d\"third_party_auxiliary\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"system\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"system\"/\u003e\n                                \u003ccontext context\u003d\"notification\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                        \u003cgroup name\u003d\"telringvol\" activationConfig\u003d\"activation_volume_on_boot_config\"\u003e\n                            \u003cdevice address\u003d\"BUS00_MEDIA_CARD_0_DEV_0\"\u003e\n                                \u003ccontext context\u003d\"voice_call\"/\u003e\n                                \u003ccontext context\u003d\"oem_xcall\"/\u003e\n                                \u003ccontext context\u003d\"third_party_alert\"/\u003e\n                                \u003ccontext context\u003d\"alarm\"/\u003e\n                                \u003ccontext context\u003d\"ring\"/\u003e\n                            \u003c/device\u003e\n                        \u003c/group\u003e\n                    \u003c/volumeGroups\u003e\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 37
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8b7c4b_c0f31c51",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Lets come back to this later. I did try it and it seems to work but the volume management is not quite consistent with multiple tracks active.",
+      "parentUuid": "69d9a041_072fa91f",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -169,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9718cc23_ebe8c75e",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf7dcd5_c320ba77",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b3bf3c_a87d3173",
@@ -182,6 +290,30 @@
       "writtenOn": "2025-01-21T21:59:55Z",
       "side": 1,
       "message": "Given that this is an example file, can you documentation to this file.\n\n`This is used to defined the configurable audio policy engine including;\naudio_policy_engine_product_strategies.xml - defined the grouping of audio attributes and volume group assignment for each...\n...etc`",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec9077c_3c35292c",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b3bf3c_a87d3173",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -215,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b146cc13_6805b6fa",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed03aaf_e0f3cb27",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e06201b_21c3b481",
@@ -228,6 +384,30 @@
       "writtenOn": "2025-01-21T21:59:55Z",
       "side": 1,
       "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cb58c8_97dc504e",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_volumes.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e06201b_21c3b481",
       "range": {
         "startLine": 2,
         "startChar": 19,
@@ -261,6 +441,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbfa7b4_eb566653",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_input_source.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6651dc_fdb14ee7",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1b3bec3_864c1e22",
@@ -274,6 +478,30 @@
       "writtenOn": "2025-02-05T18:59:25Z",
       "side": 1,
       "message": "Same here, BT SCO not supported.",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa438d5_154abf17",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_input_source.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1b3bec3_864c1e22",
       "range": {
         "startLine": 201,
         "startChar": 3,
@@ -307,6 +535,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b248235d_26b38cb1",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_input_source.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58de3b7b_daed280d",
+      "range": {
+        "startLine": 341,
+        "startChar": 34,
+        "endLine": 341,
+        "endChar": 55
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff1e0ee_8dfa87ce",
@@ -320,6 +572,30 @@
       "writtenOn": "2025-01-21T21:59:55Z",
       "side": 1,
       "message": "Improvement: you include BT devices, we could add a configuration for BT a2dp or BLE if you are OK with that.",
+      "range": {
+        "startLine": 132,
+        "startChar": 9,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e93ca9_f88f5258",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Lets come back to this later on the same bug, assuming we can use BT devices in emulator we should probably use it.",
+      "parentUuid": "0ff1e0ee_8dfa87ce",
       "range": {
         "startLine": 132,
         "startChar": 9,
@@ -353,6 +629,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592920ff_51c2219a",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1063d08_e6f3da18",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a4a824_d504986f",
@@ -366,6 +666,30 @@
       "writtenOn": "2025-02-05T00:13:23Z",
       "side": 1,
       "message": "`24000` must be removed, it is not supported by CVD.",
+      "range": {
+        "startLine": 37,
+        "startChar": 94,
+        "endLine": 37,
+        "endChar": 99
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191e48df_0364a5a6",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a4a824_d504986f",
       "range": {
         "startLine": 37,
         "startChar": 94,
@@ -399,6 +723,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1c40d2_2786abca",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f455c94_53e570e8",
+      "range": {
+        "startLine": 56,
+        "startChar": 77,
+        "endLine": 56,
+        "endChar": 94
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1278e781_f02f7e48",
@@ -412,6 +760,30 @@
       "writtenOn": "2025-01-21T21:59:55Z",
       "side": 1,
       "message": "This should not be neede if it is already included in car audio configuration xml file. Did you ran into issue using this if so?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "17b7d4d070a8faa5a2151daee8d520c394fb14eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7f228f_8624ef2f",
+        "filename": "shared/auto/rro_overlay/CarServiceOverlay/res/values/config.xml",
+        "patchSetId": 20
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-07T23:14:15Z",
+      "side": 1,
+      "message": "We can take care of this internally after.",
+      "parentUuid": "1278e781_f02f7e48",
       "range": {
         "startLine": 26,
         "startChar": 0,
