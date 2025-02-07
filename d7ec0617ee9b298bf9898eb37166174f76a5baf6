@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c98de18_09dc31e1",
+        "filename": "host/frontend/webrtc/sensors_simulator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-07T02:21:42Z",
+      "side": 1,
+      "message": "nit: can this use a `std::stringstream` to build up the string?",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e95edac8_8f79d8fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "#include \u003csstream\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  std::stringstream sensors_msg;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "      sensors_msg \u003c\u003c std::to_string(v(0)) \u003c\u003c sensors::INNER_DELIM\n                  \u003c\u003c std::to_string(v(1)) \u003c\u003c sensors::INNER_DELIM\n                  \u003c\u003c std::to_string(v(2)) \u003c\u003c sensors::OUTER_DELIM;\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_simulator.cpp",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "  return sensors_msg.str();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d7ec0617ee9b298bf9898eb37166174f76a5baf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
