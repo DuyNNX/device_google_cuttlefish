@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb84dac6_7de365ac",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-07T19:18:54Z",
+      "side": 1,
+      "message": "`\u003e\u003d`. A return of `0` matches the following error message better than this one.",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95ad3392_46f875d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/command_util/util.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "    CF_EXPECTF(n \u003e\u003d 0, \"Write error: {}\", monitor_socket-\u003eStrError());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d6b8b10b63b19f7c8911c26d3a1854b73e50dc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
