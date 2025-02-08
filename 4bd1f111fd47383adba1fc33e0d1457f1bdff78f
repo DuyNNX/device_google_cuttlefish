@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc6d4a4_5dc81a95",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-08T01:54:12Z",
+      "side": 1,
+      "message": "Rather than `LOG(DEBUG) \u003c\u003c \"(Warning)...` should this be `LOG(WARNING) \u003c\u003c \"...`?",
+      "range": {
+        "startLine": 775,
+        "startChar": 4,
+        "endLine": 775,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cacb862e_3c8c7c87",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 775,
+                "startChar": 0,
+                "endLine": 776,
+                "endChar": 0
+              },
+              "replacement": "    LOG(WARNING) \u003c\u003c \"Ignoring error result from ParseFromString \"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4bd1f111fd47383adba1fc33e0d1457f1bdff78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
