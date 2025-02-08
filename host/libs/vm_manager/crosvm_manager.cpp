@@ -593,31 +593,14 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
   }
 
   if (instance.enable_webrtc()) {
-    bool is_chromeos = instance.guest_os() ==
-                       CuttlefishConfig::InstanceSpecific::GuestOs::ChromeOs;
-    auto touch_type_parameter =
-        is_chromeos ? "single-touch" : "multi-touch";
-
     auto display_configs = instance.display_configs();
     CF_EXPECT(display_configs.size() >= 1);
 
-    int touch_idx = 0;
-    for (auto& display_config : display_configs) {
-      crosvm_cmd.Cmd().AddParameter(
-          "--input=", touch_type_parameter, "[path=",
-          instance.touch_socket_path(touch_idx++),
-          ",width=", display_config.width,
-          ",height=", display_config.height, "]");
-    }
-    auto touchpad_configs = instance.touchpad_configs();
-    for (int i = 0; i < touchpad_configs.size(); ++i) {
-      auto touchpad_config = touchpad_configs[i];
-      crosvm_cmd.Cmd().AddParameter(
-          "--input=", touch_type_parameter, "[path=",
-          instance.touch_socket_path(touch_idx++),
-          ",width=", touchpad_config.width,
-          ",height=", touchpad_config.height,
-          ",name=", kTouchpadDefaultPrefix, i, "]");
+    const int display_cnt = instance.display_configs().size();
+    const int touchpad_cnt = instance.touchpad_configs().size();
+    const int total_touch_cnt = display_cnt + touchpad_cnt;
+    for (int touch_idx = 0; touch_idx < total_touch_cnt; ++touch_idx) {
+      crosvm_cmd.AddVhostUser("input", instance.touch_socket_path(touch_idx), 256);
     }
     if (instance.enable_mouse()) {
       crosvm_cmd.AddVhostUser("input", instance.mouse_socket_path(), 256);
