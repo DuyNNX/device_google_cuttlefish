@@ -22,6 +22,8 @@
 #include <memory>
 #include <vector>
 
+#include "common/libs/utils/cf_endian.h"
+
 namespace cuttlefish {
 
 class EventBuffer {
@@ -40,9 +42,9 @@ class EventBuffer {
 
  private:
   struct virtio_input_event {
-    uint16_t type;
-    uint16_t code;
-    int32_t value;
+    Le16 type;
+    Le16 code;
+    Le32 value;
   };
 
   std::vector<virtio_input_event> buffer_;
