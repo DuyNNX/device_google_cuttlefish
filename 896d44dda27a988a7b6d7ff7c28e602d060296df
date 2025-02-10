@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d271b130_bfdb2ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2025-02-10T06:14:19Z",
+      "side": 1,
+      "message": "@oarbildo@google.com aosp/3428123 is assigning a vendor-defined domain missing coredomain to a system_ext binary. We can\u0027t use `hal_drm_widevine` for both system and vendor binaries. Please add a new label to `shared/sepolicy/system_ext/private` for `system_ext/bin/hw/android.hardware.drm-service.widevine.system`, rather than reusing `hal_drm_widevine`.",
+      "revId": "896d44dda27a988a7b6d7ff7c28e602d060296df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
