@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b52191_956371dc",
+        "filename": "tests/ril/src/com/android/cuttlefish/ril/tests/RilE2eTests.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1542950
+      },
+      "writtenOn": "2025-02-10T21:56:56Z",
+      "side": 1,
+      "message": "can we specifically call out either LTE or HSPA instead of just not unknown",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "10e1bacfb60db37f346eff9c13953efcc4b30374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
