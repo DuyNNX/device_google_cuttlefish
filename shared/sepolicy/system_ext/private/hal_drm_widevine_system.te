@@ -1,0 +1,13 @@
+# sepolicy for DRM widevine
+type hal_drm_widevine_system, domain, coredomain;
+type hal_drm_widevine_system_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(hal_drm_widevine_system)
+
+# TODO: Still missing permissions similar to the one provided by next line
+#hal_server_domain(hal_drm_widevine_system, hal_drm)
+
+allow hal_drm_widevine_system self:vsock_socket { read write };
+
+#L1
+allow hal_drm_widevine_system dmabuf_system_heap_device:chr_file r_file_perms;
+
