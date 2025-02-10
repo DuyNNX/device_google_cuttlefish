@@ -50,6 +50,23 @@
       "message": "Test is passing locally, running to verify the test again.",
       "revId": "63a5408d633f69c68f34c8ec166858d068cad250",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc448c6_bded1943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-10T20:38:54Z",
+      "side": 1,
+      "message": "The error seems to be \"Failed to push file\" which had occur before for `CtsCarTestCases`. Let\u0027s retry again.",
+      "revId": "63a5408d633f69c68f34c8ec166858d068cad250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
