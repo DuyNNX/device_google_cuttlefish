@@ -40,6 +40,30 @@
       ],
       "revId": "4bd1f111fd47383adba1fc33e0d1457f1bdff78f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5e3c17_e148ed7c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 2011985
+      },
+      "writtenOn": "2025-02-10T20:43:57Z",
+      "side": 1,
+      "message": "With the fix inplace I was able to remove completely.",
+      "parentUuid": "5bc6d4a4_5dc81a95",
+      "range": {
+        "startLine": 775,
+        "startChar": 4,
+        "endLine": 775,
+        "endChar": 28
+      },
+      "revId": "4bd1f111fd47383adba1fc33e0d1457f1bdff78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
