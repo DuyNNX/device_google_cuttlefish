@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35af1e93_58215398",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-10T22:44:37Z",
+      "side": 1,
+      "message": "Please use the same icon originally proposed in the doc (the one with the plus sign inside a display) or include the \"add display\" text in the button. The plus sign on its own is not clear enough to indicate it refers to displays.",
+      "range": {
+        "startLine": 65,
+        "startChar": 91,
+        "endLine": 65,
+        "endChar": 94
+      },
+      "revId": "f1423566b2d1bfd86df8c306548c1d0ea2be90bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
