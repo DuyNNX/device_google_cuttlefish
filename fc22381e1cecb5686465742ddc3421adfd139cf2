@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b09f6d_e8107350",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T23:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c66a5c_f93f50f1",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4728449_442a7dab",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0153708_02f09f7f",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T23:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50e9305_ec0752f1",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38cf69bc_e5d65120",
@@ -66,6 +102,24 @@
       "writtenOn": "2025-02-11T02:11:34Z",
       "side": 1,
       "message": "NIT:\n\nWhat about a separate `CreateLogTeeErrorOnly` (or whatever name) instead of making the public API configurable?  Then we use your existing implementation for implementing both versions with fixed output.\n\nAt most in the future we add a third `kStdOut` only version, since you would not use `log_tee` without an output channel and `kStdIn` does not seem a useful option to me.  This seems simple enough and lacking enough options to bother with an extra parameter that could potentially introduce incorrect/odd behavior if used incorrectly.",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d163aa9_6b408d9f",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T23:43:59Z",
+      "side": 1,
+      "message": "Partially followed your suggestion.\n\nRenamed `CreateLogTee` as `CreateFullLogTee` and added comments to make what it does more clear.\nKept the `CreateLogTee` with the extra parameter but made it so it can accept only one channel and added a check for `kStdIn` in the implementation.",
+      "parentUuid": "38cf69bc_e5d65120",
       "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
