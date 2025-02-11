@@ -380,6 +380,24 @@
       "parentUuid": "da78170e_40cdeddc",
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e046609_b1b21487",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-11T01:42:17Z",
+      "side": 1,
+      "message": "Based on offline discussion, handled this in the following CL: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3481530",
+      "parentUuid": "6e13f676_077438b2",
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
