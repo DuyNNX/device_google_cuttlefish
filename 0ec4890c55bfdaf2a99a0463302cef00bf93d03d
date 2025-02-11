@@ -16,6 +16,24 @@
       "message": "-mem-path is legacy option, use -object memory-backend-file and -machine memory-backend\u003d. maybe we should use prealloc\u003don as well for performance reasons.",
       "revId": "0ec4890c55bfdaf2a99a0463302cef00bf93d03d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e596c2_9c95eeb9",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T23:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a255e054_76caf5f7",
+      "revId": "0ec4890c55bfdaf2a99a0463302cef00bf93d03d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
