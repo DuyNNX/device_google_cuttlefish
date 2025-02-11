@@ -1,0 +1,224 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3b0e8f_5d664695",
+        "filename": "host/frontend/webrtc/audio_handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "Don\u0027t make this a reference, just a plain old vector and use `std::move` both in the constructor implementation when initializing the member variable and when calling the constructor. Something like:\n```\n//audio_handler.h\nclass AudioHandler {\n...\nAudioHandler(..., std::vector\u003c...\u003e audio_sinks, ...);\n...\n};\n\n//audio_handler.cpp\nAudioHandler::AudioHandler(...) \n    : ...,\n    audio_sinks_(std::move(audio_sinks)), ... {\n    \n// main.cpp\nstd::make_shared\u003cAudioHandler\u003e(std::move(audio_server),\n                                                   std::move(audio_streams), audio_source);\n```\n\nThat ensures no copies are ever made.",
+      "range": {
+        "startLine": 57,
+        "startChar": 63,
+        "endLine": 57,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "37f04161_0e7fad4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/audio_handler.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "      std::vector\u003cstd::shared_ptr\u003cwebrtc_streaming::AudioSink\u003e\u003e audio_sinks,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9c70bc_f28fbcdf",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "Delete this.\n\nYou can leave a comment saying audio elements will be inserted here dynamically, but it goes at the end of the section since you\u0027re using `appendChild`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d825026b_f8fd2e2d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "There is only one audio playback control, so this should be created only once. The best place seems to be in the function calling this one and passing it as parameter to this one.\n\n`#onAudioPlaybackToggle` doesn\u0027t need the `stream_id`. It can find all audio elements with class `device-audio` and apply the corresponding action to each of them.",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 48
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89d0d24_b4bdaf2c",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "Where is this variable defined?",
+      "range": {
+        "startLine": 191,
+        "startChar": 60,
+        "endLine": 191,
+        "endChar": 61
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce02cf7_e348e92b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "nit: There is a typo in the original comment, it should be \"shows\".",
+      "range": {
+        "startLine": 193,
+        "startChar": 28,
+        "endLine": 193,
+        "endChar": 32
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9ecee2_d163c098",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "nit: rewrite as\n```\nif (!deviceAudio) {\n    throw ...\n}\n```",
+      "range": {
+        "startLine": 371,
+        "startChar": 12,
+        "endLine": 371,
+        "endChar": 30
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb088867_40e5d750",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "nit: The message is not entirely accurate, maybe something like \"Element with id device-${stream_id} not found\".",
+      "range": {
+        "startLine": 375,
+        "startChar": 29,
+        "endLine": 375,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3350b5ac_0cb210b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": "              console.error(`Element with ID device-${stream_id} not found.`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc06315_3a132124",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T21:40:54Z",
+      "side": 1,
+      "message": "This can be deleted since it has `display: none;` anyways. I think it was a leftover from when the audio element was visible.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
