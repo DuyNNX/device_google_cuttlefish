@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0721e8c_1d40d0a6",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-11T18:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd008bc_976b84e7",
+      "range": {
+        "startLine": 443,
+        "startChar": 8,
+        "endLine": 443,
+        "endChar": 59
+      },
+      "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3f4c61_0bae8b8b",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-02-11T01:52:32Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Clang-format: File does not match formatted result:\n\nAnalyzer Description: Checks that files are correctly formatted using clang-format\nOwner: rtatiefo@google.com\n\nFile does not match formatted result:\n```\n333c333,334\n\u003c   streamer-\u003eSetHardwareSpec(\"RAM\", std::to_string(instance.memory_mb()) + \" mb\");\n---\n\u003e   streamer-\u003eSetHardwareSpec(\"RAM\",\n\u003e                             std::to_string(instance.memory_mb()) + \" mb\");\n\n```",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad4ae0c_6bc34a71",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-11T18:31:16Z",
+      "side": 1,
+      "message": "The warning is no the code what I changed.",
+      "parentUuid": "5e3f4c61_0bae8b8b",
       "range": {
         "startLine": 0,
         "startChar": 0,
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa26907_06baa67e",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-11T18:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3104fa8b_c15f307f",
+      "range": {
+        "startLine": 360,
+        "startChar": 5,
+        "endLine": 360,
+        "endChar": 61
+      },
       "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
