@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42b1844_c3c9fbdd",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-02-11T18:56:40Z",
+      "side": 1,
+      "message": "Should we inject a error here if a non-covered case comes in? Not sure how this errors out as is. Unless this is a compile time check given the const return type?",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d8a8d1a_e5f4a622",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/libs/config/cuttlefish_config.h",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 469,
+                "endChar": 0
+              },
+              "replacement": "        default:\n          // This should never happen, but if it does, return an error.\n          return Result\u003cGuestOs\u003e::Error(\"Unknown boot flow\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "626bb32e662dc8be41df83131c33e79af2e4d6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
