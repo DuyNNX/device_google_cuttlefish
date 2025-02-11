@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55c66a5c_f93f50f1",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-11T02:16:06Z",
+      "side": 1,
+      "message": "NIT: `#include \u003cstring\u003e` and `#include \"common/libs/utils/result.h\"`",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4728449_442a7dab",
         "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2025-02-11T02:11:34Z",
       "side": 1,
       "message": "NIT:\n\n```\n#include \u003cstring\u003e\n```",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50e9305_ec0752f1",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-11T02:16:06Z",
+      "side": 1,
+      "message": "and\n```\n#include \"common/libs/utils/result.h\"\n```",
+      "parentUuid": "b4728449_442a7dab",
       "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
