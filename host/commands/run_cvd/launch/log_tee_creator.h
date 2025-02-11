@@ -15,6 +15,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include <fruit/fruit.h>
 
 #include "common/libs/utils/subprocess.h"
@@ -26,7 +28,11 @@ class LogTeeCreator {
  public:
   INJECT(LogTeeCreator(const CuttlefishConfig::InstanceSpecific& instance));
 
-  Result<Command> CreateLogTee(Command& cmd, const std::string& process_name);
+  Result<Command> CreateLogTee(
+      Command& cmd, const std::string& process_name,
+      const std::vector<Subprocess::StdIOChannel>& log_channels = {
+          Subprocess::StdIOChannel::kStdOut,
+          Subprocess::StdIOChannel::kStdErr});
 
  private:
   const CuttlefishConfig::InstanceSpecific& instance_;

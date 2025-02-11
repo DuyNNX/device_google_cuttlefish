@@ -15,19 +15,25 @@
 
 #include "host/commands/run_cvd/launch/log_tee_creator.h"
 
+#include <vector>
+
+#include "common/libs/utils/subprocess.h"
+
 namespace cuttlefish {
 
 LogTeeCreator::LogTeeCreator(const CuttlefishConfig::InstanceSpecific& instance)
     : instance_(instance) {}
 
-Result<Command> LogTeeCreator::CreateLogTee(Command& cmd,
-                                            const std::string& process_name) {
+Result<Command> LogTeeCreator::CreateLogTee(
+    Command& cmd, const std::string& process_name,
+    const std::vector<Subprocess::StdIOChannel>& log_channels) {
   auto name_with_ext = process_name + "_logs.fifo";
   auto logs_path = instance_.PerInstanceInternalPath(name_with_ext.c_str());
   auto logs = CF_EXPECT(SharedFD::Fifo(logs_path, 0666));
 
-  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, logs);
-  cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, logs);
+  for (const auto& channel : log_channels) {
+    cmd.RedirectStdIO(channel, logs);
+  }
 
   return Command(HostBinaryPath("log_tee"))
       .AddParameter("--process_name=", process_name)
