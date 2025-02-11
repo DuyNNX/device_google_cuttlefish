@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cb61e6_ab1f7c35",
+        "filename": "host/commands/run_cvd/launch/vhost_input_devices.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2025-02-11T19:46:11Z",
+      "side": 1,
+      "message": "Use a struct for index, with and height parameters.",
+      "range": {
+        "startLine": 88,
+        "startChar": 60,
+        "endLine": 89,
+        "endChar": 48
+      },
+      "revId": "0fb20e0c48d4d169fd965ec8e5748ec49de953c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9370bc6a_4c180cf8",
+        "filename": "host/commands/run_cvd/launch/vhost_input_devices.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2025-02-11T19:46:11Z",
+      "side": 1,
+      "message": "Evaluate wether using a replacement map and iterate through each pair is easier to read.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb8ee0fd_429f0628",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/vhost_input_devices.cpp",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmap\u003e\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/vhost_input_devices.cpp",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "  std::map\u003cstd::string, std::string\u003e replacements \u003d {\n      {\"%INDEX%\", std::to_string(index)},\n      {\"%WIDTH%\", std::to_string(width)},\n      {\"%HEIGHT%\", std::to_string(height)},\n  };\n  return android::base::StringPrintf(spec_template.c_str(), replacements);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0fb20e0c48d4d169fd965ec8e5748ec49de953c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
