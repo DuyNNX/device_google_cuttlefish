@@ -69,6 +69,30 @@
       },
       "revId": "cdf877d476cdb824c15b40292a0a0a21201e3064",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8776226_2abe5b1b",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-02-11T06:20:35Z",
+      "side": 1,
+      "message": "Trusty VMs can be disabled, enabled or enabled_placeholder_trusted_hal\nand yes we\u0027ll remove placeholder_trusted_hal for actual devices and maybe at some point for Cuttlefish (for this we need to enable vsock port forwarding in CF).",
+      "parentUuid": "94c8e80b_486db01d",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 0
+      },
+      "revId": "cdf877d476cdb824c15b40292a0a0a21201e3064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
