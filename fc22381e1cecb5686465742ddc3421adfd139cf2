@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4728449_442a7dab",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-11T02:11:34Z",
+      "side": 1,
+      "message": "NIT:\n\n```\n#include \u003cstring\u003e\n```",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cf69bc_e5d65120",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-11T02:11:34Z",
+      "side": 1,
+      "message": "NIT:\n\nWhat about a separate `CreateLogTeeErrorOnly` (or whatever name) instead of making the public API configurable?  Then we use your existing implementation for implementing both versions with fixed output.\n\nAt most in the future we add a third `kStdOut` only version, since you would not use `log_tee` without an output channel and `kStdIn` does not seem a useful option to me.  This seems simple enough and lacking enough options to bother with an extra parameter that could potentially introduce incorrect/odd behavior if used incorrectly.",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
