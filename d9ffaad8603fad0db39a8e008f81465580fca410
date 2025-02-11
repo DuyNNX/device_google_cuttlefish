@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd008bc_976b84e7",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-11T01:52:32Z",
+      "side": 1,
+      "message": "Should we mention here that mixing is done at the client side?",
+      "range": {
+        "startLine": 443,
+        "startChar": 8,
+        "endLine": 443,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51940f96_cb49d2e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/audio_handler.cpp",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 443,
+                "endChar": 0
+              },
+              "replacement": "        // Audio mixing is done on the client side, so we can just pass the\n        // buffer to the sink as is.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3f4c61_0bae8b8b",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-11T01:52:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Clang-format: File does not match formatted result:\n\nAnalyzer Description: Checks that files are correctly formatted using clang-format\nOwner: rtatiefo@google.com\n\nFile does not match formatted result:\n```\n333c333,334\n\u003c   streamer-\u003eSetHardwareSpec(\"RAM\", std::to_string(instance.memory_mb()) + \" mb\");\n---\n\u003e   streamer-\u003eSetHardwareSpec(\"RAM\",\n\u003e                             std::to_string(instance.memory_mb()) + \" mb\");\n\n```",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3104fa8b_c15f307f",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-11T01:52:32Z",
+      "side": 1,
+      "message": "Needed?",
+      "range": {
+        "startLine": 360,
+        "startChar": 5,
+        "endLine": 360,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "349d52e3_5b2cc5bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/main.cpp",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 361,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d9ffaad8603fad0db39a8e008f81465580fca410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
