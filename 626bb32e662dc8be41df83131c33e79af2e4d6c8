@@ -40,6 +40,30 @@
       ],
       "revId": "626bb32e662dc8be41df83131c33e79af2e4d6c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5beadc9c_72871153",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-11T19:48:42Z",
+      "side": 1,
+      "message": "It\u0027s a compile time check. We want the build to fail if someone adds/removes something from BootFlow and doesn\u0027t update this function.",
+      "parentUuid": "d42b1844_c3c9fbdd",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 25
+      },
+      "revId": "626bb32e662dc8be41df83131c33e79af2e4d6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
