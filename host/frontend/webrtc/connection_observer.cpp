@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "json/value.h"
 #define LOG_TAG "ConnectionObserver"
 
 #include "host/frontend/webrtc/connection_observer.h"
@@ -226,7 +227,8 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
 
   void OnSensorsChannelOpen(std::function<bool(const uint8_t *, size_t)>
                                 sensors_message_sender) override {
-    sensors_subscription_id = sensors_handler_->Subscribe(sensors_message_sender);
+    sensors_subscription_id =
+        sensors_handler_->Subscribe(sensors_message_sender);
     LOG(VERBOSE) << "Sensors channel open";
   }
 
@@ -239,7 +241,8 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
     std::vector<std::string> xyz = android::base::Split(msgstr, " ");
 
     if (xyz.size() != 3) {
-      LOG(WARNING) << "Invalid rotation angles: Expected 3, received " << xyz.size();
+      LOG(WARNING) << "Invalid rotation angles: Expected 3, received "
+                   << xyz.size();
       return;
     }
 
@@ -373,6 +376,29 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
 
     int const instance_num = cuttlefish::GetInstance();
     CF_EXPECT(crosvm_display_conroller.Add(instance_num, {display_config}));
+
+    return {};
+  }
+
+  void OnDisplayRemoveMsg(const Json::Value &msg) override {
+    auto result = HandleDisplayRemoveMessage(msg);
+    if (!result.ok()) {
+      LOG(ERROR) << result.error().FormatForEnv();
+    }
+  }
+
+  Result<void> HandleDisplayRemoveMessage(const Json::Value &msg) {
+    static constexpr const char kDisplayId[] = "display_id";
+
+    CF_EXPECT(webrtc_streaming::ValidateJsonObject(
+        msg, "", {{kDisplayId, Json::ValueType::stringValue}}));
+    auto display_id = msg[kDisplayId].asString();
+
+    auto crosvm_display_conroller =
+        CF_EXPECT(vm_manager::GetCrosvmDisplayController());
+
+    int const instance_num = cuttlefish::GetInstance();
+    CF_EXPECT(crosvm_display_conroller.Remove(instance_num, {display_id}));
 
     return {};
   }
