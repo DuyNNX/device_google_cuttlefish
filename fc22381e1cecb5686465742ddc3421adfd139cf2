@@ -122,6 +122,24 @@
       "parentUuid": "38cf69bc_e5d65120",
       "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f39e23_31d7ea0d",
+        "filename": "host/commands/run_cvd/launch/log_tee_creator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-12T00:09:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0d163aa9_6b408d9f",
+      "revId": "fc22381e1cecb5686465742ddc3421adfd139cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
