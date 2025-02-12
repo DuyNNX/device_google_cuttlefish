@@ -291,6 +291,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70766c44_9313c217",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3936594d_92ae34d1",
+      "range": {
+        "startLine": 270,
+        "startChar": 70,
+        "endLine": 270,
+        "endChar": 72
+      },
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad164b4_bbba8a9d",
@@ -396,6 +420,24 @@
       "side": 1,
       "message": "Based on offline discussion, handled this in the following CL: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3481530",
       "parentUuid": "6e13f676_077438b2",
+      "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1f2712_54f75707",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e046609_b1b21487",
       "revId": "d2018ec9676265cd3dd01071f615c8812cf11355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
