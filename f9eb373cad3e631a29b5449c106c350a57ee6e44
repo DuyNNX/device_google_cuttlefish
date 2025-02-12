@@ -16,6 +16,70 @@
       "message": "The CL focuses on implementing a new feature.\nFor its UX improvment, I\u0027ll create other CLs.",
       "revId": "f9eb373cad3e631a29b5449c106c350a57ee6e44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1039a71_33bd3f7f",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-12T19:36:53Z",
+      "side": 1,
+      "message": "nit: Use an icon with a trash can.",
+      "range": {
+        "startLine": 306,
+        "startChar": 95,
+        "endLine": 306,
+        "endChar": 100
+      },
+      "revId": "f9eb373cad3e631a29b5449c106c350a57ee6e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491f89ce_8ab57820",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-12T19:36:53Z",
+      "side": 1,
+      "message": "nit: line is too long",
+      "range": {
+        "startLine": 921,
+        "startChar": 100,
+        "endLine": 921,
+        "endChar": 103
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "851e2500_4fadf82c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/html_client/js/app.js",
+              "range": {
+                "startLine": 921,
+                "startChar": 0,
+                "endLine": 922,
+                "endChar": 0
+              },
+              "replacement": "        let deviceDisplayRemoveButton \u003d\n            displayFragment.querySelector(\u0027.device-display-remove-button\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9eb373cad3e631a29b5449c106c350a57ee6e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
