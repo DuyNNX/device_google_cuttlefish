@@ -56,6 +56,7 @@ class DataChannelHandler : public webrtc::DataChannelObserver {
   std::function<bool(const Json::Value &)> GetJSONSender() {
     return [this](const Json::Value &msg) { return Send(msg); };
   }
+
  private:
   bool first_msg_received_ = false;
 };
@@ -215,6 +216,9 @@ class ControlChannelHandler : public DataChannelHandler {
       return {};
     } else if (command == "add-display") {
       observer()->OnDisplayAddMsg(evt);
+      return {};
+    } else if (command == "remove-display") {
+      observer()->OnDisplayRemoveMsg(evt);
       return {};
     }
 
