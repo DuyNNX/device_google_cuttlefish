@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34821f09_87ada84a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-12T00:20:37Z",
+      "side": 1,
+      "message": "Can we add a constant for 256?  From our discussion, this value was chosen to match a value in `crosvm` that was chosen because it was good enough.  Ideally we could make it clear the value is arbitrary and not specifically meaningful if it needs to change later.",
+      "revId": "3ec1882b872d113d1239d3c9615b4b27dde1ae58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
