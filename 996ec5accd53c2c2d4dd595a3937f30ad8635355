@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb9edbf_68ffa6aa",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 0,
+      "message": "Can you please share more? I think we want this to be cleared up for powerwash and other common cases.",
+      "revId": "996ec5accd53c2c2d4dd595a3937f30ad8635355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3074f685_1673d0c2",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 0,
+      "message": "Let\u0027s use sensors namespace here similarly to `SensorsChannel`. Please also do the same thing for other non-webrtc sensors-related files in this CL.",
+      "revId": "996ec5accd53c2c2d4dd595a3937f30ad8635355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

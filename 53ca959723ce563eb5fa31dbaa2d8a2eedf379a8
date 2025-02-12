@@ -16,6 +16,533 @@
       "message": "Hi reviewers, do you have any comments about this patch?",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8830c1c5_f8bc6f8c",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "What do you think about making it more specific to the sensors? Instead of low-level `Send`/`Receive`, clients (`webrtc` in our case) may use it like this:\n\n```\nauto response \u003d CF_EXPECT(sensors_channel-\u003eUpdateMotion(mask, x, y, z));\n...\nauto response \u003d CF_EXPECT(sensors_channel-\u003eGetMotion(mask));\n...\n```\n\nFollowing this approach, low level `Send`/`Receive` can be removed from here and be static functions inside cpp file.",
+      "fixSuggestions": [
+        {
+          "fixId": "8ec6a0f1_aee138f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "#include \u003ccstdint\u003e\n#include \u003cvector\u003e\n\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "inline constexpr uint32_t kAccelerationId \u003d 0;\ninline constexpr uint32_t kGyroscopeId \u003d 1;\ninline constexpr uint32_t kMagneticId \u003d 2;\ninline constexpr uint32_t kUncalibMagneticId \u003d 9;\ninline constexpr uint32_t kUncalibGyroscopeId \u003d 10;\ninline constexpr uint32_t kUncalibAccelerationId \u003d 17;\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "inline constexpr uint32_t kRotationVecId \u003d 31;\ninline constexpr uint32_t kMaxSensorId \u003d 31;\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "using SensorsMask \u003d uint32_t;\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "struct SensorEvent {\n  uint32_t sensor_id;\n  int64_t timestamp_ns;\n  std::vector\u003cfloat\u003e values;\n};\n\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  int Send(const SensorEvent\u0026 event);\n  int Receive(SensorEvent* event);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749fa0de_2ab8670b",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "Let\u0027s use `Result\u003c\u003e`, `CF_EXPECT` here, so we can handle erros carefully on the caller side.",
+      "fixSuggestions": [
+        {
+          "fixId": "ff216c88_b6863c74",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "#include \"common/libs/base/result.h\"\n"
+            },
+            {
+              "path": "common/libs/sensors/sensors.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  Result\u003cint\u003e Send(const void* msg, int size);\n  Result\u003cint\u003e Receive(void* msg, int max_size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0f0856_16ff1106",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "We can get rid of boilerplate here by using [AutoCmd](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/auto_cmd.h;l\u003d117). Please refer to `secure_env` as an example. This is how to [define](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/secure_env.cpp;l\u003d32), and then how to [install](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/main.cc;l\u003d173).",
+      "fixSuggestions": [
+        {
+          "fixId": "6d32934a_01a51d4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "#include \"host/commands/run_cvd/launch/auto_cmd.h\"\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "class SensorsSimulator : public AutoCmd {\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "      : AutoCmd(\"SensorsSimulator\", {\u0026sensors_socket_pair_}),\n        instance_(instance) {}\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  Result\u003cstd::vector\u003cMonitorCommand\u003e\u003e ResultCommands() override {\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "                          sensors_socket_pair_.GetWebrtcConnector())\n            .AddParameter(\"--sensors_simulator_binary\u003d\",\n                          SensorsSimulatorBinary());\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "      .addMultibinding\u003cAutoCmd, SensorsSimulator\u003e()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79858cc5_6195febd",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "We can get rid of this SetupFeature boilerplate by using [AutoSetup](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/feature.h;l\u003d237). Please refer to [snapshot_control_files.h](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/run_cvd/launch/snapshot_control_files.h). We should probably just follow the same `struct` approach to keep it simple.",
+      "fixSuggestions": [
+        {
+          "fixId": "ca7163e3_d6c90679",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.h",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "class SensorsSocketPairCreator : public AutoSetup {\n"
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/run_cvd/launch/sensors_simulator.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  Result\u003cvoid\u003e Setup() override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a6feb9_891c822c",
+        "filename": "host/frontend/webrtc/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "We should be able to remove this now, correct?",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93207ea_2b71e9e5",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "What do you think about using `std::shared_ptr\u003cSensorsHandler\u003e` here, similar to `LightsObserver` above? Maybe something like this?\n\n```c\nauto sensors_handler \u003d std::make_shared\u003cwebrtc_streaming::SensorsHandler\u003e(sensors_fd);\n...\n```\n\nThis way, we avoid using a raw pointer in `CfConnectionObserverFactory` and ensure `sensors_handler_` is always valid.",
+      "fixSuggestions": [
+        {
+          "fixId": "72ec2095_652bba21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/main.cpp",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "  auto sensors_handler \u003d std::make_shared\u003cwebrtc_streaming::SensorsHandler\u003e(sensors_fd);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/main.cpp",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "      confui_virtual_input, \u0026kernel_logs_event_handler, sensors_handler,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820ff36d_183d4a6f",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "`new` is a low level approach to allocate an object on heap, it requires us to call `delete` (usually in destructor) to avoid memory leak. Usually in C++ (including Cuttlefish) we try to avoid that since it\u0027s very complicated to properly handle in some cases.\n\nFor simple cases we should try to keep objects on stack as much as we can. For more complicated ownership, we should use [smart pointers](https://google.github.io/styleguide/cppguide.html#Ownership_and_Smart_Pointers).\n\nIn this particular case we can make `sensors::SensorsChannel sensors_channel_;` a private field of the `SensorsHandler`. And then initialize it using constructor [init list](https://en.cppreference.com/w/cpp/language/constructor). In this particular case it should look the following way:\n\n```\nSensorsHandler::SensorsHandler(SharedFD sensors_fd) : sensors_channel_(sensors_fd, sensors_fd) {\n\t...\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "8dcff18c_93202557",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  sensors_channel_ \u003d std::make_unique\u003csensors::SensorsChannel\u003e(sensors_fd, sensors_fd);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf94c56_3f6ddb12",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "The current implementation does not handle `Send`/`Receive` errors and simply uses the result data. Since we now perform I/O operations, it would be beneficial to use `Result\u003c\u003e` types and `CF_EXPECT` to handle errors and log them accordingly. Please refer to the comments in `SensorsChannel` header file.\n\nAdditional context: if the webrtc process fails, it blocks the Cuttlefish boot, so careful error handling is important here.",
+      "fixSuggestions": [
+        {
+          "fixId": "2cef3c15_7a6f1695",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"host/frontend/webrtc/result.h\"\n\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  Result\u003cint\u003e result \u003d sensors_channel_-\u003eSend(message.data(), message.size());\n  if (!result.ok()) {\n    LOG(ERROR) \u003c\u003c \"Failed to send sensor data: \" \u003c\u003c result.error();\n    return;\n  }\n\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  result \u003d sensors_channel_-\u003eReceive(rx_buf.data(), rx_buf.size());\n  if (!result.ok()) {\n    LOG(ERROR) \u003c\u003c \"Failed to receive sensor data: \" \u003c\u003c result.error();\n    return;\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e9424f_a3eb5c16",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T00:15:52Z",
+      "side": 1,
+      "message": "We can get rid of `cached_sensors_data_` and so `cached_sensors_data_mtx_` if we extend senors simulator protocol to allow request motion data (not only update_and_request) and use it here. What about something like `auto data \u003d CF_EXPECT(sensors_channel_-\u003eGetMotion(mask));` here? What is your opinion?",
+      "fixSuggestions": [
+        {
+          "fixId": "0f98c0f8_fe127c12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmutex\u003e\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "void SensorsHandler::UpdateSensors(const double x, const double y,\n                                  const double z) {\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  UpdateSensors(x, y, z);\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/279532111): Send device\u0027s initial state to the new client.\n"
+            },
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/279532111): Send device\u0027s initial state to the new client.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
