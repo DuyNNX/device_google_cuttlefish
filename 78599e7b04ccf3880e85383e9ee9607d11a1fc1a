@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2416f4f1_aaaabc28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:00:59Z",
+      "side": 1,
+      "message": "This CL is not related to the build error in the bug in the commit message:```FAILED: ninja: \u0027car-testing-common-aar\u0027, needed by \u0027apps_only\u0027, missing and no known rule to make it\n00:47:30 ninja failed with: exit status 1```",
+      "revId": "78599e7b04ccf3880e85383e9ee9607d11a1fc1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
