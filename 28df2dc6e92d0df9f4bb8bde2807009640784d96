@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4037da8_c1f3c408",
+        "filename": "host/frontend/webrtc/audio_handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3b0e8f_5d664695",
+      "range": {
+        "startLine": 57,
+        "startChar": 63,
+        "endLine": 57,
+        "endChar": 64
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee9c70bc_f28fbcdf",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-02-11T21:40:54Z",
       "side": 1,
       "message": "Delete this.\n\nYou can leave a comment saying audio elements will be inserted here dynamically, but it goes at the end of the section since you\u0027re using `appendChild`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e2cbfc_af0039b5",
+        "filename": "host/frontend/webrtc/html_client/client.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9c70bc_f28fbcdf",
       "range": {
         "startLine": 34,
         "startChar": 8,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acc7d0a_01cefe0d",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d825026b_f8fd2e2d",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 48
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89d0d24_b4bdaf2c",
@@ -101,6 +173,30 @@
       "writtenOn": "2025-02-11T21:40:54Z",
       "side": 1,
       "message": "Where is this variable defined?",
+      "range": {
+        "startLine": 191,
+        "startChar": 60,
+        "endLine": 191,
+        "endChar": 61
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56efb11b_4993316b",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "a89d0d24_b4bdaf2c",
       "range": {
         "startLine": 191,
         "startChar": 60,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10678fe0_4cf1e540",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce02cf7_e348e92b",
+      "range": {
+        "startLine": 193,
+        "startChar": 28,
+        "endLine": 193,
+        "endChar": 32
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa9ecee2_d163c098",
@@ -147,6 +267,30 @@
       "writtenOn": "2025-02-11T21:40:54Z",
       "side": 1,
       "message": "nit: rewrite as\n```\nif (!deviceAudio) {\n    throw ...\n}\n```",
+      "range": {
+        "startLine": 371,
+        "startChar": 12,
+        "endLine": 371,
+        "endChar": 30
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81113782_e9fca625",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa9ecee2_d163c098",
       "range": {
         "startLine": 371,
         "startChar": 12,
@@ -198,6 +342,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70802f5b_54885d51",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb088867_40e5d750",
+      "range": {
+        "startLine": 375,
+        "startChar": 29,
+        "endLine": 375,
+        "endChar": 89
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc06315_3a132124",
@@ -211,6 +379,30 @@
       "writtenOn": "2025-02-11T21:40:54Z",
       "side": 1,
       "message": "This can be deleted since it has `display: none;` anyways. I think it was a leftover from when the audio element was visible.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "28df2dc6e92d0df9f4bb8bde2807009640784d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed9673f_ca9485a5",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-12T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc06315_3a132124",
       "range": {
         "startLine": 62,
         "startChar": 0,
