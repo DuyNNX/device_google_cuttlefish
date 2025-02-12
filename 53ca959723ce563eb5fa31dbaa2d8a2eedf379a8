@@ -245,6 +245,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1266d24e_ea0762bf",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T22:58:25Z",
+      "side": 1,
+      "message": "Thanks. Let me try to simply the code with `AutoCmd`.",
+      "parentUuid": "5d0f0856_16ff1106",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79858cc5_6195febd",
         "filename": "host/commands/run_cvd/launch/sensors_simulator.h",
         "patchSetId": 2
@@ -300,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0eabe556_7fb8ee8b",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T22:58:25Z",
+      "side": 1,
+      "message": "Thanks. Let me try to simply the code with `AutoSetup`.",
+      "parentUuid": "79858cc5_6195febd",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8a6feb9_891c822c",
         "filename": "host/frontend/webrtc/Android.bp",
         "patchSetId": 2
@@ -311,6 +347,24 @@
       "writtenOn": "2025-02-12T00:15:52Z",
       "side": 1,
       "message": "We should be able to remove this now, correct?",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df153a13_5624d27d",
+        "filename": "host/frontend/webrtc/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T22:58:25Z",
+      "side": 1,
+      "message": "Yes, let\u0027s remove it.",
+      "parentUuid": "a8a6feb9_891c822c",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -356,6 +410,24 @@
           ]
         }
       ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74a4c61_8bf2d21e",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T22:58:25Z",
+      "side": 1,
+      "message": "I like to use smart pointers. But @schuffelen@google.com seems to prefer an ordinary reference in another code review? (https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3440200/7/host/frontend/webrtc/connection_observer.h#40)",
+      "parentUuid": "d93207ea_2b71e9e5",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

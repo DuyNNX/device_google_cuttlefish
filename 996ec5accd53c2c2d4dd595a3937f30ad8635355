@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b8a4333_e767c329",
+        "filename": "host/commands/run_cvd/server_loop_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T22:58:25Z",
+      "side": 0,
+      "message": "Oh ok, I thought this cleanup here is only for webrtc. After taking a second look, it looks like a cleanup for all host processes, so we should keep it here.",
+      "parentUuid": "9eb9edbf_68ffa6aa",
+      "revId": "996ec5accd53c2c2d4dd595a3937f30ad8635355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3074f685_1673d0c2",
         "filename": "host/commands/sensors_simulator/sensors_simulator.h",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-12T00:15:52Z",
       "side": 0,
       "message": "Let\u0027s use sensors namespace here similarly to `SensorsChannel`. Please also do the same thing for other non-webrtc sensors-related files in this CL.",
+      "revId": "996ec5accd53c2c2d4dd595a3937f30ad8635355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2747ca46_0c9c639e",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T22:58:25Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3074f685_1673d0c2",
       "revId": "996ec5accd53c2c2d4dd595a3937f30ad8635355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
