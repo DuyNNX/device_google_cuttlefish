@@ -105,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f11bf599_018987c4",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T23:45:51Z",
+      "side": 1,
+      "message": "I created these util functions because otherwise we\u0027ll need the deplicate, boilerplate code to unpack `Result` from `SharedFdChannel::SendRequest()` and `SharedFdChannel::ReceiveMessage()`.\n\nI expect to use these util functions in:\n(1) webrtc \u003c-\u003e sensors_simulator (both tx and rx)\n(2) hal \u003c-\u003e sensors_simulator (both tx and rx)\n\nSo making Send()/Receive() return `Result` type kind of defeat my initial purpose of creating them. If we want to do this, we should get rid of `SensorsChannel`, call `SharedFdChannel` util functions, and parse the results manually.\n\nThe other approach is to tailer `SensorsChannel` toward use case (1). (e.g. UpdateMotion() \u0026 GetMotion()) As discussed in another comment, I like this approach as this helps saving the caching effort on the webrtc side. The only concern is that we won\u0027t be able to remove the duplicate code on the hal side: https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/sensors/multihal/entry.cpp;l\u003d36 (which should be OK?)\n\nTo sum up, I see 2 paths forward:\n(a) No SensorsChannel\n(b) Replace the generic Send()/Receive() with specialized UpdateMotion()/GetMotion() in `SensorsChannel`\n\nMy next patch set will follow (b). Please let me know if you have any concerns. Thanks.",
+      "parentUuid": "8830c1c5_f8bc6f8c",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749fa0de_2ab8670b",
         "filename": "common/libs/sensors/sensors.h",
         "patchSetId": 2
@@ -144,6 +162,24 @@
           ]
         }
       ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f598e4a2_a16ab6f7",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T23:45:51Z",
+      "side": 1,
+      "message": "If we return `Result` type,",
+      "parentUuid": "749fa0de_2ab8670b",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -613,6 +649,24 @@
           ]
         }
       ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97aa8120_c62030ce",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-12T23:45:51Z",
+      "side": 1,
+      "message": "Sure, with GetMotion(), we won\u0027t need cached_sensors_data_ \u0026 cached_sensors_data_mtx_.\n\nWe may see a bit more IPC traffic when new subscribers are added, but in our typical use case this shouldn\u0027t happen.\n\nSo yes, I agree that \"asking sensors_simulator every time when webrtc needs the data\" makes sense.",
+      "parentUuid": "a1e9424f_a3eb5c16",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
