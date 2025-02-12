@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0f8e55_108c1d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3510911
+      },
+      "writtenOn": "2025-02-12T08:15:24Z",
+      "side": 1,
+      "message": "The CL focuses on implementing a new feature.\nFor its UX improvment, I\u0027ll create other CLs.",
+      "revId": "f9eb373cad3e631a29b5449c106c350a57ee6e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
