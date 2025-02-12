@@ -23,6 +23,7 @@ import com.android.tradefed.device.cloud.RemoteFileUtil;
 import com.android.tradefed.device.cloud.RemoteSshUtil;
 import com.android.tradefed.device.connection.AdbSshConnection;
 import com.android.tradefed.device.DeviceNotAvailableException;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.util.CommandResult;
 import com.android.tradefed.util.IRunUtil;
 import com.android.tradefed.util.RunUtil;
@@ -67,8 +68,12 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
                     "Failed to find testDeviceAvdInfo", testDevice.getSerialNumber());
         }
 
+        String androidHostOut = System.getenv("ANDROID_HOST_OUT");
+        CLog.i("[oribe@]: $ANDROID_HOST_OUT = %s", androidHostOut);
+
         List<String> basePathCandidates =
                 Arrays.asList(
+                        androidHostOut,
                         "/home/" + this.testDeviceOptions.getInstanceUser(),
                         OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
 
