@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40132bbc_f768e5ee",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-13T14:56:42Z",
+      "side": 1,
+      "message": "Thanks for the explanation, now I see the motivation. I think `b.` is prefferable. It\u0027s better to keep convinient interface for both `sensors_simulator` and `webrtc` even if it costs some reusability on the guest side. It should be ok as long as both use `SharedFdChannel`.",
+      "parentUuid": "f11bf599_018987c4",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749fa0de_2ab8670b",
         "filename": "common/libs/sensors/sensors.h",
         "patchSetId": 2
@@ -522,6 +540,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbd1b2f_06028501",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-13T14:56:42Z",
+      "side": 1,
+      "message": "I think you and Cody are correct here. Let\u0027s use raw pointers for simplicity and clear ownership then.",
+      "parentUuid": "c74a4c61_8bf2d21e",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "820ff36d_183d4a6f",
@@ -721,6 +757,24 @@
       "side": 1,
       "message": "Sure, with GetMotion(), we won\u0027t need cached_sensors_data_ \u0026 cached_sensors_data_mtx_.\n\nWe may see a bit more IPC traffic when new subscribers are added, but in our typical use case this shouldn\u0027t happen.\n\nSo yes, I agree that \"asking sensors_simulator every time when webrtc needs the data\" makes sense.",
       "parentUuid": "a1e9424f_a3eb5c16",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef711e87_863f1d81",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-13T14:56:42Z",
+      "side": 1,
+      "message": "You\u0027re correct, it\u0027s a little more traffic when we get a new subscriber, but I think it should be worth it overall.",
+      "parentUuid": "97aa8120_c62030ce",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
