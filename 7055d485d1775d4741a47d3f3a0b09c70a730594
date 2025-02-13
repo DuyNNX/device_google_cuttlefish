@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f95c1f_ccc5775e",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T19:05:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0267047c_0da783ca",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 51
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8545fdd3_08a789f3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-13T01:59:10Z",
       "side": 1,
       "message": "Looks fine but I wonder if you can compare to make sure we are using the same rules we were using here: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3287156/6/shared/auto_capengine/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw\n\nExcept for the name, we should still keep the format you are using here.",
+      "range": {
+        "startLine": 6,
+        "startChar": 45,
+        "endLine": 6,
+        "endChar": 76
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666ed43c_e755a443",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T19:05:14Z",
+      "side": 1,
+      "message": "I checked the more recent patch (patch 18) for these output devices to modify this file. For this traffic announcement device, there is inconsistency between car audio configuration (https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3287156/18/shared/auto/audio/carservice/car_audio_configuration.xml#144) and pfw file (https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3287156/18/shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw#2). Based on offline discussion, this is a typo in patch 18 and here should be nav.",
+      "parentUuid": "8545fdd3_08a789f3",
       "range": {
         "startLine": 6,
         "startChar": 45,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d813c9_32c27bd0",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T19:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a222538_aee1cab3",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9f57b6_616d0bf6",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "706078fa_16fcf065",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T19:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa9f57b6_616d0bf6",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4746834d_b2baec86",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-13T01:59:10Z",
       "side": 1,
       "message": "This was originally an input device: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3287156/8/shared/auto/audio/policy/primary_audio_policy_configuration.xml#28\n\nbut feel free to just remove it if it is causing issues. I think it may case issues with HAL but I don\u0027t recall why we remove it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc86a297_13adbead",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T19:05:14Z",
+      "side": 1,
+      "message": "Let\u0027s enable this later in the following CL since this CL is already a bit complex.",
+      "parentUuid": "4746834d_b2baec86",
       "range": {
         "startLine": 27,
         "startChar": 10,
