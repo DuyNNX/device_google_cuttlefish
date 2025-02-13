@@ -16,6 +16,24 @@
       "message": "Do we need the extra space?",
       "revId": "8999e48159a3faf886384bd0f6af9ccc68be1941",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102d3ac7_be6fa1a1",
+        "filename": "shared/auto/android-info.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T20:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "555d6635_1c22e866",
+      "revId": "8999e48159a3faf886384bd0f6af9ccc68be1941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
