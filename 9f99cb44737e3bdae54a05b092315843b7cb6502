@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862d7987_89bf06cf",
+        "filename": "common/libs/utils/json.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-02-13T23:53:36Z",
+      "side": 1,
+      "message": "Even though the return type matches, if we do not call `CF_EXPECT` here this method is left out of the stacktrace in error cases.\n\nAs an example of a recently fixed spot:\nhttps://github.com/google/android-cuttlefish/commit/bdd6b815a9322624c60843aba632e833ea26f924#diff-4f1436f4d0538151fada31fa0363f2e40de048690ffc228541afce63441898a0L107",
+      "revId": "9f99cb44737e3bdae54a05b092315843b7cb6502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
