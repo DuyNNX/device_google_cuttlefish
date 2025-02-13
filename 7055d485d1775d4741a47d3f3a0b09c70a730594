@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0267047c_0da783ca",
+        "filename": "shared/auto/audio/policy/engine/config/audio_policy_engine_product_strategies.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T01:59:10Z",
+      "side": 1,
+      "message": "Thank you!",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 51
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8545fdd3_08a789f3",
+        "filename": "shared/auto/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T01:59:10Z",
+      "side": 1,
+      "message": "Looks fine but I wonder if you can compare to make sure we are using the same rules we were using here: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3287156/6/shared/auto_capengine/audio/policy/engine/parameter-framework/Settings/device_for_product_strategies.pfw\n\nExcept for the name, we should still keep the format you are using here.",
+      "range": {
+        "startLine": 6,
+        "startChar": 45,
+        "endLine": 6,
+        "endChar": 76
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a222538_aee1cab3",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T01:59:10Z",
+      "side": 1,
+      "message": "This should match the defintion you are using `BUS01_NAV_GUIDANCE_CARD_0_DEV_1`. Mostly for consistency.",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9f57b6_616d0bf6",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T01:59:10Z",
+      "side": 1,
+      "message": "This can be removed and maybe also add the bug to the commit message.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4746834d_b2baec86",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T01:59:10Z",
+      "side": 1,
+      "message": "This was originally an input device: https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3287156/8/shared/auto/audio/policy/primary_audio_policy_configuration.xml#28\n\nbut feel free to just remove it if it is causing issues. I think it may case issues with HAL but I don\u0027t recall why we remove it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
