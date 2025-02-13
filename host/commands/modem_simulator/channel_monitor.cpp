@@ -69,6 +69,14 @@ void Client::SendCommandResponse(std::string response) const {
   }
   LOG(VERBOSE) << " AT< " << response;
 
+  {
+    std::string to_print =
+        android::base::StringReplace(response, "\n", "\\n", true);
+    to_print = android::base::StringReplace(to_print, "\r", "\\r", true);
+    fprintf(stderr, "%s:%d: reponse='%s'\n", __func__, __LINE__,
+            to_print.c_str());
+  }
+
   std::lock_guard<std::mutex> lock(write_mutex);
   WriteAll(client_write_fd_, response);
 }
@@ -162,6 +170,14 @@ void ChannelMonitor::ReadCommand(Client& client) {
   // Add the incomplete command from the last read
   auto commands = std::string{incomplete_command.data()};
   commands.append(buffer.data());
+
+  {
+    std::string to_print =
+        android::base::StringReplace(commands, "\n", "\\n", true);
+    to_print = android::base::StringReplace(to_print, "\r", "\\r", true);
+    fprintf(stderr, "%s:%d: commands='%s'\n", __func__, __LINE__,
+            to_print.c_str());
+  }
 
   incomplete_command.clear();
 
