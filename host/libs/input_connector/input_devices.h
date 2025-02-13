@@ -104,8 +104,9 @@ class MouseDevice : public InputDevice {
 
 class KeyboardDevice : public InputDevice {
  public:
-  KeyboardDevice(std::unique_ptr<InputConnection> conn)
-      : InputDevice(std::move(conn), InputEventType::Virtio) {}
+  KeyboardDevice(std::unique_ptr<InputConnection> conn,
+                 InputEventType event_type)
+      : InputDevice(std::move(conn), event_type) {}
 
   Result<void> SendEvent(uint16_t code, bool down);
 };
