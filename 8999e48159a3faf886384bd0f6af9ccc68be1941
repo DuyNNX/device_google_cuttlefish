@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555d6635_1c22e866",
+        "filename": "shared/auto/android-info.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T20:18:02Z",
+      "side": 1,
+      "message": "Do we need the extra space?",
+      "revId": "8999e48159a3faf886384bd0f6af9ccc68be1941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

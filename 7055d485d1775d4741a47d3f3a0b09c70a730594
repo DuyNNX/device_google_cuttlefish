@@ -234,6 +234,30 @@
       },
       "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8da3164_cc751ab2",
+        "filename": "shared/auto/audio/policy/primary_audio_policy_configuration.xml",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-02-13T20:18:02Z",
+      "side": 1,
+      "message": "That is fine but mayb lets remove code and the todo. We can raise a new bug, I\u0027m not sure what was the original intent for this.",
+      "parentUuid": "dc86a297_13adbead",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "7055d485d1775d4741a47d3f3a0b09c70a730594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
