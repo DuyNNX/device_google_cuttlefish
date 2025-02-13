@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cfcc5c_e0158d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2025-02-13T20:51:40Z",
+      "side": 1,
+      "message": "Looking at the bug (b/395973867), this revert can be abandoned?",
+      "revId": "626dd3e09383e9caaf92035bf33ece567de6a7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
