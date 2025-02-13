@@ -315,6 +315,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50acb08f_bb7c0419",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-13T04:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1266d24e_ea0762bf",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79858cc5_6195febd",
@@ -384,6 +402,24 @@
       "side": 1,
       "message": "Thanks. Let me try to simply the code with `AutoSetup`.",
       "parentUuid": "79858cc5_6195febd",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86290fb_7818de09",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-13T04:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eabe556_7fb8ee8b",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
