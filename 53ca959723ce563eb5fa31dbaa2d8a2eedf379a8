@@ -186,6 +186,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a902ee12_b983862b",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-13T01:43:08Z",
+      "side": 1,
+      "message": "(cont) these functions will be no different than `SharedFdChannel::SendRequest()` and `SharedFdChannel::ReceiveMessage()`. Please check out my comment in #52.",
+      "parentUuid": "f598e4a2_a16ab6f7",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d0f0856_16ff1106",
         "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
         "patchSetId": 2
