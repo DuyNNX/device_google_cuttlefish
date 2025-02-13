@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e7705c_3c80b097",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-13T23:35:28Z",
+      "side": 1,
+      "message": "Do we have template lambda-s these days?\n\n```\nauto get_or_err \u003d []\u003ctypename T\u003e(const std::string\u0026 prop) {\n   return CF_EXPECTF(GetValue\u003cT\u003e(evt, {prop}),\n                     \"Failed to get property \u0027{}\u0027 from \u0027{}\u0027 message\", prop, event_type);\n};\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 6
+      },
+      "revId": "dc461d7ee37160dd6fe4debef46dfaeb4e7ddf13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64798496_b6d41927",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-13T23:35:28Z",
+      "side": 1,
+      "message": "It looks like every command below requires button state. Perhaps avoid the lambda and just get the value initially.",
+      "range": {
+        "startLine": 215,
+        "startChar": 34,
+        "endLine": 215,
+        "endChar": 72
+      },
+      "revId": "dc461d7ee37160dd6fe4debef46dfaeb4e7ddf13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
