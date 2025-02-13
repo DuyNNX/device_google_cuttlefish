@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f503e6f_4f0df99b",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-13T00:52:02Z",
+      "side": 1,
+      "message": "`std::move(audio_streams)`",
+      "range": {
+        "startLine": 378,
+        "startChar": 51,
+        "endLine": 378,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71085f2e_88148de4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/main.cpp",
+              "range": {
+                "startLine": 378,
+                "startChar": 0,
+                "endLine": 379,
+                "endChar": 0
+              },
+              "replacement": "                                                   std::move(audio_streams),\n                                                   audio_source);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "265c5390c87aa2dada95dc1871921a4ff5a7a6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
