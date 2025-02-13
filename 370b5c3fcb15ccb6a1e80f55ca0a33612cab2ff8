@@ -22,6 +22,30 @@
       },
       "revId": "370b5c3fcb15ccb6a1e80f55ca0a33612cab2ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cdb7e7_911aa833",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1945317
+      },
+      "writtenOn": "2025-02-13T23:20:42Z",
+      "side": 1,
+      "message": "Decoupled this typo fix to aosp/3495615. I will create a different CL to fix this in framework",
+      "parentUuid": "658f401c_0714cc40",
+      "range": {
+        "startLine": 152,
+        "startChar": 50,
+        "endLine": 152,
+        "endChar": 74
+      },
+      "revId": "370b5c3fcb15ccb6a1e80f55ca0a33612cab2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
