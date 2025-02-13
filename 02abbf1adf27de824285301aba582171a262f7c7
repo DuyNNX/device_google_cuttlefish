@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e61db1c_12cf7355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-13T23:37:28Z",
+      "side": 1,
+      "message": "Let\u0027s put this CL in a topic together with a CL for the framework side.",
+      "revId": "02abbf1adf27de824285301aba582171a262f7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
