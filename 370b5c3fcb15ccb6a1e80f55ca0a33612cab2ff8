@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658f401c_0714cc40",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-13T22:47:57Z",
+      "side": 1,
+      "message": "I would suggest decoupling the typo fix from the multiple device enablement. I can see that use of the misspelled name is also in the framework examples, we should better update them as well: https://cs.android.com/search?q\u003doem_traffic_anouncement\u0026sq\u003d",
+      "range": {
+        "startLine": 152,
+        "startChar": 50,
+        "endLine": 152,
+        "endChar": 74
+      },
+      "revId": "370b5c3fcb15ccb6a1e80f55ca0a33612cab2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
