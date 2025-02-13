@@ -121,8 +121,9 @@ class RotaryDevice : public InputDevice {
 
 class SwitchesDevice : public InputDevice {
  public:
-  SwitchesDevice(std::unique_ptr<InputConnection> conn)
-      : InputDevice(std::move(conn), InputEventType::Virtio) {}
+  SwitchesDevice(std::unique_ptr<InputConnection> conn,
+                 InputEventType event_type)
+      : InputDevice(std::move(conn), event_type) {}
 
   Result<void> SendEvent(uint16_t code, bool state);
 };
