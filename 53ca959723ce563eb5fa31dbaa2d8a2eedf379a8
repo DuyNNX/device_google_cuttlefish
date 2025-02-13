@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a444ca14_ceb65df7",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-13T20:26:54Z",
+      "side": 1,
+      "message": "I agree. Let\u0027s use `SharedFdChannel` directly on both sides. The command IDs and some format parsing logic will likely be shared. We can decide how to reuse them once we have everything in place.",
+      "parentUuid": "fa7e36bf_1fccdb3a",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749fa0de_2ab8670b",
         "filename": "common/libs/sensors/sensors.h",
         "patchSetId": 2
