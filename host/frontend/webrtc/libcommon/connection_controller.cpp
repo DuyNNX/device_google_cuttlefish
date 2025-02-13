@@ -21,6 +21,7 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/utils/json.h"
 #include "host/frontend/webrtc/libcommon/audio_device.h"
 #include "host/frontend/webrtc/libcommon/utils.h"
 
@@ -268,9 +269,8 @@ void ConnectionController::HandleSignalingMessage(const Json::Value& msg) {
 
 Result<void> ConnectionController::HandleSignalingMessageInner(
     const Json::Value& message) {
-  CF_EXPECT(ValidateJsonObject(message, "",
-                               {{"type", Json::ValueType::stringValue}}));
-  auto type = message["type"].asString();
+  auto type = CF_EXPECT(GetValue<std::string>(message, {"type"}),
+                        "Failed to get signaling message type");
 
   if (type == "request-offer") {
     auto ice_servers = CF_EXPECT(ParseIceServersMessage(message),

@@ -107,9 +107,8 @@ class ConnectionObserverImpl : public webrtc_streaming::ConnectionObserver {
   }
 
   Result<void> OnMultiTouchEvent(const std::string &device_label,
-                                 Json::Value id, Json::Value slot,
-                                 Json::Value x, Json::Value y, bool down,
-                                 int size) {
+                                 Json::Value id, Json::Value x, Json::Value y,
+                                 bool down, int size) {
     std::vector<MultitouchSlot> slots(size);
     for (int i = 0; i < size; i++) {
       slots[i].id = id[i].asInt();
