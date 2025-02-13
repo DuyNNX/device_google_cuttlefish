@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa7e36bf_1fccdb3a",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-13T16:26:28Z",
+      "side": 1,
+      "message": "Taking a closer look, I noticed UpdateMotion()/GetMotion() will only be used by `SensorsHandler` (the webrtc end). Even sensors_simulator won\u0027t use them.\n\nMaybe we should just add those functions to `SensorsHandler` and discard `SensorsChannel`, i.e. go with (a) path?",
+      "parentUuid": "40132bbc_f768e5ee",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749fa0de_2ab8670b",
         "filename": "common/libs/sensors/sensors.h",
         "patchSetId": 2
