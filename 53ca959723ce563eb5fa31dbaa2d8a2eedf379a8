@@ -175,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "769e9589_a51ead19",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-14T20:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a444ca14_ceb65df7",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "749fa0de_2ab8670b",
@@ -252,6 +270,24 @@
       "side": 1,
       "message": "(cont) these functions will be no different than `SharedFdChannel::SendRequest()` and `SharedFdChannel::ReceiveMessage()`. Please check out my comment in #52.",
       "parentUuid": "f598e4a2_a16ab6f7",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7d2788_b7c93269",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-14T20:23:24Z",
+      "side": 1,
+      "message": "Let\u0027s just fall back to SendRequest()/ReceiveMessage().",
+      "parentUuid": "a902ee12_b983862b",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -629,6 +665,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdec6b6d_208d91ac",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-14T20:23:24Z",
+      "side": 1,
+      "message": "As discussed in another thread, let\u0027s just do a basic pointer here.",
+      "parentUuid": "820ff36d_183d4a6f",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf94c56_3f6ddb12",
@@ -680,6 +734,24 @@
           ]
         }
       ],
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e44c13_4e696fb8",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-14T20:23:24Z",
+      "side": 1,
+      "message": "As discussed in another thread, let\u0027s just fall back to SendRequest()/ReceiveMessage(). Thanks!",
+      "parentUuid": "adf94c56_3f6ddb12",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -811,6 +883,24 @@
       "side": 1,
       "message": "You\u0027re correct, it\u0027s a little more traffic when we get a new subscriber, but I think it should be worth it overall.",
       "parentUuid": "97aa8120_c62030ce",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88a49bb_709f5194",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-14T20:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef711e87_863f1d81",
       "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
