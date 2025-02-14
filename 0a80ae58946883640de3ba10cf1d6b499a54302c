@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6e6cf6_6f97fa50",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-02-14T20:01:19Z",
+      "side": 1,
+      "message": "nit: You could avoid the `stringstream` object by implementing this function with a `switch` and `operator\u003c\u003c` with `out \u003c\u003c ToString(renderer)`",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "0a80ae58946883640de3ba10cf1d6b499a54302c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
