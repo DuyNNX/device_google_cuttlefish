@@ -22,6 +22,30 @@
       },
       "revId": "01474666d5f9c54451ea07f87e9cee0d3b335f6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b06d7bd_eec3992b",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-14T22:20:44Z",
+      "side": 1,
+      "message": "The intention is `kAuto` is `have the launcher pick what to do based on gpu mode / hwui renderer`, `kGuestDefault` is `launcher does not specify an enable/disable value so the guest does whatever is the default inside the guest`, `enabled` is `explicitly do the preload in zygote`, and `disabled` is `explicitly do not do the preload in zygote`.",
+      "parentUuid": "603766e7_2fe4ed6b",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "01474666d5f9c54451ea07f87e9cee0d3b335f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
