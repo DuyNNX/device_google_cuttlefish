@@ -94,6 +94,35 @@ Result<VmmMode> ParseVmm(std::string_view str) {
   }
 }
 
+std::ostream& operator<<(std::ostream& out, GpuHwuiRenderer renderer) {
+  switch (renderer) {
+    case GpuHwuiRenderer::kUnknown:
+      return out << "unknown";
+    case GpuHwuiRenderer::kSkiaGl:
+      return out << "skiagl";
+    case GpuHwuiRenderer::kSkiaVk:
+      return out << "skiavk";
+  }
+}
+
+std::string ToString(GpuHwuiRenderer renderer) {
+  std::stringstream ss;
+  ss << renderer;
+  return ss.str();
+}
+
+Result<GpuHwuiRenderer> ParseGpuHwuiRenderer(std::string_view str) {
+  if (android::base::EqualsIgnoreCase(str, "unknown")) {
+    return GpuHwuiRenderer::kUnknown;
+  } else if (android::base::EqualsIgnoreCase(str, "skiagl")) {
+    return GpuHwuiRenderer::kSkiaGl;
+  } else if (android::base::EqualsIgnoreCase(str, "skiavk")) {
+    return GpuHwuiRenderer::kSkiaVk;
+  } else {
+    return CF_ERRF("\"{}\" is not a valid HWUI renderer.", str);
+  }
+}
+
 static constexpr char kInstanceDir[] = "instance_dir";
 CuttlefishConfig::MutableInstanceSpecific::MutableInstanceSpecific(
     CuttlefishConfig* config, const std::string& id)
@@ -814,6 +843,16 @@ std::string CuttlefishConfig::InstanceSpecific::gpu_context_types() const {
 void CuttlefishConfig::MutableInstanceSpecific::set_gpu_context_types(
     const std::string& context_types) {
   (*Dictionary())[kGpuContextTypes] = context_types;
+}
+
+static constexpr char kGpuHwuiRenderer[] = "gpu_hwui_renderer";
+GpuHwuiRenderer CuttlefishConfig::InstanceSpecific::gpu_hwui_renderer() const {
+  auto str = (*Dictionary())[kGpuHwuiRenderer].asString();
+  return ParseGpuHwuiRenderer(str).value_or(GpuHwuiRenderer::kUnknown);
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_gpu_hwui_renderer(
+    GpuHwuiRenderer renderer) {
+  (*Dictionary())[kGpuHwuiRenderer] = ToString(renderer);
 }
 
 static constexpr char kVulkanDriver[] = "guest_vulkan_driver";

@@ -61,6 +61,15 @@ enum class ExternalNetworkMode {
 std::ostream& operator<<(std::ostream&, ExternalNetworkMode);
 Result<ExternalNetworkMode> ParseExternalNetworkMode(std::string_view);
 
+enum class GpuHwuiRenderer {
+  kUnknown,
+  kSkiaGl,
+  kSkiaVk,
+};
+std::ostream& operator<<(std::ostream&, GpuHwuiRenderer);
+std::string ToString(GpuHwuiRenderer renderer);
+Result<GpuHwuiRenderer> ParseGpuHwuiRenderer(std::string_view);
+
 // Holds the configuration of the cuttlefish instances.
 class CuttlefishConfig {
  public:
@@ -621,6 +630,7 @@ class CuttlefishConfig {
     std::string gpu_gfxstream_transport() const;
     std::string gpu_renderer_features() const;
     std::string gpu_context_types() const;
+    GpuHwuiRenderer gpu_hwui_renderer() const;
     std::string guest_vulkan_driver() const;
     bool guest_uses_bgra_framebuffers() const;
     std::string frames_socket_path() const;
@@ -852,6 +862,7 @@ class CuttlefishConfig {
     void set_gpu_gfxstream_transport(const std::string& transport);
     void set_gpu_renderer_features(const std::string& features);
     void set_gpu_context_types(const std::string& context_types);
+    void set_gpu_hwui_renderer(GpuHwuiRenderer renderer);
     void set_guest_vulkan_driver(const std::string& driver);
     void set_guest_uses_bgra_framebuffers(bool uses_bgra);
     void set_frames_socket_path(const std::string& driver);
