@@ -683,6 +683,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2c4873_d6f52ee3",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-15T02:52:06Z",
+      "side": 1,
+      "message": "Actually we don\u0027t need a pointer here. Let\u0027s just initialize and use a `SharedFdChannel` object.",
+      "parentUuid": "bdec6b6d_208d91ac",
+      "revId": "53ca959723ce563eb5fa31dbaa2d8a2eedf379a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf94c56_3f6ddb12",
