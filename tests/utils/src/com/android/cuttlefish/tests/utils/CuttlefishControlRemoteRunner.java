@@ -23,6 +23,7 @@ import com.android.tradefed.device.cloud.RemoteFileUtil;
 import com.android.tradefed.device.cloud.RemoteSshUtil;
 import com.android.tradefed.device.connection.AdbSshConnection;
 import com.android.tradefed.device.DeviceNotAvailableException;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.util.CommandResult;
 import com.android.tradefed.util.IRunUtil;
 import com.android.tradefed.util.RunUtil;
@@ -67,10 +68,32 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
                     "Failed to find testDeviceAvdInfo", testDevice.getSerialNumber());
         }
 
-        List<String> basePathCandidates =
-                Arrays.asList(
-                        "/home/" + this.testDeviceOptions.getInstanceUser(),
-                        OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
+
+        List<String> basePathCandidates = new ArrayList<String>();
+
+//        List<String> basePathCandidates =
+//                Arrays.asList(
+//                        "/home/" + this.testDeviceOptions.getInstanceUser(),
+//                        OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
+        if (this.testDeviceOptions.useOxygen()){
+            basePathCandidates.add("/home/" + this.testDeviceOptions.getInstanceUser());
+        }
+
+        // TODO: Confirm if it uses acloud.
+        // TODO: Rewrite the way for constructing acloud user name.
+        // Expected user name pattern: vsoc-\d+
+//        String[] split = this.testDeviceOptions.getInstanceUser().split("-");
+//        String acloudUserid = split[split.length -1];
+//        String acloudUser = "acloud_cf_" + acloudUserid;
+//        basePathCandidates.add("/home/" + acloudUser);
+
+        // Expected format: ".../acloud_cf_\d+
+        String home = System.getenv("HOME");
+        basePathCandidates.add(home);
+
+        basePathCandidates.add(OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
+
+        CLog.i("basePathCandidates: %s", basePathCandidates);
 
         Optional<String> basePath =
                 basePathCandidates.stream().filter(x -> remoteFileExists(x)).findFirst();
