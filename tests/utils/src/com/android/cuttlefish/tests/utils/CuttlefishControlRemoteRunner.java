@@ -23,6 +23,7 @@ import com.android.tradefed.device.cloud.RemoteFileUtil;
 import com.android.tradefed.device.cloud.RemoteSshUtil;
 import com.android.tradefed.device.connection.AdbSshConnection;
 import com.android.tradefed.device.DeviceNotAvailableException;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.util.CommandResult;
 import com.android.tradefed.util.IRunUtil;
 import com.android.tradefed.util.RunUtil;
@@ -51,6 +52,7 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
 
     private final GceAvdInfo testDeviceAvdInfo;
 
+    private final String overrideHomePath;
     private final String basePath;
 
     public CuttlefishControlRemoteRunner(RemoteAndroidVirtualDevice testDevice)
@@ -67,18 +69,43 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
                     "Failed to find testDeviceAvdInfo", testDevice.getSerialNumber());
         }
 
-        List<String> basePathCandidates =
-                Arrays.asList(
-                        "/home/" + this.testDeviceOptions.getInstanceUser(),
-                        OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
 
-        Optional<String> basePath =
-                basePathCandidates.stream().filter(x -> remoteFileExists(x)).findFirst();
-        if (!basePath.isPresent()) {
-            throw new FileNotFoundException("Failed to find Cuttlefish runtime directory.");
+        List<String> basePathCandidates = new ArrayList<String>();
+
+//        List<String> basePathCandidates =
+//                Arrays.asList(
+//                        "/home/" + this.testDeviceOptions.getInstanceUser(),
+//                        OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
+        if (this.testDeviceOptions.useOxygen()){
+            basePathCandidates.add("/home/" + this.testDeviceOptions.getInstanceUser());
+            basePathCandidates.add(OXYGEN_CUTTLEFISH_RUNTIME_DIRECTORY);
         }
 
-        this.basePath = basePath.get();
+        // TODO: Confirm if it uses acloud.
+        // TODO: Rewrite the way for constructing acloud user name.
+        // Expected user name pattern: vsoc-\d+
+        String[] split = this.testDeviceOptions.getInstanceUser().split("-");
+        String acloudUserid = split[split.length -1];
+        String acloudUser = "acloud_cf_" + acloudUserid;
+
+        String overrideHomePath = "$HOME/" + acloudUser;
+        // Expected format `$HOME/acloud_cf_*/acloud_cf_*`
+//        basePathCandidates.add(acloudUser);
+//
+//        CLog.d("basePathCandidates: %s", basePathCandidates);
+//
+//        Optional<String> basePath =
+//                basePathCandidates.stream().filter(x -> remoteFileExists(overrideHomePath + x)).findFirst();
+//        if (!basePath.isPresent()) {
+//            throw new FileNotFoundException("Failed to find Cuttlefish runtime directory.");
+//        }
+//
+        this.overrideHomePath = overrideHomePath;
+//        this.basePath = basePath.get();
+        this.basePath = acloudUser;
+
+        CLog.d("overrideHomePath: %s", this.overrideHomePath);
+        CLog.d("basePath: %s", this.basePath);
     }
 
     private boolean remoteFileExists(String path) {
@@ -95,7 +122,7 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
                         .map(arg -> "\'" + arg + "\'")
                         .collect(Collectors.toCollection(ArrayList::new));
 
-        command.add(0, String.format("HOME=%s", this.basePath));
+        command.add(0, String.format("HOME=%s", this.overrideHomePath));
         String[] commandArray = Iterables.toArray(command, String.class);
 
         return RemoteSshUtil.remoteSshCommandExec(
