@@ -537,6 +537,7 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin_str,
   std::thread stdin_thread, stdout_thread, stderr_thread;
   ThreadJoiner thread_joiner({&stdin_thread, &stdout_thread, &stderr_thread});
   Command cmd = std::move(cmd_tmp);
+  LOG(DEBUG) << "[oribe@] command execution: " << cmd.ToString();
   bool io_error = false;
   if (stdin_str != nullptr) {
     SharedFD pipe_read, pipe_write;

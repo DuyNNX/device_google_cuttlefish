@@ -104,6 +104,8 @@ Result<int> CrosvmDisplayController::RunCrosvmDisplayCommand(
   }
   command.AddParameter(crosvm_control_path);
 
+  LOG(INFO) << "[oribe@] crosvm command execution: " << command.ToString();
+
   std::string err;
   auto ret = RunWithManagedStdio(std::move(command), NULL, stdout_str, &err);
   if (ret != 0) {
