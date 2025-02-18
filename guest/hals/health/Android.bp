@@ -95,9 +95,6 @@ apex {
     prebuilts: [
         "android.hardware.health-service.cuttlefish.rc",
     ],
-    vintf_fragment_modules: [
-        "android.hardware.health-service.cuttlefish.xml",
-    ],
 }
 
 // Deprecated. Retained to be used on other devices. It is not installed on cuttlefish.
