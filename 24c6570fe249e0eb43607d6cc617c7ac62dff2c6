@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c47523_2107a097",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-18T22:23:52Z",
+      "side": 1,
+      "message": "I\u0027m confused about this conditional. If `(ss \u003e\u003e x \u003e\u003e delimiter)` fails, it\u0027s since `ss.operator bool()` returned false, likely indicating one of these [`failbit` conditions](https://en.cppreference.com/w/cpp/io/ios_base/iostate):\n\n\u003e - The character array and single character overloads of operator\u003e\u003e if they fail to extract any characters.\n\u003e - ...\n\u003e - The numeric, pointer, and boolean input overloads of basic_istream::operator\u003e\u003e (technically, the overloads of num_get::get they call), if the input cannot be parsed as a valid value or if the value parsed does not fit in the destination type.\n\nIn that case, it\u0027s likely that `delimiter` is not `INNER_DELIM`, though it is supposed to be.\n\nShould this be `CF_EXPECT((ss \u003e\u003e x \u003e\u003e delimiter) \u0026\u0026 (delimiter \u003d\u003d INNER_DELIM))`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a30fd6_be56aadc",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-18T22:23:52Z",
+      "side": 1,
+      "message": "Please use `FormatForEnv()` rather than `Message()`.",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 42
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a5bb0b_e37d456b",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-18T22:23:52Z",
+      "side": 1,
+      "message": "Is `std::to_string` still necessary when `\u003c\u003c` is being used to write to a `std::stringstream`?",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f6b5e2_1b523201",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-18T22:23:52Z",
+      "side": 1,
+      "message": "This implicitly calls the constructor `std::string(const char*)` since `sensors_data.data()` is a `char*`, and the function returns a `Result\u003cstd::string\u003e`. The issue is this constructor assumes its argument is a null-terminated string, because the payload size information is not passed through. If there are any null characters in the output, then data beyond that point will be lost. Alternatively, if `response-\u003epayload` a full 128 non-null characters, this could read past the end of the data looking for a null character.\n\nIt would be safer to explicitly call the constructor with the size, i.e.\n```c++\nreturn std::string(sensors_data.data(), response-\u003epayload_size);\n```\n\nThese are constructors 7 and 6 respectively in [`std::basic_string::basic_string`](https://en.cppreference.com/w/cpp/string/basic_string/basic_string).",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e8bf4e4_d149a939",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/sensors_handler.cpp",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  return std::string(sensors_data.data(), response-\u003epayload_size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4ba3c6_dc9a261d",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-18T22:23:52Z",
+      "side": 1,
+      "message": "nit: here and in the locations below, please use `error().FormatForEnv()` rather than `error().Message()`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 11
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
