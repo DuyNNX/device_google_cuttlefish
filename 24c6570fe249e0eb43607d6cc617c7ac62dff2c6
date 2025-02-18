@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07b34690_88e80778",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-18T23:59:03Z",
+      "side": 1,
+      "message": "Can we use `request-\u003epayload` directly here, so we don\u0027t need to have intermediate `rx_buf` buffer?",
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88c47523_2107a097",
         "filename": "host/commands/sensors_simulator/main.cpp",
         "patchSetId": 6
@@ -50,6 +67,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1986749_a5a587d8",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-18T23:59:03Z",
+      "side": 1,
+      "message": "We should be able to avoid mock `true \u003d\u003d false` check here by using:\n\n```\nreturn CF_ERR(\"Unsupported cmd: \" \u003c\u003c cmd);\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "dec5d76b_518bad1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/main.cpp",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "      return CF_ERR(\"Unsupported cmd: \" \u003c\u003c cmd);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5f463b_993707cf",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-18T23:59:03Z",
+      "side": 1,
+      "message": "`LOG(ERROR)` wouldn\u0027t crash the process here, so you will try to create / use channel with the invalid FD. Let\u0027s use `LOG(FATAL)` so we will fail fast?",
+      "fixSuggestions": [
+        {
+          "fixId": "051a0248_d110fefe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/main.cpp",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "    LOG(FATAL) \u003c\u003c \"Unable to connect webrtc: \" \u003c\u003c webrtc_fd-\u003eStrError();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06a30fd6_be56aadc",
         "filename": "host/commands/sensors_simulator/main.cpp",
         "patchSetId": 6
@@ -90,6 +177,23 @@
         "endLine": 121,
         "endChar": 41
       },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e52015_6c30df78",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-18T23:59:03Z",
+      "side": 1,
+      "message": "Can we get rid of this temporary buffer by creating a result string directly using `response-\u003epayload`? I guess type cast should be enough here.",
       "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
