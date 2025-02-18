@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ccee26a_5489fbe9",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-18T23:32:56Z",
+      "side": 1,
+      "message": "Oops, good catch.\nI got the condictional wrong when I rewrote it from `if(...)` to `CF_EXPECT(...)`.\nWill fix it.",
+      "parentUuid": "88c47523_2107a097",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06a30fd6_be56aadc",
         "filename": "host/commands/sensors_simulator/main.cpp",
         "patchSetId": 6
