@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5038018_0688bdfc",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#thread_local writes\n\n\u003e Prefer trivial types, or types that provably run no user-provided code at destruction to minimize the potential of accessing any other thread_local.\n\nIt also makes me a bit uneasy that this function is called multiple times, potentially re-initializing the `static thread_local` variable, yet only leading to a single destructor call: https://godbolt.org/z/dhf4hnqdz\n\nRather than going through `static thread_local` here, what do you think of returning a `std::unique_ptr` that enforces the `VmThreadDetacher` behavior is invoked? Something like\n\n```c++\nclass VmThreadDetacher {\n public:\n  VmThreadDetacher(JavaVM* vm) : vm_(vm) {}\n  ~VmThreadDetacher() { vm_-\u003eDetachCurrentThread(); }\n  \n  void operator()(JNIEnv* _env) {}\n private:\n  const JavaVM* vm_;\n};\n\nResult\u003cstd::unique_ptr\u003cJNIEnv, VmThreadDetacher\u003e\u003e GetOrAttachJNIEnvironment(JavaVM* jvm) {\n  ...\n  return std::unique_ptr\u003cJNIEnv, VmThreadDetacher\u003e(env, VmThreadDetacher(jvm));\n}\n```\n\nThis guarantees that when the `std::unique_ptr` goes out of scope, the detacher logic runs.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024e5756_c7c5c2c6",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "If any of the `CF_EXPECT` calls fail between `OpenChannel` and `CloseChannel`, it will exit before `CloseChannel` can run. Will this leave the class in a valid state?",
+      "range": {
+        "startLine": 231,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 74
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c8363f_daf72ce0",
+        "filename": "host/commands/secure_env/jcardsim_responder.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "This can accept a `JCardSimInterface\u0026` since the instance provided by the caller currently outlives the `JcardsimResponder`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21429048_eed61ffc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/jcardsim_responder.cpp",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "    SharedFdChannel\u0026 channel, JCardSimInterface\u0026 jcs_interface)\n"
+            },
+            {
+              "path": "host/commands/secure_env/jcardsim_responder.cpp",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "      jcs_interface_.Transmit(request-\u003epayload, request-\u003epayload_size));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5b1b4b_62366106",
+        "filename": "host/commands/secure_env/jcardsim_responder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "One class is called `JCardSimInterface` and the other is `JcardsimResponder`: can the two use consistent casing on the first half, either `Jcardsim` or `JCardSim`?",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caa327c_bbc2e367",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "nit: `host/commands/secure_env/jcardsim_interface.h`",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4804281f_d9d723d3",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "Can this be unconditional?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f140a06d_9b8ba9cc",
+        "filename": "shared/sepolicy/vendor/service_contexts",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-02-19T21:03:53Z",
+      "side": 1,
+      "message": "Can this be unconditional?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
