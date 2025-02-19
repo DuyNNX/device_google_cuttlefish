@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "727657e6_a6b45346",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T03:52:38Z",
+      "side": 1,
+      "message": "Good point, thanks. Fixed.",
+      "parentUuid": "e2c4e31f_741e7633",
+      "revId": "a8904a6fc1e08e7f239013551a3b5259882bb7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09f8170b_2ea1275a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-19T02:37:30Z",
       "side": 1,
       "message": "`CF_ERR` is a [return macro](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result.h;l\u003d284), so we have to do `return CF_ERR(..)` here.",
+      "revId": "a8904a6fc1e08e7f239013551a3b5259882bb7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd14ff0e_f6001532",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T03:52:38Z",
+      "side": 1,
+      "message": "Fixed. Sorry, I should\u0027ve looked closer at its usage.",
+      "parentUuid": "09f8170b_2ea1275a",
       "revId": "a8904a6fc1e08e7f239013551a3b5259882bb7e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
