@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c4e31f_741e7633",
+        "filename": "common/libs/sensors/sensors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-19T02:37:30Z",
+      "side": 1,
+      "message": "`SharedFdChannel`\u0027s message has a [is_response](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel.h;l\u003d37) flag which is getting set by [SendResponse](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/transport/channel_sharedfd.h;l\u003d29). I think you can get rid of `kRespondSensorsData` and just re-use the same command id for both request and response.",
+      "revId": "a8904a6fc1e08e7f239013551a3b5259882bb7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f8170b_2ea1275a",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-19T02:37:30Z",
+      "side": 1,
+      "message": "`CF_ERR` is a [return macro](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/common/libs/utils/result.h;l\u003d284), so we have to do `return CF_ERR(..)` here.",
+      "revId": "a8904a6fc1e08e7f239013551a3b5259882bb7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
