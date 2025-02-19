@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7f4c6f_f69324f5",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b34690_88e80778",
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c47523_2107a097",
@@ -65,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd652353_804ab7f1",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccee26a_5489fbe9",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1986749_a5a587d8",
@@ -96,6 +138,24 @@
           ]
         }
       ],
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf5a991_b47075e0",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "`CF_ERR` is exactly what I need. Thanks!",
+      "parentUuid": "d1986749_a5a587d8",
       "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -135,6 +195,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dd1a6e_b4a27711",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "SGTM. Fixed.",
+      "parentUuid": "af5f463b_993707cf",
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a30fd6_be56aadc",
@@ -148,6 +226,30 @@
       "writtenOn": "2025-02-18T22:23:52Z",
       "side": 1,
       "message": "Please use `FormatForEnv()` rather than `Message()`.",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 42
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe82917_0c3f1001",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a30fd6_be56aadc",
       "range": {
         "startLine": 97,
         "startChar": 35,
@@ -181,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ba8127_6abae702",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Thanks - I think `std::to_string` is not needed here. Fixed.",
+      "parentUuid": "37a5bb0b_e37d456b",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e52015_6c30df78",
@@ -194,6 +320,24 @@
       "writtenOn": "2025-02-18T23:59:03Z",
       "side": 1,
       "message": "Can we get rid of this temporary buffer by creating a result string directly using `response-\u003epayload`? I guess type cast should be enough here.",
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4346afc7_7546efbf",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Good point. Let me fix it.",
+      "parentUuid": "18e52015_6c30df78",
       "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -239,6 +383,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "393c4713_3f09584a",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Great analysis, thanks! Actually, combined your suggestion and Dmitri\u0027s suggestion, I can use `std::string(const char* s, size_t n)` constructor without using an intermediate variable `sensors_data`. PTAL.",
+      "parentUuid": "29f6b5e2_1b523201",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4ba3c6_dc9a261d",
@@ -252,6 +420,30 @@
       "writtenOn": "2025-02-18T22:23:52Z",
       "side": 1,
       "message": "nit: here and in the locations below, please use `error().FormatForEnv()` rather than `error().Message()`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 11
+      },
+      "revId": "24c6570fe249e0eb43607d6cc617c7ac62dff2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab5698c_ba0fa049",
+        "filename": "host/frontend/webrtc/sensors_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-02-19T00:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4ba3c6_dc9a261d",
       "range": {
         "startLine": 88,
         "startChar": 33,
