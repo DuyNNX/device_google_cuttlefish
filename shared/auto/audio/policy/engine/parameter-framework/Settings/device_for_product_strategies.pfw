@@ -1,5 +1,5 @@
 supDomain: DeviceForProductStrategies
-	supDomain: OemTrafficAnnouncement
+	supDomain: OemTrafficAnouncement
 		domain: SelectedDevice
 			conf: Bus
 				AvailableOutputDevices Includes BUS
