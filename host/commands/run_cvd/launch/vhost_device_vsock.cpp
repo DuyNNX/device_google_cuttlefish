@@ -63,7 +63,7 @@ Result<std::vector<MonitorCommand>> VhostDeviceVsock::Commands() {
 
     auto param = fmt::format(
         "guest-cid={1},socket={0}/vsock_{1}_{2}/vhost.socket,uds-path={0}/"
-        "vsock_{1}_{2}/vm.vsock{3}",
+        "vsock_{1}_{2}/vm.vsock{3},tx-buffer-size=16384",
         TempDir(), i.vsock_guest_cid(), getuid(), isolation_groups);
     command.AddParameter("--vm");
     command.AddParameter(param);
