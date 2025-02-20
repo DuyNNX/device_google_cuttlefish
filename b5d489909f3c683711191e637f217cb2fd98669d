@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f09804_5cd57084",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1581796
+      },
+      "writtenOn": "2025-02-20T19:09:03Z",
+      "side": 1,
+      "message": "issue is not clear to me. Can you add the details in a bug and add bug id here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "b5d489909f3c683711191e637f217cb2fd98669d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
