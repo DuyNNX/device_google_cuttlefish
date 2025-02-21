@@ -16,6 +16,52 @@
       "message": "hello, i moved this to aosp and the dependency has been merged. it\u0027s failing the presubmit but im assuming it\u0027s a matter of time until the new library is visible to be tested with.",
       "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400563c0_54fec0fb",
+        "filename": "tests/graphics/display/AndroidTest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-21T18:09:48Z",
+      "side": 1,
+      "message": "I guess one question for this and the `binaryRunThread`: when adding more tests in the future, do you plan to have 1 on-device binary per test?\n\nIf the plan is to have 1 on-device binary per test, we probably do not want to have the preparer immediately start to run any given binary and instead we should have `CuttlefishHwcTests` launch the binary as part of the test. This is what https://cs.android.com/h/android/platform/superproject/main/+/main:device/google/cuttlefish/tests/graphics/src/com/android/cuttlefish/tests/CuttlefishVulkanSnapshotTests.java does.\n\nIf the plan is to have 1 on-device binary for all tests with some kind of switch in the on-device binary to perform different behavior, how do you plan to signal the on-device binary? Add a `--operation\u003d` command line flag to the binary? And then launch the binary with like `--operation\u003dfullscreen_red`?\n\nIf you plan to add more tests soon, I\u0027m okay with checking this in as is. But if the plan was just to setup a framework for other folks to start to use, we should get the framework setup for multiple tests initially.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 89
+      },
+      "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88eec889_9a8ea4b6",
+        "filename": "tests/graphics/display/CuttlefishHwcTests.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-21T18:09:48Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
