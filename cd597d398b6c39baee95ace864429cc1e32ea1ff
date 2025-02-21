@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c14760_64a49860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-02-21T17:54:28Z",
+      "side": 1,
+      "message": "hello, i moved this to aosp and the dependency has been merged. it\u0027s failing the presubmit but im assuming it\u0027s a matter of time until the new library is visible to be tested with.",
+      "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
