@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2951b04_4c360df2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-21T17:36:02Z",
+      "side": 1,
+      "message": "I suppose, this should be `atest VtsHalAudioCoreTargetTest` and maybe also `atest pts-bot:\u003csomething\u003e`. Have you tried these?",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "a1d08d81cda0c8452dcb50d3790602b6b7e45666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495397a6_10fdb3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2025-02-21T17:36:02Z",
+      "side": 1,
+      "message": "Thank you Krzysztof! LGTM but I\u0027m curious how this change was tested.",
+      "revId": "a1d08d81cda0c8452dcb50d3790602b6b7e45666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
