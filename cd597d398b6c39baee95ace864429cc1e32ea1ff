@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4d982f6_07c6a1f4",
+        "filename": "tests/graphics/display/AndroidTest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-02-21T19:43:43Z",
+      "side": 1,
+      "message": "i modified it to accept a template file and use module instead so it\u0027s generic to every new test we add.",
+      "parentUuid": "400563c0_54fec0fb",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 89
+      },
+      "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88eec889_9a8ea4b6",
         "filename": "tests/graphics/display/CuttlefishHwcTests.java",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-21T18:09:48Z",
       "side": 1,
       "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b8c9cc_efb8fcdb",
+        "filename": "tests/graphics/display/CuttlefishHwcTests.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-02-21T19:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88eec889_9a8ea4b6",
       "range": {
         "startLine": 2,
         "startChar": 17,
