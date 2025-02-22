@@ -21,6 +21,7 @@
 #include <gflags/gflags.h>
 
 #include "common/libs/transport/channel_sharedfd.h"
+#include "host/commands/sensors_simulator/sensors_hal_proxy.h"
 #include "host/commands/sensors_simulator/sensors_simulator.h"
 #include "host/libs/config/logging.h"
 
@@ -84,8 +85,21 @@ int SensorsSimulatorMain(int argc, char** argv) {
   if (!webrtc_fd->IsOpen()) {
     LOG(FATAL) << "Unable to connect webrtc: " << webrtc_fd->StrError();
   }
+  auto sensors_in_fd = SharedFD::Dup(FLAGS_sensors_in_fd);
+  close(FLAGS_sensors_in_fd);
+  if (!sensors_in_fd->IsOpen()) {
+    LOG(FATAL) << "Unable to connect webrtc: " << sensors_in_fd->StrError();
+  }
+  auto sensors_out_fd = SharedFD::Dup(FLAGS_sensors_out_fd);
+  close(FLAGS_sensors_out_fd);
+  if (!sensors_out_fd->IsOpen()) {
+    LOG(FATAL) << "Unable to connect webrtc: " << sensors_out_fd->StrError();
+  }
+
   transport::SharedFdChannel channel(webrtc_fd, webrtc_fd);
   SensorsSimulator sensors_simulator;
+  SensorsHalProxy sensors_hal_proxy(sensors_in_fd, sensors_out_fd,
+                                    &sensors_simulator);
   while (true) {
     auto result = ProcessWebrtcRequest(channel, sensors_simulator);
     if (!result.ok()) {
