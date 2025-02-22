@@ -15,10 +15,10 @@
  */
 
 #include <log/log.h>
-#include <multihal_sensors_transport.h>
 #include <multihal_sensors.h>
+#include <string>
 
-#include "common/libs/transport/channel_sharedfd.h"
+#include "common/libs/fs/shared_buf.h"
 
 using ::android::hardware::sensors::V2_1::implementation::ISensorsSubHal;
 
@@ -28,50 +28,26 @@ class VconsoleSensorsTransport : public goldfish::SensorsTransport {
  public:
   VconsoleSensorsTransport(const char* path)
       : console_sensors_fd_(cuttlefish::SharedFD::Open(path, O_RDWR)),
-        pure_sensors_fd_(console_sensors_fd_->UNMANAGED_Dup()),
-        sensors_channel_(console_sensors_fd_, console_sensors_fd_) {}
+        pure_sensors_fd_(console_sensors_fd_->UNMANAGED_Dup()) {}
 
   ~VconsoleSensorsTransport() override { close(pure_sensors_fd_); }
 
   int Send(const void* msg, int size) override {
-    auto message_result = cuttlefish::transport::CreateMessage(0, size);
-    if (!message_result.ok()) {
-      LOG(ERROR) << "Failed to allocate sensors message with size: " << size << " bytes. "
-                 << "Error message: " << message_result.error().Message();
+    auto write_bytes =
+        cuttlefish::WriteAll(console_sensors_fd_, (const char*)msg, size);
+    if (write_bytes < size) {
+      LOG(ERROR) << "Failed to write the full msg: " << msg;
       return -1;
     }
-
-    auto message = std::move(message_result.value());
-    std::memcpy(message->payload, msg, size);
-
-    auto send_result = sensors_channel_.SendRequest(*message);
-    if (!send_result.ok()) {
-      LOG(ERROR) << "Failed to send sensors message with size: " << size << " bytes. "
-                 << "Error message: " << send_result.error().Message();
-      return -1;
-    }
-
-    return size;
+    return 0;
   }
 
   int Receive(void* msg, int maxsize) override {
-    auto message_result = sensors_channel_.ReceiveMessage();
-    if (!message_result.ok()) {
-      LOG(ERROR) << "Failed to receive sensors message. "
-                 << "Error message: " << message_result.error().Message();
-      return -1;
+    auto read_bytes = console_sensors_fd_->Read((char*)msg, maxsize);
+    if (read_bytes < 0) {
+      LOG(ERROR) << "Failed to read the msg. Error: " << read_bytes;
     }
-
-    auto message = std::move(message_result.value());
-    if (message->payload_size > maxsize) {
-      LOG(ERROR) << "Received sensors message size is " << message->payload_size
-                 << " maximum supported size is " << maxsize;
-      return -1;
-    }
-
-    std::memcpy(msg, message->payload, message->payload_size);
-
-    return message->payload_size;
+    return read_bytes;
   }
 
   bool Ok() const override { return console_sensors_fd_->IsOpen(); }
@@ -86,7 +62,6 @@ class VconsoleSensorsTransport : public goldfish::SensorsTransport {
   // Fd() method which supposed to return pure fd used for
   // receive/send sensors data.
   int pure_sensors_fd_;
-  cuttlefish::transport::SharedFdChannel sensors_channel_;
 };
 
 }  // namespace
