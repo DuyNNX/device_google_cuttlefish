@@ -59,6 +59,9 @@ body {
   position: relative;
   margin-right: 6px;
 }
+#device-audio {
+  height: 44px;
+}
 
 #status-div {
   flex-grow: 1;
