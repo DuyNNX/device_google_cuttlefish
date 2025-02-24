@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a95c29a_a63a93ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3907928
+      },
+      "writtenOn": "2025-02-24T09:31:07Z",
+      "side": 1,
+      "message": "git fetch https://android.googlesource.com/device/google/cuttlefish refs/changes/20/1836620/9 \u0026\u0026 git checkout -b change-1836620 FETCH_HEAD",
+      "revId": "3869f43c3a58141140534132a070a78f6a562895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
