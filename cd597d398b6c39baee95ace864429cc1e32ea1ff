@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5ff0c8_15e086d4",
+        "filename": "tests/graphics/display/AndroidTest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-02-24T16:36:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4d982f6_07c6a1f4",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 89
+      },
+      "revId": "cd597d398b6c39baee95ace864429cc1e32ea1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88eec889_9a8ea4b6",
