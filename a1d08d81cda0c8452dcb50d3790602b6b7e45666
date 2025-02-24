@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1217b28f_5639df1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3446464
+      },
+      "writtenOn": "2025-02-24T07:50:03Z",
+      "side": 1,
+      "message": "Yes, I did!\n\nx86_64 VtsHalAudioCoreTargetTest:VtsHalAudioCoreTargetTest: Passed: 262, Failed: 0, Ignored: 253, Assumption Failed: 0  \n\nAll tests passed!\n\n\n[1/1] HAP#HAP/HAUC/STR/BV-01-C: PASSED (28.164s)\n\n\nHAP#HAP/HAUC/STR/BV-01-C is blocked by it, it can\u0027t pass withouth it and was original reason to make this change. I will add both of these to commit message, but HAP#HAP/HAUC/STR/BV-01-C won\u0027t run before aosp/3492251 is submitted",
+      "parentUuid": "f2951b04_4c360df2",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "a1d08d81cda0c8452dcb50d3790602b6b7e45666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "495397a6_10fdb3f0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
