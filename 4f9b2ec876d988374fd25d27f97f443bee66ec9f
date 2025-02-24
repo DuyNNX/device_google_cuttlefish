@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b8d2128_f8786887",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-24T21:11:14Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. The revised code ensures that the detacher is called when the JNIEnv* goes out of scope. However, on every call to Transmit(), both the thread attacher(jvm-\u003eAttachCurrentThread) and detacher(mVm-\u003eDetachCurrentThread()) are invoked even though the caller thread remains the same throughout. In constrast, the original implementation uses a static thread_local variable that initializes only once per thread, with the detacher being called only when the caller thread terminates and the destructor doesn\u0027t access any other thread_local variables.",
+      "parentUuid": "e5038018_0688bdfc",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "024e5756_c7c5c2c6",
         "filename": "host/commands/secure_env/jcardsim_interface.cpp",
         "patchSetId": 11
