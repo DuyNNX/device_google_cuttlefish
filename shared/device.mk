@@ -462,6 +462,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     com.android.hardware.security.secretkeeper
 
+$(call inherit-product, device/google/cuttlefish/shared/cf_jcardsim.mk)
+
 #
 # Power and PowerStats HALs
 #

@@ -50,6 +50,9 @@ NoDestructor<std::unordered_map<std::string_view, SecureHal>> kMapping([] {
       {"oemlock", SecureHal::kHostOemlockSecure},
       {"host_oemlock_secure", SecureHal::kHostOemlockSecure},
       {"host_secure_oemlock", SecureHal::kHostOemlockSecure},
+      {"guest_secure_element_insecure", SecureHal::kGuestSecureElementInsecure},
+      {"guest_secure_element_jcardsim_insecure",
+       SecureHal::kGuestSecureElementJcardsimInsecure},
   };
 }());
 
@@ -91,6 +94,12 @@ Result<void> ValidateSecureHals(const std::set<SecureHal>& secure_hals) {
                        secure_hals.count(SecureHal::kHostOemlockSecure);
   CF_EXPECT_LE(oemlock_impls, 1, "Choose at most one oemlock implementation");
 
+  auto secure_element_impls =
+      secure_hals.count(SecureHal::kGuestSecureElementInsecure) +
+      secure_hals.count(SecureHal::kGuestSecureElementJcardsimInsecure);
+  CF_EXPECT_LE(secure_element_impls, 1,
+               "Choose at most one secure element implementation");
+
   return {};
 }
 
@@ -114,6 +123,10 @@ std::string ToString(SecureHal hal_in) {
       return "host_oemlock_insecure";
     case SecureHal::kHostOemlockSecure:
       return "host_oemlock_secure";
+    case SecureHal::kGuestSecureElementInsecure:
+      return "guest_secure_element_insecure";
+    case SecureHal::kGuestSecureElementJcardsimInsecure:
+      return "guest_secure_element_jcardsim_insecure";
   }
 }
 

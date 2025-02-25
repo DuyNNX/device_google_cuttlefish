@@ -472,6 +472,10 @@ DEFINE_vec(enable_audio, fmt::format("{}", CF_DEFAULTS_ENABLE_AUDIO),
 DEFINE_vec(enable_usb, fmt::format("{}", CF_DEFAULTS_ENABLE_USB),
            "Whether to allow USB passthrough on the device");
 
+DEFINE_vec(enable_jcard_simulator,
+           fmt::format("{}", CF_DEFAULTS_ENABLE_JCARD_SIMULATOR),
+           "Whether to allow host jcard simulator on the device");
+
 DEFINE_vec(camera_server_port, std::to_string(CF_DEFAULTS_CAMERA_SERVER_PORT),
               "camera vsock port");
 
@@ -1063,12 +1067,14 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   // TODO: schuffelen - fix behavior on riscv64
   if (guest_configs[0].target_arch == Arch::RiscV64) {
-    static constexpr char kRiscv64Secure[] = "keymint,gatekeeper,oemlock";
+    static constexpr char kRiscv64Secure[] =
+        "keymint,gatekeeper,oemlock,guest_secure_element_insecure";
     SetCommandLineOptionWithMode("secure_hals", kRiscv64Secure,
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   } else {
     static constexpr char kDefaultSecure[] =
-        "oemlock,guest_keymint_insecure,guest_gatekeeper_insecure";
+        "oemlock,guest_keymint_insecure,guest_gatekeeper_insecure,guest_secure_"
+        "element_jcardim_insecure";
     SetCommandLineOptionWithMode("secure_hals", kDefaultSecure,
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
@@ -1221,6 +1227,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       CF_EXPECT(GET_FLAG_STR_VALUE(vhost_user_vsock));
   std::vector<std::string> ril_dns_vec =
       CF_EXPECT(GET_FLAG_STR_VALUE(ril_dns));
+  std::vector<bool> enable_jcard_simulator_vec =
+      CF_EXPECT(GET_FLAG_BOOL_VALUE(enable_jcard_simulator));
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
   std::vector<bool> enable_sandbox_vec = CF_EXPECT(GET_FLAG_BOOL_VALUE(
@@ -1469,6 +1477,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_openthread_node_id(num);
 
     // end of wifi, bluetooth, Thread, connectivity setup
+
+    // jcardsim
+    instance.set_enable_jcard_simulator(
+        enable_jcard_simulator_vec[instance_index]);
 
     if (vhost_user_vsock_vec[instance_index] == kVhostUserVsockModeAuto) {
       std::set<Arch> default_on_arch = {Arch::Arm64};

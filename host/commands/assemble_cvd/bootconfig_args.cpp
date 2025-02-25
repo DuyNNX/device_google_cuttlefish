@@ -209,6 +209,13 @@ Result<std::unordered_map<std::string, std::string>> BootconfigArgsFromConfig(
           ? "com.android.hardware.gatekeeper.nonsecure"
           : "com.android.hardware.gatekeeper.cf_remote";
 
+  // jcardsim
+  bootconfig_args
+      ["androidboot.vendor.apex.com.android.hardware.secure_element"] =
+          secure_hals.count(SecureHal::kGuestSecureElementInsecure)
+              ? "com.android.hardware.secure_element"
+              : "android.hardware.secure_element-service.jcardsim";
+
   bootconfig_args
       ["androidboot.vendor.apex.com.android.hardware.graphics.composer"] =
           instance.hwcomposer() == kHwComposerDrm
