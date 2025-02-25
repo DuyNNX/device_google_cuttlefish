@@ -30,3 +30,10 @@ java_library_host {
         "tradefed",
     ],
 }
+
+java_defaults {
+    name: "cuttlefish_host_test_utils_defaults",
+    data_native_bins: [
+        "cvd_internal_display",
+    ],
+}
