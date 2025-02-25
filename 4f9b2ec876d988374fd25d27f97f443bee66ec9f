@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9372d4ed_898d42a3",
+        "filename": "host/commands/secure_env/jcardsim_interface.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-25T07:08:16Z",
+      "side": 1,
+      "message": "Updated the code to call CloseChannel() even if SelectKeyMintApplet() or InternalTransmit() fails.",
+      "parentUuid": "024e5756_c7c5c2c6",
+      "range": {
+        "startLine": 231,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 74
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81c8363f_daf72ce0",
         "filename": "host/commands/secure_env/jcardsim_responder.cpp",
         "patchSetId": 11
@@ -170,6 +194,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb5b977_c782c51d",
+        "filename": "host/commands/secure_env/jcardsim_responder.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-25T07:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b926a214_0b9ced98",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 78
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5b1b4b_62366106",
@@ -183,6 +231,30 @@
       "writtenOn": "2025-02-19T21:03:53Z",
       "side": 1,
       "message": "One class is called `JCardSimInterface` and the other is `JcardsimResponder`: can the two use consistent casing on the first half, either `Jcardsim` or `JCardSim`?",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f08e05_497b7f31",
+        "filename": "host/commands/secure_env/jcardsim_responder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-25T07:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5b1b4b_62366106",
       "range": {
         "startLine": 26,
         "startChar": 6,
@@ -216,6 +288,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "243558a5_b13701ab",
+        "filename": "host/commands/secure_env/secure_env_not_windows_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-25T07:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4caa327c_bbc2e367",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4804281f_d9d723d3",
@@ -239,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b793f8_bbd23ba4",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-25T07:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4804281f_d9d723d3",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f140a06d_9b8ba9cc",
@@ -252,6 +372,30 @@
       "writtenOn": "2025-02-19T21:03:53Z",
       "side": 1,
       "message": "Can this be unconditional?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "4f9b2ec876d988374fd25d27f97f443bee66ec9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54afff0b_b8046f3f",
+        "filename": "shared/sepolicy/vendor/service_contexts",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-02-25T07:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f140a06d_9b8ba9cc",
       "range": {
         "startLine": 5,
         "startChar": 0,
