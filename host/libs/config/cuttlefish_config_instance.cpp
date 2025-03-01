@@ -1998,6 +1998,15 @@ bool CuttlefishConfig::InstanceSpecific::use_pmem() const {
   return (*Dictionary())[kCrosvmUsePmem].asBool();
 }
 
+static constexpr char kEnableNetwork[] = "enable_network";
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_network(
+    const bool enable_network) {
+  (*Dictionary())[kEnableNetwork] = enable_network;
+}
+bool CuttlefishConfig::InstanceSpecific::enable_network() const {
+  return (*Dictionary())[kEnableNetwork].asBool();
+}
+
 std::string CuttlefishConfig::InstanceSpecific::touch_socket_path(
     int touch_dev_idx) const {
   return PerInstanceInternalUdsPath(
