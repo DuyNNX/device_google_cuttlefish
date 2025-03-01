@@ -15,8 +15,8 @@
  */
 
 #include <log/log.h>
-#include <multihal_sensors_transport.h>
 #include <multihal_sensors.h>
+#include <multihal_sensors_transport.h>
 
 #include "common/libs/transport/channel_sharedfd.h"
 
@@ -28,15 +28,20 @@ class VconsoleSensorsTransport : public goldfish::SensorsTransport {
  public:
   VconsoleSensorsTransport(const char* path)
       : console_sensors_fd_(cuttlefish::SharedFD::Open(path, O_RDWR)),
-        pure_sensors_fd_(console_sensors_fd_->UNMANAGED_Dup()),
-        sensors_channel_(console_sensors_fd_, console_sensors_fd_) {}
+        pure_sensors_fd_(console_sensors_fd_->UNMANAGED_Dup()) {
+    if (console_sensors_fd_->SetTerminalRaw() < 0) {
+      LOG(FATAL) << "Could not make " << path
+                 << " a raw terminal: " << console_sensors_fd_->StrError();
+    }
+  }
 
   ~VconsoleSensorsTransport() override { close(pure_sensors_fd_); }
 
   int Send(const void* msg, int size) override {
     auto message_result = cuttlefish::transport::CreateMessage(0, size);
     if (!message_result.ok()) {
-      LOG(ERROR) << "Failed to allocate sensors message with size: " << size << " bytes. "
+      LOG(ERROR) << "Failed to allocate sensors message with size: " << size
+                 << " bytes. "
                  << "Error message: " << message_result.error().Message();
       return -1;
     }
@@ -46,7 +51,8 @@ class VconsoleSensorsTransport : public goldfish::SensorsTransport {
 
     auto send_result = sensors_channel_.SendRequest(*message);
     if (!send_result.ok()) {
-      LOG(ERROR) << "Failed to send sensors message with size: " << size << " bytes. "
+      LOG(ERROR) << "Failed to send sensors message with size: " << size
+                 << " bytes. "
                  << "Error message: " << send_result.error().Message();
       return -1;
     }
