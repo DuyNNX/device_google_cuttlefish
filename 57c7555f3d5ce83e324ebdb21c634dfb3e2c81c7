@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3a978a_c5327edf",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-01T04:47:10Z",
+      "side": 1,
+      "message": "Not the part of review. Noticed this `return 0` breaks guest boot. Just to make sure you\u0027re aware.",
+      "fixSuggestions": [
+        {
+          "fixId": "997e5389_b3bb6986",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "shared/sensors/multihal/entry.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    return write_bytes;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57c7555f3d5ce83e324ebdb21c634dfb3e2c81c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
