@@ -24,8 +24,8 @@
 
 #include <android-base/logging.h>
 
-#include "common/libs/utils/files.h"
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/files.h"
 #include "host/libs/config/fetcher_config.h"
 
 namespace cuttlefish {

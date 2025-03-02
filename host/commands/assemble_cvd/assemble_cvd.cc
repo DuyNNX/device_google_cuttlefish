@@ -121,7 +121,7 @@ Result<void> SaveConfig(const CuttlefishConfig& tmp_config_obj) {
 }
 
 #ifndef O_TMPFILE
-# define O_TMPFILE (020000000 | O_DIRECTORY)
+#define O_TMPFILE (020000000 | O_DIRECTORY)
 #endif
 
 Result<void> CreateLegacySymlinks(
@@ -370,7 +370,8 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     for (const auto& instance : config.Instances()) {
       auto os_builder = OsCompositeDiskBuilder(config, instance);
       creating_os_disk |= CF_EXPECT(os_builder.WillRebuildCompositeDisk());
-      if (instance.ap_boot_flow() != CuttlefishConfig::InstanceSpecific::APBootFlow::None) {
+      if (instance.ap_boot_flow() !=
+          CuttlefishConfig::InstanceSpecific::APBootFlow::None) {
         auto ap_builder = ApCompositeDiskBuilder(config, instance);
         creating_os_disk |= CF_EXPECT(ap_builder.WillRebuildCompositeDisk());
       }
@@ -435,8 +436,8 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
 
     if (log->LinkAtCwd(config.AssemblyPath("assemble_cvd.log"))) {
       LOG(ERROR) << "Unable to persist assemble_cvd log at "
-                  << config.AssemblyPath("assemble_cvd.log")
-                  << ": " << log->StrError();
+                 << config.AssemblyPath("assemble_cvd.log") << ": "
+                 << log->StrError();
     }
     for (const auto& instance : config.Instances()) {
       // Create instance directory if it doesn't exist.
@@ -558,7 +559,7 @@ fruit::Component<> FlagsComponent() {
       .install(CustomActionsComponent);
 }
 
-} // namespace
+}  // namespace
 
 Result<int> AssembleCvdMain(int argc, char** argv) {
   setenv("ANDROID_LOG_TAGS", "*:v", /* overwrite */ 0);
@@ -582,7 +583,8 @@ Result<int> AssembleCvdMain(int argc, char** argv) {
     CF_EXPECT(bytes_read >= 0, "Failed to read input files. Error was \""
                                    << input_fd->StrError() << "\"");
   }
-  std::vector<std::string> input_files = android::base::Split(input_files_str, "\n");
+  std::vector<std::string> input_files =
+      android::base::Split(input_files_str, "\n");
 
   FetcherConfig fetcher_config = FindFetcherConfig(input_files);
 
@@ -650,7 +652,7 @@ Result<int> AssembleCvdMain(int argc, char** argv) {
   return 0;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
 
 int main(int argc, char** argv) {
   auto res = cuttlefish::AssembleCvdMain(argc, argv);

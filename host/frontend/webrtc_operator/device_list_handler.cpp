@@ -17,8 +17,7 @@
 
 namespace cuttlefish {
 
-DeviceListHandler::DeviceListHandler(struct lws* wsi,
-                                           DeviceRegistry& registry)
+DeviceListHandler::DeviceListHandler(struct lws* wsi, DeviceRegistry& registry)
     : DynHandler(wsi), registry_(registry) {}
 
 HttpStatusCode DeviceListHandler::DoGet() {
@@ -32,8 +31,6 @@ HttpStatusCode DeviceListHandler::DoGet() {
   AppendDataOut(replyAsString);
   return HttpStatusCode::Ok;
 }
-HttpStatusCode DeviceListHandler::DoPost() {
-  return HttpStatusCode::NotFound;
-}
+HttpStatusCode DeviceListHandler::DoPost() { return HttpStatusCode::NotFound; }
 
 }  // namespace cuttlefish

@@ -17,7 +17,5 @@
 #pragma once
 
 namespace cuttlefish {
-namespace webrtc_streaming {
-
-}  // namespace webrtc_streaming
+namespace webrtc_streaming {}  // namespace webrtc_streaming
 }  // namespace cuttlefish

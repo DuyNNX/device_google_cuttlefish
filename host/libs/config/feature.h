@@ -155,8 +155,9 @@ Result<void> Feature<Subclass>::TopologicalVisit(
               "Cycle detected while visiting " << feature->Name());
     features_status[feature] = Status::VISITING;
     for (const auto& dependency : feature->Dependencies()) {
-      CF_EXPECT(dependency != nullptr,
-                "SetupFeature " << feature->Name() << " has a null dependency.");
+      CF_EXPECT(dependency != nullptr, "SetupFeature "
+                                           << feature->Name()
+                                           << " has a null dependency.");
       CF_EXPECT(visit(dependency),
                 "Error detected while visiting " << feature->Name());
     }

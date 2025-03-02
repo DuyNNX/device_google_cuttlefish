@@ -26,8 +26,8 @@
 #include <thread>
 #include <vector>
 
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/environment.h"
@@ -49,8 +49,10 @@ std::set<std::string> FallbackDirs() {
   std::string parent_path = StringFromEnv("HOME", ".");
   paths.insert(parent_path + "/cuttlefish_assembly");
 
-  std::unique_ptr<DIR, int(*)(DIR*)> dir(opendir(parent_path.c_str()), closedir);
-  for (auto entity = readdir(dir.get()); entity != nullptr; entity = readdir(dir.get())) {
+  std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(parent_path.c_str()),
+                                          closedir);
+  for (auto entity = readdir(dir.get()); entity != nullptr;
+       entity = readdir(dir.get())) {
     std::string subdir(entity->d_name);
     if (!android::base::StartsWith(subdir, "cuttlefish_runtime.")) {
       continue;
@@ -85,7 +87,7 @@ std::set<pid_t> GetCandidateProcessGroups(const std::set<std::string>& dirs) {
   }
   int64_t pid;
   std::set<pid_t> ret{};
-  while(fscanf(cmd_out.get(), "%" PRId64, &pid) != EOF) {
+  while (fscanf(cmd_out.get(), "%" PRId64, &pid) != EOF) {
     pid_t pgid = getpgid(static_cast<pid_t>(pid));
     if (pgid < 0) {
       LOG(ERROR) << "Unable to get process group of " << pid << ": "
@@ -100,10 +102,10 @@ std::set<pid_t> GetCandidateProcessGroups(const std::set<std::string>& dirs) {
 }
 
 int FallBackStop(const std::set<std::string>& dirs) {
-  auto exit_code = 1; // Having to fallback is an error
+  auto exit_code = 1;  // Having to fallback is an error
 
   auto process_groups = GetCandidateProcessGroups(dirs);
-  for (auto pgid: process_groups) {
+  for (auto pgid : process_groups) {
     LOG(INFO) << "Sending SIGKILL to process group " << pgid;
     auto retval = killpg(pgid, SIGKILL);
     if (retval < 0) {
@@ -151,8 +153,7 @@ void ReleaseAllocdResources(SharedFD allocd_sock, uint32_t session_id) {
   Json::Value config;
   Json::Value request_list;
   Json::Value req;
-  req["request_type"] =
-      ReqTyToStr(RequestType::StopSession);
+  req["request_type"] = ReqTyToStr(RequestType::StopSession);
   req["session_id"] = session_id;
   request_list.append(req);
   config["config_request"]["request_list"] = request_list;
@@ -245,8 +246,8 @@ int StopCvdMain(const std::int32_t wait_for_launcher,
   return exit_code;
 }
 
-} // namespace
-} // namespace cuttlefish
+}  // namespace
+}  // namespace cuttlefish
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);

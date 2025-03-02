@@ -39,4 +39,4 @@ IfaceConfig DefaultNetworkInterfaces(int num);
 // Acquires interfaces from the resource allocator daemon.
 std::optional<IfaceConfig> AllocateNetworkInterfaces();
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

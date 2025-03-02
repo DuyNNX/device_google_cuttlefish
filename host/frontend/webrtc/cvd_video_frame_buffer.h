@@ -41,13 +41,13 @@ class CvdVideoFrameBuffer : public webrtc_streaming::VideoFrameBuffer {
   int StrideU() const override;
   int StrideV() const override;
 
-  const uint8_t *DataY() const override;
-  const uint8_t *DataU() const override;
-  const uint8_t *DataV() const override;
+  const uint8_t* DataY() const override;
+  const uint8_t* DataU() const override;
+  const uint8_t* DataV() const override;
 
-  uint8_t *DataY() { return y_.data(); }
-  uint8_t *DataU() { return u_.data(); }
-  uint8_t *DataV() { return v_.data(); }
+  uint8_t* DataY() { return y_.data(); }
+  uint8_t* DataU() { return u_.data(); }
+  uint8_t* DataV() { return v_.data(); }
 
   std::size_t DataSizeY() const override { return y_.size(); }
   std::size_t DataSizeU() const override { return u_.size(); }
@@ -61,4 +61,4 @@ class CvdVideoFrameBuffer : public webrtc_streaming::VideoFrameBuffer {
   std::vector<std::uint8_t> v_;
 };
 
-}
+}  // namespace cuttlefish

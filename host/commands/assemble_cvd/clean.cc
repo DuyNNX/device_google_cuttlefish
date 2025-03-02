@@ -55,11 +55,12 @@ Result<void> CleanPriorFiles(const std::string& path,
     }
     return {};
   }
-  std::unique_ptr<DIR, int(*)(DIR*)> dir(opendir(path.c_str()), closedir);
+  std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(path.c_str()), closedir);
   if (!dir) {
     return CF_ERRNO("Could not clean \"" << path << "\"");
   }
-  for (auto entity = readdir(dir.get()); entity != nullptr; entity = readdir(dir.get())) {
+  for (auto entity = readdir(dir.get()); entity != nullptr;
+       entity = readdir(dir.get())) {
     std::string entity_name(entity->d_name);
     if (entity_name == "." || entity_name == "..") {
       continue;
@@ -131,7 +132,7 @@ Result<void> CleanPriorFiles(const std::vector<std::string>& paths,
   return {};
 }
 
-} // namespace
+}  // namespace
 
 Result<void> CleanPriorFiles(const std::set<std::string>& preserving,
                              const std::vector<std::string>& clean_dirs) {
@@ -142,10 +143,10 @@ Result<void> CleanPriorFiles(const std::set<std::string>& preserving,
   paths.insert(paths.end(), clean_dirs.begin(), clean_dirs.end());
   using android::base::Join;
   CF_EXPECT(CleanPriorFiles(paths, preserving),
-            "CleanPriorFiles("
-                << "paths = {" << Join(paths, ", ") << "}, "
-                << "preserving = {" << Join(preserving, ", ") << "}) failed");
+            "CleanPriorFiles(" << "paths = {" << Join(paths, ", ") << "}, "
+                               << "preserving = {" << Join(preserving, ", ")
+                               << "}) failed");
   return {};
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

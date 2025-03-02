@@ -37,6 +37,7 @@ struct KernelLogEventsHandler {
 
   int AddSubscriber(std::function<void(const Json::Value&)> subscriber);
   void Unsubscribe(int subscriber_id);
+
  private:
   void ReadLoop();
   void DeliverEvent(const Json::Value& event);

@@ -80,9 +80,9 @@ int GetDefaultVsockCid() {
   return default_vsock_cid;
 }
 
-int GetVsockServerPort(const int base,
-                       const int vsock_guest_cid /**< per instance guest cid */) {
-    return base + (vsock_guest_cid - 3);
+int GetVsockServerPort(
+    const int base, const int vsock_guest_cid /**< per instance guest cid */) {
+  return base + (vsock_guest_cid - 3);
 }
 
 std::string GetGlobalConfigFileLink() {
@@ -99,7 +99,7 @@ std::string RandomSerialNumber(const std::string& prefix) {
   const char hex_characters[] = "0123456789ABCDEF";
   std::srand(time(0));
   char str[10];
-  for(int i=0; i<10; i++){
+  for (int i = 0; i < 10; i++) {
     str[i] = hex_characters[rand() % strlen(hex_characters)];
   }
   return prefix + str;
@@ -110,9 +110,7 @@ std::string DefaultHostArtifactsPath(const std::string& file_name) {
          file_name;
 }
 
-std::string HostBinaryDir() {
-  return DefaultHostArtifactsPath("bin");
-}
+std::string HostBinaryDir() { return DefaultHostArtifactsPath("bin"); }
 
 bool UseQemuPrebuilt() {
   const std::string target_prod_str = StringFromEnv("TARGET_PRODUCT", "");
@@ -143,8 +141,8 @@ std::string HostUsrSharePath(const std::string& binary_name) {
 
 std::string HostQemuBiosPath() {
   if (UseQemuPrebuilt()) {
-    return DefaultHostArtifactsPath(
-        "usr/share/qemu/" + HostArchStr() + "-linux-gnu");
+    return DefaultHostArtifactsPath("usr/share/qemu/" + HostArchStr() +
+                                    "-linux-gnu");
   }
   return "/usr/share/qemu";
 }
@@ -171,4 +169,4 @@ bool HostSupportsQemuCli() {
   return supported;
 }
 
-}
+}  // namespace cuttlefish

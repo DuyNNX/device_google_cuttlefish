@@ -21,8 +21,8 @@
 #include "common/libs/utils/files.h"
 #include "host/commands/modem_simulator/device_config.h"
 #include "host/commands/modem_simulator/network_service.h"
-#include "host/commands/modem_simulator/pdu_parser.h"
 #include "host/commands/modem_simulator/nvram_config.h"
+#include "host/commands/modem_simulator/pdu_parser.h"
 
 namespace cuttlefish {
 
@@ -33,13 +33,13 @@ constexpr int kSimPukMaxRetryTimes = 10;
 static const std::string kDefaultPinCode = "1234";
 static const std::string kDefaultPukCode = "12345678";
 
-static const std::string MF_SIM       = "3F00";
-static const std::string DF_TELECOM   = "7F10";
+static const std::string MF_SIM = "3F00";
+static const std::string DF_TELECOM = "7F10";
 static const std::string DF_PHONEBOOK = "5F3A";
-static const std::string DF_GRAPHICS  = "5F50";
-static const std::string DF_GSM       = "7F20";
-static const std::string DF_CDMA      = "7F25";
-static const std::string DF_ADF       = "7FFF";  // UICC access
+static const std::string DF_GRAPHICS = "5F50";
+static const std::string DF_GSM = "7F20";
+static const std::string DF_CDMA = "7F25";
+static const std::string DF_ADF = "7FFF";  // UICC access
 
 // In an ADN record, everything but the alpha identifier
 // is in a footer that's 14 bytes
@@ -50,11 +50,11 @@ constexpr int kMaxNumberSizeBytes = 11;
 constexpr int kMaxLogicalChannels = 3;
 
 const std::map<SimService::SimStatus, std::string> gSimStatusResponse = {
-    {SimService::SIM_STATUS_ABSENT,     ModemService::kCmeErrorSimNotInserted},
-    {SimService::SIM_STATUS_NOT_READY,  ModemService::kCmeErrorSimBusy},
-    {SimService::SIM_STATUS_READY,      "+CPIN: READY"},
-    {SimService::SIM_STATUS_PIN,        "+CPIN: SIM PIN"},
-    {SimService::SIM_STATUS_PUK,        "+CPIN: SIM PUK"},
+    {SimService::SIM_STATUS_ABSENT, ModemService::kCmeErrorSimNotInserted},
+    {SimService::SIM_STATUS_NOT_READY, ModemService::kCmeErrorSimBusy},
+    {SimService::SIM_STATUS_READY, "+CPIN: READY"},
+    {SimService::SIM_STATUS_PIN, "+CPIN: SIM PIN"},
+    {SimService::SIM_STATUS_PUK, "+CPIN: SIM PUK"},
 };
 
 /* SimFileSystem */
@@ -88,7 +88,7 @@ std::string SimService::SimFileSystem::GetCommonIccEFPath(EFId efid) {
 }
 
 std::string SimService::SimFileSystem::GetUsimEFPath(EFId efid) {
-  switch(efid) {
+  switch (efid) {
     case EF_SMS:
     case EF_EXT5:
     case EF_EXT6:
@@ -132,25 +132,25 @@ std::string SimService::SimFileSystem::GetUsimEFPath(EFId efid) {
     default:
       std::string path = GetCommonIccEFPath(efid);
       if (path.empty()) {
-        // The EFids in USIM phone book entries are decided by the card manufacturer.
-        // So if we don't match any of the cases above and if it's a USIM return
-        // the phone book path.
+        // The EFids in USIM phone book entries are decided by the card
+        // manufacturer. So if we don't match any of the cases above and if it's
+        // a USIM return the phone book path.
         return MF_SIM + DF_TELECOM + DF_PHONEBOOK;
       }
       return path;
   }
 }
 
-XMLElement* SimService::SimFileSystem::FindAttribute(XMLElement *parent,
-                                                     const std::string& attr_name,
-                                                     const std::string& attr_value) {
+XMLElement* SimService::SimFileSystem::FindAttribute(
+    XMLElement* parent, const std::string& attr_name,
+    const std::string& attr_value) {
   if (parent == nullptr) {
     return nullptr;
   }
 
   XMLElement* child = parent->FirstChildElement();
   while (child) {
-    const XMLAttribute *attr = child->FindAttribute(attr_name.c_str());
+    const XMLAttribute* attr = child->FindAttribute(attr_name.c_str());
     if (attr && attr->Value() == attr_value) {
       break;
     }
@@ -167,7 +167,7 @@ XMLElement* SimService::SimFileSystem::AppendNewElement(XMLElement* parent,
 }
 
 XMLElement* SimService::SimFileSystem::AppendNewElementWithText(
-        XMLElement* parent, const char* name, const char* text) {
+    XMLElement* parent, const char* name, const char* text) {
   auto element = doc.NewElement(name);
   auto xml_text = doc.NewText(text);
   element->InsertEndChild(xml_text);
@@ -189,7 +189,8 @@ bool SimService::PinStatus::CheckPasswordValid(std::string_view password) {
 }
 
 bool SimService::PinStatus::VerifyPIN(const std::string_view pin) {
-  if (pin.size() < kSimPinSizeRange.first || pin.size() > kSimPinSizeRange.second) {
+  if (pin.size() < kSimPinSizeRange.first ||
+      pin.size() > kSimPinSizeRange.second) {
     return false;
   }
 
@@ -305,7 +306,7 @@ std::vector<CommandHandler> SimService::InitializeCommandHandlers() {
                      }),
       CommandHandler("+CSIM=",
                      [this](const Client& client, std::string& cmd) {
-                     this->HandleCSIM_IO(client, cmd);
+                       this->HandleCSIM_IO(client, cmd);
                      }),
       CommandHandler(
           "+CIMI",
@@ -346,13 +347,13 @@ std::vector<CommandHandler> SimService::InitializeCommandHandlers() {
                        this->HandleCdmaRoamingPreference(client, cmd);
                      }),
       CommandHandler("^MBAU=",
-                    [this](const Client& client, std::string& cmd) {
-                    this->HandleSimAuthentication(client, cmd);
-                    }),
+                     [this](const Client& client, std::string& cmd) {
+                       this->HandleSimAuthentication(client, cmd);
+                     }),
       CommandHandler("+REMOTEUPADATEPHONENUMBER",
-                    [this](const Client& client, std::string& cmd) {
-                      this->HandlePhoneNumberUpdate(client,cmd);
-                    }),
+                     [this](const Client& client, std::string& cmd) {
+                       this->HandlePhoneNumberUpdate(client, cmd);
+                     }),
   };
   return (command_handlers);
 }
@@ -364,7 +365,9 @@ void SimService::InitializeServiceState() {
 
   // Max logical channels: 3
   logical_channels_ = {
-      LogicalChannel(1), LogicalChannel(2), LogicalChannel(kMaxLogicalChannels),
+      LogicalChannel(1),
+      LogicalChannel(2),
+      LogicalChannel(kMaxLogicalChannels),
   };
 }
 
@@ -373,7 +376,8 @@ void SimService::InitializeSimFileSystemAndSimState() {
   auto sim_type = nvram_config->sim_type();
   std::stringstream ss;
   if (sim_type == 2) {  // Special sim card for CtsCarrierApiTestCases
-    ss << "iccprofile_for_sim" << service_id_ << "_for_CtsCarrierApiTestCases.xml";
+    ss << "iccprofile_for_sim" << service_id_
+       << "_for_CtsCarrierApiTestCases.xml";
   } else {
     ss << "iccprofile_for_sim" << service_id_ << ".xml";
   }
@@ -390,14 +394,16 @@ void SimService::InitializeSimFileSystemAndSimState() {
 
     if (sim_type == 2) {  // Special sim card for CtsCarrierApiTestCases
       ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_
-          << "_for_CtsCarrierApiTestCases.xml";
+         << "_for_CtsCarrierApiTestCases.xml";
     } else {
-      ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_ << ".xml";
+      ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_
+         << ".xml";
     }
 
     auto etc_file_path =
         cuttlefish::modem::DeviceConfig::DefaultHostArtifactsPath(ss.str());
-    if (!cuttlefish::FileExists(etc_file_path) || !cuttlefish::FileHasContent(etc_file_path)) {
+    if (!cuttlefish::FileExists(etc_file_path) ||
+        !cuttlefish::FileHasContent(etc_file_path)) {
       sim_status_ = SIM_STATUS_ABSENT;
       return;
     }
@@ -412,7 +418,7 @@ void SimService::InitializeSimFileSystemAndSimState() {
     return;
   }
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     LOG(ERROR) << "Unable to find root element: IccProfile";
     sim_status_ = SIM_STATUS_ABSENT;
@@ -430,7 +436,7 @@ void SimService::InitializeSimFileSystemAndSimState() {
   pin2_status_.pin_remaining_times_ = kSimPinMaxRetryTimes;
   pin2_status_.puk_remaining_times_ = kSimPukMaxRetryTimes;
 
-  XMLElement *pin_profile = root->FirstChildElement("PinProfile");
+  XMLElement* pin_profile = root->FirstChildElement("PinProfile");
   if (pin_profile) {
     // Pin1 status
     auto pin_state = pin_profile->FirstChildElement("PINSTATE");
@@ -454,12 +460,14 @@ void SimService::InitializeSimFileSystemAndSimState() {
 
     auto pin_remaining_times = pin_profile->FirstChildElement("PINREMAINTIMES");
     if (pin_remaining_times) {
-      pin1_status_.pin_remaining_times_ = std::stoi(pin_remaining_times->GetText());
+      pin1_status_.pin_remaining_times_ =
+          std::stoi(pin_remaining_times->GetText());
     }
 
     auto puk_remaining_times = pin_profile->FirstChildElement("PUKREMAINTIMES");
     if (puk_remaining_times) {
-      pin1_status_.puk_remaining_times_ = std::stoi(puk_remaining_times->GetText());
+      pin1_status_.puk_remaining_times_ =
+          std::stoi(puk_remaining_times->GetText());
     }
 
     // Pin2 status
@@ -473,14 +481,18 @@ void SimService::InitializeSimFileSystemAndSimState() {
       pin2_status_.puk_ = puk2_code->GetText();
     }
 
-    auto pin2_remaining_times = pin_profile->FirstChildElement("PIN2REMAINTIMES");
+    auto pin2_remaining_times =
+        pin_profile->FirstChildElement("PIN2REMAINTIMES");
     if (pin2_remaining_times) {
-      pin2_status_.pin_remaining_times_ = std::stoi(pin2_remaining_times->GetText());
+      pin2_status_.pin_remaining_times_ =
+          std::stoi(pin2_remaining_times->GetText());
     }
 
-    auto puk2_remaining_times = pin_profile->FirstChildElement("PUK2REMAINTIMES");
+    auto puk2_remaining_times =
+        pin_profile->FirstChildElement("PUK2REMAINTIMES");
     if (puk2_remaining_times) {
-      pin2_status_.puk_remaining_times_ = std::stoi(puk2_remaining_times->GetText());
+      pin2_status_.puk_remaining_times_ =
+          std::stoi(puk2_remaining_times->GetText());
     }
   }
 }
@@ -500,20 +512,21 @@ void SimService::InitializeFacilityLock() {
       {"AC", FacilityLock(FacilityLock::LockStatus::DISABLE)},
   };
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     LOG(ERROR) << "Unable to find root element: IccProfile";
     sim_status_ = SIM_STATUS_ABSENT;
     return;
   }
 
-  XMLElement *facility_lock = root->FirstChildElement("FacilityLock");
+  XMLElement* facility_lock = root->FirstChildElement("FacilityLock");
   if (!facility_lock) {
     LOG(ERROR) << "Unable to find element: FacilityLock";
     return;
   }
 
-  for (auto iter = facility_lock_.begin(); iter != facility_lock_.end(); ++iter) {
+  for (auto iter = facility_lock_.begin(); iter != facility_lock_.end();
+       ++iter) {
     auto lock_status = facility_lock->FirstChildElement(iter->first.c_str());
     if (lock_status) {
       std::string state = lock_status->GetText();
@@ -525,14 +538,14 @@ void SimService::InitializeFacilityLock() {
 }
 
 void SimService::SavePinStateToIccProfile() {
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     LOG(ERROR) << "Unable to find root element: IccProfile";
     sim_status_ = SIM_STATUS_ABSENT;
     return;
   }
 
-  XMLElement *pin_profile = root->FirstChildElement("PinProfile");
+  XMLElement* pin_profile = root->FirstChildElement("PinProfile");
   if (!pin_profile) {
     pin_profile = sim_file_system_.AppendNewElement(root, "PinProfile");
   }
@@ -553,23 +566,24 @@ void SimService::SavePinStateToIccProfile() {
   // Pin1 status
   auto pin_state = pin_profile->FirstChildElement("PINSTATE");
   if (!pin_state) {
-    pin_state = sim_file_system_.AppendNewElementWithText(pin_profile, "PINSTATE", text);
+    pin_state = sim_file_system_.AppendNewElementWithText(pin_profile,
+                                                          "PINSTATE", text);
   } else {
     pin_state->SetText(text);
   }
 
   auto pin_code = pin_profile->FirstChildElement("PINCODE");
   if (!pin_code) {
-    pin_code = sim_file_system_.AppendNewElementWithText(pin_profile, "PINCODE",
-        pin1_status_.pin_.c_str());
+    pin_code = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PINCODE", pin1_status_.pin_.c_str());
   } else {
     pin_code->SetText(pin1_status_.pin_.c_str());
   }
 
   auto puk_code = pin_profile->FirstChildElement("PUKCODE");
   if (!puk_code) {
-    puk_code = sim_file_system_.AppendNewElementWithText(pin_profile, "PUKCODE",
-        pin1_status_.puk_.c_str());
+    puk_code = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PUKCODE", pin1_status_.puk_.c_str());
   } else {
     puk_code->SetText(pin1_status_.puk_.c_str());
   }
@@ -579,8 +593,8 @@ void SimService::SavePinStateToIccProfile() {
 
   auto pin_remaining_times = pin_profile->FirstChildElement("PINREMAINTIMES");
   if (!pin_remaining_times) {
-    pin_remaining_times = sim_file_system_.AppendNewElementWithText(pin_profile,
-        "PINREMAINTIMES", ss.str().c_str());
+    pin_remaining_times = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PINREMAINTIMES", ss.str().c_str());
   } else {
     pin_remaining_times->SetText(ss.str().c_str());
   }
@@ -590,8 +604,8 @@ void SimService::SavePinStateToIccProfile() {
 
   auto puk_remaining_times = pin_profile->FirstChildElement("PUKREMAINTIMES");
   if (!puk_remaining_times) {
-    puk_remaining_times = sim_file_system_.AppendNewElementWithText(pin_profile,
-        "PUKREMAINTIMES", ss.str().c_str());
+    puk_remaining_times = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PUKREMAINTIMES", ss.str().c_str());
   } else {
     puk_remaining_times->SetText(ss.str().c_str());
   }
@@ -599,16 +613,16 @@ void SimService::SavePinStateToIccProfile() {
   // Pin2 status
   auto pin2_code = pin_profile->FirstChildElement("PIN2CODE");
   if (!pin2_code) {
-    pin2_code = sim_file_system_.AppendNewElementWithText(pin_profile, "PIN2CODE",
-        pin2_status_.pin_.c_str());
+    pin2_code = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PIN2CODE", pin2_status_.pin_.c_str());
   } else {
     pin2_code->SetText(pin2_status_.pin_.c_str());
   }
 
   auto puk2_code = pin_profile->FirstChildElement("PUK2CODE");
   if (!puk2_code) {
-    puk2_code = sim_file_system_.AppendNewElementWithText(pin_profile, "PUK2CODE",
-        pin2_status_.puk_.c_str());
+    puk2_code = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PUK2CODE", pin2_status_.puk_.c_str());
   } else {
     puk2_code->SetText(pin2_status_.puk_.c_str());
   }
@@ -619,8 +633,8 @@ void SimService::SavePinStateToIccProfile() {
 
   auto pin2_remaining_times = pin_profile->FirstChildElement("PIN2REMAINTIMES");
   if (!pin2_remaining_times) {
-    pin2_remaining_times = sim_file_system_.AppendNewElementWithText(pin_profile,
-        "PINREMAINTIMES", ss.str().c_str());
+    pin2_remaining_times = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PINREMAINTIMES", ss.str().c_str());
   } else {
     pin2_remaining_times->SetText(ss.str().c_str());
   }
@@ -630,8 +644,8 @@ void SimService::SavePinStateToIccProfile() {
 
   auto puk2_remaining_times = pin_profile->FirstChildElement("PUK2REMAINTIMES");
   if (!puk2_remaining_times) {
-    puk2_remaining_times = sim_file_system_.AppendNewElementWithText(pin_profile,
-        "PUK2REMAINTIMES", ss.str().c_str());
+    puk2_remaining_times = sim_file_system_.AppendNewElementWithText(
+        pin_profile, "PUK2REMAINTIMES", ss.str().c_str());
   } else {
     puk2_remaining_times->SetText(ss.str().c_str());
   }
@@ -641,21 +655,22 @@ void SimService::SavePinStateToIccProfile() {
 }
 
 void SimService::SaveFacilityLockToIccProfile() {
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     LOG(ERROR) << "Unable to find root element: IccProfile";
     sim_status_ = SIM_STATUS_ABSENT;
     return;
   }
 
-  XMLElement *facility_lock = root->FirstChildElement("FacilityLock");
+  XMLElement* facility_lock = root->FirstChildElement("FacilityLock");
   if (!facility_lock) {
     facility_lock = sim_file_system_.AppendNewElement(root, "FacilityLock");
   }
 
   const char* text = "DISABLE";
 
-  for (auto iter = facility_lock_.begin(); iter != facility_lock_.end(); ++iter) {
+  for (auto iter = facility_lock_.begin(); iter != facility_lock_.end();
+       ++iter) {
     if (iter->second.lock_status == FacilityLock::LockStatus::ENABLE) {
       text = "ENABLE";
     } else {
@@ -663,8 +678,8 @@ void SimService::SaveFacilityLockToIccProfile() {
     }
     auto element = facility_lock->FirstChildElement(iter->first.c_str());
     if (!element) {
-      element = sim_file_system_.AppendNewElementWithText(facility_lock,
-          iter->first.c_str(), text);
+      element = sim_file_system_.AppendNewElementWithText(
+          facility_lock, iter->first.c_str(), text);
     } else {
       element->SetText(text);
     }
@@ -710,12 +725,12 @@ bool SimService::IsFixedDialNumber(std::string_view number) {
     return false;
   }
 
-  XMLElement *final = ef->FirstChildElement("SIMIO");
+  XMLElement* final = ef->FirstChildElement("SIMIO");
   while (final) {
     std::string record = final->GetText();
     int footerOffset = record.length() - kFooterSizeBytes * 2;
-    int numberLength = (record[footerOffset] - '0') * 16 +
-                        record[footerOffset + 1] - '0';
+    int numberLength =
+        (record[footerOffset] - '0') * 16 + record[footerOffset + 1] - '0';
     if (numberLength > kMaxNumberSizeBytes) {  // Invalid number length
       final = final->NextSiblingElement("SIMIO");
       continue;
@@ -749,8 +764,8 @@ std::string SimService::GetPhoneNumber() {
   }
   std::string record = final->GetText();
   int footerOffset = record.length() - kFooterSizeBytes * 2;
-  int numberLength = (record[footerOffset] - '0') * 16 +
-                      record[footerOffset + 1] - '0';
+  int numberLength =
+      (record[footerOffset] - '0') * 16 + record[footerOffset + 1] - '0';
   if (numberLength > kMaxNumberSizeBytes) {  // Invalid number length
     return "";
   }
@@ -781,7 +796,7 @@ bool SimService::SetPhoneNumber(std::string_view number) {
   if (number.size() == 12 && number.compare("68") == 0) {
     record.replace(footerOffset + 6, bcd_number.size(), bcd_number);
     newLength = 8;
-  } else { // Skip Type(81)
+  } else {  // Skip Type(81)
     record.replace(footerOffset + 4, bcd_number.size(), bcd_number);
     newLength = (bcd_number.size() + 2) / 2;
   }
@@ -794,9 +809,7 @@ bool SimService::SetPhoneNumber(std::string_view number) {
   return true;
 }
 
-SimService::SimStatus SimService::GetSimStatus() const {
-  return sim_status_;
-}
+SimService::SimStatus SimService::GetSimStatus() const { return sim_status_; }
 
 std::string SimService::GetSimOperator() {
   XMLElement* root = sim_file_system_.GetRootElement();
@@ -831,9 +844,9 @@ std::string SimService::GetSimOperator() {
     return "";
   }
 
-  XMLElement *sim_io = ef->FirstChildElement("SIMIO");
+  XMLElement* sim_io = ef->FirstChildElement("SIMIO");
   while (sim_io) {
-    const XMLAttribute *attr_cmd = sim_io->FindAttribute("cmd");
+    const XMLAttribute* attr_cmd = sim_io->FindAttribute("cmd");
     std::string attr_value = attr_cmd ? attr_cmd->Value() : "";
     if (attr_cmd && attr_value == "B0") {
       break;
@@ -847,7 +860,7 @@ std::string SimService::GetSimOperator() {
   }
 
   std::string length = sim_io->GetText();
-  int mnc_size = std::stoi(length.substr(length.size() -2));
+  int mnc_size = std::stoi(length.substr(length.size() - 2));
 
   return imsi.substr(0, 3 + mnc_size);
 }
@@ -897,33 +910,28 @@ void SimService::HandleSIMStatusReq(const Client& client) {
  * +CRSM=<command>[,<fileid>                +CRSM: <sw1>,<sw2>[,<response>]
  * [,<P1>,<P2>,<P3>[,<data>[,<pathid>]]]]   +CME ERROR: <err>
  *
- * <command>: (command passed on by the MT to the SIM; refer 3GPP TS 51.011 [28]):
- *   176 READ BINARY
- *   178 READ RECORD
- *   192 GET RESPONSE
- *   214 UPDATE BINARY
- *   220 UPDATE RECORD
- *   242 STATUS
- *   203 RETRIEVE DATA
- *   219 SET DATA
+ * <command>: (command passed on by the MT to the SIM; refer
+ * 3GPP TS 51.011 [28]): 176 READ BINARY 178 READ RECORD 192 GET RESPONSE 214
+ * UPDATE BINARY 220 UPDATE RECORD 242 STATUS 203 RETRIEVE DATA 219 SET DATA
  *
- * <fileid>: integer type; this is the identifier of a elementary datafile on SIM.
- *           Mandatory for every command except STATUS.
+ * <fileid>: integer type; this is the identifier of a elementary datafile on
+ * SIM. Mandatory for every command except STATUS.
  *
  * <P1>, <P2>, <P3>: integer type; parameters passed on by the MT to the SIM.
  *                   These parameters are mandatory for every command,
  *                   except GET RESPONSE and STATUS.
  *
- * <data>: information which shall be written to the SIM (hexadecimal character format).
+ * <data>: information which shall be written to the SIM (hexadecimal character
+ * format).
  *
- * <pathid>: string type; contains the path of an elementary file on the SIM/UICC
- *           in hexadecimal format.
+ * <pathid>: string type; contains the path of an elementary file on the
+ * SIM/UICC in hexadecimal format.
  *
  * <sw1>, <sw2>: integer type; information from the SIM about the execution of
  *               the actual command.
  *
- * <response>: response of a successful completion of the command previously issued
- *             (hexadecimal character format; refer +CSCS).
+ * <response>: response of a successful completion of the command previously
+ * issued (hexadecimal character format; refer +CSCS).
  */
 void SimService::HandleSIM_IO(const Client& client,
                               const std::string& command) {
@@ -933,8 +941,12 @@ void SimService::HandleSIM_IO(const Client& client,
   CommandParser cmd(command);
   cmd.SkipPrefix();  // skip "AT+CRSM="
 
-  if (*cmd == "242,0,0,0,0") { //  for cts teset
-    responses.push_back("+CRSM: 144,0,62338202782183023F00A50C80016187010183040007DBF08A01058B062F0601020002C60C90016083010183010A83010D8102FFFF");
+  if (*cmd == "242,0,0,0,0") {  //  for cts teset
+    responses.push_back(
+        "+CRSM: "
+        "144,0,"
+        "62338202782183023F00A50C80016187010183040007DBF08A01058B062F0601020002"
+        "C60C90016083010183010A83010D8102FFFF");
     responses.push_back("OK");
     client.SendCommandResponse(responses);
     return;
@@ -949,7 +961,7 @@ void SimService::HandleSIM_IO(const Client& client,
   auto data = cmd.GetNextStr(',');
   std::string path(cmd.GetNextStr());
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     LOG(ERROR) << "Unable to find root element: IccProfile";
     client.SendCommandResponse(kCmeErrorOperationNotAllowed);
@@ -987,13 +999,13 @@ void SimService::HandleSIM_IO(const Client& client,
     return;
   }
 
-  XMLElement *final = ef->FirstChildElement("SIMIO");
+  XMLElement* final = ef->FirstChildElement("SIMIO");
   while (final) {
-    const XMLAttribute *attr_cmd = final->FindAttribute("cmd");
-    const XMLAttribute *attr_p1 = final->FindAttribute("p1");
-    const XMLAttribute *attr_p2 = final->FindAttribute("p2");
-    const XMLAttribute *attr_p3 = final->FindAttribute("p3");
-    const XMLAttribute *attr_data = final->FindAttribute("data");
+    const XMLAttribute* attr_cmd = final->FindAttribute("cmd");
+    const XMLAttribute* attr_p1 = final->FindAttribute("p1");
+    const XMLAttribute* attr_p2 = final->FindAttribute("p2");
+    const XMLAttribute* attr_p3 = final->FindAttribute("p3");
+    const XMLAttribute* attr_data = final->FindAttribute("data");
 
     if (c != "DC" && c != "D6") {  // Except UPDATE RECORD or UPDATE BINARY
       if ((attr_cmd && attr_cmd->Value() != c) ||
@@ -1002,9 +1014,8 @@ void SimService::HandleSIM_IO(const Client& client,
         continue;
       }
     }
-    if (attr_p1 && attr_p1->Value() == p1 &&
-        attr_p2 && attr_p2->Value() == p2 &&
-        attr_p3 && attr_p3->Value() == p3) {
+    if (attr_p1 && attr_p1->Value() == p1 && attr_p2 &&
+        attr_p2->Value() == p2 && attr_p3 && attr_p3->Value() == p3) {
       break;
     }
     final = final->NextSiblingElement("SIMIO");
@@ -1083,7 +1094,7 @@ bool SimService::checkPin1AndAdjustSimStatus(std::string_view pin) {
 
 /* AT+CSIM */
 void SimService::HandleCSIM_IO(const Client& client,
-                              const std::string& command) {
+                               const std::string& command) {
   std::vector<std::string> responses;
 
   CommandParser cmd(command);
@@ -1092,7 +1103,7 @@ void SimService::HandleCSIM_IO(const Client& client,
   cmd.SkipComma();
   auto data = cmd.GetNextStr();
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     LOG(ERROR) << "Unable to find root element: IccProfile";
     client.SendCommandResponse(kCmeErrorOperationNotAllowed);
@@ -1107,10 +1118,10 @@ void SimService::HandleCSIM_IO(const Client& client,
 
   std::string data_value(data);
   if (data_value.length() > 10) {  // for open channel with csim
-      responses.push_back("+CSIM: 4,9000");
-      responses.push_back("OK");
-      client.SendCommandResponse(responses);
-      return;
+    responses.push_back("+CSIM: 4,9000");
+    responses.push_back("OK");
+    client.SendCommandResponse(responses);
+    return;
   }
   XMLElement* final = SimFileSystem::FindAttribute(df, "cmd", data_value);
   if (!final) {
@@ -1127,7 +1138,7 @@ void SimService::HandleCSIM_IO(const Client& client,
     }
   }
 
-  if (iter != logical_channels_.end() && iter->session_id ==stoi(id)) {
+  if (iter != logical_channels_.end() && iter->session_id == stoi(id)) {
     iter->is_open = true;
     iter->df_name = "CSIM";
   }
@@ -1148,10 +1159,12 @@ bool SimService::ChangePin1AndAdjustSimStatus(PinStatus::ChangeMode mode,
     OnSimStatusChanged();
     return true;
   }
-  if (sim_status_ == SIM_STATUS_READY && pin1_status_.pin_remaining_times_ <= 0) {
+  if (sim_status_ == SIM_STATUS_READY &&
+      pin1_status_.pin_remaining_times_ <= 0) {
     sim_status_ = SIM_STATUS_PIN;
     OnSimStatusChanged();
-  } else if (sim_status_ == SIM_STATUS_PIN && pin1_status_.puk_remaining_times_ <= 0) {
+  } else if (sim_status_ == SIM_STATUS_PIN &&
+             pin1_status_.puk_remaining_times_ <= 0) {
     sim_status_ = SIM_STATUS_ABSENT;
     OnSimStatusChanged();
   }
@@ -1186,18 +1199,18 @@ void SimService::HandleChangeOrEnterPIN(const Client& client,
         if (ChangePin1AndAdjustSimStatus(PinStatus::WITH_PIN, pin, new_pin)) {
           responses.push_back("OK");
         } else {
-          responses.push_back(kCmeErrorIncorrectPassword);  /* incorrect PIN */
+          responses.push_back(kCmeErrorIncorrectPassword); /* incorrect PIN */
         }
       } else {  // verify pin2
         if (pin2_status_.VerifyPIN(*cmd) == true) {
           responses.push_back("OK");
         } else {
-          responses.push_back(kCmeErrorIncorrectPassword);  /* incorrect PIN2 */
+          responses.push_back(kCmeErrorIncorrectPassword); /* incorrect PIN2 */
         }
       }
       break;
     }
-    case SIM_STATUS_PIN: {  /* waiting for PIN */
+    case SIM_STATUS_PIN: { /* waiting for PIN */
       if (checkPin1AndAdjustSimStatus(*cmd) == true) {
         responses.push_back("OK");
       } else {
@@ -1242,14 +1255,15 @@ void SimService::HandleChangeOrEnterPIN(const Client& client,
  * +CIMI                               <IMSI>
  *                                     +CME ERROR: <err>
  *
- * <IMSI>: International Mobile Subscriber Identity (string without double quotes)
+ * <IMSI>: International Mobile Subscriber Identity (string without double
+ * quotes)
  *
  * see RIL_REQUEST_GET_IMSI in RIL
  */
 void SimService::HandleGetIMSI(const Client& client) {
   std::vector<std::string> responses;
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     client.SendCommandResponse(kCmeErrorOperationNotAllowed);
     return;
@@ -1273,7 +1287,7 @@ void SimService::HandleGetIMSI(const Client& client) {
     return;
   }
 
-  XMLElement *final = ef->FirstChildElement("CIMI");
+  XMLElement* final = ef->FirstChildElement("CIMI");
   if (!final) {
     client.SendCommandResponse(kCmeErrorNotFound);
     return;
@@ -1286,15 +1300,15 @@ void SimService::HandleGetIMSI(const Client& client) {
 
 /**
  * AT+CICCID
- *   Integrated Circuit Card IDentifier (ICCID) is Unique Identifier of the SIM CARD.
- *  File is located in the SIM card at EFiccid (0x2FE2).
+ *   Integrated Circuit Card IDentifier (ICCID) is Unique Identifier of the SIM
+ * CARD. File is located in the SIM card at EFiccid (0x2FE2).
  *
  * see RIL_REQUEST_GET_SIM_STATUS in RIL
  */
 void SimService::HandleGetIccId(const Client& client) {
   std::vector<std::string> responses;
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     client.SendCommandResponse(kCmeErrorOperationNotAllowed);
     return;
@@ -1312,7 +1326,7 @@ void SimService::HandleGetIccId(const Client& client) {
     return;
   }
 
-  XMLElement *final = ef->FirstChildElement("CCID");
+  XMLElement* final = ef->FirstChildElement("CCID");
   if (!final) {
     client.SendCommandResponse(kCmeErrorNotFound);
     return;
@@ -1445,7 +1459,7 @@ void SimService::HandleOpenLogicalChannel(const Client& client,
     return;
   }
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     client.SendCommandResponse(kCmeErrorOperationNotAllowed);
     return;
@@ -1565,7 +1579,7 @@ void SimService::HandleTransmitLogicalChannel(const Client& client,
     return;
   }
 
-  XMLElement *root = sim_file_system_.GetRootElement();
+  XMLElement* root = sim_file_system_.GetRootElement();
   if (!root) {
     client.SendCommandResponse(kCmeErrorOperationNotAllowed);
     return;
@@ -1583,8 +1597,8 @@ void SimService::HandleTransmitLogicalChannel(const Client& client,
     if (command_vaule.substr(2, 2) == "a4") {
       last_file_id_ = command_vaule.substr(command_vaule.length() - 4, 4);
     }
-      df = SimFileSystem::FindAttribute(df, "id", last_file_id_);
-      if (!df) {
+    df = SimFileSystem::FindAttribute(df, "id", last_file_id_);
+    if (!df) {
       client.SendCommandResponse(kCmeErrorNotFound);
       return;
     }
@@ -1618,9 +1632,9 @@ void SimService::HandleTransmitLogicalChannel(const Client& client,
  * <oldpwd>, <newpwd>:
  *   string type; <oldpwd> shall be the same as password specified for the
  *   facility from the MT user interface or with command Change Password +CPWD
- *   and <newpwd> is the new password; maximum length of password can be determined
- *   with <pwdlength>
- * <pwdlength>: integer type maximum length of the password for the facility
+ *   and <newpwd> is the new password; maximum length of password can be
+ * determined with <pwdlength> <pwdlength>: integer type maximum length of the
+ * password for the facility
  */
 void SimService::HandleChangePassword(const Client& client,
                                       const std::string& command) {
@@ -1633,15 +1647,18 @@ void SimService::HandleChangePassword(const Client& client,
   auto new_password = cmd.GetNextStr();
 
   if (lock == "SC") {
-    if (ChangePin1AndAdjustSimStatus(PinStatus::WITH_PIN, old_password, new_password)) {
+    if (ChangePin1AndAdjustSimStatus(PinStatus::WITH_PIN, old_password,
+                                     new_password)) {
       response = "OK";
     }
   } else if (lock == "P2" || lock == "FD") {
-    if (pin2_status_.ChangePIN(PinStatus::WITH_PIN, old_password, new_password)) {
+    if (pin2_status_.ChangePIN(PinStatus::WITH_PIN, old_password,
+                               new_password)) {
       response = "OK";
     }
   } else {
-    response = kCmeErrorOperationNotSupported;;
+    response = kCmeErrorOperationNotSupported;
+    ;
   }
 
   client.SendCommandResponse(response);
@@ -1649,8 +1666,8 @@ void SimService::HandleChangePassword(const Client& client,
 
 /**
  * AT+CPINR
- *   Execution command cause the MT to return the number of remaining PIN retries
- * for the MT passwords with intermediate result code
+ *   Execution command cause the MT to return the number of remaining PIN
+ * retries for the MT passwords with intermediate result code
  *
  * Command                        Possible response(s)
  * +CPINR[=<sel_code>]            +CPINR: <code>,<retries>[,<default_retries>]
@@ -1661,8 +1678,9 @@ void SimService::HandleChangePassword(const Client& client,
  *   integer type. Number of default/initial retries per PIN.
  * <code>:
  *   Type of PIN. All values listed under the description of the AT+CPIN command
- * <sel_code>: String type. Same values as for the <code> and <ext_code> parameters.
- *   these values are strings and shall be indicated within double quotes.
+ * <sel_code>: String type. Same values as for the <code> and <ext_code>
+ * parameters. these values are strings and shall be indicated within double
+ * quotes.
  */
 void SimService::HandleQueryRemainTimes(const Client& client,
                                         const std::string& command) {
@@ -1675,16 +1693,16 @@ void SimService::HandleQueryRemainTimes(const Client& client,
 
   if (lock_type == "SIM PIN") {
     ss << "+CPINR: SIM PIN," << pin1_status_.pin_remaining_times_ << ","
-                             << kSimPinMaxRetryTimes;
+       << kSimPinMaxRetryTimes;
   } else if (lock_type == "SIM PUK") {
     ss << "+CPINR: SIM PUK," << pin1_status_.puk_remaining_times_ << ","
-                             << kSimPukMaxRetryTimes;
+       << kSimPukMaxRetryTimes;
   } else if (lock_type == "SIM PIN2") {
     ss << "+CPINR: SIM PIN2," << pin2_status_.pin_remaining_times_ << ","
-                              << kSimPinMaxRetryTimes;
+       << kSimPinMaxRetryTimes;
   } else if (lock_type == "SIM PUK2") {
     ss << "+CPINR: SIM PUK2," << pin2_status_.puk_remaining_times_ << ","
-            << kSimPukMaxRetryTimes;
+       << kSimPukMaxRetryTimes;
   } else {
     responses.push_back(kCmeErrorInCorrectParameters);
     client.SendCommandResponse(responses);
@@ -1710,7 +1728,7 @@ void SimService::HandleCdmaSubscriptionSource(const Client& client,
     std::stringstream ss;
     ss << "+CCSS: " << cdma_subscription_source_;
     responses.push_back(ss.str());
-  } else { // Set
+  } else {  // Set
     cdma_subscription_source_ = cmd.GetNextInt();
   }
   responses.push_back("OK");
@@ -1731,7 +1749,7 @@ void SimService::HandleCdmaRoamingPreference(const Client& client,
     std::stringstream ss;
     ss << "+WRMP: " << cdma_roaming_preference_;
     responses.push_back(ss.str());
-  } else { // Set
+  } else {  // Set
     cdma_roaming_preference_ = cmd.GetNextInt();
   }
   responses.push_back("OK");
@@ -1739,7 +1757,7 @@ void SimService::HandleCdmaRoamingPreference(const Client& client,
 }
 
 void SimService::HandleSimAuthentication(const Client& client,
-                                             const std::string& command) {
+                                         const std::string& command) {
   std::vector<std::string> responses;
 
   CommandParser cmd(command);
@@ -1760,10 +1778,13 @@ void SimService::HandleSimAuthentication(const Client& client,
   } else if (cmds == "11111111111111111111111111111111") {
     // CarrierApiTest#testEapSimAuthentication
     ss << "^MBAU: 0,0000000000000000,00000000";
-  } else if (cmds == "11111111111111111111111111111111,12351417161900001130131215141716") {
+  } else if (cmds ==
+             "11111111111111111111111111111111,"
+             "12351417161900001130131215141716") {
     // CarrierApiTest#testEapAkaAuthentication
     // Note: the "DB" prefix gets appended where the RIL parses this response.
-    ss << "^MBAU: 0,111013121514171619181B1A1D1C1F1E,1013121514171619181B1A1D1C1F1E11,"
+    ss << "^MBAU: "
+          "0,111013121514171619181B1A1D1C1F1E,1013121514171619181B1A1D1C1F1E11,"
           "13121514171619181B1A1D1C1F1E1110";
   }
 

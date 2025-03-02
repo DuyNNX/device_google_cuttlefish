@@ -73,14 +73,14 @@ class ClientWSHandlerFactory : public WebSocketHandlerFactory {
 class PollConnectionHandler;
 
 class PollConnectionStore {
-  public:
-    PollConnectionStore() = default;
+ public:
+  PollConnectionStore() = default;
 
-    std::shared_ptr<PollConnectionHandler> Get(const std::string& conn_id) const;
-    std::string Add(std::shared_ptr<PollConnectionHandler> handler);
-  private:
-   std::map<std::string, std::shared_ptr<PollConnectionHandler>>
-       handlers_;
+  std::shared_ptr<PollConnectionHandler> Get(const std::string& conn_id) const;
+  std::string Add(std::shared_ptr<PollConnectionHandler> handler);
+
+ private:
+  std::map<std::string, std::shared_ptr<PollConnectionHandler>> handlers_;
 };
 
 class ClientDynHandler : public DynHandler,
@@ -112,6 +112,7 @@ class ConnectHandler : public ClientDynHandler {
  protected:
   HttpStatusCode DoPostInner(std::shared_ptr<PollConnectionHandler>,
                              const Json::Value&) override;
+
  private:
   DeviceRegistry* registry_;
 };

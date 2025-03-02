@@ -25,7 +25,7 @@
 namespace cuttlefish {
 
 class PrimaryKeyBuilder {
-public:
+ public:
   PrimaryKeyBuilder();
 
   void SigningKey();
@@ -41,10 +41,10 @@ public:
   TPMT_PUBLIC public_area_;
 };
 
-std::function<TpmObjectSlot(TpmResourceManager&)>
-SigningKeyCreator(const std::string& unique);
+std::function<TpmObjectSlot(TpmResourceManager&)> SigningKeyCreator(
+    const std::string& unique);
 
-std::function<TpmObjectSlot(TpmResourceManager&)>
-ParentKeyCreator(const std::string& unique);
+std::function<TpmObjectSlot(TpmResourceManager&)> ParentKeyCreator(
+    const std::string& unique);
 
 }  // namespace cuttlefish

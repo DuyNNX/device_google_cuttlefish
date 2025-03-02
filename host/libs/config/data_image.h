@@ -32,4 +32,4 @@ Result<void> CreateBlankImage(const std::string& image, int num_mb,
 
 Result<void> InitializeMiscImage(const CuttlefishConfig::InstanceSpecific&);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

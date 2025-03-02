@@ -21,7 +21,7 @@ namespace cuttlefish {
 
 class PDUParser {
  public:
-  explicit PDUParser(std::string &pdu);
+  explicit PDUParser(std::string& pdu);
   ~PDUParser() = default;
 
   bool IsValidPDU();
@@ -55,4 +55,4 @@ class PDUParser {
   std::string user_data_;
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

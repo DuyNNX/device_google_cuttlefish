@@ -40,8 +40,9 @@ void DefaultSubprocessLogging(char* argv[], MetadataLevel stderr_level) {
   if (instance.run_as_daemon()) {
     SetLogger(LogToFiles({instance.launcher_log_path()}));
   } else {
-    SetLogger(LogToStderrAndFiles({instance.launcher_log_path()}, prefix, stderr_level));
+    SetLogger(LogToStderrAndFiles({instance.launcher_log_path()}, prefix,
+                                  stderr_level));
   }
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -32,6 +32,7 @@ class SignalHandler : public WebSocketHandler {
   void OnReceive(const uint8_t* msg, size_t len, bool binary,
                  bool is_final) override;
   void OnConnected() override;
+
  protected:
   SignalHandler(struct lws* wsi, DeviceRegistry* registry,
                 const ServerConfig& server_config);

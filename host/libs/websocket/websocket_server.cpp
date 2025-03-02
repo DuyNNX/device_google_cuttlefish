@@ -229,8 +229,7 @@ void WebSocketServer::RegisterHandlerFactory(
 }
 
 void WebSocketServer::RegisterDynHandlerFactory(
-    const std::string& path,
-    DynHandlerFactory handler_factory) {
+    const std::string& path, DynHandlerFactory handler_factory) {
   dyn_handler_factories_[path] = std::move(handler_factory);
 }
 

@@ -61,19 +61,16 @@ class InProcessTpm::Impl {
     return reinterpret_cast<Impl*>(context_char - offset);
   }
 
-  static TSS2_RC Transmit(
-      TSS2_TCTI_CONTEXT *context, size_t size, uint8_t const *command) {
+  static TSS2_RC Transmit(TSS2_TCTI_CONTEXT* context, size_t size,
+                          uint8_t const* command) {
     auto impl = FromContext(context);
     std::lock_guard lock(impl->queue_mutex_);
     impl->command_queue_.emplace_back(command, command + size);
     return TSS2_RC_SUCCESS;
   }
 
-  static TSS2_RC Receive(
-      TSS2_TCTI_CONTEXT *context,
-      size_t* size,
-      uint8_t* response,
-      int32_t /* timeout */) {
+  static TSS2_RC Receive(TSS2_TCTI_CONTEXT* context, size_t* size,
+                         uint8_t* response, int32_t /* timeout */) {
     auto impl = FromContext(context);
     // TODO(schuffelen): Use the timeout argument
     std::vector<uint8_t> request;
@@ -87,21 +84,21 @@ class InProcessTpm::Impl {
     }
     auto header = reinterpret_cast<tpm_message_header*>(request.data());
     LOG(VERBOSE) << "Sending TPM command "
-                << TpmCommandName(be32toh(header->ordinal));
+                 << TpmCommandName(be32toh(header->ordinal));
     _IN_BUFFER input = {
         .BufferSize = static_cast<unsigned long>(request.size()),
         .Buffer = request.data(),
     };
     _OUT_BUFFER output = {
-        .BufferSize = (uint32_t) *size,
+        .BufferSize = (uint32_t)*size,
         .Buffer = response,
     };
     _rpc__Send_Command(3, input, &output);
     *size = output.BufferSize;
     header = reinterpret_cast<tpm_message_header*>(response);
     auto rc = be32toh(header->ordinal);
-    LOG(VERBOSE) << "Received TPM response " << Tss2_RC_Decode(rc)
-                << " (" << rc << ")";
+    LOG(VERBOSE) << "Received TPM response " << Tss2_RC_Decode(rc) << " (" << rc
+                 << ")";
     return TSS2_RC_SUCCESS;
   }
 

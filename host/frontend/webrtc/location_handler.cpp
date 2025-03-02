@@ -31,9 +31,8 @@ LocationHandler::LocationHandler(
 
 LocationHandler::~LocationHandler() {}
 
-void LocationHandler::HandleMessage(const float longitude,
-                                          const float latitude,
-                                          const float elevation) {
+void LocationHandler::HandleMessage(const float longitude, const float latitude,
+                                    const float elevation) {
   auto config = CuttlefishConfig::Get();
   if (!config) {
     LOG(ERROR) << "Failed to obtain config object";

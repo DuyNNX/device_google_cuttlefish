@@ -46,7 +46,7 @@ class DeviceHandler : public SignalHandler,
 
  protected:
   void handleMessage(const std::string& type,
-                    const Json::Value& message) override;
+                     const Json::Value& message) override;
 
  private:
   void HandleRegistrationRequest(const Json::Value& message);

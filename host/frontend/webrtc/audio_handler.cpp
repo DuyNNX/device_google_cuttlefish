@@ -28,23 +28,27 @@ namespace {
 const virtio_snd_jack_info JACKS[] = {};
 constexpr uint32_t NUM_JACKS = sizeof(JACKS) / sizeof(JACKS[0]);
 
-const virtio_snd_chmap_info CHMAPS[] = {{
-    .hdr = { .hda_fn_nid = Le32(0), },
-    .direction = (uint8_t) AudioStreamDirection::VIRTIO_SND_D_OUTPUT,
-    .channels = 2,
-    .positions = {
-        (uint8_t) AudioChannelMap::VIRTIO_SND_CHMAP_FL,
-        (uint8_t) AudioChannelMap::VIRTIO_SND_CHMAP_FR
+const virtio_snd_chmap_info CHMAPS[] = {
+    {
+        .hdr =
+            {
+                .hda_fn_nid = Le32(0),
+            },
+        .direction = (uint8_t)AudioStreamDirection::VIRTIO_SND_D_OUTPUT,
+        .channels = 2,
+        .positions = {(uint8_t)AudioChannelMap::VIRTIO_SND_CHMAP_FL,
+                      (uint8_t)AudioChannelMap::VIRTIO_SND_CHMAP_FR},
     },
-}, {
-    .hdr = { .hda_fn_nid = Le32(0), },
-    .direction = (uint8_t) AudioStreamDirection::VIRTIO_SND_D_INPUT,
-    .channels = 2,
-    .positions = {
-        (uint8_t) AudioChannelMap::VIRTIO_SND_CHMAP_FL,
-        (uint8_t) AudioChannelMap::VIRTIO_SND_CHMAP_FR
-    },
-}};
+    {
+        .hdr =
+            {
+                .hda_fn_nid = Le32(0),
+            },
+        .direction = (uint8_t)AudioStreamDirection::VIRTIO_SND_D_INPUT,
+        .channels = 2,
+        .positions = {(uint8_t)AudioChannelMap::VIRTIO_SND_CHMAP_FL,
+                      (uint8_t)AudioChannelMap::VIRTIO_SND_CHMAP_FR},
+    }};
 constexpr uint32_t NUM_CHMAPS = sizeof(CHMAPS) / sizeof(CHMAPS[0]);
 
 virtio_snd_pcm_info GetVirtioSndPcmInfo(AudioStreamDirection direction,
@@ -381,8 +385,7 @@ void AudioHandler::ChmapsInfo(ChmapInfoCommand& cmd) {
 }
 
 void AudioHandler::JacksInfo(JackInfoCommand& cmd) {
-  if (cmd.start_id() >= NUM_JACKS ||
-      cmd.start_id() + cmd.count() > NUM_JACKS) {
+  if (cmd.start_id() >= NUM_JACKS || cmd.start_id() + cmd.count() > NUM_JACKS) {
     cmd.Reply(AudioStatus::VIRTIO_SND_S_BAD_MSG, {});
     return;
   }

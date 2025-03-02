@@ -151,7 +151,7 @@ static Result<DataImageAction> ChooseDataImageAction(
   return DataImageAction::kNoAction;
 }
 
-} // namespace
+}  // namespace
 
 Result<void> CreateBlankImage(const std::string& image, int num_mb,
                               const std::string& image_fmt) {
@@ -195,8 +195,8 @@ Result<void> CreateBlankImage(const std::string& image, int num_mb,
     CF_EXPECTF(WriteAllBinary(fd, &mbr) == sizeof(MasterBootRecord),
                "Writing MBR to '{}' failed: '{}'", image, fd->StrError());
   } else if (image_fmt != "none") {
-    LOG(WARNING) << "Unknown image format '" << image_fmt
-                 << "' for " << image << ", treating as 'none'.";
+    LOG(WARNING) << "Unknown image format '" << image_fmt << "' for " << image
+                 << ", treating as 'none'.";
   }
   return {};
 }
@@ -389,4 +389,4 @@ Result<void> InitializeEspImage(
   return {};
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -120,13 +120,15 @@ ClientId ChannelMonitor::SetRemoteClient(SharedFD client, bool is_accepted) {
 void ChannelMonitor::AcceptIncomingConnection() {
   auto client_fd = SharedFD::Accept(*server_);
   if (!client_fd->IsOpen()) {
-    LOG(ERROR) << "Error accepting connection on socket: " << client_fd->StrError();
+    LOG(ERROR) << "Error accepting connection on socket: "
+               << client_fd->StrError();
   } else {
     auto client = std::make_unique<Client>(client_fd);
     LOG(DEBUG) << "added one RIL client";
     clients_.push_back(std::move(client));
     if (clients_.size() == 1) {
-      // The first connected client default to be the unsolicited commands channel
+      // The first connected client default to be the unsolicited commands
+      // channel
       modem_.OnFirstClientConnected();
     }
   }
@@ -139,7 +141,7 @@ void ChannelMonitor::ReadCommand(Client& client) {
     if (errno == EAGAIN && client.type == Client::REMOTE &&
         client.first_read_command_) {
       LOG(ERROR) << "After read 'REM' from remote client, and before select "
-          "no new data come.";
+                    "no new data come.";
       return;
     }
     LOG(DEBUG) << "Error reading from client fd: "
@@ -182,7 +184,7 @@ void ChannelMonitor::ReadCommand(Client& client) {
         LOG(VERBOSE) << "AT> " << command;
         modem_.DispatchCommand(client, command);
       }
-      pos = r_pos + 1;  // Skip '\r'
+      pos = r_pos + 1;                     // Skip '\r'
     } else if (pos < commands.length()) {  // Incomplete command
       incomplete_command = commands.substr(pos);
       LOG(VERBOSE) << "incomplete command: " << incomplete_command;

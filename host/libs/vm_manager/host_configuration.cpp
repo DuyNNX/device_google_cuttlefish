@@ -40,7 +40,7 @@ __attribute__((unused)) bool UserInGroup(
   return true;
 }
 
-constexpr std::pair<int,int> invalid_linux_version = std::pair<int,int>();
+constexpr std::pair<int, int> invalid_linux_version = std::pair<int, int>();
 
 __attribute__((unused)) std::pair<int, int> GetLinuxVersion() {
   struct utsname info;
@@ -50,7 +50,7 @@ __attribute__((unused)) std::pair<int, int> GetLinuxVersion() {
     if (digit) {
       digit = strtok(NULL, "+.-");
       int minor = atoi(digit);
-      return std::pair<int,int>{major, minor};
+      return std::pair<int, int>{major, minor};
     }
   }
   LOG(ERROR) << "Failed to detect Linux kernel version";
@@ -67,13 +67,13 @@ __attribute__((unused)) bool LinuxVersionAtLeast(
 
   LOG(ERROR) << "Kernel version must be >=" << major << "." << minor
              << ", have " << version.first << "." << version.second;
-  config_commands->push_back("# Please upgrade your kernel to >=" +
-                             std::to_string(major) + "." +
-                             std::to_string(minor));
+  config_commands->push_back(
+      "# Please upgrade your kernel to >=" + std::to_string(major) + "." +
+      std::to_string(minor));
   return false;
 }
 
-} // namespace
+}  // namespace
 
 bool ValidateHostConfiguration(std::vector<std::string>* config_commands) {
 #ifdef __APPLE__
@@ -107,6 +107,5 @@ bool ValidateHostConfiguration(std::vector<std::string>* config_commands) {
 #endif
 }
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

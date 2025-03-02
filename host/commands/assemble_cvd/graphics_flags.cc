@@ -283,7 +283,8 @@ Result<std::string> SelectGpuMode(
                 << "rendering support.";
 
       if (vmm == VmmMode::kQemu && !UseQemuPrebuilt()) {
-        LOG(INFO) << "Not using QEMU prebuilt (QEMU 8+): selecting guest swiftshader";
+        LOG(INFO)
+            << "Not using QEMU prebuilt (QEMU 8+): selecting guest swiftshader";
         return kGpuModeGuestSwiftshader;
       } else if (guest_config.prefer_drm_virgl_when_supported) {
         LOG(INFO) << "GPU mode from guest config: drm_virgl";
@@ -316,7 +317,8 @@ Result<std::string> SelectGpuMode(
     }
 
     if (vmm == VmmMode::kQemu && !UseQemuPrebuilt()) {
-      LOG(INFO) << "Not using QEMU prebuilt (QEMU 8+): selecting guest swiftshader";
+      LOG(INFO)
+          << "Not using QEMU prebuilt (QEMU 8+): selecting guest swiftshader";
       return kGpuModeGuestSwiftshader;
     }
   }
