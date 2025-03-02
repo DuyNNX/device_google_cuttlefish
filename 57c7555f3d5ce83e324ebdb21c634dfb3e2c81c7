@@ -34,6 +34,24 @@
       ],
       "revId": "57c7555f3d5ce83e324ebdb21c634dfb3e2c81c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3def50ed_8cda147a",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-02T21:32:22Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll remove the changes to this file in my next patch set anyway since you\u0027ve fixed the terminal echo in aosp/3516913.",
+      "parentUuid": "1e3a978a_c5327edf",
+      "revId": "57c7555f3d5ce83e324ebdb21c634dfb3e2c81c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
