@@ -110,7 +110,7 @@ class InputChannelHandler : public DataChannelHandler {
       return get_or_err.operator()<std::string>(prop);
     };
     auto get_arr = [get_or_err, &event_type](
-                              const std::string &prop) -> Result<Json::Value> {
+                       const std::string &prop) -> Result<Json::Value> {
       Json::Value arr = CF_EXPECT(get_or_err.operator()<Json::Value>(prop));
       CF_EXPECTF(arr.isArray(), "Property '{}' of '{}' message is not an array",
                  prop, event_type);

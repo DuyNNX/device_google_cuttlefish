@@ -125,7 +125,9 @@ int main(int argc, char** argv) {
   std::string output, error;
   auto ret = RunWithManagedStdio(std::move(command), NULL, &output, &error);
   if (ret != 0) {
-    LOG(ERROR) << "goldfish battery returned: " << ret << "\n" << output << "\n" << error;
+    LOG(ERROR) << "goldfish battery returned: " << ret << "\n"
+               << output << "\n"
+               << error;
   }
   return ret;
 }

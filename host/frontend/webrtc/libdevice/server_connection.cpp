@@ -130,9 +130,7 @@ class WsConnectionContext
   void ForgetConnection(void*);
   std::shared_ptr<WsConnection> GetConnection(void*);
 
-  struct lws_context* lws_context() {
-    return lws_context_;
-  }
+  struct lws_context* lws_context() { return lws_context_; }
 
  private:
   void Start();
@@ -172,9 +170,7 @@ UnixServerConnection::UnixServerConnection(
     const std::string& addr, std::weak_ptr<ServerConnectionObserver> observer)
     : addr_(addr), observer_(observer) {}
 
-UnixServerConnection::~UnixServerConnection() {
-  StopThread();
-}
+UnixServerConnection::~UnixServerConnection() { StopThread(); }
 
 bool UnixServerConnection::Send(const Json::Value& msg) {
   Json::StreamWriterBuilder factory;
@@ -219,7 +215,7 @@ void UnixServerConnection::Connect() {
   }
   // Start the thread
   running_ = true;
-  thread_ = std::thread([this](){ReadLoop();});
+  thread_ = std::thread([this]() { ReadLoop(); });
 }
 
 void UnixServerConnection::StopThread() {

@@ -137,10 +137,10 @@ class AudioDeviceModuleWrapper : public AudioSource {
 
 }  // namespace
 
-
-class Streamer::Impl : public ServerConnectionObserver,
-                       public PeerConnectionBuilder,
-                       public std::enable_shared_from_this<ServerConnectionObserver> {
+class Streamer::Impl
+    : public ServerConnectionObserver,
+      public PeerConnectionBuilder,
+      public std::enable_shared_from_this<ServerConnectionObserver> {
  public:
   std::shared_ptr<ClientHandler> CreateClientHandler(int client_id);
 
@@ -247,55 +247,53 @@ std::shared_ptr<VideoSink> Streamer::AddDisplay(const std::string& label,
                                                 int width, int height, int dpi,
                                                 bool touch_enabled) {
   // Usually called from an application thread
-  return impl_->signal_thread_->BlockingCall(
-      [this, &label, width, height, dpi,
-       touch_enabled]() -> std::shared_ptr<VideoSink> {
-        if (impl_->displays_.count(label)) {
-          LOG(ERROR) << "Display with same label already exists: " << label;
-          return nullptr;
-        }
-        rtc::scoped_refptr<VideoTrackSourceImpl> source(
-            new rtc::RefCountedObject<VideoTrackSourceImpl>(width, height));
-        impl_->displays_[label] = {width, height, dpi, touch_enabled, source};
+  return impl_->signal_thread_->BlockingCall([this, &label, width, height, dpi,
+                                              touch_enabled]()
+                                                 -> std::shared_ptr<VideoSink> {
+    if (impl_->displays_.count(label)) {
+      LOG(ERROR) << "Display with same label already exists: " << label;
+      return nullptr;
+    }
+    rtc::scoped_refptr<VideoTrackSourceImpl> source(
+        new rtc::RefCountedObject<VideoTrackSourceImpl>(width, height));
+    impl_->displays_[label] = {width, height, dpi, touch_enabled, source};
 
-        auto video_track = impl_->peer_connection_factory_->CreateVideoTrack(
-            label, source.get());
+    auto video_track =
+        impl_->peer_connection_factory_->CreateVideoTrack(label, source.get());
 
-        for (auto& [_, client] : impl_->clients_) {
-          client->AddDisplay(video_track, label);
-        }
+    for (auto& [_, client] : impl_->clients_) {
+      client->AddDisplay(video_track, label);
+    }
 
-        if (impl_->recording_manager_) {
-          rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source2 =
-              source;
-          auto deleter = [](webrtc::VideoTrackSourceInterface* source) {
-            source->Release();
-          };
-          std::shared_ptr<webrtc::VideoTrackSourceInterface> source_shared(
-              source2.release(), deleter);
-          impl_->recording_manager_->AddSource(width, height, source_shared, label);
-        }
+    if (impl_->recording_manager_) {
+      rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source2 = source;
+      auto deleter = [](webrtc::VideoTrackSourceInterface* source) {
+        source->Release();
+      };
+      std::shared_ptr<webrtc::VideoTrackSourceInterface> source_shared(
+          source2.release(), deleter);
+      impl_->recording_manager_->AddSource(width, height, source_shared, label);
+    }
 
-        return std::shared_ptr<VideoSink>(
-            new VideoTrackSourceImplSinkWrapper(source));
-      });
+    return std::shared_ptr<VideoSink>(
+        new VideoTrackSourceImplSinkWrapper(source));
+  });
 }
 
 bool Streamer::RemoveDisplay(const std::string& label) {
   // Usually called from an application thread
-  return impl_->signal_thread_->BlockingCall(
-      [this, &label]() -> bool {
-        if (impl_->recording_manager_) {
-          impl_->recording_manager_->RemoveSource(label);
-        }
+  return impl_->signal_thread_->BlockingCall([this, &label]() -> bool {
+    if (impl_->recording_manager_) {
+      impl_->recording_manager_->RemoveSource(label);
+    }
 
-        for (auto& [_, client] : impl_->clients_) {
-          client->RemoveDisplay(label);
-        }
+    for (auto& [_, client] : impl_->clients_) {
+      client->RemoveDisplay(label);
+    }
 
-        impl_->displays_.erase(label);
-        return true;
-      });
+    impl_->displays_.erase(label);
+    return true;
+  });
 }
 
 bool Streamer::AddTouchpad(const std::string& label, int width, int height) {
@@ -375,9 +373,8 @@ void Streamer::Register(std::weak_ptr<OperatorObserver> observer) {
   // Usually called from an application thread
   // No need to block the calling thread on this, the observer will be notified
   // when the connection is established.
-  impl_->signal_thread_->PostTask([this, observer]() {
-    impl_->Register(observer);
-  });
+  impl_->signal_thread_->PostTask(
+      [this, observer]() { impl_->Register(observer); });
 }
 
 void Streamer::Unregister() {

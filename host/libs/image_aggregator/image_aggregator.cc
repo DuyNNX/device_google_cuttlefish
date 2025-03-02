@@ -20,10 +20,10 @@
 
 #include "host/libs/image_aggregator/image_aggregator.h"
 
-#include <sys/types.h>
-#include <sys/stat.h>
 #include <fcntl.h>
 #include <stdio.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #include <fstream>
 #include <string>
@@ -97,7 +97,7 @@ struct __attribute__((packed)) GptPartitionEntry {
   std::uint64_t first_lba;
   std::uint64_t last_lba;
   std::uint64_t attributes;
-  std::uint16_t partition_name[36]; // UTF-16LE
+  std::uint16_t partition_name[36];  // UTF-16LE
 };
 
 static_assert(sizeof(GptPartitionEntry) == 128);
@@ -247,7 +247,7 @@ MultipleImagePartition ToMultipleImagePartition(ImagePartition source) {
  * one-by-one, then produce specification files
  */
 class CompositeDiskBuilder {
-private:
+ private:
   std::vector<PartitionInfo> partitions_;
   std::uint64_t next_disk_offset_;
 
@@ -262,11 +262,11 @@ private:
         // Technically C12A7328-F81F-11D2-BA4B-00A0C93EC93B
         return "28732AC1-1FF8-D211-BA4B-00A0C93EC93B";
       default:
-        LOG(FATAL) << "Unknown partition type: " << (int) source.type;
+        LOG(FATAL) << "Unknown partition type: " << (int)source.type;
     }
   }
 
-public:
+ public:
   CompositeDiskBuilder() : next_disk_offset_(sizeof(GptBeginning)) {}
 
   void AppendPartition(ImagePartition source) {
@@ -384,16 +384,16 @@ public:
         LOG(FATAL) << "Could not parse partition guid";
       }
       std::u16string wide_name(partitions_[i].source.label.begin(),
-                              partitions_[i].source.label.end());
-      u16cpy((std::uint16_t*) gpt.entries[i].partition_name,
-            (std::uint16_t*) wide_name.c_str(), 36);
+                               partitions_[i].source.label.end());
+      u16cpy((std::uint16_t*)gpt.entries[i].partition_name,
+             (std::uint16_t*)wide_name.c_str(), 36);
     }
     // Not sure these are right, but it works for bpttool
     gpt.header.partition_entries_crc32 =
-        crc32(0, (std::uint8_t*) gpt.entries,
+        crc32(0, (std::uint8_t*)gpt.entries,
               GPT_NUM_PARTITIONS * sizeof(GptPartitionEntry));
     gpt.header.header_crc32 =
-        crc32(0, (std::uint8_t*) &gpt.header, sizeof(GptHeader));
+        crc32(0, (std::uint8_t*)&gpt.header, sizeof(GptHeader));
     return gpt;
   }
 
@@ -409,13 +409,13 @@ public:
     std::swap(gpt.footer.current_lba, gpt.footer.backup_lba);
     gpt.footer.header_crc32 = 0;
     gpt.footer.header_crc32 =
-        crc32(0, (std::uint8_t*) &gpt.footer, sizeof(GptHeader));
+        crc32(0, (std::uint8_t*)&gpt.footer, sizeof(GptHeader));
     return gpt;
   }
 };
 
 bool WriteBeginning(SharedFD out, const GptBeginning& beginning) {
-  std::string begin_str((const char*) &beginning, sizeof(GptBeginning));
+  std::string begin_str((const char*)&beginning, sizeof(GptBeginning));
   if (WriteAll(out, begin_str) != begin_str.size()) {
     LOG(ERROR) << "Could not write GPT beginning: " << out->StrError();
     return false;
@@ -460,7 +460,7 @@ void DeAndroidSparse(const std::vector<ImagePartition>& partitions) {
   }
 }
 
-} // namespace
+}  // namespace
 
 uint64_t AlignToPartitionSize(uint64_t size) {
   return AlignToPowerOf2(size, PARTITION_SIZE_SHIFT);
@@ -533,7 +533,8 @@ void CreateCompositeDisk(std::vector<MultipleImagePartition> partitions,
     LOG(FATAL) << "Could not write GPT end to \"" << footer_file
                << "\": " << footer->StrError();
   }
-  auto composite_proto = builder.MakeCompositeDiskSpec(header_file, footer_file);
+  auto composite_proto =
+      builder.MakeCompositeDiskSpec(header_file, footer_file);
   std::ofstream composite(output_composite_path.c_str(),
                           std::ios::binary | std::ios::trunc);
   composite << CDISK_MAGIC;
@@ -565,4 +566,4 @@ void CreateQcowOverlay(const std::string& crosvm_path,
   }
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

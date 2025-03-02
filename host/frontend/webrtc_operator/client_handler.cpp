@@ -38,10 +38,10 @@ std::string RandomClientSecret(size_t len) {
   std::generate_n(ret.begin(), len, [&]() { return chars[random(e)]; });
   return ret;
 }
-}
+}  // namespace
 
 ClientWSHandler::ClientWSHandler(struct lws* wsi, DeviceRegistry* registry,
-                             const ServerConfig& server_config)
+                                 const ServerConfig& server_config)
     : SignalHandler(wsi, registry, server_config),
       device_handler_(),
       client_id_(0) {}
@@ -61,7 +61,7 @@ void ClientWSHandler::SendDeviceMessage(const Json::Value& device_message) {
 }
 
 void ClientWSHandler::handleMessage(const std::string& type,
-                                  const Json::Value& message) {
+                                    const Json::Value& message) {
   if (type == webrtc_signaling::kConnectType) {
     handleConnectionRequest(message);
   } else if (type == webrtc_signaling::kForwardType) {
@@ -130,12 +130,12 @@ void ClientWSHandler::handleForward(const Json::Value& message) {
                                     message[webrtc_signaling::kPayloadField]);
 }
 
-ClientWSHandlerFactory::ClientWSHandlerFactory(DeviceRegistry* registry,
-                                           const ServerConfig& server_config)
-  : registry_(registry),
-    server_config_(server_config) {}
+ClientWSHandlerFactory::ClientWSHandlerFactory(
+    DeviceRegistry* registry, const ServerConfig& server_config)
+    : registry_(registry), server_config_(server_config) {}
 
-std::shared_ptr<WebSocketHandler> ClientWSHandlerFactory::Build(struct lws* wsi) {
+std::shared_ptr<WebSocketHandler> ClientWSHandlerFactory::Build(
+    struct lws* wsi) {
   return std::shared_ptr<WebSocketHandler>(
       new ClientWSHandler(wsi, registry_, server_config_));
 }
@@ -188,7 +188,8 @@ std::shared_ptr<PollConnectionHandler> PollConnectionStore::Get(
   return handlers_.at(conn_id);
 }
 
-std::string PollConnectionStore::Add(std::shared_ptr<PollConnectionHandler> handler) {
+std::string PollConnectionStore::Add(
+    std::shared_ptr<PollConnectionHandler> handler) {
   std::string conn_id;
   do {
     conn_id = RandomClientSecret(64);
@@ -229,8 +230,8 @@ HttpStatusCode ClientDynHandler::DoPost() {
     Json::CharReaderBuilder builder;
     std::unique_ptr<Json::CharReader> json_reader(builder.newCharReader());
     std::string error_message;
-    if (!json_reader->parse(data.c_str(), data.c_str() + data.size(), &json_message,
-                            &error_message)) {
+    if (!json_reader->parse(data.c_str(), data.c_str() + data.size(),
+                            &json_message, &error_message)) {
       ReplyError("Error parsing JSON: " + error_message);
       // Rate limiting would be a good idea here
       return HttpStatusCode::BadRequest;
@@ -238,8 +239,7 @@ HttpStatusCode ClientDynHandler::DoPost() {
 
     std::string conn_id;
     if (json_message.isMember(webrtc_signaling::kClientSecretField)) {
-      conn_id =
-          json_message[webrtc_signaling::kClientSecretField].asString();
+      conn_id = json_message[webrtc_signaling::kClientSecretField].asString();
       poll_handler = poll_store_->Get(conn_id);
       if (!poll_handler) {
         ReplyError("Error: Unknown connection id" + conn_id);
@@ -301,8 +301,7 @@ HttpStatusCode ConnectHandler::DoPostInner(
   return HttpStatusCode::Ok;
 }
 
-ForwardHandler::ForwardHandler(struct lws* wsi,
-                               PollConnectionStore* poll_store)
+ForwardHandler::ForwardHandler(struct lws* wsi, PollConnectionStore* poll_store)
     : ClientDynHandler(wsi, poll_store) {}
 
 HttpStatusCode ForwardHandler::DoPostInner(

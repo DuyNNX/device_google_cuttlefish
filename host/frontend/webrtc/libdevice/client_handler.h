@@ -31,8 +31,8 @@
 
 #include "common/libs/utils/result.h"
 #include "host/frontend/webrtc/libcommon/connection_controller.h"
-#include "host/frontend/webrtc/libdevice/data_channels.h"
 #include "host/frontend/webrtc/libdevice/connection_observer.h"
+#include "host/frontend/webrtc/libdevice/data_channels.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -75,7 +75,8 @@ class ClientHandler : public ConnectionController::Observer,
 
   // ConnectionController::Observer implementation
   void OnConnectionStateChange(
-      Result<webrtc::PeerConnectionInterface::PeerConnectionState> status) override;
+      Result<webrtc::PeerConnectionInterface::PeerConnectionState> status)
+      override;
   void OnDataChannel(
       rtc::scoped_refptr<webrtc::DataChannelInterface> data_channel) override;
   void OnTrack(

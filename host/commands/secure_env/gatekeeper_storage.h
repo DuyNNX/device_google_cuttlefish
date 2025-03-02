@@ -31,16 +31,16 @@ namespace cuttlefish {
  * issue a Write that overwrites the data to destroy it.
  */
 class GatekeeperStorage {
-public:
+ public:
   virtual ~GatekeeperStorage() = default;
 
   virtual bool Allocate(const Json::Value& key, uint16_t size) = 0;
   virtual bool HasKey(const Json::Value& key) const = 0;
 
-  virtual std::unique_ptr<TPM2B_MAX_NV_BUFFER> Read(const Json::Value& key)
-      const = 0;
-  virtual bool Write(const Json::Value& key, const TPM2B_MAX_NV_BUFFER& data)
-      = 0;
+  virtual std::unique_ptr<TPM2B_MAX_NV_BUFFER> Read(
+      const Json::Value& key) const = 0;
+  virtual bool Write(const Json::Value& key,
+                     const TPM2B_MAX_NV_BUFFER& data) = 0;
 };
 
 }  // namespace cuttlefish

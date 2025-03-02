@@ -22,8 +22,7 @@
 namespace cuttlefish {
 
 bool DeviceRegistry::RegisterDevice(
-    const std::string& device_id,
-    std::weak_ptr<DeviceHandler> device_handler) {
+    const std::string& device_id, std::weak_ptr<DeviceHandler> device_handler) {
   if (devices_.count(device_id) > 0) {
     LOG(ERROR) << "Device '" << device_id << "' is already registered";
     return false;
@@ -62,7 +61,7 @@ std::shared_ptr<DeviceHandler> DeviceRegistry::GetDevice(
 
 std::vector<std::string> DeviceRegistry::ListDeviceIds() const {
   std::vector<std::string> ret;
-  for (const auto& entry: devices_) {
+  for (const auto& entry : devices_) {
     ret.push_back(entry.first);
   }
   return ret;

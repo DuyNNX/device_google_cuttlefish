@@ -78,8 +78,8 @@ void ProcessSubscriptions(Json::Value message,
     if (action == SubscriptionAction::ContinueSubscription) {
       ++idx;
     } else {
-      // Cancel the subscription by swapping it with the last active subscription
-      // and decreasing the active subscription count
+      // Cancel the subscription by swapping it with the last active
+      // subscription and decreasing the active subscription count
       --active_subscription_count;
       std::swap((*subscribers)[idx], (*subscribers)[active_subscription_count]);
     }
@@ -126,7 +126,7 @@ bool KernelLogServer::HandleIncomingMessage() {
   }
 
   // Detect VIRTUAL_DEVICE_BOOT_*
-  for (ssize_t i=0; i<ret; i++) {
+  for (ssize_t i = 0; i < ret; i++) {
     if ('\n' == buf[i]) {
       for (auto& [match, prefix] : kInformationalPatterns) {
         auto pos = line_.find(match);

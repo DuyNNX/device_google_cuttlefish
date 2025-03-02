@@ -38,7 +38,8 @@ struct SensorsHandler {
   Result<void> RefreshSensors(const double x, const double y, const double z);
   Result<std::string> GetSensorsData();
   void UpdateSensorsUi();
-  std::unordered_map<int, std::function<void(const uint8_t*, size_t)>> client_channels_;
+  std::unordered_map<int, std::function<void(const uint8_t*, size_t)>>
+      client_channels_;
   int last_client_channel_id_ = -1;
   std::mutex subscribers_mtx_;
   transport::SharedFdChannel channel_;

@@ -71,9 +71,10 @@ class KernelLogMonitor : public CommandSource,
 
   // KernelLogPipeProvider
   SharedFD KernelLogPipe() override {
-    CHECK(!event_pipe_read_ends_.empty()) << "No more kernel pipes left. Make sure you inherited "
-                                             "KernelLogPipeProvider and provided multibinding "
-                                             "from KernelLogPipeConsumer to your type.";
+    CHECK(!event_pipe_read_ends_.empty())
+        << "No more kernel pipes left. Make sure you inherited "
+           "KernelLogPipeProvider and provided multibinding "
+           "from KernelLogPipeConsumer to your type.";
     SharedFD ret = event_pipe_read_ends_.back();
     event_pipe_read_ends_.pop_back();
     return ret;

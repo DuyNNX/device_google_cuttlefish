@@ -70,7 +70,7 @@ void ChmapInfoCommand::Reply(AudioStatus status,
     auto channels = std::min(VIRTIO_SND_CHMAP_MAX_SIZE, reply[i].channels);
     info_reply()[i].channels = channels;
     for (int j = 0; j < channels; ++j) {
-	    info_reply()[i].positions[j] = reply[i].positions[j];
+      info_reply()[i].positions[j] = reply[i].positions[j];
     }
   }
 }

@@ -123,11 +123,10 @@ Result<void> CopyDirectoryImpl(
     // older than the disk components.
     const struct timespec times[2] = {
 #if defined(__APPLE__)
-      src_stat.st_atimespec,
-      src_stat.st_mtimespec
+        src_stat.st_atimespec, src_stat.st_mtimespec
 #else
-      src_stat.st_atim,
-      src_stat.st_mtim,
+        src_stat.st_atim,
+        src_stat.st_mtim,
 #endif
     };
     if (dest_fd->Futimens(times) != 0) {
@@ -148,8 +147,9 @@ std::string RealpathOrSelf(const std::string& path) {
   if (android::base::Realpath(path, &output)) {
     return output;
   }
-  struct InputPathForm input_form {
-    .path_to_convert = path, .follow_symlink = true,
+  struct InputPathForm input_form{
+      .path_to_convert = path,
+      .follow_symlink = true,
   };
   auto absolute_path = EmulateAbsolutePath(input_form);
   return absolute_path.ok() ? *absolute_path : path;

@@ -20,8 +20,8 @@
 
 #include <json/json.h>
 
-#include "host/libs/websocket/websocket_handler.h"
 #include "host/frontend/webrtc_operator/device_registry.h"
+#include "host/libs/websocket/websocket_handler.h"
 
 namespace cuttlefish {
 

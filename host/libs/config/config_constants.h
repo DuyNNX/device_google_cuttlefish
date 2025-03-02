@@ -59,4 +59,4 @@ inline constexpr char kApName[] = "crosvm_openwrt";
 
 inline constexpr int kDefaultInstance = 1;
 
-}
+}  // namespace cuttlefish

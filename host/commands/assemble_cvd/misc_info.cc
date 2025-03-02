@@ -329,4 +329,4 @@ Result<VbmetaArgs> GetVbmetaArgs(const MiscInfo& misc_info,
   return result;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

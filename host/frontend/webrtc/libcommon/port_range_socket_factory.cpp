@@ -49,7 +49,8 @@ std::pair<uint16_t, uint16_t> IntersectPortRanges(
 }  // namespace
 
 PortRangeSocketFactory::PortRangeSocketFactory(
-    rtc::SocketFactory* socket_factory, std::pair<uint16_t, uint16_t> udp_port_range,
+    rtc::SocketFactory* socket_factory,
+    std::pair<uint16_t, uint16_t> udp_port_range,
     std::pair<uint16_t, uint16_t> tcp_port_range)
     : rtc::BasicPacketSocketFactory(socket_factory),
       udp_port_range_(udp_port_range),

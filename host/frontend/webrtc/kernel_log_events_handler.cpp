@@ -27,8 +27,7 @@ using namespace android;
 
 namespace cuttlefish {
 
-KernelLogEventsHandler::KernelLogEventsHandler(
-    SharedFD kernel_log_fd)
+KernelLogEventsHandler::KernelLogEventsHandler(SharedFD kernel_log_fd)
     : kernel_log_fd_(kernel_log_fd),
       eventfd_(SharedFD::Event()),
       running_(true),
@@ -41,8 +40,8 @@ KernelLogEventsHandler::~KernelLogEventsHandler() {
 }
 
 void KernelLogEventsHandler::ReadLoop() {
-  CHECK(eventfd_->IsOpen()) << "Failed to create event fd: "
-                           << eventfd_->StrError();
+  CHECK(eventfd_->IsOpen())
+      << "Failed to create event fd: " << eventfd_->StrError();
   while (running_) {
     SharedFDSet read_set;
     read_set.Set(eventfd_);
@@ -122,8 +121,7 @@ void KernelLogEventsHandler::DeliverEvent(const Json::Value& event) {
   // This would be more efficient with a set, but a list maintains the order in
   // which events arrived. And for just a handful of elements the list can
   // actually perform better.
-  for (auto it = last_events_.begin();
-       it != last_events_.end(); it++) {
+  for (auto it = last_events_.begin(); it != last_events_.end(); it++) {
     if ((*it)["event"].asString() == event["event"].asString()) {
       last_events_.erase(it);
       break;

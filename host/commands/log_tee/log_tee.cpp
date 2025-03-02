@@ -73,7 +73,7 @@ int main(int argc, char** argv) {
   }
 
   auto log_fd = cuttlefish::SharedFD::Dup(FLAGS_log_fd_in);
-  CHECK(log_fd->IsOpen()) << "Failed to dup log_fd_in: " <<  log_fd->StrError();
+  CHECK(log_fd->IsOpen()) << "Failed to dup log_fd_in: " << log_fd->StrError();
   close(FLAGS_log_fd_in);
 
   if (FLAGS_process_name.size() > 0) {

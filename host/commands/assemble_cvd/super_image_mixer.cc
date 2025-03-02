@@ -26,8 +26,8 @@
 #include <utility>
 #include <vector>
 
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 
 #include "common/libs/utils/archive.h"
 #include "common/libs/utils/contains.h"
@@ -304,7 +304,8 @@ Result<RebuildPaths> GetRebuildPaths(
 
     system_target_zip =
         TargetFilesZip(fetcher_config, FileSource::SYSTEM_BUILD);
-    CF_EXPECT(system_target_zip != "", "Unable to find system target zip file.");
+    CF_EXPECT(system_target_zip != "",
+              "Unable to find system target zip file.");
   }
   return RebuildPaths{
       .vendor_target_zip = default_target_zip,

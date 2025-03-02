@@ -53,7 +53,8 @@ void WritePausedEntrypoint(const std::string& entrypoint,
                            const CuttlefishConfig::InstanceSpecific& instance,
                            std::ostream& env) {
   if (instance.pause_in_bootloader()) {
-    env << "if test $paused -ne 1; then paused=1; else " << entrypoint << "; fi";
+    env << "if test $paused -ne 1; then paused=1; else " << entrypoint
+        << "; fi";
   } else {
     env << entrypoint;
   }
@@ -62,8 +63,7 @@ void WritePausedEntrypoint(const std::string& entrypoint,
 }
 
 void WriteAndroidEnvironment(
-    std::ostream& env,
-    const CuttlefishConfig::InstanceSpecific& instance) {
+    std::ostream& env, const CuttlefishConfig::InstanceSpecific& instance) {
   WritePausedEntrypoint("run bootcmd_android", instance, env);
 
   if (!instance.boot_slot().empty()) {
@@ -88,10 +88,10 @@ void WriteEFIEnvironment(const CuttlefishConfig::InstanceSpecific& instance,
       instance, env);
 }
 
-size_t WriteEnvironment(const CuttlefishConfig::InstanceSpecific& instance,
-                        const CuttlefishConfig::InstanceSpecific::BootFlow& flow,
-                        const std::string& kernel_args,
-                        const std::string& env_path) {
+size_t WriteEnvironment(
+    const CuttlefishConfig::InstanceSpecific& instance,
+    const CuttlefishConfig::InstanceSpecific::BootFlow& flow,
+    const std::string& kernel_args, const std::string& env_path) {
   std::ostringstream env;
 
   env << "ethprime=" << kUbootPrimaryEth << '\0';
@@ -231,4 +231,4 @@ Result<void> InitBootloaderEnvPartition(
   return {};
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
