@@ -545,6 +545,15 @@ Result<std::vector<MonitorCommand>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--no-rng");
   }
 
+  const auto media_device_string = instance.crosvm_use_media();
+  if (!media_device_string.empty()) {
+    if (media_device_string == "simple_media_device") {
+      crosvm_cmd.Cmd().AddParameter("--simple-media-device");
+    } else {
+      crosvm_cmd.Cmd().AddParameter("--v4l2-proxy=", media_device_string);
+    }
+  }
+
   if (instance.gdb_port() > 0) {
     CF_EXPECT(instance.cpus() == 1, "CPUs must be 1 for crosvm gdb mode");
     crosvm_cmd.Cmd().AddParameter("--gdb=", instance.gdb_port());
