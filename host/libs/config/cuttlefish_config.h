@@ -551,7 +551,10 @@ class CuttlefishConfig {
 
     bool crosvm_use_balloon() const;
     bool crosvm_use_rng() const;
+    bool crosvm_use_media() const;
     bool use_pmem() const;
+
+    std::string crosvm_use_v4l2proxy() const;
 
     // Wifi MAC address inside the guest
     int wifi_mac_prefix() const;
@@ -807,6 +810,8 @@ class CuttlefishConfig {
     void set_ap_boot_flow(InstanceSpecific::APBootFlow flow);
     void set_crosvm_use_balloon(const bool use_balloon);
     void set_crosvm_use_rng(const bool use_rng);
+    void set_crosvm_use_media(const bool use_media);
+    void set_crosvm_use_v4l2proxy(const std::string device);
     void set_use_pmem(const bool use_pmem);
     // Wifi MAC address inside the guest
     void set_wifi_mac_prefix(const int wifi_mac_prefix);
