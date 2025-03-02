@@ -125,8 +125,8 @@ std::vector<CommandHandler> NetworkService::InitializeCommandHandlers() {
 void NetworkService::InitializeServiceState() {
   radio_state_ = RadioState::RADIO_STATE_OFF;
 
-  modem_radio_capability_ =
-      M_MODEM_TECH_GSM | M_MODEM_TECH_WCDMA | M_MODEM_TECH_LTE | M_MODEM_TECH_NR;
+  modem_radio_capability_ = M_MODEM_TECH_GSM | M_MODEM_TECH_WCDMA |
+                            M_MODEM_TECH_LTE | M_MODEM_TECH_NR;
 
   auto nvram_config = NvramConfig::Get();
   auto instance = nvram_config->ForInstance(service_id_);
@@ -134,7 +134,8 @@ void NetworkService::InitializeServiceState() {
   // Default to be ""
   current_operator_numeric_ = instance.operator_numeric();
   // Default to be OPER_SELECTION_AUTOMATIC
-  oper_selection_mode_ = (OperatorSelectionMode)instance.network_selection_mode();
+  oper_selection_mode_ =
+      (OperatorSelectionMode)instance.network_selection_mode();
   // Default to be M_MODEM_TECH_LTE | M_MODEM_TECH_WCDMA | M_MODEM_TECH_GSM;
   preferred_network_mode_ = instance.preferred_network_mode();
   // Default to be M_MODEM_TECH_LTE
@@ -149,17 +150,19 @@ void NetworkService::InitializeServiceState() {
 }
 
 void NetworkService::InitializeNetworkOperator() {
-  operator_list_.push_back(
-      {"311740", "Android Virtual Operator", "Android", NetworkOperator::OPER_STATE_AVAILABLE});
-  operator_list_.push_back(
-      {"310300", "Alternative Operator", "Alternative", NetworkOperator::OPER_STATE_AVAILABLE});
-  operator_list_.push_back(
-      {"310400", "Hermetic Network Operator", "Hermetic", NetworkOperator::OPER_STATE_FORBIDDEN});
+  operator_list_.push_back({"311740", "Android Virtual Operator", "Android",
+                            NetworkOperator::OPER_STATE_AVAILABLE});
+  operator_list_.push_back({"310300", "Alternative Operator", "Alternative",
+                            NetworkOperator::OPER_STATE_AVAILABLE});
+  operator_list_.push_back({"310400", "Hermetic Network Operator", "Hermetic",
+                            NetworkOperator::OPER_STATE_FORBIDDEN});
 
   if (oper_selection_mode_ == OperatorSelectionMode::OPER_SELECTION_AUTOMATIC) {
     current_operator_numeric_ = operator_list_.begin()->numeric;
-    operator_list_.begin()->operator_state = NetworkOperator::OPER_STATE_CURRENT;
-  } else if (oper_selection_mode_ == OperatorSelectionMode::OPER_SELECTION_MANUAL_AUTOMATIC) {
+    operator_list_.begin()->operator_state =
+        NetworkOperator::OPER_STATE_CURRENT;
+  } else if (oper_selection_mode_ ==
+             OperatorSelectionMode::OPER_SELECTION_MANUAL_AUTOMATIC) {
     for (auto& iter : operator_list_) {
       if (iter.numeric == current_operator_numeric_) {
         iter.operator_state = NetworkOperator::OPER_STATE_CURRENT;
@@ -191,7 +194,8 @@ void NetworkService::InitializeSimOperator() {
   }
 
   {
-    const char *operator_numeric_xml = "etc/modem_simulator/files/numeric_operator.xml";
+    const char* operator_numeric_xml =
+        "etc/modem_simulator/files/numeric_operator.xml";
     auto file = cuttlefish::modem::DeviceConfig::DefaultHostArtifactsPath(
         operator_numeric_xml);
     if (!cuttlefish::FileExists(file) || !cuttlefish::FileHasContent(file)) {
@@ -215,9 +219,9 @@ void NetworkService::InitializeSimOperator() {
       return;
     }
 
-    XMLElement *item = stringArray->FirstChildElement("item");
+    XMLElement* item = stringArray->FirstChildElement("item");
     while (item) {
-      const XMLAttribute *attr_numeric = item->FindAttribute("numeric");
+      const XMLAttribute* attr_numeric = item->FindAttribute("numeric");
       std::string numeric = attr_numeric ? attr_numeric->Value() : "";
       if (numeric == sim_operator_numeric) {
         break;
@@ -231,7 +235,8 @@ void NetworkService::InitializeSimOperator() {
         auto long_name = names.substr(0, pos);
         auto short_name = names.substr(pos + 1);
         NetworkOperator sim_operator(sim_operator_numeric, long_name,
-            short_name, NetworkOperator::OPER_STATE_AVAILABLE);
+                                     short_name,
+                                     NetworkOperator::OPER_STATE_AVAILABLE);
         operator_list_.insert(operator_list_.begin(), sim_operator);
       }
     }
@@ -271,9 +276,9 @@ void NetworkService::OnSimStatusChanged(SimService::SimStatus sim_status) {
  * AT+CFUN
  *   Set command selects the level of functionality <fun> in the MT. Level
  * "full functionality" is where the highest level of power is drawn.
- * "Minimum functionality" is where minimum power is drawn. Level of functionality
- * between these may also be specified by manufacturers. When supported by
- * manufacturers, MT resetting with <rst> parameter may be utilized
+ * "Minimum functionality" is where minimum power is drawn. Level of
+ * functionality between these may also be specified by manufacturers. When
+ * supported by manufacturers, MT resetting with <rst> parameter may be utilized
  *
  * Command                Possible response(s)
  * +CFUN=[<fun>[,<rst>]]    +CME ERROR: <err>
@@ -289,8 +294,8 @@ void NetworkService::OnSimStatusChanged(SimService::SimStatus sim_status) {
  *   4 disable (turn off) both MT transmit and receive RF circuits
  *   5...127 reserved for manufacturers as intermediate states between full
  *           and minimum functionality
- *   128 Full functionality with radio access support according to the setting of +CSRA.
- *   129 Prepare for shutdown.
+ *   128 Full functionality with radio access support according to the setting
+ * of +CSRA. 129 Prepare for shutdown.
  *
  * see RIL_REQUEST_RADIO_POWER in RIL
  */
@@ -305,7 +310,8 @@ void NetworkService::HandleRadioPowerReq(const Client& client) {
   client.SendCommandResponse(responses);
 }
 
-void NetworkService::HandleRadioPower(const Client& client, std::string& command) {
+void NetworkService::HandleRadioPower(const Client& client,
+                                      std::string& command) {
   CommandParser cmd(command);
   cmd.SkipPrefix();
   int on = cmd.GetNextInt();
@@ -332,7 +338,7 @@ void NetworkService::HandleRadioPower(const Client& client, std::string& command
 bool NetworkService::WakeupFromSleep() {
   // It has not called once yet
   if (android_last_signal_time_.load() == 0) {
-      return false;
+    return false;
   }
   // Heuristics: if guest has not asked for signal strength
   // for 2 minutes, we assume it is caused by host sleep
@@ -431,7 +437,8 @@ void NetworkService::HandleSignalStrength(const Client& client) {
   bool expected = true;
   if (WakeupFromSleep()) {
     misc_service_->TimeUpdate();
-  } else if (first_signal_strength_request_.compare_exchange_strong(expected, false)) {
+  } else if (first_signal_strength_request_.compare_exchange_strong(expected,
+                                                                    false)) {
     misc_service_->TimeUpdate();
   }
 
@@ -478,18 +485,11 @@ bool NetworkService::IsHasNetwork() {
  *       3 set only <format> (for read command +COPS?), do not attempt
  *       registration/deregistration (<oper> and <AcT> fields are ignored);
  *        this value is not applicable in read command response
- *       4 manual/automatic (<oper> field shall be present); if manual selection fails, automatic mode (<mode>=0) is entered
- * <format>: integer type
- *         0 long format alphanumeric <oper>
- *         1 short format alphanumeric <oper>
- *         2 numeric <oper>
- * <oper>: string type;
- * <format> indicates if the format is alphanumeric or numeric;
- * <stat>: integer type
- *       0 unknown
- *       1 available
- *       2 current
- *       3 forbidden
+ *       4 manual/automatic (<oper> field shall be present); if manual selection
+ * fails, automatic mode (<mode>=0) is entered <format>: integer type 0 long
+ * format alphanumeric <oper> 1 short format alphanumeric <oper> 2 numeric
+ * <oper> <oper>: string type; <format> indicates if the format is alphanumeric
+ * or numeric; <stat>: integer type 0 unknown 1 available 2 current 3 forbidden
  * <AcT>: integer type; access technology selected
  *      0 GSM
  *      1 GSM Compact
@@ -573,12 +573,11 @@ void NetworkService::HandleQueryAvailableNetwork(const Client& client) {
   std::vector<std::string> responses;
   std::stringstream ss;
 
-  for (auto iter = operator_list_.begin(); iter != operator_list_.end(); ++iter) {
+  for (auto iter = operator_list_.begin(); iter != operator_list_.end();
+       ++iter) {
     ss.clear();
-    ss << "+COPS: (" << iter->operator_state << ","
-                     << iter->long_name << ","
-                     << iter->short_name << ","
-                     << iter->numeric << "),";
+    ss << "+COPS: (" << iter->operator_state << "," << iter->long_name << ","
+       << iter->short_name << "," << iter->numeric << "),";
     responses.push_back(ss.str());
     ss.str("");
   }
@@ -588,7 +587,8 @@ void NetworkService::HandleQueryAvailableNetwork(const Client& client) {
 }
 
 /* AT+COPS=mode,format,operatorNumeric,act */
-void NetworkService::HandleSetNetworkSelectionMode(const Client& client, std::string& command) {
+void NetworkService::HandleSetNetworkSelectionMode(const Client& client,
+                                                   std::string& command) {
   std::vector<std::string> responses;
   std::stringstream ss;
 
@@ -653,11 +653,12 @@ void NetworkService::HandleSetNetworkSelectionMode(const Client& client, std::st
         }
       }
 
-      // If the selected access technology is not available, then the same operator
-      // shall be selected in other access technology
+      // If the selected access technology is not available, then the same
+      // operator shall be selected in other access technology
       int act = cmd.GetNextInt();
       if (act != -1) {
-        auto tech = getTechFromNetworkType((NetworkRegistrationStatus::AccessTechnoloy)act);
+        auto tech = getTechFromNetworkType(
+            (NetworkRegistrationStatus::AccessTechnoloy)act);
         if (tech & modem_radio_capability_) {
           current_network_mode_ = tech;
         }  // else: remain current network mode unchanged
@@ -675,7 +676,8 @@ void NetworkService::HandleSetNetworkSelectionMode(const Client& client, std::st
     }
 
     case OperatorSelectionMode::OPER_SELECTION_DEREGISTRATION: {
-      oper_selection_mode_ = OperatorSelectionMode::OPER_SELECTION_DEREGISTRATION;
+      oper_selection_mode_ =
+          OperatorSelectionMode::OPER_SELECTION_DEREGISTRATION;
       registration_state = NET_REGISTRATION_UNREGISTERED;
       client.SendCommandResponse("OK");
       break;
@@ -683,7 +685,8 @@ void NetworkService::HandleSetNetworkSelectionMode(const Client& client, std::st
 
     // <oper> field shall be present
     case OperatorSelectionMode::OPER_SELECTION_MANUAL_AUTOMATIC: {
-      oper_selection_mode_ = OperatorSelectionMode::OPER_SELECTION_MANUAL_AUTOMATIC;
+      oper_selection_mode_ =
+          OperatorSelectionMode::OPER_SELECTION_MANUAL_AUTOMATIC;
       auto operator_numeric = cmd.GetNextStr();
       // If manual selection fails, automatic mode (<mode>=0) is entered
       auto iter = operator_list_.begin();
@@ -704,7 +707,8 @@ void NetworkService::HandleSetNetworkSelectionMode(const Client& client, std::st
       for (; iter != operator_list_.end(); ++iter) {
         if (iter->numeric == current_operator_numeric_) {
           iter->operator_state = NetworkOperator::OPER_STATE_CURRENT;
-        } else if (iter->operator_state == NetworkOperator::OPER_STATE_CURRENT) {
+        } else if (iter->operator_state ==
+                   NetworkOperator::OPER_STATE_CURRENT) {
           iter->operator_state = NetworkOperator::OPER_STATE_AVAILABLE;
         }
       }
@@ -736,16 +740,16 @@ void NetworkService::HandleSetNetworkSelectionMode(const Client& client, std::st
 NetworkService::NetworkRegistrationStatus::AccessTechnoloy
 NetworkService::getNetworkTypeFromTech(ModemTechnology modemTech) {
   switch (modemTech) {
-   case ModemTechnology::M_MODEM_TECH_GSM:
-     return NetworkRegistrationStatus::ACESS_TECH_EGPRS;
-   case ModemTechnology::M_MODEM_TECH_WCDMA:
-     return NetworkRegistrationStatus::ACESS_TECH_HSPA;
-   case ModemTechnology::M_MODEM_TECH_LTE:
-     return NetworkRegistrationStatus::ACESS_TECH_EUTRAN;
-   case ModemTechnology::M_MODEM_TECH_NR:
-     return NetworkRegistrationStatus::ACESS_TECH_NR;
-   default:
-     return NetworkRegistrationStatus::ACESS_TECH_EGPRS;
+    case ModemTechnology::M_MODEM_TECH_GSM:
+      return NetworkRegistrationStatus::ACESS_TECH_EGPRS;
+    case ModemTechnology::M_MODEM_TECH_WCDMA:
+      return NetworkRegistrationStatus::ACESS_TECH_HSPA;
+    case ModemTechnology::M_MODEM_TECH_LTE:
+      return NetworkRegistrationStatus::ACESS_TECH_EUTRAN;
+    case ModemTechnology::M_MODEM_TECH_NR:
+      return NetworkRegistrationStatus::ACESS_TECH_NR;
+    default:
+      return NetworkRegistrationStatus::ACESS_TECH_EGPRS;
   }
 }
 
@@ -785,9 +789,9 @@ NetworkService::ModemTechnology NetworkService::getTechFromNetworkType(
  * +CREG: <stat> when <n>=1 and there is a change in the MT’s circuit
  * mode network registration status in GERAN/UTRAN/E-UTRAN, or unsolicited
  * result code +CREG: <stat>[,[<lac>],[<ci>],[<AcT>]]
- * when <n>=2 and there is a change of the network cell in GERAN/UTRAN/E-UTRAN. The
- * parameters <AcT>, <lac> and <ci> are sent only if available.
- * The value <n>=3 further extends the unsolicited result code with [,<cause_type>,
+ * when <n>=2 and there is a change of the network cell in GERAN/UTRAN/E-UTRAN.
+ * The parameters <AcT>, <lac> and <ci> are sent only if available. The value
+ * <n>=3 further extends the unsolicited result code with [,<cause_type>,
  * <reject_cause>], when available, when the value of <stat> changes.
  *
  * command             Possible response(s)
@@ -806,12 +810,10 @@ NetworkService::ModemTechnology NetworkService::getTechFromNetworkType(
  *      [<AcT>][,<cause_type>,<reject_cause>]]
  *
  * <stat>: integer type;
- *      0 not registered, MT is not currently searching a new operator to register to
- *      1 registered, home network
- *      2 not registered, but MT is currently searching a new operator to register to
- *      3 registration denied
- *      4 unknown (e.g. out of GERAN/UTRAN/E-UTRAN coverage)
- *      5 registered, roaming
+ *      0 not registered, MT is not currently searching a new operator to
+ * register to 1 registered, home network 2 not registered, but MT is currently
+ * searching a new operator to register to 3 registration denied 4 unknown (e.g.
+ * out of GERAN/UTRAN/E-UTRAN coverage) 5 registered, roaming
  *
  * <lac>: string type; two byte location area code (when <AcT> indicates
  *        value 0 to 6), or tracking area code (when <AcT> indicates
@@ -821,7 +823,7 @@ NetworkService::ModemTechnology NetworkService::getTechFromNetworkType(
  * <AcT>: refer line 190
  *
  * see RIL_REQUEST_VOICE_REGISTRATION_STATE or in RIL
-*/
+ */
 void NetworkService::HandleVoiceNetworkRegistration(const Client& client,
                                                     std::string& command) {
   std::vector<std::string> responses;
@@ -831,17 +833,17 @@ void NetworkService::HandleVoiceNetworkRegistration(const Client& client,
   cmd.SkipPrefix();
   if (*cmd == "AT+CREG?") {
     ss << "+CREG: " << voice_registration_status_.unsol_mode << ","
-                    << voice_registration_status_.registration_state;
+       << voice_registration_status_.registration_state;
     if (voice_registration_status_.unsol_mode ==
             NetworkRegistrationStatus::REGISTRATION_UNSOL_ENABLED_FULL &&
-       (voice_registration_status_.registration_state ==
-            NET_REGISTRATION_HOME ||
-        voice_registration_status_.registration_state ==
-            NET_REGISTRATION_ROAMING ||
-        voice_registration_status_.registration_state ==
-            NET_REGISTRATION_EMERGENCY)) {
+        (voice_registration_status_.registration_state ==
+             NET_REGISTRATION_HOME ||
+         voice_registration_status_.registration_state ==
+             NET_REGISTRATION_ROAMING ||
+         voice_registration_status_.registration_state ==
+             NET_REGISTRATION_EMERGENCY)) {
       ss << ",\"" << kAreaCode << "\"" << ",\"" << kCellId << "\","
-                  << voice_registration_status_.network_type;
+         << voice_registration_status_.network_type;
     }
 
     responses.push_back(ss.str());
@@ -903,25 +905,25 @@ void NetworkService::HandleDataNetworkRegistration(const Client& client,
   cmd.SkipPrefix();
   if (command.find("CGREG") != std::string::npos) {
     prefix = "+CGREG: ";
-  } else if (command.find("CEREG") != std::string::npos){
+  } else if (command.find("CEREG") != std::string::npos) {
     prefix = "+CEREG: ";
   }
 
   if (*cmd == "AT+CGREG?" || *cmd == "AT+CEREG?") {
     ss << prefix << data_registration_status_.unsol_mode << ","
-                 << data_registration_status_.registration_state;
+       << data_registration_status_.registration_state;
     if (voice_registration_status_.unsol_mode ==
             NetworkRegistrationStatus::REGISTRATION_UNSOL_ENABLED_FULL &&
-       (voice_registration_status_.registration_state ==
-            NET_REGISTRATION_HOME ||
-        voice_registration_status_.registration_state ==
-            NET_REGISTRATION_ROAMING ||
-        voice_registration_status_.registration_state ==
-            NET_REGISTRATION_EMERGENCY)) {
+        (voice_registration_status_.registration_state ==
+             NET_REGISTRATION_HOME ||
+         voice_registration_status_.registration_state ==
+             NET_REGISTRATION_ROAMING ||
+         voice_registration_status_.registration_state ==
+             NET_REGISTRATION_EMERGENCY)) {
       data_registration_status_.network_type =
           getNetworkTypeFromTech(current_network_mode_);
       ss << ",\"" << kAreaCode << "\"" << ",\"" << kCellId << "\"" << ","
-                  << data_registration_status_.network_type;
+         << data_registration_status_.network_type;
     }
     responses.push_back(ss.str());
   } else {
@@ -953,7 +955,8 @@ void NetworkService::HandleGetPreferredNetworkType(const Client& client) {
   std::vector<std::string> responses;
   std::stringstream ss;
 
-  ss << "+CTEC: " << current_network_mode_ << "," << std::hex << preferred_network_mode_;
+  ss << "+CTEC: " << current_network_mode_ << "," << std::hex
+     << preferred_network_mode_;
 
   responses.push_back(ss.str());
   responses.push_back("OK");
@@ -971,16 +974,17 @@ void NetworkService::HandleQuerySupportedTechs(const Client& client) {
 }
 
 /**
- * Preferred mode bitmask. This is actually 4 byte-sized bitmasks with different priority values,
- * in which the byte number from LSB to MSB give the priority.
+ * Preferred mode bitmask. This is actually 4 byte-sized bitmasks with different
+ * priority values, in which the byte number from LSB to MSB give the priority.
  *
  *          |MSB|   |   |LSB
  * value:   |00 |00 |00 |00
  * byte #:  |3  |2  |1  |0
  *
- * Higher byte order give higher priority. Thus, a value of 0x0000000f represents
- * a preferred mode of GSM, WCDMA, CDMA, and EvDo in which all are equally preferable, whereas
- * 0x00000201 represents a mode with GSM and WCDMA, in which WCDMA is preferred over GSM
+ * Higher byte order give higher priority. Thus, a value of 0x0000000f
+ * represents a preferred mode of GSM, WCDMA, CDMA, and EvDo in which all are
+ * equally preferable, whereas 0x00000201 represents a mode with GSM and WCDMA,
+ * in which WCDMA is preferred over GSM
  */
 int NetworkService::getModemTechFromPrefer(int preferred_mask) {
   int i, j;
@@ -998,13 +1002,15 @@ int NetworkService::getModemTechFromPrefer(int preferred_mask) {
   return ModemTechnology::M_MODEM_TECH_GSM;
 }
 
-void NetworkService::UpdateRegisterState(RegistrationState state ) {
+void NetworkService::UpdateRegisterState(RegistrationState state) {
   voice_registration_status_.registration_state = state;
   data_registration_status_.registration_state = state;
   voice_registration_status_.network_type =
-      (NetworkRegistrationStatus::AccessTechnoloy)getNetworkTypeFromTech(current_network_mode_);
+      (NetworkRegistrationStatus::AccessTechnoloy)getNetworkTypeFromTech(
+          current_network_mode_);
   data_registration_status_.network_type =
-      (NetworkRegistrationStatus::AccessTechnoloy)getNetworkTypeFromTech(current_network_mode_);
+      (NetworkRegistrationStatus::AccessTechnoloy)getNetworkTypeFromTech(
+          current_network_mode_);
 
   OnVoiceRegisterStateChanged();
   OnDataRegisterStateChanged();
@@ -1024,7 +1030,8 @@ void NetworkService::UpdateRegisterState(RegistrationState state ) {
 }
 
 /* AT+CTEC=current,preferred */
-void NetworkService::HandleSetPreferredNetworkType(const Client& client, std::string& command) {
+void NetworkService::HandleSetPreferredNetworkType(const Client& client,
+                                                   std::string& command) {
   std::vector<std::string> responses;
   std::stringstream ss;
   int preferred_mask_new;
@@ -1035,14 +1042,15 @@ void NetworkService::HandleSetPreferredNetworkType(const Client& client, std::st
   std::string preferred(cmd.GetNextStr());
   preferred_mask_new = std::stoi(preferred, nullptr, 16);
   if (preferred_mask_new != preferred_network_mode_) {
-    current_network_mode_ = (ModemTechnology)getModemTechFromPrefer(preferred_mask_new);
+    current_network_mode_ =
+        (ModemTechnology)getModemTechFromPrefer(preferred_mask_new);
     preferred_network_mode_ = preferred_mask_new;
   }
 
   if (current != current_network_mode_) {
     UpdateRegisterState(NET_REGISTRATION_UNREGISTERED);
 
-    ss << "+CTEC: "<< current_network_mode_;
+    ss << "+CTEC: " << current_network_mode_;
 
     thread_looper_->Post(
         makeSafeCallback(this, &NetworkService::UpdateRegisterState,
@@ -1077,11 +1085,11 @@ void NetworkService::OnVoiceRegisterStateChanged() {
               NET_REGISTRATION_HOME ||
           voice_registration_status_.registration_state ==
               NET_REGISTRATION_ROAMING) {
-        ss << ",\""<< kAreaCode << "\",\"" << kCellId << "\","
-                 << voice_registration_status_.network_type;
+        ss << ",\"" << kAreaCode << "\",\"" << kCellId << "\","
+           << voice_registration_status_.network_type;
       }
       break;
-    default :
+    default:
       return;
   }
   SendUnsolicitedCommand(ss.str());
@@ -1094,29 +1102,29 @@ void NetworkService::OnDataRegisterStateChanged() {
     case NetworkRegistrationStatus::REGISTRATION_UNSOL_ENABLED:
       ss << "+CGREG: " << data_registration_status_.registration_state;
       if (data_registration_status_.network_type ==
-              NetworkRegistrationStatus::ACESS_TECH_EUTRAN) {
+          NetworkRegistrationStatus::ACESS_TECH_EUTRAN) {
         ss << "\r+CEREG: " << data_registration_status_.registration_state;
       }
       break;
     case NetworkRegistrationStatus::REGISTRATION_UNSOL_ENABLED_FULL:
       ss << "+CGREG: " << data_registration_status_.registration_state;
       if (data_registration_status_.registration_state ==
-                NET_REGISTRATION_HOME ||
+              NET_REGISTRATION_HOME ||
           data_registration_status_.registration_state ==
-                NET_REGISTRATION_ROAMING) {
+              NET_REGISTRATION_ROAMING) {
         ss << ",\"" << kAreaCode << "\",\"" << kCellId << "\","
            << data_registration_status_.network_type;
       }
       if (data_registration_status_.network_type ==
-                NetworkRegistrationStatus::ACESS_TECH_EUTRAN) {
-          ss << "\r+CEREG: " << data_registration_status_.registration_state;
-          if (data_registration_status_.registration_state ==
-                  NET_REGISTRATION_HOME ||
-              data_registration_status_.registration_state ==
-                  NET_REGISTRATION_ROAMING) {
-            ss << ",\"" << kAreaCode << "\",\"" << kCellId << "\","
-                      << data_registration_status_.network_type;
-          }
+          NetworkRegistrationStatus::ACESS_TECH_EUTRAN) {
+        ss << "\r+CEREG: " << data_registration_status_.registration_state;
+        if (data_registration_status_.registration_state ==
+                NET_REGISTRATION_HOME ||
+            data_registration_status_.registration_state ==
+                NET_REGISTRATION_ROAMING) {
+          ss << ",\"" << kAreaCode << "\",\"" << kCellId << "\","
+             << data_registration_status_.network_type;
+        }
       }
       break;
     default:
@@ -1275,7 +1283,8 @@ void NetworkService::OnSignalStrengthChanged() {
   SendUnsolicitedCommand(BuildCSQCommandResponse(GetCurrentSignalStrength()));
 }
 
-NetworkService::RegistrationState NetworkService::GetVoiceRegistrationState() const {
+NetworkService::RegistrationState NetworkService::GetVoiceRegistrationState()
+    const {
   return voice_registration_status_.registration_state;
 }
 

@@ -31,8 +31,8 @@
 #include <utility>
 #include <vector>
 
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <vulkan/vulkan.h>
 
 #include "common/libs/utils/files.h"
@@ -58,8 +58,8 @@ std::string GetMonitorPath(const CuttlefishConfig& config) {
 StopperResult Stop() {
   auto config = CuttlefishConfig::Get();
   auto monitor_path = GetMonitorPath(*config);
-  auto monitor_sock = SharedFD::SocketLocalClient(
-      monitor_path.c_str(), false, SOCK_STREAM);
+  auto monitor_sock =
+      SharedFD::SocketLocalClient(monitor_path.c_str(), false, SOCK_STREAM);
 
   if (!monitor_sock->IsOpen()) {
     LOG(ERROR) << "The connection to qemu is closed, is it still running?";
@@ -115,9 +115,7 @@ Result<std::pair<int, int>> GetQemuVersion(const std::string& qemu_binary) {
 
 QemuManager::QemuManager(Arch arch) : arch_(arch) {}
 
-bool QemuManager::IsSupported() {
-  return HostSupportsQemuCli();
-}
+bool QemuManager::IsSupported() { return HostSupportsQemuCli(); }
 
 Result<std::unordered_map<std::string, std::string>>
 QemuManager::ConfigureGraphics(
@@ -352,7 +350,8 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   }
 
   qemu_cmd.AddParameter("-name");
-  qemu_cmd.AddParameter("guest=", instance.instance_name(), ",debug-threads=on");
+  qemu_cmd.AddParameter("guest=", instance.instance_name(),
+                        ",debug-threads=on");
 
   qemu_cmd.AddParameter("-machine");
   std::string machine = is_x86 ? "pc,nvdimm=on" : "virt";
@@ -375,7 +374,8 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   if (instance.mte()) {
     machine += ",mte=on";
   }
-  qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off,memory-backend=vm_ram");
+  qemu_cmd.AddParameter(machine,
+                        ",usb=off,dump-guest-core=off,memory-backend=vm_ram");
 
   // Memory must be backed by a file for vhost-user to work correctly, otherwise
   // qemu doesn't send the memory mappings necessary for the backend to access
@@ -392,8 +392,8 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
                 (hwcomposer_pmem_size_bytes / 1024 / 1024) +
                 (is_x86 ? pstore_size_bytes / 1024 / 1024 : 0);
   auto slots = is_x86 ? ",slots=2" : "";
-  qemu_cmd.AddParameter("size=", instance.memory_mb(), "M",
-                        ",maxmem=", maxmem, "M", slots);
+  qemu_cmd.AddParameter("size=", instance.memory_mb(), "M", ",maxmem=", maxmem,
+                        "M", slots);
 
   qemu_cmd.AddParameter("-overcommit");
   qemu_cmd.AddParameter("mem-lock=off");
@@ -404,11 +404,11 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   if (instance.smt()) {
     CF_EXPECT(instance.cpus() % 2 == 0,
               "CPUs must be a multiple of 2 in SMT mode");
-    qemu_cmd.AddParameter(instance.cpus(), ",cores=",
-                          instance.cpus() / 2, ",threads=2");
+    qemu_cmd.AddParameter(instance.cpus(), ",cores=", instance.cpus() / 2,
+                          ",threads=2");
   } else {
-    qemu_cmd.AddParameter(instance.cpus(), ",cores=",
-                          instance.cpus(), ",threads=1");
+    qemu_cmd.AddParameter(instance.cpus(), ",cores=", instance.cpus(),
+                          ",threads=1");
   }
 
   qemu_cmd.AddParameter("-uuid");
@@ -500,9 +500,8 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   }
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter(
-      "virtio-serial-pci-non-transitional,max_ports=", kMaxSerialPorts,
-      ",id=virtio-serial");
+  qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=",
+                        kMaxSerialPorts, ",id=virtio-serial");
 
   // /dev/hvc0 = kernel console
   // If kernel log is enabled, the virtio-console port will be specified as
@@ -743,12 +742,14 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
 
   // device padding for unsupported "switches" input
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("socket,path=", instance.switches_socket_path(), ",id=switches0");
+  qemu_cmd.AddParameter("socket,path=", instance.switches_socket_path(),
+                        ",id=switches0");
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("vhost-user-input-pci,chardev=switches0");
 
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("socket,path=", instance.rotary_socket_path(), ",id=rotary0");
+  qemu_cmd.AddParameter("socket,path=", instance.rotary_socket_path(),
+                        ",id=rotary0");
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("vhost-user-input-pci,chardev=rotary0");
 
@@ -807,12 +808,14 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
       "virtio-net-pci-non-transitional,netdev=hostnet0,id=net0,mac=",
       instance.mobile_mac());
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-net-pci-non-transitional,netdev=hostnet1,id=net1,mac=",
-                        instance.ethernet_mac());
+  qemu_cmd.AddParameter(
+      "virtio-net-pci-non-transitional,netdev=hostnet1,id=net1,mac=",
+      instance.ethernet_mac());
   if (!config.virtio_mac80211_hwsim()) {
     qemu_cmd.AddParameter("-device");
-    qemu_cmd.AddParameter("virtio-net-pci-non-transitional,netdev=hostnet2,id=net2,mac=",
-                          instance.wifi_mac());
+    qemu_cmd.AddParameter(
+        "virtio-net-pci-non-transitional,netdev=hostnet2,id=net2,mac=",
+        instance.wifi_mac());
   }
 
   if (is_x86 || is_arm) {
@@ -824,8 +827,7 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   // behavior changes upstream.
   if (is_riscv64) {
     qemu_cmd.AddParameter("-cpu");
-    qemu_cmd.AddParameter("rv64",
-                          ",v=true,elen=64,vlen=128",
+    qemu_cmd.AddParameter("rv64", ",v=true,elen=64,vlen=128",
                           ",zba=true,zbb=true,zbs=true");
   }
 
@@ -881,5 +883,5 @@ Result<std::vector<MonitorCommand>> QemuManager::StartCommands(
   return commands;
 }
 
-} // namespace vm_manager
+}  // namespace vm_manager
 }  // namespace cuttlefish

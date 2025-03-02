@@ -97,16 +97,14 @@ int main(int argc, char** argv) {
         return std::unique_ptr<cuttlefish::DynHandler>(
             new cuttlefish::ConnectHandler(wsi, &device_registry, &poll_store));
       });
-  wss.RegisterDynHandlerFactory(
-      kForwardPath, [&poll_store](struct lws* wsi) {
-        return std::unique_ptr<cuttlefish::DynHandler>(
-            new cuttlefish::ForwardHandler(wsi, &poll_store));
-      });
-  wss.RegisterDynHandlerFactory(
-      kPollPath, [&poll_store](struct lws* wsi) {
-        return std::unique_ptr<cuttlefish::DynHandler>(
-            new cuttlefish::PollHandler(wsi, &poll_store));
-      });
+  wss.RegisterDynHandlerFactory(kForwardPath, [&poll_store](struct lws* wsi) {
+    return std::unique_ptr<cuttlefish::DynHandler>(
+        new cuttlefish::ForwardHandler(wsi, &poll_store));
+  });
+  wss.RegisterDynHandlerFactory(kPollPath, [&poll_store](struct lws* wsi) {
+    return std::unique_ptr<cuttlefish::DynHandler>(
+        new cuttlefish::PollHandler(wsi, &poll_store));
+  });
 
   wss.Serve();
   return 0;

@@ -49,7 +49,7 @@ WaylandServer::WaylandServer(int wayland_socket_fd,
       });
 
   std::unique_lock<std::mutex> lock(server_ready_mutex_);
-  server_ready_cv_.wait(lock, [&]{return server_ready_; });
+  server_ready_cv_.wait(lock, [&] { return server_ready_; });
 }
 
 WaylandServer::~WaylandServer() {
@@ -64,7 +64,7 @@ void WaylandServer::ServerLoop(int fd, bool frames_are_rgba) {
 
   server_state_->display_ = wl_display_create();
   CHECK(server_state_->display_ != nullptr)
-    << "Failed to start WaylandServer: failed to create display";
+      << "Failed to start WaylandServer: failed to create display";
 
   if (fd < 0) {
     const char* socket = wl_display_add_socket_auto(server_state_->display_);

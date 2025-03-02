@@ -24,7 +24,8 @@ namespace {
 
 class FastbootConfigFlagImpl : public FastbootConfigFlag {
  public:
-  INJECT(FastbootConfigFlagImpl(FastbootConfig& config, ConfigFlag& config_flag))
+  INJECT(FastbootConfigFlagImpl(FastbootConfig& config,
+                                ConfigFlag& config_flag))
       : config_(config), config_flag_(config_flag) {}
 
   std::string Name() const override { return "FastbootConfigFlagImpl"; }
@@ -44,7 +45,8 @@ class FastbootConfigFlagImpl : public FastbootConfigFlag {
 
   bool WriteGflagsCompatHelpXml(std::ostream& out) const override {
     bool proxy_fastboot = config_.ProxyFastboot();
-    Flag proxy_fastboot_flag = GflagsCompatFlag(kName, proxy_fastboot).Help(kHelp);
+    Flag proxy_fastboot_flag =
+        GflagsCompatFlag(kName, proxy_fastboot).Help(kHelp);
     return WriteGflagsCompatXml({proxy_fastboot_flag}, out);
   }
 
@@ -58,7 +60,8 @@ class FastbootConfigFlagImpl : public FastbootConfigFlag {
 
 }  // namespace
 
-fruit::Component<fruit::Required<FastbootConfig, ConfigFlag>, FastbootConfigFlag>
+fruit::Component<fruit::Required<FastbootConfig, ConfigFlag>,
+                 FastbootConfigFlag>
 FastbootConfigFlagComponent() {
   return fruit::createComponent()
       .bind<FastbootConfigFlag, FastbootConfigFlagImpl>()

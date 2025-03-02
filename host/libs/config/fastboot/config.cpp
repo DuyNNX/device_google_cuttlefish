@@ -25,7 +25,8 @@ namespace {
 
 class FastbootConfigFragmentImpl : public FastbootConfigFragment {
  public:
-  INJECT(FastbootConfigFragmentImpl(FastbootConfig& config)) : config_(config) {}
+  INJECT(FastbootConfigFragmentImpl(FastbootConfig& config))
+      : config_(config) {}
 
   std::string Name() const override { return "FastbootConfigFragmentImpl"; }
 

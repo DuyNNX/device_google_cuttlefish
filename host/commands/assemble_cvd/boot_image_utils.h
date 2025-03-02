@@ -23,8 +23,7 @@
 
 namespace cuttlefish {
 
-Result<void> RepackBootImage(const Avb& avb,
-                             const std::string& new_kernel_path,
+Result<void> RepackBootImage(const Avb& avb, const std::string& new_kernel_path,
                              const std::string& boot_image_path,
                              const std::string& new_boot_image_path,
                              const std::string& tmp_artifact_dir);
@@ -54,4 +53,4 @@ void UnpackRamdisk(const std::string& original_ramdisk_path,
                    const std::string& ramdisk_stage_dir);
 void PackRamdisk(const std::string& ramdisk_stage_dir,
                  const std::string& output_ramdisk);
-}
+}  // namespace cuttlefish

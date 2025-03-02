@@ -52,7 +52,7 @@ class Avb {
    * @image_path: path to image to sign
    * @partition_name: partition name (without A/B suffix)
    * @partition_size_bytes: partition size (in bytes)
-  */
+   */
   Result<void> AddHashFooter(const std::string& image_path,
                              const std::string& partition_name,
                              const off_t partition_size_bytes) const;

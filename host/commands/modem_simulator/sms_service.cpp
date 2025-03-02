@@ -115,7 +115,8 @@ void SmsService::HandleSendSMS(const Client& client, std::string& /*command*/) {
  *
  * see RIL_REQUEST_SMS_ACKNOWLEDGE in RIL
  */
-void SmsService::HandleSMSAcknowledge(const Client& client, std::string& /*command*/) {
+void SmsService::HandleSMSAcknowledge(const Client& client,
+                                      std::string& /*command*/) {
   client.SendCommandResponse("OK");
 }
 
@@ -138,7 +139,8 @@ void SmsService::HandleSMSAcknowledge(const Client& client, std::string& /*comma
  *
  * see RIL_REQUEST_WRITE_SMS_TO_SIM in RIL
  */
-void SmsService::HandleWriteSMSToSim(const Client& client, std::string& command) {
+void SmsService::HandleWriteSMSToSim(const Client& client,
+                                     std::string& command) {
   is_waiting_sms_to_sim_ = true;
 
   CommandParser cmd(command);
@@ -160,7 +162,8 @@ void SmsService::HandleWriteSMSToSim(const Client& client, std::string& command)
  *
  * see RIL_REQUEST_DELETE_SMS_ON_SIM in RIL
  */
-void SmsService::HandleDeleteSmsOnSim(const Client& client, std::string& command) {
+void SmsService::HandleDeleteSmsOnSim(const Client& client,
+                                      std::string& command) {
   CommandParser cmd(command);
   cmd.SkipPrefix();  // skip "AT+CMGD="
 
@@ -195,16 +198,16 @@ void SmsService::HandleDeleteSmsOnSim(const Client& client, std::string& command
  *     RIL_REQUEST_GSM_SET_BROADCAST_SMS_CONFIG in RIL
  * Notes: This command is allowed in TEXT mode.
  */
-void SmsService::HandleBroadcastConfig(const Client& client, std::string& command) {
+void SmsService::HandleBroadcastConfig(const Client& client,
+                                       std::string& command) {
   std::vector<std::string> responses;
 
   CommandParser cmd(command);
   cmd.SkipPrefix();
   if (*cmd == "AT+CSCB?") {  // Query
     std::stringstream ss;
-    ss << "+CSCB: " << broadcast_config_.mode << ","
-                    << broadcast_config_.mids << ","
-                    << broadcast_config_.dcss;
+    ss << "+CSCB: " << broadcast_config_.mode << "," << broadcast_config_.mids
+       << "," << broadcast_config_.dcss;
     responses.push_back(ss.str());
   } else {  // Set
     broadcast_config_.mode = cmd.GetNextInt();
@@ -234,13 +237,14 @@ void SmsService::HandleGetSmscAddress(const Client& client) {
 
   std::stringstream ss;
   ss << "+CSCA: " << sms_service_center_address_.sca << ","
-                  << sms_service_center_address_.tosca;
+     << sms_service_center_address_.tosca;
   responses.push_back(ss.str());
   responses.push_back("OK");
   client.SendCommandResponse(responses);
 }
 
-void SmsService::HandleSetSmscAddress(const Client& client, std::string& command) {
+void SmsService::HandleSetSmscAddress(const Client& client,
+                                      std::string& command) {
   CommandParser cmd(command);
   cmd.SkipPrefix();  // skip "AT+CSCA="
 
@@ -286,7 +290,7 @@ void SmsService::HandleSendSMSPDU(const Client& client, std::string& command) {
     port = std::stoi(phone_number);
   }
 
-  if (phone_number == "") {  /* Phone number unknown */
+  if (phone_number == "") { /* Phone number unknown */
     LOG(ERROR) << "Failed to get phone number form address";
     client.SendCommandResponse(kCmsErrorSCAddressUnknown);
     return;
@@ -337,7 +341,8 @@ void SmsService::HandleReceiveSMS(PDUParser sms_pdu) {
 }
 
 /* Process AT+CMGW PDU */
-void SmsService::HandleWriteSMSPduToSim(const Client& client, std::string& command) {
+void SmsService::HandleWriteSMSPduToSim(const Client& client,
+                                        std::string& command) {
   is_waiting_sms_to_sim_ = false;
 
   SmsMessage message;
@@ -355,7 +360,8 @@ void SmsService::HandleWriteSMSPduToSim(const Client& client, std::string& comma
 }
 
 /* SMS Status Report */
-void SmsService::HandleSMSStatuReport(PDUParser sms_pdu, int message_reference) {
+void SmsService::HandleSMSStatuReport(PDUParser sms_pdu,
+                                      int message_reference) {
   std::string response;
   std::stringstream ss;
 
@@ -369,7 +375,8 @@ void SmsService::HandleSMSStatuReport(PDUParser sms_pdu, int message_reference) 
 }
 
 /* AT+REMOTESMS=PDU */
-void SmsService::HandleReceiveRemoteSMS(const Client& /*client*/, std::string& command) {
+void SmsService::HandleReceiveRemoteSMS(const Client& /*client*/,
+                                        std::string& command) {
   CommandParser cmd(command);
   cmd.SkipPrefix();
 

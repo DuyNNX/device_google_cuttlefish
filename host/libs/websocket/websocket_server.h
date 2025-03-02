@@ -58,14 +58,13 @@ class WebSocketServer {
                              void* user, void* in, size_t len);
 
   int ServerCallback(struct lws* wsi, enum lws_callback_reasons reason,
-                            void* user, void* in, size_t len);
-  int DynServerCallback(struct lws* wsi,
-                               enum lws_callback_reasons reason, void* user,
-                               void* in, size_t len);
+                     void* user, void* in, size_t len);
+  int DynServerCallback(struct lws* wsi, enum lws_callback_reasons reason,
+                        void* user, void* in, size_t len);
   std::shared_ptr<WebSocketHandler> InstantiateHandler(
       const std::string& uri_path, struct lws* wsi);
-  std::unique_ptr<DynHandler> InstantiateDynHandler(
-      const std::string& uri_path, struct lws* wsi);
+  std::unique_ptr<DynHandler> InstantiateDynHandler(const std::string& uri_path,
+                                                    struct lws* wsi);
 
   void InitializeLwsObjects();
 

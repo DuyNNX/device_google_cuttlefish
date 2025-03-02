@@ -96,4 +96,4 @@ class FetcherConfig {
                                 bool override_entry = false);
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

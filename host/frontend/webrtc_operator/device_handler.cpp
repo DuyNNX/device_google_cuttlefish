@@ -121,8 +121,7 @@ void DeviceHandler::SendClientDisconnectMessage(size_t client_id) {
 
 DeviceHandlerFactory::DeviceHandlerFactory(DeviceRegistry* registry,
                                            const ServerConfig& server_config)
-  : registry_(registry),
-    server_config_(server_config) {}
+    : registry_(registry), server_config_(server_config) {}
 
 std::shared_ptr<WebSocketHandler> DeviceHandlerFactory::Build(struct lws* wsi) {
   return std::shared_ptr<WebSocketHandler>(

@@ -27,9 +27,8 @@ struct LocationHandler {
 
   ~LocationHandler();
 
-  void HandleMessage(const float longitude,
-                           const float latitude,
-                           const float elevation);
+  void HandleMessage(const float longitude, const float latitude,
+                     const float elevation);
 };
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish

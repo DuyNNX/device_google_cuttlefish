@@ -24,24 +24,22 @@
 #include <thread>
 namespace cuttlefish {
 
-static const std::string kWithoutServiceCenterAddress     = "00";
-static const std::string kStatusReportIndicator           = "06";
-static const std::string kSRIAndMMSIndicator              = "24";  /* SRI is 1 && MMS is 1*/
-static const std::string kUDHIAndSRIAndMMSIndicator       = "64";  /* UDHI is 1 && SRI is 1 && MMS is 1*/
+static const std::string kWithoutServiceCenterAddress = "00";
+static const std::string kStatusReportIndicator = "06";
+static const std::string kSRIAndMMSIndicator = "24"; /* SRI is 1 && MMS is 1*/
+static const std::string kUDHIAndSRIAndMMSIndicator =
+    "64"; /* UDHI is 1 && SRI is 1 && MMS is 1*/
 
-PDUParser::PDUParser(std::string &pdu) {
-  is_valid_pdu_ = DecodePDU(pdu);
-}
+PDUParser::PDUParser(std::string& pdu) { is_valid_pdu_ = DecodePDU(pdu); }
 
-bool PDUParser::IsValidPDU() {
-  return is_valid_pdu_;
-}
+bool PDUParser::IsValidPDU() { return is_valid_pdu_; }
 
 /**
  * PDU format:
- *         SCA    PDU-Type   MR         OA            PID    DCS   VP    UDL    UD
- * bytes: 1-12      1        1         2-12            1      1     0     1    0-140
- * eg.     00       21       00   0B 91 5155255155F4   00     00          0C  AB58AD56ABC962B55A8D06
+ *         SCA    PDU-Type   MR         OA            PID    DCS   VP    UDL UD
+ * bytes: 1-12      1        1         2-12            1      1     0     1
+ * 0-140 eg.     00       21       00   0B 91 5155255155F4   00     00 0C
+ * AB58AD56ABC962B55A8D06
  */
 //    00 01 00 05 81 0180F6 00 00 0D 61B2996C0691CD6433190402
 bool PDUParser::DecodePDU(std::string& pdu) {
@@ -78,7 +76,8 @@ bool PDUParser::DecodePDU(std::string& pdu) {
   }
 
   /* 5. Originator Address including OA length */
-  originator_address_ = pdu_view.substr(std::min(pos, pdu_total_length), (oa_length + 4));
+  originator_address_ =
+      pdu_view.substr(std::min(pos, pdu_total_length), (oa_length + 4));
   pos += (oa_length + 4);
 
   /* 6. Protocol ID: 1 byte */
@@ -185,20 +184,22 @@ std::string PDUParser::CreateRemotePDU(std::string& host_port) {
     return "";
   }
 
-  std::string pdu = kWithoutServiceCenterAddress + pdu_type_ + message_reference_;
+  std::string pdu =
+      kWithoutServiceCenterAddress + pdu_type_ + message_reference_;
 
   // Remove the remote port
   std::string number = GetPhoneNumberFromAddress();
-  auto new_phone_number = number.substr(0, number.size() - 4);;
+  auto new_phone_number = number.substr(0, number.size() - 4);
+  ;
   new_phone_number.append(host_port);
   if (new_phone_number.size() & 1) {
     new_phone_number.append("F");
   }
 
   // Add OA length and type
-  pdu += originator_address_.substr(0,
-      originator_address_.size() - new_phone_number .size());
-  pdu += BCDToString(new_phone_number);   // Add local host port
+  pdu += originator_address_.substr(
+      0, originator_address_.size() - new_phone_number.size());
+  pdu += BCDToString(new_phone_number);  // Add local host port
   pdu += protocol_id_;
   pdu += data_code_scheme_;
   pdu += user_data_;
@@ -237,19 +238,19 @@ int PDUParser::HexCharToInt(char c) {
 }
 
 int PDUParser::Hex2ToByte(const std::string& hex) {
-  int  hi = HexCharToInt(hex[0]);
-  int  lo = HexCharToInt(hex[1]);
+  int hi = HexCharToInt(hex[0]);
+  int lo = HexCharToInt(hex[1]);
 
   if (hi < 0 || lo < 0) {
     return -1;
   }
 
-  return ( (hi << 4) | lo );
+  return ((hi << 4) | lo);
 }
 
 std::string PDUParser::IntToHexString(int value) {
-  int  hi = value / 10;
-  int  lo = value % 10;
+  int hi = value / 10;
+  int lo = value % 10;
   return std::to_string(lo) + std::to_string(hi);
 }
 
@@ -275,7 +276,7 @@ std::string PDUParser::BCDToString(std::string& data) {
     return "";
   }
   int length = data.size();
-  if (length & 0x01) {  /* Must be even */
+  if (length & 0x01) { /* Must be even */
     return "";
   }
   for (int i = 0; i < length; i += 2) {
@@ -283,8 +284,8 @@ std::string PDUParser::BCDToString(std::string& data) {
     dst += data[i];
   }
 
-  if (dst[length -1] == 'F') {
-    dst.replace(length -1, length, "\0");
+  if (dst[length - 1] == 'F') {
+    dst.replace(length - 1, length, "\0");
   }
   return dst;
 }
@@ -330,4 +331,4 @@ std::string PDUParser::GetCurrentTimeStamp() {
   return time_stamp;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

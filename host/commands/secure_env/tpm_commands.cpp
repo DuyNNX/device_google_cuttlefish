@@ -24,8 +24,10 @@
 namespace cuttlefish {
 
 std::string TpmCommandName(std::uint32_t command_num) {
-  switch(command_num) {
-    #define MATCH_TPM_COMMAND(name) case name: return #name;
+  switch (command_num) {
+#define MATCH_TPM_COMMAND(name) \
+  case name:                    \
+    return #name;
     MATCH_TPM_COMMAND(TPM2_CC_NV_UndefineSpaceSpecial)
     MATCH_TPM_COMMAND(TPM2_CC_EvictControl)
     MATCH_TPM_COMMAND(TPM2_CC_HierarchyControl)
@@ -142,7 +144,7 @@ std::string TpmCommandName(std::uint32_t command_num) {
     MATCH_TPM_COMMAND(TPM2_CC_AC_Send)
     MATCH_TPM_COMMAND(TPM2_CC_Policy_AC_SendSelect)
     MATCH_TPM_COMMAND(TPM2_CC_Vendor_TCG_Test)
-    #undef MATCH_TPM_COMMAND
+#undef MATCH_TPM_COMMAND
     default:
       return "Unknown";
   }

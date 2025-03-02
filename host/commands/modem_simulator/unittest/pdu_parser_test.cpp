@@ -18,7 +18,9 @@
 #include <gtest/gtest.h>
 
 TEST(PDUParserTest, IsValidPDU_true) {
-  std::string pdu = "0001000D91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE9701";
+  std::string pdu =
+      "0001000D91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE970"
+      "1";
   cuttlefish::PDUParser smspdu(pdu);
   EXPECT_TRUE(smspdu.IsValidPDU());
 
@@ -28,13 +30,17 @@ TEST(PDUParserTest, IsValidPDU_true) {
 }
 
 TEST(PDUParserTest, IsValidPDU_false) {
-  std::string pdu = "000100fD91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE9701";
+  std::string pdu =
+      "000100fD91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE970"
+      "1";
   cuttlefish::PDUParser smspdu(pdu);
   EXPECT_FALSE(smspdu.IsValidPDU());
 }
 
 TEST(PDUParserTest, CreatePDU) {
-  std::string pdu = "0001000D91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE9701";
+  std::string pdu =
+      "0001000D91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE970"
+      "1";
   cuttlefish::PDUParser smspdu(pdu);
   EXPECT_TRUE(smspdu.IsValidPDU());
   std::string new_pdu = smspdu.CreatePDU();
@@ -43,7 +49,9 @@ TEST(PDUParserTest, CreatePDU) {
 }
 
 TEST(PDUParserTest, GetPhoneNumberFromAddress) {
-  std::string pdu = "0001000D91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE9701";
+  std::string pdu =
+      "0001000D91688118109844F0000017AFD7903AB55A9BBA69D639D4ADCBF99E3DCCAE970"
+      "1";
   cuttlefish::PDUParser smspdu(pdu);
   EXPECT_TRUE(smspdu.IsValidPDU());
   std::string phone_number = smspdu.GetPhoneNumberFromAddress();

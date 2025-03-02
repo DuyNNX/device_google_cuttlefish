@@ -38,11 +38,10 @@ Result<rtc::scoped_refptr<webrtc::PeerConnectionInterface>>
 CreatePeerConnection(
     rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>
         peer_connection_factory,
-    webrtc::PeerConnectionDependencies dependencies,
-    uint16_t min_port, uint16_t max_port,
+    webrtc::PeerConnectionDependencies dependencies, uint16_t min_port,
+    uint16_t max_port,
     const std::vector<webrtc::PeerConnectionInterface::IceServer>&
         per_connection_servers);
 
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish
-

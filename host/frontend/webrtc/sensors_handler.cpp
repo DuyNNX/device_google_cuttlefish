@@ -78,7 +78,8 @@ Result<std::string> SensorsHandler::GetSensorsData() {
 }
 
 // Get new sensor values and send them to client.
-void SensorsHandler::HandleMessage(const double x, const double y, const double z) {
+void SensorsHandler::HandleMessage(const double x, const double y,
+                                   const double z) {
   auto refresh_result = RefreshSensors(x, y, z);
   if (!refresh_result.ok()) {
     LOG(ERROR) << "Failed to refresh sensors: "
@@ -88,7 +89,8 @@ void SensorsHandler::HandleMessage(const double x, const double y, const double 
   UpdateSensorsUi();
 }
 
-int SensorsHandler::Subscribe(std::function<void(const uint8_t*, size_t)> send_to_client) {
+int SensorsHandler::Subscribe(
+    std::function<void(const uint8_t*, size_t)> send_to_client) {
   int subscriber_id = ++last_client_channel_id_;
   {
     std::lock_guard<std::mutex> lock(subscribers_mtx_);

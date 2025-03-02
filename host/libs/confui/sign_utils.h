@@ -27,11 +27,11 @@ using hmac_t = auth_token_key_t;
 
 template <typename T>
 auto bytes_cast(const T& v) -> const uint8_t (&)[sizeof(T)] {
-  return *reinterpret_cast<const uint8_t(*)[sizeof(T)]>(&v);
+  return *reinterpret_cast<const uint8_t (*)[sizeof(T)]>(&v);
 }
 template <typename T>
 auto bytes_cast(T& v) -> uint8_t (&)[sizeof(T)] {
-  return *reinterpret_cast<uint8_t(*)[sizeof(T)]>(&v);
+  return *reinterpret_cast<uint8_t (*)[sizeof(T)]>(&v);
 }
 
 template <typename IntType, uint32_t byteOrder>

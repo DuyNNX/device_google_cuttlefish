@@ -28,55 +28,36 @@ namespace wayland {
 namespace {
 
 void buffer_destroy(wl_client*, wl_resource* buffer) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " buffer=" << buffer;
+  LOG(VERBOSE) << __FUNCTION__ << " buffer=" << buffer;
 
   wl_resource_destroy(buffer);
 }
 
-const struct wl_buffer_interface buffer_implementation = {
-    .destroy = buffer_destroy
-};
+const struct wl_buffer_interface buffer_implementation = {.destroy =
+                                                              buffer_destroy};
 
 void linux_buffer_params_destroy(wl_client*, wl_resource* params) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " params=" << params;
+  LOG(VERBOSE) << __FUNCTION__ << " params=" << params;
 
   wl_resource_destroy(params);
 }
 
 void params_destroy_resource_callback(struct wl_resource*) {}
 
-void linux_buffer_params_add(wl_client*,
-                             wl_resource* params,
-                             int32_t fd,
-                             uint32_t plane,
-                             uint32_t offset,
-                             uint32_t stride,
-                             uint32_t modifier_hi,
-                             uint32_t modifier_lo) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " params=" << params
-               << " fd=" << fd
-               << " plane=" << plane
-               << " offset=" << offset
-               << " stride=" << stride
-               << " mod_hi=" << modifier_hi
+void linux_buffer_params_add(wl_client*, wl_resource* params, int32_t fd,
+                             uint32_t plane, uint32_t offset, uint32_t stride,
+                             uint32_t modifier_hi, uint32_t modifier_lo) {
+  LOG(VERBOSE) << __FUNCTION__ << " params=" << params << " fd=" << fd
+               << " plane=" << plane << " offset=" << offset
+               << " stride=" << stride << " mod_hi=" << modifier_hi
                << " mod_lo=" << modifier_lo;
 }
 
-void linux_buffer_params_create(wl_client* client,
-                                wl_resource* params,
-                                int32_t w,
-                                int32_t h,
-                                uint32_t format,
+void linux_buffer_params_create(wl_client* client, wl_resource* params,
+                                int32_t w, int32_t h, uint32_t format,
                                 uint32_t flags) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " params=" << params
-               << " w=" << w
-               << " h=" << h
-               << " format=" << format
-               << " flags=" << flags;
+  LOG(VERBOSE) << __FUNCTION__ << " params=" << params << " w=" << w
+               << " h=" << h << " format=" << format << " flags=" << flags;
 
   wl_resource* buffer_resource =
       wl_resource_create(client, &wl_buffer_interface, 1, 0);
@@ -85,19 +66,11 @@ void linux_buffer_params_create(wl_client* client,
                                  nullptr, params_destroy_resource_callback);
 }
 
-void linux_buffer_params_create_immed(wl_client* client,
-                                      wl_resource* params,
-                                      uint32_t id,
-                                      int32_t w,
-                                      int32_t h,
-                                      uint32_t format,
-                                      uint32_t flags) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " params=" << params
-               << " id=" << id
-               << " w=" << w
-               << " h=" << h
-               << " format=" << format
+void linux_buffer_params_create_immed(wl_client* client, wl_resource* params,
+                                      uint32_t id, int32_t w, int32_t h,
+                                      uint32_t format, uint32_t flags) {
+  LOG(VERBOSE) << __FUNCTION__ << " params=" << params << " id=" << id
+               << " w=" << w << " h=" << h << " format=" << format
                << " flags=" << flags;
 
   wl_resource* buffer_resource =
@@ -115,18 +88,14 @@ const struct zwp_linux_buffer_params_v1_interface
         .create_immed = linux_buffer_params_create_immed};
 
 void linux_dmabuf_destroy(wl_client*, wl_resource* dmabuf) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " dmabuf=" << dmabuf;
+  LOG(VERBOSE) << __FUNCTION__ << " dmabuf=" << dmabuf;
 
   wl_resource_destroy(dmabuf);
 }
 
-void linux_dmabuf_create_params(wl_client* client,
-                                wl_resource* display,
+void linux_dmabuf_create_params(wl_client* client, wl_resource* display,
                                 uint32_t id) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " display=" << display
-               << " id=" << id;
+  LOG(VERBOSE) << __FUNCTION__ << " display=" << display << " id=" << id;
 
   wl_resource* buffer_params_resource =
       wl_resource_create(client, &zwp_linux_buffer_params_v1_interface, 1, id);
@@ -136,16 +105,13 @@ void linux_dmabuf_create_params(wl_client* client,
                                  nullptr, params_destroy_resource_callback);
 }
 
-const struct zwp_linux_dmabuf_v1_interface
-    zwp_linux_dmabuf_v1_implementation = {
-        .destroy = linux_dmabuf_destroy,
-        .create_params = linux_dmabuf_create_params};
+const struct zwp_linux_dmabuf_v1_interface zwp_linux_dmabuf_v1_implementation =
+    {.destroy = linux_dmabuf_destroy,
+     .create_params = linux_dmabuf_create_params};
 
 constexpr uint32_t kLinuxDmabufVersion = 2;
 
-void bind_linux_dmabuf(wl_client* client,
-                       void* data,
-                       uint32_t version,
+void bind_linux_dmabuf(wl_client* client, void* data, uint32_t version,
                        uint32_t id) {
   wl_resource* resource =
       wl_resource_create(client, &zwp_linux_dmabuf_v1_interface,
@@ -160,8 +126,8 @@ void bind_linux_dmabuf(wl_client* client,
 }  // namespace
 
 void BindDmabufInterface(wl_display* display) {
-  wl_global_create(display, &zwp_linux_dmabuf_v1_interface,
-                   kLinuxDmabufVersion, nullptr, bind_linux_dmabuf);
+  wl_global_create(display, &zwp_linux_dmabuf_v1_interface, kLinuxDmabufVersion,
+                   nullptr, bind_linux_dmabuf);
 }
 
 }  // namespace wayland

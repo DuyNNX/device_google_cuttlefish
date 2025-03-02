@@ -56,7 +56,7 @@ class ClientVideoTrackImpl : public ClientVideoTrackInterface {
   }
 
  private:
-  webrtc::VideoTrackInterface* video_track_;
+  webrtc::VideoTrackInterface *video_track_;
   rtc::VideoSinkInterface<webrtc::VideoFrame> *sink_ = nullptr;
   rtc::VideoSinkWants wants_ = {};
 };
@@ -152,7 +152,7 @@ bool ClientHandler::AddAudio(
       .get();
 }
 
-ClientVideoTrackInterface* ClientHandler::GetCameraStream() {
+ClientVideoTrackInterface *ClientHandler::GetCameraStream() {
   return camera_track_.get();
 }
 
@@ -172,8 +172,8 @@ ClientHandler::Build(
   // Re-add the video and audio tracks after the peer connection has been
   // created
   for (auto &[label, info] : displays_) {
-    info.sender =
-        CF_EXPECT(AddTrackToConnection(info.track, peer_connection, label).get());
+    info.sender = CF_EXPECT(
+        AddTrackToConnection(info.track, peer_connection, label).get());
   }
   // Add the audio tracks to the peer connection
   for (auto &[audio_track, label] : audio_streams_) {

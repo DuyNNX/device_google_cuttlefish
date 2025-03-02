@@ -126,7 +126,8 @@ bool CanGenerateEsp(Arch arch) {
       return false;
     case Arch::X86:
     case Arch::X86_64: {
-      const auto x86_modules = std::string(kGrubModulesPath) + std::string(kGrubModulesX86Name);
+      const auto x86_modules =
+          std::string(kGrubModulesPath) + std::string(kGrubModulesX86Name);
       const auto modules_presented = std::all_of(
           kGrubModulesX86.begin(), kGrubModulesX86.end(),
           [&](const std::string& m) { return FileExists(x86_modules + m); });
@@ -145,7 +146,7 @@ bool CanGenerateEsp(Arch arch) {
 static bool MsdosMakeDirectories(const std::string& image_path,
                                  const std::vector<std::string>& directories) {
   auto mmd = HostBinaryPath("mmd");
-  std::vector<std::string> command {mmd, "-i", image_path};
+  std::vector<std::string> command{mmd, "-i", image_path};
   command.insert(command.end(), directories.begin(), directories.end());
 
   const auto success = Execute(command);
@@ -171,8 +172,8 @@ static bool GrubMakeImage(const std::string& prefix, const std::string& format,
                           const std::string& directory,
                           const std::string& output, const T& modules) {
   std::vector<std::string> command = {"grub-mkimage", "--prefix", prefix,
-                                      "--format", format, "--directory", directory,
-                                      "--output", output};
+                                      "--format",     format,     "--directory",
+                                      directory,      "--output", output};
   std::move(modules.begin(), modules.end(), std::back_inserter(command));
 
   const auto success = Execute(command);
@@ -182,10 +183,10 @@ static bool GrubMakeImage(const std::string& prefix, const std::string& format,
 class EspBuilder final {
  public:
   EspBuilder() {}
-  EspBuilder(std::string image_path): image_path_(std::move(image_path)) {}
+  EspBuilder(std::string image_path) : image_path_(std::move(image_path)) {}
 
   EspBuilder& File(std::string from, std::string to, bool required) & {
-    files_.push_back(FileToAdd {std::move(from), std::move(to), required});
+    files_.push_back(FileToAdd{std::move(from), std::move(to), required});
     return *this;
   }
 
@@ -208,7 +209,8 @@ class EspBuilder final {
 
   bool Build() {
     if (image_path_.empty()) {
-      LOG(ERROR) << "Image path is required to build ESP. Empty constructor is intended to "
+      LOG(ERROR) << "Image path is required to build ESP. Empty constructor is "
+                    "intended to "
                  << "be used only for the merge functionality";
       return false;
     }
@@ -229,8 +231,8 @@ class EspBuilder final {
     for (const FileToAdd& file : files_) {
       if (!FileExists(file.from)) {
         if (file.required) {
-          LOG(ERROR) << "Failed to copy " << file.from << " to " << tmp_esp_image
-                    << ": File does not exist";
+          LOG(ERROR) << "Failed to copy " << file.from << " to "
+                     << tmp_esp_image << ": File does not exist";
           return false;
         }
         continue;
@@ -238,14 +240,14 @@ class EspBuilder final {
 
       if (!CopyToMsdos(tmp_esp_image, file.from, "::" + file.to)) {
         LOG(ERROR) << "Failed to copy " << file.from << " to " << tmp_esp_image
-                  << ": mcopy execution failed";
+                   << ": mcopy execution failed";
         return false;
       }
     }
 
     if (!RenameFile(tmp_esp_image, image_path_).ok()) {
-      LOG(ERROR) << "Renaming " << tmp_esp_image << " to "
-                  << image_path_ << " failed";
+      LOG(ERROR) << "Renaming " << tmp_esp_image << " to " << image_path_
+                 << " failed";
       return false;
     }
 
@@ -266,9 +268,7 @@ class EspBuilder final {
 
 EspBuilder PrepareESP(const std::string& image_path, Arch arch) {
   auto builder = EspBuilder(image_path);
-  builder.Directory("EFI")
-         .Directory("EFI/BOOT")
-         .Directory("EFI/modules");
+  builder.Directory("EFI").Directory("EFI/BOOT").Directory("EFI/modules");
 
   const auto efi_path = image_path + ".efi";
   switch (arch) {
@@ -278,14 +278,15 @@ EspBuilder PrepareESP(const std::string& image_path, Arch arch) {
       // Not required for arm64 due missing it in deb package, so fuchsia is
       // not supported for it.
       builder.File(kMultibootModuleSrcPathAA64, kMultibootModuleDestPathAA64,
-                    /* required */ false);
+                   /* required */ false);
       break;
     case Arch::RiscV64:
       // FIXME: Implement
       break;
     case Arch::X86:
     case Arch::X86_64: {
-      const auto x86_modules = std::string(kGrubModulesPath) + std::string(kGrubModulesX86Name);
+      const auto x86_modules =
+          std::string(kGrubModulesPath) + std::string(kGrubModulesX86Name);
 
       if (GrubMakeImage(kGrubConfigDestDirectoryPath, kGrubModulesX86Name,
                         x86_modules, efi_path, kGrubModulesX86)) {
@@ -310,13 +311,13 @@ EspBuilder AddGrubConfig(const std::string& config) {
   auto builder = EspBuilder();
 
   builder.Directory("boot")
-         .Directory("EFI/debian")
-         .Directory("EFI/ubuntu")
-         .Directory("boot/grub");
+      .Directory("EFI/debian")
+      .Directory("EFI/ubuntu")
+      .Directory("boot/grub");
 
   builder.File(config, kGrubDebianConfigDestPath, /*required*/ true)
-         .File(config, kGrubUbuntuConfigDestPath, /*required*/ true)
-         .File(config, kGrubConfigDestPath, /*required*/ true);
+      .File(config, kGrubUbuntuConfigDestPath, /*required*/ true)
+      .File(config, kGrubConfigDestPath, /*required*/ true);
 
   return builder;
 }
@@ -363,7 +364,8 @@ bool AndroidEfiLoaderEspBuilder::Build() const {
   return builder.Build();
 }
 
-LinuxEspBuilder& LinuxEspBuilder::Argument(std::string key, std::string value) & {
+LinuxEspBuilder& LinuxEspBuilder::Argument(std::string key,
+                                           std::string value) & {
   arguments_.push_back({std::move(key), std::move(value)});
   return *this;
 }
@@ -472,7 +474,8 @@ FuchsiaEspBuilder& FuchsiaEspBuilder::Architecture(Arch arch) & {
 
 bool FuchsiaEspBuilder::Build() const {
   if (multiboot_bin_.empty()) {
-    LOG(ERROR) << "Multiboot esp path is required argument for FuchsiaEspBuilder";
+    LOG(ERROR)
+        << "Multiboot esp path is required argument for FuchsiaEspBuilder";
     return false;
   }
   if (zedboot_.empty()) {
@@ -519,4 +522,4 @@ std::string FuchsiaEspBuilder::DumpConfig() const {
   return o.str();
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

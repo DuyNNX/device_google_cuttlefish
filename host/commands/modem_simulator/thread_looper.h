@@ -34,16 +34,16 @@ std::function<void()> makeSafeCallback(T *me, std::function<void(T *)> f) {
   };
 }
 
-template<typename T, typename... Params>
-std::function<void()> makeSafeCallback(
-    T *obj, void (T::*f)(const Params&...), const Params&... params) {
+template <typename T, typename... Params>
+std::function<void()> makeSafeCallback(T *obj, void (T::*f)(const Params &...),
+                                       const Params &...params) {
   return makeSafeCallback<T>(obj,
                              [f, params...](T *me) { (me->*f)(params...); });
 }
 
-template<typename T, typename... Params>
-std::function<void()> makeSafeCallback(
-      T *obj, void (T::*f)(Params...), const Params&... params) {
+template <typename T, typename... Params>
+std::function<void()> makeSafeCallback(T *obj, void (T::*f)(Params...),
+                                       const Params &...params) {
   return makeSafeCallback<T>(obj,
                              [f, params...](T *me) { (me->*f)(params...); });
 }
@@ -69,11 +69,11 @@ class ThreadLooper {
 
  private:
   struct Event {
-      std::chrono::steady_clock::time_point when;
-      Callback cb;
-      Serial serial;
+    std::chrono::steady_clock::time_point when;
+    Callback cb;
+    Serial serial;
 
-      bool operator<=(const Event &other) const;
+    bool operator<=(const Event &other) const;
   };
 
   bool stopped_;

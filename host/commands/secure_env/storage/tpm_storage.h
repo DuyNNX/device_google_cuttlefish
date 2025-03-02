@@ -22,9 +22,9 @@
 #include <string>
 #include <vector>
 
+#include <json/json.h>
 #include <tss2/tss2_esys.h>
 #include <tss2/tss2_tpm2_types.h>
-#include <json/json.h>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
@@ -47,7 +47,8 @@ namespace secure_env {
  */
 class TpmStorage : public secure_env::Storage {
  public:
-  TpmStorage(TpmResourceManager& resource_manager, const std::string& index_file);
+  TpmStorage(TpmResourceManager& resource_manager,
+             const std::string& index_file);
 
   Result<bool> HasKey(const std::string& key) const override;
   Result<ManagedStorageData> Read(const std::string& key) const override;

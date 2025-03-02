@@ -21,14 +21,15 @@
 
 namespace cuttlefish {
 
-class CallService : public ModemService, public std::enable_shared_from_this<CallService>  {
+class CallService : public ModemService,
+                    public std::enable_shared_from_this<CallService> {
  public:
   CallService(int32_t service_id, ChannelMonitor* channel_monitor,
               ThreadLooper* thread_looper);
   ~CallService() = default;
 
-  CallService(const CallService &) = delete;
-  CallService &operator=(const CallService &) = delete;
+  CallService(const CallService&) = delete;
+  CallService& operator=(const CallService&) = delete;
 
   void SetupDependency(SimService* sim, NetworkService* net);
 
@@ -69,12 +70,12 @@ class CallService : public ModemService, public std::enable_shared_from_this<Cal
 
     // ctors
     CallStatus()
-      : call_state(CALL_STATE_ACTIVE),
-        is_mobile_terminated(true),
-        is_international(false),
-        is_voice_mode(true),
-        is_multi_party(false),
-        can_present_number(true) {}
+        : call_state(CALL_STATE_ACTIVE),
+          is_mobile_terminated(true),
+          is_international(false),
+          is_voice_mode(true),
+          is_multi_party(false),
+          can_present_number(true) {}
 
     CallStatus(const std::string_view number)
         : call_state(CALL_STATE_INCOMING),
@@ -85,29 +86,17 @@ class CallService : public ModemService, public std::enable_shared_from_this<Cal
           number(number),
           can_present_number(true) {}
 
-    bool isCallBackground() {
-      return call_state == CALL_STATE_HELD;
-    }
+    bool isCallBackground() { return call_state == CALL_STATE_HELD; }
 
-    bool isCallActive() {
-      return call_state == CALL_STATE_ACTIVE;
-    }
+    bool isCallActive() { return call_state == CALL_STATE_ACTIVE; }
 
-    bool isCallDialing() {
-      return call_state == CALL_STATE_DIALING;
-    }
+    bool isCallDialing() { return call_state == CALL_STATE_DIALING; }
 
-    bool isCallIncoming() {
-      return call_state == CALL_STATE_INCOMING;
-    }
+    bool isCallIncoming() { return call_state == CALL_STATE_INCOMING; }
 
-    bool isCallWaiting() {
-      return call_state == CALL_STATE_WAITING;
-    }
+    bool isCallWaiting() { return call_state == CALL_STATE_WAITING; }
 
-    bool isCallAlerting() {
-      return call_state == CALL_STATE_ALERTING;
-    }
+    bool isCallAlerting() { return call_state == CALL_STATE_ALERTING; }
 
     bool SetCallBackground() {
       if (call_state == CALL_STATE_ACTIVE) {
@@ -119,7 +108,8 @@ class CallService : public ModemService, public std::enable_shared_from_this<Cal
     }
 
     bool SetCallActive() {
-      if (call_state == CALL_STATE_INCOMING || call_state == CALL_STATE_WAITING ||
+      if (call_state == CALL_STATE_INCOMING ||
+          call_state == CALL_STATE_WAITING ||
           call_state == CALL_STATE_DIALING || call_state == CALL_STATE_HELD) {
         call_state = CALL_STATE_ACTIVE;
         return true;
@@ -153,4 +143,4 @@ class CallService : public ModemService, public std::enable_shared_from_this<Cal
   bool mute_on_;
 };
 
-}  // namespace
+}  // namespace cuttlefish

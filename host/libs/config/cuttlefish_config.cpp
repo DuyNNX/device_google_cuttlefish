@@ -16,6 +16,7 @@
 
 #include "host/libs/config/cuttlefish_config.h"
 
+#include <time.h>
 #include <algorithm>
 #include <climits>
 #include <cstdint>
@@ -26,10 +27,9 @@
 #include <iterator>
 #include <sstream>
 #include <string>
-#include <time.h>
 
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <json/json.h>
 
 #include "common/libs/utils/environment.h"
@@ -159,7 +159,8 @@ static constexpr char kGem5DebugFlags[] = "gem5_debug_flags";
 std::string CuttlefishConfig::gem5_debug_flags() const {
   return (*dictionary_)[kGem5DebugFlags].asString();
 }
-void CuttlefishConfig::set_gem5_debug_flags(const std::string& gem5_debug_flags) {
+void CuttlefishConfig::set_gem5_debug_flags(
+    const std::string& gem5_debug_flags) {
   (*dictionary_)[kGem5DebugFlags] = gem5_debug_flags;
 }
 
@@ -280,7 +281,8 @@ bool CuttlefishConfig::enable_host_bluetooth() const {
 
 static constexpr char kEnableHostBluetoothConnector[] =
     "enable_host_bluetooth_connector";
-void CuttlefishConfig::set_enable_host_bluetooth_connector(bool enable_host_bluetooth) {
+void CuttlefishConfig::set_enable_host_bluetooth_connector(
+    bool enable_host_bluetooth) {
   (*dictionary_)[kEnableHostBluetoothConnector] = enable_host_bluetooth;
 }
 bool CuttlefishConfig::enable_host_bluetooth_connector() const {
@@ -367,7 +369,8 @@ static constexpr char kNetsimRadios[] = "netsim_radios";
 void CuttlefishConfig::netsim_radio_enable(NetsimRadio flag) {
   if (dictionary_->isMember(kNetsimRadios)) {
     // OR the radio to current set of radios
-    (*dictionary_)[kNetsimRadios] = (*dictionary_)[kNetsimRadios].asInt() | flag;
+    (*dictionary_)[kNetsimRadios] =
+        (*dictionary_)[kNetsimRadios].asInt() | flag;
   } else {
     (*dictionary_)[kNetsimRadios] = flag;
   }
@@ -601,8 +604,8 @@ CuttlefishConfig::GetFromFile(const std::string& path) {
 }
 
 /*static*/ bool CuttlefishConfig::ConfigExists() {
-  auto config_file_path = StringFromEnv(kCuttlefishConfigEnvVarName,
-                                        GetGlobalConfigFileLink());
+  auto config_file_path =
+      StringFromEnv(kCuttlefishConfigEnvVarName, GetGlobalConfigFileLink());
   auto real_file_path = AbsolutePath(config_file_path.c_str());
   return FileExists(real_file_path);
 }
@@ -653,8 +656,7 @@ std::string CuttlefishConfig::assembly_dir() const {
   return AbsolutePath(root_dir() + "/assembly");
 }
 
-std::string CuttlefishConfig::AssemblyPath(
-    const std::string& file_name) const {
+std::string CuttlefishConfig::AssemblyPath(const std::string& file_name) const {
   return AbsolutePath(assembly_dir() + "/" + file_name);
 }
 
@@ -693,11 +695,13 @@ std::string CuttlefishConfig::EnvironmentsUdsPath(
   return AbsolutePath(environments_uds_dir() + "/" + file_name);
 }
 
-CuttlefishConfig::MutableInstanceSpecific CuttlefishConfig::ForInstance(int num) {
+CuttlefishConfig::MutableInstanceSpecific CuttlefishConfig::ForInstance(
+    int num) {
   return MutableInstanceSpecific(this, std::to_string(num));
 }
 
-CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstance(int num) const {
+CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstance(
+    int num) const {
   return InstanceSpecific(this, std::to_string(num));
 }
 
@@ -706,11 +710,13 @@ CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstanceName(
   return ForInstance(InstanceFromString(name));
 }
 
-CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForDefaultInstance() const {
+CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForDefaultInstance()
+    const {
   return ForInstance(GetInstance());
 }
 
-std::vector<CuttlefishConfig::InstanceSpecific> CuttlefishConfig::Instances() const {
+std::vector<CuttlefishConfig::InstanceSpecific> CuttlefishConfig::Instances()
+    const {
   const auto& json = (*dictionary_)[kInstances];
   std::vector<CuttlefishConfig::InstanceSpecific> instances;
   for (const auto& name : json.getMemberNames()) {

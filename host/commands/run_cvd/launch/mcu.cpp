@@ -28,7 +28,6 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 
-
 // timeout for the MCU channels to be created after the start command is issued
 #define MCU_START_TIMEOUT 30
 
@@ -39,7 +38,7 @@ class Mcu : public vm_manager::VmmDependencyCommand {
  public:
   INJECT(Mcu(const CuttlefishConfig::InstanceSpecific& instance,
              LogTeeCreator& log_tee))
-      :instance_(instance), log_tee_(log_tee) {}
+      : instance_(instance), log_tee_(log_tee) {}
 
   Result<void> ResultSetup() override {
     if (!Enabled()) {
@@ -93,13 +92,13 @@ class Mcu : public vm_manager::VmmDependencyCommand {
 
     auto control = instance_.mcu()["control"]["path"];
     if (control.type() == Json::stringValue) {
-      CF_EXPECT(WaitForFile(mcu_dir_ + "/" + control.asString(),
-                            MCU_START_TIMEOUT));
+      CF_EXPECT(
+          WaitForFile(mcu_dir_ + "/" + control.asString(), MCU_START_TIMEOUT));
     }
     auto uart0 = instance_.mcu()["uart0"]["path"];
     if (uart0.type() == Json::stringValue) {
-      CF_EXPECT(WaitForFile(mcu_dir_ + "/" + uart0.asString(),
-                            MCU_START_TIMEOUT));
+      CF_EXPECT(
+          WaitForFile(mcu_dir_ + "/" + uart0.asString(), MCU_START_TIMEOUT));
     }
     return {};
   }

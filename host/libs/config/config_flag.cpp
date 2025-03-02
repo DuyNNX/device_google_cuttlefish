@@ -35,9 +35,9 @@
 // TODO: Add a description to this flag
 DEFINE_string(system_image_dir, CF_DEFAULTS_SYSTEM_IMAGE_DIR, "");
 
-using gflags::FlagSettingMode::SET_FLAGS_DEFAULT;
 using android::base::ReadFileToString;
 using android::base::Split;
+using gflags::FlagSettingMode::SET_FLAGS_DEFAULT;
 
 namespace cuttlefish {
 
@@ -186,7 +186,7 @@ class ConfigFlagImpl : public ConfigFlag {
       return {};
     }
     std::string android_info;
-    if(!ReadFileToString(info_path, &android_info)) {
+    if (!ReadFileToString(info_path, &android_info)) {
       return {};
     }
     // grab the config with name "config" in android-info.txt,

@@ -25,4 +25,4 @@ namespace cuttlefish {
 Result<void> InitBootloaderEnvPartition(
     const CuttlefishConfig&, const CuttlefishConfig::InstanceSpecific&);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

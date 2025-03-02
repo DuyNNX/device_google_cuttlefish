@@ -30,40 +30,30 @@ void subsurface_destroy(wl_client*, wl_resource* subsurface) {
   wl_resource_destroy(subsurface);
 }
 
-void subsurface_set_position(wl_client*,
-                             wl_resource* subsurface,
-                             int32_t x,
+void subsurface_set_position(wl_client*, wl_resource* subsurface, int32_t x,
                              int32_t y) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " subsurface=" << subsurface
-               << " x=" << x
+  LOG(VERBOSE) << __FUNCTION__ << " subsurface=" << subsurface << " x=" << x
                << " y=" << y;
 }
 
-void subsurface_place_above(wl_client*,
-                            wl_resource* subsurface,
+void subsurface_place_above(wl_client*, wl_resource* subsurface,
                             wl_resource* surface) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " subsurface=" << subsurface
+  LOG(VERBOSE) << __FUNCTION__ << " subsurface=" << subsurface
                << " surface=" << surface;
 }
 
-void subsurface_place_below(wl_client*,
-                            wl_resource* subsurface,
+void subsurface_place_below(wl_client*, wl_resource* subsurface,
                             wl_resource* surface) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " subsurface=" << subsurface
+  LOG(VERBOSE) << __FUNCTION__ << " subsurface=" << subsurface
                << " surface=" << surface;
 }
 
 void subsurface_set_sync(wl_client*, wl_resource* subsurface) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " subsurface=" << subsurface;
+  LOG(VERBOSE) << __FUNCTION__ << " subsurface=" << subsurface;
 }
 
 void subsurface_set_desync(wl_client*, wl_resource* subsurface) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " subsurface=" << subsurface;
+  LOG(VERBOSE) << __FUNCTION__ << " subsurface=" << subsurface;
 }
 
 void subsurface_destroy_resource_callback(struct wl_resource*) {}
@@ -78,19 +68,15 @@ const struct wl_subsurface_interface subsurface_implementation = {
 };
 
 void subcompositor_destroy(wl_client*, wl_resource* subcompositor) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " subcompositor=" << subcompositor;
+  LOG(VERBOSE) << __FUNCTION__ << " subcompositor=" << subcompositor;
 
   wl_resource_destroy(subcompositor);
 }
 
-void subcompositor_get_subsurface(wl_client* client,
-                                  wl_resource* display,
-                                  uint32_t id,
-                                  wl_resource* surface,
+void subcompositor_get_subsurface(wl_client* client, wl_resource* display,
+                                  uint32_t id, wl_resource* surface,
                                   wl_resource* parent_surface) {
-  LOG(VERBOSE) << __FUNCTION__
-               << " display=" << display
+  LOG(VERBOSE) << __FUNCTION__ << " display=" << display
                << " surface=" << surface
                << " parent_surface=" << parent_surface;
 
@@ -109,9 +95,7 @@ const struct wl_subcompositor_interface subcompositor_implementation = {
 
 void subcompositor_destroy_resource_callback(struct wl_resource*) {}
 
-void bind_subcompositor(wl_client* client,
-                        void* data,
-                        uint32_t version,
+void bind_subcompositor(wl_client* client, void* data, uint32_t version,
                         uint32_t id) {
   wl_resource* resource =
       wl_resource_create(client, &wl_subcompositor_interface, version, id);

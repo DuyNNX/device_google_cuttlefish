@@ -53,19 +53,18 @@ std::vector<CommandHandler> SupService::InitializeCommandHandlers() {
 }
 
 void SupService::InitializeServiceState() {
-  call_forward_infos_ = {
-    CallForwardInfo(CallForwardInfo::Reason::CFU),
-    CallForwardInfo(CallForwardInfo::Reason::CFB),
-    CallForwardInfo(CallForwardInfo::Reason::CFNR),
-    CallForwardInfo(CallForwardInfo::Reason::CFNRC)
-  };
+  call_forward_infos_ = {CallForwardInfo(CallForwardInfo::Reason::CFU),
+                         CallForwardInfo(CallForwardInfo::Reason::CFB),
+                         CallForwardInfo(CallForwardInfo::Reason::CFNR),
+                         CallForwardInfo(CallForwardInfo::Reason::CFNRC)};
 }
 
 /**
  * AT+CUSD
- *   This command allows control of the Unstructured Supplementary Service Data (USSD)
- * according to 3GPP TS 22.090 [23], 3GPP TS 24.090 [148] and 3GPP TS 24.390 [131].
- * Both network and mobile initiated operations are supported.
+ *   This command allows control of the Unstructured Supplementary Service Data
+ * (USSD) according to 3GPP TS 22.090 [23], 3GPP TS 24.090 [148] and
+ * 3GPP TS 24.390 [131]. Both network and mobile initiated operations are
+ * supported.
  *
  * Command                        Possible response(s)
  * +CUSD=[<n>[,<str>[,<dcs>]]]      +CME ERROR: <err>
@@ -77,8 +76,8 @@ void SupService::InitializeServiceState() {
  *   2 cancel session (not applicable to read command response)
  * <str>: string type USSD string
  *   when <str> parameter is not given, network is not interrogated
- * <dcs>: integer type (shows Cell Broadcast Data Coding Scheme, see 3GPP TS 23.038 [25]).
- *   Default value is 0.
+ * <dcs>: integer type (shows Cell Broadcast Data Coding Scheme, see
+ * 3GPP TS 23.038 [25]). Default value is 0.
  *
  * see RIL_REQUEST_SEND_USSD or RIL_REQUEST_CANCEL_USSD in RIL
  */
@@ -97,15 +96,12 @@ void SupService::HandleUSSD(const Client& client, std::string& /*command*/) {
  * +CLIR?                         +CLIR: <n>,<m>
  *
  * <n>: integer type (parameter sets the adjustment for outgoing calls).
- *   0 presentation indicator is used according to the subscription of the CLIR service
- *   1 CLIR invocation
- *   2 CLIR suppression
- * <m>: integer type (parameter shows the subscriber CLIR / OIR service status in the network).
- *   0 CLIR / OIR not provisioned
- *   1 CLIR / OIR provisioned in permanent mode
- *   2 unknown (e.g. no network, etc.)
- *   3 CLIR / OIR temporary mode presentation restricted
- *   4 CLIR / OIR temporary mode presentation allowed
+ *   0 presentation indicator is used according to the subscription of the CLIR
+ * service 1 CLIR invocation 2 CLIR suppression <m>: integer type (parameter
+ * shows the subscriber CLIR / OIR service status in the network). 0 CLIR / OIR
+ * not provisioned 1 CLIR / OIR provisioned in permanent mode 2 unknown (e.g. no
+ * network, etc.) 3 CLIR / OIR temporary mode presentation restricted 4 CLIR /
+ * OIR temporary mode presentation allowed
  *
  * see RIL_REQUEST_SET_CLIR or RIL_REQUEST_GET_CLIR in RIL
  */
@@ -136,13 +132,10 @@ void SupService::HandleCLIR(const Client& client, std::string& command) {
  * Command                        Possible response(s)
  * +CLIP?                         +CLIP: <n>,<m>
  *
- * <n>: integer type (parameter sets/shows the result code presentation status to the TE).
- *   0 disable
- *   1 enable
- * <m>: integer type (parameter shows the subscriber CLIR / OIR service status in the network).
- *   0 CLIP / OIP not provisioned
- *   1 CLIP / OIP provisioned
- *   2 unknown (e.g. no network, etc.)
+ * <n>: integer type (parameter sets/shows the result code presentation status
+ * to the TE). 0 disable 1 enable <m>: integer type (parameter shows the
+ * subscriber CLIR / OIR service status in the network). 0 CLIP / OIP not
+ * provisioned 1 CLIP / OIP provisioned 2 unknown (e.g. no network, etc.)
  *
  * see RIL_REQUEST_QUERY_CLIP in RIL
  */
@@ -171,25 +164,29 @@ void SupService::HandleCLIP(const Client& client) {
  *
  * see RIL_REQUEST_SET_SUPP_SVC_NOTIFICATION in RIL
  */
-void SupService::HandleSuppServiceNotifications(const Client& client, std::string& /*command*/) {
+void SupService::HandleSuppServiceNotifications(const Client& client,
+                                                std::string& /*command*/) {
   client.SendCommandResponse("OK");
 }
 
 /**
  * AT+CCFCU
- *   The command allows control of the communication forwarding supplementary service
- * according to 3GPP TS 22.072 [31], 3GPP TS 22.082 [4] and 3GPP TS 24.604 [132].
+ *   The command allows control of the communication forwarding supplementary
+ * service according to 3GPP TS 22.072 [31], 3GPP TS 22.082 [4] and 3GPP
+ * TS 24.604 [132].
  *
  * Command                            Possible response(s)
  * +CCFCU=<reason>,<mode>               +CME ERROR: <err>
  * [,<numbertype>,<ton>,<number>        when <mode>=2 and command successful:
  * [,<class>,<ruleset>                  +CCFCU: <status>,<class1>[,<numbertype>,
- * [,<subaddr>[,<satype>[,<time>]]]]]           <ton>,<number>[,<subaddr>,<satype>[,<time>]]]
+ * [,<subaddr>[,<satype>[,<time>]]]]]
+ * <ton>,<number>[,<subaddr>,<satype>[,<time>]]]
  * [,<class>,<ruleset>
  *
  * see SupService::CallForwardInfo
  *
- * see RIL_REQUEST_SET_CALL_FORWARD or RIL_REQUEST_QUERY_CALL_FORWARD_STATUS in RIL
+ * see RIL_REQUEST_SET_CALL_FORWARD or RIL_REQUEST_QUERY_CALL_FORWARD_STATUS in
+ * RIL
  */
 void SupService::HandleCallForward(const Client& client, std::string& command) {
   std::vector<std::string> responses;
@@ -211,8 +208,8 @@ void SupService::HandleCallForward(const Client& client, std::string& command) {
         auto iter = call_forward_infos_.begin();
         for (; iter != call_forward_infos_.end(); ++iter) {
           ss.clear();
-          ss << "+CCFCU: " << iter->status << "," << classx << "," << number_type
-                  << "," << ton << ",\"" << iter->number << "\"";
+          ss << "+CCFCU: " << iter->status << "," << classx << ","
+             << number_type << "," << ton << ",\"" << iter->number << "\"";
           if (iter->reason == CallForwardInfo::Reason::CFNR) {
             ss << ",,," << iter->timeSeconds;
           }
@@ -227,8 +224,8 @@ void SupService::HandleCallForward(const Client& client, std::string& command) {
     case CallForwardInfo::Reason::CFNR:
     case CallForwardInfo::Reason::CFNRC: {
       if (status == CallForwardInfo::CallForwardInfoStatus::INTERROGATE) {
-        ss << "+CCFCU: " << call_forward_infos_[reason].status
-           << "," << classx << "," << number_type << "," << ton << ",\""
+        ss << "+CCFCU: " << call_forward_infos_[reason].status << "," << classx
+           << "," << number_type << "," << ton << ",\""
            << call_forward_infos_[reason].number << "\"";
         if (reason == CallForwardInfo::Reason::CFNR) {
           ss << ",,," << call_forward_infos_[reason].timeSeconds;
@@ -236,11 +233,11 @@ void SupService::HandleCallForward(const Client& client, std::string& command) {
         responses.push_back(ss.str());
       } else {
         if (status == CallForwardInfo::CallForwardInfoStatus::REGISTRATION) {
-          call_forward_infos_[reason].status
-                = CallForwardInfo::CallForwardInfoStatus::ENABLE;
+          call_forward_infos_[reason].status =
+              CallForwardInfo::CallForwardInfoStatus::ENABLE;
         } else {
           call_forward_infos_[reason].status =
-                (CallForwardInfo::CallForwardInfoStatus)status;
+              (CallForwardInfo::CallForwardInfoStatus)status;
         }
         call_forward_infos_[reason].number_type = number_type;
         call_forward_infos_[reason].ton = ton;
@@ -250,7 +247,8 @@ void SupService::HandleCallForward(const Client& client, std::string& command) {
           cmd.SkipComma();
           cmd.SkipComma();
           int timeSeconds = cmd.GetNextInt();
-          call_forward_infos_[reason].timeSeconds = timeSeconds >= 0 ? timeSeconds : 0;
+          call_forward_infos_[reason].timeSeconds =
+              timeSeconds >= 0 ? timeSeconds : 0;
         }
       }
       break;
@@ -268,7 +266,8 @@ void SupService::HandleCallForward(const Client& client, std::string& command) {
  * AT+CCWA
  *   This command allows control of the supplementary service Call Waiting
  * according to 3GPP TS 22.083 [5] and Communication Waiting according to
- * 3GPP TS 24.607 [137]. Activation, deactivation and status query are supported.
+ * 3GPP TS 24.607 [137]. Activation, deactivation and status query are
+ supported.
  *
  * Command                        Possible response(s)
  * +CCWA=[<n>[,<mode>[,<class>]]] +CME ERROR: <err>
@@ -278,7 +277,8 @@ void SupService::HandleCallForward(const Client& client, std::string& command) {
  * <n>: integer type (sets/shows the result code presentation status to the TE).
  *  0   disable
  *  1   enable
- * <mode>: integer type (when <mode> parameter is not given, network is not interrogated).
+ * <mode>: integer type (when <mode> parameter is not given, network is not
+ interrogated).
  *  0   disable
  *  1   enable
  *  2   query status
