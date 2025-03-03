@@ -458,11 +458,18 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
 
+
 #
 # Non-secure implementation of AuthGraph HAL for compliance.
 #
 PRODUCT_PACKAGES += \
     com.android.hardware.security.authgraph
+
+#
+# Non-secure implementation of GateWeaver HAL for compliance.
+#
+PRODUCT_PACKAGES += \
+    com.android.hardware.security.gateweaver
 
 #
 # Non-secure implementation of Secretkeeper HAL for compliance.

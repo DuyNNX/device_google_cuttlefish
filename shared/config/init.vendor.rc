@@ -66,6 +66,7 @@ on post-fs-data && property:ro.vendor.wifi_impl=virt_wifi
 on post-fs-data
     mkdir /data/vendor/modem_dump 0777 system system
     mkdir /data/vendor/radio 0777 system system
+    mkdir /data/vendor/gateweaver 0777 nobody nobody
 
 on late-fs
     # Mount RW partitions which need run fsck
