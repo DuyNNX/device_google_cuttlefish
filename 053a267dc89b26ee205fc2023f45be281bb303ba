@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31ab413_c9b44e76",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-03-03T19:36:03Z",
+      "side": 1,
+      "message": "Ideally, `enable_wifi()` should return `false` when network is disabled. Consistency should be enforced at the time the config object is created by `\u0026\u0026`ing the default for `enable_wifi` with the value of `enable_network` and fail if `enable_wifi` is explicitly set while the network is disabled.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "053a267dc89b26ee205fc2023f45be281bb303ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
