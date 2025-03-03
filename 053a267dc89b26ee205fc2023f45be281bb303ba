@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4abc88_18d61aa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-03T22:36:04Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "053a267dc89b26ee205fc2023f45be281bb303ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e31ab413_c9b44e76",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-03-03T19:36:03Z",
       "side": 1,
       "message": "Ideally, `enable_wifi()` should return `false` when network is disabled. Consistency should be enforced at the time the config object is created by `\u0026\u0026`ing the default for `enable_wifi` with the value of `enable_network` and fail if `enable_wifi` is explicitly set while the network is disabled.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "053a267dc89b26ee205fc2023f45be281bb303ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1198ab4f_6d543079",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-03T22:36:04Z",
+      "side": 1,
+      "message": "These don\u0027t need to be mutually exclusive. I\u0027ve renamed the flag and configuration to `enable_tap_devices` to be more descriptive.",
+      "parentUuid": "e31ab413_c9b44e76",
       "range": {
         "startLine": 101,
         "startChar": 9,
