@@ -22,6 +22,30 @@
       },
       "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88133c97_94f35347",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T22:12:58Z",
+      "side": 1,
+      "message": "Good point. I can come up with 2 ways to fix the problem.\n\n(1) We add a new kernel event for shutdown. The `sensors_simulator` should stop sending sensors data as soon as the shutdown event fires. \n\n(2) We may fix the problem from the Goldfish side. If the guest fails to parse the host response for sensor discovery, we just try again instead of abort: https://cs.android.com/android/platform/superproject/main/+/main:device/generic/goldfish/hals/sensors/multihal_sensors.cpp;l\u003d79\n\nWDYT?",
+      "parentUuid": "f9410b50_ea3dfcc5",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
