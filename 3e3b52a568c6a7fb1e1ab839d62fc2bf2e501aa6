@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9410b50_ea3dfcc5",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T21:50:47Z",
+      "side": 1,
+      "message": "It feels like there\u0027s a race here: `BootloaderLoaded` comes only partway through the reboot process, so it\u0027s possible for `data_reporter_thread_` to still send an update between the start of a reboot and the `BootloaderLoaded` message.\n\nWould it be possible to drain messages out of the transport channel at `BootloaderLoaded` time so that the guest doesn\u0027t read them? I\u0027m not sure how much this even solves the problem though, considering `crosvm` could choose to buffer the console fifo at which point it wouldn\u0027t be possible to claw back data that was already sent.\n\nThe ideal ordering we would want in this case is:\n\n1. `adb reboot` command sent\n2. guest starts reboot process\n3. `crosvm` exits\n4. transport FIFO is drained\n5. `crosvm` restarts\n\nbut I don\u0027t see a straightforward way to enforce other processes to follow this ordering from within the `sensors_simulator` process.",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
