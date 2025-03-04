@@ -70,6 +70,30 @@
       },
       "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308d092f_c4c58826",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T22:55:08Z",
+      "side": 1,
+      "message": "(1) makes the race window narrower, but the race is still present. I don\u0027t believe it\u0027s viable to create an ordering between `adb reboot` and the `UpdateSensorsHal` logic: it would require a single lock that is acquired before the host writes the update message, released after the guest consumes the update message, and is also acquired before `adb reboot`. That\u0027s one lock across 3 codebases at this point.\n\n(2) works but it may need to be resilient against partial writes, I\u0027m not sure there are any atomicity guarantees about console messages.\n\nIn terms of implementing the proposed \"drain the fifos\" strategy, I think the best place to implement this is [process_restarter](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/commands/process_restarter/main.cc;l\u003d74;drc\u003dcf0bb39bcfd9f47fdb4d204e4e5d223c4cd65d41). I\u0027ve put some more thoughts in b/400787151.",
+      "parentUuid": "88133c97_94f35347",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
