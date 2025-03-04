@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30852ca_825cc0a4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2025-03-04T20:45:50Z",
+      "side": 1,
+      "message": "The CF team decided that the cvd flags to manage the respective crosvm flags should be: `crosvm_simple_media_device` and `crosvm_v4l2_proxy`. Let\u0027s also add them in different CLs.\n\nExample:\n\n```\ncvd create --crosvm_simple_media_device\nOR\ncvd create --crosvm_v4l2_proxy\u003d\"/dev/video0\"\n```",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 62
+      },
+      "revId": "16b4c57bc601e2b45ab9b3481299da1b6709b1f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
