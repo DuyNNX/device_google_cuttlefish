@@ -94,6 +94,30 @@
       },
       "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d57016c_e081c4f3",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-04T23:31:19Z",
+      "side": 1,
+      "message": "\u003e In terms of implementing the proposed \"drain the fifos\" strategy, I think the best place to implement this is process_restarter. I\u0027ve put some more thoughts in b/400787151.\n\nHowever, there is still a window between `consoles are drained/crosvm restarted` and `u-boot started`, where `sensors_simulator` might fill the FIFOs with incorrect data, correct?\n\nWould it be useful to update `process_restarter` to manage certain processes that follow the guest-oriented lifecycle (`sensors_simulator`, `secure_env`, etc.)? This way, `process_restarted` would ensure these processes are restarted before crosvm (or any other VMM) is relaunched.\n\nProposed flow:\n\n1. `process_restarter` detect crosvm stop.\n2. `process_restarter` restarts `sensors_simulator`, `secure_env`, etc., so FDs are re-created and drained.\n3. `process_restarter` restarts crosvm.\n\nSuch processes must be able to be restarted externally and support saving/restoring their state from disk.\n\nThis is a significant change. If we need a quicker solution, draining `hvc` data on the guest side (inside HAL) might be a viable workaround. Would this approach work?\n\nWhat do you think?",
+      "parentUuid": "308d092f_c4c58826",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
