@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e144f3d_c4aa1005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T07:03:38Z",
+      "side": 1,
+      "message": "(Keep this open until the fix is uploaded.)",
+      "parentUuid": "33c9217d_6687448f",
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca2afb5_2b83163e",
         "filename": "host/commands/sensors_simulator/main.cpp",
         "patchSetId": 5
