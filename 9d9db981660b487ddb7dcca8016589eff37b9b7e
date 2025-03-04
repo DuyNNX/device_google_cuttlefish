@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9198cab9_d0edc211",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca2afb5_2b83163e",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c8ac35_d32258b2",
@@ -110,6 +134,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45761e5_620df40a",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c8ac35_d32258b2",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a5bc8af_18779d59",
@@ -151,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73cfd2f_8de74927",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5bc8af_18779d59",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b7ef49_15c48e5f",
@@ -164,6 +236,30 @@
       "writtenOn": "2025-03-04T02:58:18Z",
       "side": 1,
       "message": "nit: can `ss` have a longer variable name, like `sensors_data_stream`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75b85a4_e29c2ba1",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b7ef49_15c48e5f",
       "range": {
         "startLine": 80,
         "startChar": 20,
@@ -211,6 +307,30 @@
           ]
         }
       ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e859a415_6185556a",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb3dc4b_88e81188",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 13
+      },
       "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -276,6 +396,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1941729c_9d5bef22",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Yes, good catch. Thanks.",
+      "parentUuid": "1906b93c_9c1687fd",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370a3e92_27efd116",
@@ -289,6 +433,30 @@
       "writtenOn": "2025-03-04T02:58:18Z",
       "side": 1,
       "message": "For both responder loops, can they exit on failure or have a limit of consecutive failures?\n\nI\u0027m afraid of the case where something goes wrong and these spam errors on repeat, making it hard to track down the original failure.",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5840c8_fae7fbd3",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "In ps#6, I introduced a atomic bool `running_` to monitor the failure. PTAL.",
+      "parentUuid": "370a3e92_27efd116",
       "range": {
         "startLine": 108,
         "startChar": 26,
@@ -346,6 +514,30 @@
           ]
         }
       ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54762b96_4c62a83f",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-04T17:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3586077_f8d1390b",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 35
+      },
       "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
