@@ -485,6 +485,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e50ede_362a7909",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T20:32:32Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "1a5840c8_fae7fbd3",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3586077_f8d1390b",

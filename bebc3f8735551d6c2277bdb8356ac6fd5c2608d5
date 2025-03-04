@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcbee1b_f6d9cd3d",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T20:32:32Z",
+      "side": 1,
+      "message": "Can this be a `const std::string\u0026`? It doesn\u0027t look like `sensors_data` is mutated.",
+      "range": {
+        "startLine": 76,
+        "startChar": 30,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b96af93_a0f1888f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "Result\u003cvoid\u003e UpdateSensorsHal(const std::string\u0026 sensors_data,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bebc3f8735551d6c2277bdb8356ac6fd5c2608d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
