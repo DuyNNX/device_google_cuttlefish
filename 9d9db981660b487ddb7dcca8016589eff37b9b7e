@@ -1,0 +1,318 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca2afb5_2b83163e",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "Acknowledging that there is a lot of Cuttlefish code written without this in mind, I\u0027d like to point out https://google.github.io/styleguide/cppguide.html#Type_deduction\n\n\u003e Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c8ac35_d32258b2",
+        "filename": "host/commands/sensors_simulator/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "These should also check `-\u003eIsOpen()` to enforce that valid FDs were passed in as flags.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1309181_a2d60b71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/main.cpp",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  if (!sensors_in_fd-\u003eIsOpen()) {\n    LOG(FATAL) \u003c\u003c \"Unable to connect sensors_in: \" \u003c\u003c sensors_in_fd-\u003eStrError();\n  }\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/main.cpp",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  if (!sensors_out_fd-\u003eIsOpen()) {\n    LOG(FATAL) \u003c\u003c \"Unable to connect sensors_out: \"\n               \u003c\u003c sensors_out_fd-\u003eStrError();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5bc8af_18779d59",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "nit: can `s` have a longer variable name, like `payload`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f111c026_a0980723",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  std::string payload(reinterpret_cast\u003cconst char*\u003e(request-\u003epayload),\n                      request-\u003epayload_size);\n  if (payload.substr(0, 12) \u003d\u003d \"list-sensors\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b7ef49_15c48e5f",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "nit: can `ss` have a longer variable name, like `sensors_data_stream`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb3dc4b_88e81188",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "nit: `const auto\u0026 r` or `const std::string\u0026 r`\n\nSee go/totw/44",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fa8e6af_c4acce46",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  for (const std::string\u0026 r : reports) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1906b93c_9c1687fd",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "Should this be `CF_EXPECT(SendResponseHelper(channel, r));`? As written the failures from `SendResponseHelper` are dropped.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f569397_8e9b9ac9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "void SendResponseHelper(transport::SharedFdChannel\u0026 channel, std::string\u0026 msg) {\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "    CF_EXPECT(SendResponseHelper(channel, r));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370a3e92_27efd116",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "For both responder loops, can they exit on failure or have a limit of consecutive failures?\n\nI\u0027m afraid of the case where something goes wrong and these spam errors on repeat, making it hard to track down the original failure.",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3586077_f8d1390b",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-04T02:58:18Z",
+      "side": 1,
+      "message": "Can this and `sensors_simulator_` be a reference? This should never be `nullptr` and neither is reassigned, so it meets the stricter requirements imposed on references.\n\nSee https://abseil.io/tips/116",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34b12f0f_aad0cead",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "                  SensorsSimulator\u0026 sensors_simulator);\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  SensorsSimulator\u0026 sensors_simulator_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d9db981660b487ddb7dcca8016589eff37b9b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
