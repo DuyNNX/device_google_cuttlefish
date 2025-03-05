@@ -142,6 +142,30 @@
       },
       "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa91fc43_f0d30366",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-05T03:56:41Z",
+      "side": 1,
+      "message": "OK. Let me try to drain the FIFO on the guest side before sensor discovery. Please take a look at aosp/3526053 and aosp/3525937.",
+      "parentUuid": "de035ae6_f1eaaa8d",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
