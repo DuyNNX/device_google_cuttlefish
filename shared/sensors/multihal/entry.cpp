@@ -18,6 +18,7 @@
 #include <multihal_sensors.h>
 #include <multihal_sensors_transport.h>
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/transport/channel_sharedfd.h"
 
 using ::android::hardware::sensors::V2_1::implementation::ISensorsSubHal;
@@ -74,6 +75,32 @@ class VconsoleSensorsTransport : public goldfish::SensorsTransport {
     std::memcpy(msg, message->payload, message->payload_size);
 
     return message->payload_size;
+  }
+
+  int Drain() override {
+    int original_flags = console_sensors_fd_->Fcntl(F_GETFL, 0);
+    if (original_flags == -1) {
+      LOG(ERROR) << "Failed to get current file descriptor flags: "
+                 << console_sensors_fd_->StrError();
+      return -1;
+    }
+
+    if (console_sensors_fd_->Fcntl(F_SETFL, original_flags | O_NONBLOCK) ==
+        -1) {
+      LOG(ERROR) << "Failed to set O_NONBLOCK: "
+                 << console_sensors_fd_->StrError();
+      return -1;
+    }
+
+    std::string data;
+    ReadAll(console_sensors_fd_, &data);
+
+    if (console_sensors_fd_->Fcntl(F_SETFL, original_flags) == -1) {
+      LOG(ERROR) << "Failed to restore to original file descriptor flags: "
+                 << console_sensors_fd_->StrError();
+      return -1;
+    }
+    return 0;
   }
 
   bool Ok() const override { return console_sensors_fd_->IsOpen(); }
