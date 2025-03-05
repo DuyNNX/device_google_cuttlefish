@@ -52,6 +52,24 @@
       "parentUuid": "a25332d3_6cf28122",
       "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a1a209_8ed504a7",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-05T20:52:09Z",
+      "side": 1,
+      "message": "To my taste it\u0027s better to have it just as a local function here, so it\u0027s clear it\u0027s not the part of `goldfish::SensorsTransport` interface implementation, but overall I\u0027m ok with both.",
+      "parentUuid": "577ba75c_262e42fe",
+      "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

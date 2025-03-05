@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5804de4_bd374979",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-05T20:52:09Z",
+      "side": 1,
+      "message": "Could you please add a comment with the reasons we\u0027re doing so?",
+      "revId": "a0d6d65352b777e3da8d38766b2f506d7c3ff60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7058e27e_aed90a87",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-05T20:52:09Z",
+      "side": 1,
+      "message": "Let\u0027s fail if drain doesn\u0027t work for any reason? We can use `FATAL` for that here.",
+      "revId": "a0d6d65352b777e3da8d38766b2f506d7c3ff60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
