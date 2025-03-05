@@ -166,6 +166,30 @@
       },
       "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896be4f9_d9753e8c",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-05T19:53:04Z",
+      "side": 1,
+      "message": "I stress-tested with aosp/3525937 a bit. With a 10s delay added before `hal_activated_ \u003d false` and kIntervalMs set to 100, `adb reboot` works 10/10.",
+      "parentUuid": "fa91fc43_f0d30366",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
