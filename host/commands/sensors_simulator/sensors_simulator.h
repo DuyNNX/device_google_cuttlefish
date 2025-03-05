@@ -46,6 +46,7 @@ class SensorsSimulator {
   Eigen::Matrix3d prior_rotation_matrix_, current_rotation_matrix_;
   std::chrono::time_point<std::chrono::high_resolution_clock>
       last_event_timestamp_;
+  const bool is_auto_;
 };
 
 }  // namespace sensors
