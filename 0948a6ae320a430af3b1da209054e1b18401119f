@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25332d3_6cf28122",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-05T04:37:06Z",
+      "side": 1,
+      "message": "Can we do drain here?",
+      "fixSuggestions": [
+        {
+          "fixId": "425b3e1f_31537484",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "shared/sensors/multihal/entry.cpp",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    // Drain the console to avoid receiving stale data.\n    fd-\u003eDrain();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
