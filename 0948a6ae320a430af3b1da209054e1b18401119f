@@ -34,6 +34,24 @@
       ],
       "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577ba75c_262e42fe",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-05T19:46:14Z",
+      "side": 1,
+      "message": "Doing drain here requires declaring Drain() as a static function.\nMaybe do drain in constructor instead?",
+      "parentUuid": "a25332d3_6cf28122",
+      "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
