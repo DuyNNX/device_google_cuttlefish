@@ -70,6 +70,24 @@
       "parentUuid": "577ba75c_262e42fe",
       "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608e811f_f2bef200",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-05T22:00:51Z",
+      "side": 1,
+      "message": "SG, thanks for the flexibility.",
+      "parentUuid": "80a1a209_8ed504a7",
+      "revId": "0948a6ae320a430af3b1da209054e1b18401119f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

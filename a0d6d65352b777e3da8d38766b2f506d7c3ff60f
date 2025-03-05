@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de70ebef_35243050",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-05T22:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5804de4_bd374979",
+      "revId": "a0d6d65352b777e3da8d38766b2f506d7c3ff60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7058e27e_aed90a87",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-05T20:52:09Z",
       "side": 1,
       "message": "Let\u0027s fail if drain doesn\u0027t work for any reason? We can use `FATAL` for that here.",
+      "revId": "a0d6d65352b777e3da8d38766b2f506d7c3ff60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7d7d58_15a363db",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-05T22:00:51Z",
+      "side": 1,
+      "message": "We should probably handle the returned error when calling Drain(). PTAL at ps#4.",
+      "parentUuid": "7058e27e_aed90a87",
       "revId": "a0d6d65352b777e3da8d38766b2f506d7c3ff60f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
