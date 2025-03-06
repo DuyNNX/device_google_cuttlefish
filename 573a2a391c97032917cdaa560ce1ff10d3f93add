@@ -22,6 +22,30 @@
       },
       "revId": "573a2a391c97032917cdaa560ce1ff10d3f93add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0d87bf_980d1ff3",
+        "filename": "tests/graphics/display/CfValidateVkms.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-06T20:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c89943a_771b4fbf",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "573a2a391c97032917cdaa560ce1ff10d3f93add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
