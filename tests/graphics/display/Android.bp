@@ -65,6 +65,20 @@ cc_library_static {
     ],
 }
 
+cc_library_static {
+    name: "vkms_tester",
+    srcs: [
+        "./src/utils/vkms_tester.cpp",
+    ],
+    export_include_dirs: [
+        "./src/utils",
+    ],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
+
 cc_binary {
     name: "simply_red",
     defaults: ["hwc_deps"],
@@ -73,6 +87,29 @@ cc_binary {
     ],
     static_libs: [
         "hwc_tester",
+    ],
+    compile_multilib: "both",
+    multilib: {
+        lib32: {
+            suffix: "32",
+        },
+        lib64: {
+            suffix: "",
+        },
+    },
+}
+
+cc_binary {
+    name: "setup_vkms_2_connectors",
+    srcs: [
+        "./src/apps/setup_vkms_2_connectors.cpp",
+    ],
+    static_libs: [
+        "vkms_tester",
+    ],
+    shared_libs: [
+        "libcutils",
+        "liblog",
     ],
     compile_multilib: "both",
     multilib: {
@@ -95,6 +132,35 @@ java_test_host {
     ],
     data_device_bins_both: [
         "simply_red",
+    ],
+    test_options: {
+        unit_test: false,
+    },
+    test_suites: [
+        "device-tests",
+    ],
+    libs: [
+        "compatibility-host-util",
+        "cts-tradefed",
+        "tradefed",
+    ],
+    plugins: [
+        "auto_annotation_plugin",
+        "auto_value_plugin",
+    ],
+    test_config_template: "display_config_template.xml",
+}
+
+java_test_host {
+    name: "CfValidateVkms",
+    defaults: [
+        "cuttlefish_host_test_utils_defaults",
+    ],
+    srcs: [
+        "CfValidateVkms.java",
+    ],
+    data_device_bins_both: [
+        "setup_vkms_2_connectors",
     ],
     test_options: {
         unit_test: false,
