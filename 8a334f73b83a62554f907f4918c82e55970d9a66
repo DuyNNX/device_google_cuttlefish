@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4445116_ee68b942",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-06T20:32:11Z",
+      "side": 1,
+      "message": "nit: can use `payload.starts_with(\"list-sensors\")` as a slighter cleaner way",
+      "fixSuggestions": [
+        {
+          "fixId": "442628d7_a65e24d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  if (payload.starts_with(\"list-sensors\")) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4b76c6_eb616381",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-06T20:32:11Z",
+      "side": 1,
+      "message": "nit: could it be a single packet, so less traffic, or it\u0027s more complicated to implement?",
+      "fixSuggestions": [
+        {
+          "fixId": "9b95361b_80fac126",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  std::string report;\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "        report +\u003d result.value() + INNER_DELIM + report + END_OF_MSG;\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  CF_EXPECT(SendResponseHelper(channel, report));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
