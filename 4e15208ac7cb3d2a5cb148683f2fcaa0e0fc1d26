@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5bbf0d_41a4bb83",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2025-03-06T23:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b061619_210d9883",
+      "revId": "4e15208ac7cb3d2a5cb148683f2fcaa0e0fc1d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3745e88b_ee9cf29a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-06T23:34:00Z",
       "side": 1,
       "message": "Can this be removed?",
+      "revId": "4e15208ac7cb3d2a5cb148683f2fcaa0e0fc1d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e59101_62472637",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2025-03-06T23:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3745e88b_ee9cf29a",
       "revId": "4e15208ac7cb3d2a5cb148683f2fcaa0e0fc1d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
