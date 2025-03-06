@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6c090b_c7a32351",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-06T23:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4445116_ee68b942",
+      "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d4b76c6_eb616381",
@@ -87,6 +105,24 @@
           ]
         }
       ],
+      "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1df45d7_f8b4f191",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-06T23:37:11Z",
+      "side": 1,
+      "message": "Probably not. Goldfish sensor HAL expects one packet per sensor type: https://cs.android.com/android/platform/superproject/main/+/main:device/generic/goldfish/hals/sensors/multihal_sensors_qemu.cpp;l\u003d117.",
+      "parentUuid": "7d4b76c6_eb616381",
       "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
