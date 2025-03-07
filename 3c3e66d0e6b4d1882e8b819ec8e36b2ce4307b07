@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9faeee48_783d2d76",
+        "filename": "tests/graphics/display/CuttlefishHwcColorTests.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb00c8c_6e78401e",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "3c3e66d0e6b4d1882e8b819ec8e36b2ce4307b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "574617a4_abfc877b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-07T16:21:14Z",
       "side": 1,
       "message": "s/diplay_idx/display_idx here and elsewhere. Maybe a moot point if you change to display ids rather than indices.",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "3c3e66d0e6b4d1882e8b819ec8e36b2ce4307b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43276df7_824c296c",
+        "filename": "tests/graphics/display/src/utils/hwc_tester.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "574617a4_abfc877b",
       "range": {
         "startLine": 57,
         "startChar": 11,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b89f8f81_898e3c5c",
+        "filename": "tests/graphics/display/src/utils/hwc_tester.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:00:57Z",
+      "side": 1,
+      "message": "there is an open bug for this b/400727259 where im gonna rewrite this to make it work on drmhwc",
+      "parentUuid": "db5c26e8_3448f7ba",
+      "range": {
+        "startLine": 107,
+        "startChar": 46,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "3c3e66d0e6b4d1882e8b819ec8e36b2ce4307b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cc64c69_11a02eef",
         "filename": "tests/graphics/display/src/utils/hwc_tester.h",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-07T16:21:14Z",
       "side": 1,
       "message": "Rather than an index to an internal cache, can you accept a display id here? Perhaps mDisplays could be a std::map\u003cint64_t, DisplayWrapper\u003e. Actually, it may be that mDisplays is no longer needed at all if that\u0027s the case? Looks like it\u0027s just used to get the display id which is then passed through to the AIDL interface.\n\nThis would require adding some interface to get the display ids of all the displays.",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "3c3e66d0e6b4d1882e8b819ec8e36b2ce4307b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924e12e0_b2083d7d",
+        "filename": "tests/graphics/display/src/utils/hwc_tester.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc64c69_11a02eef",
       "range": {
         "startLine": 43,
         "startChar": 37,
