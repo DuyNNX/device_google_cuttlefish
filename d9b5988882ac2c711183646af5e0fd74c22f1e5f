@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c5ffc8_264840e1",
+        "filename": "tests/graphics/display/CfValidateVkms.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "I think that either this cleanup should happen in the destructor for the VkmsTester class, or the setup and configuration that currently happens in the `setup_vkms_2_connectors` executable could be pulled into some helper .java file that executes a bunch of shell commands.",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 54
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9098148_38a17b2b",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "Should we be concerned about using the same directory for all tests? Should a test pass in a specific name? Or maybe this class can generate a unique name with `mkstemp`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d55ee57_3b38a324",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "I feel like this doesn\u0027t belong in this class. This property is specific to drm-hwc and drm-hwc would need to be restarted for property to take effect.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba196fd2_0224d325",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "Should this directory be cleaned up at some point, maybe in the destructor?",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21af42a6_ca335f59",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "Consider reducing nesting by handling the success case above and returning true, and then checking errno after.",
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56758d17_a2e58317",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "Logging the type seems unnecessary. Someone reading the logs can determine what the component type is by looking at the path.\n\nI also don\u0027t think that the separate createDir lambda is necessary; you could just go\n```\nfor (const auto\u0026 dir : dirs) {\n  if (mkdir(....) !\u003d 0) {\n     ALOGE(...);\n     return false;\n  }\n}\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 54,
+        "endLine": 132,
+        "endChar": 58
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4695a212_d3512e8f",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "Can libbase be leveraged for writing to files?\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:system/libbase/",
+      "range": {
+        "startLine": 162,
+        "startChar": 10,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58a9038_72adc439",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T16:20:44Z",
+      "side": 1,
+      "message": "Maybe you could use a static Create function to return a std::unique_ptr\u003cVkmsTester\u003e. Failures could be handled by returning nullptr instead of leaving VkmsTester in an uninitialized state.",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
