@@ -24,7 +24,8 @@ namespace sensors {
 namespace {
 static constexpr char END_OF_MSG = '\n';
 static constexpr SensorsMask kHostEnabledSensors =
-    (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId);
+    (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kUncalibGyroscopeId) |
+    (1 << kUncalibAccelerationId);
 static constexpr uint32_t kIntervalMs = 1000;
 
 Result<std::string> SensorIdToName(int id) {
