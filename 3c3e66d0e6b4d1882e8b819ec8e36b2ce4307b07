@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c1f367_2520abc8",
+        "filename": "tests/graphics/display/src/utils/hwc_tester.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-07T17:21:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b89f8f81_898e3c5c",
+      "range": {
+        "startLine": 107,
+        "startChar": 46,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "3c3e66d0e6b4d1882e8b819ec8e36b2ce4307b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cc64c69_11a02eef",
