@@ -107,11 +107,16 @@ int SensorsSimulatorMain(int argc, char** argv) {
     LOG(FATAL) << kFdNotOpen << kernel_events_fd->StrError();
   }
 
+  bool is_auto = false;
+  auto device_type = static_cast<DeviceType>(FLAGS_device_type);
+  if (device_type == DeviceType::Auto) {
+    is_auto = true;
+  }
   transport::SharedFdChannel channel(webrtc_fd, webrtc_fd);
-  SensorsSimulator sensors_simulator;
+  SensorsSimulator sensors_simulator(is_auto);
   SensorsHalProxy sensors_hal_proxy(sensors_in_fd, sensors_out_fd,
                                     kernel_events_fd, sensors_simulator,
-                                    static_cast<DeviceType>(FLAGS_device_type));
+                                    device_type);
   while (true) {
     auto result = ProcessWebrtcRequest(channel, sensors_simulator);
     if (!result.ok()) {
