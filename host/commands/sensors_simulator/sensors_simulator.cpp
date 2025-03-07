@@ -26,8 +26,7 @@ namespace sensors {
 namespace {
 
 constexpr double kG = 9.80665;  // meter per second^2
-const Eigen::Vector3d kGravityVec{0, kG, 0}, kMagneticField{0, 5.9, -48.4};
-
+const Eigen::Vector3d kMagneticField{0, 5.9, -48.4};
 inline double ToRadians(double x) { return x * M_PI / 180; }
 
 // Calculate the rotation matrix of the pitch, roll, and yaw angles.
@@ -48,8 +47,12 @@ static Eigen::Matrix3d GetRotationMatrix(double x, double y, double z) {
 
 // Calculate new Accelerometer values of the new rotation degrees.
 static inline Eigen::Vector3d CalculateAcceleration(
-    Eigen::Matrix3d current_rotation_matrix) {
-  return current_rotation_matrix * kGravityVec;
+    Eigen::Matrix3d current_rotation_matrix, bool is_auto) {
+  // For automotive devices, the Z-axis of the reference frame is aligned to
+  // gravity. See
+  // https://source.android.com/docs/core/interaction/sensors/sensor-types#auto_axes
+  return current_rotation_matrix *
+         (is_auto ? Eigen::Vector3d(0, 0, kG) : Eigen::Vector3d(0, kG, 0));
 }
 
 // Calculate new Magnetometer values of the new rotation degrees.
@@ -79,16 +82,17 @@ static Eigen::Vector3d CalculateGyroscope(
 }
 }  // namespace
 
-SensorsSimulator::SensorsSimulator()
+SensorsSimulator::SensorsSimulator(bool is_auto)
     : current_rotation_matrix_(GetRotationMatrix(0, 0, 0)),
-      last_event_timestamp_(std::chrono::high_resolution_clock::now()) {
+      last_event_timestamp_(std::chrono::high_resolution_clock::now()),
+      is_auto_(is_auto) {
   // Initialize sensors_data_ based on rotation vector = (0, 0, 0)
   RefreshSensors(0, 0, 0);
 }
 
 void SensorsSimulator::RefreshSensors(double x, double y, double z) {
   auto rotation_matrix_update = GetRotationMatrix(x, y, z);
-  auto acc_update = CalculateAcceleration(rotation_matrix_update);
+  auto acc_update = CalculateAcceleration(rotation_matrix_update, is_auto_);
   auto mgn_update = CalculateMagnetometer(rotation_matrix_update);
 
   std::lock_guard<std::mutex> lock(sensors_data_mtx_);

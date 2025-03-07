@@ -32,6 +32,7 @@ DEFINE_int32(kernel_events_fd, -1,
              "A pipe for monitoring events based on messages "
              "written to the kernel log. This is used by "
              "SensorsHalProxy to monitor for device reboots.");
+DEFINE_bool(is_auto, false, "Whether the form factor is automotive");
 
 namespace cuttlefish {
 namespace sensors {
@@ -107,9 +108,10 @@ int SensorsSimulatorMain(int argc, char** argv) {
   }
 
   transport::SharedFdChannel channel(webrtc_fd, webrtc_fd);
-  SensorsSimulator sensors_simulator;
+  SensorsSimulator sensors_simulator(FLAGS_is_auto);
   SensorsHalProxy sensors_hal_proxy(sensors_in_fd, sensors_out_fd,
-                                    kernel_events_fd, sensors_simulator);
+                                    kernel_events_fd, sensors_simulator,
+                                    FLAGS_is_auto);
   while (true) {
     auto result = ProcessWebrtcRequest(channel, sensors_simulator);
     if (!result.ok()) {

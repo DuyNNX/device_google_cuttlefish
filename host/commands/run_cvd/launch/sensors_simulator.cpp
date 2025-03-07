@@ -36,6 +36,9 @@ Result<MonitorCommand> SensorsSimulator(
       .AddParameter("--webrtc_fd=", sensors_socket_pair->webrtc_socket)
       .AddParameter("-kernel_events_fd=",
                     kernel_log_pipe_provider.KernelLogPipe());
+  if (instance.start_vhal_proxy_server()) {
+    command.AddParameter("--is_auto=", true);
+  }
   return command;
 }
 
