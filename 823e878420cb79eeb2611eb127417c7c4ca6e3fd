@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b76a86_1de366f2",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-07T23:55:13Z",
+      "side": 1,
+      "message": "Can this check for `-1` and report `console_sensors_fd_-\u003eStrError()`?",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b20b6476_9267fa0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "shared/sensors/multihal/entry.cpp",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    if (ReadAll(console_sensors_fd_, \u0026data) \u003c 0) {\n      LOG(ERROR) \u003c\u003c \"Failed to read from FIFO: \"\n                 \u003c\u003c console_sensors_fd_-\u003eStrError();\n      return -1;\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
