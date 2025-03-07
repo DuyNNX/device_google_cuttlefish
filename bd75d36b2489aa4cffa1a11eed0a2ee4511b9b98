@@ -33,6 +33,24 @@
       "message": "So we are adding sensors/device_vendor.mk as well as these right? Can you paste the output of `adb shell pm list features | grep hardware.sensor` in the bug?",
       "revId": "bd75d36b2489aa4cffa1a11eed0a2ee4511b9b98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5feb19_12b2bc67",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-07T16:43:12Z",
+      "side": 1,
+      "message": "`sensors/device_vendor.mk` doesn\u0027t change. I added the output of the command in the commit message. PTAL.",
+      "parentUuid": "626fa1a9_75d49250",
+      "revId": "bd75d36b2489aa4cffa1a11eed0a2ee4511b9b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
