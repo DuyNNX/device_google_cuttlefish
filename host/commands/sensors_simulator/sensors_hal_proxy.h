@@ -32,7 +32,7 @@ class SensorsHalProxy {
  public:
   SensorsHalProxy(SharedFD sensors_in_fd, SharedFD sensors_out_fd,
                   SharedFD kernel_events_fd,
-                  SensorsSimulator& sensors_simulator);
+                  SensorsSimulator& sensors_simulator, bool is_auto);
 
  private:
   std::thread req_responder_thread_;
