@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c62680_d27099be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-07T16:54:18Z",
+      "side": 1,
+      "message": "I did. A few tests are still failing in auto CF due to the new sensor HAL (See b/401385444). But at least there are no test failures about mobile sensors in auto CF. Since the test failures are not relevant to this bug, I think this fix is valid. Let me add the clarification to the bug for the record.",
+      "parentUuid": "0def7ee1_3138c0c7",
+      "revId": "bd75d36b2489aa4cffa1a11eed0a2ee4511b9b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "626fa1a9_75d49250",
