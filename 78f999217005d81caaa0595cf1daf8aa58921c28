@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51a8b77_63f70eee",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-07T17:24:46Z",
+      "side": 1,
+      "message": "Can you please also cover the reason we\u0027re doing it here? I mean add a bit information about `sensors_simulator` lifecycle and reboot case in particular.",
+      "fixSuggestions": [
+        {
+          "fixId": "a6be16dc_a138ada6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "shared/sensors/multihal/entry.cpp",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    // in FIFO interferes with sensors HAL init process. This is needed because\n    // sensors_simulator is started before sensors HAL and it may write some\n    // data to the FIFO before sensors HAL is ready to read it.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78f999217005d81caaa0595cf1daf8aa58921c28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
