@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a83cca_f1e24843",
+        "filename": "tests/graphics/display/CfValidateVkms.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "it can\u0027t be in `setup_vkms_2_connectors` because the java tester runs after the binary returns, which only sets up the env.\n\nwith the next step, they will be pulled into a common java file, but i\u0027m keeping it for the next CL so we can the logic all together here.",
+      "parentUuid": "28c5ffc8_264840e1",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 54
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9098148_38a17b2b",
         "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-07T16:20:44Z",
       "side": 1,
       "message": "Should we be concerned about using the same directory for all tests? Should a test pass in a specific name? Or maybe this class can generate a unique name with `mkstemp`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10037728_0a9b3354",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "i think one vkms instance is best to make it easy to write a test against vkms in general. also, every test should keep it in a pristine state on setup and teardown, so i wouldnt worry about it. if this doesn\u0027t happen, then it\u0027s a bug to fix.",
+      "parentUuid": "c9098148_38a17b2b",
       "range": {
         "startLine": 34,
         "startChar": 51,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c36f564_9a3ba431",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "vkms is only designed to run on drm hwc for the time being, so i think it\u0027s safe to keep. once we have a set of robust test, we\u0027ll create a unique config file that takes care of this.\nwrt hwc being restarted, we are handling this in the xml file to stop hwc in the first place, so after setting up vkms, we can active the hwcc",
+      "parentUuid": "2d55ee57_3b38a324",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba196fd2_0224d325",
         "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-07T16:20:44Z",
       "side": 1,
       "message": "Should this directory be cleaned up at some point, maybe in the destructor?",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd29ff5_460af1b4",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "we can\u0027t, because we depend on this binary to run and setup the machine, so the CF test can verify after.\nAlternaitvely, like we\u0027re doing in simply_red, we can have the binary running forever, then clean up on destructor. not sure which i prefer more.",
+      "parentUuid": "ba196fd2_0224d325",
       "range": {
         "startLine": 67,
         "startChar": 12,
@@ -110,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53208c3_49ff7c45",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21af42a6_ca335f59",
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56758d17_a2e58317",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-03-07T16:20:44Z",
       "side": 1,
       "message": "Logging the type seems unnecessary. Someone reading the logs can determine what the component type is by looking at the path.\n\nI also don\u0027t think that the separate createDir lambda is necessary; you could just go\n```\nfor (const auto\u0026 dir : dirs) {\n  if (mkdir(....) !\u003d 0) {\n     ALOGE(...);\n     return false;\n  }\n}\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 54,
+        "endLine": 132,
+        "endChar": 58
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada47710_82871a4d",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56758d17_a2e58317",
       "range": {
         "startLine": 132,
         "startChar": 54,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7134456_b1a045a0",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4695a212_d3512e8f",
+      "range": {
+        "startLine": 162,
+        "startChar": 10,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58a9038_72adc439",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-03-07T16:20:44Z",
       "side": 1,
       "message": "Maybe you could use a static Create function to return a std::unique_ptr\u003cVkmsTester\u003e. Failures could be handled by returning nullptr instead of leaving VkmsTester in an uninitialized state.",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9bb3c34_d3e3a223",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3492259
+      },
+      "writtenOn": "2025-03-07T17:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58a9038_72adc439",
       "range": {
         "startLine": 38,
         "startChar": 11,
