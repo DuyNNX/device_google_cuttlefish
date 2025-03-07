@@ -125,6 +125,24 @@
       "parentUuid": "7d4b76c6_eb616381",
       "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e377b6_70e05c54",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-07T17:32:29Z",
+      "side": 1,
+      "message": "Thank you for checking it out.",
+      "parentUuid": "f1df45d7_f8b4f191",
+      "revId": "8a334f73b83a62554f907f4918c82e55970d9a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
