@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0def7ee1_3138c0c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1870696
+      },
+      "writtenOn": "2025-03-07T04:34:01Z",
+      "side": 1,
+      "message": "Should run `CtsSensorTestCases` as well?",
+      "revId": "bd75d36b2489aa4cffa1a11eed0a2ee4511b9b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626fa1a9_75d49250",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1870696
+      },
+      "writtenOn": "2025-03-07T04:34:01Z",
+      "side": 1,
+      "message": "So we are adding sensors/device_vendor.mk as well as these right? Can you paste the output of `adb shell pm list features | grep hardware.sensor` in the bug?",
+      "revId": "bd75d36b2489aa4cffa1a11eed0a2ee4511b9b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
