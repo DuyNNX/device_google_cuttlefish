@@ -34,6 +34,24 @@
       ],
       "revId": "78f999217005d81caaa0595cf1daf8aa58921c28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70436280_7ce31176",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-08T00:02:00Z",
+      "side": 1,
+      "message": "Sure, PTAL at ps#6.",
+      "parentUuid": "f51a8b77_63f70eee",
+      "revId": "78f999217005d81caaa0595cf1daf8aa58921c28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
