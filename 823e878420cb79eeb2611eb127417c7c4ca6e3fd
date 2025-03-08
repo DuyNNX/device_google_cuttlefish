@@ -40,6 +40,30 @@
       ],
       "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef12042_8ec42f18",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-08T00:18:15Z",
+      "side": 1,
+      "message": "When the FIFO is empty, wouldn\u0027t it be possible that ReadAll() returns -1 and sets errno to EAGAIN or EWOULDBLOCK? We don\u0027t want to treat this case as error.",
+      "parentUuid": "10b76a86_1de366f2",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
