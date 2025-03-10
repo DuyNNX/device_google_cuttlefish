@@ -16,6 +16,24 @@
       "message": "This patch will have to go in with a kernel prebuilt update right?",
       "revId": "563dd9a1914e1d1cb8bd677067fee901c1cb4f21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da3ac6c_ba1ec58b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3832128
+      },
+      "writtenOn": "2025-03-10T12:14:07Z",
+      "side": 1,
+      "message": "Yes, should go in w/ below two patches.\n\nhttps://android-review.git.corp.google.com/c/kernel/common/+/3516777?usp\u003dsubmitted-together\nhttps://android-review.git.corp.google.com/c/kernel/common/+/3516776?usp\u003dsubmitted-together",
+      "parentUuid": "4d5ca0c0_86c37ebc",
+      "revId": "563dd9a1914e1d1cb8bd677067fee901c1cb4f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
