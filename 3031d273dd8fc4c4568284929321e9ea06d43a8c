@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33dfe57_d178a57b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-11T23:58:00Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "3031d273dd8fc4c4568284929321e9ea06d43a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95fb30c5_912945d8",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-03-10T21:24:26Z",
       "side": 1,
       "message": "No need for a change right now while removing dependencies, but in the future I think it would be beneficial to keep all of our binary paths together like [known_paths.h](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/known_paths.cpp) somewhat does.  It would keep us from using different binaries, removes some duplication, and gives us a single place to review (and update) these hardcoded paths to binaries/configs.",
+      "revId": "3031d273dd8fc4c4568284929321e9ea06d43a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02124d6_eac6690d",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-11T23:58:00Z",
+      "side": 1,
+      "message": "Filed b/402557517 for this.",
+      "parentUuid": "95fb30c5_912945d8",
       "revId": "3031d273dd8fc4c4568284929321e9ea06d43a8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
