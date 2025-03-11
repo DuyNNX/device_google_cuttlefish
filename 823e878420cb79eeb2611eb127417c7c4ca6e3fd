@@ -64,6 +64,30 @@
       },
       "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7fd332_b4a2e430",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-11T19:06:31Z",
+      "side": 1,
+      "message": "good point, can you please check and specifically excludethose codes? it should be in `console_sensors_fd_-\u003eGetErrno()`",
+      "parentUuid": "4ef12042_8ec42f18",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
