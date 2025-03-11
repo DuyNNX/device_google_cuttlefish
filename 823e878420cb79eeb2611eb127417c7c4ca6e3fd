@@ -112,6 +112,30 @@
       },
       "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247b2cc7_2699d0f2",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-11T22:38:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "50bc770d_ac28633e",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
