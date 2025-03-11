@@ -88,6 +88,30 @@
       },
       "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bc770d_ac28633e",
+        "filename": "shared/sensors/multihal/entry.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-11T21:59:01Z",
+      "side": 1,
+      "message": "Sure, I excluded EAGAIN in ps#9, PTAL.",
+      "parentUuid": "ce7fd332_b4a2e430",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "823e878420cb79eeb2611eb127417c7c4ca6e3fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
