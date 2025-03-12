@@ -33,6 +33,8 @@ Result<std::string> SensorIdToName(int id) {
       return "gyroscope";
     case kMagneticId:
       return "magnetic";
+    case kPressureId:
+      return "pressure";
     case kUncalibMagneticId:
       return "magnetic-uncalibrated";
     case kUncalibGyroscopeId:
@@ -108,10 +110,11 @@ SensorsHalProxy::SensorsHalProxy(SharedFD sensors_in_fd,
       kernel_events_fd_(std::move(kernel_events_fd)),
       sensors_simulator_(sensors_simulator) {
   const SensorsMask host_enabled_sensors_mask =
-      is_auto
-          ? (1 << kAccelerationId) | (1 << kGyroscopeId) |
-                (1 << kUncalibGyroscopeId) | (1 << kUncalibAccelerationId)
-          : (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId);
+      is_auto ? (1 << kAccelerationId) | (1 << kGyroscopeId) |
+                    (1 << kUncalibGyroscopeId) | (1 << kUncalibAccelerationId)
+              : (1 << kAccelerationId) | (1 << kGyroscopeId) |
+                    (1 << kMagneticId) | (1 << kPressureId);
+
   req_responder_thread_ = std::thread([this, host_enabled_sensors_mask] {
     while (running_) {
       auto result = ProcessHalRequest(channel_, hal_activated_,
