@@ -1,0 +1,104 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7af47f_550e9e74",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T17:49:48Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird to report the hinge angle for non-foldable CF devices. To properly remove it, we need to eliminate the `hinge-angle` feature from [here](https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/shared/sensors/device_vendor.mk;l\u003d19) and enable it only for foldable device types. Currently it\u0027s not done and detecting whether we are running on a foldable device is not straightforward, so could we add a related TODO here?",
+      "fixSuggestions": [
+        {
+          "fixId": "0f3d7bb3_d17cb7f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "                (1 \u003c\u003c kPressureId);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90577d9c_60129162",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T17:49:48Z",
+      "side": 1,
+      "message": "Is there any way we can avoid sending any data for such (not supported) sensors and just register them as supported to pass CTS? Hinge angle data is getting injected by CF web-ui for `aosp_cf_x86_64_foldable-trunk_staging-userdebug` and [tests](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:platform_testing/libraries/systemui-helper/src/android/platform/helpers/foldable/SensorInjectionController.kt;drc\u003ddceef4c8c4535bce4df897778bbc5b76f3fb2f7d;l\u003d57) on framework level, so I\u0027m afraid it will be conflicting?",
+      "fixSuggestions": [
+        {
+          "fixId": "8d4aae64_9e8fe87f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_simulator.cpp",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_simulator.cpp",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  return (id \u003d\u003d kPressureId);\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_simulator.cpp",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
