@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb555a1_bb9063a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "Please find another reviewer for the .java file, since I am not familiar enough with Android testing in Java to review it effectively.",
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735f6eb7_7bf8e95c",
+        "filename": "tests/graphics/display/CfValidateVkms.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "Can you check for the existence of some file under VKMS_DIR instead?",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f59e167_a56299e3",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "Rather than calling `SetVkmsAsDisplayDriver` etc. in the constructor, you could call them here and return nullptr if any fail. This would remove the need for  `mInitialized`.",
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7777f7_866fc962",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "Maybe a silly question, but can we not just `rm -rf kVkmsBaseDir`?\n\nIf vkms can\u0027t handle just deleting the configuration, I wonder if that\u0027s something that can be worked on upstream.",
+      "range": {
+        "startLine": 75,
+        "startChar": 40,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b6f325_1cfec54f",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "I think a lot of this could be simplified by failing if the directory already exists, or `rm -fd` any already existing directory and create a new one.\n\nI think it will be error-prone if we accept whatever configuration was leftover from a previous run.",
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7191d18f_30a04f5b",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "As noted above, if `SetVkmsAsDisplayDriver` ensures that the directory isn\u0027t already populated, this can be simplified to just return an error if the paths already exist.",
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a612e00_8caf7812",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "As noted above, this should fail on EEXIST.",
+      "revId": "1b9bcbd3a6e17c071f98e8aa49f456b0c31212bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

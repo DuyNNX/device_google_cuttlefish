@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381b85a2_b6cdf0de",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "Okay, let\u0027s keep this in mind. We can revisit if needed.",
+      "parentUuid": "10037728_0a9b3354",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d55ee57_3b38a324",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "vkms is only designed to run on drm hwc for the time being, so i think it\u0027s safe to keep. once we have a set of robust test, we\u0027ll create a unique config file that takes care of this.\nwrt hwc being restarted, we are handling this in the xml file to stop hwc in the first place, so after setting up vkms, we can active the hwcc",
       "parentUuid": "2d55ee57_3b38a324",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "d9b5988882ac2c711183646af5e0fd74c22f1e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49015558_10911b37",
+        "filename": "tests/graphics/display/src/utils/vkms_tester.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1377251
+      },
+      "writtenOn": "2025-03-12T01:52:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c36f564_9a3ba431",
       "range": {
         "startLine": 59,
         "startChar": 0,
