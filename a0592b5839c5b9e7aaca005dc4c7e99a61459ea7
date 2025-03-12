@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a19fef4_f074e923",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-03-12T16:46:02Z",
+      "side": 1,
+      "message": "Looks like there is at least one test that expects `powerwash_cvd`, so we might need to update that as well?  Most of the blame looks like Dan Shi.\n\nThe test:\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/tests/powerwash/src/com/android/cuttlefish/tests/PowerwashTest.java;l\u003d42;drc\u003dca4bb763fd85f1c06c6dc76c3c6c1ab5beb1f41e\n\nI think this is where that tests actually makes the powerwash call:\nhttps://cs.android.com/android/platform/superproject/main/+/feeaabff2282c7650c2adc5f2fc4abbc20bdd98a:tools/tradefederation/core/src/com/android/tradefed/device/connection/AdbSshConnection.java;l\u003d606;drc\u003dfeeaabff2282c7650c2adc5f2fc4abbc20bdd98a",
+      "revId": "a0592b5839c5b9e7aaca005dc4c7e99a61459ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e291ea5_030a2780",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2025-03-12T16:46:02Z",
+      "side": 1,
+      "message": "We also need to remove the binary from the list to pack into `cvd-host_package`.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/build/Android.bp;l\u003d169;drc\u003d24fc9224acb8e952b43c1780abac342438bcec05",
+      "revId": "a0592b5839c5b9e7aaca005dc4c7e99a61459ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1607eace_108c641e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
