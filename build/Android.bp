@@ -167,7 +167,6 @@ cvd_host_tools = [
     "operator_proxy",
     "pica",
     "powerbtn_cvd",
-    "powerwash_cvd",
     "process_restarter",
     "process_sandboxer",
     "record_cvd",
