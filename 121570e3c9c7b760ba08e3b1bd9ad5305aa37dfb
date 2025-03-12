@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdb6bfd_0fe37498",
+        "filename": "shared/auto_md/android-info.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2025-03-12T02:26:50Z",
+      "side": 1,
+      "message": "Those this includes multi-zone output devices?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "121570e3c9c7b760ba08e3b1bd9ad5305aa37dfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
