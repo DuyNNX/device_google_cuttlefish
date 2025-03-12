@@ -16,6 +16,24 @@
       "message": "I assume we are going to get a new release of `cuttlefish-common` out before merging this?",
       "revId": "a0592b5839c5b9e7aaca005dc4c7e99a61459ea7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e60fa27_99628774",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2025-03-12T16:45:01Z",
+      "side": 1,
+      "message": "Powerwash host tool is not used since v1.1.0, however Oxygen is till using v1.0.1. I\u0027ll merge it once Oxygen starts using v1.1.0",
+      "parentUuid": "1607eace_108c641e",
+      "revId": "a0592b5839c5b9e7aaca005dc4c7e99a61459ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
