@@ -33,10 +33,14 @@ Result<std::string> SensorIdToName(int id) {
       return "gyroscope";
     case kMagneticId:
       return "magnetic";
+    case kPressureId:
+      return "pressure";
     case kUncalibMagneticId:
       return "magnetic-uncalibrated";
     case kUncalibGyroscopeId:
       return "gyroscope-uncalibrated";
+    case kHingeAngle0Id:
+      return "hinge-angle0";
     case kUncalibAccelerationId:
       return "acceleration-uncalibrated";
     case kRotationVecId:
@@ -111,7 +115,9 @@ SensorsHalProxy::SensorsHalProxy(SharedFD sensors_in_fd,
       is_auto
           ? (1 << kAccelerationId) | (1 << kGyroscopeId) |
                 (1 << kUncalibGyroscopeId) | (1 << kUncalibAccelerationId)
-          : (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId);
+          : (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId) |
+                (1 << kPressureId) | (1 << kHingeAngle0Id);
+
   req_responder_thread_ = std::thread([this, host_enabled_sensors_mask] {
     while (running_) {
       auto result = ProcessHalRequest(channel_, hal_activated_,
