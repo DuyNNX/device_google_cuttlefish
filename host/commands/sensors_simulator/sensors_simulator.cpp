@@ -24,7 +24,6 @@ namespace cuttlefish {
 namespace sensors {
 
 namespace {
-
 constexpr double kG = 9.80665;  // meter per second^2
 const Eigen::Vector3d kMagneticField{0, 5.9, -48.4};
 inline double ToRadians(double x) { return x * M_PI / 180; }

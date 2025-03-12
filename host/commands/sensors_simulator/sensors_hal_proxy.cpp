@@ -25,6 +25,10 @@ namespace {
 static constexpr char END_OF_MSG = '\n';
 static constexpr uint32_t kIntervalMs = 1000;
 
+// The sensors that the host acknowledges but does not report any data
+static constexpr SensorsMask kMockSensors =
+    (1 << kPressureId) | (1 << kHingeAngle0Id);
+
 Result<std::string> SensorIdToName(int id) {
   switch (id) {
     case kAccelerationId:
@@ -112,10 +116,11 @@ SensorsHalProxy::SensorsHalProxy(SharedFD sensors_in_fd,
           ? (1 << kAccelerationId) | (1 << kGyroscopeId) |
                 (1 << kUncalibGyroscopeId) | (1 << kUncalibAccelerationId)
           : (1 << kAccelerationId) | (1 << kGyroscopeId) | (1 << kMagneticId);
+
   req_responder_thread_ = std::thread([this, host_enabled_sensors_mask] {
     while (running_) {
       auto result = ProcessHalRequest(channel_, hal_activated_,
-                                      host_enabled_sensors_mask);
+                                      host_enabled_sensors_mask | kMockSensors);
       if (!result.ok()) {
         running_ = false;
         LOG(ERROR) << result.error().FormatForEnv();
