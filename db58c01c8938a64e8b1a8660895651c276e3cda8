@@ -99,6 +99,24 @@
       ],
       "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d047d316_817258da",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-13T01:03:10Z",
+      "side": 1,
+      "message": "Good idea. If we just want to pass CTS, we can just ack the sensor discovery without reporting any data. PTAL at ps#2.",
+      "parentUuid": "90577d9c_60129162",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
