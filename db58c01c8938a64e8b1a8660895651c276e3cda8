@@ -117,6 +117,24 @@
       "parentUuid": "90577d9c_60129162",
       "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a514a84_6c95fe59",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-13T02:34:30Z",
+      "side": 1,
+      "message": "Well, actually, to pass CTS, the real sensor data is required. With ps#3, testPressure_50hz_batching, testPressure_50hz_flush, and a few others test cases are failing.\n\nSo I\u0027ll roll back to ps#1...",
+      "parentUuid": "d047d316_817258da",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
