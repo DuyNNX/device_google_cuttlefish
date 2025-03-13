@@ -48,6 +48,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e3a9e12_1a1df58b",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-13T02:44:51Z",
+      "side": 1,
+      "message": "Let\u0027s fix the guest-side first: aosp/3540741.\nSo phone CF doesn\u0027t need hinge support to pass CTS.\n\nOTOH, do we test CTS on foldable?\nIf not, maybe it\u0027s OK to not support hinge on the host and just add a TODO.",
+      "parentUuid": "9c7af47f_550e9e74",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90577d9c_60129162",
         "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
         "patchSetId": 1
