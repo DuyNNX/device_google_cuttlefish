@@ -64,6 +64,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16523850_7c6bc86c",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-13T17:48:34Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s fix the guest-side first: aosp/3540741.\n\nAgree with this one.\n\n\u003e OTOH, do we test CTS on foldable?\nIf not, maybe it\u0027s OK to not support hinge on the host and just add a TODO.\n\nLet\u0027s simulate mock hinge data, but only for foldable targets as mentioned on the another discussion here.",
+      "parentUuid": "4e3a9e12_1a1df58b",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90577d9c_60129162",
@@ -169,6 +187,24 @@
       "side": 1,
       "message": "PTAL at ps#4 - I used the same approach as ps#1 but removed hinge sensor support. WDYT?\n\nPros: (1) we won\u0027t hava conflicting hinge data during testing. (2) Since we are removing hinge feature from phone CF (aosp/3540741), we can pass CTS on phone CF.\n\nCons: CTS cannot pass on foldable as there is no hinge support on the host.",
       "parentUuid": "7a514a84_6c95fe59",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561f2403_5700d01e",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-13T17:48:34Z",
+      "side": 1,
+      "message": "Thank you very much for checking this out.\n\nI think we need to ensure we pass CTS on foldable as well, so let\u0027s emulate hinge data, but only for the foldable targets. You currently detect auto target by some explicit indication, but I don\u0027t think we can detect foldable anyhow. I think of something like [this](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/3541865) can be useful for both auto/foldable.\n\nWhat do you think?",
+      "parentUuid": "7085d8cb_bca9f9b6",
       "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
