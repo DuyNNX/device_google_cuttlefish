@@ -207,6 +207,24 @@
       "parentUuid": "7085d8cb_bca9f9b6",
       "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e4713e_48fab51e",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-13T21:45:05Z",
+      "side": 1,
+      "message": "+1, it\u0027ll be great if there an unified approach for the host to find out the form factor of the guest.",
+      "parentUuid": "561f2403_5700d01e",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
