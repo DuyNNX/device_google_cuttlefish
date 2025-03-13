@@ -153,6 +153,24 @@
       "parentUuid": "d047d316_817258da",
       "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7085d8cb_bca9f9b6",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-13T04:03:52Z",
+      "side": 1,
+      "message": "PTAL at ps#4 - I used the same approach as ps#1 but removed hinge sensor support. WDYT?\n\nPros: (1) we won\u0027t hava conflicting hinge data during testing. (2) Since we are removing hinge feature from phone CF (aosp/3540741), we can pass CTS on phone CF.\n\nCons: CTS cannot pass on foldable as there is no hinge support on the host.",
+      "parentUuid": "7a514a84_6c95fe59",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
