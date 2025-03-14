@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcd6244_7503d504",
+        "filename": "common/libs/utils/device_type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-14T19:31:24Z",
+      "side": 1,
+      "message": "nit: following https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables this should use [android-base/no_destructor.h](https://cs.android.com/android/platform/superproject/main/+/main:system/libbase/include/android-base/no_destructor.h;drc\u003d916ea5e6f9a51d2d9358df21d4d215fce58967a0).",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00341e2f_34931ae2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/device_type.cpp",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  static const std::unordered_map\u003cstd::string_view, DeviceType\u003e* device_map \u003d\n      new std::unordered_map\u003cstd::string_view, DeviceType\u003e{\n          {\"phone\", DeviceType::Phone},         {\"wear\", DeviceType::Wear},\n          {\"auto\", DeviceType::Auto},           {\"auto_portrait\", DeviceType::Auto},\n          {\"auto_dd\", DeviceType::Auto},        {\"auto_md\", DeviceType::Auto},\n          {\"foldable\", DeviceType::Foldable},   {\"tv\", DeviceType::Tv},\n          {\"minidroid\", DeviceType::Minidroid}, {\"go\", DeviceType::Go}};\n"
+            },
+            {
+              "path": "common/libs/utils/device_type.cpp",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  auto it \u003d device_map-\u003efind(type_name);\n  return (it !\u003d device_map-\u003eend()) ? it-\u003esecond : DeviceType::Unknown;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3b2673683e963fe1e10a1fd75e390b7c4f478dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d9585c_0e37a330",
+        "filename": "common/libs/utils/device_type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-14T19:31:24Z",
+      "side": 1,
+      "message": "`Unknown \u003d 0` should be the first member of the `enum`. This will guarantee that `DeviceType device_type \u003d DeviceType{};` or `DeviceType device_type{};` will be initalized to `Unknown`.\n\nhttps://stackoverflow.com/a/17631829\n\nUnfortunately I\u0027m not sure there\u0027s a way to guarantee the value of `DeviceType device_type;` as an uninitialized scalar.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7dd1592_91a293fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/libs/utils/device_type.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "  Unknown,\n"
+            },
+            {
+              "path": "common/libs/utils/device_type.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3b2673683e963fe1e10a1fd75e390b7c4f478dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
