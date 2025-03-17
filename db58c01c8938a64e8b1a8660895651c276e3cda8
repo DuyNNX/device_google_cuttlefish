@@ -225,6 +225,24 @@
       "parentUuid": "561f2403_5700d01e",
       "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa5d774_912f0f66",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-17T22:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e4713e_48fab51e",
+      "revId": "db58c01c8938a64e8b1a8660895651c276e3cda8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
