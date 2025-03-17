@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf395483_8d88fd0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-17T23:31:57Z",
+      "side": 1,
+      "message": "See also https://github.com/google/android-cuttlefish/pull/947",
+      "revId": "3270fa4c67750d5e002d9b353fa300c855c5828b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
