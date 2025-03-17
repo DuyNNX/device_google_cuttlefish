@@ -190,6 +190,30 @@
       },
       "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63106594_0b3a095b",
+        "filename": "host/commands/sensors_simulator/sensors_hal_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-17T22:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "896be4f9_d9753e8c",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "3e3b52a568c6a7fb1e1ab839d62fc2bf2e501aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
