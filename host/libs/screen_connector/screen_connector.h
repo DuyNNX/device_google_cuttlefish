@@ -74,7 +74,6 @@ class ScreenConnector : public ScreenConnectorInfo,
         cuttlefish::kGpuModeGfxstream,
         cuttlefish::kGpuModeGfxstreamGuestAngle,
         cuttlefish::kGpuModeGfxstreamGuestAngleHostSwiftShader,
-        cuttlefish::kGpuModeGfxstreamGuestAngleHostLavapipe,
         cuttlefish::kGpuModeGuestSwiftshader};
     if (!Contains(valid_gpu_modes, instance.gpu_mode())) {
       LOG(FATAL) << "Invalid gpu mode: " << instance.gpu_mode();
