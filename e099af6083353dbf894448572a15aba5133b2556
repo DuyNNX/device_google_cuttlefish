@@ -16,6 +16,24 @@
       "message": "Cody, can you take a look to confirm this change isn\u0027t breaking any assumptions we make re: image paths?\n\nThe SDV team is adding a series of custom images into their image zip that they\u0027d like to toggle in the resulting composite disk based on existance.\n\nIstvan, is there any context I\u0027m missing here in this summation?",
       "revId": "e099af6083353dbf894448572a15aba5133b2556",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91da817_8899ecc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2025-03-19T15:30:16Z",
+      "side": 1,
+      "message": "Exactly, we are adding multiple custom images into our zip, and we would like to be select one on CI for different purposes. Because it\u0027s on CI, we cannot provide an absolute path, only a relative one. That\u0027s why just a file name within the images zip is a convenient API for us.",
+      "parentUuid": "9e519966_75f016ca",
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
