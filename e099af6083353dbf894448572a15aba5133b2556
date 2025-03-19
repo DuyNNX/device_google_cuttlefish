@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e519966_75f016ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-03-19T15:21:00Z",
+      "side": 1,
+      "message": "Cody, can you take a look to confirm this change isn\u0027t breaking any assumptions we make re: image paths?\n\nThe SDV team is adding a series of custom images into their image zip that they\u0027d like to toggle in the resulting composite disk based on existance.\n\nIstvan, is there any context I\u0027m missing here in this summation?",
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
